@@ -5,6 +5,7 @@
 // - 우클릭이나 「땅」 크레용으로 문지르면 3단→2단→1단→0단 순서로 한 단씩 자연스럽게 깎이고 4면 절벽이 다시 감긴다.
 // - 「길」 크레용으로 다중 절벽을 넘으면 각 단 절벽마다 돌계단이 연속 시공되고, 강을 건너면 나무다리가 놓인다.
 
+import wildFrontierCliffFamilies from "@/assets/wildFrontierCliffFamilies.json" with { type: "json" };
 import { cellPassability } from "@/project/collision";
 import { autotileEditTriggersGroup, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
@@ -56,8 +57,16 @@ export interface FlatCliffSpec {
   readonly stairBottom: { readonly single: number; readonly left: number; readonly mid: number; readonly right: number };
   readonly rimStepTile: number;
   readonly bridgeDeck: readonly number[];
+  /** 전용 다리 판자 타일에서 유도됐는지 여부(일반 도로 타일 폴백이면 false — 마른 도로를 고아 다리로 오탐 방지). */
+  readonly hasDedicatedBridgeDeck: boolean;
   /** 전용 절벽 키트 또는 명시적 절벽 메타 타일에서 유도됐는지 여부(임의 벽/고체 타일 폴백이면 false). */
   readonly hasDedicatedCliffSpec: boolean;
+  /** 선택: 남쪽 절벽 림(rim_sw/rim_s/rim_se)·동굴 아치·폭포 등 추가 테두리 타일(고원 경계 인식에만 포함). */
+  readonly extraRimTiles?: readonly number[];
+  /** 선택: 3층(upperTiles)에 찍히는 45° 사선 절벽 타일(예: wild_frontier 331..334). */
+  readonly extraRingUpperTiles?: readonly number[];
+  /** 선택: 추가 바이오메 절벽 계단 타일(예: wild_frontier 12패밀리 전용 계단). */
+  readonly extraStairTiles?: readonly number[];
   readonly hillSignatureSet: ReadonlySet<number>;
   readonly borderAndStairSet: ReadonlySet<number>;
   readonly stairSet: ReadonlySet<number>;
@@ -71,7 +80,7 @@ const specCache = new WeakMap<TilesetDef, { outdoor?: FlatCliffSpec | null; dung
 function buildSets(base: Omit<FlatCliffSpec, "hillSignatureSet" | "borderAndStairSet" | "stairSet" | "southUpperSet" | "southLowerSet" | "rimSet">): FlatCliffSpec {
   // solidOverlayTile(2층 막힘 오버레이)로 능선 경계를 구분할 때 테두리 타일이 고원 바닥(plateauTile)과 같으면
   // rimSet에서 고원 바닥 타일을 빼야 내부 평지 전체가 절벽 고리로 오인되지 않는다.
-  const rimCandidates = [base.rimNW, ...base.rimN, base.rimNE, base.rimW, base.rimE];
+  const rimCandidates = [base.rimNW, ...base.rimN, base.rimNE, base.rimW, base.rimE, ...(base.extraRimTiles ?? [])];
   const rimSet = new Set<number>(
     base.solidOverlayTile >= 0
       ? rimCandidates.filter((t) => t !== base.plateauTile)
@@ -82,6 +91,7 @@ function buildSets(base: Omit<FlatCliffSpec, "hillSignatureSet" | "borderAndStai
   const stairSet = new Set<number>([
     base.stairTop.single, base.stairTop.left, base.stairTop.mid, base.stairTop.right,
     base.stairBottom.single, base.stairBottom.left, base.stairBottom.mid, base.stairBottom.right,
+    ...(base.extraStairTiles ?? []),
   ]);
   const borderAndStairSet = new Set<number>([...rimSet, ...southUpperSet, ...southLowerSet, ...stairSet]);
   const hillSignatureSet = new Set<number>([base.plateauTile, ...(base.plateauTile === 7528 ? [4618] : []), base.rimStepTile, ...borderAndStairSet]);
@@ -199,6 +209,7 @@ function buildKitCliffSpec(
     stairBottom,
     rimStepTile: terrainRoadTile(tileset) ?? stairSingle,
     bridgeDeck,
+    hasDedicatedBridgeDeck: isBeodeul,
     hasDedicatedCliffSpec: true,
   });
 }
@@ -279,6 +290,7 @@ export function resolveFlatCliffSpec(
         stairBottom: { single: 5256, left: 2019, mid: 2021, right: 2022 },
         rimStepTile: 5125,
         bridgeDeck: [24121, 24122, 24123],
+        hasDedicatedBridgeDeck: true,
         hasDedicatedCliffSpec: true,
       });
     }
@@ -309,6 +321,64 @@ export function resolveFlatCliffSpec(
       stairBottom: { single: 5256, left: 2019, mid: 2021, right: 2022 },
       rimStepTile: 5125,
       bridgeDeck: [24121, 24122, 24123],
+      hasDedicatedBridgeDeck: true,
+      hasDedicatedCliffSpec: true,
+    });
+    cached[mode] = spec;
+    return spec;
+  }
+
+  // 1b. 야생의 대지(wild_frontier) 12종 바이오메 45° 고원 절벽·L코너·계단·동굴 전용 세트
+  if (mode === "outdoor" && tileset.id === "wild_frontier" && tileset.count >= 350) {
+    const fams = Object.values(wildFrontierCliffFamilies);
+    const extraRims: number[] = [337, 338]; // waterfall top/mid
+    const extraUpper: number[] = [];
+    const southUpper: number[] = [];
+    const southLower: number[] = [];
+    const extraStairs: number[] = [];
+    for (const f of fams) {
+      extraRims.push(
+        f.rimNW, f.rimN, f.rimNE, f.rimW, f.rimE,
+        f.rimSW, f.rimS, f.rimSE,
+        f.innerNW, f.innerNE, f.innerSW, f.innerSE,
+        ...f.caveArch,
+      );
+      extraUpper.push(f.diagSwTop, f.diagSwBot, f.diagSeTop, f.diagSeBot);
+      southUpper.push(f.faceTopL, f.faceTopM, f.faceTopR);
+      southLower.push(f.faceBotL, f.faceBotM, f.faceBotR);
+      extraStairs.push(f.stairTop, f.stairBot, f.stairLTop, f.stairLBot, f.stairRTop, f.stairRBot);
+    }
+    const baseLimestone = wildFrontierCliffFamilies.limestone;
+    const spec = buildSets({
+      groundTile: 1,
+      plateauTile: 1,
+      rimNW: baseLimestone.rimNW,
+      rimN: [baseLimestone.rimN],
+      rimNE: baseLimestone.rimNE,
+      rimW: baseLimestone.rimW,
+      rimE: baseLimestone.rimE,
+      extraRimTiles: extraRims,
+      extraRingUpperTiles: extraUpper,
+      extraStairTiles: extraStairs,
+      solidOverlayTile: -1,
+      southUpper,
+      southLower,
+      southSingle: southLower,
+      stairTop: {
+        single: baseLimestone.stairTop,
+        left: baseLimestone.stairLTop,
+        mid: baseLimestone.stairTop,
+        right: baseLimestone.stairRTop,
+      },
+      stairBottom: {
+        single: baseLimestone.stairBot,
+        left: baseLimestone.stairLBot,
+        mid: baseLimestone.stairBot,
+        right: baseLimestone.stairRBot,
+      },
+      rimStepTile: 17,
+      bridgeDeck: [17],
+      hasDedicatedBridgeDeck: false,
       hasDedicatedCliffSpec: true,
     });
     cached[mode] = spec;
@@ -361,6 +431,7 @@ export function resolveFlatCliffSpec(
       stairBottom,
       rimStepTile: terrainRoadTile(tileset) ?? stairSingle,
       bridgeDeck,
+      hasDedicatedBridgeDeck: tileset.id === "beodeul_city",
       hasDedicatedCliffSpec: true,
     });
     cached[mode] = spec;
@@ -377,7 +448,7 @@ export function resolveFlatCliffSpec(
     const m = tileset.tileMeta?.[i];
     if (!m || m.defaultLayer === "upper") continue;
     const text = `${m.role ?? ""} ${m.label ?? ""} ${(m.tags ?? []).join(" ")}`;
-    if (explicitCliffTile < 0 && isSolidPass(tileset, i) && /cliff|절벽|옹벽|석축/i.test(text)) explicitCliffTile = i;
+    if (explicitCliffTile < 0 && isSolidPass(tileset, i) && /cliff|절벽|옹벽|석축/i.test(text) && !/canal|quay|운하|물가|부두/i.test(text)) explicitCliffTile = i;
     if (cliffTile < 0 && isSolidPass(tileset, i) && /cliff|절벽|옹벽|바위|석축|wall/i.test(text)) cliffTile = i;
     if (stairTile < 0 && isOpenPass(tileset, i) && /stair|계단|비탈|경사/i.test(text)) stairTile = i;
     if (bridgeTile < 0 && isOpenPass(tileset, i) && /bridge|다리|잔교|널판|plank/i.test(text)) bridgeTile = i;
@@ -405,7 +476,7 @@ export function resolveFlatCliffSpec(
       groundTile + 1,
     ];
     for (const cand of candidates) {
-      if (cand !== undefined && cand >= 0 && cand !== groundTile && cand !== explicitCliffTile && cand !== resolvedStair && isOpenPass(tileset, cand)) {
+      if (cand !== undefined && cand >= 0 && cand !== groundTile && cand !== explicitCliffTile && cand !== resolvedStair && cand !== roadFallback && isOpenPass(tileset, cand)) {
         distinctPlateauTile = cand;
         break;
       }
@@ -427,6 +498,7 @@ export function resolveFlatCliffSpec(
     stairBottom: { single: resolvedStair, left: resolvedStair, mid: resolvedStair, right: resolvedStair },
     rimStepTile: roadFallback,
     bridgeDeck: [resolvedBridge],
+    hasDedicatedBridgeDeck: bridgeTile >= 0,
     hasDedicatedCliffSpec: explicitCliffTile >= 0 && distinctPlateauTile >= 0,
   });
   cached[mode] = spec;
@@ -436,7 +508,10 @@ export function resolveFlatCliffSpec(
 function isBorderOrStairCell(map: GameMap, spec: FlatCliffSpec, index: number): boolean {
   const l1 = layerTileAt(map, 1, index);
   const l2 = layerTileAt(map, 2, index);
-  return spec.borderAndStairSet.has(l1) || (spec.solidOverlayTile >= 0 && l2 === spec.solidOverlayTile);
+  const l3 = layerTileAt(map, 3, index);
+  return spec.borderAndStairSet.has(l1)
+    || (spec.solidOverlayTile >= 0 && l2 === spec.solidOverlayTile)
+    || (Boolean(spec.extraRingUpperTiles?.length) && spec.extraRingUpperTiles!.includes(l3));
 }
 
 /**
@@ -449,11 +524,17 @@ export function inferFlatHillLevels(map: GameMap, spec: FlatCliffSpec): Uint8Arr
   const h = map.height;
   const total = w * h;
   const isRingTile = new Uint8Array(total);
+  let hasAnyRing = false;
 
   for (let i = 0; i < total; i += 1) {
     if ((map.terrainDesign?.waterDepth?.[i] ?? 0) > 0) continue;
-    if (isBorderOrStairCell(map, spec, i)) isRingTile[i] = 1;
+    if (isBorderOrStairCell(map, spec, i)) {
+      isRingTile[i] = 1;
+      hasAnyRing = true;
+    }
   }
+  // 절벽·테두리·계단 타일이 맵 전체에 단 한 칸도 없으면 완전 평지다(보도·광장 타일을 3단 고원으로 오인하지 않는다).
+  if (!hasAnyRing) return new Uint8Array(total);
 
   // Step 0: 0단(외부 평지/물) 판별
   const assigned = new Int8Array(total).fill(-1);
@@ -479,7 +560,7 @@ export function inferFlatHillLevels(map: GameMap, spec: FlatCliffSpec): Uint8Arr
   for (let i = 0; i < total; i += 1) {
     if (assigned[i] !== -1 || isRingTile[i]) continue;
     const l1 = layerTileAt(map, 1, i);
-    if ((map.terrainDesign?.waterDepth?.[i] ?? 0) > 0 || l1 === spec.groundTile || l1 < 0) {
+    if ((map.terrainDesign?.waterDepth?.[i] ?? 0) > 0 || (spec.plateauTile !== spec.groundTile && l1 === spec.groundTile) || l1 < 0) {
       assigned[i] = 0;
       queue[qEnd++] = i;
     }
@@ -1263,13 +1344,21 @@ function roadFootprint(map: Pick<GameMap, "width" | "height">, points: readonly 
   return [...cells.values()];
 }
 
+function isBlockedWaterTile(tileset: TilesetDef, tileId: number): boolean {
+  const pass = tileset.passability?.[tileId];
+  if (!pass) return true;
+  return !(pass.up && pass.down && pass.left && pass.right);
+}
+
 export function buildWaterTileSet(tileset: TilesetDef): Set<number> {
   const set = new Set<number>();
   const baseWater = terrainMaterialTile(tileset, "water");
-  if (baseWater !== undefined && baseWater >= 0) set.add(baseWater);
+  if (baseWater !== undefined && baseWater >= 0 && isBlockedWaterTile(tileset, baseWater)) set.add(baseWater);
   for (const g of autotileGroupsForTileset(tileset)) {
     if (/water|river|lake|canal|lakeshore|lava|물|강|호수|운하|용암/i.test(`${g.id} ${g.name}`)) {
-      for (const id of g.memberTileIds) set.add(id);
+      for (const id of g.memberTileIds) {
+        if (isBlockedWaterTile(tileset, id)) set.add(id);
+      }
     }
   }
   return set;

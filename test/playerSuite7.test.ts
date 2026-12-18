@@ -340,6 +340,10 @@ describe("playerSuite7", () => {
     function spawnScene(resourceId = monsterId) {
       const project = projectWithSpawn(resourceId);
       const map = project.maps[project.startMapId]!;
+      map.fieldSpawns![0] = {
+        ...map.fieldSpawns![0]!,
+        graphic: { sprite: { type: "uploaded", id: resourceId }, direction: "down", pattern: 0 },
+      };
       const eventPositions = {};
       const runtime = createFieldSpawnRuntime(project, map, { x: 0, y: 0 });
       syncFieldSpawnEventsIntoMap(map, runtime, eventPositions);
@@ -769,6 +773,29 @@ describe("playerSuite7", () => {
         const near = view("prop-near", 10, 9);
         const far = view("prop-far", 10, 8);
         expect(pickNearbyActionTarget([far, near], 10, 10)?.view.event.id).toBe("prop-near");
+      });
+
+      it("refuses diagonal talking to a character NPC across a blocked object corner", () => {
+        const diagonalNpc = {
+          ...view("npc-corner", 11, 9),
+          page: {
+            trigger: { kind: "action" },
+            graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_people1" }, transparent: false },
+            commands: [{ kind: "text", speaker: "점원", body: "안녕하세요" }],
+          },
+        } as unknown as RuntimeEventView;
+        // (10, 9) 바로 북쪽 칸에 상자/카운터가 막혀 있으면 (10, 10)에서 대각(11, 9) 사람에게 말이 걸리지 않는다.
+        expect(
+          pickNearbyActionTarget([diagonalNpc], 10, 10, {
+            isCellBlocked: (x, y) => x === 10 && y === 9,
+          }),
+        ).toBeUndefined();
+        // 사이에 막힌 오브젝트가 없으면 기존 근접 보정이 동작한다.
+        expect(
+          pickNearbyActionTarget([diagonalNpc], 10, 10, {
+            isCellBlocked: () => false,
+          })?.view.event.id,
+        ).toBe("npc-corner");
       });
     });
   });

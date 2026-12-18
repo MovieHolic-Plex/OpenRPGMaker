@@ -1,0 +1,63 @@
+[
+  {
+    "id": "sn-f18-bld-husky-sled-kennel",
+    "name": "북방 개썰매 역참·통나무 견사",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 2,
+      "w": 2,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (썰매 날·설원 늑대개 발자국 북방 픽토그램 명판 내장)"
+    },
+    "tags": [
+      "snow-north",
+      "kennel",
+      "husky",
+      "dog-sled",
+      "spruce",
+      "post",
+      "building"
+    ],
+    "description": "순백 설원 눈이 두껍게 내려앉은 다크 가문비나무 지붕과 고드름 처마 등불, 벽면 가죽 하네스 걸이·야외 견사집과 우측에 세워 둔 목재 개썰매, 썰매 날·발자국 북방 픽토그램 명판을 갖춘 개썰매 역참 견사."
+  },
+  {
+    "id": "sn-f18-bld-nordic-log-cabin-a",
+    "name": "눈 덮인 북방 통나무 오두막 A",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "cabin",
+      "cottage",
+      "log-cabin",
+      "spruce",
+      "firewood",
+      "building"
+    ],
+    "description": "귀틀 맞춤한 두꺼운 북방 가문비 통나무 벽과 순백 설원 눈더미·고드름 지붕, 연기가 피어오르는 피오르 화강암 굴뚝, 처마 아래 촘촘히 쌓은 자작나무·가문비 장작더미와 따뜻한 불빛 창문을 갖춘 통나무 오두막."
+  },
+  {
+    "id": "sn-f18-bld-glacial-ice-igloo-dome",
+    "name": "빙하 얼음벽돌 이글루·탐험대 방풍실",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "igloo",
+      "glacier",
+      "ice-dome",
+      "expedition",
+      "shelter",
+      "building"
+    ],
+    "description": "맞물려 쌓은 아이스블루·순백 빙하 얼음벽돌 돔과 얼음 채광창, 황동 폭풍 등불과 물범 가죽 방풍막을 두른 남향 목재 아치 방풍 터널 입구, 눈더미에 꽂아 둔 나무 스키와 강철 피켈을 갖춘 빙하 탐험대 거처."
+  }
+]

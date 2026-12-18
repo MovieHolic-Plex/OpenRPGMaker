@@ -1,0 +1,4017 @@
+{
+  "packId": "world-obj-prehistoric-ph03",
+  "title": "선사 시대 PH03 — 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 선사 시대 RPG objects (화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴, 100 sprites)",
+  "description": "선사 시대 PH03 (화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "prehistoric",
+    "선사 시대",
+    "ph03",
+    "3/4",
+    "object-gen-v2",
+    "화산",
+    "지대",
+    "현무암",
+    "주상절리",
+    "타르",
+    "웅덩이",
+    "거대"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "ph-w03-bas-col",
+      "name": "육각 현무암 주상절리 기둥군",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "육각 현무암 주상절리 기둥군 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Clustered dark grey hexagonal basalt columns stepping up at staggered volcanic heights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "육각 현무암 주상절리 기둥군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-obs",
+      "name": "날카로운 흑요석 유리 암맥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "날카로운 흑요석 유리 암맥 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Jagged glossy blue-black volcanic obsidian blades jutting from dark basalt scree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "날카로운 흑요석 유리 암맥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-arc",
+      "name": "현무암 천연 용암 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "현무암 천연 용암 아치 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Dark weathered volcanic basalt bridge arch glowing faintly with warm embers underneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "현무암 천연 용암 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-bld",
+      "name": "구멍 송송 뚫린 거대 현무암",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구멍 송송 뚫린 거대 현무암 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Massive porous dark volcanic boulder dusted with pale grey volcanic ash.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "구멍 송송 뚫린 거대 현무암"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-spr",
+      "name": "뾰족한 화산 용암 첨탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "뾰족한 화산 용암 첨탑 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Tall twisted spindle of cooled black pahoehoe lava rising sharply from basalt rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "뾰족한 화산 용암 첨탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-stp",
+      "name": "계단식 주상절리 암반 턱",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "계단식 주상절리 암반 턱 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Broad terraced platform of flat-topped hexagonal basalt blocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "계단식 주상절리 암반 턱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-scr",
+      "name": "현무암·흑요석 자갈 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현무암·흑요석 자갈 무더기 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Angular talus heap of fractured basalt blocks and shiny obsidian shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "현무암·흑요석 자갈 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-pil",
+      "name": "기울어진 육각 현무암 석주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기울어진 육각 현무암 석주 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Leaning bundle of cracked hexagonal volcanic pillars flecked with yellow sulfur.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "기울어진 육각 현무암 석주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-crg",
+      "name": "용암 껍질 갈라진 암반 둔덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "용암 껍질 갈라진 암반 둔덕 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Domed crust of ropy cooled basalt showing warm orange heat deep inside fissures.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "용암 껍질 갈라진 암반 둔덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bas-pum",
+      "name": "가벼운 다공질 화산 부석 무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가벼운 다공질 화산 부석 무더기 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cluster of pale-grey pitted volcanic pumice rocks resting on dark ash.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "가벼운 다공질 화산 부석 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-vnt",
+      "name": "불타는 소형 용암 분기공",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불타는 소형 용암 분기공 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Craggy basalt cone crater brimming with molten orange-yellow magma.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "불타는 소형 용암 분기공"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-gey",
+      "name": "증기 뿜는 태고 간헐천 굴뚝",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "증기 뿜는 태고 간헐천 굴뚝 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Pale mineral-encrusted geyser cone erupting a bright plume of white-cyan steam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "증기 뿜는 태고 간헐천 굴뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-sul",
+      "name": "노란 유황 결정 화산 분출구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 유황 결정 화산 분출구 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Steaming rocky fissure ringed with bright yellow crystalline sulfur deposits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "노란 유황 결정 화산 분출구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-spa",
+      "name": "청록 열수 유황 온천 웅덩이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 열수 유황 온천 웅덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Steaming terraced mineral hot spring glowing vibrant cyan-teal with ochre rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "청록 열수 유황 온천 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-mud",
+      "name": "부글거리는 진흙 열수 구덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부글거리는 진흙 열수 구덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Grey volcanic mudpot bubbling with concentric rings and faint steam wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "부글거리는 진흙 열수 구덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-fis",
+      "name": "용암 흐르는 갈라진 균열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "용암 흐르는 갈라진 균열 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Jagged glowing magma crack splitting dark volcanic basalt ground.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "용암 흐르는 갈라진 균열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-lav-ter",
+      "name": "계단식 석회 화산 온천단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "계단식 석회 화산 온천단 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cream-and-ochre travertine sinter terraces holding shallow steaming teal pools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "계단식 석회 화산 온천단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-cnd",
+      "name": "식어가는 붉은 화산탄 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식어가는 붉은 화산탄 바위 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cracked teardrop volcanic bomb boulder still glowing red-orange in its seams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "식어가는 붉은 화산탄 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-chm",
+      "name": "유황 연기 피어오르는 돌굴뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유황 연기 피어오르는 돌굴뚝 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Tall hollow dark fumarole chimney venting yellowish volcanic haze.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "유황 연기 피어오르는 돌굴뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-lav-ash",
+      "name": "화산재 쌓인 검은 둔덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화산재 쌓인 검은 둔덕 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Wind-rippled drift of fine charcoal volcanic ash embedded with pale charred twigs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "화산재 쌓인 검은 둔덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-pit",
+      "name": "거대 부글거리는 검은 타르 늪",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 부글거리는 검은 타르 늪 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Wide glossy dark-ink tar pit bubbling with domed blisters and half-sunk logs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 부글거리는 검은 타르 늪"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-tsk",
+      "name": "타르 늪에 잠긴 매머드 엄니",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "타르 늪에 잠긴 매머드 엄니 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Dark tar pool with gleaming curved ivory tusks and skull crown jutting upward.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "타르 늪에 잠긴 매머드 엄니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-rib",
+      "name": "타르에 갇힌 공룡 갈비뼈대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "타르에 갇힌 공룡 갈비뼈대 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Sticky asphalt mire trapping curved pale dinosaur ribs and half-submerged vertebrae.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "타르에 갇힌 공룡 갈비뼈대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-sab",
+      "name": "타르 가장자리 검치호 해골",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "타르 가장자리 검치호 해골 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Tar-stained sabertooth skull with long curved fangs resting on black asphalt crust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "타르 가장자리 검치호 해골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-bbl",
+      "name": "거대 가스 방울 터지는 타르 구멍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 가스 방울 터지는 타르 구멍 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Small viscous tar seep swelling with a glossy dark-blue-black gas bubble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 가스 방울 터지는 타르 구멍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-oil",
+      "name": "무지개빛 원시 석유 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무지개빛 원시 석유 웅덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Shallow dark oil-seep puddle reflecting iridescent teal, purple, and amber rings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "무지개빛 원시 석유 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-tar-trp",
+      "name": "타르 굳은 고목 뼈대 잔해",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "타르 굳은 고목 뼈대 잔해 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Blackened tar-coated dead snag leaning awkwardly out of a hardened asphalt rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "타르 굳은 고목 뼈대 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-jaw",
+      "name": "타르 웅덩이 육식공룡 턱뼈",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "타르 웅덩이 육식공룡 턱뼈 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Serrated giant jawbone protruding at an angle from glossy dark tar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "타르 웅덩이 육식공룡 턱뼈"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-tar-stp",
+      "name": "타르 늪 건너는 뼈·돌 징검다리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "타르 늪 건너는 뼈·돌 징검다리 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Treacherous stepping path of sunken boulders and bleached femurs across tar.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "타르 늪 건너는 뼈·돌 징검다리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-tar-sep",
+      "name": "바위 틈 흘러내리는 천연 타르",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바위 틈 흘러내리는 천연 타르 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cracked cliff boulder weeping thick glossy dark asphalt streaks onto gravel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "바위 틈 흘러내리는 천연 타르"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-trx",
+      "name": "거대 티라노사우루스 두개골",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 티라노사우루스 두개골 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Massive weathered cream-ivory tyrannosaur skull with gaping serrated jaws half-buried in ochre dirt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 티라노사우루스 두개골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-tri",
+      "name": "거대 트리케라톱스 삼각뿔 해골",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 트리케라톱스 삼각뿔 해골 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Broad frilled ceratopsian skull with three sweeping ivory horns resting among ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 트리케라톱스 삼각뿔 해골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-rib",
+      "name": "거대 용각류 아치형 갈비뼈대",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 용각류 아치형 갈비뼈대 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Curving ribcage cage of massive bleached prehistoric ribs forming a dramatic natural tunnel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 용각류 아치형 갈비뼈대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-spn",
+      "name": "구불구불 이어진 거대 척추 화석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "구불구불 이어진 거대 척추 화석 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Articulated curving row of massive sun-bleached dinosaur vertebrae emerging from earth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "구불구불 이어진 거대 척추 화석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-stg",
+      "name": "스테고사우루스 등판 골판 화석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스테고사우루스 등판 골판 화석 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Row of diamond-shaped fossilized stegosaur dorsal plates and tail spikes embedded in stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "스테고사우루스 등판 골판 화석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-clw",
+      "name": "거대 수각류 발뼈·발톱 화석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 수각류 발뼈·발톱 화석 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Giant articulated three-toed fossilized raptor foot with sickle-shaped claw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 수각류 발뼈·발톱 화석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-fem",
+      "name": "거대 공룡 대퇴골 뼈대 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 공룡 대퇴골 뼈대 더미 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Crossed massive bleached prehistoric thigh bones resting beside ochre rocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 공룡 대퇴골 뼈대 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-tal",
+      "name": "채찍 꼬리뼈 화석 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "채찍 꼬리뼈 화석 열 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Long tapering curve of prehistoric tail vertebrae half-buried in sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "채찍 꼬리뼈 화석 열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-fos-egg",
+      "name": "화석화된 석회 공룡알 클러치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화석화된 석회 공룡알 클러치 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Stone-embedded cluster of mineralized fossil dinosaur eggs cracked in cross-section.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "화석화된 석회 공룡알 클러치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-fos-pil",
+      "name": "공룡 유골 무덤 뼈 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공룡 유골 무덤 뼈 무더기 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Jumbled graveyard heap of sun-bleached prehistoric skulls, ribs, and limb bones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "공룡 유골 무덤 뼈 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-mam",
+      "name": "거대 매머드 두개골과 쌍엄니",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 매머드 두개골과 쌍엄니 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Towering bleached woolly mammoth skull with two grand sweeping spiral ivory tusks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 매머드 두개골과 쌍엄니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-tsk",
+      "name": "땅에 꽂힌 거대 매머드 상아쌍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "땅에 꽂힌 거대 매머드 상아쌍 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Matched pair of massive weathered ivory tusks arching skyward from mossy rocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "땅에 꽂힌 거대 매머드 상아쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-elk",
+      "name": "거대 큰뿔사슴 해골과 뿔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 큰뿔사슴 해골과 뿔 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Bleached prehistoric megaloceros skull crowned with wide palmate antlers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 큰뿔사슴 해골과 뿔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-ptr",
+      "name": "날개 펼친 익룡 골격 화석",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 펼친 익룡 골격 화석 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Delicate fossilized pterosaur skeleton with long crested beak and splayed wing bones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "날개 펼친 익룡 골격 화석"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-bon-pls",
+      "name": "긴 목 수장룡 해안 유골",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "긴 목 수장룡 해안 유골 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Sinuous fossilized plesiosaur neck, flippers, and ribcage stranded on stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "긴 목 수장룡 해안 유골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-shk",
+      "name": "거대 메갈로돈 턱뼈 아치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 메갈로돈 턱뼈 아치 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Enormous semicircular prehistoric shark jaw lined with rows of triangular serrated teeth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 메갈로돈 턱뼈 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-slh",
+      "name": "거대 땅늘보 골격 바위덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 땅늘보 골격 바위덤불 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Heavy fossilized giant ground-sloth pelvis and long curved claw bones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 땅늘보 골격 바위덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-arm",
+      "name": "글립토돈 거대 갑주 화석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "글립토돈 거대 갑주 화석 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Domed tessellated fossil carapace of a giant prehistoric armadillo half-buried in clay.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "글립토돈 거대 갑주 화석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-tur",
+      "name": "거대 아르켈론 바다거북 등껍질",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 아르켈론 바다거북 등껍질 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Oversized ribbed prehistoric sea-turtle shell resting on gravel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 아르켈론 바다거북 등껍질"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-bon-hrd",
+      "name": "초식짐승 뿔·두개골 산포",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "초식짐승 뿔·두개골 산포 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Group of smaller weathered ancient bison and rhino skulls in dry grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "초식짐승 뿔·두개골 산포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-amm",
+      "name": "거대 나선 암모나이트 석판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 나선 암모나이트 석판 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Standing mossy limestone slab displaying a huge ribbed spiral ammonite fossil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 나선 암모나이트 석판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-trl",
+      "name": "대형 삼엽충 군집 화석 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 삼엽충 군집 화석 바위 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Flat dark shale slab studded with three finely ridged prehistoric trilobites.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "대형 삼엽충 군집 화석 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-fsh",
+      "name": "고대 경골어류 화석 석판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 경골어류 화석 석판 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Split pale sedimentary slab preserving a complete ribbed prehistoric fish skeleton.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "고대 경골어류 화석 석판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-frn",
+      "name": "고대 양치식물 잎맥 화석석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 양치식물 잎맥 화석석 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Dark slate stone imprinted with delicate pale prehistoric fern frond impressions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "고대 양치식물 잎맥 화석석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-ich",
+      "name": "거대 어룡 전신 화석 암반",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 어룡 전신 화석 암반 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Broad limestone outcrop exposing a long-snouted ichthyosaur fossil in relief.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 어룡 전신 화석 암반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-crn",
+      "name": "바다나리 군락 석회암 벽판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바다나리 군락 석회암 벽판 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Vertical pale fossil slab carved with feathery prehistoric crinoid stems.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "바다나리 군락 석회암 벽판"
+      ],
+      "block": []
+    },
+    {
+      "id": "ph-w03-slb-drg",
+      "name": "거대 고대 잠자리 화석 석판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 고대 잠자리 화석 석판 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Fine-grained limestone plate preserving giant veined dragonfly wings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 고대 잠자리 화석 석판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-str",
+      "name": "고대 스트로마톨라이트 돔군",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 스트로마톨라이트 돔군 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cluster of banded domed primordial microbial reef mounds near shallow water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "고대 스트로마톨라이트 돔군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-shl",
+      "name": "거대 오르토세라스 직각조개 화석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 오르토세라스 직각조개 화석 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Long tapering chambered prehistoric nautiloid shell embedded in grey stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 오르토세라스 직각조개 화석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-slb-fpt",
+      "name": "화석화된 삼지 공룡 발자국 암판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화석화된 삼지 공룡 발자국 암판 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Hardened sandstone slab bearing twin sunken fossil dinosaur tracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "화석화된 삼지 공룡 발자국 암판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-cav-stm",
+      "name": "거대 석회암 동굴 석순군",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 석회암 동굴 석순군 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cluster of ridged cream-and-stone limestone stalagmites dripping pale mineral sheen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 석회암 동굴 석순군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-pil",
+      "name": "천장 이어진 거대 동굴 석주",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "천장 이어진 거대 동굴 석주 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Massive fluted cavern limestone column formed by fused stalactite and stalagmite.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "천장 이어진 거대 동굴 석주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-flw",
+      "name": "커튼형 동굴 유석 폭포 벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "커튼형 동굴 유석 폭포 벽 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Rippled amber-and-cream drapery of wet cave flowstone formations.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "커튼형 동굴 유석 폭포 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-pol",
+      "name": "동굴 석회화 단구 물웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 석회화 단구 물웅덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Shallow scalloped rimstone cave pool holding crystal-clear cyan subterranean water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "동굴 석회화 단구 물웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-qtz",
+      "name": "동굴 발광 청록 수정 군락",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "동굴 발광 청록 수정 군락 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Prismatic cluster of glowing cyan-teal cave crystals erupting from dark rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "동굴 발광 청록 수정 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-amb",
+      "name": "동굴 황금 방해석 결정군",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 황금 방해석 결정군 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Chunky translucent golden-orange calcite crystals studded on grey limestone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "동굴 황금 방해석 결정군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-bat",
+      "name": "동굴 박쥐 구아노·뼈 둔덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 박쥐 구아노·뼈 둔덕 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Dark cave-floor mound of guano dotted with pale tiny bones and glowing cave fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "동굴 박쥐 구아노·뼈 둔덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-msh",
+      "name": "동굴 발광 푸른 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 발광 푸른 버섯 군락 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Delicate pale-blue luminescent cavern mushrooms sprouting around wet stalagmites.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "동굴 발광 푸른 버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-brn",
+      "name": "동굴곰 발톱 자국 바위벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "동굴곰 발톱 자국 바위벽 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Tall cave boulder scarred with deep parallel prehistoric cave-bear claw marks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "동굴곰 발톱 자국 바위벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cav-pit",
+      "name": "어두운 석회 동굴 수직 싱크홀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어두운 석회 동굴 수직 싱크홀 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Ragged limestone sinkhole opening ringed by stalagmite nubs and hanging roots.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "어두운 석회 동굴 수직 싱크홀"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-ore-amb",
+      "name": "거대 황금 호박 원석 노두",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 황금 호박 원석 노두 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Mossy ancient cliff boulder inlaid with huge glowing golden amber chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "거대 황금 호박 원석 노두"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-flt",
+      "name": "흑요석·부싯돌 채굴 암맥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흑요석·부싯돌 채굴 암맥 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Dark chert-and-obsidian seam chipped with prehistoric mining marks and loose nodules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "흑요석·부싯돌 채굴 암맥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-och",
+      "name": "붉은 적철광 안료 광맥 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 적철광 안료 광맥 바위 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Rust-crimson hematite ochre outcrop streaked with powdery red pigment.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "붉은 적철광 안료 광맥 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-cop",
+      "name": "원시 자연동 녹청 광석 덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원시 자연동 녹청 광석 덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Heavy weathered boulder veined with raw coppery-orange metal and teal verdigris.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "원시 자연동 녹청 광석 덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-jad",
+      "name": "태고 비취 옥석 원석 노두",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태고 비취 옥석 원석 노두 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Smooth stream-washed boulder revealing lustrous deep-emerald prehistoric jade core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "태고 비취 옥석 원석 노두"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-qtz",
+      "name": "우유빛 석영 암맥 돌무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "우유빛 석영 암맥 돌무더기 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Angular milky-white quartz veins cutting sharply across dark slate rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "우유빛 석영 암맥 돌무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-slt",
+      "name": "붉은 암염 결정 절벽 덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 암염 결정 절벽 덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Crystalline pinkish-white rock-salt outcrop licked smooth by prehistoric herds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "붉은 암염 결정 절벽 덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-pyt",
+      "name": "황철석 부싯돌 불씨 광맥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황철석 부싯돌 불씨 광맥 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cubic brassy-gold iron pyrite crystals clustered inside dark volcanic basalt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "황철석 부싯돌 불씨 광맥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-geo",
+      "name": "쪼개진 거대 수정 정동 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쪼개진 거대 수정 정동 바위 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Cracked spherical basalt geode exposing a dazzling hollow of cyan-purple crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "쪼개진 거대 수정 정동 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-ore-pet",
+      "name": "보석화된 태고 규화목 원목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보석화된 태고 규화목 원목 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Fallen prehistoric tree trunk completely petrified into banded ochre, red, and stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "보석화된 태고 규화목 원목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-hod",
+      "name": "적토 협곡 버섯모양 기암",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "적토 협곡 버섯모양 기암 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Wind-carved red-ochre canyon hoodoo pillar topped by a wide flat sandstone caprock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "적토 협곡 버섯모양 기암"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-arc",
+      "name": "붉은 사암 천연 협곡 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 사암 천연 협곡 아치 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Striated terracotta-ochre natural sandstone arch bridging red gravel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "붉은 사암 천연 협곡 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-mes",
+      "name": "층리 무늬 붉은 암반 단구",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "층리 무늬 붉은 암반 단구 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Stepped horizontal strata of sun-baked crimson and ochre canyon sandstone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "층리 무늬 붉은 암반 단구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-shb",
+      "name": "건조 협곡 가시 관목 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "건조 협곡 가시 관목 덤불 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Gnarled olive-sage desert scrub bush with dry ochre twigs and tiny thorns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "건조 협곡 가시 관목 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-agv",
+      "name": "태고 건조 소철·용설란 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태고 건조 소철·용설란 군락 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Spiky rosette of blue-green leathery prehistoric desert succulent blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "태고 건조 소철·용설란 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-trp",
+      "name": "바람에 깎인 고사목 그루터기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바람에 깎인 고사목 그루터기 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Twisted sun-bleached driftwood snag perched among red canyon pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "바람에 깎인 고사목 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-cairn",
+      "name": "적토 돌무더기 길잡이 탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "적토 돌무더기 길잡이 탑 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Stacked flat red sandstone slabs forming an ancient desert trail cairn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "적토 돌무더기 길잡이 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-crk",
+      "name": "말라붙은 진흙 거북등 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말라붙은 진흙 거북등 바닥 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Sun-baked polygonal cracked ochre mudflat crust.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "말라붙은 진흙 거북등 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-cyn-skl",
+      "name": "협곡 모래 반묻힌 짐승 해골",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "협곡 모래 반묻힌 짐승 해골 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Sun-bleached horned skull resting beside dry canyon grass and red gravel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "협곡 모래 반묻힌 짐승 해골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-cyn-oas",
+      "name": "협곡 틈 작은 야자 웅덩이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "협곡 틈 작은 야자 웅덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Tiny shaded canyon water seep ringed by bright emerald sedge and red boulders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "협곡 틈 작은 야자 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w03-dec-lav",
+      "name": "작은 끓는 용암 웅덩이 데칼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "작은 끓는 용암 웅덩이 데칼 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Glowing molten orange-yellow lava puddle crusted around dark basalt edges.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "작은 끓는 용암 웅덩이 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-ash",
+      "name": "화산재 바람결 퇴적 패치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화산재 바람결 퇴적 패치 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Soft charcoal volcanic ash drift scattered with pale pumice pebbles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "화산재 바람결 퇴적 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-sul",
+      "name": "유황 가루 물든 화산 지면",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유황 가루 물든 화산 지면 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Bright yellow sulfur-stained stone patch around tiny steaming pinhole cracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "유황 가루 물든 화산 지면"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-tar",
+      "name": "작은 검은 타르 얼룩 웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "작은 검은 타르 얼룩 웅덩이 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Glossy black tar splatter pooled over cracked stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "작은 검은 타르 얼룩 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-bon",
+      "name": "부서진 선사 뼈 조각 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 선사 뼈 조각 산포 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Flat scatter of bleached rib fragments, teeth, and vertebrae on dirt.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "부서진 선사 뼈 조각 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-obs",
+      "name": "흑요석 파편 흩어진 지면",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "흑요석 파편 흩어진 지면 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Glinting black obsidian chips and flint flakes scattered over basalt.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "흑요석 파편 흩어진 지면"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-crk",
+      "name": "검은 현무암 균열 무늬",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 현무암 균열 무늬 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Radiating fractures across dark volcanic rock surface.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "검은 현무암 균열 무늬"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-shl",
+      "name": "고대 조개껍질 화석 자갈판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 조개껍질 화석 자갈판 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Flat gravel scatter embedded with tiny spiral fossil shells.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "고대 조개껍질 화석 자갈판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-emb",
+      "name": "식어가는 붉은 숯불 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식어가는 붉은 숯불 자국 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Smoldering orange-red ash embers glowing gently on dark earth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "식어가는 붉은 숯불 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w03-dec-och",
+      "name": "적토 발자국·벽화 안료 얼룩",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "적토 발자국·벽화 안료 얼룩 (선사 시대 · 화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴) — Powdery red-ochre and white-chalk pigment spills beside flat stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph03_volcanic_fossil_tar",
+        "화산",
+        "지대",
+        "현무암",
+        "주상절리",
+        "타르",
+        "웅덩이",
+        "거대",
+        "화석",
+        "동굴",
+        "적토 발자국·벽화 안료 얼룩"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

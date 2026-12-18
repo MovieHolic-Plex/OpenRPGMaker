@@ -1,0 +1,871 @@
+{
+  "code": "PI01",
+  "slug": "pi01_port_royale_tavern_dock",
+  "nameKo": "해적 군도 자유항구·부두·주점·선장실·조선소·대장간",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "batches": {
+    "pi01_b01": {
+      "title": "부두 계류장 닻·권양기·화물크레인·보급통·선착장 (10)",
+      "items": [
+        {
+          "id": "pi-w01-dck-crn",
+          "nameKo": "목재 도르래 항구 화물 기중기 크레인",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Timber harbour cargo crane gantry with iron pulley block, coiled hemp rope, and suspended rum crate."
+        },
+        {
+          "id": "pi-w01-dck-anc",
+          "nameKo": "녹슨 주철 대형 범선 닻과 쇠사슬",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy forged iron galleon anchor with oak stock resting atop coiled rusty anchor chain on timber dock."
+        },
+        {
+          "id": "pi-w01-dck-cap",
+          "nameKo": "선원들이 돌리는 목재 항구 캡스턴 권양기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy vertical oak maritime capstan winch wound with thick braided mooring hawser and removable bars."
+        },
+        {
+          "id": "pi-w01-dck-bol",
+          "nameKo": "굵은 밧줄 감긴 주철·통나무 계류 말뚝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Twin tar-weathered wooden harbor mooring bollards looped with figure-eight coiled ship rope."
+        },
+        {
+          "id": "pi-w01-dck-crt",
+          "nameKo": "향신료·럼주·면포 적재된 항구 화물 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked pirate port cargo cluster of stenciled oak crates, bound spice sacks, and hooped rum barrels."
+        },
+        {
+          "id": "pi-w01-dck-lnt",
+          "nameKo": "부두 끝 기둥 위 황동 폭풍 등불등대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weathered timber pier lamppost with iron bracket suspending a glowing warm brass storm lantern."
+        },
+        {
+          "id": "pi-w01-dck-skf",
+          "nameKo": "노와 밧줄 실린 목재 2인용 소형 보트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clinker-built wooden harbor rowboat skiff moored with wooden oars, bailer bucket, and coiled line."
+        },
+        {
+          "id": "pi-w01-dck-scl",
+          "nameKo": "부두 밀수품 계량용 대형 황동 천칭 저울",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy wooden wharf cargo tripod supporting a dangling brass beam scale weighing bullion sacks."
+        },
+        {
+          "id": "pi-w01-dck-bel",
+          "nameKo": "청동 항구 안개 경보 종루 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Barnacle-flecked timber harbor bell post holding a gleaming brass fog bell with knotted pull-rope."
+        },
+        {
+          "id": "pi-w01-dck-net",
+          "nameKo": "부두 바닥에 널린 해초 얽힌 어망·밧줄",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat sun-dried knotted fishing net with cork floats and rope coils spread over dock planks.",
+          "decal": true
+        }
+      ]
+    },
+    "pi01_b02": {
+      "title": "해적 선술집 바카운터·럼통·술탁자·다트보드·주점간판 (10)",
+      "items": [
+        {
+          "id": "pi-w01-tav-bar",
+          "nameKo": "참나무 럼주통 선반 갖춘 해적 선술집 바",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scuffed dark-oak pirate tavern bar counter lined with pewter tankards, rum bottles, and glowing tallow candle."
+        },
+        {
+          "id": "pi-w01-tav-keg",
+          "nameKo": "황동 꼭지 달린 대형 숙성 럼주 배럴 3열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber rack cradling three iron-hooped rum hogshead casks with brass spigots and drip mugs."
+        },
+        {
+          "id": "pi-w01-tav-tbl",
+          "nameKo": "단검 꽂힌 해적 주점 4인용 참나무 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gouged oak tavern table cluttered with foaming ale mugs, dice cup, spilled gold coins, and a stuck dagger."
+        },
+        {
+          "id": "pi-w01-tav-bnc",
+          "nameKo": "거친 목재 해적 주점 장의자 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sturdy scarred dark-oak pirate tavern dining bench on pegged trestle legs."
+        },
+        {
+          "id": "pi-w01-tav-chd",
+          "nameKo": "수레바퀴 개조 촛불 해적 주점 샹들리에",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iron-chained wooden wagon-wheel tavern chandelier ringed with glowing beeswax candles.",
+          "hang": true
+        },
+        {
+          "id": "pi-w01-tav-drt",
+          "nameKo": "단검·화살 박힌 벽걸이 주점 다트 과녁판",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wall-mounted circular cork tavern dartboard pierced with feathered darts and a throwing knife.",
+          "hang": true
+        },
+        {
+          "id": "pi-w01-tav-sgn",
+          "nameKo": "해골·럼병 그려진 쇠사슬 주점 돌출 간판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wrought-iron hanging tavern signboard painted with crossed cutlasses and a golden rum mug.",
+          "hang": true
+        },
+        {
+          "id": "pi-w01-tav-pno",
+          "nameKo": "선술집 한켠 낡은 해적 업라이트 피아노",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered mahogany tavern saloon upright piano with yellowed ivory keys, brass sconces, and rum glass."
+        },
+        {
+          "id": "pi-w01-tav-fpl",
+          "nameKo": "통돼지 굽는 붉은 벽돌 선술집 화덕 난로",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Smoky brick-and-stone pirate inn hearth crackling with amber embers and hanging iron stew kettle."
+        },
+        {
+          "id": "pi-w01-tav-spl",
+          "nameKo": "주점 바닥 쏟아진 럼주·깨진 병·동전 얼룩",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat spilled amber rum puddle scattered with green glass shards and gleaming doubloons on floorboards.",
+          "decal": true
+        }
+      ]
+    },
+    "pi01_b03": {
+      "title": "해적 선장실 해도탁자·지구본·타륜·보물궤짝·선장침대 (10)",
+      "items": [
+        {
+          "id": "pi-w01-cap-map",
+          "nameKo": "나침반·해도 펼쳐진 선장실 대형 항해탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate mahogany captain chart table spread with parchment sea map, brass dividers, spyglass, and wax seal."
+        },
+        {
+          "id": "pi-w01-cap-glb",
+          "nameKo": "황동 자오선 받침 고전 대형 항해 지구본",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Antique ivory-and-teal terrestrial globe cradled in a carved walnut floor stand with brass meridian ring."
+        },
+        {
+          "id": "pi-w01-cap-bed",
+          "nameKo": "붉은 커튼 드리운 선장실 천개 4주 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Carved teak captain cabin four-poster bunk draped in crimson curtains with brass corner posts."
+        },
+        {
+          "id": "pi-w01-cap-dsk",
+          "nameKo": "깃펜·항해일지 놓인 선장 마호가니 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished captain writing desk topped with leather ship logbook, feather quill, inkwell, and flintlock pistol."
+        },
+        {
+          "id": "pi-w01-cap-chs",
+          "nameKo": "황금 동전·루비 넘치는 철띠 선장 보물상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open iron-banded mahogany pirate treasure chest overflowing with gold doubloons, ruby necklace, and chalice."
+        },
+        {
+          "id": "pi-w01-cap-whl",
+          "nameKo": "황동 허브 장식 대형 범선 목재 조타륜",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished teak and brass ship steering wheel mounted on carved helm pedestal."
+        },
+        {
+          "id": "pi-w01-cap-cab",
+          "nameKo": "약탈 은식기·도자기 전시 선장 유리 장식장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Leaded-glass captain curiosities cabinet displaying gilded goblets, coral branch, and ship-in-a-bottle."
+        },
+        {
+          "id": "pi-w01-cap-prt",
+          "nameKo": "횃대 위 붉은 깃털 해적 앵무새 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved wooden T-perch stand with a vivid crimson-and-gold macaw parrot and brass feed cup."
+        },
+        {
+          "id": "pi-w01-cap-chr",
+          "nameKo": "붉은 가죽 징 박힌 선장용 하이백 안락의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deep crimson leather captain armchair studded with brass tacks and carved wooden armrests."
+        },
+        {
+          "id": "pi-w01-cap-rug",
+          "nameKo": "나침반 방위표 직조 선장실 고급 카펫",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat woven burgundy-and-gold captain cabin floor carpet embroidered with an eight-point compass rose.",
+          "decal": true
+        }
+      ]
+    },
+    "pi01_b04": {
+      "title": "조선소·범선 수리장 돛·목재·역청가마·톱질대 (10)",
+      "items": [
+        {
+          "id": "pi-w01-shy-hul",
+          "nameKo": "건조 중인 목재 소형 보트 늑골 선체 틀",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Half-planked wooden boat hull rib frame resting on heavy timber keel blocks in shipyard."
+        },
+        {
+          "id": "pi-w01-shy-saw",
+          "nameKo": "긴 판자 올려진 조선소 목재 톱질 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber carpenter sawhorses supporting fresh oak ship planking, two-man crosscut saw, and wood shavings."
+        },
+        {
+          "id": "pi-w01-shy-tar",
+          "nameKo": "검은 방수 역청 끓이는 철제 가마솥 화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Squat iron shipwright pitch cauldron simmering hot glossy tar over glowing brick firebox with daubing mop."
+        },
+        {
+          "id": "pi-w01-shy-sal",
+          "nameKo": "재봉 중인 대형 캔버스 돛 천 더미 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide sailmaker workbench draped with cream stitched canvas sailcloth, brass grommets, and twine."
+        },
+        {
+          "id": "pi-w01-shy-lum",
+          "nameKo": "건조 중인 선박용 참나무 각재·마스트 더미",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked rack of long seasoned oak ship timbers and tapered pine spar masts bound with rope."
+        },
+        {
+          "id": "pi-w01-shy-bch",
+          "nameKo": "대패·끌·망치 정렬된 조선 목수 공구대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy timber shipwright workbench lined with wood planes, caulking mallets, chisels, and oak pegs."
+        },
+        {
+          "id": "pi-w01-shy-fig",
+          "nameKo": "조각 중인 인어·해룡 목재 선수상 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Partially gilded carved wooden mermaid galleon figurehead propped upright on a shipyard cradle."
+        },
+        {
+          "id": "pi-w01-shy-rop",
+          "nameKo": "거대 선박용 밧줄 감겨진 대형 목재 실패",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Oversized wooden cable reel drum wound thick with golden manila ship rigging hawser."
+        },
+        {
+          "id": "pi-w01-shy-lad",
+          "nameKo": "선체 도장용 페인트통 걸린 조선 사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall paint-flecked wooden shipyard scaling ladder with a tin of crimson hull paint hooked to a rung."
+        },
+        {
+          "id": "pi-w01-shy-shv",
+          "nameKo": "조선소 바닥에 수북이 흩어진 대팻밥 톱밥",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat golden-tan scatter of curled wood shavings and sawdust across shipyard ground.",
+          "decal": true
+        }
+      ]
+    },
+    "pi01_b05": {
+      "title": "항구 대장간·화약고 대포·포탄·화승총·커틀러스 (10)",
+      "items": [
+        {
+          "id": "pi-w01-arm-can",
+          "nameKo": "목재 포가 위 청동 12파운드 함선 대포",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy gleaming bronze naval cannon mounted on stepped oak wheeled gun carriage with breeching rope."
+        },
+        {
+          "id": "pi-w01-arm-blt",
+          "nameKo": "피라미드형 주철 대포 포탄 적재 틀",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Square oak shot-garland frame stacked with a tidy pyramid of dark cast-iron cannonballs."
+        },
+        {
+          "id": "pi-w01-arm-pwd",
+          "nameKo": "붉은 경고띠 화약통·도화선 보관 선반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden powder-magazine rack holding crimson-banded black-powder kegs and coiled slow-match fuse."
+        },
+        {
+          "id": "pi-w01-arm-swd",
+          "nameKo": "커틀러스·사브르 6자루 해적 무기 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Oak ship-armory weapon rack bristling with curved steel cutlasses, boarding pikes, and brass hilts."
+        },
+        {
+          "id": "pi-w01-arm-gun",
+          "nameKo": "플린트락 머스킷·권총 진열 벽면 총기장",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished dark-wood armory rack displaying long flintlock muskets, blunderbusses, and brass-butt pistols."
+        },
+        {
+          "id": "pi-w01-arm-frg",
+          "nameKo": "붉은 숯불 타오르는 항구 대장간 화로",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stone-and-brick coastal smithy forge glowing hot orange coals with leather bellows and tongs."
+        },
+        {
+          "id": "pi-w01-arm-anv",
+          "nameKo": "참나무 통나무 받침 위 묵직한 대장장이 모루",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy horned iron blacksmith anvil bolted to a banded oak stump beside quenching water tub."
+        },
+        {
+          "id": "pi-w01-arm-mor",
+          "nameKo": "짧고 굵은 황동 해안 요새 박격포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Squat angled brass siege mortar mounted on heavy bolted timber fortress bed."
+        },
+        {
+          "id": "pi-w01-arm-trp",
+          "nameKo": "철제 갈고리·사슬 묶음 해적 승선 장비함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open ironbound deck chest packed with four-prong grappling hooks, chains, and boarding axes."
+        },
+        {
+          "id": "pi-w01-arm-trgt",
+          "nameKo": "화승총 사격 연습용 짚단·해골 과녁판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wooden-framed straw pistol target riddled with scorched shot holes on tripod legs."
+        }
+      ]
+    },
+    "pi01_b06": {
+      "title": "밀수품 시장·암시장 향신료·비단·보석·지도상인 가판 (10)",
+      "items": [
+        {
+          "id": "pi-w01-mkt-spc",
+          "nameKo": "줄무늬 천막 아래 이국 향신료·커피 가판대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tattered crimson-and-cream striped awning stall displaying brimming baskets of saffron, cinnamon, and cloves."
+        },
+        {
+          "id": "pi-w01-mkt-jwl",
+          "nameKo": "금괴·진주·에메랄드 거래 밀수 보석상 가판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet-draped black-market merchant booth glittering with pearl strands, gold ingots, and jeweler loupe."
+        },
+        {
+          "id": "pi-w01-mkt-slk",
+          "nameKo": "비단 두루마리·양탄자 쌓인 동방 교역 가판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber bazaar stall stacked with rolled teal, crimson, and gold silk bolts and porcelain vases."
+        },
+        {
+          "id": "pi-w01-mkt-fsh",
+          "nameKo": "얼음 위 참치·바닷가재 진열 항구 어시장대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slanted wet timber fishmonger table overflowing with silver tuna, red lobsters, and baskets of oysters."
+        },
+        {
+          "id": "pi-w01-mkt-frt",
+          "nameKo": "파인애플·코코넛·바나나 열대과일 가판대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thatched bamboo fruit stand heaped with golden pineapples, green coconuts, mangoes, and banana bunches."
+        },
+        {
+          "id": "pi-w01-mkt-map",
+          "nameKo": "고해도·나침반·망원경 파는 항해 도구상대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wood-and-canvas navigator stall displaying rolled charts, brass sextants, hourglasses, and telescopes."
+        },
+        {
+          "id": "pi-w01-mkt-rum",
+          "nameKo": "코코넛·사탕수수 럼주 시음 거리 술수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wheeled wooden port drink cart topped with rum jugs, lime basket, and wooden mugs."
+        },
+        {
+          "id": "pi-w01-mkt-pot",
+          "nameKo": "산호·진주조개·향수병 진열 해변 공예가판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Driftwood port table showcasing pink coral branches, giant clam shells, and colored glass perfume flasks."
+        },
+        {
+          "id": "pi-w01-mkt-cge",
+          "nameKo": "이국 원숭이·앵무새 넣은 황동 새장 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall ornate domed brass tropical birdcage on tripod stand housing a bright green-and-gold parrot."
+        },
+        {
+          "id": "pi-w01-mkt-tnt",
+          "nameKo": "찢어진 돛 천 재활용한 해적 시장 차양 천막",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Patched cream-canvas ship-sail shade canopy stretched over four lashed driftwood market poles."
+        }
+      ]
+    },
+    "pi01_b07": {
+      "title": "해적선 갑판 기물 돛대·사다리·타륜대·해치·구명정 (10)",
+      "items": [
+        {
+          "id": "pi-w01-shd-mst",
+          "nameKo": "밧줄·도르래 감긴 굵은 범선 중앙 돛대 기둥",
+          "w": 2,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Massive iron-banded pine mainmast base lashed with belaying pins, coiled halyards, and rope shrouds."
+        },
+        {
+          "id": "pi-w01-shd-htc",
+          "nameKo": "격자 목재 화물창 갑판 해치 출입구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Raised timber ship deck cargo hatch fitted with wooden ventilation grating and iron ring lift."
+        },
+        {
+          "id": "pi-w01-shd-bin",
+          "nameKo": "황동 나침반 내장 범선 선미 비나클 기둥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished mahogany and brass ship binnacle housing illuminated magnetic compass and twin compensating spheres."
+        },
+        {
+          "id": "pi-w01-shd-hmk",
+          "nameKo": "선실 기둥 사이 매단 선원용 캔버스 해먹",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slung cream-canvas sailor hammock tied with clew ropes between two dark ship bulkhead posts."
+        },
+        {
+          "id": "pi-w01-shd-gal",
+          "nameKo": "철제 연통 달린 함선 조리실 주철 스토브",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact cast-iron ship galley stove bolted to deck with simmering brass stew pot and stovepipe."
+        },
+        {
+          "id": "pi-w01-shd-lnt",
+          "nameKo": "선미 장식 대형 황금·유리 범선 선미등",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ornate hexagonal gilded-brass galleon stern lantern glowing warm amber light atop carved mount."
+        },
+        {
+          "id": "pi-w01-shd-bel",
+          "nameKo": "갑판 황동 시계종·모래시계 당직 기둥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved deck belfry post holding a gleaming brass ship bell and twin-globe watch hourglass."
+        },
+        {
+          "id": "pi-w01-shd-flg",
+          "nameKo": "해골 교차검 펄럭이는 해적 깃발 게양대",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Weathered spar flagpole flying a tattered charcoal Jolly Roger skull-and-cutlass pirate flag."
+        },
+        {
+          "id": "pi-w01-shd-crw",
+          "nameKo": "돛대 상단 망원경 놓인 목재 까마귀둥지 망루",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Circular timber ship crow's-nest lookout basket banded in iron with lashed brass spyglass."
+        },
+        {
+          "id": "pi-w01-shd-cln",
+          "nameKo": "갑판 바닥에 동그랗게 정리된 굵은 선박 밧줄",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat neatly Flemish-coiled golden hemp nautical rope spiral resting flat on wooden ship deck.",
+          "decal": true
+        }
+      ]
+    },
+    "pi01_b08": {
+      "title": "총독 관저·해군 요새 집무실·기치·감옥·현상수배판 (10)",
+      "items": [
+        {
+          "id": "pi-w01-gov-dsk",
+          "nameKo": "금장 테두리 총독부 대형 집무 책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Regal walnut colonial governor desk with emerald leather inlay, wax-sealed charters, and brass candelabrum."
+        },
+        {
+          "id": "pi-w01-gov-bnt",
+          "nameKo": "해적 수배 전단 빼곡한 항구 현상수배 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Roofed timber port noticeboard pinned thick with curling pirate WANTED bounty posters and reward tags."
+        },
+        {
+          "id": "pi-w01-gov-cge",
+          "nameKo": "쇠창살·자물쇠 매달린 해적 교수형 철제 감옥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Grim suspended wrought-iron gibbet cage hanging from a timber beam frame with rusted padlock."
+        },
+        {
+          "id": "pi-w01-gov-stk",
+          "nameKo": "광장 처벌용 2인 목재 족쇄·칼 형틀",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered oak colonial harbor pillory stocks with hinged iron clasp and carved neck-and-wrist holes."
+        },
+        {
+          "id": "pi-w01-gov-flg",
+          "nameKo": "황금 문장 나부끼는 해군 총독부 깃대",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall white-painted naval fortress flagpole flying a royal-blue and gold maritime ensign banner."
+        },
+        {
+          "id": "pi-w01-gov-cel",
+          "nameKo": "철격자 문·짚더미 놓인 요새 감옥 쇠창살",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Heavy riveted iron colonial fortress prison cell bars with barred archway door and hanging keys."
+        },
+        {
+          "id": "pi-w01-gov-saf",
+          "nameKo": "해군 금화 수송용 리벳 강철 금고 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy dark-iron naval payroll strongbox studded with brass rivets and triple keyholes."
+        },
+        {
+          "id": "pi-w01-gov-clk",
+          "nameKo": "총독부 응접실 대형 마호가니 괘종시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall ornate colonial mahogany grandfather clock with brass pendulum visible behind glass."
+        },
+        {
+          "id": "pi-w01-gov-arm",
+          "nameKo": "황동 흉갑·삼각모 거치된 해군 장교 갑주대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden uniform stand displaying a navy-and-gold colonial officer coat, tricorn hat, and dress rapier."
+        },
+        {
+          "id": "pi-w01-gov-crl",
+          "nameKo": "항구 바닥에 새겨진 총독부 청동 방위 나침반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat inlaid stone-and-bronze colonial plaza compass medallion set flush in cobblestones.",
+          "decal": true
+        }
+      ]
+    },
+    "pi01_b09": {
+      "title": "해변 조선공·어부 오두막 가구·그물건조대·소금통 (10)",
+      "items": [
+        {
+          "id": "pi-w01-fsh-rck",
+          "nameKo": "말린 생선 주렁주렁 걸린 해변 어부 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Driftwood A-frame fish-drying rack hung with rows of salted split cod and silver mackerel."
+        },
+        {
+          "id": "pi-w01-fsh-trp",
+          "nameKo": "대나무·그물로 짠 바닷가재 통발 3개 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of woven wooden-slat lobster pots tangled with damp kelp and cork marker buoys."
+        },
+        {
+          "id": "pi-w01-fsh-tub",
+          "nameKo": "활어·게 가득 담긴 나무 소금물 수조통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide iron-hooped oak seawater tub brimming with live crabs, clams, and splashing water."
+        },
+        {
+          "id": "pi-w01-fsh-smk",
+          "nameKo": "연기 피어오르는 목재 해산물 훈제 오두막통",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall timber seaside fish smokehouse cabinet venting pale wisps from its iron chimney flue."
+        },
+        {
+          "id": "pi-w01-fsh-buo",
+          "nameKo": "붉고 흰 페인트 칠한 나무·유리 어망 부표 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pile of weathered red-and-white striped wooden harbor buoys and netted green glass fishing floats."
+        },
+        {
+          "id": "pi-w01-fsh-oar",
+          "nameKo": "노·작살·낚싯대 세워둔 해변 목재 장비대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Leaning timber dockside rack holding wooden rowboat oars, iron harpoons, and bamboo fishing rods."
+        },
+        {
+          "id": "pi-w01-fsh-slt",
+          "nameKo": "천일염 소복이 쌓인 목재 염전 소금 수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered wooden coastal handcart heaped high with sparkling white sea-salt crystals and scoop."
+        },
+        {
+          "id": "pi-w01-fsh-shl",
+          "nameKo": "진주 캐낸 거대 조개껍데기·바구니 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Woven reed coastal baskets overflowing with iridescent mother-of-pearl oyster shells."
+        },
+        {
+          "id": "pi-w01-fsh-bnc",
+          "nameKo": "유목 통나무로 짠 소박한 해변 오두막 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sun-bleached driftwood coastal bench lashed together with hemp rope."
+        },
+        {
+          "id": "pi-w01-fsh-pdl",
+          "nameKo": "부두 바닥 물기 어린 해초·조개껍데기 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat damp driftwood-dock puddle scattered with green kelp strands and tiny white shells.",
+          "decal": true
+        }
+      ]
+    },
+    "pi01_b10": {
+      "title": "항구 야경 등불·배럴·표지판·해적 깃발·우물 (10)",
+      "items": [
+        {
+          "id": "pi-w01-prt-wel",
+          "nameKo": "산호석·도르래 지붕 갖춘 항구 식수 우물",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Circular pale-coralstone island harbor freshwater well topped with timber winch roof and hanging bucket."
+        },
+        {
+          "id": "pi-w01-prt-sgn",
+          "nameKo": "보물섬·주점·부두 가리키는 목재 방향 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Crooked driftwood harbor signpost nailed with three painted directional planks and a hanging skull charm."
+        },
+        {
+          "id": "pi-w01-prt-fnt",
+          "nameKo": "청동 돌고래·조개 조각 항구 광장 분수대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weathered limestone port square fountain sculpted with twin bronze dolphins spouting turquoise water."
+        },
+        {
+          "id": "pi-w01-prt-brz",
+          "nameKo": "항구 야경 밝히는 철제 삼각 횃불 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Riveted dark-iron harbor beacon brazier roaring with bright amber flames on three braced legs."
+        },
+        {
+          "id": "pi-w01-prt-wag",
+          "nameKo": "럼주통·금화상자 실은 2륜 목재 항구 마차",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Spoked wooden harbor cargo dray wagon loaded with rum casks and strapped pirate loot chests."
+        },
+        {
+          "id": "pi-w01-prt-fne",
+          "nameKo": "닻 사슬 연결한 부두 목재 기둥 난간",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three tarred harbor timber posts linked by heavy sagging black iron anchor chain."
+        },
+        {
+          "id": "pi-w01-prt-brg",
+          "nameKo": "수로 건너는 아치형 판자 항구 작은 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Arched timber harbor canal footbridge with rope-lashed side posts and weathered deck planks."
+        },
+        {
+          "id": "pi-w01-prt-tnt",
+          "nameKo": "선원 휴식용 줄무늬 해변 차양 파라솔",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weathered turquoise-and-cream striped canvas seaside market umbrella shade over a wooden stool."
+        },
+        {
+          "id": "pi-w01-prt-lmp",
+          "nameKo": "벽부착 주철 브래킷 항구 골목 등불",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wrought-iron coastal wall bracket suspending a warmly glowing hexagonal glass port lantern.",
+          "hang": true
+        },
+        {
+          "id": "pi-w01-prt-cob",
+          "nameKo": "항구 골목 부서진 판자·닻 문양 보도석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat weathered stone harbor paving patch inlaid with a faded anchor motif and sand drifts.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

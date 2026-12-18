@@ -9,23 +9,13 @@ export function isMurimTilesetDef(tileset: Pick<TilesetDef, "image"> | undefined
   return tileset?.image.type === "bundled" && tileset.image.id === MURIM_TEXTURE;
 }
 
-const NAMES_MURIM_RE = /murim[_-]?wuxia|oprn-murim|무림\s*·?\s*강호\s*(?:칩셋|타일셋)/iu;
-const MURIM_RE = new RegExp([
-  "무림", "무협", "강호", "중원\\s*(?:무림|협객|문파)", "정파", "사파", "마교", "혈교", "개방",
-  "소림", "무당", "화산파", "아미파", "공동파", "점창파", "청성파", "곤륜파", "남궁세가", "제갈세가", "당문", "사천당가",
-  "객잔", "표국", "장경각", "연무장", "비무대", "뇌대", "장문인", "주검방", "단약방", "약왕곡", "협객", "검객",
-  "(?:무림|무협|강호|권법|검법|문파|무술|사범|수련)[^.?!\\n]{0,12}무관(?!하|한|히)|무관\\s*(?:도장|사범|관주|수련|제자)",
-  "\\b(?:murim|wuxia|jianghu|martial\\s+sect|shaolin|wudang)\\b",
-].join("|"), "iu");
-
-const OTHER_RE = /조선|한옥|바람의\s*나라|암행어사|포도청|전국\s*시대|센고쿠|사무라이|쇼군|편의점|지하철|현대|아파트|마법\s*학교|호그와트|\b(?:joseon|sengoku|samurai|modern)\b/iu;
-
 export function namesMurimTileset(text: string | undefined): boolean {
-  return !!text && NAMES_MURIM_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("murim_wuxia") || low.includes("murim-wuxia") || low.includes("oprn-murim");
 }
 
 export function describesMurim(text: string | undefined): boolean {
-  return !!text && MURIM_RE.test(text) && !OTHER_RE.test(text);
+  return namesMurimTileset(text);
 }
 
 export function hasMurimTileset(project: Pick<Project, "tilesets">): boolean {
@@ -33,13 +23,13 @@ export function hasMurimTileset(project: Pick<Project, "tilesets">): boolean {
   return !!def && isMurimTilesetDef(def);
 }
 
+const MURIM_STYLES: ReadonlySet<string> = new Set<MurimStyle>([
+  "sect_mountain", "jianghu_town", "bamboo_hermitage", "martial_dojo", "scholar_quarter", "demon_sanctum",
+]);
+
 export function murimStyleFor(text: string | undefined): MurimStyle {
-  const s = text ?? "";
-  if (/마교|혈마|혈교|사파|천마/u.test(s)) return "demon_sanctum";
-  if (/죽림|대나무|도화|은거|논검정|절벽\s*정자/u.test(s)) return "bamboo_hermitage";
-  if (/무관(?!하|한|히)|비무대|뇌대|연무장|수련장/u.test(s)) return "martial_dojo";
-  if (/강남|사합원|비단|포목|전장|운하/u.test(s)) return "scholar_quarter";
-  if (/객잔|주루|표국|거리|저자|장터/u.test(s)) return "jianghu_town";
+  const low = (text ?? "").trim().toLowerCase();
+  if (MURIM_STYLES.has(low)) return low as MurimStyle;
   return "sect_mountain";
 }
 

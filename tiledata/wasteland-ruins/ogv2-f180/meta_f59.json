@@ -1,0 +1,56 @@
+[
+  {
+    "id": "wl-f18-prop-scrap-autoturret-bunker",
+    "name": "모래주머니 자동 포탑 진지",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": ["야외", "방어", "포탑", "기물"],
+    "description": "모래주머니 엄폐물 위에 설치된 쌍열 총신·탄통·광학 센서 자동 경계 포탑."
+  },
+  {
+    "id": "wl-f18-prop-wind-rotor-dynamo",
+    "name": "고철 드럼 풍력 발전기",
+    "type": "prop",
+    "w": 3,
+    "h": 5,
+    "tags": ["야외", "발전기", "풍력", "기물"],
+    "description": "절단 드럼통 날개와 차량 발전기·납축전지 팩을 연결한 자작 풍력 발전탑."
+  },
+  {
+    "id": "wl-f18-prop-solar-panel-still-rig",
+    "name": "태양광 패널·이슬 증류 집수기",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": ["야외", "태양광", "집수기", "기물"],
+    "description": "닦아낸 태양광 전지판과 유리 원뿔 태양열 증류기·식수 제리캔 세트."
+  },
+  {
+    "id": "wl-f18-prop-raider-tire-spike-wall",
+    "name": "타이어·철근 가시 방벽",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": ["야외", "바리케이드", "방벽", "기물"],
+    "description": "폐타이어 더미와 뾰족한 철근 가시·녹슨 보닛 방패를 엮은 방어 바리케이드."
+  },
+  {
+    "id": "wl-f18-prop-scrap-catapult-launcher",
+    "name": "판스프링 고철 투석기",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": ["야외", "공성", "투석기", "기물"],
+    "description": "트럭 판스프링과 H빔 프레임에 연료통 투사체를 장전한 레이더 고철 투석기."
+  },
+  {
+    "id": "wl-f18-prop-geiger-warning-totem",
+    "name": "방사능 경계 해골 토템 폴",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": ["야외", "표지", "방사능", "기물"],
+    "description": "삼엽 방사능 삼각판과 방독면 두개골·시안 발광 용기를 매단 오염 구역 경계주."
+  }
+]

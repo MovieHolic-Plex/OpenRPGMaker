@@ -1,0 +1,241 @@
+{
+  "batchId": "pirate_isles-b08",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b08.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b08",
+  "items": [
+    {
+      "id": "pi-palm-lean",
+      "replacesKitId": "pi-palm-lean",
+      "name": "leaning coconut palm tree bending toward the sea",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "바다 쪽으로 휜 야자수. 해변 가장자리에 둔다(밑동 칸만 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm-pair",
+      "replacesKitId": "pi-palm-pair",
+      "name": "twin coconut palm trees from one clump",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "한 덩이에서 자란 쌍둥이 야자. 밑동 두 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm-stump",
+      "replacesKitId": "pi-palm-stump",
+      "name": "cut palm tree stump with ringed bark and a flat sawn top seen from above",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "해변"
+      ],
+      "desc": "잘린 야자 그루터기(앉을 수 있다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm-young",
+      "replacesKitId": "pi-palm-young",
+      "name": "young short palm tree",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "어린 야자(1칸 폭). 길가·집 옆에.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-pier-post",
+      "replacesKitId": "pi-pier-post",
+      "name": "thick round wooden pier post, sawn top end with tree rings seen from above, rope",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "말뚝",
+        "항구"
+      ],
+      "desc": "굵은 나무 부두 말뚝(밧줄 감김).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-porthole",
+      "replacesKitId": "pi-porthole",
+      "name": "round brass ship porthole with rivets showing the blue sea and sky outside",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "배",
+        "벽걸이",
+        "현창"
+      ],
+      "desc": "둥근 놋쇠 현창(바다·하늘이 보임). 배 선실 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-pot-rack",
+      "replacesKitId": "pi-pot-rack",
+      "name": "iron wall rail with a hanging frying pan, a ladle and a copper pot",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "주방",
+        "벽걸이"
+      ],
+      "desc": "벽 쇠 걸이(프라이팬·국자·구리 냄비). 주방 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rock-large",
+      "replacesKitId": "pi-rock-large",
+      "name": "large mossy coastal boulder cluster",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위"
+      ],
+      "desc": "큰 바위 덩이(2×2, 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rock-pillar",
+      "replacesKitId": "pi-rock-pillar",
+      "name": "broken natural cave rock column seen from above at 3/4: flat rough top cut face",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "동굴",
+        "바위 기둥"
+      ],
+      "desc": "부러진 동굴 바위 기둥(납작한 윗면, 휜 층 결, 퍼진 밑동). 동굴 안. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rock-small",
+      "replacesKitId": "pi-rock-small",
+      "name": "small coastal boulder",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위"
+      ],
+      "desc": "작은 바위(막힘).",
+      "source": "today-cull"
+    }
+  ]
+}

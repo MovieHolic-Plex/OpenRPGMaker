@@ -1,0 +1,1776 @@
+{
+  "kitId": "pirate-isles-bgen-v1",
+  "title": "대항해 해적 군도(pirate_isles) 조립형 중·대형(M·L·XL) 11종 시공 건축 키트 v1",
+  "summary": "산호 석회암 요새·스페인풍 테라코타·선체 티크·붉은줄무늬 등대 조립 부품 35종 및 랜드마크·항구 상점 11종",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/pirate-isles.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "pirate-isles",
+    "caribbean",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "pi_roof_terra_l",
+      "name": "카리브 스페인풍 테라코타 우진각지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26,
+      "file": "pi_roof_terra_l.png"
+    },
+    {
+      "id": "pi_roof_terra_mA",
+      "name": "카리브 테라코타 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "pi_roof_terra_mA.png"
+    },
+    {
+      "id": "pi_roof_terra_mB",
+      "name": "카리브 테라코타 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "pi_roof_terra_mB.png"
+    },
+    {
+      "id": "pi_roof_terra_r",
+      "name": "카리브 스페인풍 테라코타 우진각지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26,
+      "file": "pi_roof_terra_r.png"
+    },
+    {
+      "id": "pi_gable_valley_4w",
+      "name": "해적 선체목재 4칸 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "pi_gable_valley_4w.png"
+    },
+    {
+      "id": "pi_gable_slope_4w",
+      "name": "해적 선체목재 4칸 박공 사면",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "pi_gable_slope_4w.png"
+    },
+    {
+      "id": "pi_gable_hull_4w",
+      "name": "해적 선체목재·조타륜 4칸 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "pi_gable_hull_4w.png"
+    },
+    {
+      "id": "pi_gable_valley_3w",
+      "name": "해적 선체목재 3칸 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 3,
+      "h": 2,
+      "file": "pi_gable_valley_3w.png"
+    },
+    {
+      "id": "pi_gable_prow_3w",
+      "name": "해적 선체목재·나침반 3칸 박공 정면",
+      "role": "gable_front",
+      "w": 3,
+      "h": 2,
+      "file": "pi_gable_prow_3w.png"
+    },
+    {
+      "id": "pi_wall_stucco_l",
+      "name": "카리브 회반죽·티크 2층 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "pi_wall_stucco_l.png"
+    },
+    {
+      "id": "pi_wall_stucco_mA",
+      "name": "카리브 회반죽·티크 2층 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "pi_wall_stucco_mA.png"
+    },
+    {
+      "id": "pi_wall_stucco_mB",
+      "name": "카리브 회반죽·티크 2층 외벽 (mB)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "pi_wall_stucco_mB.png"
+    },
+    {
+      "id": "pi_wall_stucco_r",
+      "name": "카리브 회반죽·티크 2층 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "pi_wall_stucco_r.png"
+    },
+    {
+      "id": "pi_wall_coral1f_l",
+      "name": "산호 석회암·해조류 암석기단 1층 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_wall_coral1f_l.png"
+    },
+    {
+      "id": "pi_wall_coral1f_mA",
+      "name": "산호 석회암·해조류 암석기단 1층 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_wall_coral1f_mA.png"
+    },
+    {
+      "id": "pi_wall_coral1f_r",
+      "name": "산호 석회암·해조류 암석기단 1층 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_wall_coral1f_r.png"
+    },
+    {
+      "id": "pi_band_teak_l",
+      "name": "해적 밧줄결속 티크 대들보 띠 (l)",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "pi_band_teak_l.png"
+    },
+    {
+      "id": "pi_band_teak_m",
+      "name": "해적 밧줄결속 티크 대들보 띠 (m)",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "pi_band_teak_m.png"
+    },
+    {
+      "id": "pi_band_teak_r",
+      "name": "해적 밧줄결속 티크 대들보 띠 (r)",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "pi_band_teak_r.png"
+    },
+    {
+      "id": "pi_win_turquoise_shutter",
+      "name": "카리브 청록 루버덧창 아치 창문",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "pi_win_turquoise_shutter.png"
+    },
+    {
+      "id": "pi_portal_anchor_arch",
+      "name": "해적 닻 픽토그램 현판·산호석 대아치 정문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "pi_portal_anchor_arch.png"
+    },
+    {
+      "id": "pi_arcade_rum_hammock",
+      "name": "해적 1층 오크통·해먹 개방 목조 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_arcade_rum_hammock.png"
+    },
+    {
+      "id": "pi_skybridge_rigging_4w",
+      "name": "조선소 도르래·밧줄 목재 구름다리",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "pi_skybridge_rigging_4w.png"
+    },
+    {
+      "id": "pi_bastion_cannon_2w",
+      "name": "포안 함포가 배치된 산호석 요새 성벽 축대 2w",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_bastion_cannon_2w.png"
+    },
+    {
+      "id": "pi_stair_fortress_4w",
+      "name": "산호석 총독부 광폭 대계단 4w",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_stair_fortress_4w.png"
+    },
+    {
+      "id": "pi_stair_coral_2w",
+      "name": "산호석 오버바이트 현관 계단 2w",
+      "role": "terrace_stair",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_stair_coral_2w.png"
+    },
+    {
+      "id": "pi_canopy_rum_veranda",
+      "name": "해적 범포 차양·구리 증류기 베란다 현관",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "pi_canopy_rum_veranda.png"
+    },
+    {
+      "id": "pi_col_teak_3h",
+      "name": "밧줄결속 선박 마스트 티크 통기둥 3h",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 42,
+      "file": "pi_col_teak_3h.png"
+    },
+    {
+      "id": "pi_arcade_wharf_market",
+      "name": "해적 부두 어시장·대장간 개방 목조 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_arcade_wharf_market.png"
+    },
+    {
+      "id": "pi_tower_lighthouse_top",
+      "name": "해군 암초 등대 3/4 화로·붉은줄무늬 상부탑",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "file": "pi_tower_lighthouse_top.png"
+    },
+    {
+      "id": "pi_shaft_lighthouse_4w",
+      "name": "등대 붉은·흰 줄무늬 3/4 원통 탑신 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "pi_shaft_lighthouse_4w.png"
+    },
+    {
+      "id": "pi_base_lighthouse_4w",
+      "name": "등대 암초 산호석 3/4 타원(◡) 기단 4w",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "projection": "radial_34",
+      "minEllipseSagPx": 8,
+      "minEllipseRatio": 0.3,
+      "grounded": true,
+      "file": "pi_base_lighthouse_4w.png"
+    },
+    {
+      "id": "pi_crown_governor_belfry",
+      "name": "스페인 총독관 테라코타 사모 종루 큐폴라",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "pi_crown_governor_belfry.png"
+    },
+    {
+      "id": "pi_chimney_coral_pot",
+      "name": "카리브 산호석 쌍둥이 화덕 굴뚝",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "pi_chimney_coral_pot.png"
+    },
+    {
+      "id": "pi_addon_palm_chest",
+      "name": "야자수·황금 보물상자 중정 조경",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "pi_addon_palm_chest.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "pi-bgen-colonial-governor-bastion",
+      "name": "총독부 산호석 해안 요새",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "해안 총독부",
+        "en": "GOVERNOR FORT",
+        "ja": "海岸総督砦",
+        "zh": "海岸总督堡"
+      },
+      "tags": [
+        "pirate-isles",
+        "colonial",
+        "bastion",
+        "fortress",
+        "governor"
+      ],
+      "description": "함포 포안이 뚫린 산호 석회암 요새 성벽 축대와 중앙 광폭 대계단 위에 스페인풍 테라코타 지붕·사모 종루 총독관을 얹은 카리브 해안 요새.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 14,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "part": "pi_crown_governor_belfry",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 14,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mA"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 1,
+          "y": 6,
+          "w": 14,
+          "left": "pi_band_teak_l",
+          "mids": [
+            "pi_band_teak_m"
+          ],
+          "right": "pi_band_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 7,
+          "w": 14,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_arcade_rum_hammock",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "pi_arcade_rum_hammock",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "pi_bastion_cannon_2w",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "pi_bastion_cannon_2w",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "pi_bastion_cannon_2w",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "pi_bastion_cannon_2w",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "pi_bastion_cannon_2w",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "pi_bastion_cannon_2w",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "pi_stair_fortress_4w",
+          "x": 6,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-buccaneer-tavern-arcade",
+      "name": "해적 선술집·럼주 창고 베란다",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 14,
+      "h": 9,
+      "door": {
+        "dx": 6,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "해적 선술집",
+        "en": "BUCCANEER INN",
+        "ja": "海賊酒場",
+        "zh": "海盗酒馆"
+      },
+      "tags": [
+        "pirate-isles",
+        "tavern",
+        "rum",
+        "arcade",
+        "buccaneer"
+      ],
+      "description": "1층 오크 럼주통과 선원 해먹이 걸린 개방 목조 베란다 아케이드 중앙으로 조타륜 선체목재 박공과 닻 픽토그램 현판 대문이 돌출된 해적 선술집.",
+      "stamps": [
+        {
+          "part": "pi_chimney_coral_pot",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "pi_chimney_coral_pot",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mA",
+            "pi_wall_stucco_mB"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "pi_band_teak_l",
+          "mids": [
+            "pi_band_teak_m"
+          ],
+          "right": "pi_band_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_arcade_rum_hammock",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "pi_arcade_rum_hammock",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 2,
+          "valley": "pi_gable_valley_4w",
+          "slope": "pi_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "pi_gable_hull_4w"
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 5,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-shipyard-rigging-skybridge",
+      "name": "조선소 도르래 크레인 쌍둥이 독",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 1,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "해적 조선소",
+        "en": "SHIPYARD DOCK",
+        "ja": "海賊造船所",
+        "zh": "海盗造船厂"
+      },
+      "passableCells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "tags": [
+        "pirate-isles",
+        "shipyard",
+        "dock",
+        "skybridge",
+        "rigging"
+      ],
+      "description": "좌측 범포·선체 공방과 우측 삭구 창고 사이 선박 진수로 위를 도르래 크레인과 밧줄 그물 난간 목재 구름다리로 연결한 쌍둥이 조선소.",
+      "stamps": [
+        {
+          "part": "pi_chimney_coral_pot",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mB"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "pi_band_teak_l",
+          "mids": [
+            "pi_band_teak_m"
+          ],
+          "right": "pi_band_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "pi_skybridge_rigging_4w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 2,
+          "w": 6,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 6,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mB"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 8,
+          "y": 7,
+          "w": 6,
+          "left": "pi_band_teak_l",
+          "mids": [
+            "pi_band_teak_m"
+          ],
+          "right": "pi_band_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 6,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_arcade_rum_hammock",
+          "x": 9,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-admirals-lighthouse-keep",
+      "name": "등대지기의 암초 해군 관측소",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 3,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "암초 등대관측소",
+        "en": "LIGHTHOUSE KEEP",
+        "ja": "暗礁灯台観測所",
+        "zh": "暗礁灯塔观测所"
+      },
+      "tags": [
+        "pirate-isles",
+        "lighthouse",
+        "admiral",
+        "observatory",
+        "tower"
+      ],
+      "description": "산호석 해군 해도실 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 탑신, 프레넬 화로 전망대를 갖춘 5층 등대탑을 결합한 관측소.",
+      "stamps": [
+        {
+          "part": "pi_chimney_coral_pot",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 9,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 9,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mA"
+          ],
+          "right": "pi_wall_stucco_mA"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 9,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_mA"
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "pi_stair_coral_2w",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "pi_base_lighthouse_4w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "pi_shaft_lighthouse_4w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "pi_shaft_lighthouse_4w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "pi_tower_lighthouse_top",
+          "x": 8,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-smuggler-trade-courtyard",
+      "name": "자유항 밀수상 상관 중정",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "자유항 밀수상관",
+        "en": "SMUGGLER POST",
+        "ja": "自由港密輸商館",
+        "zh": "自由港走私商馆"
+      },
+      "passableCells": [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tags": [
+        "pirate-isles",
+        "smuggler",
+        "trading-post",
+        "courtyard",
+        "treasure"
+      ],
+      "description": "회반죽 아치 북측 본관과 좌·우 선체목재 박공 회랑이 야자수와 황금 보물상자가 놓인 자유항 거래 중정을 ㄷ자로 감싸는 밀수상 상관.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mA"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "pi_stair_coral_2w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "pi_gable_valley_4w",
+          "slope": "pi_gable_slope_4w",
+          "slopeRows": 3,
+          "front": "pi_gable_hull_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_arcade_rum_hammock",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "macro": "gable_wing",
+          "x": 10,
+          "y": 1,
+          "valley": "pi_gable_valley_4w",
+          "slope": "pi_gable_slope_4w",
+          "slopeRows": 3,
+          "front": "pi_gable_hull_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "pi_addon_palm_chest",
+          "x": 4,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-cannon-gunsmith-foundry",
+      "name": "해적 화포·머스킷 대장간",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "화포 대장간",
+        "en": "GUNSMITH",
+        "ja": "海賊砲鍛冶",
+        "zh": "火炮铁匠铺"
+      },
+      "tags": [
+        "pirate-isles",
+        "gunsmith",
+        "cannon",
+        "foundry",
+        "blacksmith"
+      ],
+      "description": "산호석 쌍둥이 화덕 굴뚝과 1층 모루·포탄 개방 주조 아케이드 좌측으로 조타륜 선체목재 박공 현관이 남향 돌출된 해적 화포·머스킷 대장간.",
+      "stamps": [
+        {
+          "part": "pi_chimney_coral_pot",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_arcade_wharf_market",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "pi_gable_valley_4w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "pi_gable_hull_4w",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-cartographer-compass-shop",
+      "name": "해도·나침반 항해술 상점",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "항해 해도상",
+        "en": "CHART SHOP",
+        "ja": "海図羅針盤店",
+        "zh": "海图罗盘铺"
+      },
+      "tags": [
+        "pirate-isles",
+        "cartographer",
+        "compass",
+        "shop",
+        "navigation"
+      ],
+      "description": "산호석 해도 상점 본채 우측에 3/4 타원 암초 기단과 붉은·흰 줄무늬 원통 등대 관측탑이 남향 돌출 결합된 항해술·나침반 상점.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_mA"
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "pi_stair_coral_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "pi_base_lighthouse_4w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "pi_shaft_lighthouse_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "pi_tower_lighthouse_top",
+          "x": 4,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-rum-distillery-cellar",
+      "name": "사탕수수 럼주 증류 양조장",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 9,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "럼주 양조장",
+        "en": "RUM CELLAR",
+        "ja": "ラム蒸留所",
+        "zh": "朗姆酿酒坊"
+      },
+      "tags": [
+        "pirate-isles",
+        "rum",
+        "distillery",
+        "cellar",
+        "brewery"
+      ],
+      "description": "붉은 줄무늬 범포 차양과 구리 증류기 현관, 밧줄 결속 선박 마스트 통기둥 본관 우측에 오크통 숙성 베란다 별관을 덧붙인 럼주 양조장.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 6,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mA",
+            "pi_wall_stucco_mB"
+          ],
+          "right": "pi_wall_stucco_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_mA"
+        },
+        {
+          "part": "pi_canopy_rum_veranda",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "pi_col_teak_3h",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "pi_col_teak_3h",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "pi_stair_coral_2w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "pi_roof_terra_mB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "pi_roof_terra_r",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 4,
+          "left": "pi_wall_coral1f_mA",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_arcade_rum_hammock",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-sailmaker-rigging-loft",
+      "name": "돛천·밧줄 선구 공방",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "범포 선구점",
+        "en": "SAILMAKER",
+        "ja": "帆布船具工房",
+        "zh": "帆布船具坊"
+      },
+      "tags": [
+        "pirate-isles",
+        "sailmaker",
+        "rigging",
+        "chandlery",
+        "workshop"
+      ],
+      "description": "청록 루버 덧창 테라코타 본채 중앙으로 조타륜 선체목재 박공과 닻 현판 석조 대문이 凸자로 돌출된 항구 돛천·밧줄 선구 공방.",
+      "stamps": [
+        {
+          "part": "pi_chimney_coral_pot",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "pi_gable_valley_4w",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "pi_gable_hull_4w",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 2,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-harbor-fishmarket-wharf",
+      "name": "열대 항구 어시장 경매장",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "항구 어시장",
+        "en": "FISH MARKET",
+        "ja": "港湾魚市場",
+        "zh": "海港鱼市场"
+      },
+      "tags": [
+        "pirate-isles",
+        "fishmarket",
+        "wharf",
+        "market",
+        "harbor"
+      ],
+      "description": "경매 종루 큐폴라가 얹힌 좌측 개방 목조 어획물 매대 아케이드와 우측 남향 돌출 경매장 선체 박공 대문을 결합한 열대 항구 어시장.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "part": "pi_crown_governor_belfry",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "pi_band_teak_l",
+          "mids": [
+            "pi_band_teak_m"
+          ],
+          "right": "pi_band_teak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 10,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_arcade_wharf_market",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 1,
+          "valley": "pi_gable_valley_4w",
+          "slope": "pi_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "pi_gable_hull_4w"
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 5,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "pi-bgen-buccaneer-boarding-inn",
+      "name": "산호석 항해사 하숙 여관",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "항해사 여관",
+        "en": "SAILOR INN",
+        "ja": "航海士宿屋",
+        "zh": "航海士客栈"
+      },
+      "passableCells": [
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ]
+      ],
+      "tags": [
+        "pirate-isles",
+        "inn",
+        "boarding-house",
+        "sailor",
+        "courtyard"
+      ],
+      "description": "산호 석회암·회반죽 본관과 좌·우 3칸 나침반 선체 박공 객실동이 청록 덧창과 현관 계단 앞 마당을 ㄷ자로 감싸는 항해사 하숙 여관.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 10,
+          "left": "pi_roof_terra_l",
+          "mids": [
+            "pi_roof_terra_mA",
+            "pi_roof_terra_mB"
+          ],
+          "right": "pi_roof_terra_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 10,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mA",
+            "pi_wall_stucco_mB"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_portal_anchor_arch",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "pi_stair_coral_2w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "pi_gable_valley_3w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "pi_gable_prow_3w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mB"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "pi_gable_valley_3w",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "pi_gable_prow_3w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "left": "pi_wall_stucco_l",
+          "mids": [
+            "pi_wall_stucco_mB"
+          ],
+          "right": "pi_wall_stucco_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "pi_wall_coral1f_l",
+          "mids": [
+            "pi_wall_coral1f_mA"
+          ],
+          "right": "pi_wall_coral1f_r"
+        },
+        {
+          "part": "pi_win_turquoise_shutter",
+          "x": 7,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

@@ -20,7 +20,7 @@ import { conditionWaitScenes } from "@/player/runtimeConditionWait";
 import { canMoveFootprint, inBounds, isPassable, ledgeDirectionAt } from "@/project/collision";
 import { qaGodModeForScene, qaNoclipForScene, qaNoEncountersForScene } from "@/player/qaRuntimeControls";
 import { slideAfterStep, slideRuleAt } from "@/project/slideTiles";
-import { findActionableEventAt, findActionEventAcrossCounter } from "@/player/counterActionTarget";
+import { findActionableEventAt, findActionEventAcrossCounter, isTalkableAcrossCounter } from "@/player/counterActionTarget";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { loopStepTarget, wrapLoopPosition } from "@/project/mapLoop";
 // 경로 세팅은 잎 모듈에 있다(가벼운 소비자가 이 파일 전체를 끌어오지 않도록) — 기존
@@ -34,7 +34,6 @@ import { moverVisualShift, playerVisualShift, rectsTouchVisually } from "@/playe
 import { playerPassageRect, resolvePlayerBody, type PlayerBody } from "@/project/playerFootprint";
 import { isSpatialPlacementBlocking } from "@/project/spatialOccupancy";
 import { isActionCombatMap, resolveActionCombatConfig } from "@/project/actionCombat";
-import { playMonsterSfx } from "@/player/monsterSfx";
 import { playSoundEffect, syncHeldLoop } from "@/player/audio";
 import { store } from "@/project/store";
 import type { MoveCommand } from "@/project/types";
@@ -82,14 +81,43 @@ import { tryChestInteraction } from "@/player/playSceneChest";
 import { canExamineFrom, pickNearbyActionTarget } from "@/player/nearbyActionTarget";
 import { objectiveMarkerIds } from "@/player/playSceneFieldStaging";
 import { interactionPromptLabel } from "@/player/zoneFeedback";
-import { tryActionCombatSwing, tryActionSkillCast, updateActionSkillCharge } from "@/player/playSceneActionCombat";
+import {
+  canAimDuringActionStartup,
+  canRollCancelActionCommitment,
+  isActionPlayerMovementLocked,
+  shouldKeepActionCombatLiveDuringMenu,
+  tryActionCombatSwing,
+  tryActionSkillCast,
+  updateActionSkillCharge,
+} from "@/player/playSceneActionCombat";
+import { isFogGateBlockingTransferEvent } from "@/player/soulslikeLoop";
 import { applyBattleDefeat } from "@/player/playSceneDefeat";
+import {
+  clearLedgeGroundShadow,
+  isMudCell,
+  isTallGrassCell,
+  spawnLedgeLandingDust,
+  spawnMudSplash,
+  spawnTallGrassRustle,
+  syncLedgeGroundShadow,
+} from "@/player/playSceneMonsterPolish";
+import {
+  canPushStrengthBoulder,
+  canStepWhileSurfing,
+  checkStrengthBoulderPitSnap,
+  onPlayerStepLandedSurfSync,
+  tryInteractFieldHm,
+} from "@/player/playSceneFieldHm";
 import { boardedVehicleId, vehicleCanEnter, vehicleSpeedFactor } from "@/project/vehicles";
 import { isWorldPaceMap, WORLD_MAP_STEP_FRAMES } from "@/project/worldMapPace";
 import { tryBoardVehicle, tryGetOffVehicle } from "@/player/playSceneVehicles";
 import { applySideViewLanding, isSideViewMap, planSideViewTick, resolveSideViewSettings, sideViewGridFor, sideViewStateFor } from "@/player/sideViewPhysics";
 import { playProjectSeCue } from "@/player/seCuePlayback";
-import { applyPlayerHopAutoPose, restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
+import { applyPlayerHopAutoPose, hasActivePlayerAutoPose, restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
+import { syncCharacterLocomotion } from "@/player/characterLocomotion";
+import { subtileActionCandidateCells } from "@/battle/action/subtilePhysics";
+import { tickPlayerSubtileMovement, type SubtileTickCallbacks } from "@/player/playSceneSubtile";
+import { isSubtileFreeWalkActive, readSceneSubtilePosition } from "@/player/subtileState";
 
 type ActionEventSceneContext = Pick<
   PlaySceneContext,
@@ -134,6 +162,12 @@ export function updatePlayScene(scene: PlaySceneContext, deltaMs: number): void 
     scene.input_.resetEdges();
     // 메뉴가 열린 동안 누른 방향키가 닫히는 순간 유령 걸음이 되지 않게 탭 래치를 비운다.
     scene.input_.clearDirectionTaps();
+    // 소울라이크 noCombatPause: 교전 중 ESC 메뉴를 열어도 보스·적·투사체 시간은 멈추지 않는다(포션 시간정지 치즈 차단).
+    if (shouldKeepActionCombatLiveDuringMenu(scene)) {
+      scene.updateAutonomousNPCs(deltaMs);
+      scene.updateFieldSpawns(deltaMs);
+      scene.updateActionCombat?.(deltaMs);
+    }
     scene.syncRuntimeState();
     return;
   }
@@ -167,11 +201,16 @@ export function updatePlayScene(scene: PlaySceneContext, deltaMs: number): void 
     // Z 는 조사로 남아 결정 키가 둘로 쪼개져 있었다).
     let interacted = false;
     const airborne = scene.playerHop !== null;
-    if (!pushingAtFrameStart && !cutsceneInputLocked && input.actionPressed && !scene.moving && !airborne) {
+    const canActionNow = !scene.moving || isSubtileFreeWalkActive(scene);
+    if (!pushingAtFrameStart && !cutsceneInputLocked && input.actionPressed && canActionNow && !airborne) {
       // 탄 채로는 확인 키가 내리기뿐이다(RM 관례). 걷는 중에는 정면의 탈것이 조사보다 먼저다.
       interacted = boardedVehicleId(scene.session)
         ? (tryGetOffVehicle(scene), true)
-        : tryBoardVehicle(scene) || handleAction(scene, event => tryStartFurniturePush(scene, event));
+        : tryBoardVehicle(scene) || handleAction(scene, event => {
+            scene.moving = false;
+            return tryStartFurniturePush(scene, event);
+          });
+      if (interacted) scene.moving = false;
     }
     if (!cutsceneInputLocked && input.attackPressed && !interacted && !airborne) tryActionCombatSwing(scene);
     if (!cutsceneInputLocked && input.skillPressed && !airborne) tryActionSkillCast(scene);
@@ -192,6 +231,7 @@ export function updatePlayScene(scene: PlaySceneContext, deltaMs: number): void 
   scene.updateTimers(deltaMs);
   scene.updateFieldSpawns(deltaMs);
   scene.updateActionCombat?.(deltaMs);
+  if (!scene.actionCombatState) syncCharacterLocomotion(scene, deltaMs);
   scene.syncRuntimeState();
 }
 
@@ -209,20 +249,46 @@ function canUpdateWaitingEvents(scene: PlaySceneContext): boolean {
 }
 
 // 대시 배속(RM2K3 관례: 걷기 대비 약 1.8배). 160ms 걸음(10프레임)은 대시에서 5프레임이 된다 —
-// RM 의 「대시 = 속도 한 단계 위 = 2배」와 같다. 걷기 프레임 주기도 같은 비율로 짧아진다.
+// RM 의 「대시 = 속도 한 단계 위 = 2배」와 같다. 다리 애니메이션 주기는 20Hz 진동(50ms) 대신
+// 실제 보폭과 맞물리는 72ms(1.25배)로 조율해 얼음판 위 다리 떨림 현상을 없앤다.
 const DASH_SPEED_FACTOR = 1.8;
+const DASH_WALK_CADENCE_FACTOR = 1.25;
+const ACTION_COMBAT_JOG_FACTOR = 1.18;
+const MUD_SPEED_FACTOR = 0.75;
 const WALK_FRAME_MS = 90;
 /** dx/dy 를 안 준 점프의 거리. NPC 의 DEFAULT_JUMP_DISTANCE 와 같은 2 칸이다. */
 const PLAYER_JUMP_DISTANCE = 2;
+
+const pendingPushEvents = new WeakMap<
+  PlaySceneContext,
+  { readonly event: RuntimeEventView; readonly toX: number; readonly toY: number }
+>();
+const rustledStepCount = new WeakMap<PlaySceneContext, number>();
 
 /** 지속 시간(ms)을 논리 프레임 수로. 걸음·점프·낙하 전부 이 한 곳으로 양자화한다. */
 function framesForDuration(durationMs: number): number {
   return Math.max(1, Math.round(durationMs / LOGIC_TICK_MS));
 }
 
-function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
+function stepFrames(
+  scene: Pick<PlaySceneContext, "actionCombatState" | "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">
+    & Partial<Pick<PlaySceneContext, "movingTo" | "tileX" | "tileY">>,
+  durationFactor = 1,
+): number {
   const pluginSpeed = getSessionPluginHost(scene.session)?.modifyMoveSpeed(1, scene.dashing) ?? 1;
-  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session) / pluginSpeed);
+  const rollBoost = (scene.actionCombatState?.dodgeRollMs ?? 0) > 0 ? 1.55 : 1;
+  const basePaceFactor = scene.dashing
+    ? DASH_SPEED_FACTOR
+    : scene.actionCombatState && !scene.playerRoute
+      ? ACTION_COMBAT_JOG_FACTOR
+      : 1;
+  const targetX = scene.movingTo?.x ?? scene.tileX ?? 0;
+  const targetY = scene.movingTo?.y ?? scene.tileY ?? 0;
+  const mudFactor =
+    !boardedVehicleId(scene.session) && isMudCell(store.getCurrent(), scene.map, targetX, targetY)
+      ? MUD_SPEED_FACTOR
+      : 1;
+  const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (basePaceFactor * rollBoost * mudFactor) / vehicleSpeedFactor(scene.session) / pluginSpeed);
   // 프레임을 먼저 자른 뒤 두 배로 늘린다. 160ms(10프레임)가 19프레임으로 줄어들지 않게.
   const paced = isWorldPaceMap(scene.map) ? baseFrames * WORLD_MAP_STEP_FRAMES : baseFrames;
   return durationFactor === 1 ? paced : Math.max(1, Math.round(paced * durationFactor));
@@ -242,11 +308,53 @@ function playerReliefStepMotion(
  * 그 다음 이번 프레임의 이동을 진행한다. 걸음이 끝나는 프레임에서는 칸 경계에 서고, 다음 걸음은
  * 다음 프레임에 그 프레임의 입력으로 시작한다 — 이어 붙이기도, 잔여 시간도 없다.
  */
+const SUBTILE_CALLBACKS: SubtileTickCallbacks = {
+  logicTickMs: LOGIC_TICK_MS,
+  onLogicalTileEntered(scene, _fromX, _fromY, toX, toY): void {
+    scene.tileX = toX;
+    scene.tileY = toY;
+    scene.session.x = toX;
+    scene.session.y = toY;
+    if (diagnosticObserved("movement")) publishDiagnostic({ category: "movement", phase: "completed", x: toX, y: toY });
+    const project = store.getCurrent();
+    scene.session.stepCount = (scene.session.stepCount ?? 0) + 1;
+    const stepStates = applyFieldStepStates(project, scene.session);
+    if (stepStates.defeated) applyBattleDefeat(scene, "상태 이상으로 쓰러졌습니다.");
+    applyWalkCareTicks(project, scene.session, 1);
+    applyGen1FieldPoisonStep(project, scene.session);
+    applyTerrainStepDamage(scene);
+    playFootstep(project, { mapId: scene.map.id, x: toX, y: toY });
+    if (isMudCell(project, scene.map, toX, toY)) spawnMudSplash(scene, toX, toY);
+    onPlayerStepLandedSurfSync(scene);
+    fireLocationTransitionTriggers(scene);
+    updatePlayerSlide(scene, project);
+    fireTouchTriggers(scene);
+    maybeTriggerRandomEncounter(scene);
+  },
+  tryStartLedgeHop(scene, body, dx, dy): boolean {
+    scene.moving = false;
+    return tryStartLedgeHop(scene, body, dx, dy);
+  },
+  tryStartFurniturePush(scene, event): boolean {
+    scene.moving = false;
+    return tryStartFurniturePush(scene, event);
+  },
+  onTouchBlockingEvent(scene, event): void {
+    firePlayerTouchEvent(scene, event.event.id, event.trigger.kind);
+  },
+};
+
 function tickPlayerMovement(scene: PlaySceneContext, input: InputState, cutsceneInputLocked: boolean): void {
   if (scene.session.horror?.hiding) return;
   // 체공 중에는 새 이동을 시작하지 않는다 — 공중에서 입력을 받으면 낙하가 취소된다.
   // 맵 탭으로 걷는 중에 패드·키로 방향을 넣으면 탭 경로를 그만두고 손 조작으로 넘어간다.
   if (scene.playerRoute?.pointer === true && !cutsceneInputLocked && (input.x !== 0 || input.y !== 0)) cancelPointerRoute(scene);
+  if (!scene.playerHop) {
+    yieldPlayerRouteToEvents(scene, cutsceneInputLocked);
+    if (!scene.playerRoute && !scene.playerSlide && tickPlayerSubtileMovement(scene, input, cutsceneInputLocked, SUBTILE_CALLBACKS)) {
+      return;
+    }
+  }
   if (!scene.moving && !scene.playerHop) {
     // 문 앞 칸에 막 나왔을 때의 보호(그 문으로 곧장 되돌아 들어가지 않기)는 칸을 떠나거나 이동 입력을 놓으면 풀린다.
     updateDoorEntryGuard(scene, input.x === 0 && input.y === 0);
@@ -259,16 +367,38 @@ function tickPlayerMovement(scene: PlaySceneContext, input: InputState, cutscene
       if (!scene.running && !cutsceneInputLocked) continuePlayerSlide(scene);
     }
     else if (isSideViewMap(scene.map) && !boardedVehicleId(scene.session)) tickSideView(scene, cutsceneInputLocked ? { x: 0, y: 0 } : input);
-    else if (!cutsceneInputLocked && (input.x !== 0 || input.y !== 0)) tryStartMove(scene, input);
+    else if (!cutsceneInputLocked) {
+      const dedicatedDodge = scene.input_.consumeDedicatedDodgeEdge?.() ?? false;
+      if (dedicatedDodge && scene.actionCombatState && canRollCancelActionCommitment(scene)) {
+        const rollDir = input.dir ?? scene.facing;
+        const d = directionDelta(rollDir);
+        tryStartMove(scene, {
+          ...input,
+          dir: rollDir,
+          x: d.x as -1 | 0 | 1,
+          y: d.y as -1 | 0 | 1,
+          dash: true,
+        });
+      } else if (isActionPlayerMovementLocked(scene)) {
+        // 소울라이크 3단 스윙 선딜 초반에만 방향 조준 보정을 허용하고, 발걸음 이동은 완전히 잠근다.
+        if (input.dir && canAimDuringActionStartup(scene)) {
+          scene.facing = input.dir;
+        }
+      } else if (input.x !== 0 || input.y !== 0) {
+        tryStartMove(scene, input);
+      }
+    }
   }
   if (scene.moving) {
     advancePlayerStepFrame(scene);
   } else if (scene.playerHop) {
     advancePlayerStationaryHopFrame(scene);
   } else if (!doorWalkInActive(scene)) {
-    restorePlayerBasePose(scene);
     // 문간으로 걸어 들어가는 동안은 그 걸음 그림을 덮지 않는다(playSceneDoorEntry.walkIntoDoorway).
-    scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    // 활성 자동 포즈가 있으면 직후 syncPlayerAutoPose 가 텍스처 복원/갱신을 한 번에 처리해 이중 setTexture 스래싱을 막는다.
+    if (!hasActivePlayerAutoPose(scene)) {
+      scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    }
     // 걷기 주기는 **멈출 때** 처음으로 돌아간다. 걸음마다 되돌리면 160ms 걸음에서 패턴 0·1 만 반복돼
     // 세 번째 패턴(다른 발)이 한 번도 나오지 않는다 — RM2K3 은 걷는 동안 주기를 이어 간다.
     scene.walkFrame = 0;
@@ -323,6 +453,8 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
   if (scene.moveElapsedFrames >= totalFrames) {
     scene.moveProgress = 1;
     clearFurniturePush(scene);
+    const finishedPush = pendingPushEvents.get(scene);
+    if (finishedPush) pendingPushEvents.delete(scene);
     // 반복 맵에서 맵 밖으로 걸어 나간 걸음은 반대편으로 접는다. 카메라도 같은 거리만큼 옮겨 화면이 쓸려 가지 않게 한다.
     const landed = wrapLoopPosition(scene.map, scene.movingTo.x, scene.movingTo.y);
     if (landed.x !== scene.movingTo.x || landed.y !== scene.movingTo.y) {
@@ -363,8 +495,24 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
       restorePlayerBasePose(scene);
       scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
       finishHop(scene, PLAYER_SHADOW_KEY, scene.player, scene.player.x, scene.player.y, hopState.hop);
+      clearLedgeGroundShadow(scene);
+      if (hopState.via) {
+        spawnLedgeLandingDust(scene, scene.tileX, scene.tileY);
+        if (isTallGrassCell(project, scene.map, scene.tileX, scene.tileY)) {
+          rustledStepCount.set(scene, scene.session.stepCount ?? 0);
+          spawnTallGrassRustle(scene, scene.tileX, scene.tileY);
+        }
+      }
       scene.playerHop = null;
+    } else if (!flying && !boardedVehicleId(scene.session)) {
+      if (isMudCell(project, scene.map, scene.tileX, scene.tileY)) {
+        spawnMudSplash(scene, scene.tileX, scene.tileY);
+      }
     }
+    if (finishedPush) {
+      checkStrengthBoulderPitSnap(scene, finishedPush.event, finishedPush.toX, finishedPush.toY);
+    }
+    if (!flying) onPlayerStepLandedSurfSync(scene);
     syncFollowerSprites(scene);
     // 구역 드나듦은 **걸음이 끝난 직후**의 칸 하나에서 판정한다 — 보간 중인 사이값에서
     // 하면 같은 걸음에서 경경를 여러 번 가로지른 것으로 세어진다. 접촉 트리거보다 먼지
@@ -388,6 +536,9 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     if (!applyPlayerHopAutoPose(scene, scene.moveProgress)) {
       scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
     }
+    if (hopState.via) {
+      syncLedgeGroundShadow(scene, scene.player.x, scene.player.y, scene.moveProgress, mapTileSize(scene.map));
+    }
     applyHopFrame(
       scene,
       PLAYER_SHADOW_KEY,
@@ -406,14 +557,20 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
   }
   scene.walkTimer += LOGIC_TICK_MS;
   const worldPace = isWorldPaceMap(scene.map) ? WORLD_MAP_STEP_FRAMES / vehicleSpeedFactor(scene.session) : 1;
-  const walkFrameMs = pushFrames ? 120 : WALK_FRAME_MS * worldPace / (scene.dashing ? DASH_SPEED_FACTOR : 1);
+  const cadenceDivisor = scene.dashing
+    ? DASH_WALK_CADENCE_FACTOR
+    : scene.actionCombatState && !scene.playerRoute
+      ? 1.1
+      : 1;
+  const walkFrameMs = pushFrames ? 120 : (WALK_FRAME_MS * worldPace) / cadenceDivisor;
   while (scene.walkTimer >= walkFrameMs) {
     // 남은 시간을 버리지 않고 이월한다 — 프레임 길이와 무관하게 패턴 주기가 일정하다.
     scene.walkTimer -= walkFrameMs;
     scene.walkFrame = (scene.walkFrame + 1) % scene.playerSprite.walkFrameCount;
   }
-  restorePlayerBasePose(scene);
-  scene.player.setFrame(scene.playerSprite.walkFrameFor(scene.facing, scene.walkFrame));
+  if (!hasActivePlayerAutoPose(scene)) {
+    scene.player.setFrame(scene.playerSprite.walkFrameFor(scene.facing, scene.walkFrame));
+  }
 }
 
 /** 낙하(dropIn) 는 타일 이동이 없다 — `moving` 을 쓰지 않고 리프트만 내려온다. */
@@ -506,11 +663,15 @@ function tryStartMove(scene: PlaySceneContext, input: InputState): void {
     if (diagnosticObserved("collision")) publishDiagnostic({ category: "collision", phase: "terrain", x: scene.tileX + moveX, y: scene.tileY + moveY });
     // 벽을 향해도 그 방향으로 몸은 돌린다(제자리 방향 전환).
     if (input.dir) scene.facing = input.dir;
-    // 지나갈 수 없는 그림 칸(문짝·계단 입구) 위의 「캐릭터와 같은 층」 접촉 이벤트는 부딪히면 발동한다 —
-    // 문 그림 칸이 곧 옮기기 칸이어야 하는데, 지형 판정이 먼저 막아 영영 안 열렸다(첫사랑 r2 9cfb889150 에서 옮겨 옴).
+    // 지나갈 수 없는 그림 칸(문짝·계단 입구) 위의 접촉 이벤트는 priority(same/below)와 무관하게 부딪히면 발동한다 —
+    // 계단·문 그림 칸이 곧 옮기기 칸이어야 하는데, 지형 판정이 먼저 막거나 below 우선순위라 영영 안 열리던 결함을 막는다.
     if (input.dir && (moveX === 0 || moveY === 0)) {
       const d = directionDelta(input.dir);
-      const bumped = findBlockingEventForPlayerBody(scene, body, scene.tileX + d.x, scene.tileY + d.y);
+      const nx = scene.tileX + d.x;
+      const ny = scene.tileY + d.y;
+      const bumped =
+        findBlockingEventForPlayerBody(scene, body, nx, ny)
+        ?? findRuntimeEventInScene(scene, nx, ny, PLAYER_COLLISION_TRIGGER_KINDS);
       if (bumped) firePlayerTouchEvent(scene, bumped.event.id, bumped.trigger.kind);
     }
     return;
@@ -606,7 +767,14 @@ function tryStartLedgeHop(scene: PlaySceneContext, body: PlayerBody, dx: number,
   if (!landable) return true;
   scene.dashing = false;
   beginPlayerStep(scene, landX, landY);
-  scene.playerHop = { hop: jumpHop({}), elapsedFrames: 0, countsAsStep: true, via };
+  const tileSize = mapTileSize(scene.map);
+  scene.playerHop = {
+    hop: jumpHop({ heightPx: Math.round(tileSize * 0.9), durationMs: 320 }),
+    elapsedFrames: 0,
+    countsAsStep: true,
+    via,
+  };
+  syncLedgeGroundShadow(scene, scene.player.x, scene.player.y, 0, tileSize);
   playProjectSeCue("jump");
   scene.lastActionTargetKey = "";
   return true;
@@ -650,9 +818,11 @@ export function tryStartFurniturePush(scene: PlaySceneContext, event: RuntimeEve
   if (findBlockingEventForPlayerBody(scene, body, nx, ny)?.event.id !== event.event.id) return false;
   if (findBlockingEventOverlappingRect(project, scene.map, scene.session, scene.eventPositions,
     playerPassageRect(body, nx, ny), event.event.id)) return false;
+  if (!canPushStrengthBoulder(scene, event)) return false;
   if (!pushObject({ project, map: scene.map, session: scene.session, positions: scene.eventPositions }, event, scene.facing)) return false;
   scene.dashing = false;
   scene.lastActionTargetKey = '';
+  pendingPushEvents.set(scene, { event, toX: event.x + delta.x, toY: event.y + delta.y });
   beginPlayerStep(scene, nx, ny);
   beginFurniturePush(scene, event, delta.x, delta.y);
   const pushSound = event.page?.interaction?.sound;
@@ -875,14 +1045,45 @@ function performAction(
   const playerBody = resolvePlayerBody(world.project, scene.session);
   const playerRect = footprintBounds(scene.tileX, scene.tileY, playerBody.footprint);
   // 1x1 에서는 (tileX + delta.x, tileY + delta.y) 와 항등이고, 2x2·3x3 큰 몸은 자기 몸 안쪽이 아닌 선행 모서리 앞 칸을 본다.
-  const tx = delta.x < 0 ? playerRect.left - 1 : delta.x > 0 ? playerRect.right + 1 : scene.tileX;
-  const ty = delta.y < 0 ? playerRect.top - 1 : delta.y > 0 ? playerRect.bottom + 1 : scene.tileY;
-  const event = findActionableEventAt(scene, world.project, tx, ty)
-    ?? findActionEventAcrossCounter(scene, world.project, tx, ty, delta)
-    ?? findRuntimeEventInScene(scene, tx, ty, "action")
-    ?? findWalkerLeaving(scene, world.project, tx, ty)
-    ?? findEventOnFacedObject(scene, world.project, tx, ty)
-    ?? findFieldFoeFacing(scene, tx, ty);
+  const defaultTx = delta.x < 0 ? playerRect.left - 1 : delta.x > 0 ? playerRect.right + 1 : scene.tileX;
+  const defaultTy = delta.y < 0 ? playerRect.top - 1 : delta.y > 0 ? playerRect.bottom + 1 : scene.tileY;
+  const subPos = readSceneSubtilePosition(scene as object & { readonly map?: { readonly id?: string } });
+  const candidateFrontCells = subPos
+    ? (() => {
+        // 서브타일 후보가 바라보는 축으로 2칸 앞(중간 오브젝트 너머)까지 튀지 않도록 정면 1칸 줄에만 가둔다.
+        const list = subtileActionCandidateCells(subPos.x, subPos.y, scene.facing, playerBody.footprint)
+          .filter((c) => (delta.x !== 0 ? c.x === defaultTx : c.y === defaultTy));
+        if (!list.some((c) => c.x === defaultTx && c.y === defaultTy)) list.push({ x: defaultTx, y: defaultTy });
+        return list;
+      })()
+    : [{ x: defaultTx, y: defaultTy }];
+  let tx = candidateFrontCells[0]?.x ?? defaultTx;
+  let ty = candidateFrontCells[0]?.y ?? defaultTy;
+  let rawEvent: RuntimeEventView | undefined;
+  for (const cand of candidateFrontCells) {
+    const hit = findActionableEventAt(scene, world.project, cand.x, cand.y)
+      ?? findActionEventAcrossCounter(scene, world.project, cand.x, cand.y, delta)
+      ?? findRuntimeEventInScene(scene, cand.x, cand.y, "action")
+      ?? findWalkerLeaving(scene, world.project, cand.x, cand.y)
+      ?? findEventOnFacedObject(scene, world.project, cand.x, cand.y)
+      ?? findFieldFoeFacing(scene, cand.x, cand.y);
+    if (hit) {
+      rawEvent = hit;
+      tx = cand.x;
+      ty = cand.y;
+      break;
+    }
+  }
+  // 액션 전투 맵에서 살아 있는 직접 바인딩 적/보스(page.actionEnemy)나 필드 스폰 적 앞에서는 대화가 아니라 공격(스윙)이 나가야 한다.
+  const isActionFoe = Boolean(
+    rawEvent
+    && isActionCombatMap(world.project, scene.map)
+    && (
+      rawEvent.page?.actionEnemy !== undefined
+      || (scene as Partial<PlaySceneContext>).actionCombatState?.enemies.has(rawEvent.event.id)
+    ),
+  );
+  const event = isActionFoe ? undefined : rawEvent;
   if (event) {
     if (event.page?.interaction?.kind === 'hiding') {
       const hid = toggleHiding(world, event);
@@ -905,6 +1106,7 @@ function performAction(
     // 같은 NPC 에게 영영 말을 못 건다(2026-09-24 몬스터 수집 도그푸딩: 관장이 사방에서 무응답).
     if (scene.running) return true;
     scene.lastActionTargetKey = event.event.id;
+    if (tryInteractFieldHm(scene as PlaySceneContext, tx, ty, event)) return true;
     turnActionEventTowardPlayer(scene, event);
     void scene.runEvent(event.event.id);
     return true;
@@ -912,10 +1114,11 @@ function performAction(
   // 문 앞 칸에서 문을 보고 확인 — 그 문으로 들어간다(RM 관례: 확인 버튼은 정면의 접촉 이벤트도 발동한다).
   if (tryEnterDoor(scene, scene.facing, { viaAction: true })) return true;
   if (tryBoardTransit(scene, tx, ty)) return true;   // 정류장에 문 연 버스·전차·전철에 타기
-  if (tryChestInteraction(scene as any, tx, ty)) return true;
-  if (attemptLifeInteraction(scene, tx, ty)) return true;
+  if (candidateFrontCells.some((cand) => tryChestInteraction(scene as any, cand.x, cand.y))) return true;
+  if (candidateFrontCells.some((cand) => attemptLifeInteraction(scene, cand.x, cand.y))) return true;
   const facingFarm = attemptFarmInteraction(scene, tx, ty, farmAttempts);
   if (facingFarm.handled) return true;
+  if (tryInteractFieldHm(scene as PlaySceneContext, tx, ty)) return true;
   // RM2K3 관례: 정면에 없으면 발밑(하위 우선순위) 액션 이벤트를 조사한다.
   // 바닥의 반짝임/문서처럼 플레이어가 올라선 채 조사하는 오브젝트가 여기 해당한다.
   const underfoot = findRuntimeEventInScene(scene, scene.tileX, scene.tileY, "action");
@@ -935,7 +1138,13 @@ function performAction(
     runtimeEventViewsForMap(world.project, scene.map, scene.session, scene.eventPositions),
     scene.tileX,
     scene.tileY,
-    { front: { x: tx, y: ty }, preferIds: new Set(objectiveMarkerIds(scene as PlaySceneContext)), usable: (view) => interactionPromptLabel(view.page) !== null, fieldFoe: isFieldFoeView },
+    {
+      front: { x: tx, y: ty },
+      preferIds: new Set(objectiveMarkerIds(scene as PlaySceneContext)),
+      usable: (view) => interactionPromptLabel(view.page) !== null,
+      fieldFoe: isFieldFoeView,
+      isCellBlocked: (x, y) => !inBounds(scene.map, x, y) || !isPassable(world.project, scene.map, x, y),
+    },
   );
   if (nearby) {
     if (nearby.view.event.id === scene.lastActionTargetKey) return true;
@@ -1017,8 +1226,10 @@ function findEventOnFacedObject(
     // 예전에는 가장 가까운 것만 골라서 1×1 기물도 두 칸 건너에서 발동했다(2026-11-05 사장 보고).
     if (!canExamineFrom(cluster.cells, map.width, scene.tileX, scene.tileY, x, y)) continue;
     const view = findRuntimeEventInScene(scene, x, y, "action");
+    // 가구 클러스터 확장은 책장·벽 장치 같은 기물 조사 지점 전용이다 — 기물 너머·오버행에 서 있는 사람 NPC 대화를 열어 주지 않는다.
+    if (!view || isTalkableAcrossCounter(view)) continue;
     const d = Math.abs(x - tx) + Math.abs(y - ty);
-    if (view && d < bestD) { best = view; bestD = d; }
+    if (d < bestD) { best = view; bestD = d; }
   }
   return best;
 }
@@ -1128,6 +1339,7 @@ function setActionEventRuntimeDirection(
 
 function fireTouchTriggers(scene: PlaySceneContext): void {
   const event = findRuntimeEventInScene(scene, scene.tileX, scene.tileY, PLAYER_COLLISION_TRIGGER_KINDS);
+  if (event && isFogGateBlockingTransferEvent(scene, event.event.id)) return;
   // 옛 맵의 문 앞 발판(문 바로 아래 칸의 이동 이벤트)은 밟아도 발동하지 않는다 — 문 쪽으로 걸어 들어갈 때 발동한다(tryEnterDoor).
   if (event && !isDoorstepPadInScene(scene, event.event.id, scene.tileX, scene.tileY)) void scene.runEvent(event.event.id);
 }
@@ -1169,16 +1381,19 @@ export function playerCanStep(
   if (qaNoclipForScene(scene)) {
     return inBounds(scene.map, toX, toY);
   }
-  return canMoveFootprint(
-    project,
-    scene.map,
-    scene.tileX,
-    scene.tileY,
-    body.footprint,
-    toX,
-    toY,
-    body.passRows
-  ) && !transitRectBlocked(scene, playerPassageRect(body, toX, toY)) && (!scene.session || !isSpatialPlacementBlocking(
+  const canFootprintPass =
+    (scene.session !== undefined && canStepWhileSurfing(project, scene.map, scene.session, toX, toY))
+    || canMoveFootprint(
+      project,
+      scene.map,
+      scene.tileX,
+      scene.tileY,
+      body.footprint,
+      toX,
+      toY,
+      body.passRows,
+    );
+  return canFootprintPass && !transitRectBlocked(scene, playerPassageRect(body, toX, toY)) && (!scene.session || !isSpatialPlacementBlocking(
     project,
     scene.session,
     scene.map.id,
@@ -1204,6 +1419,7 @@ export function findBlockingEventForPlayerBody(
 
 function firePlayerTouchEvent(scene: PlaySceneContext, eventId: string, triggerKind: Trigger["kind"]): void {
   if (!firesOnPlayerCollision(triggerKind)) return;
+  if (isFogGateBlockingTransferEvent(scene, eventId)) return;
   // 걸어오는 이벤트는 걸음을 시작할 때 논리 칸을 먼저 옮긴다 — 그 칸에 부딪혀도 그림이 아직 떨어져 있으면 닿은 게 아니다(@/player/chaseContact).
   const mover = scene.autonomousNPCs.get(eventId);
   if (mover?.activeMove) {
@@ -1268,10 +1484,15 @@ export function maybeTriggerRandomEncounter(scene: PlaySceneContext): void {
     encounterAccumulator = 0;
     return;
   }
+  const project = store.getCurrent();
   const map = scene.map;
-  const terrain = terrainRecordAt(store.getCurrent(), { mapId: map.id, x: scene.tileX, y: scene.tileY });
-  // 몬스터 장르: 풀숲(조우 확률이 있는 지형) 한 걸음마다 바스락 소리.
-  if ((terrain?.record.encounterRatePercent ?? 0) > 0) playMonsterSfx(store.getCurrent(), "walk-grass");
+  const terrain = terrainRecordAt(project, { mapId: map.id, x: scene.tileX, y: scene.tileY });
+  // 몬스터 장르: 풀숲(조우 확률이 있는 지형 또는 tall-grass 타일) 한 걸음마다 바스락 소리 + 바이옴 잎사귀 이펙트.
+  const currentStep = scene.session.stepCount ?? 0;
+  if (isTallGrassCell(project, map, scene.tileX, scene.tileY) && rustledStepCount.get(scene) !== currentStep) {
+    rustledStepCount.set(scene, currentStep);
+    spawnTallGrassRustle(scene, scene.tileX, scene.tileY);
+  }
   const baseRate = scaledEncounterRate(map.encounterRate ?? 0, terrain?.record.encounterRatePercent);
   const rate = baseRate * difficultyRate(store.getCurrent().system, scene.session, "encounterRate");
   if (rate <= 0) return;

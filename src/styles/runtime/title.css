@@ -39,22 +39,30 @@
 .rm-title-screen .rm-title-menu.rm-title-menu-reveal { animation: rm-title-press-reveal 360ms cubic-bezier(.2,.7,.2,1) both; }
 .rm-title-screen .rm-title-press-start {
   animation: rm-title-press-in 500ms ease-out both, rm-title-press-blink var(--title-press-start-blink, 1000ms) steps(1, end) infinite;
-  color: #fff6d0;
-  font-family: var(--runtime-ui-font);
-  font-size: 11px;
+  color: #fff8d4;
+  font-family: var(--font-pixel-small);
+  font-size: 13px;
+  font-weight: 700;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   left: 0;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   pointer-events: none;
   position: absolute;
   right: 0;
   text-align: center;
-  text-shadow: 1px 1px 0 #1a1630, -1px 0 0 #1a1630, 0 -1px 0 #1a1630, 0 0 6px rgba(255, 214, 120, 0.7);
+  text-rendering: optimizeSpeed;
+  text-shadow:
+    2px 0 0 #182238, -2px 0 0 #182238, 0 2px 0 #182238, 0 -2px 0 #182238,
+    2px 2px 0 #182238, -2px 2px 0 #182238, 2px -2px 0 #182238, -2px -2px 0 #182238,
+    0 3px 0 rgba(14, 24, 44, 0.85);
   transform: translateY(-50%);
   z-index: 3;
 }
-.rm-title-screen .rm-title-press-start.rm-title-press-start-go { animation: rm-title-press-go 400ms ease-out both; }
+.rm-title-screen .rm-title-press-start.rm-title-press-start-go { animation: rm-title-press-go 260ms ease-out both; }
+.rm-title-screen[data-press-start="open"] .rm-title-press-start { opacity: 0; visibility: hidden; pointer-events: none; }
 @keyframes rm-title-press-in { from { opacity: 0; } }
-@keyframes rm-title-press-blink { 50% { opacity: 0; } }
+@keyframes rm-title-press-blink { 0%, 66% { opacity: 1; } 67%, 100% { opacity: 0.28; } }
 @keyframes rm-title-press-go {
   0% { color: #ffffff; letter-spacing: 0.18em; opacity: 1; text-shadow: 0 0 10px #ffffff, 0 0 18px #ffd878; }
   100% { letter-spacing: 0.5em; opacity: 0; }
@@ -85,15 +93,18 @@
 .player-layout.system-shell .rm-title-kicker {
   color: rgba(226, 232, 240, 0.72);
   display: block;
-  font-family: var(--runtime-ui-font);
-  font-size: 7px;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   /* 400 고정 — 픽셀 글꼴은 400 페이스 하나만 등록돼 있어서, 그보다 굵게 요구하면
      브라우저가 합성 볼드로 격자를 뭉갠다. 위계는 크기·색·자간이 담당한다. */
   font-weight: 400;
   left: 10%;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   line-height: 1.2;
   position: absolute;
+  text-rendering: optimizeSpeed;
   top: 12%;
   z-index: 3;
 }
@@ -102,13 +113,16 @@
   color: rgba(248, 250, 252, 0.94);
   text-shadow: 1px 0 0 rgba(0, 0, 0, 0.85), -1px 0 0 rgba(0, 0, 0, 0.85), 0 1px 0 rgba(0, 0, 0, 0.85), 0 -1px 0 rgba(0, 0, 0, 0.85), 0 0 8px rgba(0, 0, 0, 0.7);
   display: block;
-  font-family: var(--runtime-ui-font);
+  font-family: var(--font-pixel-small);
   font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   font-weight: 400;
   left: 10%;
   line-height: 1.3;
   margin-top: 0;
   position: absolute;
+  text-rendering: optimizeSpeed;
   top: 34%;
   word-break: keep-all;
   z-index: 3;
@@ -257,17 +271,21 @@
 }
 
 .player-layout.system-shell .rm-title-screen.rm-title-screen-editorial .rm-title-screen-title {
-  font-family: var(--runtime-ui-font);
-  font-size: 18px;
+  font-family: var(--font-pixel-title);
+  font-size: 24px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   font-weight: 400;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.02em;
+  text-rendering: optimizeSpeed;
   /* 1.05 는 18px 픽셀 글꼴에서 상하 2px 을 잘라먹었다(scrollHeight 21 vs clientHeight 19, 실측). */
   line-height: 1.2;
-  /* 제목 왼쪽 끝(--title-left)에서 오른쪽 가장자리까지만 쓴다 — 긴 제목이 화면 밖으로 잘리지 않고 줄을 바꾼다(romance-real-2 R05). */
-  max-width: min(72%, calc(100% - var(--title-left, 0%) - 16px));
+  /* 제목 왼쪽 끝(--title-left)에서 오른쪽 가장자리까지만 쓴다 — 긴 제목이 화면 밖으로 잘리지 않고 줄을 바꾼다(romance-real-2 R05 · JRPG R5). */
+  max-width: min(78%, calc(100% - var(--title-left, 0%) - 16px));
   overflow-wrap: break-word;
   text-align: left;
   transform: none;
+  white-space: normal;
   word-break: keep-all;
   z-index: 3;
   -webkit-text-stroke: 0;
@@ -297,18 +315,82 @@
 
 /* 타이틀 메뉴는 자료집 System 윈도스킨을 쓴다 — 필드 메뉴·상점·전투와 같은 변수다.
    단, 창은 **내용 크기**만 생긴다(min-width 96px). 전면 루트에 fill 을 걸지 않으므로
-   DB 타이틀 그래픽은 메뉴 밖 전역에서 그대로 보이고, 레터박스 RM 타이틀로 돌아가지도 않는다. */
+   DB 타이틀 그래픽은 메뉴 밖 전역에서 그대로 보이고, 레터박스 RM 타이틀로 돌아가지도 않는다.
+   기본 변수는 루트(.rm-title-screen-editorial)에 두어 renderTitleScreen 인라인 테마 변수가 자식 메뉴로 상속되게 한다. */
+.player-layout.system-shell .rm-title-screen.rm-title-screen-editorial {
+  --oprn-title-menu-bg: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), rgb(8 10 20 / 88%);
+  --oprn-title-menu-border: var(--runtime-glass-hairline);
+  --oprn-title-menu-inner: transparent;
+  --oprn-title-menu-radius: var(--runtime-glass-radius-small);
+  --oprn-title-menu-ink: var(--runtime-window-text);
+  --oprn-title-menu-muted: var(--runtime-window-muted);
+  --oprn-title-menu-sel-bg: var(--runtime-window-selected-bg);
+  --oprn-title-menu-sel-ink: var(--runtime-window-text);
+  --oprn-title-menu-accent: var(--runtime-window-focus);
+  --oprn-title-menu-shadow: none;
+  --oprn-title-menu-text-shadow: 0 1px 6px rgba(4, 10, 23, 0.7);
+}
+
 .player-layout.system-shell .rm-title-screen-editorial .rm-title-menu {
-  /* 창 칠 아래에 짙은 받침을 한 겹 깐다 — 유리판(0.82)만으로는 타이틀 뒤 맵의 촛대·탁자가 메뉴 글자 뒤로 비쳤다(VQA vm 6·16, F 115, T 170). 합친 불투명도 약 0.98. */
-  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), rgb(8 10 20 / 88%);
-  border: 1px solid var(--runtime-glass-hairline);
-  border-radius: var(--runtime-glass-radius-small);
-  box-shadow: none;
+  background: var(--oprn-title-menu-bg);
+  border: 1px solid var(--oprn-title-menu-border);
+  border-radius: var(--oprn-title-menu-radius);
+  box-shadow: inset 0 0 0 1px var(--oprn-title-menu-inner), var(--oprn-title-menu-shadow);
   gap: 2px;
   min-width: 96px;
-  padding: 3px 4px;
+  padding: 4px 5px;
   transform: none;
   z-index: 3;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="crest-center"],
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="filigree-center"] {
+  min-width: 112px;
+  padding: 5px 8px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="crest-center"] .rm-title-menu-button,
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="filigree-center"] .rm-title-menu-button {
+  padding: 2px 10px;
+  text-align: center;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"] {
+  border-width: 2px;
+  min-width: 102px;
+  padding: 5px 8px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="hanji-right"]::after {
+  background: var(--oprn-title-menu-accent);
+  content: "";
+  height: 5px;
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 5px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="brass-right"] {
+  border-width: 2px;
+  min-width: 104px;
+  padding: 5px 7px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="terminal-left"] {
+  border-left-width: 3px;
+  min-width: 108px;
+  padding: 5px 6px;
+}
+
+.player-layout.system-shell .rm-title-screen-editorial[data-ui-look] .rm-title-menu[data-title-layout="terminal-left"] .rm-title-menu-button.selected::after {
+  color: var(--oprn-title-menu-accent);
+  content: ">";
+  font-weight: 700;
+  left: 3px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* 메뉴 항목은 마우스로도 누른다 — wireTitleOptionClicks 가 click 을 달아 두는데 기본 규칙(tabs-b-title-screen.css)의
@@ -321,23 +403,28 @@
 .player-layout.system-shell .rm-title-screen-editorial .rm-title-menu-button {
   background: transparent;
   border: 0;
-  color: var(--runtime-window-muted);
+  color: var(--oprn-title-menu-muted);
   cursor: pointer;
-  font-family: var(--runtime-ui-font);
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
   /* titleScreen.menuFontPx 가 있으면 그 크기(titleScreen.ts renderMenu). */
-  font-size: var(--rm-title-menu-font, 11px);
+  font-size: var(--rm-title-menu-font, 10px);
   font-weight: 400;
   line-height: 1.2;
   min-height: 16px;
   padding: 2px 6px 2px 10px;
+  position: relative;
   text-align: left;
-  text-shadow: 0 1px 6px rgba(4, 10, 23, 0.7);
+  text-shadow: var(--oprn-title-menu-text-shadow);
 }
 
 .player-layout.system-shell .rm-title-menu-button.selected {
-  background: var(--runtime-window-selected-bg);
-  box-shadow: inset 3px 0 0 var(--runtime-window-focus);
-  color: var(--runtime-window-text);
+  background: var(--oprn-title-menu-sel-bg);
+  box-shadow: inset 3px 0 0 var(--oprn-title-menu-accent);
+  color: var(--oprn-title-menu-sel-ink);
 }
 
 .player-layout.system-shell .rm-title-menu-button.selected::before {
@@ -345,8 +432,9 @@
 }
 
 .player-layout.system-shell .rm-title-menu-button:focus-visible {
-  background: var(--runtime-window-selected-bg);
-  box-shadow: inset 0 0 0 1px var(--oprn-title-highlight-ring);
+  background: var(--oprn-title-menu-sel-bg);
+  box-shadow: inset 3px 0 0 var(--oprn-title-menu-accent), inset 0 0 0 1px var(--oprn-title-menu-accent);
+  color: var(--oprn-title-menu-sel-ink);
   outline: none;
 }
 
@@ -356,10 +444,12 @@
   bottom: 10px;
   box-shadow: none;
   color: rgba(248, 250, 252, 0.8);
-  font-family: var(--runtime-ui-font);
-  font-size: 8px;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
   font-weight: 400;
-  line-height: 1.4;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  line-height: 1.2;
   min-width: 0;
   padding: 4px 6px;
   right: 10px;
@@ -389,7 +479,10 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  font: 700 var(--runtime-font-size-11)/1.25 var(--runtime-ui-font);
+  font: 400 10px/1.25 var(--font-pixel-small);
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  text-rendering: optimizeSpeed;
   gap: 4px;
   max-height: calc(100% - 28px);
   padding: 2px 4px;
@@ -573,11 +666,13 @@
   --oprn-logo-fill: linear-gradient(180deg, #ffffff 0%, #f1f4f8 45%, #cfd8e3 56%, #ffffff 100%);
   --oprn-logo-edge: rgb(6 10 20 / 92%);
   --oprn-logo-glow: rgb(0 0 0 / 80%);
-  font-family: var(--font-title-display);
-  font-size: 27px;
+  font-family: var(--font-pixel-title);
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.1;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
   width: max-content;
   max-width: min(88%, calc(100% - var(--title-left, 0%) - 16px));
   overflow-wrap: break-word;
@@ -630,9 +725,12 @@
 .rm-title-screen .rm-title-logo-subtitle {
   position: absolute;
   z-index: 3;
-  font-family: var(--font-title-display);
-  font-size: 8px;
-  letter-spacing: 0.32em;
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  letter-spacing: 0.14em;
+  text-rendering: optimizeSpeed;
   text-transform: uppercase;
   color: rgb(244 246 250);
   /* 부제는 가는 8px 글씨라 흐린 그늘만으로는 밝은 벽난로·산비탈·빗줄기에 묻혔다(장부 assembly #11·#21·#25·#28) — 또렷한 1px 테두리 + 넓은 그늘. */
@@ -668,8 +766,12 @@
   background: none;
   box-shadow: none;
   color: rgb(226 232 240 / 78%);
-  font-family: var(--font-title-menu);
+  font-family: var(--font-pixel-small);
+  font-size: 10px;
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   letter-spacing: 0.08em;
+  text-rendering: optimizeSpeed;
   padding: 1px 4px 1px 12px;
   position: relative;
   /* 1px 검은 테두리 + 넓은 그늘 — 밝은 키아트·빗줄기 위에서도 글자 획이 떨어져 보인다(장부 assembly #19·#21·#25). */

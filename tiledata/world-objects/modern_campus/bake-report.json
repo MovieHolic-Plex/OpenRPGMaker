@@ -1,0 +1,33 @@
+{
+  "world": "modern_campus",
+  "dry": false,
+  "categories": [
+    "mc04_campus_cherry_ginkgo_park_forest_ecosystem"
+  ],
+  "gate": {
+    "bundle_open": 156,
+    "owner_waiver": {
+      "batch": "owner-modern-campus-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 156
+    }
+  },
+  "kits_before": 695,
+  "kits_after": 743,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 300,
+  "tileGroups_added": 1,
+  "tiles_before": 5655,
+  "tiles_after": 7038,
+  "cells_baked": 1383,
+  "sheet_size_before": [
+    768,
+    1888
+  ],
+  "sheet_size_after": [
+    768,
+    2352
+  ],
+  "prior_tiles_changed": 0
+}

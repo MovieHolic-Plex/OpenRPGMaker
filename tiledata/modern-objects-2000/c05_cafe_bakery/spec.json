@@ -1,0 +1,2887 @@
+{
+  "packId": "mo2k-c05-cafe-bakery",
+  "title": "현대 오브젝트 2000 C05 — 카페·베이커리·디저트 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (카페·베이커리·디저트, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C05 (카페·베이커리·디저트), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c05",
+    "3/4",
+    "object-gen-v2",
+    "상업",
+    "카페",
+    "베이커리",
+    "디저트"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c05-espresso-2grp",
+      "name": "2그룹 상업용 에스프레소 머신",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "2그룹 상업용 에스프레소 머신 (카페·베이커리·디저트 · c05_b01) — Brushed-steel and matte-black La Marzocco style 2-group commercial espresso machine with pressure gauges, steam wands, stacked ceramic cups on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "2그룹 상업용 에스프레소 머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-espresso-3grp",
+      "name": "3그룹 하이엔드 에스프레소 머신",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "3그룹 하이엔드 에스프레소 머신 (카페·베이커리·디저트 · c05_b01) — Wide copper-and-cream flagship 3-group Italian espresso machine with dual steam wands and glowing cup-warmer tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "3그룹 하이엔드 에스프레소 머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-grinder-pro-dbl",
+      "name": "업소용 원두 그라인더 2종",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 원두 그라인더 2종 (카페·베이커리·디저트 · c05_b01) — Pair of commercial café coffee grinders (matte-black & cream) topped with clear bean hoppers packed with roasted coffee beans",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "업소용 원두 그라인더 2종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-roaster-drum-lg",
+      "name": "대형 원두 로스터기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 원두 로스터기 (카페·베이커리·디저트 · c05_b01) — Cast-iron dark-green and brass specialty coffee drum roaster with cooling tray swirling fresh beans and exhaust pipe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "대형 원두 로스터기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-coldbrew-tower",
+      "name": "더치커피 콜드브루 타워",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "더치커피 콜드브루 타워 (카페·베이커리·디저트 · c05_b01) — Tall dark-walnut wooden laboratory-style slow-drip glass Dutch coffee tower with spiraling coil and amber carafe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "더치커피 콜드브루 타워"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-pourover-bar-3",
+      "name": "3구 핸드드립 브루잉 바",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "3구 핸드드립 브루잉 바 (카페·베이커리·디저트 · c05_b01) — Warm oak specialty pour-over coffee bar lined with 3 glass servers, ceramic drippers, gooseneck kettles, and scales",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "3구 핸드드립 브루잉 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-ice-maker-cafe",
+      "name": "업소용 제빙기 & 스쿱",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 제빙기 & 스쿱 (카페·베이커리·디저트 · c05_b01) — Brushed stainless steel under-counter commercial café ice machine with angled front bin lid and ice scoop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "업소용 제빙기 & 스쿱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-blender-soundenc",
+      "name": "방음커버 업소용 블렌더",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "방음커버 업소용 블렌더 (카페·베이커리·디저트 · c05_b01) — Matte-black café commercial smoothie blender inside clear acrylic sound enclosure filled with berry frappe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "방음커버 업소용 블렌더"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-hot-water-disp",
+      "name": "업소용 온수기·티 브루어",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 온수기·티 브루어 (카페·베이커리·디저트 · c05_b01) — Stainless steel commercial café hot-water boiler with digital temp LED and porcelain drip grate",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "업소용 온수기·티 브루어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-syrup-pump-rack",
+      "name": "시럽·소스 펌프 진열대",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "시럽·소스 펌프 진열대 (카페·베이커리·디저트 · c05_b01) — 2-tier walnut café bar rack lined with 6 colorful glass coffee syrup bottles (vanilla, caramel, hazelnut) with gold pumps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "시럽·소스 펌프 진열대"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-showcase-cake-lg",
+      "name": "대형 유리 케이크 쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 유리 케이크 쇼케이스 (카페·베이커리·디저트 · c05_b02) — Illuminated refrigerated glass bakery display case filled with strawberry shortcake, chocolate tart, tiramisu, and cheesecake",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "대형 유리 케이크 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-showcase-macaron",
+      "name": "마카롱·쁘띠가토 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마카롱·쁘띠가토 쇼케이스 (카페·베이커리·디저트 · c05_b02) — Pastel-brass glass patisserie counter display packed with neatly aligned rows of colorful pastel macarons and eclairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "마카롱·쁘띠가토 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-showcase-gelato",
+      "name": "젤라또·아이스크림 쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "젤라또·아이스크림 쇼케이스 (카페·베이커리·디저트 · c05_b02) — Curved-glass gelato freezer cabinet revealing 8 metal pans of vibrant pistachio, strawberry, mango, and chocolate scoops",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "젤라또·아이스크림 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-showcase-sandwich",
+      "name": "샌드위치·샐러드 오픈냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "샌드위치·샐러드 오픈냉장고 (카페·베이커리·디저트 · c05_b02) — Tall open-front chilled café grab-and-go display stocked with club sandwiches, fruit cups, bottled cold brew, and juice",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "샌드위치·샐러드 오픈냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-showcase-donut",
+      "name": "도넛·크로플 유리 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도넛·크로플 유리 진열대 (카페·베이커리·디저트 · c05_b02) — Warm-lit wooden countertop glass pastry case displaying pink glazed donuts, chocolate crullers, and crispy croffles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "도넛·크로플 유리 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-showcase-tart",
+      "name": "과일 타르트 라운드 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과일 타르트 라운드 쇼케이스 (카페·베이커리·디저트 · c05_b02) — Brass-trimmed cylindrical glass patisserie display showcasing glossy strawberry, fig, and lemon meringue tarts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "과일 타르트 라운드 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-display-caneles",
+      "name": "까눌레·휘낭시에 구움과자대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "까눌레·휘낭시에 구움과자대 (카페·베이커리·디저트 · c05_b02) — Warm oak tiered bakery counter topped with wooden trays of caramelized caneles, madeleines, and scones under cloches",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "까눌레·휘낭시에 구움과자대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-fridge-bottled-cf",
+      "name": "보틀음료·밀크티 유리냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보틀음료·밀크티 유리냉장고 (카페·베이커리·디저트 · c05_b02) — Matte-black glass-door café beverage cooler filled with neat rows of milk tea bottles, sparkling water, and oat milk",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "보틀음료·밀크티 유리냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-showcase-bingsu",
+      "name": "눈꽃 빙수기 & 토핑 바",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈꽃 빙수기 & 토핑 바 (카페·베이커리·디저트 · c05_b02) — Compact café shaved-ice bingsu machine beside chilled bowls of red bean, mango cubes, condensed milk, and mochi",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "눈꽃 빙수기 & 토핑 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-display-giftbox",
+      "name": "쿠키틴·선물박스 진열장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쿠키틴·선물박스 진열장 (카페·베이커리·디저트 · c05_b02) — Boutique cream-and-gold bakery shelving displaying ribbon-tied pastel cookie tins, drip-bag boxes, and tumblers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "쿠키틴·선물박스 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-bread-rack-wood",
+      "name": "원목 3단 베이커리 빵 매대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원목 3단 베이커리 빵 매대 (카페·베이커리·디저트 · c05_b03) — Warm pine slatted 3-tier artisan bakery display loaded with crusty sourdough loaves, croissants, and golden baguettes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "원목 3단 베이커리 빵 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-bread-island-tbl",
+      "name": "중앙 아일랜드 빵 진열 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "중앙 아일랜드 빵 진열 테이블 (카페·베이커리·디저트 · c05_b03) — Generous oak bakery center display table with woven baskets of salt bread, cinnamon rolls, pretzels, and tongs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "중앙 아일랜드 빵 진열 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-baguette-basket",
+      "name": "바게트 대형 라탄 바구니",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "바게트 대형 라탄 바구니 (카페·베이커리·디저트 · c05_b03) — Tall woven wicker floor basket bristling with crusty golden French baguettes wrapped in kraft paper",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "바게트 대형 라탄 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-deck-oven-3tier",
+      "name": "3단 업소용 데크 제빵 오븐",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "3단 업소용 데크 제빵 오븐 (카페·베이커리·디저트 · c05_b03) — Heavy stainless commercial 3-deck bakery oven with glowing warm interior windows showing rising loaves and digital dials",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "3단 업소용 데크 제빵 오븐"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cooling-rack-tray",
+      "name": "제빵 이동식 식힘 랙(10단)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "제빵 이동식 식힘 랙(10단) (카페·베이커리·디저트 · c05_b03) — Tall rolling stainless sheet-pan bakery rack loaded with golden freshly baked croissants and cookies",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "제빵 이동식 식힘 랙(10단)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-dough-mixer-pro",
+      "name": "업소용 대형 스파이럴 반죽기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 대형 스파이럴 반죽기 (카페·베이커리·디저트 · c05_b03) — Heavy cream-enameled commercial bakery dough mixer with large stainless bowl full of risen bread dough",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "업소용 대형 스파이럴 반죽기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-pastry-marble-tbl",
+      "name": "제빵 대리석 반죽 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "제빵 대리석 반죽 작업대 (카페·베이커리·디저트 · c05_b03) — Cool white-marble pastry chef worktable dusted with flour, rolled croissant triangles, rolling pin, and flour bins below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "제빵 대리석 반죽 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-bread-slicer",
+      "name": "식빵 자동 슬라이서 기계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식빵 자동 슬라이서 기계 (카페·베이커리·디저트 · c05_b03) — Compact cream-and-steel commercial bread slicing machine with a golden pullman loaf resting on the chute",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "식빵 자동 슬라이서 기계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-proofer-cabinet",
+      "name": "반죽 발효기 유리 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "반죽 발효기 유리 캐비닛 (카페·베이커리·디저트 · c05_b03) — Tall stainless glass-door bakery dough proofer cabinet misted with warm humidity and racked dough trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "반죽 발효기 유리 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-tray-tong-station",
+      "name": "베이커리 쟁반·집게 거치대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "베이커리 쟁반·집게 거치대 (카페·베이커리·디저트 · c05_b03) — Clean wooden bakery entrance stand neatly stacked with wooden bread trays, parchment sheets, and steel tongs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "베이커리 쟁반·집게 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-counter-pos-oak",
+      "name": "원목 카페 주문 POS 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 카페 주문 POS 카운터 (카페·베이커리·디저트 · c05_b04) — Warm slatted-oak café front order counter with slim tablet POS terminal, card reader, tip jar, and pastry jar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "원목 카페 주문 POS 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-counter-pickup",
+      "name": "음료 픽업 바 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "음료 픽업 바 카운터 (카페·베이커리·디저트 · c05_b04) — Clean terrazzo-top café pickup bar with two iced lattes, hot takeaway cups on wooden coaster, and bell",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "음료 픽업 바 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-counter-corner-cf",
+      "name": "L자형 카페 바 코너 카운터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "L자형 카페 바 코너 카운터 (카페·베이커리·디저트 · c05_b04) — Corner espresso-bar counter joining front tile fascia with brushed steel worktop and knock-box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "L자형 카페 바 코너 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-condiment-station",
+      "name": "셀프 냅킨·빨대·물 컨디먼트바",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "셀프 냅킨·빨대·물 컨디먼트바 (카페·베이커리·디저트 · c05_b04) — Café self-service wood console with chilled water pitcher, paper cups, straw/lid towers, napkins, and trash chute",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "셀프 냅킨·빨대·물 컨디먼트바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-kiosk-order-cafe",
+      "name": "카페 무인 주문 키오스크",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "카페 무인 주문 키오스크 (카페·베이커리·디저트 · c05_b04) — Sleek white-and-oak freestanding touch-screen café order kiosk displaying colorful drink menu and card slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 무인 주문 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-tray-return-cab",
+      "name": "퇴식구 트레이 반납 캐비닛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "퇴식구 트레이 반납 캐비닛 (카페·베이커리·디저트 · c05_b04) — Café self-return cabinet with top tray stack, ice-dump sink hole, and dual cup/trash chute doors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "퇴식구 트레이 반납 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cup-dispenser-bar",
+      "name": "테이크아웃 컵·리드 디스펜서",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "테이크아웃 컵·리드 디스펜서 (카페·베이커리·디저트 · c05_b04) — Matte-black countertop organizer holding 4 neat vertical stacks of iced cups, kraft sleeves, and dome lids",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "테이크아웃 컵·리드 디스펜서"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-menu-board-wood",
+      "name": "원목 자석 카페 메뉴보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 자석 카페 메뉴보드 (카페·베이커리·디저트 · c05_b04) — Warm oak wall-mounted café letterboard menu with crisp cream menu lines and coffee icons (Class B slim)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "원목 자석 카페 메뉴보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-menu-chalkboard",
+      "name": "칠판 손글씨 카페 메뉴판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "칠판 손글씨 카페 메뉴판 (카페·베이커리·디저트 · c05_b04) — Dark green framed chalkboard wall menu with cute chalk coffee cup sketch and seasonal latte specials",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "칠판 손글씨 카페 메뉴판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-bell-pager-rack",
+      "name": "진동벨 충전 거치대 스테이션",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "진동벨 충전 거치대 스테이션 (카페·베이커리·디저트 · c05_b04) — Compact matte-black café counter charger holding a neat stack of glowing red-rimmed customer buzzers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "진동벨 충전 거치대 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-tbl-round-2p",
+      "name": "2인 원형 대리석 카페테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "2인 원형 대리석 카페테이블 (카페·베이커리·디저트 · c05_b05) — Classic Parisian round white-marble bistro table on black cast-iron pedestal holding two lattes and croissant",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "2인 원형 대리석 카페테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-tbl-wood-2p",
+      "name": "2인 사각 원목 카페테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "2인 사각 원목 카페테이블 (카페·베이커리·디저트 · c05_b05) — Warm oak 2-seat square café table with iced americano, slice of cake, and tiny bud vase",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "2인 사각 원목 카페테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-tbl-comm-6p",
+      "name": "6인용 대형 공용 우드 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "6인용 대형 공용 우드 테이블 (카페·베이커리·디저트 · c05_b05) — Long communal live-edge walnut café work table with power outlet strip, laptops, and ceramic mugs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "6인용 대형 공용 우드 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-booth-sofa",
+      "name": "카페 창가 붙박이 벤치 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 창가 붙박이 벤치 소파 (카페·베이커리·디저트 · c05_b05) — Tufted caramel-leather café banquette booth sofa with warm oak trim and crisp seat depth",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 창가 붙박이 벤치 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-chair-bentwd",
+      "name": "곡목 토넷 카페 체어",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "곡목 토넷 카페 체어 (카페·베이커리·디저트 · c05_b05) — Classic curved dark-walnut bentwood bistro café chair with woven cane seat and slender legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "곡목 토넷 카페 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-chair-rattan",
+      "name": "라탄 원목 감성 카페 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "라탄 원목 감성 카페 의자 (카페·베이커리·디저트 · c05_b05) — Trendy Korean-café oak-and-cane Cesca cantilever chair with chrome tubular frame",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "라탄 원목 감성 카페 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-barstool-wd",
+      "name": "원목 하이 바스툴 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 하이 바스툴 의자 (카페·베이커리·디저트 · c05_b05) — Tall round walnut bar stool with matte-black footrest ring for café window counter",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "원목 하이 바스툴 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-window-bar",
+      "name": "창가 1인 바 카운터 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "창가 1인 바 카운터 테이블 (카페·베이커리·디저트 · c05_b05) — Slim oak window-facing café counter bar with 2 tucked stools, tablet stand, and iced latte",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "창가 1인 바 카운터 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-lounge-low",
+      "name": "낮은 캠핑·감성 카페 좌석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "낮은 캠핑·감성 카페 좌석 (카페·베이커리·디저트 · c05_b05) — Low minimalist walnut slat coffee table paired with low canvas sling lounge chair",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "낮은 캠핑·감성 카페 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cafe-high-table",
+      "name": "스탠딩 하이 원형 카페테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스탠딩 하이 원형 카페테이블 (카페·베이커리·디저트 · c05_b05) — Tall slim espresso-bar standing round table holding a tiny espresso cup and pastry napkin",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "스탠딩 하이 원형 카페테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-terrace-parasol",
+      "name": "카페 대형 테라스 파라솔",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "카페 대형 테라스 파라솔 (카페·베이커리·디저트 · c05_b06) — Striped cream-and-forest-green canvas outdoor café market umbrella over round bistro table with shaded footprint",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 대형 테라스 파라솔"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-terrace-set-2p",
+      "name": "야외 철제 테라스 테이블세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야외 철제 테라스 테이블세트 (카페·베이커리·디저트 · c05_b06) — Pastel-sage French metal outdoor café table with two matching slatted folding bistro chairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "야외 철제 테라스 테이블세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-aframe-sign-cafe",
+      "name": "원목 A형 카페 입간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 A형 카페 입간판 (카페·베이커리·디저트 · c05_b06) — A-frame walnut sidewalk chalkboard sign showing cute hand-drawn steaming coffee cup and 'OPEN' text",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "원목 A형 카페 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-aframe-sign-metal",
+      "name": "스틸 미니멀 카페 입간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "스틸 미니멀 카페 입간판 (카페·베이커리·디저트 · c05_b06) — Trendy matte-white bent-steel street café signboard with minimalist dark coffee emblem",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "스틸 미니멀 카페 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-awning-striped",
+      "name": "카페 스트라이프 어닝 천막",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 스트라이프 어닝 천막 (카페·베이커리·디저트 · c05_b06) — Sloped cream-and-terracotta striped fabric storefront café awning with scalloped valance and eave shadow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 스트라이프 어닝 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-takeout-window",
+      "name": "테이크아웃 픽업 슬라이딩 창",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "테이크아웃 픽업 슬라이딩 창 (카페·베이커리·디저트 · c05_b06) — Warm wooden café walk-up takeaway window shelf with tiny potted herbs, bell, and iced coffee",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "테이크아웃 픽업 슬라이딩 창"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-patio-heater",
+      "name": "야외 테라스 가스 히터",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "야외 테라스 가스 히터 (카페·베이커리·디저트 · c05_b06) — Tall stainless mushroom-dome outdoor café patio heater with glowing amber heating mesh",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "야외 테라스 가스 히터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-planter-divider",
+      "name": "테라스 화분 파티션 박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "테라스 화분 파티션 박스 (카페·베이커리·디저트 · c05_b06) — Long cedar café patio planter box overflowing with lush rosemary, lavender, and boxwood hedges",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "테라스 화분 파티션 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-terrace-bench-cf",
+      "name": "카페 입구 원목 대기 벤치",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "카페 입구 원목 대기 벤치 (카페·베이커리·디저트 · c05_b06) — Cozy weathered-oak storefront waiting bench with small canvas cushion and coffee cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 입구 원목 대기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-neon-coffee-sign",
+      "name": "벽걸이 커피 네온 사인",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "벽걸이 커피 네온 사인 (카페·베이커리·디저트 · c05_b06) — Slim glowing warm-amber & pink café window neon sign shaped like a steaming coffee cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "벽걸이 커피 네온 사인"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-bean-shelf-retail",
+      "name": "스페셜티 원두 패키지 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스페셜티 원두 패키지 선반 (카페·베이커리·디저트 · c05_b07) — Warm oak café retail display shelf lined with colorful matte kraft coffee-bean bags and tasting cards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "스페셜티 원두 패키지 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-tumbler-display",
+      "name": "텀블러·머그 MD 진열대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "텀블러·머그 MD 진열대 (카페·베이커리·디저트 · c05_b07) — Modern white-and-oak café merchandise shelf displaying pastel insulated tumblers, ceramic mugs, and canvas totes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "텀블러·머그 MD 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-tea-tin-wall",
+      "name": "프리미엄 홍차·티 틴 진열장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "프리미엄 홍차·티 틴 진열장 (카페·베이커리·디저트 · c05_b07) — Boutique dark-wood tea-salon wall cabinet lined with color-coded cylindrical brass-lid loose-leaf tea tins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "프리미엄 홍차·티 틴 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-burlap-bean-sacks",
+      "name": "생두 마대자루 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생두 마대자루 더미 (카페·베이커리·디저트 · c05_b07) — Plump stamped burlap green-coffee-bean sacks leaning against each other beside a wooden scoop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "생두 마대자루 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-bean-hopper-wall",
+      "name": "벽걸이 원두 실린더 디스펜서",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 원두 실린더 디스펜서 (카페·베이커리·디저트 · c05_b07) — Four clear acrylic gravity coffee-bean dispensers filled with light-to-dark roasted beans mounted on wood",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "벽걸이 원두 실린더 디스펜서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-jam-honey-rack",
+      "name": "수제 잼·스프레드 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수제 잼·스프레드 진열대 (카페·베이커리·디저트 · c05_b07) — Rustic wooden tiered bakery shelf stocked with jewel-toned strawberry jam, honey, and lemon curd jars",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "수제 잼·스프레드 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-vinyl-cafe-corner",
+      "name": "LP 청음 카페 오디오 코너",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "LP 청음 카페 오디오 코너 (카페·베이커리·디저트 · c05_b07) — Warm walnut café music console with vintage speakers, turntable, and crate of jazz vinyls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "LP 청음 카페 오디오 코너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-book-mag-cafe",
+      "name": "카페 매거진·아트북 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 매거진·아트북 거치대 (카페·베이커리·디저트 · c05_b07) — Slanted oak café magazine display wall rack showcasing colorful Kinfolk-style lifestyle periodicals",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 매거진·아트북 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-postcard-spinner",
+      "name": "엽서·스티커 회전 진열대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "엽서·스티커 회전 진열대 (카페·베이커리·디저트 · c05_b07) — Countertop/floor brass wire spinning rack holding colorful illustrated indie café postcards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "엽서·스티커 회전 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-coffee-sample-bar",
+      "name": "원두 시향 아로마 테이블",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "원두 시향 아로마 테이블 (카페·베이커리·디저트 · c05_b07) — Compact tasting counter holding 4 glass cloche domes over whole roasted beans with small flavor cards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "원두 시향 아로마 테이블"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-tray-latte-cake",
+      "name": "라떼아트 & 딸기케이크 쟁반",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "라떼아트 & 딸기케이크 쟁반 (카페·베이커리·디저트 · c05_b08) — Oval wooden café serving tray with heart-art latte mug, fork, and slice of strawberry shortcake",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "라떼아트 & 딸기케이크 쟁반"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-tray-iced-croiss",
+      "name": "아이스라떼 & 크루아상 쟁반",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "아이스라떼 & 크루아상 쟁반 (카페·베이커리·디저트 · c05_b08) — Clean café tray holding tall layered iced latte with straw and flaky golden butter croissant",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "아이스라떼 & 크루아상 쟁반"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-afternoontea-3t",
+      "name": "3단 애프터눈 티 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "3단 애프터눈 티 스탠드 (카페·베이커리·디저트 · c05_b08) — Elegant gold 3-tier afternoon-tea tower loaded with finger sandwiches, scones, and pastel macarons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "3단 애프터눈 티 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-bingsu-bowl-mango",
+      "name": "망고 눈꽃빙수 & 연유 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "망고 눈꽃빙수 & 연유 세트 (카페·베이커리·디저트 · c05_b08) — Brass bowl piled high with golden cubed mango bingsu topped with ice cream scoop and mini pitcher",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "망고 눈꽃빙수 & 연유 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-waffle-icecream",
+      "name": "아이스크림 크로플 접시",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "아이스크림 크로플 접시 (카페·베이커리·디저트 · c05_b08) — Ceramic dessert plate with crispy caramelized croffle topped with vanilla scoop and berries",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "아이스크림 크로플 접시"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cake-whole-box",
+      "name": "리본 케이크 박스 & 촛불",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "리본 케이크 박스 & 촛불 (카페·베이커리·디저트 · c05_b08) — Crisp pastel-cream patisserie square cake box tied with crimson satin ribbon bow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "리본 케이크 박스 & 촛불"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-drink-carrier-4",
+      "name": "4구 테이크아웃 커피 캐리어",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "4구 테이크아웃 커피 캐리어 (카페·베이커리·디저트 · c05_b08) — Kraft cardboard 4-cup café drink carrier holding two hot sleeved cups and two iced drinks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "4구 테이크아웃 커피 캐리어"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-pancake-souffle",
+      "name": "수플레 팬케이크 브런치",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "수플레 팬케이크 브런치 (카페·베이커리·디저트 · c05_b08) — Fluffy jiggly Japanese soufflé pancake stack dusted with powdered sugar, butter pat, and maple syrup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "수플레 팬케이크 브런치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-matcha-whisk-set",
+      "name": "말차 라떼 다완·차선 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "말차 라떼 다완·차선 세트 (카페·베이커리·디저트 · c05_b08) — Dark stoneware chawan bowl with vibrant green frothy matcha beside bamboo chasen whisk",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "말차 라떼 다완·차선 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cookie-jar-glass",
+      "name": "카운터 유리 쿠키 항아리",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "카운터 유리 쿠키 항아리 (카페·베이커리·디저트 · c05_b08) — Round clear glass apothecary counter jar overflowing with chunky chocolate-chip cookies",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카운터 유리 쿠키 항아리"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-under-fridge-cf",
+      "name": "바 아래 테이블 냉장고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바 아래 테이블 냉장고 (카페·베이커리·디저트 · c05_b09) — Commercial brushed-steel under-counter café worktable refrigerator with milk cartons and pitchers on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "바 아래 테이블 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-sink-bar-rinser",
+      "name": "바리스타 피처린서 싱크대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바리스타 피처린서 싱크대 (카페·베이커리·디저트 · c05_b09) — Compact stainless café bar sink with built-in milk-pitcher rinser, tall faucet, and sanitizer bottle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "바리스타 피처린서 싱크대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-dishwash-cafe",
+      "name": "업소용 언더카운터 식기세척기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 언더카운터 식기세척기 (카페·베이커리·디저트 · c05_b09) — Brushed-steel front-door commercial glasswasher with steam gauge and blue cup rack resting on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "업소용 언더카운터 식기세척기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-milk-crate-stack",
+      "name": "우유 크레이트·원두박스 적재",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "우유 크레이트·원두박스 적재 (카페·베이커리·디저트 · c05_b09) — Stacked blue plastic café milk crates filled with fresh milk cartons beside kraft coffee bean boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "우유 크레이트·원두박스 적재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-apron-hook-wall",
+      "name": "바리스타 앞치마 벽걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바리스타 앞치마 벽걸이 (카페·베이커리·디저트 · c05_b09) — Wooden café backroom peg rail hung with denim and olive canvas barista aprons and kitchen towels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "바리스타 앞치마 벽걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-cup-wash-rack",
+      "name": "머그잔 세척 랙 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "머그잔 세척 랙 트롤리 (카페·베이커리·디저트 · c05_b09) — Rolling grey commercial dishwasher rack stacked high with sparkling inverted café ceramic mugs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "머그잔 세척 랙 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-delivery-pack-st",
+      "name": "배달 포장 스테이션 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "배달 포장 스테이션 테이블 (카페·베이커리·디저트 · c05_b09) — Compact packing counter with kraft delivery bags, cup sealing tape, insulated pouches, and receipt printer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "배달 포장 스테이션 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-espresso-knockbox",
+      "name": "스탠딩 커피 찌꺼기 넉박스",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "스탠딩 커피 찌꺼기 넉박스 (카페·베이커리·디저트 · c05_b09) — Tall matte-black commercial barista espresso knock-box chute with rubber knock bar and coffee grounds",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "스탠딩 커피 찌꺼기 넉박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-water-filter-sys",
+      "name": "업소용 정수 필터 시스템",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 정수 필터 시스템 (카페·베이커리·디저트 · c05_b09) — Triple vertical commercial café water-filtration cartridges mounted neatly with braided supply hoses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "업소용 정수 필터 시스템"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-menu-stand-floor",
+      "name": "입구 스탠딩 메뉴 거치대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "입구 스탠딩 메뉴 거치대 (카페·베이커리·디저트 · c05_b09) — Sleek brass-and-walnut floor podium stand displaying an open café brunch & dessert menu",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "입구 스탠딩 메뉴 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-pendant-light-3",
+      "name": "3구 글라스 펜던트 조명",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "3구 글라스 펜던트 조명 (카페·베이커리·디저트 · c05_b10) — Ceiling-suspended bar holding three warm glowing ribbed amber-glass café pendant lamps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "3구 글라스 펜던트 조명"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-wall-shelf-cups",
+      "name": "카페 머그·원두 벽 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 머그·원두 벽 선반 (카페·베이커리·디저트 · c05_b10) — Two-tier oak café wall shelf lined with stacked pastel espresso cups, drippers, and small trailing ivy",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 머그·원두 벽 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-photo-mirror-cf",
+      "name": "카페 포토존 영문 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "카페 포토존 영문 거울 (카페·베이커리·디저트 · c05_b10) — Trendy arched full-length café selfie mirror with tiny cream lettering and dried flowers beside base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 포토존 영문 거울"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-flower-cart-cf",
+      "name": "카페 입구 생화 데코 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 입구 생화 데코 카트 (카페·베이커리·디저트 · c05_b10) — Charming wooden flower-café cart filled with zinc buckets of tulips, daisies, and eucalyptus",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 입구 생화 데코 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-plant-olive-cafe",
+      "name": "카페 대형 토분 올리브나무",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "카페 대형 토분 올리브나무 (카페·베이커리·디저트 · c05_b10) — Large weathered Mediterranean terracotta planter with sculptural silvery-green café olive tree",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 대형 토분 올리브나무"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-espresso-art-frm",
+      "name": "커피 추출 일러스트 액자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "커피 추출 일러스트 액자 (카페·베이커리·디저트 · c05_b10) — Slim walnut framed minimalist botanical coffee-bean and moka-pot illustration poster (Class B)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "커피 추출 일러스트 액자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-open-sign-hang",
+      "name": "유리문 OPEN·CLOSED 걸이",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "유리문 OPEN·CLOSED 걸이 (카페·베이커리·디저트 · c05_b10) — Wooden hanging café door plaque painted deep forest green with crisp cream 'OPEN' lettering",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "유리문 OPEN·CLOSED 걸이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-coat-basket-seat",
+      "name": "좌석 옆 가방 보관 바구니",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "좌석 옆 가방 보관 바구니 (카페·베이커리·디저트 · c05_b10) — Compact foldable canvas-and-wood café floor basket designed for guests' handbags beside chairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "좌석 옆 가방 보관 바구니"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-speaker-vintage-cf",
+      "name": "카페 벽걸이 빈티지 스피커",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "카페 벽걸이 빈티지 스피커 (카페·베이커리·디저트 · c05_b10) — Warm walnut bookshelf café audio speaker with woven cream grille and brass badge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "카페 벽걸이 빈티지 스피커"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c05-wifi-qr-stand",
+      "name": "와이파이·QR 테이블 스탠드",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "와이파이·QR 테이블 스탠드 (카페·베이커리·디저트 · c05_b10) — Tiny walnut acrylic café counter plaque displaying crisp mini Wi-Fi icon and QR square",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c05_cafe_bakery",
+        "상업",
+        "카페",
+        "베이커리",
+        "디저트",
+        "와이파이·QR 테이블 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

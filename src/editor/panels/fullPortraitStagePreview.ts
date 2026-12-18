@@ -13,6 +13,8 @@ import { el } from "@/util/dom";
 export const FULL_PORTRAIT_SAMPLE_RESOURCE_ID = "shared-modern-uni-girl-long-expressions-full-base";
 export const FULL_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID = "shared-modern-uni-boy-navy-expressions-full-base";
 export const FULL_PORTRAIT_CORNER_FACE_SAMPLE_RESOURCE_ID = "shared-modern-uni-girl-long-expressions-bust-base";
+export const BUST_PORTRAIT_SAMPLE_RESOURCE_ID = "shared-modern-uni-girl-long-expressions-bust-happy";
+export const BUST_PORTRAIT_PARTNER_SAMPLE_RESOURCE_ID = "shared-modern-uni-boy-navy-expressions-bust-base";
 
 const STAGE_WIDTH = 320;
 const PORTRAIT_ASPECT = 9 / 16;
@@ -23,6 +25,7 @@ export interface FullPortraitStageOptions {
   readonly resourceId: string;
   readonly partnerResourceId?: string;
   readonly veil?: boolean;
+  readonly cinematicBust?: boolean;
   readonly layout: DialogueFullPortraitLayout;
   readonly position?: "left" | "right";
   readonly flipHorizontally?: boolean;
@@ -37,10 +40,12 @@ export function renderFullPortraitStage(options: FullPortraitStageOptions): HTML
   const aspectScale = width / resolution.width;
   const stageScale = width / STAGE_WIDTH;
   const height = Math.round(resolution.height * aspectScale);
+  const isCinematic = Boolean(options.cinematicBust);
+  const isVeilStage = Boolean(options.veil) || isCinematic;
   const portraitHeight = Math.round(height * options.layout.heightRatio);
-  const portraitWidth = Math.round(portraitHeight * (options.veil ? 0.56 : PORTRAIT_ASPECT));
+  const portraitWidth = Math.round(portraitHeight * (isCinematic ? 0.94 : options.veil ? 0.56 : PORTRAIT_ASPECT));
   const drop = Math.round(portraitHeight * options.layout.dropRatio);
-  const inset = Math.round((options.veil ? -4 : SIDE_INSET_PX) * stageScale);
+  const inset = isCinematic ? Math.round(width * 0.04) : Math.round((options.veil ? -4 : SIDE_INSET_PX) * stageScale);
   const url = resolveAssetResourceUrl(options.resourceId, { project });
   const right = options.position === "right";
   const portrait = url
@@ -55,8 +60,10 @@ export function renderFullPortraitStage(options: FullPortraitStageOptions): HTML
     height: `${portraitHeight}px`,
     bottom: `${-drop}px`,
     [right ? "right" : "left"]: `${inset}px`,
-    imageRendering: options.veil || sharedPortraitRendering(options.resourceId, project.system.portraitStyle) === "smooth" ? "auto" : "pixelated",
-    transform: options.flipHorizontally ? "scaleX(-1)" : "",
+    imageRendering: isVeilStage || sharedPortraitRendering(options.resourceId, project.system.portraitStyle) === "smooth" ? "auto" : "pixelated",
+    transform: isCinematic && right ? (options.flipHorizontally ? "" : "scaleX(-1)") : options.flipHorizontally ? "scaleX(-1)" : "",
+    filter: isCinematic ? "brightness(1.02) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.42))" : "",
+    zIndex: isCinematic ? "1" : "",
   });
   const stageChildren: HTMLElement[] = [portrait];
   if (options.partnerResourceId) {
@@ -73,17 +80,30 @@ export function renderFullPortraitStage(options: FullPortraitStageOptions): HTML
       height: `${portraitHeight}px`,
       bottom: `${-drop}px`,
       [right ? "left" : "right"]: `${inset}px`,
-      imageRendering: options.veil || sharedPortraitRendering(options.resourceId, project.system.portraitStyle) === "smooth" ? "auto" : "pixelated",
-      filter: options.veil ? "none" : "brightness(0.82) saturate(0.92)",
+      imageRendering: isVeilStage || sharedPortraitRendering(options.resourceId, project.system.portraitStyle) === "smooth" ? "auto" : "pixelated",
+      filter: isCinematic ? "brightness(0.46) saturate(0.72) drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5))" : options.veil ? "none" : "brightness(0.82) saturate(0.92)",
+      zIndex: isCinematic ? "0" : "",
     });
     stageChildren.push(partnerNode);
   }
   const textGroup = el("div", {
-    attrs: { style: "display:flex;flex-direction:column;gap:2px;min-width:0;" },
-    children: [el("span", { class: "full-portrait-stage-name", text: "소녀" }), el("span", { text: "대사창은 초상 앞에 놓입니다." })],
+    attrs: { style: "display:flex;flex-direction:column;gap:2px;min-width:0;width:100%;" },
+    children: isCinematic
+      ? [
+        el("span", {
+          class: "full-portrait-stage-name",
+          text: "아린",
+          attrs: { style: "color:#eae0cc;font-weight:700;padding-bottom:2px;border-bottom:1px solid rgba(255,255,255,0.16);font-family:\"Pretendard\",\"Noto Sans KR\",system-ui,sans-serif;" },
+        }),
+        el("span", {
+          text: "화자만 밝게 비추고, 아래 베일이 자연스럽게 겹칩니다.",
+          attrs: { style: "color:rgba(244,245,250,0.94);font-family:\"Pretendard\",\"Noto Sans KR\",system-ui,sans-serif;line-height:1.45;" },
+        }),
+      ]
+      : [el("span", { class: "full-portrait-stage-name", text: "소녀" }), el("span", { text: "대사창은 초상 앞에 놓입니다." })],
   });
   const boxChildren: HTMLElement[] = [textGroup];
-  if (options.veil) {
+  if (options.veil && !isCinematic) {
     const cornerUrl = resolveAssetResourceUrl(FULL_PORTRAIT_CORNER_FACE_SAMPLE_RESOURCE_ID, { project });
     if (cornerUrl) {
       const cornerFace = el("img", {
@@ -102,7 +122,20 @@ export function renderFullPortraitStage(options: FullPortraitStageOptions): HTML
     class: "full-portrait-stage-box",
     children: boxChildren,
   });
-  if (options.veil) {
+  if (isCinematic) {
+    Object.assign(boxNode.style, {
+      inset: "auto 0 0 0",
+      border: "0",
+      borderRadius: "0",
+      padding: "16px 7% 8px 7%",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "flex-start",
+      gap: "3px",
+      zIndex: "2",
+      background: "linear-gradient(180deg, rgba(6, 7, 12, 0) 0%, rgba(6, 7, 12, 0.45) 32%, rgba(6, 7, 12, 0.82) 66%, rgba(5, 6, 10, 0.94) 100%)",
+    });
+  } else if (options.veil) {
     Object.assign(boxNode.style, {
       inset: "auto 0 0 0",
       border: "0",

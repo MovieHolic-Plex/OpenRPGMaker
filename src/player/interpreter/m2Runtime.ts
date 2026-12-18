@@ -83,9 +83,12 @@ function executeByTitle(
     return;
   }
   if (title === "Tint Screen") {
-    // color 필드(색 이름)를 우선 사용하고, value(r,g,b / hex)가 있으면 그것을 사용.
-    const explicit = optionalFieldString(fields, "value", "");
-    runtime.screen.tint = explicit || fieldString(fields, "color", "neutral");
+    // color:"neutral"/"none"/"clear" 이 함께 오면 value:"#ffffff" 를 백색 덮개로 덮지 않고 중립 해제로 처리한다(r7-05 백색 워시아웃 방지).
+    const color = fieldString(fields, "color", "neutral").trim();
+    const explicit = optionalFieldString(fields, "value", "").trim();
+    const neutralColor = /^(?:neutral|none|clear|reset)$/iu.test(color);
+    const whiteReset = neutralColor && (!explicit || /^#(?:fff|ffffff)$/iu.test(explicit) || /^rgb\(\s*255\s*,\s*255\s*,\s*255\s*\)$/iu.test(explicit));
+    runtime.screen.tint = whiteReset ? "neutral" : (explicit || color);
     // New commands use durationMs. Keep the old duration field readable for
     // imported projects, where small values were authored in seconds.
     runtime.screen.tintDurationMs = tintDurationMs(fields);

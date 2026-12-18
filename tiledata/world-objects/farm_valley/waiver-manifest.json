@@ -1,0 +1,185 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-farm-valley-topoff-fm04-2026-12-11 (30 Carbon Medium 1-pass farm_valley sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-prs.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-prs"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-keg.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-keg"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-arc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-arc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-bar.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-bar"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-shf.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-shf"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-vat.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-vat"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-crt.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-crt"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-chs.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-chs"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-jam.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-jam"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b01/pieces/fm-w04-win-mat.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-win-mat"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-pmp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-stg.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-stg"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-pie.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-pie"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-apl.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-apl"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-arc.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-arc"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-cdr.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-cdr"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-whl.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-whl"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-wgn.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-wgn"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-scr.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-scr"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b02/pieces/fm-w04-fst-pet.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-fst-pet"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-hve.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-hve"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-ext.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-ext"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-flw.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-flw"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-dck.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-dck"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-swg.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-swg"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-brh.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-brh"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-pnd.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-pnd"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-pot.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-pot"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-tre.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-tre"
+    },
+    {
+      "png": "tiledata/world-objects/farm_valley/fm04_winery_festival_apiary/fm04_b03/pieces/fm-w04-api-stp.png",
+      "kind": "other",
+      "chipset": "farm_valley",
+      "label": "farm_valley/world_objects/fm04_winery_festival_apiary/fm-w04-api-stp"
+    }
+  ]
+}

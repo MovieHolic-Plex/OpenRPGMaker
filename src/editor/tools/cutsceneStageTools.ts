@@ -55,7 +55,7 @@ const STEP_SCHEMA: JsonSchema = {
     animationId: { type: "string", description: "animate: 게임의 전투 애니메이션 id(database.battleAnimations, 예: anim_scarloxy_fire)" },
     direction: { type: "string", enum: ["in", "out"], description: "fade: 검정으로 사라짐(out)/나타남(in)" },
     tintColor: { type: "string", description: "tint: 화면 색조 — 'night'류 이름 대신 '#rrggbb' 또는 'r,g,b,알파'(예: '20,30,80,0.45' 푸른 밤, '255,140,60,0.25' 노을, 'none' 해제)" },
-    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog"], description: "weather: 날씨(intensity 0~1)" },
+    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog", "meteor", "petals"], description: "weather: 날씨(intensity 0~1)" },
     show: { type: "boolean", description: "letterbox: 영화식 위아래 띠 켜기/끄기" },
     mode: { type: "string", enum: ["pan", "follow", "fixed", "return"], description: "camera: 맵 카메라(x,y 맵 칸, zoom 배율)" }, zoom: { type: "number" },
     touching: { type: "array", items: { type: "string" }, description: "expect: 이 시점에 몸이 닿아야 하는 두 배우" }, min: { type: "number", minimum: 0, maximum: 1 },

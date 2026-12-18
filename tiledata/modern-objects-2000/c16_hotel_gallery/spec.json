@@ -1,0 +1,3227 @@
+{
+  "packId": "mo2k-c16-hotel-gallery",
+  "title": "현대 오브젝트 2000 C16 — 호텔·웨딩·미술관·전시 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (호텔·웨딩·미술관·전시, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C16 (호텔·웨딩·미술관·전시), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c16",
+    "3/4",
+    "object-gen-v2",
+    "문화",
+    "호텔",
+    "웨딩",
+    "미술관"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c16-hotel-front-desk",
+      "name": "5성급 호텔 대리석 프론트 체크인 데스크",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "5성급 호텔 대리석 프론트 체크인 데스크 (호텔·웨딩·미술관·전시 · c16_b01) — Grand luxury hotel front reception counter with veined ivory marble top, warm walnut fluted paneling, brass trim, and dual POS terminals",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "5성급 호텔 대리석 프론트 체크인 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-concierge-podium",
+      "name": "호텔 컨시어지 원목 포디엄 & 골드 키랙",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 컨시어지 원목 포디엄 & 골드 키랙 (호텔·웨딩·미술관·전시 · c16_b01) — Polished walnut and brushed-brass hotel concierge desk with leather guest ledger, gold service bell, and city map holder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 컨시어지 원목 포디엄 & 골드 키랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-bellboy-cart",
+      "name": "호텔 골드 벨보이 러기지 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 골드 벨보이 러기지 카트 (호텔·웨딩·미술관·전시 · c16_b01) — Iconic gleaming brass birdcage hotel bellman luggage trolley with burgundy carpeted deck loaded with two hard-shell suitcases",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 골드 벨보이 러기지 카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-lobby-flower-urn",
+      "name": "호텔 로비 대형 생화 센터피스 대리석 화병",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 로비 대형 생화 센터피스 대리석 화병 (호텔·웨딩·미술관·전시 · c16_b01) — Monumental hotel atrium floral centerpiece in a tall marble pedestal urn overflowing with white lilies, roses, and trailing greenery",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 로비 대형 생화 센터피스 대리석 화병"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-lobby-velvet-sofa",
+      "name": "호텔 로비 라운드 벨벳 라운지 소파",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 로비 라운드 벨벳 라운지 소파 (호텔·웨딩·미술관·전시 · c16_b01) — Plush emerald-teal tufted velvet luxury hotel lobby sofa with brass tapered legs and cream silk accent cushions",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 로비 라운드 벨벳 라운지 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-keycard-kiosk",
+      "name": "호텔 무인 셀프 체크인·키카드 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 무인 셀프 체크인·키카드 키오스크 (호텔·웨딩·미술관·전시 · c16_b01) — Sleek matte-bronze and glass hotel self-check-in kiosk with passport scanner, glowing touch screen, and RFID keycard dispenser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 무인 셀프 체크인·키카드 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-revolving-door",
+      "name": "호텔 정문 골드 프레임 회전 유리문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 정문 골드 프레임 회전 유리문 (호텔·웨딩·미술관·전시 · c16_b01) — Grand 4-wing brass-framed glass hotel revolving entrance door assembly with domed canopy rim and red welcome runner edge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 정문 골드 프레임 회전 유리문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-world-clock-wall",
+      "name": "호텔 프론트 뒤 세계시계 4구 월패널",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "호텔 프론트 뒤 세계시계 4구 월패널 (호텔·웨딩·미술관·전시 · c16_b01) — Slim brushed-brass wall bar displaying four synchronized analog world clocks for Seoul, Tokyo, London, and New York",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 프론트 뒤 세계시계 4구 월패널"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-stanchion-velvet",
+      "name": "호텔 VIP 골드 스탠션 & 버건디 벨벳 로프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 VIP 골드 스탠션 & 버건디 벨벳 로프 (호텔·웨딩·미술관·전시 · c16_b01) — Pair of weighted polished-brass hotel queue stanchion posts linked by a draped deep-crimson braided velvet barrier rope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 VIP 골드 스탠션 & 버건디 벨벳 로프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-umbrella-stand-ht",
+      "name": "호텔 로비 우산 포장기 & 대리석 우산꽂이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 로비 우산 포장기 & 대리석 우산꽂이 (호텔·웨딩·미술관·전시 · c16_b01) — Stainless-steel hotel automatic rain umbrella wrapper machine beside a compact brass-ringed marble umbrella stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 로비 우산 포장기 & 대리석 우산꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-suite-king-bed",
+      "name": "호텔 스위트 킹베드 & 패브릭 헤드보드",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 스위트 킹베드 & 패브릭 헤드보드 (호텔·웨딩·미술관·전시 · c16_b02) — Opulent 5-star hotel king bed with tall cream upholstered headboard, crisp white duvet, navy bed runner, and four plump pillows",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 스위트 킹베드 & 패브릭 헤드보드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-roomservice-cart",
+      "name": "호텔 룸서비스 은식기 클로슈 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 룸서비스 은식기 클로슈 트롤리 (호텔·웨딩·미술관·전시 · c16_b02) — White-linen-draped hotel room-service rolling dining trolley topped with silver dome cloches, champagne bucket, and a red rose bud vase",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 룸서비스 은식기 클로슈 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-housekeep-cart",
+      "name": "호텔 하우스키핑 객실정비 린넨 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 하우스키핑 객실정비 린넨 카트 (호텔·웨딩·미술관·전시 · c16_b02) — Dark-walnut and canvas hotel housekeeping service cart neatly stacked with white folded towels, bedding, amenities, and laundry bag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 하우스키핑 객실정비 린넨 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-minibar-cabinet",
+      "name": "호텔 객실 미니바·캡슐커피 & 와인글라스 장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 객실 미니바·캡슐커피 & 와인글라스 장 (호텔·웨딩·미술관·전시 · c16_b02) — Compact dark-oak hotel room minibar credenza with glass-door mini fridge, espresso pod machine, electric kettle, and stemmed wine glasses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 객실 미니바·캡슐커피 & 와인글라스 장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-luggage-rack-hd",
+      "name": "호텔 객실 접이식 원목 캐리어 받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 객실 접이식 원목 캐리어 받침대 (호텔·웨딩·미술관·전시 · c16_b02) — Folding walnut hotel luggage rack with tan leather straps holding an open weekend duffel bag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 객실 접이식 원목 캐리어 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-bathrobe-rack",
+      "name": "호텔 화이트 샤워가운·슬리퍼 오픈 워드로브",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 화이트 샤워가운·슬리퍼 오픈 워드로브 (호텔·웨딩·미술관·전시 · c16_b02) — Open-frame luxury hotel wardrobe alcove displaying two fluffy white cotton bathrobes on wood hangers, safe box, and hotel slippers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 화이트 샤워가운·슬리퍼 오픈 워드로브"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-suite-chaise",
+      "name": "스위트룸 창가 셰즈롱 데이베드 & 사이드테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스위트룸 창가 셰즈롱 데이베드 & 사이드테이블 (호텔·웨딩·미술관·전시 · c16_b02) — Curved cream boucle hotel suite chaise lounge with bolster pillow paired with a petite brass-top marble drink table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "스위트룸 창가 셰즈롱 데이베드 & 사이드테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-ice-vending-alc",
+      "name": "호텔 복도 제빙기 & 아이스버킷 코너",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 복도 제빙기 & 아이스버킷 코너 (호텔·웨딩·미술관·전시 · c16_b02) — Brushed-stainless hotel corridor commercial ice dispenser machine with recessed chute, drip grate, and small chrome ice bucket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 복도 제빙기 & 아이스버킷 코너"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-hotel-valet-std",
+      "name": "호텔 신사복 정장 발렛 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 신사복 정장 발렛 스탠드 (호텔·웨딩·미술관·전시 · c16_b02) — Classic mahogany hotel suite suit-valet stand holding a neatly draped navy blazer, tie bar, and brass pocket tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 신사복 정장 발렛 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-dnd-door-panel",
+      "name": "호텔 객실 호수판 & 초인종·방해금지 패널",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 객실 호수판 & 초인종·방해금지 패널 (호텔·웨딩·미술관·전시 · c16_b02) — Sleek backlit brushed-brass hotel room number plate with illuminated 'Do Not Disturb' red indicator and keycard reader",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 객실 호수판 & 초인종·방해금지 패널"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-buffet-chafing",
+      "name": "호텔 조식 뷔페 실버 채핑디시 온열 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 조식 뷔페 실버 채핑디시 온열 테이블 (호텔·웨딩·미술관·전시 · c16_b03) — Long granite-topped hotel breakfast buffet island fitted with three gleaming stainless roll-top chafing dishes and serving tongs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 조식 뷔페 실버 채핑디시 온열 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-salad-ice-bar",
+      "name": "호텔 뷔페 샐러드·해산물 얼음 콜드바",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 뷔페 샐러드·해산물 얼음 콜드바 (호텔·웨딩·미술관·전시 · c16_b03) — Chilled recessed-ice hotel buffet counter displaying colorful fresh greens, salmon platters, fruit bowls, and glass sneeze guard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 뷔페 샐러드·해산물 얼음 콜드바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-omelet-station",
+      "name": "호텔 조식 라이브 오믈렛·에그 스테이션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 조식 라이브 오믈렛·에그 스테이션 (호텔·웨딩·미술관·전시 · c16_b03) — Open chef's live breakfast cooking counter with twin induction skillets, egg bowl, chopped toppings, and brass heat lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 조식 라이브 오믈렛·에그 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-juice-dispenser",
+      "name": "호텔 조식 3구 유리 주스·우유 디스펜서",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 조식 3구 유리 주스·우유 디스펜서 (호텔·웨딩·미술관·전시 · c16_b03) — Three tall glass buffet beverage dispensers on brass stands filled with orange juice, green detox juice, and cold milk",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 조식 3구 유리 주스·우유 디스펜서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-champagne-tower",
+      "name": "호텔 라운지 샴페인 글라스 타워 테이블",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 라운지 샴페인 글라스 타워 테이블 (호텔·웨딩·미술관·전시 · c16_b03) — Glittering 4-tier pyramid of crystal coupe champagne glasses sparkling atop a crisp white-linen round cocktail table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 라운지 샴페인 글라스 타워 테이블"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-afternoon-tea",
+      "name": "애프터눈티 3단 디저트 트레이 & 티세트 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "애프터눈티 3단 디저트 트레이 & 티세트 테이블 (호텔·웨딩·미술관·전시 · c16_b03) — Intimate marble hotel lounge tea table set with a 3-tier silver cake stand loaded with macarons, scones, and porcelain teapot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "애프터눈티 3단 디저트 트레이 & 티세트 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-grand-piano-lby",
+      "name": "호텔 로비 라운지 블랙 그랜드 피아노",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 로비 라운지 블랙 그랜드 피아노 (호텔·웨딩·미술관·전시 · c16_b03) — Glossy ebony concert grand piano with propped open lid showing golden harp strings, ivory keys, brass pedals, and tufted bench",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 로비 라운지 블랙 그랜드 피아노"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-wine-cellar-wall",
+      "name": "이그제큐티브 라운지 유리 와인셀러 캐비닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이그제큐티브 라운지 유리 와인셀러 캐비닛 (호텔·웨딩·미술관·전시 · c16_b03) — Warm amber-backlit glass-front luxury hotel wine vault cabinet packed with horizontal vintage bottles on dark wood racks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "이그제큐티브 라운지 유리 와인셀러 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-plate-warmer-st",
+      "name": "뷔페 접시 보온 디스펜서 & 커트러리 스테이션",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "뷔페 접시 보온 디스펜서 & 커트러리 스테이션 (호텔·웨딩·미술관·전시 · c16_b03) — Stainless-and-wood hotel buffet self-serve station with twin recessed spring-loaded white plate stacks and neatly rolled napkin baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "뷔페 접시 보온 디스펜서 & 커트러리 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-dessert-fountain",
+      "name": "호텔 뷔페 3단 초콜릿 퐁듀 분수 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 뷔페 3단 초콜릿 퐁듀 분수 테이블 (호텔·웨딩·미술관·전시 · c16_b03) — Cascading 3-tier stainless chocolate fondue fountain surrounded by skewers of fresh strawberries and marshmallows on a linen table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 뷔페 3단 초콜릿 퐁듀 분수 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-wedding-arch-fl",
+      "name": "웨딩홀 생화 화이트 플라워 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "웨딩홀 생화 화이트 플라워 아치 (호텔·웨딩·미술관·전시 · c16_b04) — Romantic white-and-blush rose floral wedding ceremony arch draped with sheer ivory chiffon fabric on slender gold pillars",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "웨딩홀 생화 화이트 플라워 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-wedding-pulpit",
+      "name": "예식장 주례단상 & 플라워 코사지 마이크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "예식장 주례단상 & 플라워 코사지 마이크 (호텔·웨딩·미술관·전시 · c16_b04) — Elegant white-and-acrylic wedding officiant lectern decorated with a cascading white orchid bouquet and slender gooseneck microphone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "예식장 주례단상 & 플라워 코사지 마이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-virgin-road-fl",
+      "name": "버진로드 플라워 페데스탈 & 캔들 기둥 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버진로드 플라워 페데스탈 & 캔들 기둥 세트 (호텔·웨딩·미술관·전시 · c16_b04) — Pair of crystal-and-gold aisle pedestals topped with lush white hydrangea globes and glowing glass pillar candles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "버진로드 플라워 페데스탈 & 캔들 기둥 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-wedding-cake-5t",
+      "name": "5단 웨딩 케이크 & 대리석 턴테이블",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "5단 웨딩 케이크 & 대리석 턴테이블 (호텔·웨딩·미술관·전시 · c16_b04) — Tall ornate 5-tier ivory fondant wedding cake trimmed with delicate pastel sugar roses resting on a white-draped cake table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "5단 웨딩 케이크 & 대리석 턴테이블"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-guestbook-desk",
+      "name": "예식장 축의금 접수대 & 방명록 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "예식장 축의금 접수대 & 방명록 테이블 (호텔·웨딩·미술관·전시 · c16_b04) — Korean wedding reception desk draped in crisp white satin with open guestbook, ribboned envelope box, and groom/bride nameplates",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "예식장 축의금 접수대 & 방명록 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-wedding-wreath",
+      "name": "결혼식 축하 3단 화환(리본 스탠드)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "결혼식 축하 3단 화환(리본 스탠드) (호텔·웨딩·미술관·전시 · c16_b04) — Traditional Korean tall 3-tier celebratory wedding floral wreath stand packed with bright gerbera daisies and dual white ribbon banners",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "결혼식 축하 3단 화환(리본 스탠드)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-bride-sofa-thr",
+      "name": "신부대기실 화이트 벨벳 플라워 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "신부대기실 화이트 벨벳 플라워 소파 (호텔·웨딩·미술관·전시 · c16_b04) — Dreamy cream velvet scalloped bridal waiting-room loveseat framed by pastel floral garlands and golden side lamps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "신부대기실 화이트 벨벳 플라워 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-wedding-photo-tb",
+      "name": "예식장 로비 웨딩 포토테이블 & 액자 장식",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "예식장 로비 웨딩 포토테이블 & 액자 장식 (호텔·웨딩·미술관·전시 · c16_b04) — Ivory-draped wedding gallery photo table arranged with gold-framed couple portraits, fairy candles, and miniature eucalyptus vases",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "예식장 로비 웨딩 포토테이블 & 액자 장식"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-banquet-round-8",
+      "name": "웨딩 연회장 8인 원형 만찬 테이블",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "웨딩 연회장 8인 원형 만찬 테이블 (호텔·웨딩·미술관·전시 · c16_b04) — Formal circular wedding banquet table with floor-length white linen, central tall floral centerpiece, fine china plates, and Chiavari chairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "웨딩 연회장 8인 원형 만찬 테이블"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-wedding-dress-mn",
+      "name": "웨딩드레스 숍 쇼윈도 마네킹 & 베일",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "웨딩드레스 숍 쇼윈도 마네킹 & 베일 (호텔·웨딩·미술관·전시 · c16_b04) — Couture white lace ballgown wedding dress with flowing sheer cathedral veil displayed on a velvet boutique mannequin podium",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "웨딩드레스 숍 쇼윈도 마네킹 & 베일"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-art-oil-landscape",
+      "name": "미술관 대형 풍경 유화 골드 액자(벽걸이)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "미술관 대형 풍경 유화 골드 액자(벽걸이) (호텔·웨딩·미술관·전시 · c16_b05) — Museum-scale framed impressionist coastal landscape oil painting inside an ornate antique-gold frame with subtle picture spotlight",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "미술관 대형 풍경 유화 골드 액자(벽걸이)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-art-abstract-pop",
+      "name": "현대미술관 컬러블록 추상화 대형 캔버스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현대미술관 컬러블록 추상화 대형 캔버스 (호텔·웨딩·미술관·전시 · c16_b05) — Crisp museum gallery modern geometric color-field abstract painting in cobalt, ochre, and vermilion with thin white floating frame",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "현대미술관 컬러블록 추상화 대형 캔버스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-art-triptych",
+      "name": "갤러리 3연작(트립티크) 모노톤 판화 세트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "갤러리 3연작(트립티크) 모노톤 판화 세트 (호텔·웨딩·미술관·전시 · c16_b05) — Three synchronized slim black-framed contemporary gallery art prints hung in a clean horizontal triptych with wall caption plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "갤러리 3연작(트립티크) 모노톤 판화 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-marble-bust-ped",
+      "name": "미술관 화이트 플린스 위 고전 대리석 흉상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미술관 화이트 플린스 위 고전 대리석 흉상 (호텔·웨딩·미술관·전시 · c16_b05) — Sculpted white classical marble portrait bust displayed atop a minimalist gallery-white square plinth with small brass title label",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "미술관 화이트 플린스 위 고전 대리석 흉상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-modern-metal-sc",
+      "name": "현대미술관 추상 브론즈·크롬 조형물 좌대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "현대미술관 추상 브론즈·크롬 조형물 좌대 (호텔·웨딩·미술관·전시 · c16_b05) — Twisting abstract gleaming brass-and-steel ribbon sculpture mounted on a low charcoal museum gallery pedestal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "현대미술관 추상 브론즈·크롬 조형물 좌대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-gallery-bench",
+      "name": "미술관 전시실 미니멀 가죽 중앙 감상 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "미술관 전시실 미니멀 가죽 중앙 감상 벤치 (호텔·웨딩·미술관·전시 · c16_b05) — Iconic modernist gallery viewing bench with tufted black leather seat cushion and sleek stainless-steel legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "미술관 전시실 미니멀 가죽 중앙 감상 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-gallery-wall-div",
+      "name": "미술관 이동식 화이트 가벽 & 스포트라이트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "미술관 이동식 화이트 가벽 & 스포트라이트 (호텔·웨딩·미술관·전시 · c16_b05) — Freestanding gallery exhibition partition wall mounting a vibrant portrait painting beneath twin ceiling-bar track lights",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "미술관 이동식 화이트 가벽 & 스포트라이트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-media-art-screen",
+      "name": "미디어아트 전시 대형 프로젝션 큐브 월",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "미디어아트 전시 대형 프로젝션 큐브 월 (호텔·웨딩·미술관·전시 · c16_b05) — Dark contemporary media-art installation monolith screen glowing with flowing cyan and magenta digital wave visuals",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "미디어아트 전시 대형 프로젝션 큐브 월"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-audio-guide-desk",
+      "name": "미술관 오디오가이드 대여·도슨트 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미술관 오디오가이드 대여·도슨트 데스크 (호텔·웨딩·미술관·전시 · c16_b05) — Minimalist white museum visitor desk displaying a charging dock of black audio-guide handsets, headphones, and folded exhibition maps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "미술관 오디오가이드 대여·도슨트 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-rope-barrier-gal",
+      "name": "갤러리 와이어 보호선 & 작품 해설 스탠드",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "갤러리 와이어 보호선 & 작품 해설 스탠드 (호텔·웨딩·미술관·전시 · c16_b05) — Low minimalist museum matte-black protective tension-wire stanchions with an angled white exhibition curatorial placard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "갤러리 와이어 보호선 & 작품 해설 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-museum-celadon",
+      "name": "박물관 유리 진열관(고려청자 매병 전시)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "박물관 유리 진열관(고려청자 매병 전시) (호텔·웨딩·미술관·전시 · c16_b06) — Museum climate-controlled tall glass vitrine showcase illuminating a jade-green Korean celadon vase on a dark velvet pedestal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박물관 유리 진열관(고려청자 매병 전시)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-museum-crown",
+      "name": "박물관 중앙 유리관(황금 왕관 국보 전시)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "박물관 중앙 유리관(황금 왕관 국보 전시) (호텔·웨딩·미술관·전시 · c16_b06) — Spotlighted four-sided museum glass display cube protecting an intricate ancient golden royal crown with tiny jade comma-beads",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박물관 중앙 유리관(황금 왕관 국보 전시)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-museum-scroll-cs",
+      "name": "박물관 가로형 고문서·고지도 경사 유리케이스",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "박물관 가로형 고문서·고지도 경사 유리케이스 (호텔·웨딩·미술관·전시 · c16_b06) — Wide museum slanted glass table vitrine displaying an unrolled aged calligraphic scroll and hand-drawn historical map",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박물관 가로형 고문서·고지도 경사 유리케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-dino-skull-ped",
+      "name": "자연사박물관 티라노 공룡 두개골 화석 전시",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "자연사박물관 티라노 공룡 두개골 화석 전시 (호텔·웨딩·미술관·전시 · c16_b06) — Dramatic fossilized Tyrannosaurus dinosaur skull mounted on dark steel rods atop a charcoal natural-history museum plinth with plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "자연사박물관 티라노 공룡 두개골 화석 전시"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-mineral-vitrine",
+      "name": "자연사박물관 수정·운석 광물 표본 진열장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자연사박물관 수정·운석 광물 표본 진열장 (호텔·웨딩·미술관·전시 · c16_b06) — Illuminated museum glass cabinet holding purple amethyst geodes, golden pyrite cubes, and a dark iron meteorite specimen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "자연사박물관 수정·운석 광물 표본 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-ship-model-case",
+      "name": "해양박물관 유리관 속 목조 범선 모형",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해양박물관 유리관 속 목조 범선 모형 (호텔·웨딩·미술관·전시 · c16_b06) — Detailed miniature wooden historical tall ship with furled sails enclosed inside a polished walnut-base glass museum showcase",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "해양박물관 유리관 속 목조 범선 모형"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-armor-display",
+      "name": "역사박물관 유리관 속 전통 갑옷·투구 전시",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "역사박물관 유리관 속 전통 갑옷·투구 전시 (호텔·웨딩·미술관·전시 · c16_b06) — Tall museum security vitrine displaying an ornate lacquered historical warrior armor suit and helmet on an upright stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "역사박물관 유리관 속 전통 갑옷·투구 전시"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-globe-orrery",
+      "name": "과학박물관 대형 황동 천구의·행성 모형",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과학박물관 대형 황동 천구의·행성 모형 (호텔·웨딩·미술관·전시 · c16_b06) — Intricate museum brass armillary sphere and planetary orrery sculpture resting on a dark oak octagonal display pedestal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "과학박물관 대형 황동 천구의·행성 모형"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-museum-touch-tbl",
+      "name": "박물관 인터랙티브 유물 탐색 터치 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "박물관 인터랙티브 유물 탐색 터치 테이블 (호텔·웨딩·미술관·전시 · c16_b06) — Modern angled museum interactive multi-touch digital kiosk table displaying 3D artifact blueprints and glowing timeline buttons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박물관 인터랙티브 유물 탐색 터치 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-museum-shop-rack",
+      "name": "박물관 뮤지엄숍 도록·엽서·굿즈 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "박물관 뮤지엄숍 도록·엽서·굿즈 매대 (호텔·웨딩·미술관·전시 · c16_b06) — Bright museum gift-shop birch-wood display stand neatly stocked with glossy art catalogs, tote bags, and miniature souvenir replicas",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박물관 뮤지엄숍 도록·엽서·굿즈 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-expo-booth-wall",
+      "name": "박람회(코엑스형) 모듈형 전시 부스 백월",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "박람회(코엑스형) 모듈형 전시 부스 백월 (호텔·웨딩·미술관·전시 · c16_b07) — Trade-show aluminum-truss exhibition booth backdrop with crisp illuminated graphic banner, mounted demo monitor, and shelving",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박람회(코엑스형) 모듈형 전시 부스 백월"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-expo-reg-counter",
+      "name": "박람회 사전등록·명찰 발급 인포 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "박람회 사전등록·명찰 발급 인포 데스크 (호텔·웨딩·미술관·전시 · c16_b07) — Sleek white-and-blue convention registration counter with barcode badge printers, lanyard racks, and 'CHECK-IN' signage",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박람회 사전등록·명찰 발급 인포 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-rollup-xbanner",
+      "name": "행사장 X배너 & 롤업 스탠드 2종 세트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "행사장 X배너 & 롤업 스탠드 2종 세트 (호텔·웨딩·미술관·전시 · c16_b07) — Pair of slim portable convention pull-up vertical banner stands printed with crisp bold event graphics and color blocks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "행사장 X배너 & 롤업 스탠드 2종 세트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-indie-game-kiosk",
+      "name": "게임쇼(지스타형) 시연대 & 헤드셋 키오스크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "게임쇼(지스타형) 시연대 & 헤드셋 키오스크 (호텔·웨딩·미술관·전시 · c16_b07) — Vibrant gaming expo demo kiosk stand with glowing neon edge trim, mounted monitor, twin gamepads, and hanging headphones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "게임쇼(지스타형) 시연대 & 헤드셋 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-popup-plinth-set",
+      "name": "성수동 팝업스토어 컬러 아크릴 진열 좌대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성수동 팝업스토어 컬러 아크릴 진열 좌대 (호텔·웨딩·미술관·전시 · c16_b07) — Trendy stepped pastel-and-cobalt acrylic pop-up store product display plinths showcasing limited-edition sneakers and bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "성수동 팝업스토어 컬러 아크릴 진열 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-photozone-neon",
+      "name": "팝업·행사장 포토존 월 & 네온사인 스탠드",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "팝업·행사장 포토존 월 & 네온사인 스탠드 (호텔·웨딩·미술관·전시 · c16_b07) — Instagrammable event photo-wall backdrop with patterned grid, glowing pink-cyan neon sign, and red carpet floor marker",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "팝업·행사장 포토존 월 & 네온사인 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-capsule-prize-wh",
+      "name": "박람회 이벤트 룰렛 원판 돌림판 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "박람회 이벤트 룰렛 원판 돌림판 스탠드 (호텔·웨딩·미술관·전시 · c16_b07) — Colorful multi-slice spinning prize-wheel fortune roulette mounted on a white tripod event stand with red pointer flap",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "박람회 이벤트 룰렛 원판 돌림판 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-brochure-rack-ex",
+      "name": "전시장 지그재그 아크릴 카탈로그·팸플릿 랙",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "전시장 지그재그 아크릴 카탈로그·팸플릿 랙 (호텔·웨딩·미술관·전시 · c16_b07) — Slender silver metal zig-zag trade-show literature rack packed with crisp colorful folded event brochures",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "전시장 지그재그 아크릴 카탈로그·팸플릿 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-conference-stage",
+      "name": "컨퍼런스 강연자 연단 & 패널 토크 의자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "컨퍼런스 강연자 연단 & 패널 토크 의자 (호텔·웨딩·미술관·전시 · c16_b07) — Modern tech-conference presentation setup with illuminated acrylic lectern and three crisp white shell panelist armchairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "컨퍼런스 강연자 연단 & 패널 토크 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-swag-bag-table",
+      "name": "행사장 웰컴키트·에코백 배포 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "행사장 웰컴키트·에코백 배포 테이블 (호텔·웨딩·미술관·전시 · c16_b07) — Black-skirted convention giveaway table neatly lined with canvas conference tote bags, bottled water, and printed lanyards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "행사장 웰컴키트·에코백 배포 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-opera-box-seats",
+      "name": "공연장 버건디 벨벳 객석 4연석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공연장 버건디 벨벳 객석 4연석 (호텔·웨딩·미술관·전시 · c16_b08) — Row of four plush burgundy velvet fold-down theater auditorium seats with polished walnut armrests and brass seat numbers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "공연장 버건디 벨벳 객석 4연석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-ticket-box-off",
+      "name": "극장·공연장 클래식 박스오피스 매표 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "극장·공연장 클래식 박스오피스 매표 부스 (호텔·웨딩·미술관·전시 · c16_b08) — Ornate dark-wood and brass theater box-office ticket booth with arched speaking grille, LED showtime marquee, and ticket roll",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "극장·공연장 클래식 박스오피스 매표 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-conductor-stand",
+      "name": "오케스트라 지휘자 포디엄 & 악보대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오케스트라 지휘자 포디엄 & 악보대 (호텔·웨딩·미술관·전시 · c16_b08) — Carpeted wooden orchestra conductor's podium with safety rail, black music stand holding open symphony score, and baton",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "오케스트라 지휘자 포디엄 & 악보대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-timpani-pair",
+      "name": "콘서트홀 구리 팀파니 드럼 2구 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘서트홀 구리 팀파니 드럼 2구 세트 (호텔·웨딩·미술관·전시 · c16_b08) — Pair of gleaming hammered-copper orchestral kettledrum timpani with white drumheads, tuning pedals, and felt mallets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "콘서트홀 구리 팀파니 드럼 2구 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-concert-harp",
+      "name": "클래식 콘서트 그랜드 골드 하프",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "클래식 콘서트 그랜드 골드 하프 (호텔·웨딩·미술관·전시 · c16_b08) — Majestic carved gilt-gold concert pedal harp with taut vertical strings and curved wooden soundboard",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "클래식 콘서트 그랜드 골드 하프"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-cello-music-std",
+      "name": "오케스트라 첼로 스탠드 & 악보대·의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오케스트라 첼로 스탠드 & 악보대·의자 (호텔·웨딩·미술관·전시 · c16_b08) — Glossy amber-varnished wooden cello resting upright on a floor stand next to a black metal orchestral sheet-music stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "오케스트라 첼로 스탠드 & 악보대·의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-backstage-mirror",
+      "name": "공연장 분장실 전구 할리우드 메이크업 경대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공연장 분장실 전구 할리우드 메이크업 경대 (호텔·웨딩·미술관·전시 · c16_b08) — Backstage theater dressing-room vanity lined with glowing warm-white Hollywood mirror bulbs, makeup palette, wig head, and floral bouquet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "공연장 분장실 전구 할리우드 메이크업 경대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-costume-rack-th",
+      "name": "공연장 백스테이지 무대의상 행거 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공연장 백스테이지 무대의상 행거 랙 (호텔·웨딩·미술관·전시 · c16_b08) — Heavy rolling steel backstage wardrobe rack packed with colorful theatrical velvet cloaks, sequined gowns, and numbered garment tags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "공연장 백스테이지 무대의상 행거 랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-playbill-frame",
+      "name": "극장 로비 뮤지컬 포스터 백라이트 액자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "극장 로비 뮤지컬 포스터 백라이트 액자 (호텔·웨딩·미술관·전시 · c16_b08) — Slim gold-framed backlit theater lobby showcase box displaying a dramatic crimson-and-gold musical stage poster",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "극장 로비 뮤지컬 포스터 백라이트 액자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-coat-check-cntr",
+      "name": "공연장 로비 물품·외투 보관소(코트체크)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공연장 로비 물품·외투 보관소(코트체크) (호텔·웨딩·미술관·전시 · c16_b08) — Polished-wood theater cloakroom counter with numbered claim tags, opera-glasses rental tray, and visible hanging coat rail behind",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "공연장 로비 물품·외투 보관소(코트체크)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-cabana-daybed",
+      "name": "리조트 풀사이드 화이트 린넨 카바나 데이베드",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "리조트 풀사이드 화이트 린넨 카바나 데이베드 (호텔·웨딩·미술관·전시 · c16_b09) — Luxury poolside four-poster teak cabana draped with breezy white curtains shading a plush cushioned resort daybed",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "리조트 풀사이드 화이트 린넨 카바나 데이베드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-pool-sunbed-pair",
+      "name": "인피니티풀 리조트 선베드 & 파라솔 세트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "인피니티풀 리조트 선베드 & 파라솔 세트 (호텔·웨딩·미술관·전시 · c16_b09) — Two white-cushioned teak poolside loungers with rolled mint resort towels flanking a crisp cream cantilever pool umbrella",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "인피니티풀 리조트 선베드 & 파라솔 세트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-towel-hut-pool",
+      "name": "호텔 수영장 비치타월·구명조끼 대여대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 수영장 비치타월·구명조끼 대여대 (호텔·웨딩·미술관·전시 · c16_b09) — Teak-slat hotel poolside towel cabinet neatly stacked with crisp striped white-and-navy pool towels and a bin for returns",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 수영장 비치타월·구명조끼 대여대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-pool-bar-tiki",
+      "name": "리조트 루프탑 풀바 칵테일 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "리조트 루프탑 풀바 칵테일 카운터 (호텔·웨딩·미술관·전시 · c16_b09) — Resort outdoor marble-and-rattan poolside bar counter lined with tropical cocktails, blender, fruit garnish bowls, and woven stools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "리조트 루프탑 풀바 칵테일 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-floating-tray",
+      "name": "풀빌라 조식 플로팅 라탄 트레이(수면용)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "풀빌라 조식 플로팅 라탄 트레이(수면용) (호텔·웨딩·미술관·전시 · c16_b09) — Woven circular resort rattan floating breakfast tray loaded with croissants, fresh berries, orange juice, and tropical hibiscus flowers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "풀빌라 조식 플로팅 라탄 트레이(수면용)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-outdoor-firepit",
+      "name": "루프탑 라운지 원형 유리 파이어핏 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "루프탑 라운지 원형 유리 파이어핏 테이블 (호텔·웨딩·미술관·전시 · c16_b09) — Contemporary low concrete-and-slate rooftop lounge fire-pit table with dancing orange gas flames behind a clear wind-guard rim",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "루프탑 라운지 원형 유리 파이어핏 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-patio-heater-ht",
+      "name": "호텔 테라스 피라미드 불꽃 파티오 히터",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 테라스 피라미드 불꽃 파티오 히터 (호텔·웨딩·미술관·전시 · c16_b09) — Tall brushed-bronze hotel terrace glass-tube pyramid patio flame heater radiating a warm amber glow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 테라스 피라미드 불꽃 파티오 히터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-rooftop-pergola",
+      "name": "루프탑 바 스트링라이트 메탈 퍼걸러 프레임",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "루프탑 바 스트링라이트 메탈 퍼걸러 프레임 (호텔·웨딩·미술관·전시 · c16_b09) — Open-frame matte-black steel rooftop lounge pergola draped with warm glowing Edison café string bulbs overhead",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "루프탑 바 스트링라이트 메탈 퍼걸러 프레임"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-golf-bag-valet",
+      "name": "리조트 로비 골프백 발렛 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "리조트 로비 골프백 발렛 거치대 (호텔·웨딩·미술관·전시 · c16_b09) — Polished-oak resort golf-club bag rack neatly holding three leather golf stand bags with gleaming iron and driver club heads",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "리조트 로비 골프백 발렛 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-jacuzzi-deck",
+      "name": "루프탑 프라이빗 원형 제트 자쿠지 스파",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "루프탑 프라이빗 원형 제트 자쿠지 스파 (호텔·웨딩·미술관·전시 · c16_b09) — Teak-clad octagonal luxury hotel terrace hot-tub jacuzzi filled with bubbling turquoise water and recessed step deck",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "루프탑 프라이빗 원형 제트 자쿠지 스파"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-marble-pillar",
+      "name": "호텔 대연회장 플루티드 대리석 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 대연회장 플루티드 대리석 기둥 (호텔·웨딩·미술관·전시 · c16_b10) — Grand hotel ballroom cream fluted marble architectural column with gilded brass capital and stepped plinth base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 대연회장 플루티드 대리석 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-crystal-lamp-fl",
+      "name": "호텔 로비 대형 크리스탈 플로어 샹들리에",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 로비 대형 크리스탈 플로어 샹들리에 (호텔·웨딩·미술관·전시 · c16_b10) — Tall ornate standing brass-and-crystal candelabra floor lamp radiating warm golden chandelier shimmer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 로비 대형 크리스탈 플로어 샹들리에"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-banquet-easel",
+      "name": "연회장 골드 이젤 & 행사 안내판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "연회장 골드 이젤 & 행사 안내판 (호텔·웨딩·미술관·전시 · c16_b10) — Polished-brass tripod hotel banquet easel holding a crisp dark-navy framed event welcome directory board",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "연회장 골드 이젤 & 행사 안내판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-champagne-bucket",
+      "name": "호텔 라운지 스탠드형 실버 샴페인 쿨러",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 라운지 스탠드형 실버 샴페인 쿨러 (호텔·웨딩·미술관·전시 · c16_b10) — Tall gleaming silver-plated pedestal wine and champagne ice bucket chilling a foil-necked champagne bottle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 라운지 스탠드형 실버 샴페인 쿨러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-fireplace-marble",
+      "name": "부티크 호텔 라운지 대리석 벽난로 & 장작불",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부티크 호텔 라운지 대리석 벽난로 & 장작불 (호텔·웨딩·미술관·전시 · c16_b10) — Carved ivory-marble luxury hotel lounge hearth fireplace glowing with warm golden embers beneath a gilded mantel mirror",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "부티크 호텔 라운지 대리석 벽난로 & 장작불"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-console-table-ht",
+      "name": "호텔 복도 골드 콘솔 테이블 & 도자기 램프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 복도 골드 콘솔 테이블 & 도자기 램프 (호텔·웨딩·미술관·전시 · c16_b10) — Slender marble-and-brass hallway console table decorated with twin blue-and-white ceramic table lamps and a reed diffuser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 복도 골드 콘솔 테이블 & 도자기 램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-mirror-gilded",
+      "name": "호텔 엘리베이터 홀 대형 아치형 골드 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호텔 엘리베이터 홀 대형 아치형 골드 거울 (호텔·웨딩·미술관·전시 · c16_b10) — Full-height arched brass-framed luxury hotel foyer mirror with crisp diagonal glass highlight reflections",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 엘리베이터 홀 대형 아치형 골드 거울"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-ashtray-urn-ht",
+      "name": "호텔 입구 황동·블랙마블 스탠드 휴지통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 입구 황동·블랙마블 스탠드 휴지통 (호텔·웨딩·미술관·전시 · c16_b10) — Upscale matte-black marble and brushed-brass hotel vestibule waste bin with sand-dish top tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 입구 황동·블랙마블 스탠드 휴지통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-shoe-polisher",
+      "name": "호텔 로비 자동 구두광택기(슈폴리셔)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 로비 자동 구두광택기(슈폴리셔) (호텔·웨딩·미술관·전시 · c16_b10) — Brass-and-walnut hotel lobby electric shoe-shine polisher machine with twin fluffy buffing rollers and vertical hand bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 로비 자동 구두광택기(슈폴리셔)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c16-valet-key-box",
+      "name": "호텔 현관 발렛파킹 데스크 & 키 캐비닛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호텔 현관 발렛파킹 데스크 & 키 캐비닛 (호텔·웨딩·미술관·전시 · c16_b10) — Outdoor weatherproof dark-navy and brass hotel valet-parking podium with numbered key-hook drawer and small 'VALET' sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c16_hotel_gallery",
+        "문화",
+        "호텔",
+        "웨딩",
+        "미술관",
+        "호텔 현관 발렛파킹 데스크 & 키 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

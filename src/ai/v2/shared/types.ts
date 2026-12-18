@@ -101,6 +101,8 @@ export interface PlaceSpec {
   readonly dungeonLayout?: import("@/editor/dungeonKit/bboxFloor").BboxDungeonLayout;
   /** (코드 지형 마을, 칸 배치 bbox) 조수가 칸 단위로 쓴 마을 배치 — 형식 src/editor/tools/bboxVillage.ts BBOX_VILLAGE_FORMAT. */
   readonly villageLayout?: import("@/editor/tools/bboxVillage").BboxVillageLayout;
+  /** (평면 칩셋 마을, 얇은 캔버스 배치 — 2026-12-01 조선 탈빌더) 모델이 좌표·곡선 길·강·건물·소품을 직접 쓴 배치 — 형식 src/editor/tools/villageCanvas.ts VILLAGE_CANVAS_FORMAT. */
+  readonly villageCanvas?: import("@/editor/tools/villageCanvas").VillageCanvasLayout;
 }
 
 /** 고치기 패치 — edit_place 의 인자. 명세의 그 부분만 바꾼 뒤 같은 빌더로 다시 짓는다. */
@@ -194,8 +196,10 @@ export interface PersonSpec {
   readonly where?: string;
   readonly at?: { readonly x: number; readonly y: number };
   readonly mapId?: string;
-  /** 외형 낱말(경비병·노인·소녀…). 빌더가 캐릭터 목록에서 고른다. */
+  /** 외형 낱말(경비병·노인·소녀…). chip 을 주지 않을 때 빌더가 캐릭터 목록에서 고른다. */
   readonly looks?: string;
+  /** [Available NPC chips] 목록에서 직접 고른 칩 id(예: "actor2#6", "fp1#2", "people2#7" 또는 업로드 textureKey#index). */
+  readonly chip?: string;
   /** 대사: 처음 말 걸 때 / 두 번째부터(선택). 줄 여럿이면 배열. */
   readonly firstTalk?: readonly string[];
   readonly laterTalk?: readonly string[];
@@ -247,7 +251,7 @@ export type EventBeat =
   /** 인물이 연기처럼 사라진다(그 뒤 맵에서 안 보임). */
   | { readonly do: "vanish"; readonly who: string }
   /** 실제 날씨(setWeather) — 비·폭풍·눈·안개, none 이면 갬. 컷신 뒤에도 남는다. tint 는 화면 색일 뿐 날씨가 아니다. */
-  | { readonly do: "weather"; readonly weather: "rain" | "storm" | "snow" | "fog" | "none"; readonly intensity?: number }
+  | { readonly do: "weather"; readonly weather: "rain" | "storm" | "snow" | "fog" | "meteor" | "petals" | "none"; readonly intensity?: number }
   /** 화면 흔들림(지진·쿵) — 카메라 이동으로 흉내 내지 않는다. */
   | { readonly do: "shake"; readonly strength?: "weak" | "medium" | "strong"; readonly axis?: "both" | "horizontal" | "vertical"; readonly ms?: number }
   /** 번쩍(번개·폭발·마법) — 페이드 아웃으로 흉내 내지 않는다. */

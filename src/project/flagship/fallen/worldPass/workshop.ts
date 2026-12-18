@@ -32,7 +32,17 @@ export const FS_WORKSHOP_RECIPES: readonly Recipe[] = [
 export function buildWorkshop(project: Project, exec: Exec): void {
   const built = exec(project, "build_hand_interior_room", {
     mapId: FS_WORKSHOP_ID, name: "아스텔 · 니나의 공방", ceiling: "wood",
-    layout: { rooms: [{ kind: "alchemy", w: 7, h: 6 }, { kind: "forge", w: 6, h: 5 }, { kind: "storeroom", w: 5, h: 5 }], seed: 9, variant: 0, styleVariant: "A" },
+    layout: {
+      rooms: [
+        { kind: "alchemy", w: 8, h: 7 },
+        { kind: "forge", w: 7, h: 6 },
+        { kind: "storeroom", w: 6, h: 6 },
+        { kind: "living", w: 6, h: 5 },
+      ],
+      seed: 1,
+      variant: 0,
+      styleVariant: "A",
+    },
   });
   const room = mustMap(project, FS_WORKSHOP_ID);
   room.bgm = { mode: "custom", resourceId: "cc0-bgm-rtp-caf-001" };
@@ -53,9 +63,9 @@ export function buildWorkshop(project: Project, exec: Exec): void {
       say(NINA, "두 가지 섞는 건 가방 「조합」에서 네 손으로도 돼.\n셋 넘게 드는 건 내가 해 줄게."),
       { kind: "setSelfSwitch", key: "A", value: true } satisfies Command,
       ...menu,
-    ], { graphic: chipGraphic("tex_easyrpg_charset_people5", 1), trigger: { kind: "action" } }),
+    ], { graphic: chipGraphic("tex_oprn_charset_fantasy_people16", 2), trigger: { kind: "action" } }),
     page("ev_fs_workshop_nina_again", "다시", [{ kind: "selfSwitch", key: "A", value: true } satisfies Condition], menu,
-      { graphic: chipGraphic("tex_easyrpg_charset_people5", 1), trigger: { kind: "action" } }),
+      { graphic: chipGraphic("tex_oprn_charset_fantasy_people16", 2), trigger: { kind: "action" } }),
   ]);
   room.events.push({ id: EXIT_MARK, name: "공방 출구 자리", x: exitCell.x, y: exitCell.y, trigger: { kind: "action" }, commands: [], pages: [] } satisfies GameEvent);
 }

@@ -21,7 +21,7 @@ import {
   runPluginEditorAiTool,
   runPluginEditorLintSync,
 } from "@/editor/plugins/editorPluginHost";
-import { PluginHost, registerSessionPluginHost } from "@/player/plugins/pluginHost";
+import { applyPluginFieldActionsToSession, PluginHost, registerSessionPluginHost } from "@/player/plugins/pluginHost";
 import { executePluginCommand } from "@/player/interpreter/pluginCommand";
 import { executeCommand } from "@/player/interpreter/commandCatalog";
 import type { InterpreterState } from "@/player/interpreter/types";
@@ -628,5 +628,263 @@ describe("OPRN Plugin System (Phase 1–4 & Security L1–L5)", () => {
     expect(roundtripCommands(cmds)).toEqual(cmds);
     expect(coercePluginParams({ a: { type: "number", label: "A", default: 5, min: 0, max: 10 } }, { a: 99 })).toEqual({ a: 10 });
     expect(validatePluginManifest({ id: "BAD ID", name: "", version: "x", permissions: [] }).ok).toBe(false);
+  });
+
+  it("Battle Bridge (ctx.battle) + Field Bridge (ctx.field): runs Frieren mana suppression, hex barrier, Aura scale judgment, and flower-field magic safely", () => {
+    const project = createBlankProject();
+    // Add custom states & animations for Frieren mechanics
+    project.database.states.push(
+      { id: "state_mana_suppress", name: "마력 억제", color: "#88c8ff" },
+      { id: "state_hex_barrier", name: "육각 방어결계", color: "#a0e8ff" },
+      { id: "state_aura_submit", name: "복종의 천칭", color: "#d890ff" },
+    );
+    project.database.battleAnimations.push(
+      { id: "anim_hex_barrier", name: "육각 방어결계", frames: [] },
+      { id: "anim_scale_judge", name: "천칭 심판", frames: [] },
+      { id: "anim_flower_bloom", name: "꽃밭 마법", frames: [] },
+    );
+
+    const frierenSource = `export default definePlugin({
+      id: "frieren-magic",
+      name: "프리렌 마법 체계",
+      version: "1.0.0",
+      permissions: ["runtime:state", "runtime:battle", "runtime:input", "runtime:hud"],
+      commands: {
+        castMeteorNight: {
+          label: "반세기의 유성우",
+          run(ctx) {
+            const p = ctx.game.player();
+            ctx.field.setWeather("meteor", 0.9, 500);
+            ctx.field.playFx("anim_flower_bloom", p.x, p.y);
+          },
+        },
+      },
+      hooks: {
+        onBattleStart(ctx) {
+          const actors = ctx.battle.listBattlers("actor");
+          const hero = actors[0];
+          if (!hero) return;
+          ctx.battle.applyState("actor", hero.id, "state_mana_suppress");
+          ctx.battle.applyState("actor", hero.id, "state_hex_barrier");
+          ctx.battle.log("마력 억제를 유지한 채 방어결계를 전개했다.");
+          ctx.battle.playFx("anim_hex_barrier", "actor", hero.id);
+        },
+        onModifyDamage(ctx, payload) {
+          if (payload.targetSide !== "actor") return payload.damage;
+          const target = ctx.battle.getBattler("actor", payload.targetId);
+          if (!target || !target.states.includes("state_hex_barrier")) return payload.damage;
+          const cost = 20;
+          if (target.mp >= cost) {
+            ctx.battle.consumeMp("actor", target.id, cost);
+            ctx.battle.playFx("anim_hex_barrier", "actor", target.id);
+            ctx.battle.log("육각 방어결계로 공격을 막아냈다!");
+            if (target.mp - cost < cost) {
+              ctx.battle.removeState("actor", target.id, "state_hex_barrier");
+              ctx.battle.log("마력이 바닥나 방어결계가 깨졌다!");
+            }
+            return 0;
+          }
+          ctx.battle.removeState("actor", target.id, "state_hex_barrier");
+          return payload.damage;
+        },
+        onUiAction(ctx, payload) {
+          if (payload.actionId !== "release_mana_scale") return;
+          const hero = ctx.battle.listBattlers("actor")[0];
+          const aura = ctx.battle.listBattlers("enemy")[0];
+          if (!hero || !aura) return;
+          ctx.battle.removeState("actor", hero.id, "state_mana_suppress");
+          ctx.battle.changeMp("actor", hero.id, 60);
+          ctx.battle.playFx("anim_scale_judge", "enemy", aura.id);
+          if (hero.mp + 60 > aura.mp) {
+            ctx.battle.applyState("enemy", aura.id, "state_aura_submit");
+            ctx.battle.log("압도적인 마력 차이에 천칭이 기울었다!");
+          }
+        },
+        onActionInput(ctx, payload) {
+          if (payload.phase !== "field" || payload.key !== "f") return;
+          const p = ctx.game.player();
+          // Valid in-bounds overlay tiles + intentionally out-of-bounds coords that host must ignore
+          ctx.field.setOverlayTile(p.x, p.y, 42, "lower");
+          ctx.field.setOverlayTile(p.x + 1, p.y, 43, "upper");
+          ctx.field.setOverlayTile(-5, 999, 44, "lower");
+          ctx.field.playFx("anim_flower_bloom", p.x, p.y);
+          ctx.field.playFx("anim_flower_bloom", 999, 999);
+          ctx.field.setWeather("petals", 0.75, 400);
+        },
+      },
+    });`;
+
+    const compiled = compilePlugin(frierenSource, { project });
+    expect(compiled.ok, compiled.diagnostics.map((d) => d.message).join("; ")).toBe(true);
+    project.plugins = [buildProjectPluginRecord(frierenSource, compiled, { order: 0 })];
+
+    const session = startSession(project);
+    const currentMap = project.maps[session.currentMapId]!;
+    const authoredLowerOverlayBefore = currentMap.lowerOverlayTiles ? [...currentMap.lowerOverlayTiles] : undefined;
+    const fxCalls: Array<{ animationId: string; x: number; y: number }> = [];
+    const weatherCalls: Array<{ weather: string; intensity: number; transitionMs: number }> = [];
+
+    const host = new PluginHost(project, session, {
+      storage: makeMemoryStorage(),
+      fieldBridge: {
+        executeActions: (actions) => {
+          applyPluginFieldActionsToSession(project, session, currentMap, actions, {
+            onPlayFx: (req) => fxCalls.push(req),
+            onWeather: (step) => weatherCalls.push({ weather: step.weather, intensity: step.intensity, transitionMs: step.transitionMs }),
+          });
+        },
+      },
+    });
+
+    try {
+      // 1. Field bridge via onActionInput ("꽃밭을 만드는 마법")
+      host.dispatchHook("onActionInput", { key: "f", phase: "field" });
+      const idx0 = session.y * currentMap.width + session.x;
+      const idx1 = session.y * currentMap.width + (session.x + 1);
+      expect(session.mapOverrides[currentMap.id]?.lower2?.[idx0]).toBe(42);
+      expect(session.mapOverrides[currentMap.id]?.upper2?.[idx1]).toBe(43);
+      // Authored project map was never mutated
+      expect(currentMap.lowerOverlayTiles).toEqual(authoredLowerOverlayBefore);
+      // Out-of-bounds playFx was dropped by host validation
+      expect(fxCalls).toEqual([{ animationId: "anim_flower_bloom", x: session.x, y: session.y }]);
+      expect(weatherCalls).toEqual([{ weather: "petals", intensity: 0.75, transitionMs: 400 }]);
+      expect(session.m2Runtime?.screen.weather).toBe("petals,0.75");
+
+      // 2. Field bridge via pluginCommand ("반세기의 유성우")
+      const cmdRes = host.runCommand("frieren-magic", "castMeteorNight", {});
+      expect(cmdRes.ok, cmdRes.error).toBe(true);
+      expect(session.m2Runtime?.screen.weather).toBe("meteor,0.9");
+      expect(weatherCalls[weatherCalls.length - 1]).toEqual({ weather: "meteor", intensity: 0.9, transitionMs: 500 });
+
+      // 3. Battle bridge end-to-end inside real createBattleRuntime
+      const troop = project.database.troops[0]!;
+      const enemyRec = project.database.enemies.find((e) => e.id === troop.enemyIds[0])!;
+      enemyRec.stats = { ...enemyRec.stats, maxHp: 500, maxMp: 30, attack: 60 };
+      const actorId = project.database.actors[0]!.id;
+
+      const runtime = createBattleRuntime({
+        project,
+        troopId: troop.id,
+        battleFlow: "gauge",
+        canEscape: true,
+        canLose: true,
+        rng: () => 0.5,
+        party: {
+          levels: { [actorId]: 5 },
+          experience: {},
+          vitals: { [actorId]: { hp: 500, mp: 35 } },
+          partyActorIds: [actorId],
+        },
+        pluginHooks: {
+          onBattleStart: (troopId, bs, bridge) =>
+            host.withBattleStateOverride(bs, () =>
+              host.withBattleBridge(bridge, () => host.dispatchHook("onBattleStart", { troopId }, 100))),
+          onTurnStart: (turn, troopId, bs, bridge) =>
+            host.withBattleStateOverride(bs, () =>
+              host.withBattleBridge(bridge, () => host.dispatchHook("onTurnStart", { turn, troopId }, 100))),
+          onModifyDamage: (ctx, bridge) =>
+            host.withBattleBridge(bridge, () => host.modifyDamage(ctx)),
+        },
+      });
+      host.setBattleBridge(runtime.pluginBridge);
+
+      // onBattleStart applied states, logged message, and played FX
+      const snapStart = runtime.snapshot();
+      const heroStart = snapStart.actors[0]!;
+      expect(heroStart.stateIds).toContain("state_mana_suppress");
+      expect(heroStart.stateIds).toContain("state_hex_barrier");
+      expect(snapStart.timeline.some((e) => e.kind === "special" && e.message?.includes("방어결계"))).toBe(true);
+      expect(snapStart.lastAnimation?.animationId).toBe("anim_hex_barrier");
+
+      // Trigger onModifyDamage when actor is targeted (simulated via modifyDamage with live battleBridge)
+      // Starting MP = 35; barrier consumes 20 -> remaining MP = 15 (< 20), so barrier also breaks!
+      const blockedDmg = host.modifyDamage({
+        attackerId: enemyRec.id,
+        attackerSide: "enemy",
+        targetId: heroStart.recordId,
+        targetSide: "actor",
+        damage: 120,
+        critical: false,
+        magical: true,
+      });
+      expect(blockedDmg).toBe(0);
+      const snapAfterHit = runtime.snapshot();
+      expect(snapAfterHit.actors[0]!.mp).toBe(15);
+      expect(snapAfterHit.actors[0]!.stateIds).not.toContain("state_hex_barrier");
+      expect(snapAfterHit.timeline.some((e) => e.kind === "special" && e.message?.includes("방어결계가 깨졌다"))).toBe(true);
+
+      // Trigger onUiAction during live battle: release mana suppression + Aura scale judgment
+      host.dispatchUiAction("frieren-magic", "release_mana_scale");
+      const snapAfterScale = runtime.snapshot();
+      expect(snapAfterScale.actors[0]!.stateIds).not.toContain("state_mana_suppress");
+      expect(snapAfterScale.actors[0]!.mp).toBeGreaterThan(15);
+      expect(snapAfterScale.enemies[0]!.stateIds).toContain("state_aura_submit");
+      expect(snapAfterScale.lastAnimation?.animationId).toBe("anim_scale_judge");
+      expect(snapAfterScale.timeline.some((e) => e.kind === "special" && e.message?.includes("천칭이 기울었다"))).toBe(true);
+    } finally {
+      host.dispose();
+    }
+  });
+
+  it("Security L2/L3: enforces permissions and queue caps on ctx.battle and ctx.field bridges", () => {
+    const project = createBlankProject();
+    const unauthorizedSrc = `export default definePlugin({
+      id: "unauth-bridge",
+      name: "권한 없음 테스트",
+      version: "1.0.0",
+      permissions: ["runtime:input"],
+      hooks: {
+        onActionInput(ctx, payload) {
+          if (payload.key === "b") ctx.battle.log("nope");
+          if (payload.key === "f") ctx.field.setWeather("meteor", 0.8);
+        },
+      },
+    });`;
+    const compiled = compilePlugin(unauthorizedSrc, { project });
+    expect(compiled.ok).toBe(true);
+    project.plugins = [buildProjectPluginRecord(unauthorizedSrc, compiled, { order: 0 })];
+
+    const session = startSession(project);
+    const host = new PluginHost(project, session, { storage: null });
+    try {
+      host.dispatchHook("onActionInput", { key: "b", phase: "battle" });
+      expect(host.getStatus()[0]!.lastError).toContain('needs "runtime:battle"');
+      expect(host.drainBattleActions()).toHaveLength(0);
+
+      host.dispatchHook("onActionInput", { key: "f", phase: "field" });
+      expect(host.getStatus()[0]!.lastError).toContain('needs "runtime:state"');
+      expect(host.drainFieldActions()).toHaveLength(0);
+    } finally {
+      host.dispose();
+    }
+
+    // Queue overflow atomic rollback check
+    const floodProject = createBlankProject();
+    const floodSrc = `export default definePlugin({
+      id: "flood-bridge",
+      name: "큐 상한 테스트",
+      version: "1.0.0",
+      permissions: ["runtime:state", "runtime:input"],
+      hooks: {
+        onActionInput(ctx) {
+          for (let i = 0; i < 200; i += 1) {
+            ctx.field.setOverlayTile(0, 0, i, "lower");
+          }
+        },
+      },
+    });`;
+    const floodCompiled = compilePlugin(floodSrc, { project: floodProject });
+    expect(floodCompiled.ok).toBe(true);
+    floodProject.plugins = [buildProjectPluginRecord(floodSrc, floodCompiled, { order: 0 })];
+    const floodSession = startSession(floodProject);
+    const floodHost = new PluginHost(floodProject, floodSession, { storage: null });
+    try {
+      floodHost.dispatchHook("onActionInput", { key: "x", phase: "field" });
+      expect(floodHost.getStatus()[0]!.lastError).toContain("Field action queue limit");
+      // Atomic rollback: failed hook leaves zero partial actions queued
+      expect(floodHost.drainFieldActions()).toHaveLength(0);
+    } finally {
+      floodHost.dispose();
+    }
   });
 });

@@ -125,7 +125,20 @@ function leafRequirements(condition: unknown, page: PageRef): Requirement[] {
   return out;
 }
 
-/** 문(transfer)으로 들어가는 방문 목록 — 맵 id → 그 맵으로 옮기는 명령들. */
+function commandTargetMapId(project: Project, c: RawCommand): string | undefined {
+  if (c.kind === "transfer" && typeof c.mapId === "string") return c.mapId;
+  if (c.kind === "triggerEnding" && typeof c.endingId === "string") {
+    return project.endings?.find((ending) => ending.id === c.endingId)?.continueTo?.mapId;
+  }
+  if (c.kind === "callCommonEvent" && typeof c.commonEventId === "string") {
+    const common = project.commonEvents?.find((entry) => entry.id === c.commonEventId);
+    const direct = (common?.commands as readonly RawCommand[] | undefined)?.find((cmd) => cmd.kind === "transfer" && typeof cmd.mapId === "string");
+    if (direct && typeof direct.mapId === "string") return direct.mapId;
+  }
+  return undefined;
+}
+
+/** 문(transfer 또는 다음 막으로 잇는 triggerEnding.continueTo)으로 들어가는 방문 목록 — 맵 id → 그 맵으로 옮기는 명령들. */
 const entryCache = new WeakMap<Project, Map<string, CommandVisit[]>>();
 function entriesInto(project: Project, mapId: string): readonly CommandVisit[] {
   let byMap = entryCache.get(project);
@@ -134,11 +147,11 @@ function entriesInto(project: Project, mapId: string): readonly CommandVisit[] {
     for (const page of allPages(project)) {
       if (!page.map || !page.event) continue;
       visitPageCommands(page, (visit) => {
-        const c = visit.command;
-        if (c.kind === "transfer" && typeof c.mapId === "string" && c.mapId !== page.map!.id) {
-          const list = byMap!.get(c.mapId) ?? [];
+        const to = commandTargetMapId(project, visit.command);
+        if (to && to !== page.map!.id) {
+          const list = byMap!.get(to) ?? [];
           list.push(visit);
-          byMap!.set(c.mapId, list);
+          byMap!.set(to, list);
         }
       });
     }
@@ -395,7 +408,7 @@ function setterMatches(project: Project, req: Requirement, visit: CommandVisit):
       if (c.kind === "changeItem" && c.op !== "-=" && typeof c.itemId === "string" && machineTeaches(project, c.itemId) === req.id) return true;
       return c.kind === "changeParty" && c.action === "add" && typeof c.actorId === "string"
         && actorKnownSkillIds(project, { variables: {}, partyActorIds: [c.actorId] }, c.actorId).has(req.id);
-    case "map": return c.kind === "transfer" && c.mapId === req.id && visit.page.map?.id !== req.id;
+    case "map": return commandTargetMapId(project, c) === req.id && visit.page.map?.id !== req.id;
     case "friendship": {
       if (c.kind !== "changeFriendship" || typeof c.delta !== "number" || c.delta <= 0) return false;
       const key = (typeof c.npcKey === "string" ? c.npcKey.trim() : "") || visit.page.event?.characterId?.trim() || "";
@@ -509,7 +522,7 @@ function dayEndHookTurnsOff(project: Project, switchId: string): boolean {
 
 /** 목표 명령 하나에 이르는 선행 목표 목록(선행 먼저). */
 /** 선행 사슬 깊이 상한 — 요구 하나·문 하나가 한 단씩. 체육관 8곳 + 리그 4단 몬스터 캠페인이 ~30 단이다. */
-const MAX_PLAN_DEPTH = 48;
+const MAX_PLAN_DEPTH = 96;
 
 export function planCriticalPath(project: Project, target: CommandVisit, targetGoal: Goal): CriticalPlan {
   const map = project.maps;
@@ -526,14 +539,16 @@ export function planCriticalPath(project: Project, target: CommandVisit, targetG
   // 잠긴 문도 선행 조건이다(2026-09-24 갤러리 호러: 화실 문의 transfer 페이지가 「화실 개방」 스위치를 기다리고,
   // 그 스위치는 붉은 열쇠 → 조각상 → 레버 → 초상화 퍼즐 사슬 끝에 켜진다). 목표가 시작 조건만으로 못 가는 맵에
   // 있으면, 그 맵으로 들어가는 문 명령 하나를 먼저 목표 사슬에 넣는다 — 그 문의 페이지 조건이 곧 선행 조건이다.
-  const doorVisits = visits.filter((visit) => visit.command.kind === "transfer" && typeof visit.command.mapId === "string"
-    && visit.command.mapId !== visit.page.map!.id);
+  const doorVisits = visits.filter((visit) => {
+    const to = commandTargetMapId(project, visit.command);
+    return typeof to === "string" && to !== visit.page.map!.id;
+  });
   const freeDoor = (visit: CommandVisit): boolean => requirementsOf(project, visit).every((req) => satisfiedAtStart(project, req));
   const openMaps = new Set<string>([project.startMapId]);
   for (let grew = true; grew;) {
     grew = false;
     for (const door of doorVisits) {
-      const to = door.command.mapId as string;
+      const to = commandTargetMapId(project, door.command)!;
       if (!openMaps.has(to) && openMaps.has(door.page.map!.id) && freeDoor(door)) { openMaps.add(to); grew = true; }
     }
   }
@@ -553,7 +568,7 @@ export function planCriticalPath(project: Project, target: CommandVisit, targetG
     if (openMaps.has(mapId) || planned.has(`map:${mapId}`)) return true;
     if (mapsInProgress.has(mapId)) return false;
     mapsInProgress.add(mapId);
-    const doors = doorVisits.filter((door) => door.command.mapId === mapId)
+    const doors = doorVisits.filter((door) => commandTargetMapId(project, door.command) === mapId)
       .sort((a, b) => requirementsOf(project, a).length - requirementsOf(project, b).length);
     let ok = false;
     for (const door of doors) {
@@ -606,11 +621,12 @@ export function planCriticalPath(project: Project, target: CommandVisit, targetG
         const snapshot = snapshotPlan();
         if (planVisit(candidate, depth + 1)) {
           const threshold = req.kind === "variable" && req.op && req.value !== undefined ? req : undefined;
+          const cumulative = Boolean((threshold && threshold.op !== "==") || req.kind === "friendship");
           const friendshipGoal = req.kind === "friendship" ? req : undefined;
           // 문턱 세터와 같은 실행 길에 조건 분기(fork then) 속 덤 세터가 더 있으면 그 분기 조건도 먼저 채운다 — 사진을 봤으면 +100,
           // 쪽지를 읽었으면 +100 처럼 한 번만 열리는 페이지가 분기 덤까지 합쳐야 문턱에 닿는다(2026-10-25 시타마치: 지호 300/400).
           // 덤 조건을 못 채우면 그 덤만 버린다(계획 되돌림) — 본 세터의 계획은 그대로다.
-          if (threshold || friendshipGoal) {
+          if (cumulative) {
             for (const bonus of visits) {
               if (bonus === candidate || bonus.page.page !== candidate.page.page || bonus.page.event !== candidate.page.event) continue;
               if (!bonus.segments.some((segment) => segment.kind === "fork") || !setterMatches(project, req, bonus)) continue;
@@ -619,10 +635,10 @@ export function planCriticalPath(project: Project, target: CommandVisit, targetG
               if (!planVisit(bonus, depth + 1)) restorePlan(bonusSnapshot);
             }
           }
-          const resets = threshold || friendshipGoal ? pageResetGoals(project, candidate, visits) : [];
+          const resets = cumulative ? pageResetGoals(project, candidate, visits) : [];
           // 되풀이할 길이 없는 한 번짜리 세터면 다른 이벤트의 같은 쪽 세터도 계획에 넣어 둔다(선행까지) — 못 푸는 것은 버린다.
           const pool: CommandVisit[] = [];
-          if ((threshold || friendshipGoal) && resets.length === 0) {
+          if (cumulative && resets.length === 0) {
             for (const other of candidates) {
               if (other.page.event === candidate.page.event || pool.some((kept) => kept.page.event === other.page.event)) continue;
               const poolSnapshot = snapshotPlan();
@@ -1015,9 +1031,10 @@ function doorsOn(project: Project, mapId: string, session: PlaySession): Door[] 
     visitPageCommands(ref, (visit) => {
       // 전투에 져야 가는 이동(패배 갈래의 「회복 센터로」)은 문이 아니다 — 1번길 트레이너를 센터로 가는 문으로 세서
       // 회복하러 가지 못하고 지친 채 챔피언에게 도전했다(2026-10-06).
-      if (visit.command.kind === "transfer" && typeof visit.command.mapId === "string" && visit.command.mapId !== mapId
+      const to = commandTargetMapId(project, visit.command);
+      if (to && to !== mapId
         && !/defeatBranch|escapeBranch/u.test(visit.where.path ?? "") && forkPathOpen(visit, session)) {
-        doors.push({ event, to: visit.command.mapId, visit });
+        doors.push({ event, to, visit });
       }
     });
   }
@@ -1214,7 +1231,24 @@ function pathMoves(project: Project, session: PlaySession, mapId: string, from: 
       queue.push({ x: nx, y: ny });
     }
   }
-  if (!goal) return null;
+  if (!goal) {
+    if (!ignoreIds) {
+      const corridorTriggers = (map.events ?? []).filter((event) => {
+        if (event.id === target.id) return false;
+        const page = event.pages?.length ? resolveEventPage(event, session) : undefined;
+        const trig = page ? page.trigger?.kind : event.trigger?.kind;
+        if (trig !== "playerTouch" && trig !== "touch") return false;
+        const blocksBody = (page?.priority ?? "same") === "same" && (page?.overlapForbidden ?? true);
+        if (blocksBody) return false;
+        const raw = JSON.stringify(page?.commands ?? event.commands ?? []);
+        return !/"kind":"(?:transfer|triggerEnding|ending|returnToTitle|gameOver|killPlayer|callCommonEvent)"/u.test(raw);
+      });
+      if (corridorTriggers.length > 0) {
+        return pathMoves(project, session, mapId, from, target, adjacent, new Set(corridorTriggers.map((e) => e.id)), moved);
+      }
+    }
+    return null;
+  }
   const dirs: typeof DIRS[number]["dir"][] = [];
   for (let cursor = key(goal.x, goal.y); cursor !== key(from.x, from.y);) {
     const entry = previous.get(cursor)!;
@@ -1267,6 +1301,11 @@ function acquireFieldSkill(driver: Driver, skills: readonly { readonly id: strin
       };
       const plan = planCriticalPath(project, visit, goal);
       if (plan.unresolved.length > 0) continue;
+      // 앞 막에서 막혔는데 막 엔딩(triggerEnding)을 건너 다음 막에서 배우는 스킬을 찾으러 가면 자기 자신을 다시 지나는 순환이 된다.
+      const crossesUnreachedAct = plan.goals.some((g) => g.visit.command.kind === "triggerEnding"
+        && typeof g.visit.command.endingId === "string"
+        && !driver.last.finalState.endingsReached.includes(g.visit.command.endingId));
+      if (crossesUnreachedAct) continue;
       driver.acquiring.add(skill.id);
       let ok = true;
       for (const step of plan.goals) {
@@ -1285,7 +1324,21 @@ function acquireFieldSkill(driver: Driver, skills: readonly { readonly id: strin
  */
 function unlockWithFieldSkills(driver: Driver, target: GameEvent, adjacent: boolean): { readonly unlocked: boolean; readonly note: string } {
   const project = driver.project;
-  const fieldSkills = project.database.skills.filter((skill) => skill.fieldCommonEventId);
+  const curMapEvents = new Set((project.maps[driver.last.session.currentMapId]?.events ?? []).map((e) => e.id));
+  const fieldSkills = project.database.skills.filter((skill) => {
+    if (!skill.fieldCommonEventId) return false;
+    const ce = project.commonEvents?.find((c) => c.id === skill.fieldCommonEventId);
+    if (!ce) return true;
+    const raw = JSON.stringify(ce.commands ?? []);
+    if (!/"kind":"(?:setSwitch|setSelfSwitch|setVariable|changeTile|transfer)"|"commandId":"m2-/u.test(raw) && !raw.includes("script")) {
+      return false;
+    }
+    const targetMatches = [...raw.matchAll(/"stringVariableId":"fieldAbilityTarget","op":"==","value":"([^"]+)"/gu)].map((m) => m[1]!);
+    if (targetMatches.length > 0 && !targetMatches.some((id) => curMapEvents.has(id))) {
+      return false;
+    }
+    return true;
+  });
   if (fieldSkills.length === 0) return { unlocked: false, note: "" };
   const pathExists = (ignore?: ReadonlySet<string>): boolean => {
     const session = driver.last.session;
@@ -1815,9 +1868,35 @@ function executeGoal(driver: Driver, goal: Goal, escaped = false, trained = 0, h
       return trace(goal.label, true, `${TRANSIENT_NOTE} 한 번만 열리는 세터 페이지(되돌리는 이벤트 없음)라 되풀이할 수 없어 문턱 미달인 채 계속합니다(지금 ${describeProgress(driver, goal)}).`, driver, visit.where);
     }
     if (goal.repeat) return trace(goal.label, false, `되풀이해도 문턱에 닿지 않습니다(지금 ${describeProgress(driver, goal)}).`, driver, visit.where);
-    // 이벤트 안 전투(대개 보스)에져 게임 오버가 났으면 「다른 페이지가 실행됐다」로 보면 오판이다 —
+    const pageHasBattle = JSON.stringify(visit.page.commands ?? []).includes('"battleProcessing"');
+    const canLoseDefeated = !driver.last.finalState.gameOver
+      && (driver.last.log.slice(logBefore).some((line) => /^battle .+: defeat$/u.test(line))
+        || (pageHasBattle && driver.last.session.battleResult === "defeat"));
+    // canLose: true 보스전(달빛의 용 등)은 패배 시 게임 오버 대신 회복 후 한 걸음 물러나 재도전을 허용한다.
+    // 첫 컷신 트리거(ev_fs_b4_wake_0)가 sw_met 을 켜고 꺼지면 같은 맵에서 이제 활성화된 보스 본체(ev_fs_b4_dragon)로 재도전한다.
+    if (canLoseDefeated) {
+      for (let retryRound = 0; retryRound < 8 && !goal.done(driver.last.session, driver.last) && !driver.last.finalState.gameOver && Date.now() <= driver.deadline; retryRound += 1) {
+        const curPage = event.pages?.length ? resolveEventPage(event, driver.last.session) : undefined;
+        let retryEvent: GameEvent | undefined = curPage && JSON.stringify(curPage.commands ?? []).includes('"battleProcessing"') ? event : undefined;
+        if (!retryEvent) {
+          const curMap = project.maps[driver.last.session.currentMapId];
+          retryEvent = (curMap?.events ?? []).find((other) => {
+            const p = other.pages?.length ? resolveEventPage(other, driver.last.session) : undefined;
+            return Boolean(p && JSON.stringify(p.commands ?? []).includes('"battleProcessing"'));
+          });
+        }
+        if (!retryEvent) break;
+        const retryErr = fireEvent(driver, retryEvent, visit);
+        if (retryErr || goal.done(driver.last.session, driver.last)) break;
+        if (driver.last.session.battleResult !== "defeat") break;
+      }
+      if (goal.done(driver.last.session, driver.last)) return trace(goal.label, true, "완료(재도전 승리)", driver, visit.where);
+    }
+    // 이벤트 안 전투(대개 보스)에 져 게임 오버가 났거나 canLose 패배 분기로 빠졌으면 「다른 페이지가 실행됐다」로 보면 오판이다 —
     // 승리 분기의 목표 명령이 실행되지 않은 원인을 전투 패배라고 못박는다(2026-09-24 JRPG 도그푸딩: 등대·잿불 광산 보스전).
-    const lostBattle = driver.last.finalState.gameOver && driver.last.log.some((line) => /^battle .+: defeat$/u.test(line));
+    const lostBattle = (driver.last.finalState.gameOver && driver.last.log.some((line) => /^battle .+: defeat$/u.test(line)))
+      || driver.last.log.slice(logBefore).some((line) => /^battle .+: defeat$/u.test(line))
+      || (pageHasBattle && driver.last.session.battleResult === "defeat");
     if (lostBattle) {
       const battles = driver.last.log.filter((line) => /^(?:battle|random encounter|field spawn)/u.test(line));
       return trace(goal.label, false,
@@ -1930,9 +2009,20 @@ function pathOpenerGoals(project: Project, mapId: string | undefined): Goal[] {
   const openers = new Set<string>();
   for (const event of map.events ?? []) {
     const pages = event.pages ?? [];
-    if (!pages.length || passable(pages[0]!)) continue;
+    if (!pages.length) continue;
+    // 다리·수문 손잡이처럼 changeTile 과 setSwitch(true) 를 함께 실행해 타일 길을 여는 장치도 포함한다.
+    const page0Json = JSON.stringify(pages[0]!.commands ?? []);
+    if (page0Json.includes('"kind":"changeTile"')) {
+      for (const m of page0Json.matchAll(/"kind":"setSwitch","switchId":"([^"]+)","value":true/gu)) {
+        openers.add(m[1]!);
+      }
+    }
+    const blocksInitially = !passable(pages[0]!) || (pages[0]!.priority ?? "same") === "same";
+    if (!blocksInitially) continue;
     for (const page of pages.slice(1)) {
-      if (!passable(page)) continue;
+      const opensLater = (passable(page) && !passable(pages[0]!))
+        || ((pages[0]!.priority ?? "same") === "same" && page.priority === "below");
+      if (!opensLater) continue;
       for (const condition of (page.conditions ?? []) as unknown as RawCommand[]) {
         if (condition.kind === "switch" && condition.value === true && typeof condition.switchId === "string") openers.add(condition.switchId);
       }
@@ -1940,17 +2030,27 @@ function pathOpenerGoals(project: Project, mapId: string | undefined): Goal[] {
   }
   if (!openers.size) return [];
   const goals: Goal[] = [];
+  const seenSwitches = new Set<string>();
   for (const page of allPages(project)) {
     if (page.map?.id !== mapId || !page.event) continue;
     visitPageCommands(page, (visit) => {
       const command = visit.command;
       if (command.kind !== "setSwitch" || command.value !== true || typeof command.switchId !== "string" || !openers.has(command.switchId)) return;
-      // 이 맵에 이미 와 있다(목표가 막혀 다시 시도하는 자리) — 이 맵 진입 요구(문이 단계 뒤에만 열린다)는 채워진 것이다.
-      // 2026-10-29 vm4 terra jrpg: 단계 순서 잠금으로 동굴 문이 「촌장의 부탁」 뒤에만 열리자 레버의 맵 요구가 «처음엔 못 함» 이 되어 레버를 안 당겼다.
-      if (requirementsOf(project, visit).some((req) => !(req.kind === "map" && req.id === mapId) && !satisfiedAtStart(project, req))) return;
       const id = command.switchId;
-      if (goals.some((goal) => goal.visit.command.switchId === id)) return;
-      goals.push({ label: `${requirementLabel(project, { kind: "switch", id })} 켜기(길 막힘 풀기)`, visit, done: (session) => session.switches[id] === true });
+      if (seenSwitches.has(id)) return;
+      const targetGoal: Goal = { label: `${requirementLabel(project, { kind: "switch", id })} 켜기(길 막힘 풀기)`, visit, done: (session) => session.switches[id] === true };
+      // 이 맵에 이미 와 있다(목표가 막혀 다시 시도하는 자리) — 단순 레버는 바로 넣고, 네 화로 순서 퍼즐처럼 같은 맵 선행 사슬이 있는 세터는 사슬째 푼다.
+      if (requirementsOf(project, visit).every((req) => (req.kind === "map" && req.id === mapId) || satisfiedAtStart(project, req))) {
+        seenSwitches.add(id);
+        goals.push(targetGoal);
+        return;
+      }
+      const subPlan = planCriticalPath(project, visit, targetGoal);
+      const localGoals = subPlan.goals.filter((g) => g.visit.page.map?.id === mapId);
+      if (localGoals.length > 0) {
+        seenSwitches.add(id);
+        goals.push(...localGoals);
+      }
     });
   }
   return goals;
@@ -2005,18 +2105,28 @@ function runPlan(project: Project, label: string, goals: readonly Goal[], deadli
     // 선행 조건이 아니라 길 위의 장애물이라서다. 같은 맵의 그런 스위치 세터를 하나씩 켜 보고 다시 시도한다
     // (2026-10-29 vm1 terra/jrpg: 마왕의 동굴 레버 (6,12) → 막힌 바위 (12,14)·(12,15) → 마왕 (20,8)).
     if (!step.ok && !step.soft && /걸어갈 길이 없습니다/u.test(step.detail)) {
-      for (const opener of pathOpenerGoals(project, goal.visit.page.map?.id)) {
-        if (opener.done?.(driver.last.session, driver.last)) continue;
-        const opened = executeGoal(driver, opener);
-        if (!opened.ok) continue;
-        steps.push(opened);
-        step = executeGoal(driver, goal);
-        if (step.ok || !/걸어갈 길이 없습니다/u.test(step.detail)) break;
+      const triedOpeners = new Set<string>();
+      let openerProgress = true;
+      while (openerProgress && !step.ok && /걸어갈 길이 없습니다/u.test(step.detail)) {
+        openerProgress = false;
+        const stuckMapId = driver.last.session.currentMapId || goal.visit.page.map?.id;
+        for (const opener of pathOpenerGoals(project, stuckMapId)) {
+          const openerKey = `${opener.label}|${opener.visit.where.mapId}|${opener.visit.where.eventId}|${opener.visit.where.path}`;
+          if (triedOpeners.has(openerKey) || opener.done?.(driver.last.session, driver.last)) continue;
+          triedOpeners.add(openerKey);
+          const opened = executeGoal(driver, opener);
+          if (!opened.ok) continue;
+          steps.push(opened);
+          if (opener.done?.(driver.last.session, driver.last) === false) continue;
+          openerProgress = true;
+          step = executeGoal(driver, goal);
+          if (step.ok || !/걸어갈 길이 없습니다/u.test(step.detail)) break;
+        }
       }
     }
     steps.push(step);
-    // 긴 몬스터 캠페인은 목표마다 저장 지점을 옮긴다(처음부터 다시 돌리면 시간 상한에 걸린다).
-    if (step.ok && isMonsterPartyGame(project)) checkpoint(driver);
+    // 긴 몬스터 캠페인·다중 막 대형 캠페인(맵 15개 이상)은 목표마다 저장 지점을 옮긴다(처음부터 다시 돌리면 시간 상한에 걸린다).
+    if (step.ok && index < queue.length - 1 && (isMonsterPartyGame(project) || Object.keys(project.maps).length >= 15)) checkpoint(driver);
     if (!step.ok && step.soft) { firstFailure ??= step; continue; }
     if (!step.ok) {
       // 앞에서 경고로 낮춰 지나간 단계(지나간 일시 값·되풀이 못 하는 문턱)가 이 실패의 원인일 수 있다 — 함께 보인다.
@@ -2105,12 +2215,13 @@ export function runAutoPlay(
     }
   }
   const selectedJoins = [...joinByActor.values()].slice(0, MAX_COMPANION_JOINS);
-  const joins = selectedJoins.map((entry) => entry.join);
-  const joinPlans = selectedJoins.map((entry) => entry.plan);
-  const joinGoals = joinPlans.flatMap((joinPlan) => joinPlan.goals);
-  const joinUnresolved = joinPlans.flatMap((joinPlan) => joinPlan.unresolved.map((u) => `선행 조건 ${u.req} 을 채울 이벤트를 찾지 못했습니다`));
-  if (joins.length > 0) {
-    runs.push(runPlan(project, "동료 합류 후", [...joinGoals, ...plan.goals], deadline, [...joinUnresolved, ...preamble]));
+  const joinsBefore = (endingVisit: CommandVisit) =>
+    selectedJoins.filter((entry) => !entry.plan.goals.some((goal) => goal.visit.command === endingVisit.command));
+  const primaryJoins = joinsBefore(target);
+  const primaryJoinGoals = primaryJoins.flatMap((entry) => entry.plan.goals);
+  const primaryJoinUnresolved = primaryJoins.flatMap((entry) => entry.plan.unresolved.map((u) => `선행 조건 ${u.req} 을 채울 이벤트를 찾지 못했습니다`));
+  if (primaryJoins.length > 0) {
+    runs.push(runPlan(project, "동료 합류 후", [...primaryJoinGoals, ...plan.goals], deadline, [...primaryJoinUnresolved, ...preamble]));
   }
   // 나머지 엔딩도 하나씩 걸어 본다 — 추리의 오답 엔딩처럼 「다른 결말」이 소프트락인지는 첫 엔딩만 봐서는 모른다.
   const seenEndings = new Set([endingKey(target)]);
@@ -2121,11 +2232,14 @@ export function runAutoPlay(
     const otherPlan = planCriticalPath(project, other, endingGoal(other));
     const otherPreamble = otherPlan.unresolved.map((u) => `선행 조건 ${u.req} 을 채울 이벤트를 찾지 못했습니다 (${u.for.mapId ?? ""} ${u.for.eventId ?? ""})`);
     const otherRun = runPlan(project, `다른 엔딩 ${key}`, otherPlan.goals, deadline, otherPreamble);
+    const otherJoins = joinsBefore(other);
+    const otherJoinGoals = otherJoins.flatMap((entry) => entry.plan.goals);
+    const otherJoinUnresolved = otherJoins.flatMap((entry) => entry.plan.unresolved.map((u) => `선행 조건 ${u.req} 을 채울 이벤트를 찾지 못했습니다`));
     // 1인 시작 파티(COMPANION_WORDS)에서 다른 엔딩이 합류 없이 걸어가다 3~4인 기준 잡몹·보스에게 지는 거짓 막힘(jrpg-loop-4 ct2·ff2·ff1) —
     // 첫 엔딩과 마찬가지로 동료를 먼저 데려간 실행을 시도해 끝까지 가거나 전투 단계까지 닿으면 그 결과를 채택한다.
-    if (!otherRun.ok && joinGoals.length > 0 && Date.now() <= deadline
+    if (!otherRun.ok && otherJoinGoals.length > 0 && Date.now() <= deadline
       && /(?:random encounter|battle) [^:]+: defeat|이벤트 전투에서 패배해|게임 오버 중에는 retryCheckpoint/u.test(otherRun.failure?.detail ?? "")) {
-      const joinedOther = runPlan(project, `다른 엔딩 ${key}(동료 합류 후)`, [...joinGoals, ...otherPlan.goals], deadline, [...joinUnresolved, ...otherPreamble]);
+      const joinedOther = runPlan(project, `다른 엔딩 ${key}(동료 합류 후)`, [...otherJoinGoals, ...otherPlan.goals], deadline, [...otherJoinUnresolved, ...otherPreamble]);
       if (joinedOther.ok || /(?:random encounter|battle) [^:]+: defeat|이벤트 전투에서 패배해|게임 오버 중에는 retryCheckpoint/u.test(joinedOther.failure?.detail ?? "")) {
         runs.push(joinedOther);
         continue;

@@ -294,7 +294,11 @@ export function shuffledOptions(options: readonly string[], answer: string, seed
 function pickupDoneLines(link: ChainLink): readonly string[] {
   // 사람: 다시 말을 걸면 했던 말을 한 번 더 들려준다(단서를 다시 들을 수 있게) — 표식 줄로 시작하는 다시 읽기 쪽이다.
   if (link.speaker) return link.doneLines?.length ? link.doneLines : link.lines?.length ? [REREAD_PERSON, ...link.lines] : ["…"];
-  const generic = (lines: readonly string[] | undefined) => !lines?.length || lines.every((l) => /^(더는 볼 것이 없다|비어 있다|이미 .+)[.。]?$/u.test(l.trim()));
+  const isDefaultEmpty = (l: string) => {
+    const t = l.trim();
+    return t === "더는 볼 것이 없다" || t === "더는 볼 것이 없다." || t === "비어 있다" || t === "비어 있다.";
+  };
+  const generic = (lines: readonly string[] | undefined) => !lines?.length || lines.every(isDefaultEmpty);
   if (link.reward?.flag && !link.reward.item && generic(link.doneLines) && link.lines?.length) return [REREAD_THING, ...link.lines];
   return link.doneLines ?? ["비어 있다."];
 }
@@ -365,9 +369,18 @@ export function buildPuzzleChain(run: BuildRun, argsIn: ChainArgs): ContentBuild
     if (!res.ok) warnings.push(`물건 ${name} 을 만들지 못했다: ${String(res.summary).slice(0, 120)}`);
     return id;
   };
+  const isValidSwitchId = (value: string): boolean => {
+    if (!value.startsWith("sw_") || value.length <= 3) return false;
+    for (let i = 3; i < value.length; i++) {
+      const c = value.charCodeAt(i);
+      const ok = (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c === 95;
+      if (!ok) return false;
+    }
+    return true;
+  };
   const flag = (name: string, description: string, keep?: string): string => {
-    const switchId = keep && /^sw_[A-Za-z0-9_]+$/u.test(keep) ? keep : `sw_${chainKey}_${slug(name)}`;
-    run.call("declare_story_flag", { action: "declare", id: (switchId === keep ? keep.replace(/^sw_/u, "") : `${chainKey}-${slug(name)}`).replace(/_/gu, "-"), kind: "switch", targetId: switchId, description });
+    const switchId = keep && isValidSwitchId(keep) ? keep : `sw_${chainKey}_${slug(name)}`;
+    run.call("declare_story_flag", { action: "declare", id: (switchId === keep ? keep.slice(3) : `${chainKey}-${slug(name)}`).replaceAll("_", "-"), kind: "switch", targetId: switchId, description });
     return switchId;
   };
   const condFor = (need: string | undefined): Obj[] | string => {
@@ -417,8 +430,37 @@ export function buildPuzzleChain(run: BuildRun, argsIn: ChainArgs): ContentBuild
   // (2026-11-12 Terra 측정 r1-fun: 나디아와 말한 뒤 샘지기 아말이 길을 열지 않아 첫 마을에서 못 나감 — 눈가림 재미 2).
   // 그래서: 이 이벤트만 쓰던 번호가 있으면 그 번호(다시 지어도 같다), 없으면 게임 어디에서도 안 쓰는 번호.
   const slotOwners = new Map<string, Set<string>>();
-  const slotRe = new RegExp(`"(?:sw_${chainKey}_(?:taken|door_open|[a-z0-9_]+_solved)|var_${chainKey})_(\\d+)(?:_wrong)?"`, "gu");
-  for (const m of Object.values(run.ctx.project.maps)) for (const ev of m.events ?? []) for (const hit of JSON.stringify(ev.pages ?? []).matchAll(slotRe)) slotOwners.set(hit[1]!, (slotOwners.get(hit[1]!) ?? new Set<string>()).add(ev.id));
+  const swPrefix = `sw_${chainKey}_`;
+  const varPrefix = `var_${chainKey}_`;
+  const parseSlotFromId = (id: string): string | undefined => {
+    const bare = id.endsWith("_wrong") ? id.slice(0, -"_wrong".length) : id;
+    if (bare.startsWith(varPrefix)) {
+      const rest = bare.slice(varPrefix.length);
+      return rest.length > 0 && [...rest].every((ch) => ch >= "0" && ch <= "9") ? rest : undefined;
+    }
+    if (!bare.startsWith(swPrefix)) return undefined;
+    const rest = bare.slice(swPrefix.length);
+    const lastUs = rest.lastIndexOf("_");
+    if (lastUs < 0) return undefined;
+    const head = rest.slice(0, lastUs);
+    const tail = rest.slice(lastUs + 1);
+    if (!tail.length || ![...tail].every((ch) => ch >= "0" && ch <= "9")) return undefined;
+    if (head === "taken" || head === "door_open" || (head.endsWith("_solved") && head.length > "_solved".length)) return tail;
+    return undefined;
+  };
+  const collectSlots = (node: unknown, evId: string): void => {
+    if (Array.isArray(node)) { for (const item of node) collectSlots(item, evId); return; }
+    if (!node || typeof node !== "object") return;
+    for (const [k, v] of Object.entries(node as Obj)) {
+      if ((k === "switchId" || k === "variableId") && typeof v === "string") {
+        const slot = parseSlotFromId(v);
+        if (slot) slotOwners.set(slot, (slotOwners.get(slot) ?? new Set<string>()).add(evId));
+      } else if (v && typeof v === "object") {
+        collectSlots(v, evId);
+      }
+    }
+  };
+  for (const m of Object.values(run.ctx.project.maps)) for (const ev of m.events ?? []) collectSlots(ev.pages ?? [], ev.id);
   const claimedSlots = new Set<string>();
   const doors: { mapId: string; eventId: string }[] = [];
   const personNotes: string[] = [];
@@ -430,12 +472,6 @@ export function buildPuzzleChain(run: BuildRun, argsIn: ChainArgs): ContentBuild
       const epi = typeof re.epilogue === "string" ? [re.epilogue] : [...(re.epilogue ?? [])];
       if (re.name) endingName = re.name;
       link = { ...link, endingId: link.endingId ?? re.id, reward: { ...link.reward, ending: undefined, lines: link.reward?.lines?.length ? link.reward.lines : epi } };
-    }
-    // 번호 고리의 lines 는 입력 전 안내다. 성공 글(풀렸다·맞물린다)을 lines 에 두고 reward.lines 가 비었으면 성공 글로 옮긴다
-    // (2026-11-01 cheap r9 deepseek: 「철컥, 다이얼이 맞물린다」가 번호를 넣기 전에 나왔고, 맞힌 뒤엔 아무 말이 없었다).
-    if (link.code && (link.role === "code" || link.role === "ending") && link.lines?.length && !link.reward?.lines?.length && link.lines.some((l) => /풀렸|풀린다|풀리|열렸|열린다|맞물|떨어진|떨어졌|철컥|딸깍|찰칵|unlock|opens|opened|click/iu.test(l))) {
-      warnings.push(`${index + 1}번 고리(${link.role}): lines 가 성공 글이라 맞혔을 때 나오게 reward.lines 로 옮겼다(lines 는 입력 전 안내)`);
-      link = { ...link, lines: undefined, reward: { ...link.reward, lines: link.lines } };
     }
     const host = link.sameAs !== undefined ? eventIds[link.sameAs] : undefined;
     if (host) link = { ...link, mapId: host.mapId, eventId: host.eventId, name: undefined, at: undefined };
@@ -473,11 +509,6 @@ export function buildPuzzleChain(run: BuildRun, argsIn: ChainArgs): ContentBuild
       const ev = (args.eventId ? map.events.find((e) => e.id === args.eventId) : undefined) ?? (args.at ? map.events.find((e) => e.x === args.at!.x && e.y === args.at!.y) : undefined) ?? map.events.find((e) => e.name === args.name);
       if (ev && !claimedIds.has(ev.id)) return { ev };
       if (!ev && args.at) return { at: args.at };
-      // 맨 위에도 자리가 없으면: 번호를 받는 고리는 이름에 자물쇠·금고·lock 이 든 쓰지 않은 이벤트가 하나뿐일 때 그것(r8 flash 첫 시도).
-      if (!ev && link.code) {
-        const locks = free.filter((e) => /자물쇠|잠금|금고|비밀번호|키패드|lock|keypad|safe/iu.test(e.name!));
-        if (locks.length === 1) return { ev: locks[0]! };
-      }
       return undefined;
     })();
     if (top?.ev) warnings.push(`${index + 1}번 고리(${link.role}): 자리가 없어 사슬 맨 위에 준 자리 「${top.ev.name}」(${top.ev.id}) 를 썼다`);
@@ -577,8 +608,18 @@ export function buildPuzzleChain(run: BuildRun, argsIn: ChainArgs): ContentBuild
     } else if (link.role === "door") {
       if (!need.length) return fail(`${index + 1}번 고리(door): needs(열쇠 물건 이름 또는 깃발)가 없다`);
       const opened = flag(`door_open_${slot}`, `${args.name}: 문 열림`);
-      const transfer = existing ? JSON.stringify(existing.pages ?? []).match(/\{[^{}]*"kind":"transfer"[^{}]*\}/u)?.[0] : undefined;
-      const go = transfer ? [JSON.parse(transfer) as Obj] : [];
+      const findTransfer = (node: unknown): Obj | undefined => {
+        if (Array.isArray(node)) { for (const item of node) { const hit = findTransfer(item); if (hit) return hit; } return undefined; }
+        if (!node || typeof node !== "object") return undefined;
+        const obj = node as Obj;
+        if (obj.kind === "transfer") return structuredClone(obj);
+        for (const v of Object.values(obj)) {
+          if (v && typeof v === "object") { const hit = findTransfer(v); if (hit) return hit; }
+        }
+        return undefined;
+      };
+      const transfer = existing ? findTransfer(existing.pages ?? []) : undefined;
+      const go = transfer ? [transfer] : [];
       pages.push(basePage({ priority: "same", commands: say(link.lockedLines ?? ["굳게 잠겨 있다."]) }));
       pages.push(basePage({ priority: "same", conditions: need, commands: [...say(link.lines ?? ["열쇠를 넣고 돌리자 문이 열렸다."]), ...rewardCmds(), { kind: "setSwitch", switchId: opened, value: true }, ...go] }));
       pages.push(basePage({ priority: go.length ? "below" : "below", trigger: go.length ? { kind: "playerTouch" } : (look.trigger ?? { kind: "action" }), graphic: go.length ? look.graphic ?? {} : {}, conditions: [{ kind: "switch", switchId: opened, value: true }], commands: go.length ? go : say(link.doneLines ?? []) }));

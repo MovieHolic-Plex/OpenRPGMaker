@@ -1,0 +1,212 @@
+[
+  {
+    "id": "hg-f18-dng-gold-mana-cluster",
+    "name": "특급 황금 마정석 군락",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "mana-crystal",
+      "gold",
+      "s-rank",
+      "mine",
+      "cluster"
+    ],
+    "description": "어두운 동굴 점판암 암반을 뚫고 솟구친 3/4 육각 기둥형 황금·호박빛 S급 마정석 군락과 상단 정반사 결정면 및 발광 광맥 균열."
+  },
+  {
+    "id": "hg-f18-dng-emerald-mana-cluster",
+    "name": "고순도 에메랄드 마정석 광맥",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "mana-crystal",
+      "emerald",
+      "teal",
+      "ore-vein",
+      "mine"
+    ],
+    "description": "동굴 광석 암반 위로 자라난 쌍둥이 주상절리 에메랄드·청록 마정석 결정 군락과 선명한 3/4 상단 결정 단면 및 하단 발광 이음매."
+  },
+  {
+    "id": "hg-f18-dng-minecart-track-h",
+    "name": "채굴단 수평 광차 레일",
+    "type": "ground_deco",
+    "place": "ground",
+    "w": 3,
+    "h": 1,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "mine",
+      "minecart-track",
+      "rail",
+      "horizontal",
+      "ground"
+    ],
+    "description": "파쇄된 동굴 자갈 도상과 풍화된 침목 위로 강철 I형 광차 레일과 타이플레이트 볼트가 좌우 연속 타일링되도록 체결된 채굴단 수평 광차 레일."
+  },
+  {
+    "id": "hg-f18-dng-excavator-drill-rig",
+    "name": "마정석 회전 굴착기",
+    "type": "vehicle",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "mine",
+      "vehicle",
+      "excavator",
+      "drill-rig",
+      "machinery"
+    ],
+    "description": "고무 트레드 무한궤도와 롤케이지 루프 캡, 유압 실린더 암, 청록 마나 홈이 파인 사선 텅스텐 회전 오거 드릴 비트를 갖춘 3/4 헌터 마정석 회전 굴착기."
+  },
+  {
+    "id": "hg-f18-dng-silver-chest-arank",
+    "name": "A급 은장 성유물 보물상자",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "loot",
+      "chest",
+      "treasure",
+      "silver",
+      "a-rank"
+    ],
+    "description": "선명한 3/4 아치형 로열 네이비·브러시드 실버 상판 뚜껑과 발광 시안 마석이 박힌 전면 방패형 잠금장식을 갖춘 A급 은장 성유물 보물상자."
+  },
+  {
+    "id": "hg-f18-dng-mimic-cursed-chest",
+    "name": "저주받은 미믹 보물상자",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "loot",
+      "mimic",
+      "cursed-chest",
+      "monster",
+      "trap"
+    ],
+    "description": "살짝 벌어진 3/4 흑철 결속 고목 뚜껑 사이로 날카로운 상아 송곳니와 보랏빛 그림자 오라, 번뜩이는 호박색 괴수 눈동자가 드러나는 저주받은 미믹 보물상자."
+  },
+  {
+    "id": "hg-f18-dng-spike-floor-trap",
+    "name": "고대 석판 강철 가시 함정",
+    "type": "ground_deco",
+    "place": "ground",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "trap",
+      "spike-trap",
+      "grate",
+      "pressure-plate",
+      "ground"
+    ],
+    "description": "청동 경고 테두리가 둘러진 오목한 고대 석판 감압 격자 구멍 위로 반쯤 솟아오른 3x3 강철 원뿔 가시가 번뜩이는 바닥 함정."
+  },
+  {
+    "id": "hg-f18-dng-rune-seal-pedestal",
+    "name": "마력 봉인구 제어 석대",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "pedestal",
+      "rune-seal",
+      "mana-orb",
+      "altar",
+      "control"
+    ],
+    "description": "조각된 3/4 팔각 석조 제단 상판과 네 갈래 황금 발톱 프롱 위로 결정질 시안·바이올렛 마력 구체가 부유하는 마력 봉인구 제어 석대."
+  },
+  {
+    "id": "hg-f18-dng-frost-ice-spire",
+    "name": "레드게이트 만년설 빙기둥",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "red-gate",
+      "frost",
+      "ice-spire",
+      "glacier",
+      "snow"
+    ],
+    "description": "만년설이 내려앉은 동토 암반 위로 솟구친 페일 시안·딥 블루 반투명 굴절 질감의 레드게이트 혹한 빙기둥 군락."
+  },
+  {
+    "id": "hg-f18-dng-ice-crystal-arch",
+    "name": "혹한 동굴 얼음 결정 아치",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "doorway": {
+      "dx": 1,
+      "dy": 2
+    },
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "red-gate",
+      "frost",
+      "ice-arch",
+      "doorway",
+      "structure"
+    ],
+    "description": "서로 맞물린 푸른 빙하 결정 기둥과 고드름 종유석이 보행 가능한 중앙 통로(dx=1..2) 위로 3/4 설원 아치를 이루는 혹한 동굴 얼음 결정 아치."
+  },
+  {
+    "id": "hg-f18-dng-magma-vent-crater",
+    "name": "화염 던전 마그마 분출구",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "lava",
+      "magma",
+      "crater",
+      "volcanic",
+      "fire"
+    ],
+    "description": "검게 그을린 다각형 현무암 균열 분화구와 3/4 내부 암벽 단면 아래로 주황·황금빛 용융 마그마 웅덩이가 끓어오르는 화염 던전 마그마 분출구."
+  },
+  {
+    "id": "hg-f18-dng-shadow-obelisk",
+    "name": "그림자 군단 공명 오벨리스크",
+    "type": "landmark",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "shadow",
+      "obelisk",
+      "monolith",
+      "landmark",
+      "violet-rune"
+    ],
+    "description": "선명한 3/4 피라미드 캡 상단면과 순수 기하학 보랏빛 그림자 공명 문양(무문자), 좌우 부유 암흑 마력 파편을 거느린 그림자 군단 흑석 오벨리스크."
+  }
+]

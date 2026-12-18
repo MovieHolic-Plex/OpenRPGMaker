@@ -1,0 +1,6501 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "전국·에도 SE05 — 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원 (20종)",
+  "summary": "Carbon Medium 1-pass 3/4 전국·에도 RPG objects (전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원, 20 sprites)",
+  "description": "전국·에도 SE05 (전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원), 20 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sengoku_edo",
+    "전국·에도",
+    "se05",
+    "3/4",
+    "object-gen-v2",
+    "전국",
+    "에도",
+    "가부키",
+    "극장",
+    "온천",
+    "여관",
+    "도검"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_world-obj-sengoku-edo-se05": {
+        "id": "tex_world-obj-sengoku-edo-se05",
+        "name": "world-obj-sengoku-edo-se05.png",
+        "kind": "tileset",
+        "blob": "13e084ad569f60236fd73122e87d45807eb89222491e724c2f40e53e6c17141e",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 112,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 151
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_world-obj-sengoku-edo-se05": {
+        "id": "ts_world-obj-sengoku-edo-se05",
+        "name": "전국·에도 SE05 — 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원 (20종)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_world-obj-sengoku-edo-se05"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 151,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          }
+        ],
+        "priority": [
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (1,1)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (2,1)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (3,1)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (4,1)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (1,2)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (2,2)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (3,2)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (4,2)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (1,3)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (2,3)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (3,3)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (4,3)",
+            "description": "Part of kit se-w05-kab-cur. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (1,1)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (2,1)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (3,1)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (1,2)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (2,2)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (3,2)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (1,3)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (2,3)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (3,3)",
+            "description": "Part of kit se-w05-kab-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금칠 받침 위 극장 반주용 대형 다이코 북 (1,1)",
+            "description": "Part of kit se-w05-kab-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금칠 받침 위 극장 반주용 대형 다이코 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금칠 받침 위 극장 반주용 대형 다이코 북 (2,1)",
+            "description": "Part of kit se-w05-kab-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금칠 받침 위 극장 반주용 대형 다이코 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금칠 받침 위 극장 반주용 대형 다이코 북 (1,2)",
+            "description": "Part of kit se-w05-kab-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금칠 받침 위 극장 반주용 대형 다이코 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금칠 받침 위 극장 반주용 대형 다이코 북 (2,2)",
+            "description": "Part of kit se-w05-kab-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금칠 받침 위 극장 반주용 대형 다이코 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (1,1)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (2,1)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (3,1)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (4,1)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (1,2)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (2,2)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (3,2)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (4,2)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (1,3)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (2,3)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (3,3)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (4,3)",
+            "description": "Part of kit se-w05-ons-tub. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천탕 물 흘러내리는 대나무 온천 급수구 바위 (1,1)",
+            "description": "Part of kit se-w05-ons-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "노천탕 물 흘러내리는 대나무 온천 급수구 바위"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천탕 물 흘러내리는 대나무 온천 급수구 바위 (2,1)",
+            "description": "Part of kit se-w05-ons-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "노천탕 물 흘러내리는 대나무 온천 급수구 바위"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천탕 물 흘러내리는 대나무 온천 급수구 바위 (1,2)",
+            "description": "Part of kit se-w05-ons-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "노천탕 물 흘러내리는 대나무 온천 급수구 바위"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천탕 물 흘러내리는 대나무 온천 급수구 바위 (2,2)",
+            "description": "Part of kit se-w05-ons-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "노천탕 물 흘러내리는 대나무 온천 급수구 바위"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (1,1)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (2,1)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (3,1)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (4,1)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (1,2)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (2,2)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (3,2)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (4,2)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (1,3)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (2,3)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (3,3)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (4,3)",
+            "description": "Part of kit se-w05-ons-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (1,1)",
+            "description": "Part of kit se-w05-ons-fut. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (2,1)",
+            "description": "Part of kit se-w05-ons-fut. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (1,2)",
+            "description": "Part of kit se-w05-ons-fut. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (2,2)",
+            "description": "Part of kit se-w05-ons-fut. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (1,3)",
+            "description": "Part of kit se-w05-ons-fut. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (2,3)",
+            "description": "Part of kit se-w05-ons-fut. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (1,1)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (2,1)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (3,1)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (1,2)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (2,2)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (3,2)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (1,3)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (2,3)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (3,3)",
+            "description": "Part of kit se-w05-ons-dng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (1,1)",
+            "description": "Part of kit se-w05-ons-nor. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (2,1)",
+            "description": "Part of kit se-w05-ons-nor. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (3,1)",
+            "description": "Part of kit se-w05-ons-nor. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (1,2)",
+            "description": "Part of kit se-w05-ons-nor. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (2,2)",
+            "description": "Part of kit se-w05-ons-nor. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (3,2)",
+            "description": "Part of kit se-w05-ons-nor. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 목욕용 편백 나무통·수건·바가지 바닥 세트 (1,1)",
+            "description": "Part of kit se-w05-ons-bkt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 목욕용 편백 나무통·수건·바가지 바닥 세트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "온천 목욕용 편백 나무통·수건·바가지 바닥 세트 (2,1)",
+            "description": "Part of kit se-w05-ons-bkt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "온천 목욕용 편백 나무통·수건·바가지 바닥 세트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (1,1)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (2,1)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (3,1)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (1,2)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (2,2)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (3,2)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (1,3)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (2,3)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (3,3)",
+            "description": "Part of kit se-w05-crf-frg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트 (1,1)",
+            "description": "Part of kit se-w05-crf-kat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트 (2,1)",
+            "description": "Part of kit se-w05-crf-kat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트 (1,2)",
+            "description": "Part of kit se-w05-crf-kat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트 (2,2)",
+            "description": "Part of kit se-w05-crf-kat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (1,1)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (2,1)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (1,2)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (2,2)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (3,2)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (1,3)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (2,3)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (3,3)",
+            "description": "Part of kit se-w05-crf-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분 (1,1)",
+            "description": "Part of kit se-w05-crf-bon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분 (2,1)",
+            "description": "Part of kit se-w05-crf-bon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분 (1,2)",
+            "description": "Part of kit se-w05-crf-bon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분 (2,2)",
+            "description": "Part of kit se-w05-crf-bon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시 (1,1)",
+            "description": "Part of kit se-w05-crf-shs. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시 (2,1)",
+            "description": "Part of kit se-w05-crf-shs. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시 (1,2)",
+            "description": "Part of kit se-w05-crf-shs. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시 (2,2)",
+            "description": "Part of kit se-w05-crf-shs. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (1,1)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (2,1)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (3,1)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (4,1)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (1,2)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (2,2)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (3,2)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (4,2)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (1,3)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (2,3)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (3,3)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (4,3)",
+            "description": "Part of kit se-w05-crf-koi. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (1,1)",
+            "description": "Part of kit se-w05-crf-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (2,1)",
+            "description": "Part of kit se-w05-crf-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (1,2)",
+            "description": "Part of kit se-w05-crf-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (2,2)",
+            "description": "Part of kit se-w05-crf-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (1,3)",
+            "description": "Part of kit se-w05-crf-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (2,3)",
+            "description": "Part of kit se-w05-crf-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (1,1)",
+            "description": "Part of kit se-w05-crf-tea. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (2,1)",
+            "description": "Part of kit se-w05-crf-tea. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (3,1)",
+            "description": "Part of kit se-w05-crf-tea. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (1,2)",
+            "description": "Part of kit se-w05-crf-tea. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (2,2)",
+            "description": "Part of kit se-w05-crf-tea. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (3,2)",
+            "description": "Part of kit se-w05-crf-tea. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (1,1)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (2,1)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (3,1)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (4,1)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (1,2)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (2,2)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (3,2)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (4,2)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (1,3)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (2,3)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (3,3)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (4,3)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (1,4)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (2,4)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (3,4)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (4,4)",
+            "description": "Part of kit se-w05-crf-map. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (1,1)",
+            "description": "Part of kit se-w05-crf-rkd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (2,1)",
+            "description": "Part of kit se-w05-crf-rkd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (3,1)",
+            "description": "Part of kit se-w05-crf-rkd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (1,2)",
+            "description": "Part of kit se-w05-crf-rkd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (2,2)",
+            "description": "Part of kit se-w05-crf-rkd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (3,2)",
+            "description": "Part of kit se-w05-crf-rkd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "sengoku_edo",
+              "전국·에도",
+              "se05_kabuki_onsen_samurai_craft",
+              "전국",
+              "에도",
+              "가부키",
+              "극장",
+              "온천",
+              "여관",
+              "도검",
+              "공방",
+              "다도",
+              "정원",
+              "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "se-w05-kab-cur",
+            "kind": "section",
+            "name": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  8,
+                  9,
+                  10,
+                  11
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Iconic Edo Kabuki theater pleated stage curtain in bold emerald, persimmon-orange, and charcoal vertical stripes.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-kab-lnt",
+            "kind": "section",
+            "name": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16,
+                  17
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19,
+                  20
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Timber Edo theater marquee rack hung with a glowing row of plump crimson-and-white paper chochin lanterns.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-kab-drm",
+            "kind": "section",
+            "name": "금칠 받침 위 극장 반주용 대형 다이코 북",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  21,
+                  22
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  23,
+                  24
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금칠 받침 위 극장 반주용 대형 다이코 북 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Lacquered crimson-and-gold Japanese taiko festival drum mounted on a carved wood stand with drumsticks.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "금칠 받침 위 극장 반주용 대형 다이코 북"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "se-w05-ons-tub",
+            "kind": "section",
+            "name": "김 모락모락 피어오르는 편백나무 노천 온천 욕조",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  25,
+                  26,
+                  27,
+                  28
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  29,
+                  30,
+                  31,
+                  32
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  33,
+                  34,
+                  35,
+                  36
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Aromatic hinoki-cypress outdoor hot-spring bath tub brimming with steaming sky-blue mineral water and wooden pail.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-ons-bmb",
+            "kind": "section",
+            "name": "노천탕 물 흘러내리는 대나무 온천 급수구 바위",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "노천탕 물 흘러내리는 대나무 온천 급수구 바위 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Mossy hot-spring rocks fitted with a bamboo spout pouring sparkling steaming water into stone basin.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "노천탕 물 흘러내리는 대나무 온천 급수구 바위"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "se-w05-ons-scr",
+            "kind": "section",
+            "name": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  41,
+                  42,
+                  43,
+                  44
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  45,
+                  46,
+                  47,
+                  48
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  49,
+                  50,
+                  51,
+                  52
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Four-panel folding gilded Japanese byobu screen painted with pine boughs and drifting gold clouds.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-ons-fut",
+            "kind": "section",
+            "name": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  56
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  57,
+                  58
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Neatly laid traditional Japanese ryokan cotton futon mattress with patterned indigo quilt and bolster pillow.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-ons-dng",
+            "kind": "section",
+            "name": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60,
+                  61
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  62,
+                  63,
+                  64
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  65,
+                  66,
+                  67
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Charming Edo roadside wagashi stall with crimson awning displaying three-color dango skewers and tea bowls.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-ons-nor",
+            "kind": "section",
+            "name": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  68,
+                  69,
+                  70
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  71,
+                  72,
+                  73
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Hanging three-panel indigo Japanese split noren entrance curtain printed with a crisp white hot-spring emblem.",
+              "placementRules": "벽면 위층에 건다.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "se-w05-ons-bkt",
+            "kind": "section",
+            "name": "온천 목욕용 편백 나무통·수건·바가지 바닥 세트",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  74,
+                  75
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "온천 목욕용 편백 나무통·수건·바가지 바닥 세트 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Small hinoki-wood bath bucket topped with a neatly folded white cotton tenugui towel and dipper.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "온천 목욕용 편백 나무통·수건·바가지 바닥 세트"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-frg",
+            "kind": "section",
+            "name": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  76,
+                  77,
+                  78
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  80,
+                  81
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83,
+                  84
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Traditional Japanese swordsmith clay-brick charcoal forge strung with sacred shimenawa rope and glowing embers.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-kat",
+            "kind": "section",
+            "name": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  87,
+                  88
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Polished black-and-gold lacquered katanakake stand displaying three curved samurai swords in ornate scabbards.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-kil",
+            "kind": "section",
+            "name": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  89,
+                  90,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  91,
+                  92,
+                  93
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95,
+                  96
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Domed rustic clay Japanese pottery kiln glowing warm ember firebox beside stacked ceramic tea bowls.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-bon",
+            "kind": "section",
+            "name": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  98
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  99,
+                  100
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Carved dark-wood stand holding a glazed stoneware tray with an artistically gnarled miniature pine bonsai.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-shs",
+            "kind": "section",
+            "name": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  102
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  103,
+                  104
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Mossy Japanese garden stone basin rigged with a rocking green bamboo shishi-odoshi water fountain.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-koi",
+            "kind": "section",
+            "name": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  105,
+                  106,
+                  107,
+                  108
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  109,
+                  110,
+                  111,
+                  112
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  113,
+                  114,
+                  115,
+                  116
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Natural stone-edged Edo garden pond teeming with bright orange-and-white koi carp and green lily pads.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-lnt",
+            "kind": "section",
+            "name": "이끼 낀 석조 눈맞이 유키미 정원 석등롱",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  117,
+                  118
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  119,
+                  120
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  121,
+                  122
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Wide-umbrella carved granite Japanese yukimi-doro snow-viewing stone garden lantern glowing warm candle.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-tea",
+            "kind": "section",
+            "name": "붉은 모전 깔린 다도 정원 야외 찻자리 평상",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  124,
+                  125
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  127,
+                  128
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Traditional outdoor Japanese tea bench draped in crimson felt cloth with iron kettle and matcha whisk.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-map",
+            "kind": "section",
+            "name": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무",
+            "width": 4,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  129,
+                  130,
+                  131,
+                  132
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  133,
+                  134,
+                  135,
+                  136
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  137,
+                  138,
+                  139,
+                  140
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  141,
+                  142,
+                  143,
+                  144
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Graceful curved Japanese crimson autumn maple tree with layered irregular serrated scarlet foliage pads.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "se-w05-crf-rkd",
+            "kind": "section",
+            "name": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  145,
+                  146,
+                  147
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  148,
+                  149,
+                  150
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Flat raked white-gravel Japanese zen karesansui wave pattern surrounding two small mossy stones.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "sengoku_edo",
+                "전국·에도",
+                "se05_kabuki_onsen_samurai_craft",
+                "전국",
+                "에도",
+                "가부키",
+                "극장",
+                "온천",
+                "여관",
+                "도검",
+                "공방",
+                "다도",
+                "정원",
+                "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "c3fbcb2cefe4e3073cf013849162d2a8e90357592cba3dc33e706b916f9da33e"
+  ],
+  "blobs": [
+    {
+      "sha256": "13e084ad569f60236fd73122e87d45807eb89222491e724c2f40e53e6c17141e",
+      "mime": "image/png",
+      "bytes": 20802
+    },
+    {
+      "sha256": "c3fbcb2cefe4e3073cf013849162d2a8e90357592cba3dc33e706b916f9da33e",
+      "mime": "image/png",
+      "bytes": 24636
+    }
+  ]
+}

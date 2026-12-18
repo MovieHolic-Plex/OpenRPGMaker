@@ -44,7 +44,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-monster-species-readiness-summary::after {
   content: "▾";
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-monster-species-readiness[open] > .db-monster-species-readiness-summary::after {

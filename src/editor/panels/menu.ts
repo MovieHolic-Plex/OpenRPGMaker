@@ -28,6 +28,7 @@ import {
 } from "@/editor/aiStudioMode";
 import { openHelpModal } from "@/editor/panels/helpModal";
 import { openDatabaseModalLazy, scheduleDatabaseModalPrefetch } from "@/editor/panels/databaseModalLazy";
+import { openCombatStudioModalLazy } from "@/editor/panels/combatStudioModalLazy";
 import { renderDbConnectionStatus } from "@/editor/panels/dbConnectionStatus";
 import { openMapEventSearchModal } from "@/editor/panels/mapEventSearchModal";
 import { openResourceModal } from "@/editor/panels/resourceModal";
@@ -109,7 +110,13 @@ const autoSaveLog = createLogger("autosave");
 
 // 톱바 전용 그림 — 공용 세트(tileToolbarIcons)와 같은 22px 선 규격으로 그린다. 지구본은 언어 전환이
 // 쓰므로 세계관은 책, 스튜디오는 장면 모니터, 랜덤 전투는 주사위로 다른 기능과 모양을 나눈다.
-const TOPBAR_ICONS: Readonly<Record<"world" | "studio" | "dice" | "sparkle", readonly SvgNodeSpec[]>> = {
+const TOPBAR_ICONS: Readonly<Record<"world" | "studio" | "dice" | "sparkle" | "combatStudio", readonly SvgNodeSpec[]>> = {
+  combatStudio: [
+    { tag: "path", attrs: { d: "M13.5 16.5L3 6V3h3l10.5 10.5" } },
+    { tag: "path", attrs: { d: "M12 18l6-6M15 15l3.5 3.5M17.5 19.5l2-2" } },
+    { tag: "path", attrs: { d: "M13.5 5.5L16 3h3v3l-2.5 2.5" } },
+    { tag: "path", attrs: { d: "M5 13l4 4M6.5 15.5l-3 3M2.5 17.5l2 2" } },
+  ],
   // 조수 — 시안의 반짝임(16 격자)을 22 격자로 키운다. 선 굵기는 키운 만큼 되돌려 다른 아이콘과 맞춘다.
   sparkle: [
     { tag: "path", attrs: { d: "M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z", transform: "scale(1.375)", "stroke-width": "1.3" } },
@@ -293,6 +300,14 @@ function rebuildTopbar(topbar: HTMLElement): void {
 
   trailing.append(
     toolButton({ testId: "toolbar-database", icon: "database", title: headerLabel("database"), onClick: () => openDatabaseModalLazy() }),
+    toolButton({
+      testId: "toolbar-combat-studio",
+      icon: TOPBAR_ICONS.combatStudio,
+      label: t("전투"),
+      title: t("전투 스튜디오 — 전투 엔진 · 손맛 · 보스 · RTS (Alt+B)"),
+      keys: "Alt+B",
+      onClick: () => openCombatStudioModalLazy(),
+    }),
     toolButton({ testId: "toolbar-resource-manager", icon: "image", title: headerLabel("resourceLibrary"), onClick: () => openResourceModal() }),
     toolButton({
       testId: "workspace-command-palette-button",
@@ -397,7 +412,6 @@ function renderMapCrumb(topbar: HTMLElement): HTMLElement {
   const name = button.querySelector<HTMLElement>(".oprn-menu-item-label");
   name?.classList.add("studio-crumb-map-name");
   name?.setAttribute("translate", "no");
-  name?.setAttribute("data-i18n-skip", "");
   const crumb = el("span", {
     class: "studio-crumb-map",
     dataset: { testid: "topbar-crumb-map" },
@@ -406,7 +420,8 @@ function renderMapCrumb(topbar: HTMLElement): HTMLElement {
   const paint = (): void => {
     const next = currentMapName();
     if (name && name.textContent !== next) name.textContent = next;
-    const nextTitle = `${t("현재 맵")}: ${next}`;
+    const displayNext = next === "빈 맵" ? t(next) : next;
+    const nextTitle = `${t("현재 맵")}: ${displayNext}`;
     if (crumb.title !== nextTitle) crumb.title = nextTitle;
   };
   paint();
@@ -429,8 +444,8 @@ function mapMenuCommands(): readonly MenuCommand[] {
     { ...item(t("월드 보드"), "menu-map-world-board", () => toggleWorldBoard(), "globe"), shortcut: "M", keys: "M" },
     { kind: "separator" },
     item(t("맵 바꾸기…"), "menu-map-switch", () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)), "map"),
-    item(isFloatingMinimapShown() ? t("미니맵 숨기기") : t("미니맵 보기"), "menu-map-minimap", () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT))),
-    item(isCanvasPortalBadgesShown() ? t("포털 배지 숨기기") : t("포털 배지 보기"), "menu-map-portal-badges", () => { toggleCanvasPortalBadges(); }),
+    item(isFloatingMinimapShown() ? t("미니맵 숨기기") : t("미니맵 보기"), "menu-map-minimap", () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)), "panels"),
+    item(isCanvasPortalBadgesShown() ? t("포털 배지 숨기기") : t("포털 배지 보기"), "menu-map-portal-badges", () => { toggleCanvasPortalBadges(); }, "door"),
   ];
 }
 
@@ -1132,6 +1147,7 @@ function menuCommands(id: MenuId, topbar: HTMLElement): readonly MenuCommand[] {
         { kind: "separator" },
         // 톱바에서 내린 창 입구(버튼 줄이기 2회차). 자료집은 톱바에도 있지만 좁은 폭(넘침 맞춤 4단계)에서는 톱바 단추를 걷는다.
         item(headerLabel("database"), "menu-more-database", () => openDatabaseModalLazy(), "database"),
+        { ...item(t("전투 스튜디오"), "menu-more-combat-studio", () => openCombatStudioModalLazy()), shortcut: "Alt+B", keys: "Alt+B" },
         item(headerLabel("resourceLibrary"), "menu-more-resources", () => openResourceModal(), "image"),
         // 왼쪽 열의 「진행」·「기물」 서랍 입구(버튼 줄이기 2회차) — 왼쪽 열 아래 단추를 걷고 이 메뉴가 같은 서랍을 연다.
         item("진행", "menu-more-progress", () => openLeftDrawer("progress")),
@@ -1234,10 +1250,9 @@ function sampleProjectCommands(): readonly MenuCommand[] {
   return [
     item("폴른 스타: 추락한 별과 태엽의 성녀 (기본 JRPG 데모)", "menu-project-demo-chrono-bell", () => void loadFlagshipDemoInEditor("chrono-bell")),
     item("아스트라 호라이즌: 다우닝 시티와 여명의 날개 (기본 몬스터 수집 데모)", "menu-project-demo-emerald-crown", () => void loadFlagshipDemoInEditor("emerald-crown")),
-    item("시타마치 사계절 (기본 현대 연애 데모)", "menu-project-demo-shitamachi", () => void loadFlagshipDemoInEditor("shitamachi-fourth-season")),
-    item("첫사랑 (기본 오피스 로맨스 데모)", "menu-project-demo-first-love", () => void loadFlagshipDemoInEditor("first-love")),
-    item("전생한 마왕, 편의점 알바 시작하다 (기본 현대 코미디 데모)", "menu-project-demo-maou-konbini", () => void loadFlagshipDemoInEditor("maou-konbini")),
+    item("D-7: 축제의 밤에 고백할게! (기본 연애 시뮬레이션 RPG 데모)", "menu-project-demo-festival-heart", () => void loadFlagshipDemoInEditor("festival-heart")),
     { kind: "separator" },
+    item("고대 유적의 파수꾼: 세 개의 무기 (2D 액션 RPG · 손맛 튜닝 예제)", "menu-project-action-rpg-demo", () => void newActionRpgDemoProject()),
     item("Scarloxy 몬스터 초원 데모", "menu-project-scarloxy-demo", () => void newScarloxyDemoProject()),
   ];
 }
@@ -1398,6 +1413,21 @@ async function createProjectFromDialog(): Promise<void> {
   } catch {
     toast("창을 열지 못했습니다. 다시 시도해 주세요.", "error");
   }
+}
+
+async function newActionRpgDemoProject(): Promise<void> {
+  const { createRuinsWardenActionGameProject } = await import("@/project/defaults/ruinsWardenActionGame");
+  const project = createRuinsWardenActionGameProject();
+  const { openProjectAsNewFolder } = await import("@/editor/flagshipDemoLoader");
+  if (window.oprn?.start) {
+    try { await openProjectAsNewFolder(project, project.meta.title || "고대 유적의 파수꾼"); }
+    catch (error) { toast(error instanceof Error ? error.message : "예제 폴더를 열지 못했습니다.", "error"); }
+    return;
+  }
+  if (!(await showConfirm({ title: "2D 액션 RPG 예제", message: "현재 작업을 지우고 『고대 유적의 파수꾼: 세 개의 무기』 액션 RPG 예제를 시작할까요?", confirmLabel: "시작", danger: true }))) return;
+  store.replaceProject(project);
+  focusLoadedProjectStartMap();
+  toast("『고대 유적의 파수꾼』 2D 액션 RPG 예제를 불러왔습니다", "ok");
 }
 
 async function newScarloxyDemoProject(): Promise<void> {

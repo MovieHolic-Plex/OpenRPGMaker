@@ -1,0 +1,1461 @@
+{
+  "parts": [
+    {
+      "id": "eu_venice_wing_crest_l_5w",
+      "name": "베네치아 3/4 단정점 우진각기와·제비꼬리 총안 좌익 5x3",
+      "role": "roof_left",
+      "w": 5,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "eu_venice_wing_crest_l_5w.png"
+    },
+    {
+      "id": "eu_venice_wing_crest_r_5w",
+      "name": "베네치아 3/4 단정점 우진각기와·제비꼬리 총안 우익 5x3",
+      "role": "roof_right",
+      "w": 5,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "eu_venice_wing_crest_r_5w.png"
+    },
+    {
+      "id": "eu_venice_diaper_l",
+      "name": "베네치아 베로나 대리석 외벽 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_l.png"
+    },
+    {
+      "id": "eu_venice_diaper_mA",
+      "name": "베네치아 베로나 대리석 외벽 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_mA.png"
+    },
+    {
+      "id": "eu_venice_diaper_mB",
+      "name": "베네치아 베로나 대리석 외벽 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_mB.png"
+    },
+    {
+      "id": "eu_venice_diaper_r",
+      "name": "베네치아 베로나 대리석 외벽 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_r.png"
+    },
+    {
+      "id": "eu_venice_win_trefoil_2w",
+      "name": "베네치아 고딕 첨두 발코니 쌍창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "eu_venice_win_trefoil_2w.png"
+    },
+    {
+      "id": "eu_venice_quatrefoil_5w",
+      "name": "베네치아 2층 귀기둥·4연 네잎 트레이서리 열주랑 5w",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 2,
+      "file": "eu_venice_quatrefoil_5w.png"
+    },
+    {
+      "id": "eu_venice_arcade_5w",
+      "name": "베네치아 1층 심연회랑 첨두아치 열주랑 5w",
+      "role": "arcade_bay",
+      "w": 5,
+      "h": 3,
+      "grounded": true,
+      "file": "eu_venice_arcade_5w.png"
+    },
+    {
+      "id": "eu_venice_porta_crown_6w",
+      "name": "베네치아 총독관 중앙용마루 포르타 크라운 6x5",
+      "role": "crown",
+      "w": 6,
+      "h": 5,
+      "projection": "pavilion_34",
+      "minSideEavePx": 18,
+      "requireOverhang": false,
+      "file": "eu_venice_porta_crown_6w.png"
+    },
+    {
+      "id": "eu_venice_porta_gate_6w",
+      "name": "베네치아 총독관 3/4 캐노피 포르타 대문 6x7",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 7,
+      "file": "eu_venice_porta_gate_6w.png"
+    },
+    {
+      "id": "eu_venice_marble_stair_6w",
+      "name": "베네치아 총독관 3/4 난간상판·진홍카펫 대리석 계단 6x1",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_venice_marble_stair_6w.png"
+    },
+    {
+      "id": "eu_flemish_crowstep_gable_5w",
+      "name": "플랑드르 중앙용마루 3/4지붕·계단박공 5x5",
+      "role": "gable_front",
+      "w": 5,
+      "h": 5,
+      "file": "eu_flemish_crowstep_gable_5w.png"
+    },
+    {
+      "id": "eu_flemish_body_5w",
+      "name": "플랑드르 상인관 덧창·아치현관 하부 5x6",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 6,
+      "grounded": true,
+      "file": "eu_flemish_body_5w.png"
+    },
+    {
+      "id": "eu_dutch_bell_gable_6w",
+      "name": "암스테르담 중앙용마루 3/4기와·종형박공 6x5",
+      "role": "gable_front",
+      "w": 6,
+      "h": 5,
+      "file": "eu_dutch_bell_gable_6w.png"
+    },
+    {
+      "id": "eu_dutch_council_frieze_6w",
+      "name": "암스테르담 상인길드 참사회 층 6x3",
+      "role": "prop_addon",
+      "w": 6,
+      "h": 3,
+      "file": "eu_dutch_council_frieze_6w.png"
+    },
+    {
+      "id": "eu_dutch_canopy_portal_6w",
+      "name": "암스테르담 3/4 녹청캐노피·계단포치 대문 6x5",
+      "role": "canopy_portal",
+      "w": 6,
+      "h": 5,
+      "grounded": true,
+      "file": "eu_dutch_canopy_portal_6w.png"
+    },
+    {
+      "id": "eu_hanse_pinnacle_gable_5w",
+      "name": "한자동맹 중앙용마루 3/4지붕·블라인드아치 박공 5x5",
+      "role": "gable_front",
+      "w": 5,
+      "h": 5,
+      "file": "eu_hanse_pinnacle_gable_5w.png"
+    },
+    {
+      "id": "eu_hanse_shopfront_5w",
+      "name": "한자동맹 환전소 덧창·아치현관 하부 5x6",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 6,
+      "grounded": true,
+      "file": "eu_hanse_shopfront_5w.png"
+    },
+    {
+      "id": "eu_opera_verdigris_dome_8w",
+      "name": "바로크 오페라 구면그라데이션 황금리브 대돔 8x5",
+      "role": "crown",
+      "w": 8,
+      "h": 5,
+      "projection": "pavilion_34",
+      "minSideEavePx": 16,
+      "requireOverhang": false,
+      "file": "eu_opera_verdigris_dome_8w.png"
+    },
+    {
+      "id": "eu_opera_mansard_l_5w",
+      "name": "바로크 3/4 평상판 청동녹청 맨사드 지붕 좌 5x3",
+      "role": "crown",
+      "w": 5,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 16,
+      "requireOverhang": false,
+      "file": "eu_opera_mansard_l_5w.png"
+    },
+    {
+      "id": "eu_opera_mansard_r_5w",
+      "name": "바로크 3/4 평상판 청동녹청 맨사드 지붕 우 5x3",
+      "role": "crown",
+      "w": 5,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 16,
+      "requireOverhang": false,
+      "file": "eu_opera_mansard_r_5w.png"
+    },
+    {
+      "id": "eu_opera_wing_7h",
+      "name": "바로크 오페라 1층석주기단·대리석뮤즈상 익랑 5x7",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 7,
+      "grounded": true,
+      "file": "eu_opera_wing_7h.png"
+    },
+    {
+      "id": "eu_opera_foyer_loggia_8w",
+      "name": "바로크 오페라 대칭 아방코르 3중대문·로지아 8x7",
+      "role": "grand_portal",
+      "w": 8,
+      "h": 7,
+      "file": "eu_opera_foyer_loggia_8w.png"
+    },
+    {
+      "id": "eu_opera_grand_stair_8w",
+      "name": "바로크 오페라 3/4 주초상판·구형가로등 대계단 8x2",
+      "role": "terrace_stair",
+      "w": 8,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_opera_grand_stair_8w.png"
+    },
+    {
+      "id": "eu_mudejar_parapet_l",
+      "name": "안달루시아 3/4 기와지붕·계단총안 좌",
+      "role": "band_left",
+      "w": 1,
+      "h": 3,
+      "file": "eu_mudejar_parapet_l.png"
+    },
+    {
+      "id": "eu_mudejar_parapet_m",
+      "name": "안달루시아 3/4 기와지붕·계단총안 중",
+      "role": "band_mid",
+      "w": 1,
+      "h": 3,
+      "file": "eu_mudejar_parapet_m.png"
+    },
+    {
+      "id": "eu_mudejar_parapet_r",
+      "name": "안달루시아 3/4 기와지붕·계단총안 우",
+      "role": "band_right",
+      "w": 1,
+      "h": 3,
+      "file": "eu_mudejar_parapet_r.png"
+    },
+    {
+      "id": "eu_mudejar_wall_l",
+      "name": "안달루시아 회반죽 외벽 l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_l.png"
+    },
+    {
+      "id": "eu_mudejar_wall_mA",
+      "name": "안달루시아 회반죽 외벽 mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_mA.png"
+    },
+    {
+      "id": "eu_mudejar_wall_mB",
+      "name": "안달루시아 회반죽 외벽 mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_mB.png"
+    },
+    {
+      "id": "eu_mudejar_wall_r",
+      "name": "안달루시아 회반죽 외벽 r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_r.png"
+    },
+    {
+      "id": "eu_mudejar_retaining_3w",
+      "name": "안달루시아 상궁 3/4 테라스 석조 축대 3x1",
+      "role": "wall_fence",
+      "w": 3,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_mudejar_retaining_3w.png"
+    },
+    {
+      "id": "eu_mudejar_palace_stair_4w",
+      "name": "안달루시아 상궁 밀착 대리석 계단 4x1",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_mudejar_palace_stair_4w.png"
+    },
+    {
+      "id": "eu_mudejar_patio_fountain_2w",
+      "name": "안달루시아 중정 3/4 8각 청록수반 분수 2x1",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_mudejar_patio_fountain_2w.png"
+    },
+    {
+      "id": "eu_mudejar_mirador_6w",
+      "name": "안달루시아 스페인기와 미라도르 망루 6x3",
+      "role": "crown",
+      "w": 6,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12,
+      "file": "eu_mudejar_mirador_6w.png"
+    },
+    {
+      "id": "eu_mudejar_ambassador_portal_6w",
+      "name": "안달루시아 대칭알피스·세브카 대사관문 6x4",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 4,
+      "file": "eu_mudejar_ambassador_portal_6w.png"
+    },
+    {
+      "id": "eu_mudejar_south_gate_10w",
+      "name": "안달루시아 3/4기와지붕·적백 말발굽 3연 대정원문 10x5",
+      "role": "piloti_bay",
+      "w": 10,
+      "h": 5,
+      "grounded": true,
+      "file": "eu_mudejar_south_gate_10w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_n_l_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 북좌 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "file": "eu_mudejar_corner_top_n_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_n_r_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 북우 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "file": "eu_mudejar_corner_top_n_r_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_s_l_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 남좌 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "requireOverhang": false,
+      "file": "eu_mudejar_corner_top_s_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_s_r_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 남우 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "requireOverhang": false,
+      "file": "eu_mudejar_corner_top_s_r_3w.png"
+    },
+    {
+      "id": "eu_mudejar_cloister_wing_l_3w",
+      "name": "안달루시아 3/4 성벽보도 회랑익랑 서익 3x5",
+      "role": "tower_shaft",
+      "w": 3,
+      "h": 5,
+      "file": "eu_mudejar_cloister_wing_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_cloister_wing_r_3w",
+      "name": "안달루시아 3/4 성벽보도 회랑익랑 동익 3x5",
+      "role": "tower_shaft",
+      "w": 3,
+      "h": 5,
+      "file": "eu_mudejar_cloister_wing_r_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_base_l_3w",
+      "name": "안달루시아 귀탑 암화강암 지상 기단 좌 3x2",
+      "role": "tower_base",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_mudejar_corner_base_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_base_r_3w",
+      "name": "안달루시아 귀탑 암화강암 지상 기단 우 3x2",
+      "role": "tower_base",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_mudejar_corner_base_r_3w.png"
+    },
+    {
+      "id": "eu_byz_great_dome_8w",
+      "name": "비잔틴 구면그라데이션 12창 중앙 대반구돔 8x6",
+      "role": "crown",
+      "w": 8,
+      "h": 6,
+      "projection": "radial_34",
+      "minEllipseSagPx": 11,
+      "minEllipseRatio": 0.2,
+      "requireOverhang": false,
+      "file": "eu_byz_great_dome_8w.png"
+    },
+    {
+      "id": "eu_byz_half_dome_l_4w",
+      "name": "비잔틴 구면그라데이션 반원 부돔 좌 4x4",
+      "role": "crown",
+      "w": 4,
+      "h": 4,
+      "file": "eu_byz_half_dome_l_4w.png"
+    },
+    {
+      "id": "eu_byz_half_dome_r_4w",
+      "name": "비잔틴 구면그라데이션 반원 부돔 우 4x4",
+      "role": "crown",
+      "w": 4,
+      "h": 4,
+      "file": "eu_byz_half_dome_r_4w.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_l2",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 좌",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 15,
+      "file": "eu_byz_narthex_roof_l2.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_mA",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 중A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_narthex_roof_mA.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_mB",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 중B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_narthex_roof_mB.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_r2",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 우",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 15,
+      "file": "eu_byz_narthex_roof_r2.png"
+    },
+    {
+      "id": "eu_byz_wall_l",
+      "name": "비잔틴 백석기둥·호층 외벽 l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_l.png"
+    },
+    {
+      "id": "eu_byz_wall_mA",
+      "name": "비잔틴 백석기둥·호층 외벽 mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_mA.png"
+    },
+    {
+      "id": "eu_byz_wall_mB",
+      "name": "비잔틴 백석기둥·호층 외벽 mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_mB.png"
+    },
+    {
+      "id": "eu_byz_wall_r",
+      "name": "비잔틴 백석기둥·호층 외벽 r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_r.png"
+    },
+    {
+      "id": "eu_byz_win_triforium_2w",
+      "name": "비잔틴 모자이크 삼연창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "eu_byz_win_triforium_2w.png"
+    },
+    {
+      "id": "eu_byz_mosaic_portal_8w",
+      "name": "비잔틴 나르텍스 대리석기둥·청동 삼중대문 8x3",
+      "role": "grand_portal",
+      "w": 8,
+      "h": 3,
+      "file": "eu_byz_mosaic_portal_8w.png"
+    },
+    {
+      "id": "eu_byz_terrace_wing_4w",
+      "name": "비잔틴 3/4 대리석테라스·단일기단 아크로폴리스 옹벽 4x4",
+      "role": "wall_fence",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_byz_terrace_wing_4w.png"
+    },
+    {
+      "id": "eu_byz_grand_stair_8w",
+      "name": "비잔틴 3/4 대리석참·석줄눈 아크로폴리스 대계단 8x4",
+      "role": "terrace_stair",
+      "w": 8,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_byz_grand_stair_8w.png"
+    },
+    {
+      "id": "eu_nordic_stave_spire_4w",
+      "name": "노르딕 태양바퀴·용머리 치미 스타브 첨탑 4x4",
+      "role": "crown",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 9,
+      "file": "eu_nordic_stave_spire_4w.png"
+    },
+    {
+      "id": "eu_nordic_tier2_8w",
+      "name": "노르딕 2단 용머리 너와지붕·스타브 상층 8x3",
+      "role": "crown",
+      "w": 8,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "eu_nordic_tier2_8w.png"
+    },
+    {
+      "id": "eu_nordic_tier1_10w",
+      "name": "노르딕 1단 대회당 광폭 너와지붕 10x3",
+      "role": "crown",
+      "w": 10,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "requireOverhang": false,
+      "file": "eu_nordic_tier1_10w.png"
+    },
+    {
+      "id": "eu_nordic_link_gallery_3w",
+      "name": "노르딕 너와지붕 연결복도 3x4",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_nordic_link_gallery_3w.png"
+    },
+    {
+      "id": "eu_nordic_wall_pl",
+      "name": "노르딕 스타브 목벽·석축기단 pl",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pl.png"
+    },
+    {
+      "id": "eu_nordic_wall_pmA",
+      "name": "노르딕 스타브 목벽·석축기단 pmA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pmA.png"
+    },
+    {
+      "id": "eu_nordic_wall_pmB",
+      "name": "노르딕 스타브 목벽·석축기단 pmB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pmB.png"
+    },
+    {
+      "id": "eu_nordic_wall_pm_sh",
+      "name": "노르딕 스타브 목벽·석축기단 pm_sh",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pm_sh.png"
+    },
+    {
+      "id": "eu_nordic_wall_pr_hall",
+      "name": "노르딕 스타브 목벽·석축기단 pr_hall",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pr_hall.png"
+    },
+    {
+      "id": "eu_nordic_dragon_portal_4w",
+      "name": "노르딕 3/4 박공포치·우르네스 목조각 대문 4x4",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_nordic_dragon_portal_4w.png"
+    },
+    {
+      "id": "eu_nordic_tower_shaft_a_4w",
+      "name": "노르딕 목조 종루 shaft_a 4x2",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "eu_nordic_tower_shaft_a_4w.png"
+    },
+    {
+      "id": "eu_nordic_tower_shaft_b_4w",
+      "name": "노르딕 목조 종루 shaft_b 4x2",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "eu_nordic_tower_shaft_b_4w.png"
+    },
+    {
+      "id": "eu_nordic_tower_base_4w",
+      "name": "노르딕 목조 종루 기단 4x2",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_tower_base_4w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "bd-bgen-venetian-doge-palazzo",
+      "name": "베네치아 고딕 제비꼬리·네잎열주 해상총독관",
+      "topology": "arcade_hall",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 13,
+      "door": {
+        "dx": 7,
+        "dy": 11,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 10,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "해상 총독관",
+        "en": "DOGE PALAZZO",
+        "ja": "海上総督館",
+        "zh": "海上总督宫"
+      },
+      "passableCells": [
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ]
+      ],
+      "description": "3/4 베네치아 기와지붕과 백대리석 제비꼬리 총안 아래 연분홍·백색 베로나 대리석 외벽, 심연 음영 2층 네잎(Quatrefoil) 열주랑, 1층 개방 첨두아치 해상열주랑과 돌출 포르타 대문이 어우러진 베네치아 고딕 해상총독관.",
+      "tags": [
+        "beodeul",
+        "european",
+        "venetian",
+        "gothic",
+        "palazzo",
+        "civic",
+        "harbour"
+      ],
+      "stamps": [
+        {
+          "part": "eu_venice_wing_crest_l_5w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "eu_venice_wing_crest_r_5w",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "eu_venice_diaper_l",
+          "mids": [
+            "eu_venice_diaper_mA",
+            "eu_venice_diaper_mB"
+          ],
+          "right": "eu_venice_diaper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "eu_venice_diaper_l",
+          "mids": [
+            "eu_venice_diaper_mB",
+            "eu_venice_diaper_mA"
+          ],
+          "right": "eu_venice_diaper_r"
+        },
+        {
+          "part": "eu_venice_win_trefoil_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_venice_win_trefoil_2w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "eu_venice_quatrefoil_5w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "eu_venice_quatrefoil_5w",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "eu_venice_arcade_5w",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "eu_venice_arcade_5w",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "eu_venice_porta_crown_6w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_venice_porta_gate_6w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_venice_marble_stair_6w",
+          "x": 5,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-hanseatic-stepped-guildrow",
+      "name": "한자·플랑드르 3연 계단·종형박공 상인길드 연립관",
+      "topology": "canopy_annex",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 13,
+      "door": {
+        "dx": 7,
+        "dy": 11,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 10,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "북해 상인길드",
+        "en": "HANSE GUILD",
+        "ja": "ハンザ商館",
+        "zh": "汉萨商馆"
+      },
+      "description": "중앙 용마루가 뻗은 남북 3/4 경사지붕을 등진 플랑드르 계단박공 상인관, 전진 녹청 캐노피·포치 계단을 갖춘 암스테르담 종형박공 본관, 뤼베크 백회 블라인드아치 환전소 3채가 맞물린 북유럽 상인길드 연립관.",
+      "tags": [
+        "beodeul",
+        "european",
+        "dutch",
+        "flemish",
+        "hanseatic",
+        "guild",
+        "stepped-gable"
+      ],
+      "stamps": [
+        {
+          "part": "eu_flemish_body_5w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "eu_flemish_crowstep_gable_5w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "eu_hanse_shopfront_5w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "eu_hanse_pinnacle_gable_5w",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "eu_dutch_council_frieze_6w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_dutch_bell_gable_6w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_dutch_canopy_portal_6w",
+          "x": 5,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-baroque-verdigris-opera",
+      "name": "네오바로크 청동녹청 황금돔 왕립 오페라하우스",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 18,
+      "h": 14,
+      "door": {
+        "dx": 8,
+        "dy": 11,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 10,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "왕립 오페라극장",
+        "en": "GRAND OPERA",
+        "ja": "王立歌劇場",
+        "zh": "皇家歌剧院"
+      },
+      "description": "구면 그라데이션 청동 녹청(Verdigris) 황금리브 대돔과 3/4 평상판 맨사드 양익, 전진 아방코르 크리스탈 로지아·청동 촛대 대계단을 갖춘 파리·빈 양식 왕립 오페라하우스.",
+      "tags": [
+        "beodeul",
+        "european",
+        "baroque",
+        "opera",
+        "theater",
+        "verdigris",
+        "royal"
+      ],
+      "stamps": [
+        {
+          "part": "eu_opera_wing_7h",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "eu_opera_mansard_l_5w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "eu_opera_wing_7h",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "eu_opera_mansard_r_5w",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "part": "eu_opera_verdigris_dome_8w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_opera_foyer_loggia_8w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_opera_grand_stair_8w",
+          "x": 5,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-andalusian-mudejar-alcazar",
+      "name": "안달루시아 무데하르 적백홍예·아줄레주 정원궁",
+      "topology": "cloister_quad",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 14,
+      "door": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 11,
+        "dy": 12,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "알카사르 정원궁",
+        "en": "ALCAZAR PALACE",
+        "ja": "アルカサル宮",
+        "zh": "阿尔卡萨尔宫"
+      },
+      "passableCells": [
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "description": "코르도바 양식 적백 교차 말발굽 3연 개방 홍예문과 남북 3/4 스페인 기와 회랑지붕, 미라도르 귀탑 4기가 청록 8각 분수 중정을 위요하는 안달루시아 무데하르 정원궁.",
+      "tags": [
+        "beodeul",
+        "european",
+        "andalusian",
+        "mudejar",
+        "spanish",
+        "alcazar",
+        "palace"
+      ],
+      "stamps": [
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 1,
+          "w": 12,
+          "left": "eu_mudejar_parapet_l",
+          "mids": [
+            "eu_mudejar_parapet_m"
+          ],
+          "right": "eu_mudejar_parapet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 12,
+          "left": "eu_mudejar_wall_l",
+          "mids": [
+            "eu_mudejar_wall_mA",
+            "eu_mudejar_wall_mB"
+          ],
+          "right": "eu_mudejar_wall_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 12,
+          "left": "eu_mudejar_wall_l",
+          "mids": [
+            "eu_mudejar_wall_mB",
+            "eu_mudejar_wall_mA"
+          ],
+          "right": "eu_mudejar_wall_r"
+        },
+        {
+          "part": "eu_mudejar_retaining_3w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_mudejar_retaining_3w",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "eu_mudejar_mirador_6w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_mudejar_ambassador_portal_6w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_mudejar_palace_stair_4w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_mudejar_patio_fountain_2w",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_mudejar_cloister_wing_l_3w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "eu_mudejar_corner_top_n_l_3w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "eu_mudejar_cloister_wing_r_3w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "eu_mudejar_corner_top_n_r_3w",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "part": "eu_mudejar_south_gate_10w",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_mudejar_corner_base_l_3w",
+          "x": 0,
+          "y": 12
+        },
+        {
+          "part": "eu_mudejar_corner_top_s_l_3w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "eu_mudejar_corner_base_r_3w",
+          "x": 13,
+          "y": 12
+        },
+        {
+          "part": "eu_mudejar_corner_top_s_r_3w",
+          "x": 13,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-byzantine-polychrome-basilica",
+      "name": "비잔틴 다중 반구돔·호층 줄무늬 대성전",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 14,
+      "door": {
+        "dx": 7,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 11,
+        "dy": 8,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비잔틴 대성전",
+        "en": "BASILICA",
+        "ja": "ビザンティン大聖堂",
+        "zh": "拜占庭大圣堂"
+      },
+      "description": "12연 채광창이 두른 성소피아식 구면 그라데이션 중앙 대반구돔과 좌우 반원 부돔, 3/4 나르텍스 처마지붕·단일기단 백대리석 테라스 대계단을 갖춘 비잔틴 대성전.",
+      "tags": [
+        "beodeul",
+        "european",
+        "byzantine",
+        "romanesque",
+        "basilica",
+        "dome",
+        "sacred"
+      ],
+      "stamps": [
+        {
+          "part": "eu_byz_half_dome_l_4w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "eu_byz_half_dome_r_4w",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "eu_byz_great_dome_8w",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "eu_byz_wall_l",
+          "mids": [
+            "eu_byz_wall_mA",
+            "eu_byz_wall_mB"
+          ],
+          "right": "eu_byz_wall_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "eu_byz_wall_l",
+          "mids": [
+            "eu_byz_wall_mB",
+            "eu_byz_wall_mA"
+          ],
+          "right": "eu_byz_wall_r"
+        },
+        {
+          "part": "eu_byz_win_triforium_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_byz_win_triforium_2w",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "eu_byz_mosaic_portal_8w",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_byz_narthex_roof_l2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 6,
+          "w": 12,
+          "left": "eu_byz_narthex_roof_mA",
+          "mids": [
+            "eu_byz_narthex_roof_mB",
+            "eu_byz_narthex_roof_mA"
+          ],
+          "right": "eu_byz_narthex_roof_mB"
+        },
+        {
+          "part": "eu_byz_narthex_roof_r2",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "eu_byz_terrace_wing_4w",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "eu_byz_terrace_wing_4w",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "eu_byz_grand_stair_8w",
+          "x": 4,
+          "y": 10
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-nordic-dragon-stave-hall",
+      "name": "노르딕 용머리 3단 지붕 스타브 목조 대회당",
+      "topology": "asymmetric_tower_l",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 12,
+      "door": {
+        "dx": 4,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 9,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "북방 용머리 회당",
+        "en": "STAVE GREAT HALL",
+        "ja": "竜頭スターヴ大広間",
+        "zh": "龙头木构大殿"
+      },
+      "description": "북유럽 통나무 기둥(Stav)과 45도 사모 너와지붕 끝마다 입 벌린 용머리 치미·태양바퀴 풍향계가 솟고, 3/4 박공 우르네스 포치·너와 연결복도·목조 종루가 어우러진 노르딕 대회당.",
+      "tags": [
+        "beodeul",
+        "european",
+        "nordic",
+        "stave",
+        "viking",
+        "timber",
+        "hall"
+      ],
+      "stamps": [
+        {
+          "part": "eu_nordic_link_gallery_3w",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "eu_nordic_wall_pl",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmB",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pr_hall",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_tier1_10w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "eu_nordic_tier2_8w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_nordic_stave_spire_4w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_nordic_dragon_portal_4w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_nordic_tower_base_4w",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "eu_nordic_tower_shaft_b_4w",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "eu_nordic_tower_shaft_a_4w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "eu_nordic_stave_spire_4w",
+          "x": 11,
+          "y": 2
+        }
+      ]
+    }
+  ]
+}

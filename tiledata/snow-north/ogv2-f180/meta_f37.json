@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sn-f18-prop-frozen-stone-well",
+    "name": "북방 설원 빙결 화강암 우물·가문비 지붕",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "prop",
+      "village",
+      "well",
+      "granite",
+      "icicles",
+      "winch",
+      "bucket"
+    ],
+    "description": "순백의 설원 눈이 두텁게 내려앉은 어두운 가문비나무 박공 지붕과 처마 고드름 아래, 단조 주철 윈치 크랭크와 얼어붙은 참나무 두레박이 걸린 피오르 화강암 우물."
+  },
+  {
+    "id": "sn-f18-prop-stockfish-drying-rack",
+    "name": "노르딕 피오르 가문비 A형 대구 건조대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "prop",
+      "harbor",
+      "fjord",
+      "stockfish",
+      "drying-rack",
+      "cod",
+      "barrel"
+    ],
+    "description": "눈 덮인 가문비나무 A형 옐(Hjell) 건조틀에 서리 맞은 은빛 북극 건대구 두 줄이 촘촘히 매달리고 옆에 눈 쌓인 절임 청어 참나무 통과 얼음 생선 상자를 둔 항구 건조장."
+  },
+  {
+    "id": "sn-f18-prop-iron-fire-beacon",
+    "name": "북방 화강암 기단 주철 바구니 봉화대",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "prop",
+      "village",
+      "harbor",
+      "beacon",
+      "brazier",
+      "fire",
+      "log-stack"
+    ],
+    "description": "열기로 주변 눈이 둥글게 녹아내린 팔각 피오르 화강암 기단 위에서 타오르는 주황·황금빛 봉화 주철 바구니 화로와 눈 덮인 송진 장작 더미·부지깽이."
+  },
+  {
+    "id": "sn-f18-prop-fur-market-stall",
+    "name": "설원 진홍·크림 차양 모피·뿔투구·벌꿀술 가판대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "prop",
+      "village",
+      "market",
+      "stall",
+      "fur-pelt",
+      "horned-helmet",
+      "mead"
+    ],
+    "description": "순백 눈과 고드름이 맺힌 진홍·쿨크림 줄무늬 차양 아래 백색 북극늑대·북극곰 모피, 뿔 달린 단조 철제 투구, 황금빛 벌꿀술 병을 진열한 북방 시장 가판대."
+  },
+  {
+    "id": "sn-f18-prop-ice-fishing-hole-hut",
+    "name": "빙하 얼음낚시 구멍·방풍막·은빛 곤들매기 양동이",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "prop",
+      "fjord",
+      "ice-fishing",
+      "windbreak",
+      "lantern",
+      "fishing-rod",
+      "arctic-char"
+    ],
+    "description": "두꺼운 청백색 빙하 얼음을 둥글게 뚫은 얼음낚시 구멍과 눈 덮인 가문비 방풍막, 찌가 드리워진 낚싯대, 따뜻한 폭풍 랜턴, 은빛 북극 곤들매기가 담긴 참나무 양동이."
+  },
+  {
+    "id": "sn-f18-prop-splitting-stump-woodpile",
+    "name": "눈 덮인 자작·가문비 장작더미와 미늘 도끼 통나무 모루",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "prop",
+      "village",
+      "woodpile",
+      "firewood",
+      "chopping-block",
+      "bearded-axe",
+      "birch"
+    ],
+    "description": "순백의 눈 이불이 소복이 쌓인 자작나무·가문비나무 장작 코드 더미와 예리한 북방 미늘 강철 도끼가 깊이 박힌 옹이 진 통나무 장작 패기 그루터기."
+  }
+]

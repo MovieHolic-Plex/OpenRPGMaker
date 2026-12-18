@@ -1,6 +1,8 @@
 import { activeTileGrafts } from "@/assets/tileGrafts";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
+import { getTool } from "@/editor/tools/toolRegistry";
 import { cropExtraLayers, EXTRA_LAYER_KEYS, type ExtraLayerFields } from "@/project/mapLayers";
+import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import type { GameMap, Project, TilesetDef, UploadedAsset } from "@/project/types";
 
 /** Execution-time, bounded visual evidence. No live project references or command bodies. */
@@ -26,6 +28,33 @@ const obj = (v: unknown): Record<string, any> => v && typeof v === "object" && !
 const str = (v: unknown): string => typeof v === "string" ? v.slice(0, 180) : "";
 const collections: Record<string, string> = { actor: "actors", enemy: "enemies", item: "items", equipment: "equipment", skill: "skills" };
 const statLabels: Record<string, string> = { price: "가격", hp: "HP", maxHp: "최대 HP", mp: "MP", attack: "공격", defense: "방어", exp: "경험치", gold: "골드", atk: "공격", def: "방어", speed: "속도", hitRate: "명중률" };
+const EVENT_VISUAL_TOOLS: ReadonlySet<string> = new Set([
+  "add_people", "add_event", "add_scene", "add_boss_encounter", "add_ending_scene", "restore_event",
+]);
+const RESOURCE_VISUAL_TOOLS: ReadonlySet<string> = new Set([
+  "list_resources", "list_npc_graphics", "list_opening_media", "get_monster_resource",
+  "search_resources", "find_resources", "upsert_character_appearance", "generate_character_appearance",
+]);
+function isEventCentricTool(name: string): boolean {
+  if (EVENT_VISUAL_TOOLS.has(name)) return true;
+  const domains = getTool(name)?.domains;
+  if (domains?.includes("event")) return true;
+  const parts = name.split("_");
+  return parts.includes("npc") || parts.includes("event") || parts.includes("events");
+}
+function collectionForToolName(name: string): string | undefined {
+  const parts = name.split("_");
+  for (const [word, collection] of Object.entries(collections)) {
+    if (parts.includes(word)) return collection;
+  }
+  return undefined;
+}
+function isResourceVisualTool(name: string, data: Record<string, any>): boolean {
+  if (RESOURCE_VISUAL_TOOLS.has(name)) return true;
+  if (Array.isArray(data.resources) || !!data.resource) return true;
+  const parts = name.split("_");
+  return parts.includes("resource") || parts.includes("resources") || parts.includes("graphic") || parts.includes("graphics");
+}
 function asset(project: Project, resourceId: unknown): Pick<ActivityVisual, "resourceId" | "uploaded" | "uploadedAsset"> {
   const id = str(resourceId);
   const source = project.assets.uploaded[id];
@@ -70,8 +99,8 @@ function freezeSnapshot<T>(value: T): T {
 function captureTileset(source: TilesetDef) {
   const hit = capturedTilesets.get(source);
   if (hit) return hit;
-  const { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts } = source;
-  const fields = { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts };
+  const { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts, look } = source;
+  const fields: TilesetDef = { id, name, image, kind, tileSize, tilesPerRow, count, passability, priority, terrain, transparentColor, autotileGroups, tileMeta, tileGrafts, ...(look ? { look } : {}) };
   const chars = JSON.stringify(fields).length;
   // Reject large metadata BEFORE cloning or touching auxiliary map grids.
   const tileset = chars <= 1_100_000 ? freezeSnapshot(structuredClone(fields)) : source;
@@ -129,16 +158,17 @@ function capture(project: Project, name: string, args: Record<string, any>, data
     const w = Math.min(32, Math.max(12, Number(area.width ?? area.w ?? 24))), h = Math.min(24, Math.max(8, Number(area.height ?? area.h ?? 16)));
     if (Number.isFinite(x + y + w + h) && map.width > 0 && map.height > 0) {
       const width = Math.min(map.width, Math.ceil(w)), height = Math.min(map.height, Math.ceil(h));
-      const ox = Math.max(0, Math.min(map.width - width, Math.floor(x - (/npc|event/.test(name) ? width / 2 : 1))));
-      const oy = Math.max(0, Math.min(map.height - height, Math.floor(y - (/npc|event/.test(name) ? height / 2 : 1))));
+      const centered = isEventCentricTool(name);
+      const ox = Math.max(0, Math.min(map.width - width, Math.floor(x - (centered ? width / 2 : 1))));
+      const oy = Math.max(0, Math.min(map.height - height, Math.floor(y - (centered ? height / 2 : 1))));
       const cut = (tiles: number[]) => Array.from({ length: width * height }, (_, i) => tiles[(oy + Math.floor(i / width)) * map.width + ox + i % width] ?? -1);
-      const source = project.tilesets[map.tilesetId];
+      const source = effectiveTilesetForMap(project, map);
       if (source) {
         const snapshot = captureTileset(source);
         const tileset = snapshot.tileset;
         const graftAssets = snapshot.chars <= 1_100_000 ? captureGraftAssets(project, tileset, 1_100_000 - snapshot.chars) : null;
         if (graftAssets) {
-          const cropped: GameMap = { id: map.id, name: map.name, width, height, tileSize: map.tileSize, tilesetId: map.tilesetId, lowerTiles: cut(map.lowerTiles), upperTiles: cut(map.upperTiles), ...cropAuxiliary(map, ox, oy, width, height), events: map.events.filter(e => e.x >= ox && e.y >= oy && e.x < ox + width && e.y < oy + height).slice(0, 40).map(e => ({ id: e.id, name: e.name, x: e.x - ox, y: e.y - oy, trigger: e.trigger, commands: [] })) };
+          const cropped: GameMap = { id: map.id, name: map.name, width, height, tileSize: map.tileSize, tilesetId: map.tilesetId, ...(map.tilesetLook ? { tilesetLook: map.tilesetLook } : {}), lowerTiles: cut(map.lowerTiles), upperTiles: cut(map.upperTiles), ...cropAuxiliary(map, ox, oy, width, height), events: map.events.filter(e => e.x >= ox && e.y >= oy && e.x < ox + width && e.y < oy + height).slice(0, 40).map(e => ({ id: e.id, name: e.name, x: e.x - ox, y: e.y - oy, trigger: e.trigger, commands: [] })) };
           const visual: ActivityVisual = { kind: "map", title: map.name, caption: `영역 (${ox}, ${oy}) · ${width}×${height} · 이벤트는 위치 표시`, phase, target: `map:${mapId}:${ox},${oy}`, map: cropped, tileset, ...asset(project, tileset.image.type === "uploaded" ? tileset.image.id : undefined), ...(Object.keys(graftAssets).length ? { graftAssets } : {}), origin: { x: ox, y: oy } };
           // Account the cached immutable metadata without reserializing its full
           // atlas-sized arrays for every tiny crop. This is exact JSON length.
@@ -153,7 +183,7 @@ function capture(project: Project, name: string, args: Record<string, any>, data
       visuals.unshift({ kind: "asset", title: event.name || event.pages?.[0]?.name || event.id, caption: `${map.name} · (${event.x}, ${event.y})`, phase, target: `event:${mapId}:${event.id}`, ...asset(project, sprite?.id), pattern: graphic?.pattern ?? 0 });
     }
   }
-  const collection = str(args.collection || data.collection) || Object.entries(collections).find(([word]) => new RegExp(`(?:^|_)${word}(?:_|$)`).test(name))?.[1];
+  const collection = str(args.collection || data.collection) || collectionForToolName(name);
   const records = collection ? (project.database as unknown as Record<string, Record<string, any>[]>)[collection] : undefined;
   if (Array.isArray(records)) {
     const id = str(args.id || obj(args.record).id || obj(args[name.split("_").at(-1)!]).id || args[`${name.split("_").at(-1)}Id`] || obj(data.record).id || data.id);
@@ -166,7 +196,7 @@ function capture(project: Project, name: string, args: Record<string, any>, data
       visuals.push({ kind: resource ? "asset" : "record", title: str(record.name || record.id), caption: ({ actors: "캐릭터", enemies: "몬스터", items: "아이템", equipment: "장비", skills: "스킬" } as Record<string, string>)[collection!] ?? "대상 정보", phase, target: `record:${collection}:${record.id}`, ...asset(project, resource), stats });
     }
   }
-  if (/resource|graphic/.test(name)) {
+  if (isResourceVisualTool(name, data)) {
     const matches = data.resources ?? data.matches ?? (data.resource ? [data.resource] : []);
     if (Array.isArray(matches) && !["bgm", "se", "music", "sound"].includes(args.kind)) for (const match of matches.slice(0, 6)) {
       const row = obj(match);

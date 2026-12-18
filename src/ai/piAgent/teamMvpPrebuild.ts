@@ -21,26 +21,156 @@ export interface PrebuildNodeHint {
   readonly concept?: string;
 }
 
+export interface PrebuiltGateSummary {
+  readonly id: string;
+  readonly x: number;
+  readonly y: number;
+  readonly targetMapId?: string;
+  readonly targetX?: number;
+  readonly targetY?: number;
+}
+
+export interface PrebuiltMapSummary {
+  readonly mapId: string;
+  readonly name: string;
+  readonly width: number;
+  readonly height: number;
+  readonly tilesetId: string;
+  readonly prebuilt: boolean;
+  readonly startPos?: { readonly x: number; readonly y: number };
+  readonly gates: readonly PrebuiltGateSummary[];
+}
+
+export interface PrebuildOptions {
+  /** 사용자 요청·기획 전문 — 명시적 비버들항 타일셋(sky_island 등) 요청 시 버들항 기본 생성기 덮어쓰기를 건너뛴다. */
+  readonly requestText?: string;
+}
+
 export interface PrebuildResult {
   readonly project: Project;
   readonly built: readonly string[];
   readonly skipped: readonly { readonly mapId: string; readonly why: string }[];
+  readonly maps: readonly PrebuiltMapSummary[];
+}
+
+const NON_BEODEUL_TILESET_TOKENS: readonly (readonly [string, readonly string[]])[] = [
+  ["sky_island", ["sky_island", "sky-island", "oprn-sky"]],
+  ["sf_station", ["sf_station", "sf-station"]],
+  ["pirate_isles", ["pirate_isles", "pirate-isles"]],
+  ["steampunk_city", ["steampunk_city", "steampunk-city"]],
+  ["cyberpunk_city", ["cyberpunk_city", "cyberpunk-city"]],
+  ["joseon_baram", ["joseon_baram", "joseon-baram"]],
+  ["murim_wuxia", ["murim_wuxia", "murim-wuxia"]],
+  ["sengoku_edo", ["sengoku_edo", "sengoku-edo"]],
+  ["gothic_manor", ["gothic_manor", "gothic-manor"]],
+  ["prehistoric", ["prehistoric"]],
+  ["snow_north", ["snow_north", "snow-north"]],
+  ["desert_east", ["desert_east", "desert-east"]],
+  ["wasteland", ["wasteland"]],
+  ["wizarding_world", ["wizarding_world", "wizarding-world"]],
+  ["farm_valley", ["farm_valley", "farm-valley"]],
+  ["hunter_gate", ["hunter_gate", "hunter-gate"]],
+  ["occult_zombie", ["occult_zombie", "occult-zombie"]],
+  ["wild_frontier", ["wild_frontier", "wild-frontier"]],
+  ["modern_city", ["modern_city", "modern-city"]],
+  ["jp_city", ["jp_city", "jp-city"]],
+  ["modern_campus", ["modern_campus", "modern-campus", "campus"]],
+];
+
+function tokenAppears(lowerText: string, token: string): boolean {
+  let from = 0;
+  while (from <= lowerText.length - token.length) {
+    const idx = lowerText.indexOf(token, from);
+    if (idx < 0) return false;
+    const before = idx > 0 ? lowerText[idx - 1]! : "";
+    const after = idx + token.length < lowerText.length ? lowerText[idx + token.length]! : "";
+    const isWordChar = (ch: string) => /[a-z0-9_-]/u.test(ch);
+    if (!isWordChar(before) && !isWordChar(after)) return true;
+    from = idx + token.length;
+  }
+  return false;
+}
+
+/** 요청·기획에 명시된 비버들항 전용 타일셋 ID(sky_island·sf_station 등)가 있으면 정규화 ID를 돌려준다. */
+export function explicitNonBeodeulTileset(text: string | undefined): string | undefined {
+  if (!text) return undefined;
+  const low = text.toLowerCase();
+  for (const [canonical, tokens] of NON_BEODEUL_TILESET_TOKENS) {
+    if (tokens.some((tok) => tokenAppears(low, tok))) return canonical;
+  }
+  return undefined;
+}
+
+/** 맵의 tilesetId 자체가 비버들항 전용 타일셋인지 판정한다. */
+export function isNonBeodeulTilesetId(tilesetId: string | undefined): boolean {
+  return !!explicitNonBeodeulTileset(tilesetId);
+}
+
+function gateTransferTarget(event: GameEvent): Pick<PrebuiltGateSummary, "targetMapId" | "targetX" | "targetY"> {
+  for (const page of event.pages ?? []) {
+    for (const cmd of page.commands ?? []) {
+      const rec = cmd as { kind?: string; mapId?: unknown; x?: unknown; y?: unknown };
+      if (rec.kind === "transfer" && typeof rec.mapId === "string" && typeof rec.x === "number" && typeof rec.y === "number") {
+        return { targetMapId: rec.mapId, targetX: rec.x, targetY: rec.y };
+      }
+    }
+  }
+  return {};
+}
+
+/** 프리빌드·발행 직후 팀장에게 정본으로 전달할 실제 맵 크기·타일셋·세계 문 좌표 요약. */
+export function summarizeWorldMaps(
+  project: Project,
+  mapIds: readonly string[],
+  prebuiltIds: ReadonlySet<string>,
+): PrebuiltMapSummary[] {
+  const seen = new Set<string>();
+  const out: PrebuiltMapSummary[] = [];
+  for (const mapId of mapIds) {
+    if (seen.has(mapId)) continue;
+    seen.add(mapId);
+    const map = project.maps[mapId];
+    if (!map) continue;
+    const gates: PrebuiltGateSummary[] = map.events
+      .filter((event) => event.id.startsWith("ev_world_gate"))
+      .map((event) => ({ id: event.id, x: event.x, y: event.y, ...gateTransferTarget(event) }));
+    out.push({
+      mapId: map.id,
+      name: map.name,
+      width: map.width,
+      height: map.height,
+      tilesetId: map.tilesetId,
+      prebuilt: prebuiltIds.has(map.id),
+      ...(project.startMapId === map.id && project.startPos ? { startPos: { x: project.startPos.x, y: project.startPos.y } } : {}),
+      gates,
+    });
+  }
+  return out;
 }
 
 type Edge = "west" | "east" | "north" | "south";
 type Pt = { readonly x: number; readonly y: number };
 
-// 낱말 → 던전 종류. 장소 이름·컨셉을 읽는다(팀장이 build_world 노드에 적은 글). 순서가 우선순위다.
-const TYPE_WORDS: readonly (readonly [RegExp, (typeof DUNGEON_TYPES)[number]])[] = [
-  [/늪|swamp|marsh/iu, "swamp"], [/화산|용암|volcano|lava/iu, "volcano"], [/얼음|빙하|설원|ice|frozen/iu, "ice"],
-  [/광산|갱도|mine/iu, "mine"], [/하수|sewer/iu, "sewer"], [/피라미드|pyramid/iu, "pyramid"], [/탑|tower/iu, "tower"],
-  [/신전|사원|temple|shrine/iu, "temple"], [/성채|성 |고성|castle|fortress/iu, "castle"], [/미궁|미로|labyrinth|maze/iu, "labyrinth"],
-  [/지하묘|묘지|무덤|catacomb|crypt|tomb/iu, "catacomb"], [/마계|이계|otherworld|abyss/iu, "otherworld"],
-  [/동굴|굴|cave|cavern/iu, "cave"], [/숲|수풀|forest|woods/iu, "forest"],
+const TYPE_TOKENS: readonly (readonly [readonly string[], (typeof DUNGEON_TYPES)[number]])[] = [
+  [["늪", "swamp", "marsh"], "swamp"],
+  [["화산", "용암", "volcano", "lava"], "volcano"],
+  [["얼음", "빙하", "설원", "ice", "frozen"], "ice"],
+  [["광산", "갱도", "mine"], "mine"],
+  [["하수", "sewer"], "sewer"],
+  [["피라미드", "pyramid"], "pyramid"],
+  [["탑", "tower"], "tower"],
+  [["신전", "사원", "temple", "shrine"], "temple"],
+  [["성채", "성 ", "고성", "castle", "fortress"], "castle"],
+  [["미궁", "미로", "labyrinth", "maze"], "labyrinth"],
+  [["지하묘", "묘지", "무덤", "catacomb", "crypt", "tomb"], "catacomb"],
+  [["마계", "이계", "otherworld", "abyss"], "otherworld"],
+  [["동굴", "굴", "cave", "cavern"], "cave"],
+  [["숲", "수풀", "forest", "woods"], "forest"],
 ];
 
 export function dungeonTypeFor(role: string | undefined, text: string): (typeof DUNGEON_TYPES)[number] {
-  for (const [re, type] of TYPE_WORDS) if (re.test(text)) return type;
+  const low = text.toLowerCase();
+  for (const [tokens, type] of TYPE_TOKENS) if (tokens.some((tok) => low.includes(tok))) return type;
   return role === "field" ? "forest" : "cave";
 }
 
@@ -121,9 +251,10 @@ function townRun(base: ToolDefinition): ToolDefinition {
 }
 
 function interiorRooms(text: string): { kind: string }[] {
-  if (/부엌|주방|식탁|kitchen/iu.test(text)) return [{ kind: "kitchen" }, { kind: "dining" }];
-  if (/침실|다락|bedroom/iu.test(text)) return [{ kind: "bedroom" }];
-  if (/창고|광|저장|storeroom/iu.test(text)) return [{ kind: "storeroom" }];
+  const low = text.toLowerCase();
+  if (["부엌", "주방", "식탁", "kitchen"].some((tok) => low.includes(tok))) return [{ kind: "kitchen" }, { kind: "dining" }];
+  if (["침실", "다락", "bedroom"].some((tok) => low.includes(tok))) return [{ kind: "bedroom" }];
+  if (["창고", "광", "저장", "storeroom"].some((tok) => low.includes(tok))) return [{ kind: "storeroom" }];
   return [{ kind: "dining" }, { kind: "bedroom" }];
 }
 
@@ -178,11 +309,25 @@ function dungeonRun(base: ToolDefinition): ToolDefinition {
  * 세계 뼈대(build_world) 장소 맵을 생성기로 짓는다. 실내(interior) 노드는 손 도트 실내라 맵 담당이 짓는다.
  * 맵 하나라도 실패하면 그 맵만 남겨 두고 나머지는 지은 채로 돌려준다 — 커밋 관문(commitChangeset)은 도구 실행기와 같다.
  */
-export function prebuildMvpWorld(project: Project, hints: readonly PrebuildNodeHint[]): PrebuildResult {
+export function prebuildMvpWorld(
+  project: Project,
+  hints: readonly PrebuildNodeHint[],
+  options: PrebuildOptions = {},
+): PrebuildResult {
+  const mapIds = hints.map((hint) => hint.mapId);
   const town = getTool("author_beodeul_town");
   const dungeon = getTool("author_dungeon");
   const interior = getTool("build_hand_interior_room");
-  if (!town || !dungeon || !interior) return { project, built: [], skipped: hints.map((hint) => ({ mapId: hint.mapId, why: "생성 도구 없음" })) };
+  if (!town || !dungeon || !interior) {
+    return {
+      project,
+      built: [],
+      skipped: hints.map((hint) => ({ mapId: hint.mapId, why: "생성 도구 없음" })),
+      maps: summarizeWorldMaps(project, mapIds, new Set()),
+    };
+  }
+  const namedTileset = explicitNonBeodeulTileset(options.requestText)
+    ?? explicitNonBeodeulTileset(project.gameDesignBrief?.summary);
   let working = project;
   const built: string[] = [];
   const skipped: { mapId: string; why: string }[] = [];
@@ -191,6 +336,11 @@ export function prebuildMvpWorld(project: Project, hints: readonly PrebuildNodeH
     const role = hint.role ?? working.worldGraph?.nodes.find((node) => node.mapId === hint.mapId)?.role;
     if (!map) { skipped.push({ mapId: hint.mapId, why: "맵 없음" }); continue; }
     if (!isWorldSkeletonMap(map)) { skipped.push({ mapId: hint.mapId, why: "이미 내용이 있다" }); continue; }
+    if (namedTileset || isNonBeodeulTilesetId(map.tilesetId)) {
+      const targetTs = namedTileset ?? map.tilesetId;
+      skipped.push({ mapId: hint.mapId, why: `지정 타일셋(${targetTs})은 버들항 기본 생성기 대상 아님` });
+      continue;
+    }
     const text = `${hint.label ?? ""} ${hint.concept ?? ""} ${map.name ?? ""}`;
     const name = hint.label?.trim() || undefined;
     const ctx = { project: working };
@@ -202,5 +352,5 @@ export function prebuildMvpWorld(project: Project, hints: readonly PrebuildNodeH
     if (result.ok && ctx.project !== working) { working = ctx.project; built.push(hint.mapId); }
     else skipped.push({ mapId: hint.mapId, why: result.summary.slice(0, 200) });
   }
-  return { project: working, built, skipped };
+  return { project: working, built, skipped, maps: summarizeWorldMaps(working, mapIds, new Set(built)) };
 }

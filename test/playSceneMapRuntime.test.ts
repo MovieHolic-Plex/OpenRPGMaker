@@ -8,7 +8,8 @@ import { initialRuntimeEventPositions } from "@/project/runtimeEventState";
 import type { CharacterFootprint, EventPage, GameEvent } from "@/project/types";
 import type { Dir } from "@/player/input";
 import { mockSprite, mockTileImage, type MockTileImage } from "./runtimeEventPageFixtures";
-import { characterDepth, characterSpriteY, isAlwaysAboveCharacterUpperTile, mapUpperTileDepth, MAP_UPPER_LAYER_DEPTH } from "@/player/characterDepth";
+import { characterDepth, characterSpriteY, isAlwaysAboveCharacterUpperTile, mapUpperTileDepth, MAP_UPPER_LAYER_DEPTH, starSortsWithRowOnMap } from "@/player/characterDepth";
+import { pruneSeveredMultiRowUpperTiles } from "@/project/starPropDepth";
 import { TILE } from "@/project/defaults";
 import { passageMarkForTile } from "@/project/tilesetPassage";
 import { startOnRetiredCombinedTown, withRetiredEasyRpgTilesets } from "./support/retiredEasyRpgTilesets";
@@ -283,6 +284,94 @@ describe("characterDepthYSort", () => {
       const table = rootKids.find((img) => img.depth === tableDepth);
       expect(table).toBeTruthy();
       expect(upperKids.some((img) => img.depth === tableDepth)).toBe(false);
+    });
+
+    it("y-sorts unanchored indoor ★ props below a south NPC's head and prunes severed multi-row halves", () => {
+      const project = startOnRetiredCombinedTown(createBlankProject());
+      const map = project.maps[project.startMapId];
+      const ts = project.tilesets[map.tilesetId];
+      map.lowerTiles.fill(TILE.GRASS);
+      map.upperTiles.fill(-1);
+
+      // 261 = unanchored indoor ★ monitor prop at (4, 4); character standing south at (4, 5) must render in front of it.
+      ts.priority[261] = "upper";
+      ts.passability[261] = { up: true, down: true, left: true, right: true };
+      ts.tileMeta = ts.tileMeta ?? [];
+      ts.tileMeta[261] = { label: "벽걸이 모니터", role: "detail", tags: ["실내", "소품"] };
+      map.upperTiles[4 * map.width + 4] = 261;
+
+      expect(starSortsWithRowOnMap(map, ts, 4, 4)).toBe(true);
+      const propDepthAtRow4 = characterDepth("same", characterSpriteY(4)) + 0.5;
+      const npcDepthAtRow5 = characterDepth("same", characterSpriteY(5));
+      expect(npcDepthAtRow5).toBeGreaterThan(propDepthAtRow4);
+
+      // Tree canopy without indoor prop label/role still stays always-above.
+      ts.tileMeta[260] = { label: "침엽수 수관", role: "tree", tags: ["tree", "수관"] };
+      map.upperTiles[1 * map.width + 1] = 260;
+      expect(starSortsWithRowOnMap(map, ts, 1, 1)).toBe(false);
+
+      // Severed 2-row furniture top (0,0 without 0,1 below) is pruned while intact 2-row pair stays.
+      ts.tileMeta[262] = { label: "보안 게이트 0,0", role: "detail", tags: ["사무실"] };
+      ts.tileMeta[263] = { label: "보안 게이트 0,1", role: "detail", tags: ["사무실"] };
+      map.upperTiles[2 * map.width + 6] = 262; // severed top (row 3 at x=6 is empty -1)
+      map.upperTiles[2 * map.width + 8] = 262; // intact top
+      map.upperTiles[3 * map.width + 8] = 263; // intact bottom
+      expect(pruneSeveredMultiRowUpperTiles(ts, map)).toBe(1);
+      expect(map.upperTiles[2 * map.width + 6]).toBe(-1);
+      expect(map.upperTiles[2 * map.width + 8]).toBe(262);
+      expect(map.upperTiles[3 * map.width + 8]).toBe(263);
+
+      // Kit-based tilesets (jp_city style: empty tileMeta, props defined in structureKits) also y-sort & prune severed floor halves while keeping elevators.
+      ts.tileMeta = undefined;
+      ts.priority[264] = "upper";
+      ts.passability[264] = { up: true, down: true, left: true, right: true };
+      ts.priority[265] = "same";
+      ts.passability[265] = { up: false, down: false, left: false, right: false };
+      ts.priority[266] = "upper";
+      ts.passability[266] = { up: true, down: true, left: true, right: true };
+      ts.structureKits = [
+        {
+          id: "kit_chair",
+          kind: "section",
+          name: "사무 의자",
+          width: 1,
+          height: 2,
+          tileSize: 16,
+          rows: [
+            { tiles: [-1], upperTiles: [264] },
+            { tiles: [-1], upperTiles: [265] },
+          ],
+          parts: [],
+        },
+        {
+          id: "kit_elevator",
+          kind: "section",
+          name: "엘리베이터",
+          width: 1,
+          height: 2,
+          tileSize: 16,
+          rows: [
+            { tiles: [-1], upperTiles: [266] },
+            { tiles: [-1], upperTiles: [265] },
+          ],
+          parts: [],
+        },
+      ];
+      map.upperTiles.fill(-1);
+      map.upperTiles[4 * map.width + 2] = 264; // severed chair top
+      map.upperTiles[1 * map.width + 5] = 266; // architectural elevator header (must NOT be pruned even if severed)
+      map.upperTiles[3 * map.width + 7] = 266; // intact elevator top sharing tile 265 with chair
+      map.upperTiles[4 * map.width + 7] = 265; // intact elevator bottom (shared tile 265 must NOT be pruned)
+      map.upperTiles[3 * map.width + 9] = 264; // intact chair top
+      map.upperTiles[4 * map.width + 9] = 265; // intact chair bottom
+      expect(starSortsWithRowOnMap(map, ts, 2, 4)).toBe(true);
+      expect(pruneSeveredMultiRowUpperTiles(ts, map)).toBe(1);
+      expect(map.upperTiles[4 * map.width + 2]).toBe(-1);
+      expect(map.upperTiles[1 * map.width + 5]).toBe(266);
+      expect(map.upperTiles[3 * map.width + 7]).toBe(266);
+      expect(map.upperTiles[4 * map.width + 7]).toBe(265);
+      expect(map.upperTiles[3 * map.width + 9]).toBe(264);
+      expect(map.upperTiles[4 * map.width + 9]).toBe(265);
     });
   });
 });

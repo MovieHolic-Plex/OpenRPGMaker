@@ -1,12 +1,9 @@
 // editor/panels/aiStoreCard.ts
 // 조수의 스토어 도구(storeTools.ts)가 돌려준 질문·제안을 턴이 끝난 뒤 카드로 보여 준다. 위키: openwiki/asset-store.md 「조수와 스토어」.
-// - ask_missing_tiles: 무엇이 없는지 + 스토어 검색 결과(넣기) + 직접 그려 줘 / 있는 타일로 해 줘
-//   「직접 그려 줘」는 공방을 새 기물 폼을 채워 연다 — 손 도트 실내 맵은 실내 기물, 그 밖의 16px 맵은 맵 기물(그 맵 칩셋에 굽는다).
-//   사용자가 고르고 「프로젝트 칩셋에 넣기」를 누르면(WORKSHOP_BAKED_EVENT) 조수에게 물체 id 와 함께 원래 요청을 잇게 한다.
+// - ask_missing_tiles: 무엇이 없는지 + 스토어 검색 결과(넣기) + 있는 타일로 해 줘
 // - store_publish: 무엇을 어떤 조건으로 올리는지 + 권리 동의 + 올리기
 // - store_set_visibility: 숨기기·다시 보이기
 // - store_review_reply: 플레이어 평가 하나에 달 제작자 답글(고쳐서 「답글 달기」)
-// - generate_missing_object: 없는 기물 하나를 공방으로 그려 넣는 카드(aiObjectGenCard.ts)
 // 스토어에 쓰는 동작(넣기·올리기·숨기기)은 전부 사용자가 이 카드의 버튼을 눌렀을 때만 일어난다. 조수는 제안만 한다.
 
 import type { PiAgentEvent } from "@/ai/piAgent/protocol";
@@ -17,16 +14,13 @@ import { setStoreAutoInstall, storeAutoInstallEnabled } from "@/editor/assetStor
 import { storeProjectId } from "@/assetStore/format";
 import { aiMadeNote, buildUploadPack, uploadCandidates } from "@/editor/assetStore/storeUpload";
 import { aiMadeAssets } from "@/assetStore/pack";
-import { WORKSHOP_BAKED_EVENT, type WorkshopBakedDetail } from "@/editor/workshop/workshopEvents";
-import { currentDrawTarget } from "@/editor/workshop/mapObjectTarget";
-import { createObjectGenCard } from "./aiObjectGenCard";
 import { isStoreCardRequest, type MissingTilesQuestion, type StoreCardRequest, type StoreMusicChoice, type StoreSoundChoice, type StoreGamePostProposal, type StorePublishProposal, type StoreReviewReplyProposal, type StoreVisibilityProposal } from "@/editor/tools/storeTools";
 import { storeGameProjectKey } from "@/project/storeGameRelease";
 import { getLocale } from "@/i18n";
 import { store } from "@/project/store";
 import { clearChildren, el } from "@/util/dom";
 
-const STORE_CARD_TOOLS: ReadonlySet<string> = new Set(["ask_missing_tiles", "store_publish", "store_set_visibility", "store_game_post", "store_review_reply", "generate_missing_object", "draw_object", "store_find_music", "store_find_sound"]); // draw_object = 조수 v2 동사(같은 그리기 카드)
+const STORE_CARD_TOOLS: ReadonlySet<string> = new Set(["ask_missing_tiles", "store_publish", "store_set_visibility", "store_game_post", "store_review_reply", "store_find_music", "store_find_sound"]);
 
 /** Pi 이벤트(팀 모드의 agent_event 포장 포함)에서 스토어 카드 요청을 꺼낸다. */
 export function storeCardFromEvent(raw: PiAgentEvent): StoreCardRequest | null {
@@ -76,30 +70,6 @@ function button(text: string, testid: string, onClick: () => void, primary = fal
   return el("button", { text, class: look, attrs: { type: "button" }, dataset: { testid }, on: { click: onClick } });
 }
 
-/**
- * 공방을 새 기물 폼을 채워 열고, 사용자가 칩셋에 넣으면 한 번 조수에게 잇게 한다.
- * 손 도트 실내 맵은 실내 기물(interior-props), 그 밖의 16px 맵은 맵 기물(map-objects)이 그 맵 칩셋에 굽는다.
- */
-function openWorkshopFor(harnessId: "interior-props" | "map-objects", question: MissingTilesQuestion, status: HTMLElement, followUp: StoreCardFollowUp): void {
-  status.textContent = "공방을 열었어요. 후보를 뽑아 하나 고르고 「프로젝트 칩셋에 넣기」를 누르면 조수가 이어서 놓아요.";
-  const onBaked = (event: Event): void => {
-    window.removeEventListener(WORKSHOP_BAKED_EVENT, onBaked);
-    const baked = (event as CustomEvent<WorkshopBakedDetail>).detail;
-    status.textContent = `「${baked.title}」을(를) 칩셋에 넣었어요. 조수가 이어서 놓을게요.`;
-    const how = harnessId === "interior-props"
-      ? "실내를 새로 짓거나 다시 지으면 build_hand_interior_room 의 objects[].id 에, 이미 있는 맵에 더하면 stamp_tileset_object 의 objectId 에 이 id 를 넣어라."
-      : `칩셋 ${baked.tilesetId} 을 쓰는 맵에 stamp_tileset_object 의 objectId 로 이 id 를 놓아라(list_tileset_objects 에도 나온다).`;
-    followUp(`[사용자가 공방에서 그려 넣음] 「${baked.title}」 물체 id ${baked.objectId} (${baked.columns}×${baked.rows}칸, 칩셋 ${baked.tilesetId}). 원래 요청을 이어서 하라: ${question.need} ${how}`);
-  };
-  window.addEventListener(WORKSHOP_BAKED_EVENT, onBaked);
-  void import("@/editor/workshop/workshopWorkspace")
-    .then(({ openWorkshop }) => openWorkshop(harnessId, { newItem: { title: question.query, description: question.need } }))
-    .catch((error: unknown) => {
-      window.removeEventListener(WORKSHOP_BAKED_EVENT, onBaked);
-      status.textContent = `공방을 열지 못했어요: ${error instanceof Error ? error.message : String(error)}`;
-    });
-}
-
 function missingTilesCard(question: MissingTilesQuestion, followUp: StoreCardFollowUp): HTMLElement {
   const results = el("div", { class: "ai-store-results", dataset: { testid: "ai-store-results" } });
   const all: HTMLButtonElement[] = [];
@@ -110,29 +80,17 @@ function missingTilesCard(question: MissingTilesQuestion, followUp: StoreCardFol
     lock(true);
     view.status.textContent = text;
   };
-  const draw = button("직접 그려 줘", "ai-store-draw", () => {
-    if (settled) return;
-    const target = currentDrawTarget();
-    if (target.harnessId) {
-      openWorkshopFor(target.harnessId, question, view.status, followUp);
-      settled = true;
-      lock(true);
-      return;
-    }
-    settle(`직접 그릴 수 없어요 — ${target.reason}`);
-    followUp(`[사용자 선택] 스토어 것 말고 직접 그리기: ${question.need} 그런데 공방이 이 맵에 그려 넣을 수 없다(${target.reason}). 그렇다고 솔직히 말한 뒤 있는 타일로 가장 가까운 대안을 만들어라.`);
-  });
   const existing = button("있는 타일로 해 줘", "ai-store-existing", () => {
     if (settled) return;
     settle("지금 프로젝트에 있는 타일로 만들게요.");
     followUp(`[사용자 선택] 있는 타일로 대신: ${question.need} 프로젝트에 있는 타일로 가장 가까운 모습을 만들고, 무엇이 빠졌는지 짧게 말하라.`);
   });
-  all.push(draw, existing);
+  all.push(existing);
   const view = shell("답변 필요", "필요한 타일이 없어요", "ai-store-missing-card", [
     el("p", { class: "ai-tileset-change-reason", text: question.need }),
     el("p", { class: "ai-tileset-change-detail", text: `스토어에서 ${question.query ? `「${question.query}」을(를) ` : ""}찾아봤어요. 마음에 드는 게 있으면 넣고, 없으면 아래에서 골라 주세요.` }),
     results,
-  ], [draw, existing]);
+  ], [existing]);
 
   const install = async (item: StoreItemSummary): Promise<void> => {
     if (settled) return;
@@ -642,7 +600,6 @@ function soundChoiceCard(choice: StoreSoundChoice, followUp: StoreCardFollowUp):
 
 export function createStoreCard(request: StoreCardRequest, followUp: StoreCardFollowUp): HTMLElement {
   if (request.kind === "store-sound-choice") return soundChoiceCard(request, followUp);
-  if (request.kind === "workshop-object-request") return createObjectGenCard(request, followUp);
   if (request.kind === "store-missing-tiles") return missingTilesCard(request, followUp);
   if (request.kind === "store-music-choice") return musicChoiceCard([request], followUp);
   if (request.kind === "store-publish-proposal") return publishCard(request);

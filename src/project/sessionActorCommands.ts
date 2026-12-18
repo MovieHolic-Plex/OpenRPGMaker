@@ -61,8 +61,10 @@ export function resolveActorFaceResourceId(
   actor: { readonly id: ActorId; readonly faceResourceId?: string; readonly appearanceId?: string },
   project?: Pick<Project, "database">,
 ): string | undefined {
+  const appearance = project ? getCharacterAppearance(project, actor.appearanceId) : undefined;
   return session.actorFaceResourceIds?.[actor.id]
-    ?? (project ? getCharacterAppearance(project, actor.appearanceId)?.face?.resourceId : undefined)
+    ?? appearance?.face?.resourceId
+    ?? appearance?.bust?.resourceId
     ?? actor.faceResourceId;
 }
 

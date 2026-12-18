@@ -1,0 +1,158 @@
+{
+  "category": "j05_coast_kamakura_port",
+  "nameKo": "일본 해안마을·가마쿠라·에노덴·바다의집·어항·등대",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "total": 100,
+  "batches": {
+    "j05_b01": {
+      "title": "가마쿠라·에노덴(江ノ電)·해안철도 & 노면 시설 10종",
+      "items": [
+        { "id": "jp-j05-enoden-green-s", "nameKo": "가마쿠라 녹색·크림 에노덴 전차(측면 6×2)", "w": 6, "h": 2, "formClass": "A", "urbanClass": "bus-side", "brief": "Iconic Kamakura coastal Enoden retro commuter railcar in classic forest-green and cream livery with golden stripe, rounded twin front windows, pantograph silhouette, and sea-breeze charm (no baked-in people)" },
+        { "id": "jp-j05-enoden-retro-s", "nameKo": "에노덴 클래식 갈색·황동 레트로 전차(측면 6×2)", "w": 6, "h": 2, "formClass": "A", "urbanClass": "bus-side", "brief": "Beloved vintage dark-chocolate and cream Enoden Type-10 retro coastal streetcar facing left with arched bronze-framed windows, roof headlight, and polished brass trim" },
+        { "id": "jp-j05-enoden-front-n", "nameKo": "에노덴 해안 전차 정면(2×4)", "w": 2, "h": 4, "formClass": "A", "urbanClass": "bus-nose", "brief": "Charming front view of classic green-and-cream Kamakura Enoden coastal train facing down showing twin warm headlamps, destination board, curved roof, and bumper" },
+        { "id": "jp-j05-enoden-station-sh", "nameKo": "가마쿠라 해안 무인역 작은 대합실 지붕(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Nostalgic Kamakura seaside unmanned wooden railway platform shelter with turquoise trim, wooden bench, station name board, and IC card tap post" },
+        { "id": "jp-j05-coast-sign-kamakura", "nameKo": "해안 국도 134호선 파란 이정표 & 서핑 표지", "w": 2, "h": 3, "formClass": "C", "brief": "Crisp Japanese seaside highway blue directional sign pole paired with a yellow caution surfer/tsunami-elevation sign along Shonan coast" },
+        { "id": "jp-j05-tsunami-evac-sign", "nameKo": "일본 해안 해발표시·쓰나미 대피소 표지판", "w": 2, "h": 3, "formClass": "C", "brief": "Authentic Japanese coastal green-and-white tsunami evacuation route & '海抜 4.5m' elevation signboard mounted on a salt-weathered steel post" },
+        { "id": "jp-j05-seawall-stairs", "nameKo": "해안 방파제 콘크리트 바다 계단(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Weathered salt-bleached Japanese coastal concrete seawall steps descending toward beach sand with rusted pipe handrail" },
+        { "id": "jp-j05-seawall-railing", "nameKo": "쇼난 해안도로 야자·파도 문양 난간(4×1)", "w": 4, "h": 1, "formClass": "C", "brief": "Breezy Shonan seaside promenade white painted steel wave-pattern guardrail weathered lightly by ocean mist" },
+        { "id": "jp-j05-beach-shower-post", "nameKo": "해수욕장 무료 발 씻는 야외 샤워기 기둥", "w": 2, "h": 3, "formClass": "C", "brief": "Classic Japanese beach promenade blue-and-steel outdoor rinse shower pole with tiled foot-wash basin and wet dark splash" },
+        { "id": "jp-j05-surf-bike-rack", "nameKo": "서핑보드 실은 쇼난 비치크루저 자전거 2대", "w": 3, "h": 2, "formClass": "C", "brief": "Quintessential Kamakura/Shonan beach-town sight: two colorful beach-cruiser bicycles fitted with side surfboard racks carrying pastel surfboards" }
+      ]
+    },
+    "j05_b02": {
+      "title": "바다의 집(海の家 우미노이에)·해수욕장 휴식 시설 10종",
+      "items": [
+        { "id": "jp-j05-umi-no-ie-main", "nameKo": "쇼와 목조 바다의 집(海の家) 빙수·라멘 매점(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Iconic Japanese summer beach hut (umi-no-ie) built of breezy timber planks under blue-and-white striped tarp with '氷' shaved-ice & ramen banners and counter stools (no baked-in person)" },
+        { "id": "jp-j05-umi-no-ie-rental", "nameKo": "바다의 집 튜브·파라솔·보트 대여소(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Cheerful seaside rental shack stacked with colorful striped swim rings, rolled beach umbrellas, pink inflatable dolphins, and wooden deck counter (no baked-in person)" },
+        { "id": "jp-j05-beach-parasol-red", "nameKo": "빨간·흰 줄무늬 비치 파라솔 & 선베드", "w": 3, "h": 2, "formClass": "C", "brief": "Classic retro red-and-white striped beach umbrella shading a pale wooden deck chair, beach towel, and cold drink cup on sand" },
+        { "id": "jp-j05-beach-parasol-blue", "nameKo": "파란·노랑 비치 파라솔 & 고자 돗자리·수박", "w": 3, "h": 2, "formClass": "C", "brief": "Sunny sky-blue and yellow Japanese beach parasol pitched over a woven straw beach mat holding a cooler box, sandals, and beach ball" },
+        { "id": "jp-j05-surfboard-rack-wd", "nameKo": "해변 서프샵 컬러 서핑보드 목조 거치대(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Weathered driftwood surfboard rack neatly standing five vibrant retro longboards in coral, turquoise, yellow, and cream stripes" },
+        { "id": "jp-j05-lifeguard-tower", "nameKo": "해수욕장 흰 목조 수상안전 감시탑(2×4)", "w": 2, "h": 4, "formClass": "C", "brief": "Crisp white wooden Japanese beach lifeguard watchtower with ladder, sunshade roof, red rescue buoy, and blue swimming-safe flag" },
+        { "id": "jp-j05-beach-flag-swim", "nameKo": "해수욕장 유영가능 파랑·위험 빨강 깃발 쌍", "w": 2, "h": 3, "formClass": "C", "brief": "Pair of breezy Japanese beach safety marker poles flying crisp blue-safe and red-caution flags beside a life-ring stand" },
+        { "id": "jp-j05-beach-shower-hut", "nameKo": "바다의 집 목조 탈의실·코인샤워 부스(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Rustic striped-curtain Japanese beach changing & coin-shower timber stall with blue/red curtains and wooden duckboard floor" },
+        { "id": "jp-j05-beach-volleyball", "nameKo": "모래사장 비치발리볼 네트 & 공(4×2)", "w": 4, "h": 2, "formClass": "C", "brief": "Sunny summer Japanese beach volleyball net strung taut between wooden posts with a colorful striped ball resting on sand" },
+        { "id": "jp-j05-palm-tree-shonan", "nameKo": "가마쿠라·쇼난 해안도로 야자수(3×4)", "w": 3, "h": 4, "formClass": "C", "urbanClass": "tree-boulevard", "brief": "Breezy coastal Japanese Phoenix palm tree with textured ringed trunk and organic layered arching emerald fronds (zero lollipop!)" }
+      ]
+    },
+    "j05_b03": {
+      "title": "어항(漁港)·어선·목조 배·부두·계선주 10종",
+      "items": [
+        { "id": "jp-j05-fishing-boat-wh-s", "nameKo": "일본 시골 어항 흰색 소형 어선(측면 5×2)", "w": 5, "h": 2, "formClass": "C", "brief": "Authentic Japanese countryside white fiberglass coastal fishing boat with teal stripe, compact wheelhouse cabin, orange buoys, and blue fish boxes" },
+        { "id": "jp-j05-fishing-boat-bl-s", "nameKo": "파란 띠 대어기(大漁旗) 꽂힌 어선(측면 5×2)", "w": 5, "h": 2, "formClass": "C", "brief": "Vibrant Japanese local fishing vessel flying a colorful lucky 'tairyobata' catch flag from its mast with stacked blue nets on deck" },
+        { "id": "jp-j05-wood-rowboat-old", "nameKo": "해변에 끌어올린 낡은 목조 전마선(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Nostalgic weathered cedar traditional Japanese wooden rowboat (tenmasen) resting tilted on shore with wooden oars inside" },
+        { "id": "jp-j05-boat-wreck-rust", "nameKo": "녹슬고 반쯤 파묻힌 버려진 폐어선(4×2)", "w": 4, "h": 2, "formClass": "C", "brief": "Melancholic abandoned derelict rusty wooden-and-fiberglass fishing boat half-buried in coastal grass and tidal driftwood" },
+        { "id": "jp-j05-pier-bollard-rope", "nameKo": "항구 굵은 밧줄 감긴 철제 계선주(비트 2×1)", "w": 2, "h": 1, "formClass": "C", "brief": "Salt-rusted dark cast-iron Japanese harbor mooring bollard coiled neatly with thick weathered cream hemp mooring rope" },
+        { "id": "jp-j05-harbor-crane-sm", "nameKo": "어항 선착장 소형 파란 어획 크레인(2×3)", "w": 2, "h": 3, "formClass": "C", "brief": "Compact salt-weathered blue Japanese fishing-port hydraulic jib hoist crane with hanging steel hook and rope coil" },
+        { "id": "jp-j05-dock-wooden-pier", "nameKo": "바닷가 낡은 목조 소형 선착장 잔교(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Weathered timber Japanese village harbor pier walkway planked over barnacle-crusted pilings with tied rubber tire fenders" },
+        { "id": "jp-j05-harbor-ramp-winch", "nameKo": "어선 인양 슬립웨이 녹슨 철제 윈치", "w": 2, "h": 2, "formClass": "A", "brief": "Weathered coastal fishing-village steel boat-hauling winch drum coiled with rusted cable resting on mossy concrete block" },
+        { "id": "jp-j05-harbor-fuel-pump", "nameKo": "어항 부두 어선용 빨간 면세유 주유기", "w": 2, "h": 2, "formClass": "A", "brief": "Salt-worn retro crimson marine diesel fuel dispenser pump standing on a harbor concrete curb with coiled black fueling hose" },
+        { "id": "jp-j05-harbor-life-ring", "nameKo": "부두 빨간·흰 구명환(浮輪) & 사다리 걸이", "w": 1, "h": 2, "formClass": "C", "brief": "Crisp orange-and-white maritime rescue lifebuoy ring mounted on a weathered harbor safety post with coiled throw-line" }
+      ]
+    },
+    "j05_b04": {
+      "title": "테트라포드·방파제·등대·항로표지 바리에이션 10종",
+      "items": [
+        { "id": "jp-j05-tetrapod-single", "nameKo": "해안 콘크리트 테트라포드 1기(2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Iconic Japanese coastal concrete four-legged wave-breaker tetrapod weathered with sea salt and dark tidal algae line" },
+        { "id": "jp-j05-tetrapod-cluster", "nameKo": "방파제 테트라포드 군락 & 흰 파도 포말(4×2)", "w": 4, "h": 2, "formClass": "C", "brief": "Interlocking cluster of three weathered grey Japanese coastal concrete tetrapods splashed with crisp white ocean foam" },
+        { "id": "jp-j05-tetrapod-mossy", "nameKo": "이끼·따개비 붙은 낡은 테트라포드(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Ancient tidal-zone pair of concrete tetrapods thickly encrusted with green sea-moss, barnacles, and a perched white seagull" },
+        { "id": "jp-j05-lighthouse-white", "nameKo": "방파제 끝 하얀 미니 등대(白灯台 2×4)", "w": 2, "h": 4, "formClass": "C", "brief": "Iconic Japanese fishing-port white concrete breakwater lighthouse with green dome glass lantern room and steel service door" },
+        { "id": "jp-j05-lighthouse-red", "nameKo": "방파제 끝 빨간 미니 등대(赤灯台 2×4)", "w": 2, "h": 4, "formClass": "C", "brief": "Matching Japanese harbor entrance crimson-red breakwater lighthouse with glowing warm beacon lamp and iron railing" },
+        { "id": "jp-j05-lighthouse-rust", "nameKo": "소금바람에 녹슨 외딴 곶 낡은 등대(2×4)", "w": 2, "h": 4, "formClass": "C", "brief": "Atmospheric weathered peeling-white isolated cape lighthouse streaked with orange rust, dark unlit lens, and wild cliff grass" },
+        { "id": "jp-j05-buoy-red-beacon", "nameKo": "항구 앞 붉은 철제 해상 부표(부이 2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Salt-streaked bright-red Japanese maritime navigation channel buoy bobbing cleanly with solar beacon mast and splash ring" },
+        { "id": "jp-j05-breakwater-wall", "nameKo": "바다 방파제 콘크리트 흉벽 & 타이어 완충재(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Classic Japanese harbor concrete breakwater quay wall hung with weathered black rubber tire fenders and iron mooring rings" },
+        { "id": "jp-j05-sea-shrine-torii", "nameKo": "바닷물 속에 잠긴 해안 붉은 도리이(4×3)", "w": 4, "h": 3, "formClass": "C", "brief": "Breathtaking Miyajima/Oarai style vermilion wooden shrine torii gate standing directly in blue coastal ripples with barnacled stone bases (center alpha=0!)" },
+        { "id": "jp-j05-tide-warning-pole", "nameKo": "방파제 낚시·추락주의 경고판 & 수심표", "w": 1, "h": 3, "formClass": "C", "brief": "Yellow-and-black Japanese breakwater safety caution sign pole warning of high waves beside a tidal depth gauge strip" }
+      ]
+    },
+    "j05_b05": {
+      "title": "수산시장·어항 경매·건어물·생선 상자 10종",
+      "items": [
+        { "id": "jp-j05-fish-market-stall", "nameKo": "어항 아침시장 선어·조개 진열 가판대(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Lively Japanese fishing-port morning market stall under blue awning displaying crushed-ice trays of silvery mackerel, red snapper, and clams (no baked-in person)" },
+        { "id": "jp-j05-dried-fish-rack", "nameKo": "바닷바람에 말리는 전갱이·오징어 건어물 건조대(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Iconic Japanese coastal village wooden mesh drying rack hanging rows of butterflied sun-drying horse mackerel (himono) and white squid" },
+        { "id": "jp-j05-squid-spinner-rk", "nameKo": "회전식 오징어 건조기(イカ回し 2×2)", "w": 2, "h": 2, "formClass": "C", "brief": "Unmistakable northern/coastal Japan rotating wooden cross-frame spinning sun-dried white squid in ocean breeze" },
+        { "id": "jp-j05-foam-fish-boxes", "nameKo": "어항 흰 스티로폼 생선 상자·얼음 더미(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Authentic Japanese harbor dock stack of white insulated styrofoam seafood crates marked with blue tape and brimming with silvery fish on ice" },
+        { "id": "jp-j05-blue-fish-crates", "nameKo": "파란 플라스틱 수산 바구니 & 고무장화(2×2)", "w": 2, "h": 2, "formClass": "A", "brief": "Stacked vivid blue and yellow Japanese fishery harvest baskets beside tall white rubber deck boots and water hose" },
+        { "id": "jp-j05-fish-net-mound", "nameKo": "부두에 쌓인 녹색·주황 어망(그물) & 유리 부표(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Textured coastal harbor mound of folded teal-green fishing nets dotted with glowing orange floats and vintage glass fishing balls (ukidama)" },
+        { "id": "jp-j05-octopus-traps-pile", "nameKo": "어항 토기 문어단지(タコ壺) 줄 & 밧줄 더미(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Authentic Japanese seaside pile of terracotta clay octopus-trap pots (takotsubo) strung together with thick weathered rope" },
+        { "id": "jp-j05-lobster-cages", "nameKo": "통발·대게 어망 케이지 & 밧줄 더미(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Neatly stacked cylindrical mesh Japanese crab & eel fishing traps (kago) piled beside coiled orange poly rope" },
+        { "id": "jp-j05-ice-machine-port", "nameKo": "어항 부두 은색 제빙기·얼음 공급 슈트(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Compact weathered stainless-and-blue Japanese fishing-port ice dispenser shack with chute spout and melting ice spill" },
+        { "id": "jp-j05-auction-bell-board", "nameKo": "수산시장 경매 시세 칠판 & 황동 종", "w": 3, "h": 2, "formClass": "B", "brief": "Weathered green harbor fish-auction price chalkboard chalked with daily catch prices hanging beside a polished brass auction bell" }
+      ]
+    },
+    "j05_b06": {
+      "title": "바다 낚시·방파제 낚시꾼 소품·바다식당 10종",
+      "items": [
+        { "id": "jp-j05-fishing-rod-tripod", "nameKo": "방파제 삼각대에 걸린 원투 낚싯대 2대", "w": 2, "h": 3, "formClass": "C", "brief": "Classic Japanese breakwater fishing setup: two long carbon surf-casting rods leaning on a silver tripod beside a blue tackle box" },
+        { "id": "jp-j05-bait-bucket-chair", "nameKo": "접이식 낚시의자·쿨러·물양동이 세트", "w": 2, "h": 2, "formClass": "C", "brief": "Cozy harbor angler spot: compact folding camp stool, white-and-blue bait cooler, rope water bucket, and landing net" },
+        { "id": "jp-j05-bait-vending-jp", "nameKo": "어항 24시간 갯지렁이·낚시미끼 자동판매기", "w": 2, "h": 3, "formClass": "A", "brief": "Unmistakable Japanese fishing-port quirky blue-and-yellow 'つりえさ 24H' live fishing-bait vending machine glowing beside the pier" },
+        { "id": "jp-j05-seafood-grill-tbl", "nameKo": "바닷가 해물구이(浜焼き) 숯불 테이블(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Appetizing Japanese seaside hamayaki wooden table with glowing charcoal tabletop grill sizzling scallops, turban shells, and prawns" },
+        { "id": "jp-j05-shirasu-sign-flag", "nameKo": "가마쿠라 명물 시라스동(しらす丼) 깃발·입간판", "w": 2, "h": 2, "formClass": "B", "brief": "Charming Kamakura seaside eatery indigo nobori flag & wooden A-frame chalkboard advertising fresh whitebait rice bowls (shirasudon)" },
+        { "id": "jp-j05-beach-cafe-deck", "nameKo": "바다 전망 나무 데크 카페 테이블 & 아이스커피(3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Breezy Shonan coastal white-wood terrace table set with twin iced coffees, lemon soda, and rattan chairs overlooking the sea" },
+        { "id": "jp-j05-anchor-display", "nameKo": "항구 광장 거대한 녹슨 철제 닻(앵커) 기념물", "w": 2, "h": 2, "formClass": "C", "brief": "Monumental salt-patinated iron ship anchor resting on a weathered granite harbor plaza plinth with thick anchor chain" },
+        { "id": "jp-j05-telescope-coin", "nameKo": "해안 전망대 100엔 동전 쌍안경 망원경", "w": 1, "h": 2, "formClass": "C", "brief": "Nostalgic silver-blue Japanese scenic-overlook coin-operated binocular telescope on pedestal with wooden child step-stool" },
+        { "id": "jp-j05-coast-bench-view", "nameKo": "바다를 바라보는 흰색·하늘색 해안 전망 벤치(3×1)", "w": 3, "h": 1, "formClass": "A", "brief": "Sun-bleached pale-blue wooden Japanese seaside promenade bench with wrought-iron armrests facing the ocean breeze" },
+        { "id": "jp-j05-harbor-cat-barrel", "nameKo": "어항 생선통 옆 낮잠 자는 통통한 항구 고양이들", "w": 2, "h": 2, "formClass": "C", "brief": "Beloved Japanese fishing-village sight: two plump calico & mackerel-tabby harbor cats lounging atop a warm wooden crate & net" }
+      ]
+    },
+    "j05_b07": {
+      "title": "해안가 바위·유목·갯바위·해안 식생 10종",
+      "items": [
+        { "id": "jp-j05-sea-rocks-barnacle", "nameKo": "따개비·파도 포말 갯바위 군락(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Rugged dark volcanic Japanese coastal tide-pool boulders crusted with pale barnacles, green sea-lettuce, and crisp white surf" },
+        { "id": "jp-j05-sea-rock-arch", "nameKo": "바닷가 이끼 낀 해식 바위 아치(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Picturesque weathered Japanese coastal natural rock formation dusted with hardy coastal grass and foaming tide" },
+        { "id": "jp-j05-driftwood-log-lg", "nameKo": "모래사장에 밀려온 하얀 대형 유목(3×1)", "w": 3, "h": 1, "formClass": "C", "brief": "Sun-bleached silvery-cream large driftwood tree trunk resting organically on beach sand with scattered seashells" },
+        { "id": "jp-j05-pine-windswept", "nameKo": "바닷바람에 기운 해송(해안 소나무 3×4)", "w": 3, "h": 4, "formClass": "C", "urbanClass": "tree-boulevard", "brief": "Dramatic Japanese coastal black pine (kuromatsu) sculpted gracefully sideways by ocean winds with organic layered emerald needle clusters (zero lollipop!)" },
+        { "id": "jp-j05-hydrangea-kamakura", "nameKo": "가마쿠라 초여름 파란·보라 수국(紫陽花) 덤불(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Iconic rainy-season Kamakura hillside cluster of lush blue, periwinkle, and soft-pink hydrangea blossoms nestled in rich green leaves" },
+        { "id": "jp-j05-beach-grass-dune", "nameKo": "모래언덕 해안 잡초·갯메꽃 군락(3×1)", "w": 3, "h": 1, "formClass": "C", "brief": "Natural Japanese coastal sand-dune tuft of sea-oats grass blooming delicate pink beach morning glories" },
+        { "id": "jp-j05-tidepool-starfish", "nameKo": "조수 웅덩이(타이드풀)·불가사리·작은 게", "w": 2, "h": 2, "formClass": "C", "brief": "Sparkling turquoise coastal rock tidepool revealing tiny crimson starfish, shells, and a peeking red shore crab" },
+        { "id": "jp-j05-seagull-pilings", "nameKo": "바닷물 목조 말뚝 위 갈매기 3마리(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Three weathered barnacled wooden harbor pilings rising from rippling water topped with perched crisp white seagulls" },
+        { "id": "jp-j05-salt-bush-fence", "nameKo": "해안 사구 방풍 대나무 울타리(堆砂垣 4×1)", "w": 4, "h": 1, "formClass": "C", "brief": "Authentic Japanese sandy-beach windbreak woven bamboo fence half-drifted with wind-blown pale sand" },
+        { "id": "jp-j05-coastal-jizo-sea", "nameKo": "바다를 바라보는 어부 안전 기원 해안 지장보살", "w": 2, "h": 2, "formClass": "C", "brief": "Salt-weathered stone coastal guardian Jizo statue facing the sea wearing a sun-faded red bib with shell & pebble offerings" }
+      ]
+    },
+    "j05_b08": {
+      "title": "섬마을 페리 선착장·해안 인프라·등대 시설 10종",
+      "items": [
+        { "id": "jp-j05-ferry-ticket-hut", "nameKo": "섬마을 소형 페리 매표소·시간표 부스(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Charming white-and-navy Japanese island ferry terminal ticket kiosk with blue departure timetable board, lifebuoy, and sloped roof (no baked-in person)" },
+        { "id": "jp-j05-ferry-gangplank", "nameKo": "선착장 파란 철제 승선 다리(갱웨이 3×2)", "w": 3, "h": 2, "formClass": "A", "brief": "Weathered blue-and-yellow Japanese ferry boarding ramp with non-slip cleats and tubular safety handrails" },
+        { "id": "jp-j05-harbor-lamp-tall", "nameKo": "부두 하얀 나트륨 항구 가로등(1×4)", "w": 1, "h": 4, "formClass": "C", "brief": "Tall salt-weathered white steel Japanese harbor pier floodlight pole glowing warm golden coastal night light" },
+        { "id": "jp-j05-tide-clock-board", "nameKo": "항구 조수간만(만조·간조) 안내판 & 풍향계", "w": 2, "h": 3, "formClass": "B", "brief": "Coastal Japanese fishing-harbor information post showing tide-chart dial, weather flags, and spinning anemometer cups on top" },
+        { "id": "jp-j05-marine-shed-tin", "nameKo": "바닷바람에 녹슨 어구 창고 함석 오두막(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Atmospheric salt-rusted corrugated-tin Japanese fishermen's gear shack with sliding timber door, coiled nets, and hanging floats" },
+        { "id": "jp-j05-coast-guard-box", "nameKo": "해안 경비·인명구조 장비 보관 빨간 캐비닛", "w": 2, "h": 2, "formClass": "A", "brief": "Weatherproof crimson coastal emergency rescue locker mounted on concrete pad holding lifejackets, throw-rope, and rescue pole" },
+        { "id": "jp-j05-sea-wall-ladder", "nameKo": "방파제 바다 탈출용 노란 철제 수직 사다리", "w": 1, "h": 3, "formClass": "C", "brief": "Bright-yellow painted steel coastal safety climb-out ladder bolted cleanly down a concrete seawall edge" },
+        { "id": "jp-j05-fish-clean-sink", "nameKo": "어항 부두 야외 생선 손질 콘크리트 수돗가", "w": 3, "h": 2, "formClass": "A", "brief": "Practical weathered concrete harbor fish-washing trough with twin brass spigots, cutting board, and blue scrub brush" },
+        { "id": "jp-j05-lighthouse-bench", "nameKo": "등대 언덕 하얀 나무 울타리 & 전망 벤치(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Romantic Japanese cape overlook crisp white-painted wooden fence framing a breezy coastal bench and wild yellow flowers" },
+        { "id": "jp-j05-sea-mail-post", "nameKo": "섬마을 바다 앞 파란·빨간 추억의 우체통", "w": 1, "h": 2, "formClass": "C", "brief": "Beloved Japanese island-cape retro cylindrical ocean-view mailbox weathered lightly by salty air with a perched gull" }
+      ]
+    },
+    "j05_b09": {
+      "title": "폐어항·폭풍 뒤 해변·해안 미스터리 바리에이션 10종",
+      "items": [
+        { "id": "jp-j05-abandoned-beachhut", "nameKo": "겨울에 판자 못질해 닫힌 폐 바다의 집(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Atmospheric off-season winter Japanese beach shack boarded up with nailed timber planks, tattered sun-bleached awning, and windblown sand" },
+        { "id": "jp-j05-rusted-pier-broken", "nameKo": "반파되고 무너진 낡은 목조 선착장(4×2)", "w": 4, "h": 2, "formClass": "C", "brief": "Melancholic storm-damaged broken coastal timber pier with missing rotten planks, leaning barnacled pilings, and swaying rope" },
+        { "id": "jp-j05-shipwreck-rib-wood", "nameKo": "모래사장에 드러난 낡은 목선 갈비뼈 잔해(3×2)", "w": 3, "h": 2, "formClass": "C", "brief": "Haunting weathered skeletal wooden ribs of an ancient wrecked coastal fishing hull half-submerged in sand and seaweeds" },
+        { "id": "jp-j05-drift-glass-buoys", "nameKo": "폭풍 뒤 해변에 떠밀려온 대형 부표·밧줄·나무상자", "w": 3, "h": 2, "formClass": "C", "brief": "Post-typhoon beachcombing pile: cracked orange ship buoy, netted green glass float, weathered timber crate, and tangled kelp" },
+        { "id": "jp-j05-fog-bell-tower", "nameKo": "안개 낀 곶 녹슨 철제 무적(안개종) 탑(2×3)", "w": 2, "h": 3, "formClass": "C", "brief": "Eerie salt-corroded dark steel coastal fog-bell tripod frame supporting a verdigris bronze maritime warning bell" },
+        { "id": "jp-j05-sea-cave-shrine", "nameKo": "갯바위 해식동굴 속 작은 용신 사당(3×3)", "w": 3, "h": 3, "formClass": "A", "brief": "Mystical Japanese coastal legend sea-cave shrine tucked inside dark wet rock arch with tiny vermilion torii, rope, and warm candle" },
+        { "id": "jp-j05-flooded-busstop", "nameKo": "밀물에 반쯤 잠긴 환상적인 바다 정류장 표지", "w": 2, "h": 3, "formClass": "C", "brief": "Dreamy anime-style Spirited-Away seaside bus-stop sign standing right in ankle-deep clear blue tidal water with ripples" },
+        { "id": "jp-j05-submerged-rail", "nameKo": "바다 속으로 이어지는 신비한 침수 선로(4×2)", "w": 4, "h": 2, "formClass": "A", "brief": "Iconic anime-inspired weathered steel boat-launch/train rails descending smoothly into sparkling turquoise shallow sea water" },
+        { "id": "jp-j05-rusted-container-pt", "nameKo": "어항 구석 소금에 절은 녹슨 파란 화물 컨테이너(4×3)", "w": 4, "h": 3, "formClass": "A", "brief": "Weathered salt-rusted corrugated teal steel shipping container sitting at harbor edge used for fishermen's storage" },
+        { "id": "jp-j05-storm-sandbags", "nameKo": "태풍 대비 방파제 모래주머니 & 파도주의 깃발", "w": 3, "h": 2, "formClass": "C", "brief": "Stacked beige typhoon-defense sandbag barrier braced along a coastal walkway beside a snapping yellow storm warning cone" }
+      ]
+    },
+    "j05_b10": {
+      "title": "해변·어항 스토리텔링 마이크로 소품 10종",
+      "items": [
+        { "id": "jp-j05-sandcastle-bucket", "nameKo": "모래성·노란 모래놀이 양동이 & 삽", "w": 2, "h": 1, "formClass": "C", "brief": "Charming summer beach detail: cute sculpted sandcastle tower beside a bright-yellow plastic pail, red shovel, and starfish" },
+        { "id": "jp-j05-beach-ball-sandals", "nameKo": "줄무늬 비치볼·쪼리 샌들·선글라스", "w": 2, "h": 1, "formClass": "C", "brief": "Playful seaside vignette: colorful striped beach ball resting beside turquoise flip-flops and a folded striped beach towel" },
+        { "id": "jp-j05-watermelon-split", "nameKo": "해변 수박깨기(スイカ割り) 돗자리 위 수박 & 막대", "w": 2, "h": 1, "formClass": "C", "brief": "Quintessential Japanese summer beach game vignette: plump green-striped watermelon resting on a blue mat beside a wooden striking stick" },
+        { "id": "jp-j05-glass-bottle-msg", "nameKo": "모래 위 유리병 편지·조개껍질·소라", "w": 2, "h": 1, "formClass": "C", "brief": "Romantic shoreline micro-prop: corked pale-green glass bottle holding a rolled paper letter nestled among pink shells and sea-glass" },
+        { "id": "jp-j05-hermit-crabs-sh", "nameKo": "바닷가 소라게·조개·미역 무더기", "w": 2, "h": 1, "formClass": "C", "brief": "Lively shoreline micro-detail: two tiny orange-clawed hermit crabs scuttling beside coiled dark kelp and white clam shells" },
+        { "id": "jp-j05-fishing-tackle-sm", "nameKo": "부두 위 낚시 찌·미끼통·수건 소품", "w": 2, "h": 1, "formClass": "C", "brief": "Authentic harbor angler detail: small open red tackle box, striped fishing floats, and neatly folded blue hand towel" },
+        { "id": "jp-j05-anchor-rope-coil", "nameKo": "부두에 가지런히 감긴 굵은 흰 밧줄 & 작은 닻", "w": 2, "h": 1, "formClass": "C", "brief": "Crisp nautical dock vignette: tightly coiled weathered cream maritime mooring rope resting beside a compact rusty iron grapnel anchor" },
+        { "id": "jp-j05-seagull-fish-scrap", "nameKo": "생선 노리는 갈매기 2마리 & 젖은 물웅덩이", "w": 2, "h": 1, "formClass": "C", "brief": "Lively fishing-port micro-vignette: two bright white seagulls eyeing a small silver fish on wet harbor concrete" },
+        { "id": "jp-j05-straw-hat-shell", "nameKo": "파란 리본 밀짚모자·조개 바구니·카메라", "w": 2, "h": 1, "formClass": "C", "brief": "Nostalgic summer-vacation micro-prop: wide-brim straw sunhat with navy ribbon beside a woven basket of collected shells" },
+        { "id": "jp-j05-float-buoys-small", "nameKo": "그물 망에 묶인 옛 유리 부표(浮き玉) 3개", "w": 2, "h": 1, "formClass": "C", "brief": "Artisanal coastal decoration: trio of luminous turquoise and amber Japanese vintage glass fishing floats netted in hemp cord" }
+      ]
+    }
+  }
+}

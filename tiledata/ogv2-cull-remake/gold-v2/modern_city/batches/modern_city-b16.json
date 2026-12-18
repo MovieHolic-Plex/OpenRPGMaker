@@ -1,0 +1,280 @@
+{
+  "batchId": "modern_city-b16",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b16.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b16",
+  "items": [
+    {
+      "id": "mc-in-r10-mart-drink-open",
+      "replacesKitId": "mc-in-r10-mart-drink-open",
+      "name": "음료 오픈 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "음료",
+        "냉장"
+      ],
+      "desc": "빨간 간판 아래 탄산·주스 페트병이 색색으로 선 열린 냉장 단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-apple",
+      "replacesKitId": "mc-in-r10-mart-fruit-apple",
+      "name": "사과 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "비스듬한 나무 상자 매대에 빨강·초록 사과를 수북이 쌓고 앞면에 가격표.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-banana",
+      "replacesKitId": "mc-in-r10-mart-fruit-banana",
+      "name": "바나나 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 매대 위 노란 바나나 송이 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-orange",
+      "replacesKitId": "mc-in-r10-mart-fruit-orange",
+      "name": "오렌지 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 매대 위 오렌지 피라미드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-fruit-watermelon",
+      "replacesKitId": "mc-in-r10-mart-fruit-watermelon",
+      "name": "수박 매대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "청과",
+        "과일"
+      ],
+      "desc": "나무 상자 매대 위 줄무늬 수박과 반 자른 수박.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-cans",
+      "replacesKitId": "mc-in-r10-mart-gondola-cans",
+      "name": "통조림 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "통조림"
+      ],
+      "desc": "은색 뚜껑 통조림이 색 라벨별로 선 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-cereal",
+      "replacesKitId": "mc-in-r10-mart-gondola-cereal",
+      "name": "시리얼 곤돌라(보라)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "시리얼"
+      ],
+      "desc": "보라·노랑 시리얼 상자 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-detergent",
+      "replacesKitId": "mc-in-r10-mart-gondola-detergent",
+      "name": "세제 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "생활"
+      ],
+      "desc": "청록·분홍 세제 통과 섬유유연제 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-household",
+      "replacesKitId": "mc-in-r10-mart-gondola-household",
+      "name": "생활용품 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "생활"
+      ],
+      "desc": "휴지·키친타월 묶음과 칫솔 걸이 곤돌라.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-gondola-ramen",
+      "replacesKitId": "mc-in-r10-mart-gondola-ramen",
+      "name": "라면 곤돌라(빨강)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "곤돌라",
+        "라면"
+      ],
+      "desc": "빨강·주황 라면 봉지와 컵라면이 세 단에 선 곤돌라.",
+      "source": "today-cull"
+    }
+  ]
+}

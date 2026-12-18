@@ -1545,9 +1545,9 @@ describe("playerSuite10", () => {
         expect(viewOf([page({ footprint: { width: 2, height: 2 } })]).footprint).toEqual({ width: 2, height: 2 });
       });
 
-      it("쓰레기 값은 1x1 로 정규화된다", () => {
+      it("쓰레기 값은 1x12 상한으로 정규화된다", () => {
         const broken = page({ footprint: { width: 0, height: 999 } as never });
-        expect(viewOf([broken]).footprint).toEqual({ width: 1, height: 8 });
+        expect(viewOf([broken]).footprint).toEqual({ width: 1, height: 12 });
       });
 
       it("페이지가 아예 없는 레거시 이벤트도 1x1 이다", () => {

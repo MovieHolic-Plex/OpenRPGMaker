@@ -1,0 +1,159 @@
+{
+  "code": "J07",
+  "slug": "j07_tatami_kominka_garden",
+  "nameKo": "전통 다다미방·고민가·일본정원",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j07_b01": {
+      "title": "코타츠·난방·겨울 거실 (10)",
+      "items": [
+        { "id": "jp-j07-kotatsu-mikan", "nameKo": "코타츠 (귤 바구니·녹차)", "w": 3, "h": 2, "formClass": "B", "brief": "Warm Japanese kotatsu low table with plaid crimson-cream quilt blanket draped on sides, wooden tabletop holding woven basket of orange mikan tangerines and two green teacups. NO people." },
+        { "id": "jp-j07-kotatsu-cat", "nameKo": "고양이 숨은 코타츠", "w": 3, "h": 2, "formClass": "B", "brief": "Cozy mustard-olive quilted kotatsu table with wooden top, remote control and teapot on top, and a calico cat rear/tail peeking out from under the warm quilt hem. NO people." },
+        { "id": "jp-j07-kotatsu-navy", "nameKo": "남색 코타츠 (주전자·신문)", "w": 3, "h": 2, "formClass": "B", "brief": "Deep indigo-navy quilted kotatsu table with dark walnut square top, folded newspaper, cast-iron teapot and small snack bowl. NO people." },
+        { "id": "jp-j07-irori-hearth", "nameKo": "고민가 이로리 화로", "w": 3, "h": 3, "formClass": "A", "brief": "Traditional sunken square wooden-framed irori hearth filled with pale ash, glowing red charcoal embers, wooden jizaikagi pothook hanging a black iron tetsubin kettle above, and skewered sweetfish grilling in ash. NO people." },
+        { "id": "jp-j07-chabudai-round", "nameKo": "쇼와 둥근 차부다이 상", "w": 2, "h": 2, "formClass": "B", "brief": "Classic round dark-wood Showa folding chabudai low dining table set with barley tea pitcher, two rice balls on ceramic plate, and yellow takuan pickles. NO people." },
+        { "id": "jp-j07-kerosene-stove-jp", "nameKo": "원통형 석유난로와 주전자", "w": 2, "h": 2, "formClass": "B", "brief": "Retro Japanese cylindrical cream-enamel kerosene room heater with glowing orange glass flame guard and silver aluminum kettle steaming on top grate." },
+        { "id": "jp-j07-hibachi-ceramic", "nameKo": "청자 도자기 히바치 화로", "w": 2, "h": 2, "formClass": "B", "brief": "Round blue-and-white glazed ceramic hibachi brazier filled with white ash, red glowing binchotan charcoal, and metal hibashi tongs resting across rim." },
+        { "id": "jp-j07-zabuton-stack", "nameKo": "쌓인 자부톤 방석 4겹", "w": 2, "h": 2, "formClass": "B", "brief": "Neat stack of four plush square Japanese zabuton floor cushions in crimson, indigo, mustard, and sage fabrics with corner tassels." },
+        { "id": "jp-j07-zaisu-low-table", "nameKo": "좌식 서재 책상과 자이스", "w": 3, "h": 2, "formClass": "B", "brief": "Low wooden fumizukue writing desk with open paperback bunkobon book, brass lamp, wooden zaisu legless floor chair tucked in front. NO people." },
+        { "id": "jp-j07-folding-screen-plum", "nameKo": "홍매화 금박 4폭 병풍", "w": 3, "h": 2, "formClass": "A", "brief": "Four-panel zigzag folding byobu screen with warm gold-leaf background painted with gnarled dark plum branches and crimson plum blossoms, dark lacquer trim." }
+      ]
+    },
+    "j07_b02": {
+      "title": "전통 장롱·가전·생활 가구 (10)",
+      "items": [
+        { "id": "jp-j07-tansu-chest-lg", "nameKo": "계단식 가이단 단스 장롱", "w": 3, "h": 3, "formClass": "A", "brief": "Stepped Japanese kaidan-dansu staircase chest of drawers in rich chestnut wood with ornate dark iron corner brackets, sliding doors and drawer pulls." },
+        { "id": "jp-j07-mizuya-cupboard", "nameKo": "미즈야 전통 그릇장", "w": 3, "h": 3, "formClass": "A", "brief": "Tall traditional Japanese mizuya-dansu kitchen sideboard with slatted sliding doors and glass upper cabinet showing stacked blue-white ceramic bowls and teapots." },
+        { "id": "jp-j07-butsudan-altar", "nameKo": "가정용 불단 부쓰단", "w": 2, "h": 3, "formClass": "A", "brief": "Traditional dark lacquer household Buddhist altar cabinet with open folding doors revealing warm gold interior, brass bell, incense burner, white flowers and small fruit offering." },
+        { "id": "jp-j07-kamidana-shelf", "nameKo": "벽걸이 가미다나 신단", "w": 3, "h": 2, "formClass": "A", "brief": "Wall-mounted pale hinoki cypress household Shinto kamidana miniature shrine shelf with braided straw shimenawa rope, white zigzag shide paper, green sakaki twig vases and small mirror." },
+        { "id": "jp-j07-oshiire-fusuma", "nameKo": "오시이레 벽장 후스마", "w": 4, "h": 3, "formClass": "A", "brief": "Wide Japanese oshiire closet with painted mountain-mist fusuma sliding doors half-open, revealing neatly folded striped futon bedding and pillows stacked on the middle wooden shelf." },
+        { "id": "jp-j07-crt-tv-tatami", "nameKo": "쇼와 나무결 브라운관 TV", "w": 2, "h": 2, "formClass": "B", "brief": "Retro 1980s Japanese wood-grain CRT television on low wooden stand with V-shaped rabbit-ear indoor antenna, rotary channel knobs and doily cloth on top." },
+        { "id": "jp-j07-black-rotary-phone", "nameKo": "검정 다이얼 전화기와 받침대", "w": 2, "h": 2, "formClass": "B", "brief": "Small wooden telephone stand draped with white lace runner holding classic glossy black Showa rotary dial telephone (kuro-denwa) and memo pad." },
+        { "id": "jp-j07-wall-pendulum-clk", "nameKo": "고민가 태엽 괘종시계", "w": 2, "h": 3, "formClass": "A", "brief": "Antique dark mahogany Japanese wall pendulum clock with round cream Roman dial and glass lower window revealing a gleaming brass pendulum." },
+        { "id": "jp-j07-retro-green-fan", "nameKo": "쇼와 민트색 선풍기", "w": 2, "h": 2, "formClass": "B", "brief": "Classic retro Showa electric standing table fan with mint-green base, push-button speed switches, wire safety cage and translucent sky-blue blades." },
+        { "id": "jp-j07-futon-bed-single", "nameKo": "다다미 1인용 이불", "w": 2, "h": 3, "formClass": "B", "brief": "Single traditional Japanese floor futon spread neatly with pale cream mattress pad, indigo floral-patterned kakebuton quilt folded back slightly at top, and buckwheat pillow." }
+      ]
+    },
+    "j07_b03": {
+      "title": "도코노마·서예·다도·화과자 (10)",
+      "items": [
+        { "id": "jp-j07-tokonoma-alcove", "nameKo": "도코노마 바닥 단과 족자", "w": 4, "h": 3, "formClass": "A", "brief": "Raised polished dark-wood tokonoma alcove frame with natural cedar pillar, landscape ink hanging scroll on plaster back wall, bronze ikebana vase with red camellia and wooden incense box." },
+        { "id": "jp-j07-kakejiku-tiger", "nameKo": "호랑이·대나무 족자", "w": 2, "h": 3, "formClass": "A", "brief": "Traditional vertical silk-mounted kakejiku hanging scroll with ink bamboo stalks and golden-ochre tiger motif, wooden roller weights at bottom." },
+        { "id": "jp-j07-bonsai-pine-stand", "nameKo": "소나무 분재와 흑단 좌대", "w": 2, "h": 2, "formClass": "B", "brief": "Sculpted miniature Japanese black pine bonsai in unglazed brown ceramic pot resting on a carved low dark ebony display stand." },
+        { "id": "jp-j07-tea-ceremony-set", "nameKo": "다도 말차 세트", "w": 2, "h": 2, "formClass": "B", "brief": "Black lacquer tray with frothy green matcha in dark raku chawan bowl, bamboo chasen whisk, red natsume tea caddy, bamboo ladle and wagashi sweet on white kaishi paper." },
+        { "id": "jp-j07-kabuto-display", "nameKo": "단오 무사 투구 장식", "w": 2, "h": 2, "formClass": "B", "brief": "Children's Day samurai kabuto helmet ornament with sweeping golden crescent horns on black lacquer chest box with mini gold folding screen behind." },
+        { "id": "jp-j07-kokeshi-shelf", "nameKo": "다루마·마네키네코 공예 선반", "w": 2, "h": 2, "formClass": "B", "brief": "Stepped wooden curio shelf displaying a bright red daruma doll, white beckoning maneki-neko lucky cat, and two painted wooden kokeshi dolls." },
+        { "id": "jp-j07-calligraphy-desk", "nameKo": "서예 좌식 책상", "w": 3, "h": 2, "formClass": "B", "brief": "Low Japanese calligraphy table with black inkstone suzuri, hanging wooden brush rack with bamboo fude brushes, white washi paper weighted by iron paperweight and ink calligraphy strokes." },
+        { "id": "jp-j07-shogi-board-floor", "nameKo": "다리 달린 쇼기(장기)판", "w": 2, "h": 2, "formClass": "B", "brief": "Thick golden kaya-wood floor shogi board on four carved feet with pentagonal wooden shogi pieces mid-game and side piece stands (komadai)." },
+        { "id": "jp-j07-go-board-floor", "nameKo": "원목 바둑판 고반", "w": 2, "h": 2, "formClass": "B", "brief": "Thick golden-wood traditional floor goban Go board on four feet with black and white stones arranged in crisp pattern and two round wooden stone bowls alongside." },
+        { "id": "jp-j07-koto-harp-stand", "nameKo": "일본 전통 거문고 코토", "w": 4, "h": 2, "formClass": "B", "brief": "Long curved paulownia wood 13-string Japanese koto zither resting horizontally on crimson silk cushions with white ivory movable bridges (ji) lined along the strings." }
+      ]
+    },
+    "j07_b04": {
+      "title": "고민가 부엌(도마)·카마도·조리 (10)",
+      "items": [
+        { "id": "jp-j07-kamado-rice-stove", "nameKo": "전통 흙 아궁이 카마도", "w": 3, "h": 2, "formClass": "B", "brief": "Traditional plastered clay Japanese kamado hearth stove with two round iron hagama rice pots topped with thick cedar lids and warm orange firewood glow in the firebox beneath." },
+        { "id": "jp-j07-ohitsu-rice-tub", "nameKo": "삼나무 밥통 오히쓰와 주걱", "w": 2, "h": 2, "formClass": "B", "brief": "Round cedar wooden ohitsu rice tub bound with two copper hoops, lid resting half-off showing steaming white rice inside and wooden shamoji rice paddle." },
+        { "id": "jp-j07-stone-sink-kitchen", "nameKo": "고민가 석조 싱크대", "w": 3, "h": 2, "formClass": "B", "brief": "Rustic stone-tiled old kominka kitchen sink counter with brass wall tap, thick wooden cutting board, kitchen knife, green negi scallions and stoneware bowls." },
+        { "id": "jp-j07-tsukemono-barrel", "nameKo": "절임 나무통과 누름돌", "w": 2, "h": 2, "formClass": "B", "brief": "Wooden tsukemono pickle barrel bound with bamboo hoops, wooden drop-lid weighed down by two smooth round river pressing stones." },
+        { "id": "jp-j07-miso-crocks-row", "nameKo": "된장·간장 항아리 선반", "w": 3, "h": 2, "formClass": "B", "brief": "Low timber shelf holding three brown glazed stoneware miso and soy-sauce crocks tied with white cloth covers and straw twine." },
+        { "id": "jp-j07-drying-persimmon", "nameKo": "처마 밑 곶감 줄", "w": 3, "h": 2, "formClass": "A", "brief": "Horizontal bamboo pole under wooden eave beam strung with dozens of bright orange peeled hoshigaki persimmons hanging in neat vertical strings to dry." },
+        { "id": "jp-j07-hanging-daikon", "nameKo": "처마 말린 무 다발", "w": 3, "h": 2, "formClass": "A", "brief": "Rustic wooden drying rack hanging bundles of white daikon radishes with leafy green tops tied with straw rope for winter takuan." },
+        { "id": "jp-j07-rice-straw-bale", "nameKo": "쌀가마니 타와라 2단", "w": 2, "h": 2, "formClass": "B", "brief": "Three traditional cylindrical woven golden straw rice bales (kome-dawara) stacked in a 2-over-1 pyramid tied neatly with straw bands." },
+        { "id": "jp-j07-charcoal-sack-pile", "nameKo": "참숯 가마니와 장작 더미", "w": 2, "h": 2, "formClass": "B", "brief": "Woven straw charcoal sack open at top revealing dark black charcoal sticks beside a neat stack of split kitchen firewood logs." },
+        { "id": "jp-j07-kitchen-noren-indigo", "nameKo": "부엌 입구 남색 노렌 커튼", "w": 3, "h": 2, "formClass": "A", "brief": "Traditional 3-panel indigo dyed cotton noren doorway curtain hanging from bamboo rod with white wave/crest motif and wooden lintel frame. Open walkthrough underneath, NO people." }
+      ]
+    },
+    "j07_b05": {
+      "title": "툇마루(엔가와)·여름 정취·현관 (10)",
+      "items": [
+        { "id": "jp-j07-engawa-watermelon", "nameKo": "툇마루 여름 수박 세트", "w": 3, "h": 2, "formClass": "B", "brief": "Polished wooden engawa veranda strip holding a ceramic plate of bright red sliced watermelon wedges, small salt shaker, green spiral mosquito coil and glass wind chime shadow." },
+        { "id": "jp-j07-engawa-cushion-tea", "nameKo": "툇마루 차상과 부채", "w": 3, "h": 2, "formClass": "B", "brief": "Two woven straw floor cushions on wooden veranda beside a low bamboo tea tray with iced mugicha glasses and round paper uchiwa fan. NO people." },
+        { "id": "jp-j07-shoji-sliding-open", "nameKo": "반쯤 열린 쇼지 미닫이문", "w": 3, "h": 3, "formClass": "A", "brief": "Traditional Japanese wooden lattice shoji sliding screen doors set in cedar frame, one panel slid halfway open showing warm translucent cream washi grid panes." },
+        { "id": "jp-j07-ranma-transom-carv", "nameKo": "투각 란마 문설주 장식", "w": 3, "h": 2, "formClass": "A", "brief": "Intricate carved cedar wood ranma interior transom panel with openwork pine, clouds and flying crane silhouette in dark timber frame." },
+        { "id": "jp-j07-genkan-shoe-step", "nameKo": "고민가 현관 신발돌과 게타", "w": 3, "h": 2, "formClass": "B", "brief": "Traditional entryway stone step (kutsunugi-ishi) beside raised polished wooden veranda edge with two neatly paired wooden geta sandals and bamboo shoehorn." },
+        { "id": "jp-j07-bamboo-sudare-blind", "nameKo": "대나무 발 스다레", "w": 3, "h": 3, "formClass": "A", "brief": "Traditional rolled bamboo slat sudare summer sunblind hanging from wooden eave with dark cotton cord ties and partial roll-up at bottom." },
+        { "id": "jp-j07-rain-chain-kusari", "nameKo": "구리 빗물 사슬 쿠사리도이", "w": 2, "h": 3, "formClass": "A", "brief": "Traditional Japanese hammered copper lotus-cup rain chain (kusari-doi) descending vertically from wooden gutter into a small pebble-filled stone catch basin." },
+        { "id": "jp-j07-furin-eave-stand", "nameKo": "처마 유리 풍령 스탠드", "w": 2, "h": 2, "formClass": "B", "brief": "Small wooden eave bracket / garden hanger suspending a clear painted glass Edo furin wind chime with crimson-and-white paper tanzaku strip fluttering gently." },
+        { "id": "jp-j07-futon-airing-rail", "nameKo": "햇볕에 넌 이불과 베개", "w": 3, "h": 2, "formClass": "B", "brief": "Wooden balcony railing draped with two puffy quilted Japanese futons (crimson floral and navy-cream) airing in sunlight with wicker futon-beater." },
+        { "id": "jp-j07-laundry-pole-yukata", "nameKo": "대나무 빨래봉과 유카타", "w": 3, "h": 3, "formClass": "A", "brief": "Traditional garden bamboo laundry pole on twin wooden V-supports drying an indigo-white patterned cotton yukata and hand towels in the breeze." }
+      ]
+    },
+    "j07_b06": {
+      "title": "일본 정원 연못·잉어·석등·다리 (10)",
+      "items": [
+        { "id": "jp-j07-koi-pond-bridge", "nameKo": "일본 정원 잉어 연못", "w": 4, "h": 3, "formClass": "A", "brief": "Ornamental Japanese garden koi pond rimmed with mossy river boulders, clear teal-blue water showing vibrant red-and-white kohaku and gold koi carp swimming around green lily pads and pink lotus." },
+        { "id": "jp-j07-drum-bridge-red", "nameKo": "정원 붉은 아치 나무다리", "w": 4, "h": 2, "formClass": "A", "brief": "Arched vermilion-red wooden Japanese garden taiko-bashi footbridge with curved rails and brass giboshi post finials spanning horizontally." },
+        { "id": "jp-j07-shishi-odoshi-rock", "nameKo": "대나무 시시오도시와 물확", "w": 3, "h": 2, "formClass": "B", "brief": "Iconic tilting green bamboo shishi-odoshi deer-scarer water spout trickling clear water into a mossy carved stone tsukubai basin ringed with dark wet pebbles and ferns." },
+        { "id": "jp-j07-yukimi-lantern", "nameKo": "설견 석등 유키미도로", "w": 2, "h": 2, "formClass": "B", "brief": "Classic low wide-umbrella snow-viewing granite stone garden lantern (yukimi-doro) standing on three curved stone legs with warm glowing paper firebox." },
+        { "id": "jp-j07-kasuga-lantern-moss", "nameKo": "이끼 낀 가스가 정원 석등", "w": 2, "h": 3, "formClass": "A", "brief": "Tall weathered granite Kasuga garden lantern accented with soft green moss patches, hexagonal carved firebox and curved stone pagoda cap." },
+        { "id": "jp-j07-stepping-stones-p", "nameKo": "정원 징검다리 도비이시", "w": 3, "h": 2, "formClass": "C", "brief": "Flat walkable ground decal of five irregular natural grey-slate tobiishi garden stepping stones arranged in a gentle curve amidst emerald moss patches." },
+        { "id": "jp-j07-karesansui-rock-g", "nameKo": "가레산스이 고산수 암석 정원", "w": 4, "h": 3, "formClass": "A", "brief": "Zen karesansui dry rock garden patch with pale white gravel raked into concentric ripples around a triad of dark mossy standing boulders." },
+        { "id": "jp-j07-stone-water-basin", "nameKo": "조즈바치 돌 수반과 국자", "w": 2, "h": 2, "formClass": "B", "brief": "Moss-rimmed carved round stone chozubachi garden water basin filled with crystal water and a green bamboo ladle resting cleanly across the rim." },
+        { "id": "jp-j07-moss-garden-mound", "nameKo": "정원 이끼 언덕과 소나무", "w": 3, "h": 2, "formClass": "B", "brief": "Lush rounded Japanese tsukiyama moss mound accented with decorative river stones, dwarf fern tuft and tiny clipped pine sapling." },
+        { "id": "jp-j07-well-bamboo-cover", "nameKo": "대나무 덮개 정원 우물", "w": 2, "h": 2, "formClass": "B", "brief": "Traditional round stone-curbed Japanese garden well (ido) topped with a slatted bamboo cover, wooden bucket and mossy stone rim." }
+      ]
+    },
+    "j07_b07": {
+      "title": "정원 수목·대나무 담장·전통 대문 (10)",
+      "items": [
+        { "id": "jp-j07-garden-pine-niwaki", "nameKo": "전지된 정원 흑송 니와키", "w": 3, "h": 4, "formClass": "A", "urbanClass": "tree-boulevard", "brief": "Sculpted Japanese niwaki cloud-pruned black pine garden tree with sinuous gnarled bark trunk, wooden crutch prop, and layered dark-emerald needle pads." },
+        { "id": "jp-j07-red-maple-garden", "nameKo": "정원 붉은 단풍나무 모미지", "w": 3, "h": 4, "formClass": "A", "urbanClass": "tree-boulevard", "brief": "Graceful Japanese momiji garden maple tree with slender grey-brown branching trunk and rich crimson-vermilion-amber autumn foliage canopy." },
+        { "id": "jp-j07-bamboo-grove-clump", "nameKo": "정원 청대나무 숲 무리", "w": 3, "h": 4, "formClass": "A", "urbanClass": "tree-boulevard", "brief": "Dense clump of tall segmented green Japanese moso bamboo culms rising gracefully with feathery emerald leaf clusters at the upper canopy." },
+        { "id": "jp-j07-azalea-bush-pink", "nameKo": "둥글게 다듬은 분홍 철쭉 관목", "w": 3, "h": 2, "formClass": "B", "brief": "Cloud-sheared karikomi Japanese garden azalea bushes dotted with bright pink and magenta spring blossoms." },
+        { "id": "jp-j07-hydrangea-corner", "nameKo": "정원 수국 덤불", "w": 2, "h": 2, "formClass": "B", "brief": "Lush rainy-season ajisai hydrangea shrub bursting with rounded periwinkle-blue and lavender flower clusters among broad dark-green leaves." },
+        { "id": "jp-j07-bamboo-fence-kenn", "nameKo": "겐닌지가키 대나무 울타리", "w": 3, "h": 2, "formClass": "B", "brief": "Classic tight vertical split-bamboo Kenninji-gaki privacy garden fence bound horizontally with thick bamboo rails and crisp black palm-twine knots." },
+        { "id": "jp-j07-bamboo-fence-yots", "nameKo": "요쓰메가키 격자 대나무 울타리", "w": 3, "h": 2, "formClass": "B", "brief": "Openwork square-lattice Yotsume-gaki bamboo garden fence tied cleanly with black twine knots, letting garden foliage peek through." },
+        { "id": "jp-j07-wood-gate-kabuki", "nameKo": "전통 기와 대문 가부키몬", "w": 4, "h": 3, "formClass": "A", "brief": "Traditional Japanese residential kabukimon timber garden gate topped with dark grey kawara ceramic tile gable roof, twin open slatted wooden doors. Center walkable, NO people." },
+        { "id": "jp-j07-plaster-wall-kawa", "nameKo": "기와 얹은 하얀 흙담장", "w": 3, "h": 3, "formClass": "A", "brief": "Traditional white shikkui plaster estate perimeter wall (tsuijibei) with stone plinth base, vertical timber accent boards and dark ceramic tile coping roof." },
+        { "id": "jp-j07-stone-post-namepl", "nameKo": "석조 대문 기둥과 문패·우편함", "w": 2, "h": 3, "formClass": "A", "brief": "Weathered granite residence gate pillar mounted with a wooden vertical family nameplate, warm wall lantern cap and dark metal mailbox slot." }
+      ]
+    },
+    "j07_b08": {
+      "title": "다다미·창고(쿠라)·마당 생활 (10)",
+      "items": [
+        { "id": "jp-j07-kura-door-heavy", "nameKo": "전통 흙창고 쿠라 철문", "w": 3, "h": 3, "formClass": "A", "brief": "Heavy fireproof Japanese kura storehouse thick black-plastered double vault doors set in white stucco surround with ornate iron hinges and brass lock bar." },
+        { "id": "jp-j07-rain-barrel-wood", "nameKo": "처마 빗물받이 나무통", "w": 2, "h": 2, "formClass": "B", "brief": "Weathered cedar stave rainwater barrel bound with iron hoops sitting below a downspout with clear water sheen and wooden ladle." },
+        { "id": "jp-j07-firewood-shed-sm", "nameKo": "고민가 마당 장작 헛간", "w": 3, "h": 2, "formClass": "B", "brief": "Compact timber firewood shelter with slanted corrugated/wood shingle roof packed full of neatly stacked split oak firewood logs and chopping block." },
+        { "id": "jp-j07-doghouse-shiba", "nameKo": "마당 나무 개집과 시바견", "w": 2, "h": 2, "formClass": "B", "brief": "Cozy pitched-roof wooden garden doghouse with red collar tag, steel food bowl, and an adorable tan-and-cream Shiba Inu curled up napping in front." },
+        { "id": "jp-j07-garden-shed-tools", "nameKo": "정원 도구 거치대", "w": 3, "h": 2, "formClass": "B", "brief": "Wooden garden tool rack holding bamboo leaf rake, long-handled pruning shears, spade, rolled straw mat and clay flowerpots." },
+        { "id": "jp-j07-stepping-slab-ent", "nameKo": "현관 넓은 디딤돌", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable flat ground decal of a wide smooth granite veranda entrance stepping slab flanked by river pebbles and moss tufts." },
+        { "id": "jp-j07-tatami-mat-spare", "nameKo": "여분 다다미 매트", "w": 3, "h": 2, "formClass": "C", "brief": "Flat walkable woven green-gold rush tatami mat bordered with dark emerald brocade heri edging." },
+        { "id": "jp-j07-wooden-veranda-st", "nameKo": "툇마루 나무 계단과 디딤돌", "w": 3, "h": 2, "formClass": "B", "brief": "Two-step aged timber veranda stair landing leading onto a wide mossy stone step with neat slippers beside it." },
+        { "id": "jp-j07-lotus-pot-ceramic", "nameKo": "수련 청자 수반 화분", "w": 2, "h": 2, "formClass": "B", "brief": "Large blue-glazed ceramic garden water bowl (suiren-bachi) floating green lily pads, pink lotus flower and tiny orange medaka ricefish." },
+        { "id": "jp-j07-crane-stone-orn", "nameKo": "정원 학·거북 장식석", "w": 2, "h": 2, "formClass": "B", "brief": "Traditional auspicious mossy garden rock arrangement sculpted like a low turtle stone beside a slender standing crane stone." }
+      ]
+    },
+    "j07_b09": {
+      "title": "낡은 고민가·폐가·황혼 괴담 바리에이션 (10)",
+      "items": [
+        { "id": "jp-j07-torn-shoji-door", "nameKo": "찢어진 창호지 쇼지 문", "w": 3, "h": 3, "formClass": "A", "brief": "Creepy abandoned kominka shoji sliding screen door with yellowed torn washi paper hanging in ragged tatters across exposed dark wooden lattice panes." },
+        { "id": "jp-j07-rotted-tatami-hl", "nameKo": "썩어 꺼진 다다미 바닥", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable decal of water-stained dark rotted tatami mat with frayed straw edges torn open to reveal cracked dark subfloor floorboards beneath." },
+        { "id": "jp-j07-abandoned-kotatsu", "nameKo": "먼지 쌓인 버려진 코타츠", "w": 3, "h": 2, "formClass": "B", "brief": "Desolate faded kotatsu table with askew dusty wooden tabletop, moth-eaten quilt sagging to the floor and overturned teacup." },
+        { "id": "jp-j07-dusty-butsudan", "nameKo": "거미줄 친 낡은 불단", "w": 2, "h": 3, "formClass": "A", "brief": "Haunted dusty dark household Buddhist altar with crooked half-open doors, tarnished gold interior, leaning white candles, wilted flowers and delicate cobweb strands." },
+        { "id": "jp-j07-overgrown-koi-pnd", "nameKo": "물괴·이끼 덮인 폐정원 연못", "w": 4, "h": 3, "formClass": "A", "brief": "Murky green duckweed-choked abandoned Japanese garden pond with cracked mossy boulders, dead reeds and a toppled broken stone lantern cap." },
+        { "id": "jp-j07-fallen-bamboo-fnc", "nameKo": "무너진 대나무 울타리와 덩굴", "w": 3, "h": 2, "formClass": "B", "brief": "Leaning collapsed grey weathered bamboo garden fence snapped in the middle and tangled with dark creeping ivy vines." },
+        { "id": "jp-j07-old-clock-stopped", "nameKo": "멈춘 고민가 벽시계", "w": 2, "h": 3, "formClass": "A", "brief": "Antique wood wall clock hanging slightly crooked with cracked glass front, yellowed dial frozen at 4:44 and tarnished unmoving brass pendulum." },
+        { "id": "jp-j07-sealed-fusuma-tag", "nameKo": "부적 봉인 후스마 문", "w": 3, "h": 3, "formClass": "A", "brief": "Eerie closed old fusuma sliding room doors crisscrossed with yellow-and-red paper ofuda talisman seals and heavy braided shimenawa sealing rope." },
+        { "id": "jp-j07-creepy-hina-box", "nameKo": "다락방 낡은 인형 나무상자", "w": 2, "h": 2, "formClass": "B", "brief": "Old paulownia attic storage crate with cracked sliding lid slightly ajar revealing crimson silk brocade and antique porcelain doll silhouette tucked inside." },
+        { "id": "jp-j07-cobweb-irori-cold", "nameKo": "불 꺼진 차가운 이로리", "w": 3, "h": 3, "formClass": "A", "brief": "Cold abandoned sunken irori hearth filled with damp grey ash, dead charred wood, rusted iron kettle hanging crookedly and dusty cobwebs at corners." }
+      ]
+    },
+    "j07_b10": {
+      "title": "고민가·다다미·정원 스토리 마이크로소품 (10)",
+      "items": [
+        { "id": "jp-j07-katori-buta-pig", "nameKo": "돼지 모기향 홀더 가토리부타", "w": 2, "h": 1, "formClass": "C", "brief": "Iconic white ceramic pig-shaped mosquito coil burner (katori-buta) with glowing green spiral coil peeking inside and tiny wisp of white smoke." },
+        { "id": "jp-j07-mikan-basket-sm", "nameKo": "귤 바구니와 깐 껍질", "w": 2, "h": 1, "formClass": "C", "brief": "Small woven bamboo basket piled with bright orange mikan tangerines and neatly peeled tangerine rind beside it." },
+        { "id": "jp-j07-uchiwa-tea-set", "nameKo": "부채와 보리차 유리잔", "w": 2, "h": 1, "formClass": "C", "brief": "Blue wave-patterned round paper uchiwa summer fan resting next to two chilled amber mugicha barley tea glasses on wooden coasters." },
+        { "id": "jp-j07-calico-cat-nap", "nameKo": "방석 위 낮잠 삼색고양이", "w": 2, "h": 1, "formClass": "C", "brief": "Plump calico housecat curled up blissfully asleep atop a crimson square zabuton floor cushion." },
+        { "id": "jp-j07-origami-cranes-tr", "nameKo": "종이학과 색종이 쟁반", "w": 2, "h": 1, "formClass": "C", "brief": "Small wooden tray holding colorful square origami paper sheets and three delicate folded red, gold and blue paper cranes." },
+        { "id": "jp-j07-ramune-watermelon", "nameKo": "수박 조각 접시와 대나무 포크", "w": 2, "h": 1, "formClass": "C", "brief": "Glazed ceramic summer plate holding two crisp red watermelon slices with black seeds and a tiny bamboo fruit fork." },
+        { "id": "jp-j07-bamboo-earpick-bx", "nameKo": "전통 바느질 상자 하리바코", "w": 2, "h": 1, "formClass": "C", "brief": "Compact wooden Japanese sewing box (haribako) with red fabric pincushion on top, wooden thread spools and sewing shears." },
+        { "id": "jp-j07-wooden-geta-pair", "nameKo": "붉은 끈 게타와 짚신 조리", "w": 2, "h": 1, "formClass": "C", "brief": "Pair of traditional two-toothed wooden geta sandals with crimson cloth straps neatly aligned beside woven straw zori sandals." },
+        { "id": "jp-j07-incense-holder-sm", "nameKo": "선향 받침과 성냥갑", "w": 2, "h": 1, "formClass": "C", "brief": "Small ceramic senko incense burner dish with glowing incense stick, wisp of fragrant smoke and retro Japanese matchbox." },
+        { "id": "jp-j07-watering-can-trw", "nameKo": "정원 물뿌리개와 전지가위", "w": 2, "h": 1, "formClass": "C", "brief": "Classic green Japanese long-spout garden watering can beside black iron bonsai shears and tiny clay sprout pot." }
+      ]
+    }
+  }
+}

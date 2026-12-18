@@ -1,0 +1,3836 @@
+{
+  "packId": "world-obj-sengoku-edo-se02",
+  "title": "전국·에도 SE02 — 전국·에도 조카마치·상가·여관 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 전국·에도 RPG objects (전국·에도 조카마치·상가·여관, 100 sprites)",
+  "description": "전국·에도 SE02 (전국·에도 조카마치·상가·여관), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sengoku_edo",
+    "전국·에도",
+    "se02",
+    "3/4",
+    "object-gen-v2",
+    "전국",
+    "에도",
+    "조카마치",
+    "상가",
+    "여관"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "se-w02-fud-soba",
+      "name": "남색 노렌 달린 에도 소바 목재 포장마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "남색 노렌 달린 에도 소바 목재 포장마차 (전국·에도 · 전국·에도 조카마치·상가·여관) — Classic wheeled wooden Edo soba noodle yatai stall with indigo noren and steaming pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "남색 노렌 달린 에도 소바 목재 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-sush",
+      "name": "신선한 생선·초밥 진열 에도 스시 야타이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "신선한 생선·초밥 진열 에도 스시 야타이 (전국·에도 · 전국·에도 조카마치·상가·여관) — Timber Edo nigiri sushi street stall with cedar counter, woven basket, and red lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "신선한 생선·초밥 진열 에도 스시 야타이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-oden",
+      "name": "김 피어오르는 네모 솥 오뎅·사케 포장마차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "김 피어오르는 네모 솥 오뎅·사케 포장마차 (전국·에도 · 전국·에도 조카마치·상가·여관) — Cozy wooden street oden cart simmering skewers in divided broth pot beside sake flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "김 피어오르는 네모 솥 오뎅·사케 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-dang",
+      "name": "삼색 경단(당고)·녹차 찻집 좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "삼색 경단(당고)·녹차 찻집 좌판 (전국·에도 · 전국·에도 조카마치·상가·여관) — Red-cloth covered roadside teahouse counter stacked with skewered sweet dango dumplings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "삼색 경단(당고)·녹차 찻집 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-temp",
+      "name": "가마솥 튀김(덴푸라) 기름 솥 노점",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가마솥 튀김(덴푸라) 기름 솥 노점 (전국·에도 · 전국·에도 조카마치·상가·여관) — Wooden street fryer stall with copper oil pan, drained tempura tray, and bamboo screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "가마솥 튀김(덴푸라) 기름 솥 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-bnch",
+      "name": "붉은 천(모센) 덮은 찻집 야외 나무 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 천(모센) 덮은 찻집 야외 나무 벤치 (전국·에도 · 전국·에도 조카마치·상가·여관) — Iconic vermilion-cloth draped Japanese teahouse bench set with two green ceramic teacups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "붉은 천(모센) 덮은 찻집 야외 나무 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-umbr",
+      "name": "붉은 대형 노다테가사(야외 차 양산)·찻상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 대형 노다테가사(야외 차 양산)·찻상 (전국·에도 · 전국·에도 조카마치·상가·여관) — Grand crimson oiled-paper garden parasol shading a low wooden bench and sweet tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "붉은 대형 노다테가사(야외 차 양산)·찻상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-lnt",
+      "name": "노점 앞 '소바·주' 붉은 조친(제등) 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "노점 앞 '소바·주' 붉은 조친(제등) 스탠드 (전국·에도 · 전국·에도 조카마치·상가·여관) — Slender wooden pole hanging a warm glowing crimson paper chochin lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "노점 앞 '소바·주' 붉은 조친(제등) 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-sign",
+      "name": "글씨 적힌 목재 입간판·메뉴 팻말 걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "글씨 적힌 목재 입간판·메뉴 팻말 걸이 (전국·에도 · 전국·에도 조카마치·상가·여관) — Weathered cedar A-frame street signboard displaying brush-written dish prices.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "글씨 적힌 목재 입간판·메뉴 팻말 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-fud-pave",
+      "name": "상가 골목 젖은 돌포장·배수 석판(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상가 골목 젖은 돌포장·배수 석판(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable damp Edo merchant-alley granite paving slabs with recessed drainage seam.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "상가 골목 젖은 돌포장·배수 석판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-izk-cnt",
+      "name": "따뜻한 원목 이자카야 바 카운터·도쿠리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "따뜻한 원목 이자카야 바 카운터·도쿠리 (전국·에도 · 전국·에도 조카마치·상가·여관) — Polished cedar izakaya tavern counter lined with ceramic sake flasks, bowls, and skewers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "따뜻한 원목 이자카야 바 카운터·도쿠리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-keg",
+      "name": "짚 장식 대형 사케 술통(코모다루) 3단 적층",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "짚 장식 대형 사케 술통(코모다루) 3단 적층 (전국·에도 · 전국·에도 조카마치·상가·여관) — Iconic straw-wrapped Edo ceremonial sake casks stacked neatly with calligraphy labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "짚 장식 대형 사케 술통(코모다루) 3단 적층"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-gril",
+      "name": "숯불 생선·닭꼬치 굽는 로바타 화덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "숯불 생선·닭꼬치 굽는 로바타 화덕 (전국·에도 · 전국·에도 조카마치·상가·여관) — Glowing charcoal robatayaki grill hearth skewered with golden-brown fish and yakitori.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "숯불 생선·닭꼬치 굽는 로바타 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-tbl",
+      "name": "낮은 4인 원목 술상·술병·안주 접시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낮은 4인 원목 술상·술병·안주 접시 (전국·에도 · 전국·에도 조카마치·상가·여관) — Low varnished wooden tavern table crowded with sake cups, sashimi plate, and cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "낮은 4인 원목 술상·술병·안주 접시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-menu",
+      "name": "나무 팻말 주렁주렁 걸린 이자카야 메뉴벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 팻말 주렁주렁 걸린 이자카야 메뉴벽 (전국·에도 · 전국·에도 조카마치·상가·여관) — Dark wooden wall rack hung with neat vertical rows of pale-wood drink and dish plaques.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "나무 팻말 주렁주렁 걸린 이자카야 메뉴벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-sugi",
+      "name": "양조장 처마 매단 초록 삼나무 구(스기다마)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "양조장 처마 매단 초록 삼나무 구(스기다마) (전국·에도 · 전국·에도 조카마치·상가·여관) — Timber brewery post suspending a classic round green cedar-needle sugidama brewer's ball.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "양조장 처마 매단 초록 삼나무 구(스기다마)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-vat",
+      "name": "사케 양조장 대형 삼나무 발효 탱크·사다리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사케 양조장 대형 삼나무 발효 탱크·사다리 (전국·에도 · 전국·에도 조카마치·상가·여관) — Massive bamboo-hooped cedar sake brewing vat with wooden stirring paddle and step.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "사케 양조장 대형 삼나무 발효 탱크·사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-jar",
+      "name": "도자기 술병·마수(나무 잔) 진열 목재 찬장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도자기 술병·마수(나무 잔) 진열 목재 찬장 (전국·에도 · 전국·에도 조카마치·상가·여관) — Tavern timber bottle shelf filled with glazed stoneware sake jugs and square wood cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "도자기 술병·마수(나무 잔) 진열 목재 찬장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-scrn",
+      "name": "좌석 분리용 대나무 격자 칸막이(츠이타테)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "좌석 분리용 대나무 격자 칸막이(츠이타테) (전국·에도 · 전국·에도 조카마치·상가·여관) — Freestanding woven bamboo-and-cedar tavern partition screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "좌석 분리용 대나무 격자 칸막이(츠이타테)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-izk-mat",
+      "name": "선술집 입구 짚 발판·게타 나막신(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "선술집 입구 짚 발판·게타 나막신(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable woven straw tavern entrance mat with a pair of wooden geta sandals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "선술집 입구 짚 발판·게타 나막신(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-shp-silk",
+      "name": "화려한 기모노 원단(단모노) 진열 목재 장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "화려한 기모노 원단(단모노) 진열 목재 장 (전국·에도 · 전국·에도 조카마치·상가·여관) — Merchant cedar rack neatly displaying vibrant bolts of crimson, indigo, and gold silk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "화려한 기모노 원단(단모노) 진열 목재 장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-ukiy",
+      "name": "우키요에 목판화 걸린 에도 판화 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "우키요에 목판화 걸린 에도 판화 가판대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Covered Edo print-shop stall hung with colorful ukiyo-e wave and actor woodblock prints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "우키요에 목판화 걸린 에도 판화 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-pot",
+      "name": "아리타·이마리 청화 도자기 진열 상점 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아리타·이마리 청화 도자기 진열 상점 선반 (전국·에도 · 전국·에도 조카마치·상가·여관) — Tiered wooden merchant shelf displaying crisp blue-and-white porcelain bowls and vases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "아리타·이마리 청화 도자기 진열 상점 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-fan",
+      "name": "종이 접부채(센스)·기름우산(와가사) 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "종이 접부채(센스)·기름우산(와가사) 진열대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Bright street stall fanned out with painted folding fans and open crimson oiled-paper umbrellas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "종이 접부채(센스)·기름우산(와가사) 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-book",
+      "name": "화본·목판 서적 쌓인 에도 서점 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화본·목판 서적 쌓인 에도 서점 카운터 (전국·에도 · 전국·에도 조카마치·상가·여관) — Bookshop timber desk stacked with thread-bound blue Edo storybooks and woodblock plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "화본·목판 서적 쌓인 에도 서점 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-mask",
+      "name": "여우·오카메·텐구 탈 걸린 축제 가면 좌판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "여우·오카메·텐구 탈 걸린 축제 가면 좌판 (전국·에도 · 전국·에도 조카마치·상가·여관) — Wooden craft stall hung with painted white kitsune fox masks, tengu, and festival masks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "여우·오카메·텐구 탈 걸린 축제 가면 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-lacq",
+      "name": "붉은 칠기 밥그릇·도시락통(주바코) 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 칠기 밥그릇·도시락통(주바코) 진열대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Polished merchant counter showcasing glossy red-and-black gold-trimmed lacquerware boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "붉은 칠기 밥그릇·도시락통(주바코) 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-abac",
+      "name": "상점 주인장 격자(코시) 계산대·주판·장부",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상점 주인장 격자(코시) 계산대·주판·장부 (전국·에도 · 전국·에도 조카마치·상가·여관) — Edo merchant's low lattice counting desk with wooden soroban abacus and bound ledger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "상점 주인장 격자(코시) 계산대·주판·장부"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-doll",
+      "name": "히나 인형·다루마·마네키네코 잡화 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "히나 인형·다루마·마네키네코 잡화 선반 (전국·에도 · 전국·에도 조카마치·상가·여관) — Cheerful shop shelf stocked with red daruma tumbling dolls and beckoning lucky cats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "히나 인형·다루마·마네키네코 잡화 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-shp-norn",
+      "name": "상가 입구 남색 가문 문장 바닥 러그(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상가 입구 남색 가문 문장 바닥 러그(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable faded indigo merchant-shop woven entrance runner with white geometric trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "상가 입구 남색 가문 문장 바닥 러그(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-mkt-fish",
+      "name": "도미·참치·문어 올린 목재 어물전 좌판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도미·참치·문어 올린 목재 어물전 좌판 (전국·에도 · 전국·에도 조카마치·상가·여관) — Slanted wet cedar fishmonger stall displaying gleaming red snapper, tuna, and baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "도미·참치·문어 올린 목재 어물전 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-tub",
+      "name": "살아있는 잉어·조개 담긴 나무 수조 2개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "살아있는 잉어·조개 담긴 나무 수조 2개 (전국·에도 · 전국·에도 조카마치·상가·여관) — Twin wide bamboo-hooped wooden market tubs brimming with glistening fish and clams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "살아있는 잉어·조개 담긴 나무 수조 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-veg",
+      "name": "무·가지·호박·귤 담긴 대나무 바구니 좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무·가지·호박·귤 담긴 대나무 바구니 좌판 (전국·에도 · 전국·에도 조카마치·상가·여관) — Colorful Edo produce stand heaped with white daikon radishes, purple eggplants, and oranges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "무·가지·호박·귤 담긴 대나무 바구니 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-tea",
+      "name": "녹차 잎 보관 대형 도자기 찻독(차츠보) 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "녹차 잎 보관 대형 도자기 찻독(차츠보) 선반 (전국·에도 · 전국·에도 조카마치·상가·여관) — Tea merchant wooden rack lined with large glazed ceramic tea-leaf jars and bamboo scoops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "녹차 잎 보관 대형 도자기 찻독(차츠보) 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-dry",
+      "name": "다시마·가쓰오부시·김 건어물 진열 나무함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다시마·가쓰오부시·김 건어물 진열 나무함 (전국·에도 · 전국·에도 조카마치·상가·여관) — Slanted wooden market trays packed with dried kelp bundles, bonito blocks, and seaweed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "다시마·가쓰오부시·김 건어물 진열 나무함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-salt",
+      "name": "소금·설탕 짚포대·나무 되박 계량대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "소금·설탕 짚포대·나무 되박 계량대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Merchant counter holding open woven salt sacks, wooden measuring scoops, and beam scale.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "소금·설탕 짚포대·나무 되박 계량대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-flow",
+      "name": "매화·국화·대나무 가지 파는 꽃장수 지게",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "매화·국화·대나무 가지 파는 꽃장수 지게 (전국·에도 · 전국·에도 조카마치·상가·여관) — Pair of water-filled wooden flower buckets overflowing with vibrant seasonal blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "매화·국화·대나무 가지 파는 꽃장수 지게"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-bask",
+      "name": "장보러 나온 대나무 채반·광주리 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장보러 나온 대나무 채반·광주리 더미 (전국·에도 · 전국·에도 조카마치·상가·여관) — Stacked assortment of hand-woven golden bamboo market baskets and sieves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "장보러 나온 대나무 채반·광주리 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-cart",
+      "name": "생선 상자 실은 나무 시장 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생선 상자 실은 나무 시장 손수레 (전국·에도 · 전국·에도 조카마치·상가·여관) — Weathered two-wheeled timber market barrow stacked with damp cedar fish boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "생선 상자 실은 나무 시장 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-mkt-wet",
+      "name": "어시장 물기 젖은 판석·물웅덩이(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어시장 물기 젖은 판석·물웅덩이(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable wet grey fish-market flagstones glistening with shallow water puddles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "어시장 물기 젖은 판석·물웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-inn-desk",
+      "name": "여관 접수 카운터(초바)·객실 나무 열쇠판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "여관 접수 카운터(초바)·객실 나무 열쇠판 (전국·에도 · 전국·에도 조카마치·상가·여관) — Traditional Edo inn reception desk with lattice divider, guest ledger, and hanging wooden room keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "여관 접수 카운터(초바)·객실 나무 열쇠판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-shoe",
+      "name": "여관 현관 나막신·짚신 보관 목재 신발장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "여관 현관 나막신·짚신 보관 목재 신발장 (전국·에도 · 전국·에도 조카마치·상가·여관) — Wooden inn genkan shoe cubby neatly lined with wooden geta sandals and cloth slippers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "여관 현관 나막신·짚신 보관 목재 신발장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-tbl",
+      "name": "객실 2인 화로 찻상·화과자·다기 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "객실 2인 화로 찻상·화과자·다기 세트 (전국·에도 · 전국·에도 조카마치·상가·여관) — Low varnished ryokan guest table set with ceramic teapot, sweets dish, and two cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "객실 2인 화로 찻상·화과자·다기 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-bed",
+      "name": "손님용 깔끔히 깔린 온돌식 이불(후톤)·베개",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "손님용 깔끔히 깔린 온돌식 이불(후톤)·베개 (전국·에도 · 전국·에도 조카마치·상가·여관) — Laid-out plush crimson-and-white guest futon mattress with neatly folded quilt and pillow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "손님용 깔끔히 깔린 온돌식 이불(후톤)·베개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-van",
+      "name": "거울·빗 놓인 흑칠 좌식 화장대(교다이)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거울·빗 놓인 흑칠 좌식 화장대(교다이) (전국·에도 · 전국·에도 조카마치·상가·여관) — Compact black-lacquered Japanese floor vanity stand with oval bronze mirror and comb drawer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "거울·빗 놓인 흑칠 좌식 화장대(교다이)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-shoj",
+      "name": "따뜻한 빛 비치는 전통 격자 쇼지 미닫이문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "따뜻한 빛 비치는 전통 격자 쇼지 미닫이문 (전국·에도 · 전국·에도 조카마치·상가·여관) — Crisp cedar-framed translucent white paper shoji sliding screen panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "따뜻한 빛 비치는 전통 격자 쇼지 미닫이문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-lamp",
+      "name": "객실 침대 옆 작은 사각 아리아케 안돈 등",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "객실 침대 옆 작은 사각 아리아케 안돈 등 (전국·에도 · 전국·에도 조카마치·상가·여관) — Small portable wooden bedside night lantern glowing softly behind warm paper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "객실 침대 옆 작은 사각 아리아케 안돈 등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-rack",
+      "name": "손님용 유카타·수건 걸린 낮은 대나무 걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "손님용 유카타·수건 걸린 낮은 대나무 걸이 (전국·에도 · 전국·에도 조카마치·상가·여관) — Light jointed bamboo guest towel and yukata robe stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "손님용 유카타·수건 걸린 낮은 대나무 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-sign",
+      "name": "여관 입구 상호 적힌 대형 목재 간판·초롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "여관 입구 상호 적힌 대형 목재 간판·초롱 (전국·에도 · 전국·에도 조카마치·상가·여관) — Freestanding timber inn signboard paired with a glowing white paper entryway lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "여관 입구 상호 적힌 대형 목재 간판·초롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-inn-mat",
+      "name": "여관 현관 밟고 올라서는 디딤돌(구쓰누기)(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여관 현관 밟고 올라서는 디딤돌(구쓰누기)(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable flat smooth granite entryway shoe-removal stone flanked by dark pebbles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "여관 현관 밟고 올라서는 디딤돌(구쓰누기)(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-kab-curt",
+      "name": "검정·주황·초록 삼색 가부키 무대 막(조시키)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "검정·주황·초록 삼색 가부키 무대 막(조시키) (전국·에도 · 전국·에도 조카마치·상가·여관) — Iconic black, persimmon-orange, and green vertical-striped kabuki theater curtain frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "검정·주황·초록 삼색 가부키 무대 막(조시키)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-sham",
+      "name": "샤미센·북·피리 놓인 오차야 연주 단상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "샤미센·북·피리 놓인 오차야 연주 단상 (전국·에도 · 전국·에도 조카마치·상가·여관) — Red-draped performance platform holding a three-string shamisen, small tsuzumi drum, and fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "샤미센·북·피리 놓인 오차야 연주 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-sign",
+      "name": "가부키 배우 그림 화려한 대형 간판(마네키)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가부키 배우 그림 화려한 대형 간판(마네키) (전국·에도 · 전국·에도 조카마치·상가·여관) — Ornate theater facade signboard painted with bold kabuki kumadori face and gold borders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "가부키 배우 그림 화려한 대형 간판(마네키)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-box",
+      "name": "붉은 난간 2층 귀빈 관람석(사지키) 부스",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 난간 2층 귀빈 관람석(사지키) 부스 (전국·에도 · 전국·에도 조카마치·상가·여관) — Red-lacquered box-seat theater viewing balcony with bento boxes and sake flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "붉은 난간 2층 귀빈 관람석(사지키) 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-lnt",
+      "name": "극장 처마 줄줄이 매달린 흰색·붉은 제등",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "극장 처마 줄줄이 매달린 흰색·붉은 제등 (전국·에도 · 전국·에도 조카마치·상가·여관) — Horizontal timber beam hung with five bright alternating red and white theater lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "극장 처마 줄줄이 매달린 흰색·붉은 제등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-drum",
+      "name": "극장 입구 홍보용 대형 북(야구라다이코)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "극장 입구 홍보용 대형 북(야구라다이코) (전국·에도 · 전국·에도 조카마치·상가·여관) — Tall wooden kabuki drum stand decorated with clan crests and crimson tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "극장 입구 홍보용 대형 북(야구라다이코)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-prop",
+      "name": "분장실 가발·부채·화장 거울 분장대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "분장실 가발·부채·화장 거울 분장대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Backstage actor dressing desk cluttered with wooden wig stands, mirrors, and makeup jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "분장실 가발·부채·화장 거울 분장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-scrn",
+      "name": "벚꽃·금구름 화려한 오차야 4폭 금병풍",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "벚꽃·금구름 화려한 오차야 4폭 금병풍 (전국·에도 · 전국·에도 조카마치·상가·여관) — Luminous gold-leaf folding screen adorned with blooming pink cherry blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "벚꽃·금구름 화려한 오차야 4폭 금병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-braz",
+      "name": "겨울 연회장 금박 칠기 대형 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 연회장 금박 칠기 대형 화로 (전국·에도 · 전국·에도 조카마치·상가·여관) — Round crimson-and-gold lacquered charcoal warmer with brass rim and iron tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "겨울 연회장 금박 칠기 대형 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-kab-walk",
+      "name": "관객석 관통 가부키 하나미치(꽃길) 무대(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "관객석 관통 가부키 하나미치(꽃길) 무대(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable pale cypress raised kabuki hanamichi stage walkway planks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "관객석 관통 가부키 하나미치(꽃길) 무대(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-med-cab",
+      "name": "수십 칸 약재 서랍장(야쿠단스)·약봉지",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "수십 칸 약재 서랍장(야쿠단스)·약봉지 (전국·에도 · 전국·에도 조카마치·상가·여관) — Dark timber Japanese apothecary drawer cabinet studded with tiny brass ring pulls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "수십 칸 약재 서랍장(야쿠단스)·약봉지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-cnt",
+      "name": "환전상(료가에) 천칭 저울·고반 금화 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "환전상(료가에) 천칭 저울·고반 금화 카운터 (전국·에도 · 전국·에도 조카마치·상가·여관) — Edo money-changer desk with tall brass balance scale, stacked oval koban gold coins, and ledger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "환전상(료가에) 천칭 저울·고반 금화 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-grnd",
+      "name": "약재 빻는 배 모양 무쇠 약갈이(야겐)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "약재 빻는 배 모양 무쇠 약갈이(야겐) (전국·에도 · 전국·에도 조카마치·상가·여관) — Cast-iron boat-shaped herbal grinder with rolling wheel resting on a low timber table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "약재 빻는 배 모양 무쇠 약갈이(야겐)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-dry",
+      "name": "약초·인삼·버섯 말리는 대나무 채반 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약초·인삼·버섯 말리는 대나무 채반 랙 (전국·에도 · 전국·에도 조카마치·상가·여관) — Wooden trestle holding round woven bamboo trays of drying roots and green medicinal herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "약초·인삼·버섯 말리는 대나무 채반 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-cage",
+      "name": "전당포(시치야) 굵은 목재 창살 감정 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전당포(시치야) 굵은 목재 창살 감정 창구 (전국·에도 · 전국·에도 조카마치·상가·여관) — Sturdy vertical-barred Edo pawnshop counter with abacus and tagged collateral bundles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "전당포(시치야) 굵은 목재 창살 감정 창구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-safe",
+      "name": "전당포 철판 보강 대형 보물 창고 궤짝",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전당포 철판 보강 대형 보물 창고 궤짝 (전국·에도 · 전국·에도 조카마치·상가·여관) — Iron-plated dark oak merchant vault chest secured by heavy brass clasp and padlock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "전당포 철판 보강 대형 보물 창고 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-jar",
+      "name": "약술·환약 보관 도자기·유리병 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "약술·환약 보관 도자기·유리병 선반 (전국·에도 · 전국·에도 조카마치·상가·여관) — Apothecary timber shelf neatly lined with labeled ceramic medicine jars and tonic flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "약술·환약 보관 도자기·유리병 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-pot",
+      "name": "탕약 달이는 흙 화덕·도자기 약탕기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "탕약 달이는 흙 화덕·도자기 약탕기 (전국·에도 · 전국·에도 조카마치·상가·여관) — Small clay charcoal brazier simmering a spouted earthenware herbal medicine kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "탕약 달이는 흙 화덕·도자기 약탕기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-sign",
+      "name": "약방·환전상 나무 간판(약봉지 모양 조형)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "약방·환전상 나무 간판(약봉지 모양 조형) (전국·에도 · 전국·에도 조카마치·상가·여관) — Carved Edo apothecary hanging wooden signboard with bold black calligraphy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "약방·환전상 나무 간판(약봉지 모양 조형)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-med-mat",
+      "name": "점포 앞 닳은 마루·고자 돗자리(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "점포 앞 닳은 마루·고자 돗자리(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable worn golden woven rush shop mat bordered with dark indigo trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "점포 앞 닳은 마루·고자 돗자리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-riv-boat",
+      "name": "에도 운하 지붕 덮인 유람선(야카타부네)",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "에도 운하 지붕 덮인 유람선(야카타부네) (전국·에도 · 전국·에도 조카마치·상가·여관) — Graceful wooden Edo river pleasure-boat with slatted cabin roof and glowing red lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "에도 운하 지붕 덮인 유람선(야카타부네)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-barg",
+      "name": "쌀가마니·술통 실은 납작 화물 거룻배",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "쌀가마니·술통 실은 납작 화물 거룻배 (전국·에도 · 전국·에도 조카마치·상가·여관) — Low flat-bottomed timber canal cargo barge piled with straw rice bales and sake kegs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "쌀가마니·술통 실은 납작 화물 거룻배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-brdg",
+      "name": "기보시(황동 장식) 아치형 에도 목교 구간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "기보시(황동 장식) 아치형 에도 목교 구간 (전국·에도 · 전국·에도 조카마치·상가·여관) — Iconic arched Japanese timber canal bridge with brass giboshi post finials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "기보시(황동 장식) 아치형 에도 목교 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-pier",
+      "name": "운하 목재 선착장 잔교·계류 말뚝·밧줄",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "운하 목재 선착장 잔교·계류 말뚝·밧줄 (전국·에도 · 전국·에도 조카마치·상가·여관) — Weathered cedar river pier supported on damp pilings with coiled hemp mooring rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "운하 목재 선착장 잔교·계류 말뚝·밧줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-will",
+      "name": "운하 물가 늘어진 수양버들 나무(클러스터)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "운하 물가 늘어진 수양버들 나무(클러스터) (전국·에도 · 전국·에도 조카마치·상가·여관) — Graceful riverside weeping willow with cascading multi-lobed emerald frond clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "운하 물가 늘어진 수양버들 나무(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-lnt",
+      "name": "선착장 야간 항로 안내 높은 등대(조야토)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "선착장 야간 항로 안내 높은 등대(조야토) (전국·에도 · 전국·에도 조카마치·상가·여관) — Tall carved stone-and-timber Edo harbor beacon lantern glowing warmly over the canal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "선착장 야간 항로 안내 높은 등대(조야토)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-crgo",
+      "name": "부두 하역 나무 화물 상자·기름종이 덮개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 하역 나무 화물 상자·기름종이 덮개 (전국·에도 · 전국·에도 조카마치·상가·여관) — Stacked merchant shipping crates and tied straw bales resting on dockside duckboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "부두 하역 나무 화물 상자·기름종이 덮개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-net",
+      "name": "어부 투망·대나무 어망 통발 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어부 투망·대나무 어망 통발 건조대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Timber riverside drying rail draped with woven fishing nets and bamboo fish creels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "어부 투망·대나무 어망 통발 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-wall",
+      "name": "운하 호안 석축 위 낡은 나무 난간",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "운하 호안 석축 위 낡은 나무 난간 (전국·에도 · 전국·에도 조카마치·상가·여관) — Low weathered timber waterfront guard railing bolted along grey canal stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "운하 호안 석축 위 낡은 나무 난간"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-riv-reed",
+      "name": "강변 물가 갈대·붓꽃·젖은 강돌 군락(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강변 물가 갈대·붓꽃·젖은 강돌 군락(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Cluster of lush green riverbank reeds, purple iris blooms, and wet smooth stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "강변 물가 갈대·붓꽃·젖은 강돌 군락(바닥)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-well",
+      "name": "골목 공동 우물(이도)·나무 빨래판·물통",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 공동 우물(이도)·나무 빨래판·물통 (전국·에도 · 전국·에도 조카마치·상가·여관) — Communal square-timber Edo alley well surrounded by cedar wash tubs and laundry board.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "골목 공동 우물(이도)·나무 빨래판·물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-wash",
+      "name": "대나무 장대 걸린 기모노·천 빨래 건조대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 장대 걸린 기모노·천 빨래 건조대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Wooden alley drying posts strung with bamboo poles holding indigo and white kimono.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "대나무 장대 걸린 기모노·천 빨래 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-fire",
+      "name": "화재 대비 방화수 통(텐스이오케)·사다리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화재 대비 방화수 통(텐스이오케)·사다리 (전국·에도 · 전국·에도 조카마치·상가·여관) — Tall hooped wooden rainwater fire-prevention barrel beside a propped bamboo fire ladder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "화재 대비 방화수 통(텐스이오케)·사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-plan",
+      "name": "처마 밑 나팔꽃·분재 화분 놓인 나무 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 밑 나팔꽃·분재 화분 놓인 나무 선반 (전국·에도 · 전국·에도 조카마치·상가·여관) — Tiered rustic alley flower shelf blooming with blue morning glories and clay pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "처마 밑 나팔꽃·분재 화분 놓인 나무 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-gate",
+      "name": "골목 입구 목재 기둥·야간 통행 목책문(기도)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 입구 목재 기둥·야간 통행 목책문(기도) (전국·에도 · 전국·에도 조카마치·상가·여관) — Traditional Edo neighborhood wooden security gate frame with side watchman shutter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "골목 입구 목재 기둥·야간 통행 목책문(기도)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-bnch",
+      "name": "여름밤 마실용 골목 나무 평상(엔다이)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여름밤 마실용 골목 나무 평상(엔다이) (전국·에도 · 전국·에도 조카마치·상가·여관) — Low slatted wooden summer alley bench topped with a paper fan and tea pitcher.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "여름밤 마실용 골목 나무 평상(엔다이)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-cat",
+      "name": "햇볕 쬐는 골목 나무 상자·삼색 고양이 방석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "햇볕 쬐는 골목 나무 상자·삼색 고양이 방석 (전국·에도 · 전국·에도 조카마치·상가·여관) — Weathered alley merchant crate topped with a worn straw cushion and ceramic dish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "햇볕 쬐는 골목 나무 상자·삼색 고양이 방석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-lamp",
+      "name": "골목 모퉁이 처마 기둥 나무 등롱(츠지도)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 모퉁이 처마 기둥 나무 등롱(츠지도) (전국·에도 · 전국·에도 조카마치·상가·여관) — Slim weathered cedar street-corner lantern post casting a cozy warm amber glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "골목 모퉁이 처마 기둥 나무 등롱(츠지도)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-fenc",
+      "name": "검은 탄화 삼나무(야키스기) 판자 담장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 탄화 삼나무(야키스기) 판자 담장 (전국·에도 · 전국·에도 조카마치·상가·여관) — Charred dark-cedar plank residential Edo alley fence topped with small grey tiles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "검은 탄화 삼나무(야키스기) 판자 담장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-aly-drn",
+      "name": "골목 중앙 나무 덮개 배수로(도부이타)(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "골목 중앙 나무 덮개 배수로(도부이타)(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable weathered wooden plank alley drain covers set into packed grey earth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "골목 중앙 나무 덮개 배수로(도부이타)(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w02-snt-desk",
+      "name": "목욕탕 높은 감시 카운터(반다이)·돈통",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "목욕탕 높은 감시 카운터(반다이)·돈통 (전국·에도 · 전국·에도 조카마치·상가·여관) — Elevated Edo bathhouse attendant podium with wooden coin drawer and hanging towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "목욕탕 높은 감시 카운터(반다이)·돈통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-mural",
+      "name": "후지산·파도 그려진 목욕탕 벽화 타일 패널",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "후지산·파도 그려진 목욕탕 벽화 타일 패널 (전국·에도 · 전국·에도 조카마치·상가·여관) — Framed blue-and-white painted bathhouse wall panel depicting snow-capped Mount Fuji.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "후지산·파도 그려진 목욕탕 벽화 타일 패널"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-bath",
+      "name": "김 서린 목욕탕 대형 석조·목재 욕조 코너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "김 서린 목욕탕 대형 석조·목재 욕조 코너 (전국·에도 · 전국·에도 조카마치·상가·여관) — Steaming traditional bathhouse hot soaking pool rimmed with smooth pale granite.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "김 서린 목욕탕 대형 석조·목재 욕조 코너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-lock",
+      "name": "나무 자물쇠 열쇠 꽂힌 목욕탕 옷장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "나무 자물쇠 열쇠 꽂힌 목욕탕 옷장 (전국·에도 · 전국·에도 조카마치·상가·여관) — Grid of warm-wood bathhouse locker cubbies fitted with classic carved wooden key tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "나무 자물쇠 열쇠 꽂힌 목욕탕 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-bar",
+      "name": "에도 이발소(카미유이도코) 의자·면도 세면대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "에도 이발소(카미유이도코) 의자·면도 세면대 (전국·에도 · 전국·에도 조카마치·상가·여관) — Traditional Edo barber station with wooden stool, copper wash basin, and razor box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "에도 이발소(카미유이도코) 의자·면도 세면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-bons",
+      "name": "소나무·단풍 분재 진열 에도 화원 계단 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "소나무·단풍 분재 진열 에도 화원 계단 선반 (전국·에도 · 전국·에도 조카마치·상가·여관) — Three-tier outdoor nursery shelf packed with sculpted bonsai pines and red maples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "소나무·단풍 분재 진열 에도 화원 계단 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-well",
+      "name": "화원 물뿌리개·옹기 물항아리·모종 화분",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화원 물뿌리개·옹기 물항아리·모종 화분 (전국·에도 · 전국·에도 조카마치·상가·여관) — Cluster of glazed garden watering jugs, bamboo ladle, and potted chrysanthemum seedlings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "화원 물뿌리개·옹기 물항아리·모종 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-bird",
+      "name": "대나무 새장 매단 풍류 쉼터 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 새장 매단 풍류 쉼터 기둥 (전국·에도 · 전국·에도 조카마치·상가·여관) — Tall carved garden post suspending a finely crafted bamboo songbird cage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "대나무 새장 매단 풍류 쉼터 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-bell",
+      "name": "유리 풍경(후린) 주렁주렁 매단 여름 노점",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 풍경(후린) 주렁주렁 매단 여름 노점 (전국·에도 · 전국·에도 조카마치·상가·여관) — Timber summer street rack hung with shimmering colorful glass wind chimes and strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "유리 풍경(후린) 주렁주렁 매단 여름 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w02-snt-tile",
+      "name": "목욕탕 물 빠지는 화강암 석판 바닥(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕탕 물 빠지는 화강암 석판 바닥(바닥) (전국·에도 · 전국·에도 조카마치·상가·여관) — Walkable damp pale-grey bathhouse granite floor tiles with neat drainage grooves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se02_jokamachi_inn_market",
+        "전국",
+        "에도",
+        "조카마치",
+        "상가",
+        "여관",
+        "목욕탕 물 빠지는 화강암 석판 바닥(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

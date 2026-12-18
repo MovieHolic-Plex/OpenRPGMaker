@@ -1,0 +1,99 @@
+{
+  "style": "brick_guild",
+  "title": "붉은 적벽돌 · 길드 상가",
+  "partsCount": 20,
+  "unique2LayerTilesFor4Houses": 92,
+  "estimatedCombinatorialSets": 3276,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "houses": [
+    {
+      "id": "house_01_narrow_shop",
+      "name": "좁은 2층 플랑드르 적벽돌 상점 (6×8)",
+      "file": "house_01_narrow_shop.png",
+      "widthTiles": 6,
+      "heightTiles": 8,
+      "lowerOnlyCells": 10,
+      "upperOnlyCells": 18,
+      "dualLayerCells": 20,
+      "fallbackCompositeCells": 2,
+      "pixelDiffVsFlat": 0,
+      "buildingDark0Ratio": 0.0,
+      "doorEvent": {
+        "x": 3,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "cavityPart": "cavity_arch_2x2",
+        "doorStrip": "door_arch_iron_strip",
+        "doorClosedPart": "door_arch_iron_f0"
+      }
+    },
+    {
+      "id": "house_02_stepped_guildhall",
+      "name": "3층 계단박공 적벽돌 대길드관 (10×12)",
+      "file": "house_02_stepped_guildhall.png",
+      "widthTiles": 10,
+      "heightTiles": 12,
+      "lowerOnlyCells": 38,
+      "upperOnlyCells": 32,
+      "dualLayerCells": 44,
+      "fallbackCompositeCells": 6,
+      "pixelDiffVsFlat": 0,
+      "buildingDark0Ratio": 0.0021,
+      "doorEvent": {
+        "x": 4,
+        "y": 10,
+        "w": 2,
+        "h": 2,
+        "cavityPart": "cavity_arch_2x2",
+        "doorStrip": "door_arch_iron_strip",
+        "doorClosedPart": "door_arch_iron_f0"
+      }
+    },
+    {
+      "id": "house_03_brick_inn",
+      "name": "넓은 적벽돌 상단 여관·주점 (12×9)",
+      "file": "house_03_brick_inn.png",
+      "widthTiles": 12,
+      "heightTiles": 9,
+      "lowerOnlyCells": 40,
+      "upperOnlyCells": 28,
+      "dualLayerCells": 32,
+      "fallbackCompositeCells": 4,
+      "pixelDiffVsFlat": 0,
+      "buildingDark0Ratio": 0.0003,
+      "doorEvent": {
+        "x": 5,
+        "y": 7,
+        "w": 2,
+        "h": 2,
+        "cavityPart": "cavity_double_2x2",
+        "doorStrip": "door_tavern_double_strip",
+        "doorClosedPart": "door_tavern_double_f0"
+      }
+    },
+    {
+      "id": "house_04_brick_ruin",
+      "name": "버려진 풍화 적벽돌 폐가 (8×9)",
+      "file": "house_04_brick_ruin.png",
+      "widthTiles": 8,
+      "heightTiles": 9,
+      "lowerOnlyCells": 24,
+      "upperOnlyCells": 22,
+      "dualLayerCells": 20,
+      "fallbackCompositeCells": 2,
+      "pixelDiffVsFlat": 0,
+      "buildingDark0Ratio": 0.021,
+      "doorEvent": {
+        "x": 3,
+        "y": 7,
+        "w": 2,
+        "h": 2,
+        "cavityPart": "cavity_arch_2x2",
+        "doorStrip": "door_arch_iron_strip",
+        "doorClosedPart": "door_arch_weathered_f0"
+      }
+    }
+  ]
+}

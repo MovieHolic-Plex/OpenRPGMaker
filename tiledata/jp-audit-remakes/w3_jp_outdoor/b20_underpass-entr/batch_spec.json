@@ -1,0 +1,47 @@
+[
+  {
+    "old_id": "jp-underpass-entrance",
+    "new_id": "jp-ogv2-underpass-entrance",
+    "w": 4,
+    "h": 4,
+    "px_w": 64,
+    "px_h": 64,
+    "role": "prop",
+    "verdict": "DROP",
+    "code": "FLAT",
+    "note": "음영 없는 평면 회색 지하도 입구",
+    "name": "지하도 입구(내려가는 계단)",
+    "description": "보행자 지하도 입구 4×4: 북쪽 벽의 어두운 터널 입구, 양쪽 난간벽, 아래로 내려가는 계단(가장 아래에 노란 점자 띠). 위에서 보이는 3/4 시점의 단순형.",
+    "group_key": "jp-underpass-entrance"
+  },
+  {
+    "old_id": "jp-via-pier",
+    "new_id": "jp-ogv2-via-pier",
+    "w": 1,
+    "h": 4,
+    "px_w": 16,
+    "px_h": 64,
+    "role": "prop",
+    "verdict": "BORDER",
+    "code": "FLAT",
+    "note": "상단 교각 면이 밋밋하고 단조로움",
+    "name": "고가 철도 교각(보 + 기둥, 1×4)",
+    "description": "고가 철도 교각(보 + 기둥, 1×4) — 폭 1칸×높이 4칸. 손 도트 일본 거리 소품(modern3, 빛 왼쪽 위, 정면 고정 3/4).",
+    "group_key": "jp-via-pier"
+  },
+  {
+    "old_id": "jp-via-span",
+    "new_id": "jp-ogv2-via-span",
+    "w": 1,
+    "h": 4,
+    "px_w": 16,
+    "px_h": 64,
+    "role": "prop",
+    "verdict": "BORDER",
+    "code": "FLAT",
+    "note": "단조로운 회색 기둥 질감",
+    "name": "고가 철도 구간(보행로 윗면+보 앞면, 1×4)",
+    "description": "고가 철도 구간(보행로 윗면+보 앞면, 1×4) — 폭 1칸×높이 4칸. 손 도트 일본 거리 소품(modern3, 빛 왼쪽 위, 정면 고정 3/4).",
+    "group_key": "jp-via-span"
+  }
+]

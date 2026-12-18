@@ -410,10 +410,10 @@ function valenCrash(project: Project, text: (body: string, speaker?: string) => 
     id: FS_VALEN_SQUAD_TROOP, name: "심문회 병사들",
     enemyIds: [FS_VALEN_SOLDIER, FS_VALEN_SOLDIER, FS_VALEN_SPEARMAN, FS_VALEN_SPEARMAN],
     members: [
-      { enemyId: FS_VALEN_SOLDIER, x: 150, y: 70, hidden: false },
-      { enemyId: FS_VALEN_SOLDIER, x: 150, y: 150, hidden: false },
-      { enemyId: FS_VALEN_SPEARMAN, x: 90, y: 40, hidden: false },
-      { enemyId: FS_VALEN_SPEARMAN, x: 90, y: 180, hidden: false },
+      { enemyId: FS_VALEN_SOLDIER, x: 195, y: 82, hidden: false },
+      { enemyId: FS_VALEN_SOLDIER, x: 195, y: 162, hidden: false },
+      { enemyId: FS_VALEN_SPEARMAN, x: 68, y: 54, hidden: false },
+      { enemyId: FS_VALEN_SPEARMAN, x: 68, y: 182, hidden: false },
     ],
     autoAlign: false, uncapturable: true,
     backdropLayers: [{ preset: "fog", opacity: 45 }, { preset: "embers", opacity: 40 }, { preset: "stars", opacity: 40 }],
@@ -1218,7 +1218,7 @@ function floorB4(project: Project): GameMap {
   // 용 — 잠든 모습 / 깨어 쓰러짐.
   const dragonId = `ev_${FS_PREFIX}_b4_dragon`;
   // 필드에도 전투 그림 그대로(걷기 칩이 없는 적은 전투 도트에서 필드 그림을 얻는다) — 보스답게 2.2배.
-  const dragonGfx = { sprite: { type: "uploaded", id: "generated-enemy-dragon-blue" }, direction: "down", pattern: 0, scale: 2.2, scaleMode: "manual" };
+  const dragonGfx = { sprite: { type: "bundled", id: "generated-enemy-dragon-blue" }, direction: "down", pattern: 0, scale: 2.2, scaleMode: "manual" };
   const dragonFight = (): Command[] => [
     setSw(SW_DRAGON_CRACK, false),
     battle(FS_DRAGON_TROOP, true),
@@ -1471,13 +1471,18 @@ function siege(project: Project, hubId: string, front: Cell): void {
   const valenPath = pathTo(project, hub, valenSpawn, valenStop, new Set([key(front)]));
   const valenCells = new Set<string>();
   { let c: Cell = { x: valenSpawn.x, y: valenSpawn.y }; for (const d of valenPath) { const s = STEPS.find((t) => t[0] === d)!; c = { x: c.x + s[1], y: c.y + s[2] }; valenCells.add(key(c)); } }
-  // 에워싸는 자리: 주인공에서 2~4칸, 통행 칸, 발렌 길·이벤트 칸이 아닌 곳을 각도 고르게 24곳.
+  // 에워싸는 자리: 주인공에서 2~4칸, 통행 칸, 위층 가구·머리 위 소품 없음, 발렌 길·이벤트 칸이 아닌 곳을 각도 고르게 24곳.
+  const cleanFloor = (x: number, y: number): boolean =>
+    (hub.upperTiles[y * hub.width + x] ?? -1) < 0
+    && (y === 0 || (hub.upperTiles[(y - 1) * hub.width + x] ?? -1) < 0);
   const occupied = new Set(hub.events.map((e) => key(e)));
-  const ring = [...fromFront.entries()].map(([k, v]) => ({ x: Number(k.split(",")[0]), y: Number(k.split(",")[1]), d: v.d }))
+  const ringPool = [...fromFront.entries()].map(([k, v]) => ({ x: Number(k.split(",")[0]), y: Number(k.split(",")[1]), d: v.d }))
     .filter((c) => {
       const cheb = Math.max(Math.abs(c.x - front.x), Math.abs(c.y - front.y));
       return cheb >= 2 && cheb <= 4 && c.d <= 7 && !reserved.has(key(c)) && !valenCells.has(key(c)) && !occupied.has(key(c));
-    })
+    });
+  const ringClean = ringPool.filter((c) => cleanFloor(c.x, c.y));
+  const ring = (ringClean.length >= 24 ? ringClean : ringPool)
     .map((c) => ({ ...c, a: Math.atan2(c.y - front.y, c.x - front.x) }))
     .sort((a, b) => a.a - b.a);
   const COUNT = 24;
@@ -1485,8 +1490,10 @@ function siege(project: Project, hubId: string, front: Cell): void {
   const picked: typeof ring = [];
   for (let i = 0; i < COUNT; i += 1) picked.push(ring[Math.floor((i * ring.length) / COUNT)]!);
   // 각 병사는 같은 방향의 먼 칸(거리 12~17)에서 길을 따라 들어온다.
-  const spawns = [...fromFront.entries()].map(([k, v]) => ({ x: Number(k.split(",")[0]), y: Number(k.split(",")[1]), d: v.d }))
-    .filter((c) => c.d >= 11 && c.d <= 20 && (Math.abs(c.x - front.x) > 10 || Math.abs(c.y - front.y) > 7))
+  const spawnPool = [...fromFront.entries()].map(([k, v]) => ({ x: Number(k.split(",")[0]), y: Number(k.split(",")[1]), d: v.d }))
+    .filter((c) => c.d >= 11 && c.d <= 20 && (Math.abs(c.x - front.x) > 10 || Math.abs(c.y - front.y) > 7) && !occupied.has(key(c)));
+  const spawnClean = spawnPool.filter((c) => cleanFloor(c.x, c.y));
+  const spawns = (spawnClean.length >= COUNT ? spawnClean : spawnPool)
     .map((c) => ({ ...c, a: Math.atan2(c.y - front.y, c.x - front.x) }));
   if (!spawns.length) throw new Error("[fallen-star act1] 병사가 걸어 들어올 칸이 없다");
   const used = new Set<string>();
@@ -1531,11 +1538,15 @@ function siege(project: Project, hubId: string, front: Cell): void {
     march.push(route(s.id, [{ kind: "setThrough", enabled: true }, ...walk(s.path), { kind: "turn", dir: s.face }, { kind: "setThrough", enabled: false }], i === marching.length - 1));
     if (i % 6 === 5) { march.push(se("cc0-se-orp-inventory-metal-small2")); march.push(wait(250)); }
   });
+  march.push(m2("m2-058-wait-for-all-movement", {}));
+  const tightenTaken = new Set([...reserved, ...soldiers.map((s) => key(s.stop))]);
   const tighten: Command[] = soldiers.map((s) => {
     const dx = Math.sign(front.x - s.stop.x), dy = Math.sign(front.y - s.stop.y);
     const dir: Dir = Math.abs(front.x - s.stop.x) >= Math.abs(front.y - s.stop.y) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
     const nx = s.stop.x + (dir === "right" ? 1 : dir === "left" ? -1 : 0), ny = s.stop.y + (dir === "down" ? 1 : dir === "up" ? -1 : 0);
-    const ok = isPassable(project, hub, nx, ny) && !reserved.has(`${nx},${ny}`) && Math.max(Math.abs(nx - front.x), Math.abs(ny - front.y)) >= 2;
+    const nk = `${nx},${ny}`;
+    const ok = isPassable(project, hub, nx, ny) && cleanFloor(nx, ny) && !tightenTaken.has(nk) && Math.max(Math.abs(nx - front.x), Math.abs(ny - front.y)) >= 2;
+    if (ok) tightenTaken.add(nk);
     return route(s.id, ok ? [{ kind: "move", dir }] : [{ kind: "turn", dir }], false);
   });
 

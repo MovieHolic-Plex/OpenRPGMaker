@@ -1,0 +1,255 @@
+{
+  "batchId": "gothic_manor-b01",
+  "tileset": "gothic_manor",
+  "paletteAbs": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/batches/gothic_manor-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/qa/gothic_manor-b01",
+  "items": [
+    {
+      "id": "gm-armor",
+      "replacesKitId": "gm-armor",
+      "name": "갑옷 한 벌(받침대·미늘창)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "갑옷",
+        "기사",
+        "미술관"
+      ],
+      "desc": "받침대에 세운 강철 판금 갑옷: 투구 윗면·어깨받이 윗면이 밝다, 미늘창을 쥐었다, 둥근 나무 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-barrel",
+      "replacesKitId": "gm-barrel",
+      "name": "참나무 술통",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "지하실",
+        "가구",
+        "술통",
+        "통",
+        "지하"
+      ],
+      "desc": "쇠 테 두른 참나무 통(위에서 보이는 둥근 뚜껑 판과 마개).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-bed",
+      "replacesKitId": "gm-bed",
+      "name": "사주식 침대(찢긴 휘장)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "침실",
+        "가구",
+        "침대",
+        "사��식",
+        "침실"
+      ],
+      "desc": "네 기둥 침대: 위 닫집 틀(윗면), 늘어진 찢긴 붉은 휘장, 흐트러진 흰 시트와 베개 둘, 발치 판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-bench",
+      "replacesKitId": "gm-bench",
+      "name": "돌 벤치(쇠 다리)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "벤치",
+        "의자"
+      ],
+      "desc": "두꺼운 돌 좌판(윗면 5행)과 무쇠 소용돌이 다리 둘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-bld-well",
+      "replacesKitId": "gm-bld-well",
+      "name": "돌 우물(박공 지붕틀·도르래)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "건축",
+        "우물",
+        "출입:0,3"
+      ],
+      "desc": "둥근 돌 우물: 위에서 보이는 검은 물 아가리(타원 안쪽 5행), 두꺼운 돌 테두리, 나무 박공 지붕틀과 도르래·두레박.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-bones",
+      "replacesKitId": "gm-bones",
+      "name": "흩어진 뼈와 해골",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "지하 납골당",
+        "자연",
+        "뼈",
+        "해골"
+      ],
+      "desc": "바닥에 흩어진 해골 하나와 긴 뼈 둘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-bramble",
+      "replacesKitId": "gm-bramble",
+      "name": "가시 덤불(마른 넝쿨·붉은 열매)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "공동묘지",
+        "자연",
+        "덤불",
+        "가시",
+        "넝쿨"
+      ],
+      "desc": "마른 가시 넝쿨 덩이(어두운 속·밝은 윗가지)와 검붉은 열매 몇.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-bush-dead",
+      "replacesKitId": "gm-bush-dead",
+      "name": "마른 관목",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "덤불",
+        "관목"
+      ],
+      "desc": "잎 몇 남은 마른 관목 덩이(잔가지).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-bust-plinth",
+      "replacesKitId": "gm-bust-plinth",
+      "name": "대리석 흉상 받침",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "흉상",
+        "석상",
+        "미술관"
+      ],
+      "desc": "넓은 정사각 받침(윗면 8행, 흉상은 뒤쪽) 위 대리석 흉상(가슴·고개).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-cart",
+      "replacesKitId": "gm-cart",
+      "name": "버려진 나무 손수레",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "탈것",
+        "수레",
+        "손수레"
+      ],
+      "desc": "판자 상자 손수레(위에서 보이는 짐칸 안 흙과 삽), 큰 바퀴 하나, 손잡이 둘.",
+      "source": "today-cull"
+    }
+  ]
+}

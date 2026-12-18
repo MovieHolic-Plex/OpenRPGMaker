@@ -12,7 +12,6 @@ const FLAT_WRAPPERS: Readonly<Record<string, { readonly slot: string; readonly a
   make_place: { slot: "spec" },
   add_event: { slot: "event" },
   add_scene: { slot: "scene" },
-  draw_object: { slot: "object" },
   upsert_actor: { slot: "actor" },
   upsert_event: { slot: "event" },
   add_people: { slot: "people", array: true },

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "oz-f18-str-mountain-rope-bridge-h",
+    "name": "산골 계곡 출렁 나무다리 가로",
+    "type": "structure",
+    "w": 5,
+    "h": 3,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "bridge",
+      "rope-bridge",
+      "mountain",
+      "geumjul",
+      "horizontal",
+      "ground"
+    ],
+    "description": "상·하단 행(dy=0, dy=2)의 통나무 말뚝과 한지 코사리·홍고추·숯을 꿴 새끼 금줄 난간 사이로 보행 가능한 풍화 널빤지 상판(dy=1)이 이어지는 산골 계곡 출렁 나무다리 가로."
+  },
+  {
+    "id": "oz-f18-str-mountain-stone-bridge-v",
+    "name": "이끼 낀 산사 돌다리 세로",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "bridge",
+      "stone-bridge",
+      "temple",
+      "moss",
+      "vertical",
+      "ground"
+    ],
+    "description": "연꽃 보주 엄지기둥과 이끼 낀 화강석 돌난간(dx=0, dx=2) 및 홍예 아치 측면 사이로 저대비 연화 문양 판석 보행로(dx=1)가 남북으로 놓인 산사 돌다리 세로."
+  },
+  {
+    "id": "oz-f18-str-sealed-tunnel-mouth",
+    "name": "금줄·철판 봉쇄 폐터널 입구",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "tunnel",
+      "cave",
+      "sealed",
+      "geumjul",
+      "talisman",
+      "barricade"
+    ],
+    "description": "이끼 낀 암벽 비탈과 3/4 콘크리트 갱문 입구를 녹슨 파형 철판, X자 각목, 무문자 주사 부적, 한지 코사리 새끼 금줄로 겹겹이 봉쇄한 폐터널 입구."
+  },
+  {
+    "id": "oz-f18-str-giwa-stone-wall-h",
+    "name": "기와 얹은 신당 돌담 가로",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "wall",
+      "fence",
+      "giwa",
+      "shrine",
+      "stone-wall",
+      "horizontal"
+    ],
+    "description": "용마루와 암키와·수키와·수막새 골이 살아 있는 3/4 전통 기와 지붕 상판 아래 황토 줄눈과 자연석·와편을 가로 심리스로 쌓은 신당 돌담 가로."
+  },
+  {
+    "id": "oz-f18-str-giwa-stone-wall-v",
+    "name": "기와 얹은 신당 돌담 세로",
+    "type": "structure",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "wall",
+      "fence",
+      "giwa",
+      "shrine",
+      "stone-wall",
+      "vertical"
+    ],
+    "description": "남북으로 이어지는 용마루·기와 지붕 상판과 동측 황토 호박돌 측면 및 동향 접지 그림자를 세로 심리스로 조형한 1x3 신당 돌담 세로."
+  },
+  {
+    "id": "oz-f18-prop-stone-lantern-seokdeung",
+    "name": "창백한 불빛 사찰 석등",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "lantern",
+      "seokdeung",
+      "temple",
+      "shrine",
+      "spirit-flame"
+    ],
+    "description": "보주·귀꽃 팔각 옥개석과 연화대·팔각 간주석을 갖추고 화사석 창 안에서 창백한 청록 귀불과 호박빛 불씨가 흔들리는 고찰 화강암 석등."
+  },
+  {
+    "id": "oz-f18-prop-cursed-mirror-stand",
+    "name": "천 덮인 원혼 청동거울 대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "mirror",
+      "cursed",
+      "ritual",
+      "shaman",
+      "bronze"
+    ],
+    "description": "청록 녹이 슨 팔화 청동거울이 조각 흑단 경대 위에 걸려 있고 우상단 절반을 붉고 흰 무속 비단 천과 무문자 부적으로 덮은 원혼 청동거울 대."
+  },
+  {
+    "id": "oz-f18-prop-ritual-drum-buk",
+    "name": "무당 굿판 큰북·징 가대",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "drum",
+      "gong",
+      "ritual",
+      "shaman",
+      "music"
+    ],
+    "description": "삼태극 문양이 그려진 주칠 통북과 붉은 끈에 매단 황동 징, 흰 천을 감은 징채를 목재 가대에 함께 거치한 무당 굿판 큰북·징 가대."
+  },
+  {
+    "id": "oz-f18-prop-quarantine-watchtower",
+    "name": "방역 초소 철제 감시 망루",
+    "type": "structure",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "watchtower",
+      "quarantine",
+      "scaffolding",
+      "searchlight",
+      "sandbag"
+    ],
+    "description": "X자 트러스 철골 비계와 수직 사다리 위에 모래주머니 진지·방위 난간·고광도 탐조등·경광등을 갖춘 3/4 방역 초소 철제 감시 망루."
+  },
+  {
+    "id": "oz-f18-prop-shopping-cart-barricade",
+    "name": "쇠사슬 묶인 마트 카트 바리케이드",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "barricade",
+      "shopping-cart",
+      "urban",
+      "chain",
+      "alley"
+    ],
+    "description": "폐타이어와 각목을 채워 넣은 철망 마트 쇼핑카트 3대를 맞물려 굵은 쇠사슬과 황동 자물쇠로 단단히 묶은 골목 봉쇄 바리케이드."
+  },
+  {
+    "id": "oz-f18-prop-funeral-wreath-trio",
+    "name": "쓰러진 백국화 화환 열",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "wreath",
+      "funeral",
+      "chrysanthemum",
+      "hospital",
+      "memorial"
+    ],
+    "description": "무문자 백색·흑색 근조 리본이 달린 3단 백국화 조화 화환 두 기와 바닥에 쓰러져 꽃잎이 흩어진 화환 한 기로 구성된 백국화 화환 열."
+  },
+  {
+    "id": "oz-f18-prop-bloodstained-gurney-out",
+    "name": "병원 마당 방치 응급 카트",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "gurney",
+      "stretcher",
+      "hospital",
+      "oxygen-tank",
+      "quarantine"
+    ],
+    "description": "한쪽 다리가 꺾여 기울어진 혈흔 묻은 구급 들것 침대와 녹색 의료용 산소통 핸드카트, 끊어진 황색 방역 테이프가 엉킨 병원 마당 방치 응급 카트."
+  }
+]

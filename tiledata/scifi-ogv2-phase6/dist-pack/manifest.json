@@ -18,7 +18,7 @@
         "id": "tex_scifi-ogv2-phase6",
         "name": "scifi-ogv2-phase6.png",
         "kind": "tileset",
-        "blob": "81b3420f6839ba10f1642f4e17cdb280a4c5ee2b6cee969390abe970ea1bb0c5",
+        "blob": "d57291ed2f7ff8bbf906808c283cc47ce391b737f121f26009f6fa7e289c5012",
         "mime": "image/png",
         "meta": {
           "width": 384,
@@ -26562,18 +26562,18 @@
     }
   },
   "previews": [
-    "fd41f79f1c9ad47032766a7b4cac1f01df247924ebc9f0f422ce7288b969786d"
+    "3ee113f94264c53da318f544831df4c882395192b3e830709bc906590f1a5bd2"
   ],
   "blobs": [
     {
-      "sha256": "81b3420f6839ba10f1642f4e17cdb280a4c5ee2b6cee969390abe970ea1bb0c5",
+      "sha256": "d57291ed2f7ff8bbf906808c283cc47ce391b737f121f26009f6fa7e289c5012",
       "mime": "image/png",
-      "bytes": 116888
+      "bytes": 117703
     },
     {
-      "sha256": "fd41f79f1c9ad47032766a7b4cac1f01df247924ebc9f0f422ce7288b969786d",
+      "sha256": "3ee113f94264c53da318f544831df4c882395192b3e830709bc906590f1a5bd2",
       "mime": "image/png",
-      "bytes": 143505
+      "bytes": 144403
     }
   ]
 }

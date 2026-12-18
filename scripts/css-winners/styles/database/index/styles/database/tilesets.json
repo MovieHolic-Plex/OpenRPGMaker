@@ -12,7 +12,7 @@
   "0bed044fee3e": "[database] 1px solid var(--border-default)",
   "0c3faee9b91d": "[database] grid",
   "0c6f3f497b28": "[database] clip",
-  "0cc1f3669773": "[database] minmax(0, 1fr) 24px",
+  "0cc1f3669773": "[database] none",
   "0f5197e422de": "[database] hidden",
   "1729c1312d29": "[database] 1px 4px",
   "17f4c6b47bd6": "[database] auto",
@@ -31,6 +31,7 @@
   "22d93764e691": "[database] 4px",
   "241acd6f3d70": "[database] end",
   "2659101a1146": "[database] 0",
+  "27718855c1d1": "[database] 8px",
   "28d6e1cac951": "[database] var(--bg-raised)",
   "2b3ed22ef761": "[database] 1px solid var(--border-default)",
   "2c3a9bd34dcd": "[database] 0",
@@ -41,6 +42,7 @@
   "2fdf43951d6b": "[database] vertical",
   "300e4df4a178": "[database] var(--bg-raised)",
   "3081d0404347": "[database] 6px",
+  "32e00e0eea31": "[database] grid",
   "3376ebcae3ea": "[database] grid",
   "369b254f0e69": "[database] var(--border-default) var(--border-subtle) var(--border-subtle) var(--border-default)",
   "37112e99a688": "[database] brightness(1.08)",
@@ -77,6 +79,7 @@
   "5c0999a9faa0": "[database] minmax(0, 1fr) minmax(196px, 232px)",
   "5c16b7f9a633": "[database] 26px",
   "5eb35c6929fa": "[database] 192px",
+  "62b609ca8d84": "[database] center",
   "6359ab8493b8": "[database] min(360px, calc(100vw - 16px))",
   "640659f2de21": "[database] minmax(0, 1fr)",
   "6468edae4c36": "[database] 12px",
@@ -110,7 +113,7 @@
   "89e074bebbb7": "[database] not-allowed",
   "8dd5a64fb3cc": "[database] grid",
   "8f2185ad73b0": "[database] 0 0 auto",
-  "932a1e72d161": "[database] center",
+  "932a1e72d161": "[database] stretch",
   "965e53fab702": "[database] 6px",
   "97dabde5b835": "[database] vertical",
   "9cae4a662d70": "[database] var(--text-dim, var(--text-1))",
@@ -173,6 +176,7 @@
   "d9cd520d54d9": "[database] max-content",
   "dcbac2faaea3": "[database] 1px solid var(--border-soft, #333)",
   "dcde232c8749": "[database] end",
+  "de075cfbd220": "[database] minmax(0, 1fr) auto",
   "e0d5a80fde08": "[database] 0 12px 40px rgba(60, 48, 32, 0.12)",
   "e68254967540": "[database] var(--bg-raised)",
   "e9d0b14eb116": "[database] 100%",
@@ -196,6 +200,6 @@
   "fdd4664cce41": "[database] 400 12px/18px var(--font-ui)",
   "ffabc093aa55": "[database] 2",
   "ffb22ec5b212": "[database] ellipsis",
-  "ffc6aa7031a4": "[database] grid"
+  "ffc6aa7031a4": "[database] block"
  }
 }

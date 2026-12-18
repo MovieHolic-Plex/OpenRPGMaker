@@ -1,0 +1,247 @@
+{
+  "batchId": "pirate_isles-b06",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b06.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b06",
+  "items": [
+    {
+      "id": "pi-globe",
+      "replacesKitId": "pi-globe",
+      "name": "world globe on a small round wooden side table, seen from above at 3/4 (round ta",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "other",
+        "선장실",
+        "지구의"
+      ],
+      "desc": "작은 둥근 탁자 위 지구의(금 자오환). 선장실 구석. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-gold-pile",
+      "replacesKitId": "pi-gold-pile",
+      "name": "scattered pile of gold coins and a goblet on the floor",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "보물"
+      ],
+      "desc": "바닥에 쌓인 금화 무더기(걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-hammock",
+      "replacesKitId": "pi-hammock",
+      "name": "woven rope hammock strung between two posts, deep hollow cloth bed seen from abo",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "그물 침대",
+        "해변"
+      ],
+      "desc": "두 기둥 사이 그물 침대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-hammock-int",
+      "replacesKitId": "pi-hammock-int",
+      "name": "sailor's canvas hammock seen from above at 3/4, slung between two posts with woo",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "frame",
+        "선창",
+        "그물 침대",
+        "배"
+      ],
+      "desc": "선창 기둥 사이 범포 그물 침대(양끝 나무 벌림대, 안에 말아 둔 붉은 담요). 2칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-hanging-herbs",
+      "replacesKitId": "pi-hanging-herbs",
+      "name": "bundles of drying herbs and a garlic braid hanging from a wooden wall peg rail",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "오두막",
+        "벽걸이",
+        "약초"
+      ],
+      "desc": "나무 못 걸이에 매단 말리는 약초 다발·마늘 엮음. 오두막 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-idol-pedestal",
+      "replacesKitId": "pi-idol-pedestal",
+      "name": "golden tiki idol statue with ruby eyes sitting on a carved stone pedestal",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "figure",
+        "보물",
+        "우상",
+        "동굴"
+      ],
+      "desc": "돌 받침 위 황금 우상(루비 눈). 보물 동굴 안쪽 끝. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-keg-powder",
+      "replacesKitId": "pi-keg-powder",
+      "name": "black powder keg seen from above at an angle: round lid disk with rim and fuse p",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "round_body",
+        "통",
+        "화약",
+        "요새"
+      ],
+      "desc": "화약통(붉은 띠). 대포 곁.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-keg-stand",
+      "replacesKitId": "pi-keg-stand",
+      "name": "tavern keg rack: deep wooden top shelf with mugs on it, two ale kegs lying under",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "frame",
+        "술집",
+        "통",
+        "맥주"
+      ],
+      "desc": "맥주통 거치대(윗판 위 잔들, 아래 누운 통 둘·놋쇠 꼭지·물받이). 계산대 뒤나 구석. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-ladder-hatch",
+      "replacesKitId": "pi-ladder-hatch",
+      "name": "open square deck hatch with a wooden ladder going down into the dark hold",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "flat",
+        "승강구",
+        "사다리",
+        "배"
+      ],
+      "desc": "열린 갑판 승강구(사다리가 아래 어둠으로). 바닥에 둔다. 아래층 맵으로 내려가는 이음 칸.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-lantern-post",
+      "replacesKitId": "pi-lantern-post",
+      "name": "harbor brazier lamp: iron post with a wide open fire bowl on top seen from above",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "등불",
+        "항구"
+      ],
+      "desc": "부두 화로 등(쇠 기둥 위 불 그릇).",
+      "source": "today-cull"
+    }
+  ]
+}

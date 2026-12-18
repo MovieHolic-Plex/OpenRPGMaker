@@ -1,0 +1,253 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-track3-bus-shelters-2026-12-14",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (Track 3 bus shelters)",
+ "decidedAt": "2026-12-14",
+ "recordedBy": "track3-coordinator",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "bfa854b19f9f5b6d9b3cbcbc646b750c92fc66a9ffe18fb9d1487883cd85b42c",
+   "kind": "structure",
+   "label": "farm_valley/farm_valley/fm-bus2-shelter",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "33e91bb85f655b80",
+     "4426e29d6c7902c5",
+     "4a4f1691d214a0a0",
+     "4e25ddff5b5e3b08",
+     "4ff29821b86e2fe1",
+     "5d4300cdf54da3d9",
+     "5ebdeb84dca7d8da",
+     "767b9ae0bed08fcf",
+     "76bb55a18b4491dd",
+     "ab5816b0ba7d4c29",
+     "b89e97364710b7ef",
+     "f8d1ec7b5c1cc614"
+    ],
+    "24": [
+     "2c80360bc70c955c",
+     "2d01d1ab3b5961eb",
+     "2e28eb4992e7448e",
+     "314ed073c2196593",
+     "33e159fe1fefec34",
+     "57fd1fe1f3c62bb5",
+     "63f168e1e73b1694",
+     "6433a6fe4623ce34",
+     "9f607f5443b78d86",
+     "a95953765b9e358e",
+     "aa42f7f5394e4b03",
+     "aad96b035dea132e",
+     "af1fa5768e1c6c0a",
+     "b879840634f27f30",
+     "b9e6804749a87785",
+     "cda07df78435c7e0",
+     "eb84af28959e7b65",
+     "f86b88e444635afa"
+    ],
+    "32": [
+     "08da2a0bc49786ca",
+     "5895d6eee8ddae49",
+     "704335c9b6e1ba8d",
+     "a57bad70c09f8e87",
+     "bf16cea42df7dad4",
+     "e41aa14b9dd8ea9f",
+     "eba97d3d87ed7f6e",
+     "f71e0d5a2c48b0d1"
+    ],
+    "48": [
+     "289665ede49f80cb",
+     "56a9aa32ac1aeae8",
+     "719b7de689c88e35",
+     "9100a6382487e2cf",
+     "976eac0d8a328e3c",
+     "cc7fa944052c615e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8fe43d9d15ea060730d5880fa27b27fb650b83c5e6c5916998a8054b5cb1ed05",
+   "kind": "structure",
+   "label": "hunter_gate/hunter_gate/hg-bus2-shelter",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0d119b9c8dd46d81",
+     "4fbb48731ee7d9bd",
+     "71f7b2afe4f54bfc",
+     "7225a29d47b51142",
+     "87671e770cb56488",
+     "9fe3b57ab6926e93",
+     "a8f13a538d501df7",
+     "b35dbd57cdc108cc",
+     "b4abefa006dc0f73",
+     "b5ad5868e2f0491a",
+     "c75361eae7c0c727",
+     "fcb75b4e672bece6"
+    ],
+    "24": [
+     "0a48194da22dc69e",
+     "0ef28369189b2fa9",
+     "46855d508c4d89c5",
+     "4b1141fe5b4fb7fa",
+     "4c30880045c782f4",
+     "50cd04ea9f6f6e23",
+     "5bfebde88e22b5dd",
+     "5fe1627f3dc44e0a",
+     "7614162c4fc9b85b",
+     "7f5d02611c87055b",
+     "8a7960360f6af372",
+     "8eb4719d9ede6e65",
+     "af1c7ac36937976d",
+     "b2b76ef5f90ae4af",
+     "cc795b33c4d5a7e5",
+     "ccf5716415c03fbb",
+     "d309719726a7a390",
+     "e2e1fca0bb976dd3"
+    ],
+    "32": [
+     "01d2324224180f53",
+     "21a95c66186964a1",
+     "476bdd62af4d1d1d",
+     "95f0977d8ed43b33",
+     "a9cdef07cbc5a107",
+     "aa36d2c347c37cc6",
+     "ee7a981f88b71da7",
+     "efb6e5e032373338"
+    ],
+    "48": [
+     "03033203e742e0df",
+     "043978be510fad65",
+     "7dc2cf98000700ae",
+     "a38104ae3e0f9679",
+     "aa09bfe9ed106602",
+     "ccb777f8de78f9af"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6a15ece38da3ba6a3345d90bcc8995eec6a28ba0471f917a219c6bb3e28735ee",
+   "kind": "structure",
+   "label": "occult_zombie/occult_zombie/oz-bus2-shelter",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0d25ecc1ed856913",
+     "1a92d68578603b29",
+     "69b5afb4e318adcf",
+     "8d5877910072c1c2",
+     "90cd25ceec2c1909",
+     "96cf7ca7476f0783",
+     "d75d34ea8c1d536d",
+     "dac61653426bead2",
+     "e2f2e198a5a93e08",
+     "f471a1e45579826d",
+     "fbd68ab1d85ae9a5",
+     "fd77223cb3f7ba59"
+    ],
+    "24": [
+     "0f10210cecec20aa",
+     "29dc2069f06e7b7c",
+     "2e28a058d77e3dcd",
+     "37a6c0aa3df85d18",
+     "3b2116e3730b9bd5",
+     "5e9de06e38583068",
+     "5ff79e156bc60781",
+     "6e2d8c14a4616fda",
+     "7857b0cddaab77ed",
+     "8d9f1c13906b88eb",
+     "8e4b0721f518fdd1",
+     "9fc63ce7668be4ac",
+     "ab50a8523aeaff27",
+     "f24883ed1ffe94c5",
+     "f9553df334302dc2",
+     "fa2f0a5501fc457f",
+     "fe68dad6e135f3ac",
+     "feaae175b0d0ca20"
+    ],
+    "32": [
+     "3d6e60b1cd8b6d82",
+     "3f32e6a686ccf171",
+     "4204bb5194541163",
+     "50e214f5874cbd3a",
+     "85ff153684bc6810",
+     "8b053b33cf90f264",
+     "a020f72386df8e2a",
+     "d67ee2f45ac176c0"
+    ],
+    "48": [
+     "1af51c86283dc920",
+     "43f7a23222fb7e46",
+     "bb2d2931f69cbc14",
+     "c3c06684d7380636",
+     "c475982f7c6ac163",
+     "d5ec50744e68b0ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "19353e4b01d15c4244bc89db3da80d7d82655e9f6c28896415ca56b916442ed9",
+   "kind": "structure",
+   "label": "wasteland_ruins/wasteland_ruins/wl-bus2-shelter",
+   "width": 96,
+   "height": 48,
+   "cells": {
+    "16": [
+     "05aeee2b594d8b40",
+     "0a2518c902c28972",
+     "0a992a6ffd3f13f9",
+     "1d904a2896e40b45",
+     "2e2487ab71539720",
+     "39a0faff0a0f2e8c",
+     "3be0ed8a77a123ed",
+     "4b0b3a2cdb61d3be",
+     "88d42c5952de5845",
+     "96cba2dc9ab1e7eb",
+     "9b80babacc74e94f",
+     "a8926550890e1f05",
+     "af673321e292aff0",
+     "ba63d7310f60c9ff",
+     "cf940d00828a810e",
+     "d062dade103b6637",
+     "def48d919108e037",
+     "ef08f2460291a6f4"
+    ],
+    "24": [
+     "25d61952c9cf6449",
+     "2c02f77030b7672d",
+     "66a02255cd340796",
+     "738422a6b977846d",
+     "811fb8dca833259f",
+     "98cc4af6bdb7c5e6",
+     "b7a9311a8b705b10",
+     "eb22cb6cdbdbd68c"
+    ],
+    "32": [
+     "1930226fda3ea28e",
+     "24990522b3a1e6a3",
+     "49188a0be0f990d7",
+     "5b575211f2f5c0cc",
+     "5e3cd11d50da4755",
+     "8796f33068502849",
+     "88744971c874ade9",
+     "8e8956180c8eb975",
+     "960acd3723814b74",
+     "97a7c105b018a214",
+     "a86b2e3b6db38d72",
+     "cf433e9bdec06bf6"
+    ],
+    "48": [
+     "4392c7b6f36bad56",
+     "5079c605094ce46a"
+    ]
+   }
+  }
+ ]
+}

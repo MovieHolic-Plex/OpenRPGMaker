@@ -1,0 +1,4150 @@
+{
+  "packId": "world-obj-desert-east-de03",
+  "title": "사막·동양 DE03 — 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 사막·동양 RPG objects (고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적, 100 sprites)",
+  "description": "사막·동양 DE03 (고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "desert_east",
+    "사막·동양",
+    "de03",
+    "3/4",
+    "object-gen-v2",
+    "고대",
+    "태양",
+    "피라미드",
+    "스핑크스",
+    "상형문자",
+    "오벨리스크",
+    "사막"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "de-w03-egy-obe",
+      "name": "황금 피라미디온 상형문자 오벨리스크",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "황금 피라미디온 상형문자 오벨리스크 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Tall tapering warm-sandstone ancient obelisk carved with hieroglyphs and gleaming gold apex.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "황금 피라미디온 상형문자 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-sph",
+      "name": "모래에 반묻힌 고대 스핑크스 석상",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "모래에 반묻힌 고대 스핑크스 석상 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Weathered majestic sandstone sphinx statue wearing striped nemes headdress amid sand drifts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래에 반묻힌 고대 스핑크스 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-anu",
+      "name": "자칼 머리 아누비스 수호신 좌상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "자칼 머리 아누비스 수호신 좌상 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sleek dark-basalt and gold-collared ancient jackal guardian statue holding ankh staff.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "자칼 머리 아누비스 수호신 좌상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-hor",
+      "name": "매 머리 태양신 호루스 사암 석상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "매 머리 태양신 호루스 사암 석상 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Monumental carved sandstone falcon-headed deity statue crowned with gleaming golden sun disk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "매 머리 태양신 호루스 사암 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-cat",
+      "name": "황금 귀걸이 바스테트 고양이 좌상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 귀걸이 바스테트 고양이 좌상 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Graceful dark-obsidian seated temple cat statue wearing turquoise and gold collar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "황금 귀걸이 바스테트 고양이 좌상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-pha",
+      "name": "쌍둥이 파라오 좌상 기념비",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "쌍둥이 파라오 좌상 기념비 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Weathered monumental seated pharaoh sandstone colossus with carved hieroglyph plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "쌍둥이 파라오 좌상 기념비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-scr",
+      "name": "거대 황금·청금석 스카라브 기념석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 황금·청금석 스카라브 기념석 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sculpted giant turquoise-and-gold sacred scarab beetle resting atop carved sandstone pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "거대 황금·청금석 스카라브 기념석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-stl",
+      "name": "상형문자 가득한 고대 로제타 석비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "상형문자 가득한 고대 로제타 석비 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Rounded-top weathered dark granite stele densely incised with crisp ancient glyphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "상형문자 가득한 고대 로제타 석비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-cob",
+      "name": "날개 펼친 황금 코브라 수호 석주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 펼친 황금 코브라 수호 석주 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved sandstone temple pier topped with rearing golden uraeus cobra sculpture.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "날개 펼친 황금 코브라 수호 석주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-egy-sun",
+      "name": "빛나는 태양 원반 사암 기념 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "빛나는 태양 원반 사암 기념 아치 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Weathered ancient temple pylons framing a carved winged golden solar disk lintel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "빛나는 태양 원반 사암 기념 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-col",
+      "name": "연꽃·파피루스 주두 신전 대기둥",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "연꽃·파피루스 주두 신전 대기둥 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Thick carved sandstone temple column painted with faded teal, red, and gold lotus capital.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "연꽃·파피루스 주두 신전 대기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-alt",
+      "name": "황금 태양 원반 고대 신전 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 태양 원반 고대 신전 제단 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Stepped sandstone temple sanctuary altar inlaid with lapis blue and glowing gold sun emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "황금 태양 원반 고대 신전 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-pyl",
+      "name": "경사진 피라미드 신전 입구 탑문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "경사진 피라미드 신전 입구 탑문 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sloping trapezoid ancient sandstone pylon gateway carved with sun wings and torches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "경사진 피라미드 신전 입구 탑문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-brz",
+      "name": "코브라 조각 고대 황금 성화 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "코브라 조각 고대 황금 성화 화로 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Lotus-pedestal ancient bronze temple brazier blazing with bright solar orange flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "코브라 조각 고대 황금 성화 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-scl",
+      "name": "심장·깃털 달아보는 아누비스 천칭",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "심장·깃털 달아보는 아누비스 천칭 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Ceremonial gilded stone balance scale weighing a crimson heart against a white feather.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "심장·깃털 달아보는 아누비스 천칭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-bwl",
+      "name": "신전 정화수 청금석 성수 수반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "신전 정화수 청금석 성수 수반 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved sandstone temple basin inlaid with turquoise bands holding luminous blue water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "신전 정화수 청금석 성수 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-thr",
+      "name": "황금·흑단 파라오 신전 옥좌",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금·흑단 파라오 신전 옥좌 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Regal ancient gilded wooden throne with carved lion paws and turquoise lotus back.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "황금·흑단 파라오 신전 옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmp-wll",
+      "name": "채색 상형문자 신전 벽화 석판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "채색 상형문자 신전 벽화 석판 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved ochre limestone temple wall relief painted in teal, red, and gold hieroglyphs.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "채색 상형문자 신전 벽화 석판"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w03-tmp-str",
+      "name": "모래 쌓인 피라미드 신전 돌계단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 쌓인 피라미드 신전 돌계단 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Wide weathered sandstone temple staircase dusted with windblown sand drifts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 쌓인 피라미드 신전 돌계단"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-tmp-bnr",
+      "name": "태양·앙크 문양 고대 신전 깃발대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "태양·앙크 문양 고대 신전 깃발대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Tall gilded temple flagpole fluttering a deep cobalt-and-gold solar emblem banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "태양·앙크 문양 고대 신전 깃발대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-sar",
+      "name": "황금·청금석 파라오 인형 석관",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금·청금석 파라오 인형 석관 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Gleaming gilded-and-cobalt striped pharaoh sarcophagus resting atop a stepped stone bier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "황금·청금석 파라오 인형 석관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-opn",
+      "name": "뚜껑 열린 고대 사암 석관과 붕대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뚜껑 열린 고대 사암 석관과 붕대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Heavy carved limestone sarcophagus pushed half-open revealing dusty linen wrappings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "뚜껑 열린 고대 사암 석관과 붕대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-can",
+      "name": "사신 머리 카노푸스 단지 4종대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사신 머리 카노푸스 단지 4종대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Low gilded shrine chest displaying four animal-headed alabaster canopic funerary jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사신 머리 카노푸스 단지 4종대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-msk",
+      "name": "황금·터키석 파라오 장례 가면대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금·터키석 파라오 장례 가면대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Padded dark-wood pedestal showcasing an iconic gleaming gold-and-blue pharaoh burial mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "황금·터키석 파라오 장례 가면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-chr",
+      "name": "고대 황금 전차 부장품 전시대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 황금 전차 부장품 전시대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Antique gilded two-wheeled pharaoh burial chariot dusted with desert sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "고대 황금 전차 부장품 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-bot",
+      "name": "태양의 배 모형 황금 부장선",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "태양의 배 모형 황금 부장선 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Ceremonial carved cedar-and-gold solar funerary barque model resting on stone chocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "태양의 배 모형 황금 부장선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-chs",
+      "name": "앙크 봉인 고대 파라오 부장품궤",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "앙크 봉인 고대 파라오 부장품궤 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Polychrome gold-and-turquoise tomb shrine chest topped with a crouching jackal lid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "앙크 봉인 고대 파라오 부장품궤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-urn",
+      "name": "봉인된 고대 석고·황금 부장 항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "봉인된 고대 석고·황금 부장 항아리 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Cluster of translucent cream alabaster funerary urns banded in gold leaf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "봉인된 고대 석고·황금 부장 항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-shb",
+      "name": "작은 흙인형 우샤브티 부장 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "작은 흙인형 우샤브티 부장 선반 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Stepped sandstone tomb shelf lined with rows of turquoise glazed shabti servant figurines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "작은 흙인형 우샤브티 부장 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-tmb-ank",
+      "name": "발광 황금 앙크 열쇠 제단석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 황금 앙크 열쇠 제단석 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved temple pedestal cradling a radiant glowing golden ankh relic.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "발광 황금 앙크 열쇠 제단석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-col",
+      "name": "부러져 모래에 박힌 사암 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부러져 모래에 박힌 사암 기둥 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Cracked weathered hieroglyph temple column snapped mid-shaft amid drifting dunes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "부러져 모래에 박힌 사암 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-fln",
+      "name": "쓰러진 사암 기둥 토막들과 모래",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 사암 기둥 토막들과 모래 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Toppled drum segments of an ancient sandstone pillar half-submerged in ochre sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "쓰러진 사암 기둥 토막들과 모래"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-hd1",
+      "name": "모래 속 거대 파라오 석상 머리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "모래 속 거대 파라오 석상 머리 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Colossal eroded sandstone pharaoh statue head emerging dramatically at an angle from sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 속 거대 파라오 석상 머리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-arc",
+      "name": "반쯤 무너진 고대 태양 신전 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "반쯤 무너진 고대 태양 신전 아치 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Crumbling weathered sandstone temple lintel archway streaked with cracks and sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "반쯤 무너진 고대 태양 신전 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-wal",
+      "name": "상형문자 남은 무너진 사암 벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "상형문자 남은 무너진 사암 벽 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Jagged ruined sandstone temple wall bearing faded turquoise and red glyphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "상형문자 남은 무너진 사암 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-obe",
+      "name": "둘로 쪼개져 쓰러진 오벨리스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "둘로 쪼개져 쓰러진 오벨리스크 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Fractured ancient granite obelisk lying split in two across desert gravel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "둘로 쪼개져 쓰러진 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-pyr",
+      "name": "모래 언덕 뚫고 나온 소형 피라미드",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "모래 언덕 뚫고 나온 소형 피라미드 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Half-buried miniature stepped sandstone pyramid capstone jutting out of golden dunes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 언덕 뚫고 나온 소형 피라미드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-rub",
+      "name": "풍화된 사암 석재·토기 파편더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "풍화된 사암 석재·토기 파편더미 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Heap of tumbled ancient carved stone blocks, broken pottery shards, and dry scrub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "풍화된 사암 석재·토기 파편더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-rui-pit",
+      "name": "모래 속 드러난 지하 유적 계단구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 속 드러난 지하 유적 계단구 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Excavated square sandstone trap entrance descending into shadowed ancient tomb steps.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 속 드러난 지하 유적 계단구"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-rui-hnd",
+      "name": "모래 위 불쑥 솟은 거대 석상 손",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "모래 위 불쑥 솟은 거대 석상 손 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Eroded colossal carved sandstone statue hand reaching upward out of golden sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 위 불쑥 솟은 거대 석상 손"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-pzl-mir",
+      "name": "회전식 고대 황금 태양광 반사거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "회전식 고대 황금 태양광 반사거울 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Pivoting antique bronze solar mirror disc mounted on a geared sandstone pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "회전식 고대 황금 태양광 반사거울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-pzl-lvr",
+      "name": "스카라브 조각 고대 석조 레버",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스카라브 조각 고대 석조 레버 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Heavy carved sandstone floor mechanism housing a gilded bronze pull-lever.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "스카라브 조각 고대 석조 레버"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-pzl-pad",
+      "name": "태양·달 문양 사암 압력 발판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태양·달 문양 사암 압력 발판 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Slightly raised square carved sandstone pressure switch plate inlaid with gold sun.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "태양·달 문양 사암 압력 발판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-pzl-spk",
+      "name": "사암 바닥 숨겨진 청동 가시 함정",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사암 바닥 숨겨진 청동 가시 함정 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Slotted desert temple floor tile bristling with sharp bronze-tipped mechanical spikes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사암 바닥 숨겨진 청동 가시 함정"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-pzl-sel",
+      "name": "회전 원반 상형문자 퍼즐 다이얼",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "회전 원반 상형문자 퍼즐 다이얼 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Concentric rotating sandstone puzzle rings engraved with glowing turquoise glyphs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "회전 원반 상형문자 퍼즐 다이얼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-pzl-prs",
+      "name": "태양빛 모으는 수정 피라미드대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "태양빛 모으는 수정 피라미드대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved stone altar elevating a translucent radiant cyan-gold crystal pyramid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "태양빛 모으는 수정 피라미드대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-pzl-dor",
+      "name": "스카라브 3구 봉인 고대 석문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "스카라브 3구 봉인 고대 석문 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Massive sliding sandstone vault door inset with three glowing turquoise scarab locks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "스카라브 3구 봉인 고대 석문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-pzl-dart",
+      "name": "벽면 사자입 고대 독화살 함정판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽면 사자입 고대 독화살 함정판 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved sandstone wall lion mask concealing dark dart-firing apertures.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "벽면 사자입 고대 독화살 함정판"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w03-pzl-key",
+      "name": "태양석 끼우는 고대 기둥 소켓",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "태양석 끼우는 고대 기둥 소켓 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Fluted sandstone receptacle pillar crowned with a hollow glowing gold socket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "태양석 끼우는 고대 기둥 소켓"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-pzl-flm",
+      "name": "바닥 분출 고대 화염 석조 노즐",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 분출 고대 화염 석조 노즐 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Scorched carved stone temple vent flickering with ready orange pilot embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "바닥 분출 고대 화염 석조 노즐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-tnt",
+      "name": "고고학 발굴대 캔버스 본부 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고고학 발굴대 캔버스 본부 천막 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sun-bleached khaki canvas expedition field tent guyed with ropes beside wooden crates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "고고학 발굴대 캔버스 본부 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-tbl",
+      "name": "유물 복원·붓·돋보기 야전 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유물 복원·붓·돋보기 야전 작업대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Folding wooden archaeology table spread with broken pottery, brushes, calipers, and notes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "유물 복원·붓·돋보기 야전 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-crt",
+      "name": "발굴 유물 포장 짚·목재 상자더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발굴 유물 포장 짚·목재 상자더미 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Stamped expedition shipping crates stuffed with straw and a peeking golden artifact.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "발굴 유물 포장 짚·목재 상자더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-srv",
+      "name": "유적 측량 삼각대·나침반 관측기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유적 측량 삼각대·나침반 관측기 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Brass optical transit theodolite mounted on wooden survey tripod over desert sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "유적 측량 삼각대·나침반 관측기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-sft",
+      "name": "모래 거르는 경사 목제 발굴 체틀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 거르는 경사 목제 발굴 체틀 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — A-frame wire-mesh archaeological sand sifting screen beside shovel and trowels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 거르는 경사 목제 발굴 체틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-cam",
+      "name": "고풍 목제 주름상자 탐사 사진기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고풍 목제 주름상자 탐사 사진기 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Vintage brass-lens bellows field camera perched atop wooden tripod with dark cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "고풍 목제 주름상자 탐사 사진기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-trp",
+      "name": "발굴 구덩이 도르래 삼각 인양틀",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "발굴 구덩이 도르래 삼각 인양틀 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Tall lashed cedar tripod hoist suspending a rope-netted stone tablet out of sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "발굴 구덩이 도르래 삼각 인양틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-grd",
+      "name": "유물 발굴 격자 말뚝·실 구획",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유물 발굴 격자 말뚝·실 구획 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Four small wooden stakes strung with taut white archaeological grid cord over gravel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "유물 발굴 격자 말뚝·실 구획"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-arc-wat",
+      "name": "탐사대 식수 나무통·수통 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "탐사대 식수 나무통·수통 거치대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Canvas-shaded wooden water cask with brass tap and hanging leather canteens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "탐사대 식수 나무통·수통 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-arc-lnt",
+      "name": "야간 발굴용 가스 랜턴 삼각대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야간 발굴용 가스 랜턴 삼각대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Tall brass field tripod hanging a bright warm-gold expedition pressure lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "야간 발굴용 가스 랜턴 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-brz",
+      "name": "지하 묘실 청록 영혼불 화로대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하 묘실 청록 영혼불 화로대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Weathered bronze tripod crypt brazier burning bright mystical cyan-emerald desert flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "지하 묘실 청록 영혼불 화로대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-mrl",
+      "name": "태양의 배 대형 채색 신전 벽화",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "태양의 배 대형 채색 신전 벽화 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Wide ancient tomb wall relief painted in ochre, turquoise, and gold showing the solar barque.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "태양의 배 대형 채색 신전 벽화"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w03-chm-dor",
+      "name": "파라오 인장 봉인 거대 화강암문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "파라오 인장 봉인 거대 화강암문 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Massive dark-granite inner tomb chamber doors bound with gleaming golden glyph seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "파라오 인장 봉인 거대 화강암문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-cnd",
+      "name": "코브라 받침 고대 기름 등잔 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "코브라 받침 고대 기름 등잔 기둥 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Slender sandstone-and-bronze tomb lamp stand flickering with warm oil flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "코브라 받침 고대 기름 등잔 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-alt",
+      "name": "파라오의 저주 황금·흑요석 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파라오의 저주 황금·흑요석 제단 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Dark obsidian-inlaid tomb ritual altar topped with glowing golden scarab and urns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "파라오의 저주 황금·흑요석 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-scr",
+      "name": "봉인 파피루스 보관 황금 석조함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "봉인 파피루스 보관 황금 석조함 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved limestone reliquary coffer cradling ancient gold-capped papyrus scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "봉인 파피루스 보관 황금 석조함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-pil",
+      "name": "자칼·매 부조 지하 묘실 사각기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "자칼·매 부조 지하 묘실 사각기둥 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Square carved sandstone burial-chamber pillar bearing deep blue-and-gold reliefs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "자칼·매 부조 지하 묘실 사각기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-grt",
+      "name": "모래 쏟아지는 지하실 석조 격자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 쏟아지는 지하실 석조 격자 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Ancient carved stone floor grate partially filled with trickling golden sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 쏟아지는 지하실 석조 격자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-chm-urn",
+      "name": "거미줄 낀 고대 토기 항아리 무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거미줄 낀 고대 토기 항아리 무리 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Cluster of dusty pointed-base antique clay tomb jars tied with dry linen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "거미줄 낀 고대 토기 항아리 무리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-chm-eye",
+      "name": "벽면 빛나는 호루스의 눈 석판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽면 빛나는 호루스의 눈 석판 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Carved sandstone wall medallion inlaid with luminous turquoise Eye of Horus.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "벽면 빛나는 호루스의 눈 석판"
+      ],
+      "block": []
+    },
+    {
+      "id": "de-w03-ore-lap",
+      "name": "짙은 푸른 청금석 원석 광맥 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "짙은 푸른 청금석 원석 광맥 바위 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sun-baked desert rock outcrop veined with brilliant deep-blue lapis lazuli and gold pyrite.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "짙은 푸른 청금석 원석 광맥 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-trq",
+      "name": "하늘빛 터키석 보석 광맥 노두",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘빛 터키석 보석 광맥 노두 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Cracked terracotta desert boulder studded with vivid turquoise crystal pockets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "하늘빛 터키석 보석 광맥 노두"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-gld",
+      "name": "사막 황금 사금·원석 광맥 암석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 황금 사금·원석 광맥 암석 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Weathered sandstone seam sparkling brightly with rich raw golden ore veins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사막 황금 사금·원석 광맥 암석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-sld",
+      "name": "거대 사암 석재 운반 목제 썰매",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 사암 석재 운반 목제 썰매 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Heavy Egyptian wooden stone-hauling sledge strapped with a massive quarried sandstone block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "거대 사암 석재 운반 목제 썰매"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-blk",
+      "name": "채석장 정교히 깎인 사암 블록더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "채석장 정교히 깎인 사암 블록더미 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Staggered stack of freshly dressed golden sandstone blocks with bronze chisels nearby.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "채석장 정교히 깎인 사암 블록더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-crn",
+      "name": "채석장 목제 밧줄 인양 기중기",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "채석장 목제 밧줄 인양 기중기 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Braced cedar quarry hoist with wooden spoked drum lifting a slung stone block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "채석장 목제 밧줄 인양 기중기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-cry",
+      "name": "사막 동굴 황금 호박 수정 군락",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 동굴 황금 호박 수정 군락 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sharp cluster of glowing sunlit amber-gold desert crystals erupting from red rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사막 동굴 황금 호박 수정 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-pck",
+      "name": "청동 곡괭이·끌·망치 채석 공구대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청동 곡괭이·끌·망치 채석 공구대 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Timber quarry rack holding bronze pickaxes, wooden mallets, and coiled hemp ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "청동 곡괭이·끌·망치 채석 공구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-slt",
+      "name": "소금 사막 백색 암염 결정 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "소금 사막 백색 암염 결정 기둥 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Crystalline pale-white salt-flat crust spire sparkling in bright sunlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "소금 사막 백색 암염 결정 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-ore-crt",
+      "name": "청금석·금광석 가득한 목제 광차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "청금석·금광석 가득한 목제 광차 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sturdy wooden desert mine cart loaded high with blue lapis and glinting gold ore.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "청금석·금광석 가득한 목제 광차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-rib",
+      "name": "사막 거대 모래용 갈비뼈 아치",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 거대 모래용 갈비뼈 아치 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Enormous sun-bleached colossal desert beast ribcage arching dramatically above dunes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사막 거대 모래용 갈비뼈 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-skl",
+      "name": "모래에 반묻힌 거대 괴수 두개골",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "모래에 반묻힌 거대 괴수 두개골 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Massive weathered horned desert dragon skull resting half-buried in golden sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래에 반묻힌 거대 괴수 두개골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-cml",
+      "name": "사막 길가 탈색된 낙타 백골 유골",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 길가 탈색된 낙타 백골 유골 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sun-bleached caravan beast skull and scattered ribs resting beside dry desert scrub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사막 길가 탈색된 낙타 백골 유골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-hod",
+      "name": "바람에 깎인 적사암 버섯 기암",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "바람에 깎인 적사암 버섯 기암 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Dramatic wind-eroded ochre sandstone desert hoodoo rock balancing broad flat cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "바람에 깎인 적사암 버섯 기암"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-arc",
+      "name": "천연 사암 사막 협곡 바위 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천연 사암 사막 협곡 바위 아치 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Striated warm terracotta natural desert stone bridge arching over ochre gravel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "천연 사암 사막 협곡 바위 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-spi",
+      "name": "뾰족한 사암 사막 바위 첨탑군",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "뾰족한 사암 사막 바위 첨탑군 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Jagged layered red-and-ochre desert sandstone rock spires casting crisp shadows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "뾰족한 사암 사막 바위 첨탑군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-bld",
+      "name": "풍화된 둥근 사막 사암 바위군",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "풍화된 둥근 사막 사암 바위군 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Cluster of sun-warmed layered desert boulders partly drifted over by golden sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "풍화된 둥근 사막 사암 바위군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-shp",
+      "name": "사막에 좌초된 고대 목선 잔해",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "사막에 좌초된 고대 목선 잔해 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sun-bleached splintered ribs and tilted prow of an ancient sand-buried desert vessel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사막에 좌초된 고대 목선 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-crn",
+      "name": "사막 길잡이 사암 돌무더기 탑",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 길잡이 사암 돌무더기 탑 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Stacked flat desert sandstone trail cairn tied with a faded crimson cloth streamer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사막 길잡이 사암 돌무더기 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-bon-den",
+      "name": "협곡 바위 밑 사막 전갈·야수 굴",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "협곡 바위 밑 사막 전갈·야수 굴 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Shadowed ochre sandstone rock overhang cave littered with scattered small bones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "협곡 바위 밑 사막 전갈·야수 굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "de-w03-dec-rip",
+      "name": "바람결 새겨진 황금 모래 물결",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바람결 새겨진 황금 모래 물결 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Flat wind-sculpted golden desert sand ripples with soft warm shadows.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "바람결 새겨진 황금 모래 물결"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-fpt",
+      "name": "모래 위 이어진 낙타·사람 발자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 위 이어진 낙타·사람 발자국 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Recessed caravan boot and padded camel footprints trailing across ochre sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 위 이어진 낙타·사람 발자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-gly",
+      "name": "모래 속 드러난 상형문자 바닥판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 속 드러난 상형문자 바닥판 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Partially uncovered weathered sandstone temple floor slab incised with ancient glyphs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 속 드러난 상형문자 바닥판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-crk",
+      "name": "바싹 마른 황토 거북등 갈라짐",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바싹 마른 황토 거북등 갈라짐 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Sun-baked polygonal cracked dry desert clay lakebed surface.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "바싹 마른 황토 거북등 갈라짐"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-bon",
+      "name": "모래 위 흩어진 작은 백골 조각",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 위 흩어진 작은 백골 조각 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Flat scatter of sun-bleached animal vertebrae and rib fragments in sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 위 흩어진 작은 백골 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-pot",
+      "name": "깨진 고대 채색 토기 파편 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 고대 채색 토기 파편 산포 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Flat scatter of broken terracotta and turquoise glazed pottery sherds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "깨진 고대 채색 토기 파편 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-sun",
+      "name": "바닥 새겨진 태양신 원형 마법진",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "바닥 새겨진 태양신 원형 마법진 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Flat glowing golden-and-turquoise solar hieroglyphic ritual circle on sandstone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "바닥 새겨진 태양신 원형 마법진"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-pbl",
+      "name": "사막 자갈·붉은 돌멩이 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 자갈·붉은 돌멩이 산포 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Natural flat scatter of ochre desert gravel and wind-polished red pebbles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "사막 자갈·붉은 돌멩이 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-scr",
+      "name": "모래 위 떨어진 고대 파피루스 조각",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모래 위 떨어진 고대 파피루스 조각 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Weathered curled papyrus scroll fragment half-dusted with golden sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "모래 위 떨어진 고대 파피루스 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "de-w03-dec-oas",
+      "name": "오아시스 가장자리 젖은 모래 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오아시스 가장자리 젖은 모래 웅덩이 (사막·동양 · 고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적) — Shallow shimmering blue desert spring puddle edged with damp darker sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "desert_east",
+        "사막·동양",
+        "de03_sun_pyramid_ancient_ruins",
+        "고대",
+        "태양",
+        "피라미드",
+        "스핑크스",
+        "상형문자",
+        "오벨리스크",
+        "사막",
+        "유적",
+        "오아시스 가장자리 젖은 모래 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

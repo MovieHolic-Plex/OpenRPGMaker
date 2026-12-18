@@ -1,3 +1,5 @@
+import { LOCALE_CHANGED_EVENT } from "@/i18n";
+import { RUNTIME_LOCALE_CHANGED_EVENT } from "@/player/runtimeUiStrings";
 import { syncSessionWithDeviceRecords } from "@/player/deviceRecords";
 import { cancelSceneMovieOverlays } from "@/player/playSceneMovies";
 import { safeLocalStorage } from "@/player/saveSlots";
@@ -18,12 +20,14 @@ import { SunlightLayer } from "@/player/sunlightLayer";
 import { reliefRowDepth } from "@/player/playSceneRelief";
 import type Phaser from "phaser";
 import { clearAllSceneEmotes, syncSceneEmotes } from "@/player/playSceneEmotes";
+import { syncTallGrassFootOverlay } from "@/player/playSceneMonsterPolish";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import {
   loadBundledAssets,
   recoverFailedBundledChipsets,
   registerBundledFrames,
 } from "@/assets/bundled";
+import { isFieldCommandEnabled } from "@/project/fieldCommandCombat";
 import type { BattleResult } from "@/battle/runtime";
 import { store } from "@/project/store";
 import { resolvePlayerBody } from "@/project/playerFootprint";
@@ -76,7 +80,7 @@ import { prefetchBattleAssetsForMap } from "@/player/battleAssetPrefetch";
 import { recordDungeonEntrance } from "@/project/encounterGuard";
 import { createWorldAtlasController } from './worldAtlasOverlay';
 import { visitAtlasMap } from '@/project/worldAtlas';
-import { characterSpriteY, footprintSpriteX, MAP_LOWER_LAYER_DEPTH, MAP_UPPER_LAYER_DEPTH, placeCharacterSprite } from "@/player/characterDepth";
+import { characterSpriteY, footprintSpriteX, MAP_GROUND_DECAL_LAYER_DEPTH, MAP_GROUND_PATCH_LAYER_DEPTH, MAP_GROUND_TINT_LAYER_DEPTH, MAP_LOWER_LAYER_DEPTH, MAP_UPPER_LAYER_DEPTH, placeCharacterSprite } from "@/player/characterDepth";
 import { runEvent as runSceneEvent } from "@/player/playSceneInterpreter";
 import { installReliefSpriteLift, spriteReliefLiftPx } from "@/player/playSceneRelief";
 import {
@@ -163,6 +167,9 @@ export type FailedPlayAsset = {
 export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
   private sunlightLayer: SunlightLayer | null = null;
   declare tileLayer: Phaser.GameObjects.Container;
+  declare groundPatchLayer: Phaser.GameObjects.Container;
+  declare groundTintLayer: Phaser.GameObjects.Container;
+  declare groundDecalLayer: Phaser.GameObjects.Container;
   declare upperTileLayer: Phaser.GameObjects.Container;
   declare player: Phaser.GameObjects.Sprite;
   declare playerSprite: PlayerSpriteResource;
@@ -332,6 +339,12 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.cameras.main.setBackgroundColor("#000");
     this.tileLayer = this.add.container(0, 0);
     this.tileLayer.setDepth(MAP_LOWER_LAYER_DEPTH);
+    this.groundPatchLayer = this.add.container(0, 0);
+    this.groundPatchLayer.setDepth(MAP_GROUND_PATCH_LAYER_DEPTH);
+    this.groundTintLayer = this.add.container(0, 0);
+    this.groundTintLayer.setDepth(MAP_GROUND_TINT_LAYER_DEPTH);
+    this.groundDecalLayer = this.add.container(0, 0);
+    this.groundDecalLayer.setDepth(MAP_GROUND_DECAL_LAYER_DEPTH);
     this.upperTileLayer = this.add.container(0, 0);
     this.upperTileLayer.setDepth(MAP_UPPER_LAYER_DEPTH);
     this.input_ = new Input(this);
@@ -461,6 +474,19 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const releaseCulling = (): void => releaseRuntimeTileWindow(this);
     this.events.once("shutdown", releaseCulling);
     this.events.once("destroy", releaseCulling);
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const onLocaleChanged = (): void => {
+        if (this.map) this.renderTiles();
+      };
+      window.addEventListener(LOCALE_CHANGED_EVENT, onLocaleChanged);
+      window.addEventListener(RUNTIME_LOCALE_CHANGED_EVENT, onLocaleChanged);
+      const detachLocale = (): void => {
+        window.removeEventListener(LOCALE_CHANGED_EVENT, onLocaleChanged);
+        window.removeEventListener(RUNTIME_LOCALE_CHANGED_EVENT, onLocaleChanged);
+      };
+      this.events.once("shutdown", detachLocale);
+      this.events.once("destroy", detachLocale);
+    }
     initScenePlugins(this, Boolean(this.game.registry.get("initialSession")));
     // player.ts 로딩 오버레이가 create 완료를 기다릴 수 있게 신호.
     reportStage("ready");
@@ -536,8 +562,9 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     // 맵 크기만큼 부풀고, 마커 클릭이 무대를 스크롤시켜 재생 화면이 검게 된다(runtimeDom 주석).
     this.runtimeDom.syncCameraOffset(this.cameras.main.scrollX, this.cameras.main.scrollY);
     syncSceneEmotes(this);
-    // ★ 기물 뒤에 몸이 가려지면 반투명 실루엣(playerOcclusionGhost.ts).
-    syncPlayerOcclusionGhost(this);
+    syncTallGrassFootOverlay(this);
+    // ★ 기물 뒤에 몸이 가려지면 반투명 실루엣(playerOcclusionGhost.ts) — 게임 정책 + 점진적 페이드.
+    syncPlayerOcclusionGhost(this, scaledDeltaMs);
     if (this.zoneFeedback) syncPlaySceneZoneFeedback(this, this.zoneFeedback, scaledDeltaMs);
     this.syncHandSlotChip();
     if (this.minimap) {
@@ -732,10 +759,23 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.events.once("destroy", abort);
     const session = this.session;
     const startedAt = performance.now();
-    return import("@/player/playSceneBattle").then(({ playBattle }) => {
-      if (controller.signal.aborted || this.session !== session || isCurrent?.() === false) return null;
-      return playBattle(this, step, startedAt, isCurrent);
-    }).then((result) => {
+    const currentProject = store.getCurrent();
+    const useFieldCommand =
+      isFieldCommandEnabled(currentProject, this.map)
+      && currentProject.system.battleParty !== "monsters"
+      && currentProject.system.monsterBattleParty !== true;
+    const isBattleCurrent = (): boolean =>
+      !controller.signal.aborted && this.session === session && isCurrent?.() !== false;
+    const runner = useFieldCommand
+      ? import("@/player/playSceneFieldCommand").then(({ playFieldCommandBattle }) => {
+          if (!isBattleCurrent()) return null;
+          return playFieldCommandBattle(this, step, isBattleCurrent);
+        })
+      : import("@/player/playSceneBattle").then(({ playBattle }) => {
+          if (!isBattleCurrent()) return null;
+          return playBattle(this, step, startedAt, isBattleCurrent);
+        });
+    return runner.then((result) => {
       // 도망쳤다 — 곁에 있던 다른 추격자가 곧바로 새 전투를 열지 못하게 도주 유예를 건다(@/player/chaseSpawnGrace).
       // 접촉 전투·풀숲 조우·필드 스폰 전투가 모두 이 길로 끝난다.
       if (result === "escape" && this.session === session) startEscapeGrace(session, { mapId: this.map.id, x: this.tileX, y: this.tileY });

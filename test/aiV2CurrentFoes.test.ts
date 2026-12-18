@@ -96,7 +96,7 @@ describe("v2 가 세우는 적은 현행 그림이 있는 종", () => {
     const project = createBlankProject() as Project;
     expect(currentFoe(project, "enemy_boar_tusk")).toEqual({ enemyId: "enemy_boar_tusk" });
     expect(currentFoe(project, "enemy_lizardman_spear")).toEqual({ enemyId: "enemy_snake_viper", wanted: "lizardman-spear" });
-    expect(currentFoe(project, "enemy_demon_lord")).toEqual({ enemyId: "enemy_wraith_dark", wanted: "demon-lord" });
+    expect(currentFoe(project, "enemy_demon_lord")).toEqual({ enemyId: "enemy_archdemon", wanted: "demon-lord" });
     expect(currentFoe(project, "enemy_mimic_chest")).toEqual({ enemyId: "enemy_golem_iron", wanted: "mimic-chest" });
     expect(currentFoe(project, "enemy_none")).toBeUndefined();
     // 새 프로젝트는 옛 그림 적의 그림을 대역 그림으로 싣지만(2026-11-24 qa1124), 바란 그림은 여전히 그 적의 원래 그림이다.
@@ -129,39 +129,48 @@ describe("v2 가 세우는 적은 현행 그림이 있는 종", () => {
 
   // 2026-11-12 까지는 뱀·딱정벌레 둘만 섰다 — 센 기술을 다른 생물의 약한 기술로 바꾸던 맞춤 때문에 멧돼지·사마귀의 사본이 뱀과 같은 기술을 들었다.
   // 지금은 제 기술을 약하게 한 사본을 들어(멧돼지 «돌진», 사마귀 «교차 낫베기») 넷이 다 선다.
-  it("선사 시대 늪: 뱀·멧돼지·딱정벌레·사마귀가 제 기술로 서고, 리자드맨·검치호·공룡은 그릴 목록에 남는다", () => {
+  it("선사 시대 늪: 동굴 도롱뇽·독사가 제 기술로 서고, 공룡은 그릴 목록에 남는다", () => {
     const { project, mapId } = world("prehistoric", "prehistoric", "swamp", "늪지");
     const field = themeFieldTroops(project, mapId);
-    expect(field.troopIds.map((id) => leadArt(project, id)?.replace("generated-enemy-", ""))).toEqual(["snake-viper", "boar-tusk", "beetle-horn", "mantis-blade"]);
-    expect(field.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["dinosaurs (raptor, triceratops)", "lizardman-spear", "tiger-saber"]);
+    expect(field.troopIds.map((id) => leadArt(project, id)?.replace("generated-enemy-", ""))).toEqual(["well-olm", "snake-viper"]);
+    expect(field.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["dinosaurs (raptor, triceratops)"]);
     // 이름이 맞는 종이 있으면 그 종(불의 정령), 없으면 돌려 고른다 — 어느 쪽이든 현행 그림.
     const fire = themeBossTroop(project, mapId, "불의 정령", true, 0);
     expect(leadArt(project, fire.troopId)).toBe("generated-enemy-spirit-fire");
     expect(fire.gaps).toEqual([]);
-    // 새끼 용이 그려진 뒤(2026-11-12): 우두머리 후보가 새끼 용·다이어 울프·불의 정령 셋이 되고 그릴 목록에서 빠진다.
+    // 트리케라톱스·바실리스크가 추가된 뒤 우두머리 후보 순번 2는 새끼 용이 된다.
     const beast = themeBossTroop(project, mapId, "늪 괴수", false, 2);
-    expect(leadArt(project, beast.troopId)).toBe("generated-enemy-spirit-fire");
+    expect(leadArt(project, beast.troopId)).toBe("generated-enemy-dragon-whelp");
     // 종 이름으로 불리지 않은 우두머리는 제 이름도 그릴 목록에 남는다(2026-11-13 r3b-fun: «그림자 종지기» 가 대역으로 섰는데 그 이름의 줄이 없었다).
-    expect(beast.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["dinosaurs (raptor, triceratops)", "늪 괴수", "behemoth-horn", "tiger-saber"]);
+    expect(beast.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["dinosaurs (raptor, triceratops)", "늪 괴수"]);
     const whelp = themeBossTroop(project, mapId, "새끼 용", true, 0);
     expect(leadArt(project, whelp.troopId)).toBe("generated-enemy-dragon-whelp");
     expect(whelp.gaps).toEqual([]);
   });
 
-  it("테마 표에 없는 세계(버들항)의 싸우는 단계 — 낱말이 가리키는 종의 그림이 어느 묶음에든 있으면 그 종, 대역은 쓰인 종을 피해 돌지 않는다", () => {
+  it("테마 표에 없는 세계(버들항)의 싸우는 단계 — 명시 적 ID·정확한 DB 이름으로 매칭하고, 대역은 쓰인 종을 피해 고른다", () => {
     const project = createBlankProject() as Project;
-    // 새 프로젝트는 옛 묶음 그림을 싣지 않는다(오너 2026-11-24 «최신 몬스터들 반영», 2026-11-16 «에셋을 자유롭게» 를 대신한다):
-    // 낱말이 짚은 마왕은 대역 현행 그림으로 서고 마왕 그림은 그릴 목록에 남는다.
-    const lord = themeBossTroop(project, project.startMapId, "동굴 속 마왕", true, 0);
-    expect(leadArt(project, lord.troopId)).toBe("generated-enemy-wraith-dark");
+    // 정확한 DB 이름(마왕) · 명시 ID(enemy_demon_lord)는 대역 현행 그림으로 서고 마왕 그림은 그릴 목록에 남는다.
+    const lord = themeBossTroop(project, project.startMapId, "마왕", true, 0);
+    expect(leadArt(project, lord.troopId)).toBe("generated-enemy-archdemon");
     expect(lord.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["demon-lord"]);
-    // r7-harbour R4 · P6: 대역(창백한 유령)이 이미 길 적이어도 «해골 병사» 는 다이어 울프로 돌지 않는다 — 해골 그림은 그릴 목록.
-    const soldier = themeBossTroop(project, project.startMapId, "해골 병사", false, 0, new Set(["enemy_ghost_pale"]));
+    const lordById = themeBossTroop(project, project.startMapId, "enemy_demon_lord", true, 0);
+    expect(leadArt(project, lordById.troopId)).toBe("generated-enemy-archdemon");
+    expect(lordById.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["demon-lord"]);
+    // 자연어 구문("동굴 속 마왕")은 키워드 정규식으로 추측하지 않고 기본 우두머리 + 제 이름 그릴 목록으로 둔다.
+    const proseLord = themeBossTroop(project, project.startMapId, "동굴 속 마왕", true, 0);
+    expect(proseLord.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["동굴 속 마왕"]);
+    // 대역(창백한 유령)이 이미 쓰였으면 «해골»(enemy_skeleton_bone)은 쓰인 종을 피해 어둠 망령으로 서고 해골 그림은 그릴 목록.
+    const soldier = themeBossTroop(project, project.startMapId, "해골", false, 0, new Set(["enemy_ghost_pale"]));
     expect(leadArt(project, soldier.troopId)).toBe("generated-enemy-wraith-dark");
     expect(soldier.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["skeleton-bone"]);
-    const wolf = themeBossTroop(project, project.startMapId, "늑대 우두머리", false, 1);
+    // 정확한 DB 이름(회색 늑대) · 명시 ID(enemy_wolf_grey)는 현행 그림 그대로 서며 그릴 목록이 비어 있다.
+    const wolf = themeBossTroop(project, project.startMapId, "회색 늑대", false, 1);
     expect(leadArt(project, wolf.troopId)).toBe("generated-enemy-wolf-grey");
     expect(wolf.gaps).toEqual([]);
+    const wolfById = themeBossTroop(project, project.startMapId, "enemy_wolf_grey", false, 1);
+    expect(leadArt(project, wolfById.troopId)).toBe("generated-enemy-wolf-grey");
+    expect(wolfById.gaps).toEqual([]);
   });
 });
 

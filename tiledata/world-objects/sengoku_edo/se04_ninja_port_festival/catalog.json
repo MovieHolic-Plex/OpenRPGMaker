@@ -1,0 +1,353 @@
+{
+  "code": "SE04",
+  "slug": "se04_ninja_port_festival",
+  "nameKo": "전국·에도 닌자·남만항·마쓰리",
+  "count": 40,
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "batches": {
+    "se04_b01": {
+      "title": "이가·고가 닌자 비밀 은신처·암기·기관 장치 (10)",
+      "items": [
+        {
+          "id": "se-w04-nin-door",
+          "nameKo": "회전하는 비밀 벽체(돈덴가에시) 목재 패널",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Subtly pivoted dark-cedar ninja hidden revolving wall panel with concealed finger groove."
+        },
+        {
+          "id": "se-w04-nin-rack",
+          "nameKo": "수리검·쿠나이·연막탄·마름쇠 암기 벽면 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Shadowy wooden shinobi armory board displaying throwing stars, kunai knives, and caltrops."
+        },
+        {
+          "id": "se-w04-nin-gear",
+          "nameKo": "갈고리 밧줄(카기나와)·수상 보행구 장비함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open dark-lacquered shinobi gear chest with iron grappling hook, coil rope, and dark cowl."
+        },
+        {
+          "id": "se-w04-nin-herb",
+          "nameKo": "독초·연막 화약 조제 은신처 약연·약병 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dim wooden alchemy bench lined with bamboo smoke-bomb tubes, mortar, and sealed vials."
+        },
+        {
+          "id": "se-w04-nin-map",
+          "nameKo": "성곽 침투 설계도·암호문 놓인 비밀 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low dark desk spread with a detailed castle-keep floorplan, brush, and cipher scroll."
+        },
+        {
+          "id": "se-w04-nin-targ",
+          "nameKo": "수리검 꽂힌 짚단·나무 표적판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scarred timber throwing target pierced cleanly by gleaming steel shuriken and kunai."
+        },
+        {
+          "id": "se-w04-nin-hook",
+          "nameKo": "천장 다락방 올라가는 접이식 줄사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact wooden-rung rope ladder anchored beside a dark ceiling trapdoor hatch."
+        },
+        {
+          "id": "se-w04-nin-lamp",
+          "nameKo": "빛 차단 덮개 달린 닌자용 강도 등불(간도)",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Directional hooded tin-and-wood ninja dark-lantern casting a focused narrow golden beam."
+        },
+        {
+          "id": "se-w04-nin-suit",
+          "nameKo": "검은 닌자 복장·복면 걸린 은신처 옷걸이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Simple dark timber stand draped with navy-black shinobi garb and mesh armguards."
+        },
+        {
+          "id": "se-w04-nin-trap",
+          "nameKo": "바닥 비밀 함정문·휘파람 마루(우구이스바리)(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark wood floorboards featuring a recessed concealed ninja floor hatch seam.",
+          "decal": true
+        }
+      ]
+    },
+    "se04_b02": {
+      "title": "남만 무역항·데지마 부두·서양 진귀품·대포 (10)",
+      "items": [
+        {
+          "id": "se-w04-prt-ship",
+          "nameKo": "붉은 돛·목재 갑판 주인선(무역선) 선미 구간",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate Edo red-seal trade ship hull section with carved timber rail and furled crimson sail."
+        },
+        {
+          "id": "se-w04-prt-can",
+          "nameKo": "해안 포대 청동 남만 대포·포탄 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy wheeled bronze coastal defense cannon flanked by stacked dark-iron cannonballs."
+        },
+        {
+          "id": "se-w04-prt-crgo",
+          "nameKo": "네덜란드 유리병·비단·향신료 남만 무역 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stamped foreign wooden trade crates beside blown glass wine bottles and velvet bolts."
+        },
+        {
+          "id": "se-w04-prt-desk",
+          "nameKo": "남만 무역관 지구의·망원경·항해도 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Scholarly rangaku desk holding a brass telescope, painted globe, and nautical chart."
+        },
+        {
+          "id": "se-w04-prt-case",
+          "nameKo": "기계식 시계·유리 잔 전시 남만 진귀품 장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass-fronted cedar display cabinet showcasing brass clocks, lenses, and foreign curios."
+        },
+        {
+          "id": "se-w04-prt-anc",
+          "nameKo": "부두 쇠사슬 감긴 대형 철제 닻·계선주",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy forged-iron ship anchor resting against a salt-worn wooden dock bollard."
+        },
+        {
+          "id": "se-w04-prt-bar",
+          "nameKo": "향신료·포도주 담은 유럽식 오크 술통 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of iron-hooped oak foreign trade barrels branded with merchant shipping marks."
+        },
+        {
+          "id": "se-w04-prt-lnt",
+          "nameKo": "항구 방파제 대형 석조 등대(도묘다이)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered coastal granite Edo lighthouse pillar glowing bright amber above a tiled cap."
+        },
+        {
+          "id": "se-w04-prt-sign",
+          "nameKo": "데지마 항만 출입 통제 다국어 목판 표지",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Roofed wooden harbor noticeboard posted with official port inspection rules."
+        },
+        {
+          "id": "se-w04-prt-deck",
+          "nameKo": "항구 젖은 방파제 화강암 블록·밧줄(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable damp coastal stone quay slabs with coiled weathered ship rope.",
+          "decal": true
+        }
+      ]
+    },
+    "se04_b03": {
+      "title": "에도 여름 마쓰리·미코시 가마·금붕어 뜨기·제등 (10)",
+      "items": [
+        {
+          "id": "se-w04-fst-miko",
+          "nameKo": "황금 봉황 장식 화려한 축제 미코시(신가마)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate black-and-gold lacquered portable festival shrine topped with a gleaming golden phoenix."
+        },
+        {
+          "id": "se-w04-fst-fish",
+          "nameKo": "물 담긴 나무 수조 금붕어 뜨기(킹교스쿠이) 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive striped-awning street stall with shallow tank gleaming with tiny bright-orange goldfish."
+        },
+        {
+          "id": "se-w04-fst-tako",
+          "nameKo": "철판 타코야키·야키소바 축제 야타이 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warmly lit festival food booth with sizzling cast-iron griddle and red hanging lanterns."
+        },
+        {
+          "id": "se-w04-fst-yag",
+          "nameKo": "본오도리 축제 중앙 야구라 북탑(소형)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Red-and-white cloth-wrapped timber festival dance tower crowned with a taiko drum and lanterns."
+        },
+        {
+          "id": "se-w04-fst-lnt",
+          "nameKo": "축제 거리 가로지르는 붉은 제등 아치 줄",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Twin bamboo festival poles strung high with glowing crimson-and-white paper lanterns."
+        },
+        {
+          "id": "se-w04-fst-ring",
+          "nameKo": "인형·과자 노리는 축제 고리 던지기 게임 노점",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lively timber carnival booth arranged with prize toys, masks, and braided throwing rings."
+        },
+        {
+          "id": "se-w04-fst-ice",
+          "nameKo": "얼음 빙수(카키고리)·시럽 병 여름 노점",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cool blue-bannered summer festival stall with ice block shaver and red-green syrup flasks."
+        },
+        {
+          "id": "se-w04-fst-fire",
+          "nameKo": "불꽃놀이 통·화약 대나무 발사관 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bundled timber festival fireworks launch tubes resting beside paper-wrapped star shells."
+        },
+        {
+          "id": "se-w04-fst-flag",
+          "nameKo": "'제(祭)' 붉은 축제 깃발·북 장식 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive crimson festival banner post accented with red-and-white twisted cloth cords."
+        },
+        {
+          "id": "se-w04-fst-conf",
+          "nameKo": "축제 광장 흩어진 색종이·제등 빛 반사(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable festive stone plaza scattered with colorful paper confetti and warm lantern glow.",
+          "decal": true
+        }
+      ]
+    },
+    "se04_b04": {
+      "title": "사무라이 저택 정원·고급 소품·계절 장식 (10)",
+      "items": [
+        {
+          "id": "se-w04-man-koi",
+          "nameKo": "잉어 깃발(고이노보리) 펄럭이는 단오 장대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall bamboo pole flying vibrant crimson, indigo, and gold cloth carp streamers."
+        },
+        {
+          "id": "se-w04-man-kado",
+          "nameKo": "새해 현관 대나무·소나무 장식 카도마쓰 한 쌍",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive New Year pair of cut-bamboo and pine-bough kadomatsu entrance arrangements."
+        },
+        {
+          "id": "se-w04-man-tana",
+          "nameKo": "오색 소원 종이 매단 칠석 대나무(다나바타)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Graceful potted bamboo branch fluttering with colorful paper tanzaku wish strips."
+        },
+        {
+          "id": "se-w04-man-moon",
+          "nameKo": "달맞이 억새·경단 올린 툇마루 쓰키미 상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low wooden veranda stand holding a pyramid of white moon-viewing dumplings and pampas grass."
+        },
+        {
+          "id": "se-w04-man-bell",
+          "nameKo": "저택 현관 청동 징·나무 방문 알림대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished bronze visitor gong suspended in a lacquered samurai entryway frame."
+        },
+        {
+          "id": "se-w04-man-umbr",
+          "nameKo": "손님용 기름종이 우산 꽂힌 도자기 우산통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall blue-and-white porcelain hall jar holding folded red and indigo paper umbrellas."
+        },
+        {
+          "id": "se-w04-man-scr",
+          "nameKo": "금박 가문 문장 입구 대형 츠이타테(단폭 병풍)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Single-panel dark-lacquered entryway standing screen painted with golden autumn maple."
+        },
+        {
+          "id": "se-w04-man-chst",
+          "nameKo": "혼수품 보관 금장식 흑칠 나가모치(긴 궤짝)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long glossy black-lacquered dowry chest fitted with ornate brass cloud clasps."
+        },
+        {
+          "id": "se-w04-man-lamp",
+          "nameKo": "저택 마당 지붕 달린 목재 대형 정원등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crafted cypress courtyard pedestal lantern with curved tiled cap and warm glow."
+        },
+        {
+          "id": "se-w04-man-tile",
+          "nameKo": "저택 정원 검은 자갈·화강암 경계석(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable raked dark-slate courtyard gravel bordered cleanly by pale granite edging.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

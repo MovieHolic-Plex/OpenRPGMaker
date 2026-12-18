@@ -47,14 +47,16 @@ export function validateClusterRulesForMaps(project: Project, mapIds: readonly s
   return withTileIndexScope(() => validateClusterRulesForMapsScoped(project, mapIds));
 }
 
-function validateClusterRulesForMapsScoped(project: Project, mapIds: readonly string[]): ClusterRuleViolation[] {
-  const wanted = new Set(mapIds);
-  const maps = Object.values(project.maps).filter((map) => wanted.has(map.id));
-  const violations = violationsOnMaps(project, maps);
-  const allMaps = Object.values(project.maps);
-  for (const tileset of Object.values(project.tilesets)) {
-    const mapsForTileset = allMaps.filter((map) => map.tilesetId === tileset.id);
-    if (mapsForTileset.length === 0) continue;
+function validateGlobalCountRules(project: Project, candidateMaps: readonly GameMap[], violations: ClusterRuleViolation[]): void {
+  const byTileset = new Map<string, GameMap[]>();
+  for (const map of candidateMaps) {
+    const list = byTileset.get(map.tilesetId);
+    if (list) list.push(map);
+    else byTileset.set(map.tilesetId, [map]);
+  }
+  for (const [tilesetId, mapsForTileset] of byTileset) {
+    const tileset = project.tilesets[tilesetId];
+    if (!tileset) continue;
     for (const group of tileset.tileGroups ?? []) {
       for (const rule of group.rules ?? []) {
         if (rule.kind !== "count" || rule.params.perMap !== false) continue;
@@ -63,6 +65,13 @@ function validateClusterRulesForMapsScoped(project: Project, mapIds: readonly st
       }
     }
   }
+}
+
+function validateClusterRulesForMapsScoped(project: Project, mapIds: readonly string[]): ClusterRuleViolation[] {
+  const wanted = new Set(mapIds);
+  const maps = Object.values(project.maps).filter((map) => wanted.has(map.id));
+  const violations = violationsOnMaps(project, maps);
+  validateGlobalCountRules(project, Object.values(project.maps), violations);
   return violations;
 }
 
@@ -73,17 +82,7 @@ export function validateClusterRules(project: Project, mapId?: string): ClusterR
 function validateClusterRulesScoped(project: Project, mapId?: string): ClusterRuleViolation[] {
   const maps = selectedMaps(project, mapId);
   const violations = violationsOnMaps(project, maps);
-  for (const tileset of Object.values(project.tilesets)) {
-    const mapsForTileset = maps.filter((map) => map.tilesetId === tileset.id);
-    if (mapsForTileset.length === 0) continue;
-    for (const group of tileset.tileGroups ?? []) {
-      for (const rule of group.rules ?? []) {
-        if (rule.kind !== "count" || rule.params.perMap !== false) continue;
-        const violation = globalCountViolation(mapsForTileset, group, rule);
-        if (violation) violations.push(violation);
-      }
-    }
-  }
+  validateGlobalCountRules(project, maps, violations);
   return violations;
 }
 

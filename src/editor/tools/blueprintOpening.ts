@@ -48,9 +48,23 @@ export function blueprintOpeningReplaceable(project: Project): { replace: boolea
   if (opening?.stage && opening.enabled !== false) return { replace: false, why: "엔진 무대 오프닝(모델이 지은 것)" };
   if (!opening || !opening.scenes.length) return { replace: true, why: "오프닝이 없었다" };
   if (opening.enabled === false) return { replace: true, why: "오프닝이 꺼져 있었다" };
+  // 모델이 make_opening_storybook 으로 지은 넘김형 그림책이거나 compose_3d_opening 으로 지은 3D/2.5D 엔진 오프닝은 덮어쓰지 않는다.
+  if (project.meta?.oprnOpeningBook) return { replace: false, why: "넘김형 그림책 오프닝(모델이 지은 것)" };
+  if (opening.scenes.some((sc) => sc.kind === "animatic" && Boolean(sc.composition?.engine3d))) {
+    return { replace: false, why: "3D/2.5D 공간 시네마 오프닝(모델이 지은 것)" };
+  }
   const { ids, textOnly, ours } = openingVisuals(project);
   if (ours) return { replace: true, why: "전에 깐 기본 오프닝을 새 맵으로 다시" };
   if (textOnly || !ids.length) return { replace: false, why: "글 장면 오프닝(모델이 쓴 것)" };
+  const hasCharacterSheetMistake = ids.some((id) => characterSheetKind(project, id) !== undefined);
+  const hasAuthored2dMotionCraft = !hasCharacterSheetMistake && opening.scenes.some((sc) => {
+    if (String(sc.id ?? "").startsWith(BLUEPRINT_OPENING_SHOT_PREFIX) || sc.kind !== "animatic") return false;
+    const comp = sc.composition;
+    if (comp.paper || comp.ground || comp.scanlines) return true;
+    return comp.layers.some((l) =>
+      l.kind === "path" || l.kind === "shape" || Boolean(l.clip) || Boolean(l.particles) || Boolean(l.shaft) || Boolean(l.glow));
+  });
+  if (hasAuthored2dMotionCraft) return { replace: false, why: "2D 모션그래픽 오프닝(모델이 지은 것)" };
   const blueprint = project.gameBlueprint;
   const strong = blueprint ? pickTitleArtForStory(blueprintPremiseText(project, blueprint), blueprintStoryText(project, blueprint))?.id : undefined;
   const bad = ids.every((id) => !openingMapViewMapId(id) && (characterSheetKind(project, id) !== undefined || (!!findOpeningStillMood(id) && id !== strong)));

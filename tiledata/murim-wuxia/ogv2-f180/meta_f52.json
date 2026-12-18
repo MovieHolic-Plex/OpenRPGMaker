@@ -1,0 +1,121 @@
+[
+  {
+    "id": "mu-f18-in-wall-sect-vermilion",
+    "name": "정파 본당 주칠 기둥·화선지 대나무 그림자 원형 월창 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "interior",
+      "wall",
+      "sect-hall",
+      "vermilion",
+      "juchil",
+      "moon-window",
+      "xuan-paper",
+      "bamboo",
+      "seamless"
+    ],
+    "description": "3/4 상단 자단목·금박 공포 대들보와 황금 두공 처마띠 아래 윤기 나는 원통형 주칠 기둥, 은은한 대나무 줄기·댓잎 그림자가 비치는 화선지 원형 정자살 월창과 좌우 자단 창살 벽면, 금박 연화문 하단 화판·청화강암 기단을 갖춘 좌우 심리스 명문 정파 실내 벽체"
+  },
+  {
+    "id": "mu-f18-in-wall-huizhou-study",
+    "name": "강남 문인·장문인 서재 백회벽·수묵 산수학도 액자·청동 벽등 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "interior",
+      "wall",
+      "study",
+      "huizhou",
+      "whitewash",
+      "sumi-e",
+      "landscape",
+      "lantern",
+      "seamless"
+    ],
+    "description": "비취·황동 나비장부촉을 박은 3/4 자단목 상단보와 회문 장식띠, 청초한 강남 휘주 백회벽과 사각 자단 벽기둥 위로 기암절벽·노송·운해·비학을 그린 무문자 수묵 산수화 가로 액자와 주홍 유수 달린 청동 육각 궁등 벽등을 배치한 좌우 심리스 서재 실내 벽체"
+  },
+  {
+    "id": "mu-f18-in-patriarch-tiger-throne",
+    "name": "장문인 백호피 자단 태사의·쌍용두 병주 보좌",
+    "type": "furniture",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "interior",
+      "furniture",
+      "throne",
+      "patriarch",
+      "sect-leader",
+      "white-tiger",
+      "dragon",
+      "rosewood"
+    ],
+    "description": "금실 술 달린 진홍 비단 카펫을 깐 2단 강남 청화강암 연단 위로 외향 황금 쌍용두 기둥과 비취·백옥 태극 팔괘 원패를 박은 계단형 자단 등받이가 솟아 있고, 먹빛 줄무늬가 선명한 백호 통모피와 머리·앞발이 웅장하게 드리워진 무림 장문인 태사의 보좌"
+  },
+  {
+    "id": "mu-f18-in-landscape-folding-screen",
+    "name": "화산 운해·노송 비학 6폭 자단 비단 산수화 병풍",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "interior",
+      "furniture",
+      "screen",
+      "folding-screen",
+      "landscape",
+      "mount-hua",
+      "pine",
+      "crane",
+      "rosewood"
+    ],
+    "description": "황동 경첩과 금박 연화 하단 화판을 갖춘 6폭 3/4 지그재그 자단목 병풍 틀 안에 기암 천년 노송과 화산 검봉·은빛 폭포·절벽 정자, 자욱한 운해 위로 날아오르는 세 마리 백학을 무문자 수묵 채색 파노라마로 담아낸 6폭 산수화 병풍"
+  },
+  {
+    "id": "mu-f18-in-eight-immortals-feast-table",
+    "name": "자단 팔선탁·쌍고돈 좌돈·북경오리·청자 주호 강호 연회상",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "interior",
+      "furniture",
+      "table",
+      "banquet",
+      "eight-immortals",
+      "roast-duck",
+      "celadon",
+      "stool",
+      "feast"
+    ],
+    "description": "적금 비단 탁보를 늘어뜨린 정방형 3/4 자단목 팔선탁 좌우에 황동 고정 징과 진홍 비단 방석을 얹은 배흘림 고돈(좌돈) 두 개를 두고, 청화백자 북경오리 통구이·용천 청자 주전자·청증어 찜생선·대나무 만두 찜기·야광배 비취 술잔을 차려낸 강호 연회 식탁"
+  },
+  {
+    "id": "mu-f18-in-guzheng-zither-table",
+    "name": "21현 오동·자단 봉황미 고쟁(거문고)·비취 안족·청동 삼족 향로",
+    "type": "furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "murim-wuxia",
+      "interior",
+      "furniture",
+      "zither",
+      "guzheng",
+      "instrument",
+      "jade",
+      "incense-burner",
+      "rosewood",
+      "music"
+    ],
+    "description": "쌍운문 조각 자단 받침대 위에 나전·금박 측판과 오동나무 공명판을 얹고 기러기 행렬 비취 안족 7개와 봉미 주홍 유수를 드리운 21현 고쟁, 진홍 비단 연주 방석·가조 합 및 은은한 향연이 피어오르는 자단 향탁 위 청동 박산향로 세트"
+  }
+]

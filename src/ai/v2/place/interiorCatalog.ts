@@ -6,20 +6,25 @@
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { isBareTileMap } from "../blankStart";
 import { searchParts } from "@/editor/handInterior/parts";
-import { kitHandObjects } from "@/project/roomKit";
+import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
+import { upgradeIndoorSpecObjects } from "@/project/kitAutoResolve";
+import { withoutRetiredInteriorObjects } from "@/project/retiredObjects";
+import { ensureInteriorTileset } from "@/editor/tools/handInteriorTools";
 import type { Project, TilesetDef } from "@/project/types";
-import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, FARM_VALLEY_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, HUNTER_GATE_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, OCCULT_ZOMBIE_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 import { placeStyleOf, type PlaceStyleId } from "./placeStyles";
 import { layoutCatalog } from "./interiorLayout";
 import { nearIds } from "./unknownWords";
 import { gameColour, paletteFamilies } from "./interiorPalette";
 
-/** 칩셋의 실효 방 사양 — roomKit 역할표(roomSpecOf), 가구 표가 비면 조립 킷 기물(kitHandObjects). 편집기 도구 specFor 와 같은 규칙. */
+/** 칩셋의 실효 방 사양 — roomKit 역할표(roomSpecOf) + 벽붙이·충돌 정규화 + 실내 조립 킷 기물(indoorKitHandObjects). 편집기 도구 specFor 와 같은 규칙. */
 export function effectiveSpec(tileset: TilesetDef | undefined): HandInteriorSpec | undefined {
   const base = roomSpecOf(tileset);
   if (!base) return undefined;
-  const kits = Object.keys(base.objects).length ? {} : kitHandObjects(tileset);
-  return Object.keys(kits).length ? { ...base, objects: { ...base.objects, ...kits } as HandInteriorSpec["objects"] } : base;
+  const normBase = Object.keys(base.objects).length ? normalizeIndoorSpecObjects(tileset, base.objects) : base.objects;
+  const kits = indoorKitHandObjects(tileset, normBase);
+  const merged = upgradeIndoorSpecObjects(tileset, normBase, kits as unknown as Record<string, (typeof normBase)[string]>);
+  return { ...base, objects: merged as HandInteriorSpec["objects"] };
 }
 
 const RULE: Record<string, string> = { floor: "f", wall: "w", hang: "h", flat: "d", door: "door", sidedoor: "sidedoor" };
@@ -34,12 +39,12 @@ const entry = (S: HandInteriorSpec, id: string): string | undefined => {
 function roomKindsFor(S: HandInteriorSpec, text: string): string[] {
   const t = text.toLowerCase();
   return Object.entries(S.rooms?.kinds ?? {}).filter(([k, v]) => {
-    const words = [k.replace(/_/gu, " "), v.ko, ...(v.alias ?? [])].filter((w) => w && w.length >= 2);
+    const words = [k.replaceAll("_", " "), v.ko, ...(v.alias ?? [])].filter((w) => w && w.length >= 2);
     return words.some((w) => t.includes(w.toLowerCase()));
   }).map(([k]) => k);
 }
 
-/** 이 장소에 맞는 기물 — 맞는 방 종류의 예제 표(많이 쓰인 순) → 낱말 검색. 최대 max 개. */
+/** 이 장소에 맞는 기물 — 맞는 방 종류의 예제 표(많이 쓰인 순) + 신규/ogv2 태그 일치 기물 → 낱말 검색. 최대 max 개. */
 function suggestedPieces(S: HandInteriorSpec, text: string, max = 70, key = ""): { kinds: string[]; ids: string[]; sized: string[] } {
   const kinds = roomKindsFor(S, text);
   const used = new Map<string, number>(); const sized = new Set<string>();
@@ -48,13 +53,49 @@ function suggestedPieces(S: HandInteriorSpec, text: string, max = 70, key = ""):
   // 게임 열쇠가 있으면 예제 방 기물의 차례를 그 열쇠로 섞는다 — 많이 쓰인 순 그대로면 같은 방 종류의 요청은 늘 같은 기물이 맨 앞이었고,
   // 모델이 그 앞머리를 그대로 옮겼다(2026-11-16 r7 대성당: 앞 스물셋 가운데 열하나). 실리는 기물의 무리는 같다 — 차례만 다르다.
   const mix = (id: string) => { let h = 0x811c9dc5; for (const c of `suggest|${key}|${id}`) { h ^= c.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; } h ^= h >>> 15; return Math.imul(h, 0x2c1b3c6d) >>> 0; };
-  for (const [id] of [...used].sort((a, b) => (key.trim() ? mix(a[0]) - mix(b[0]) : 0) || b[1] - a[1])) {
+  // 키와 무관한 고정 후보 집합을 먼저 고른 뒤, 게임 열쇠가 있으면 차례만 섞는다(무리는 같고 차례만 달라야 한다).
+  const usedIds: string[] = [];
+  for (const [id] of [...used].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
     const m = /^([a-z-]+) (\d+)x(\d+)$/u.exec(id);
-    if (S.objects[id]) ids.push(id); else if (m && S.tables[m[1]!]) sized.add(id);
+    if (S.objects[id]) usedIds.push(id); else if (m && S.tables[m[1]!]) sized.add(id);
   }
+  // 신규 굽기/ogv2 기물 자동 노출: rooms.examples 에 아직 안 적힌 새 실내 기물(또는 examples 가 비어 있는 칩셋)도
+  // 태그·설명·카테고리가 요청 낱말·방 종류와 맞으면 결정적 점수로 합류시킨다(열쇠와 무관하게 같은 무리 유지).
+  const queryTokens = [
+    ...kinds.flatMap((k) => {
+      const kd = S.rooms?.kinds?.[k];
+      return [k.replaceAll("_", " "), ...(kd?.ko ? [kd.ko] : []), ...(kd?.alias ?? [])];
+    }),
+    ...text.toLowerCase().split(/[\s,./()·\-_]+/u),
+  ].filter((t) => t.length >= 2);
+  const freshIds: string[] = [];
+  if (queryTokens.length) {
+    const freshHits: { id: string; score: number }[] = [];
+    for (const [id, obj] of Object.entries(S.objects)) {
+      if (used.has(id) || obj.kind === "door" || obj.kind === "sidedoor") continue;
+      // examples 가 이미 채워진 칩셋은 새로 구운 ogv2/c 기물만 보강해 기존 추천 무리를 넘치게 하지 않는다.
+      const isFreshKit = id.includes("-ogv2-") || id.includes("-c-");
+      if (usedIds.length > 0 && !isFreshKit) continue;
+      const hay = `${id} ${obj.ko ?? ""} ${obj.category ?? ""} ${obj.category_ko ?? ""} ${(obj.tags ?? []).join(" ")} ${obj.desc ?? ""} ${obj.place ?? ""}`.toLowerCase();
+      let score = 0;
+      for (const tok of queryTokens) if (hay.includes(tok)) score += tok.length >= 3 ? 3 : 1;
+      if (score > 0) {
+        if (isFreshKit) score += 2;
+        freshHits.push({ id, score });
+      }
+    }
+    freshHits.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+    for (const h of freshHits) freshIds.push(h.id);
+  }
+  const reserve = usedIds.length > 0 ? Math.min(12, Math.max(4, Math.floor(max / 5))) : max;
+  const takeFresh = freshIds.slice(0, Math.min(reserve, freshIds.length));
+  const keepUsed = usedIds.slice(0, Math.max(0, max - takeFresh.length));
+  ids.push(...keepUsed);
+  for (const id of takeFresh) if (ids.length < max && !ids.includes(id)) ids.push(id);
+  if (key.trim()) ids.sort((a, b) => mix(a) - mix(b) || a.localeCompare(b));
   if (text.trim()) {
     const r = searchParts(text, "", S);
-    const ranked = [...r.hits].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+    const ranked = [...r.hits].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([id]) => id);
     for (const id of ranked) { if (ids.length >= max) break; if (!ids.includes(id)) ids.push(id); }
   }
   return { kinds, ids: colourFirst(S, ids, kinds, key).slice(0, max), sized: [...sized].slice(0, 12) };
@@ -97,7 +138,7 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
   const own = ex.filter(([, , room]) => room === kind);
   const buildings = new Set(own.map(([b]) => b));
   const side = [...new Set(ex.filter(([b, , room]) => buildings.has(b) && room !== kind && room !== "entrance" && room !== "corridor").map(([, , room]) => room))]
-    .sort((a, b) => h(`side|${a}`) - h(`side|${b}`) || a.localeCompare(b)).slice(0, 1 + (h("count") % 2)).map((r) => r.replace(/_/gu, " "));
+    .sort((a, b) => h(`side|${a}`) - h(`side|${b}`) || a.localeCompare(b)).slice(0, 1 + (h("count") % 2)).map((r) => r.replaceAll("_", " "));
   // 랜드마크가 동·서 끝에 설 수 있는 방 = 그 예제 방에 그 쪽을 보는 기물이 둘 이상(제단과 회중석처럼 방 전체가 그쪽을 본다). 의자 하나로는 방의 축이 아니다.
   const facing = new Map<string, Set<string>>();
   for (const [, , , items] of own) for (const [id] of items) { const f = S.objects[id]?.facing; if (f === "E" || f === "W") (facing.get(f) ?? facing.set(f, new Set()).get(f)!).add(id); }
@@ -106,7 +147,7 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
   const sides = ["west", "east", "north"].filter((s) => !end.startsWith(s) && !(s === "north" && end === "north wall"));
   const turned = end === "east end" ? [...facing.get("E")!] : end === "west end" ? [...facing.get("W")!] : [];
   const cloth = gameColour(S, key);
-  return `plan for this game (seeded per game so two games' ${kind.replace(/_/gu, " ")} rooms differ; anything the request names wins): landmark at the ${end}${turned.length ? ` (pieces that face it: ${turned.join(", ")})` : ""}`
+  return `plan for this game (seeded per game so two games' ${kind.replaceAll("_", " ")} rooms differ; anything the request names wins): landmark at the ${end}${turned.length ? ` (pieces that face it: ${turned.join(", ")})` : ""}`
     + `${side.length ? `; side rooms: ${side.join(", ")}, on the ${pick(sides, "side")} side` : ""}; entrance ${pick(["left of centre", "at the centre", "right of centre"], "door")} of the south wall.${cloth?.ids.length ? ` This game's cloth colour: ${cloth.colour} (${cloth.ids.join(", ")}).` : ""}`;
 }
 
@@ -114,17 +155,20 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
 function carpetsFirst(catalog: string, game: { colour: string; ids: string[] } | undefined): string {
   if (!game) return catalog;
   return catalog.split("\n").map((line) => {
-    const m = /^(carpets[^:]*: )(.*)$/u.exec(line);
-    if (!m) return line;
-    const items = m[2]!.split(", ");
+    if (!line.startsWith("carpets")) return line;
+    const colon = line.indexOf(": ");
+    if (colon < 0) return line;
+    const prefix = line.slice(0, colon + 2);
+    const items = line.slice(colon + 2).split(", ");
     const mine = items.filter((id) => game.ids.includes(id));
-    return mine.length ? m[1] + [...mine, ...items.filter((id) => !mine.includes(id))].join(", ") : line;
+    return mine.length ? prefix + [...mine, ...items.filter((id) => !mine.includes(id))].join(", ") : line;
   }).join("\n");
 }
 
 const cache = new Map<string, string>();
 /** 목록 카드 글(영어). 같은 칩셋·같은 방 종류면 캐시한다. 번들 방 사양만 있을 때도(빈 프로젝트) 생성한다. */
-export function chipsetCatalogForSpec(tilesetId: string, S: HandInteriorSpec | undefined, text = "", key = ""): string | undefined {
+export function chipsetCatalogForSpec(tilesetId: string, rawSpec: HandInteriorSpec | undefined, text = "", key = "", tileset?: TilesetDef): string | undefined {
+  const S = rawSpec ? withoutRetiredInteriorObjects(rawSpec, tileset?.structureKits?.length ? tileset : bundledTilesetFor(tilesetId), tilesetId) : undefined;
   if (!S || !Object.keys(S.objects).length) return undefined;
   const sug = suggestedPieces(S, text, 70, key);
   const plan = planLine(S, sug.kinds, key);
@@ -143,7 +187,7 @@ export function chipsetCatalogForSpec(tilesetId: string, S: HandInteriorSpec | u
 /** 목록 카드 글(영어). 같은 칩셋·같은 방 종류면 캐시한다. */
 export function chipsetCatalog(tileset: TilesetDef | undefined, text = "", key = ""): string | undefined {
   if (!tileset) return undefined;
-  return chipsetCatalogForSpec(tileset.id, effectiveSpec(tileset), text, key);
+  return chipsetCatalogForSpec(tileset.id, effectiveSpec(tileset), text, key, tileset);
 }
 
 /** 실내 칸 배치에 쓰는 칩셋 — 지금 맵의 칩셋이 방 역할표를 가진 실내 칩셋이면 그것, 아니면 손 도트 실내 v5. 목록 카드·find_pieces 가 같은 규칙을 쓴다. */
@@ -185,7 +229,43 @@ const STYLE_TO_ROOM_TILESET: Partial<Record<PlaceStyleId, string>> = {
   murim: MURIM_INTERIOR_TILESET_ID,
   campus: CAMPUS_INTERIOR_TILESET_ID,
   gothic: GOTHIC_INTERIOR_TILESET_ID,
+  farm_valley: FARM_VALLEY_INTERIOR_TILESET_ID,
+  hunter_gate: HUNTER_GATE_INTERIOR_TILESET_ID,
+  occult_zombie: OCCULT_ZOMBIE_INTERIOR_TILESET_ID,
 };
+
+const BUNDLED_INTERIOR_CACHE = new Map<string, HandInteriorSpec>();
+const BUNDLED_TILESET_CACHE = new Map<string, TilesetDef>();
+
+function bundledTilesetFor(id: string): TilesetDef | undefined {
+  const cached = BUNDLED_TILESET_CACHE.get(id);
+  if (cached) return cached;
+  if (!HAND_INTERIOR_SPECS[id]) return undefined;
+  try {
+    const tmp = { tilesets: {} as Record<string, TilesetDef> } as Project;
+    const ts = ensureInteriorTileset(tmp, id);
+    if (ts) {
+      BUNDLED_TILESET_CACHE.set(id, ts);
+      return ts;
+    }
+  } catch {
+    // Bundled JSON not preloaded yet in browser.
+  }
+  return undefined;
+}
+
+function bundledEffectiveSpec(id: string): HandInteriorSpec | undefined {
+  const cached = BUNDLED_INTERIOR_CACHE.get(id);
+  if (cached) return cached;
+  if (!HAND_INTERIOR_SPECS[id]) return undefined;
+  const ts = bundledTilesetFor(id);
+  const eff = effectiveSpec(ts);
+  if (eff) {
+    BUNDLED_INTERIOR_CACHE.set(id, eff);
+    return eff;
+  }
+  return HAND_INTERIOR_SPECS[id];
+}
 
 /**
  * Resolve an interior room spec by explicit tileset id, place style id, or current project map.
@@ -198,10 +278,11 @@ export function resolveInteriorSpec(
   const byId = (id: string | undefined): { readonly id: string; readonly spec: HandInteriorSpec } | undefined => {
     const clean = id?.trim();
     if (!clean) return undefined;
-    const fromProject = effectiveSpec(project?.tilesets[clean]);
-    if (fromProject) return { id: clean, spec: fromProject };
-    const builtin = HAND_INTERIOR_SPECS[clean];
-    return builtin ? { id: clean, spec: builtin } : undefined;
+    const projectTileset = project?.tilesets[clean];
+    const fromProject = effectiveSpec(projectTileset);
+    if (fromProject) return { id: clean, spec: withoutRetiredInteriorObjects(fromProject, projectTileset, clean) };
+    const builtin = bundledEffectiveSpec(clean);
+    return builtin ? { id: clean, spec: withoutRetiredInteriorObjects(builtin, bundledTilesetFor(clean), clean) } : undefined;
   };
   if (opts.tileset?.trim()) return byId(opts.tileset);
   if (opts.style?.trim()) {
@@ -215,7 +296,7 @@ export function resolveInteriorSpec(
   }
   const t = interiorTilesetFor(project, opts.currentMapId);
   const s = effectiveSpec(t);
-  return t && s ? { id: t.id, spec: s } : byId(HAND_INTERIOR_TILESET_ID);
+  return t && s ? { id: t.id, spec: withoutRetiredInteriorObjects(s, t, t.id) } : byId(HAND_INTERIOR_TILESET_ID);
 }
 
 const PLACE: Record<string, string> = { floor: "floor piece -> objects", wall: "against-wall -> wall_items, y = wall row + 3", hang: "wall-mounted -> wall_items, upper face row y = wall row + 1", flat: "walkable decal -> objects", door: "door leaf -> a door's piece", sidedoor: "side door leaf" };

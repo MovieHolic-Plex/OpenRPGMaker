@@ -118,4 +118,4 @@ def native_style():
 
 def build(seed):
     source=importlib.import_module(seed['nativeSource'].replace('-','_'))
-    with native_style():return source.build(seed)
+    with native_style():return source.build({**seed, 'id': seed['nativeSource']})

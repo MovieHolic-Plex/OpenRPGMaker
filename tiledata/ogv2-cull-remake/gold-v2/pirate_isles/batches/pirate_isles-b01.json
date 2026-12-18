@@ -1,0 +1,266 @@
+{
+  "batchId": "pirate_isles-b01",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b01",
+  "items": [
+    {
+      "id": "pi-anchor",
+      "replacesKitId": "pi-anchor",
+      "name": "large iron ship anchor lying on the ground",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "닻",
+        "항구"
+      ],
+      "desc": "눕힌 큰 쇠닻(걸어 지나간다, 부두·광장 장식).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bamboo-raft",
+      "replacesKitId": "pi-bamboo-raft",
+      "name": "bamboo raft floating on the water seen from above, lashed poles, a paddle and a",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "other",
+        "배",
+        "뗏목",
+        "물"
+      ],
+      "desc": "대나무 뗏목(물 위, 노·작은 상자).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-banana",
+      "replacesKitId": "pi-banana",
+      "name": "banana plant with large paddle leaves",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바나나",
+        "나무"
+      ],
+      "desc": "바나나 나무(큰 잎, 노란 송이).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bar-counter",
+      "replacesKitId": "pi-bar-counter",
+      "name": "long polished wooden tavern bar counter with panelled front, brass foot rail, mu",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "술집",
+        "계산대"
+      ],
+      "desc": "술집 긴 계산대(윗면에 술잔·병·행주·동전, 앞면 판벽·놋쇠 발걸이). 술집 가운데 가로로, 뒤(북쪽)가 주인 자리. 3×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bar-shelf",
+      "replacesKitId": "pi-bar-shelf",
+      "name": "tavern back shelf with rows of colourful bottles and mugs, cupboard below",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "술집",
+        "선반",
+        "술병"
+      ],
+      "desc": "술집 뒤 선반(색색 술병·잔, 아래 찬장). 계산대 뒤 북벽에 붙인다. 아래 줄 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-barrel",
+      "replacesKitId": "pi-barrel",
+      "name": "wooden barrel seen from above at an angle: big light elliptical lid on top, curv",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "round_body",
+        "통",
+        "항구"
+      ],
+      "desc": "나무통(쇠테).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-barrels",
+      "replacesKitId": "pi-barrels",
+      "name": "stack of three wooden barrels, two below and one on top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "round_body",
+        "통",
+        "항구"
+      ],
+      "desc": "쌓은 나무통 셋(아래 둘·위 하나). 아래 줄 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-basket",
+      "replacesKitId": "pi-basket",
+      "name": "round woven basket full of tropical fruit: mangoes, bananas and a coconut",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "container",
+        "오두막",
+        "바구니",
+        "과일"
+      ],
+      "desc": "엮은 바구니(망고·바나나·코코넛이 가득, 아가리 보임). 오두막·시장. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bed-straw",
+      "replacesKitId": "pi-bed-straw",
+      "name": "simple hut bed seen from above at 3/4: low bamboo frame with a straw-stuffed mat",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "오두막",
+        "침대",
+        "짚"
+      ],
+      "desc": "오두막 짚 침대(낮은 대나무 틀, 짚 매트리스, 천 베개, 무늬 담요). 머리 = 북쪽. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bench",
+      "replacesKitId": "pi-bench",
+      "name": "wooden bench",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "seat",
+        "의자",
+        "마을"
+      ],
+      "desc": "나무 긴 의자.",
+      "source": "today-cull"
+    }
+  ]
+}

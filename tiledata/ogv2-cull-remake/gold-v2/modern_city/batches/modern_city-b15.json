@@ -1,0 +1,264 @@
+{
+  "batchId": "modern_city-b15",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b15.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b15",
+  "items": [
+    {
+      "id": "mc-in-r10-home-shoe-cabinet",
+      "replacesKitId": "mc-in-r10-home-shoe-cabinet",
+      "name": "현관 신발장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "현관",
+        "신발"
+      ],
+      "desc": "루버 문 나무 신발장, 위에 열쇠 접시와 작은 화분.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-sink-counter",
+      "replacesKitId": "mc-in-r10-home-sink-counter",
+      "name": "개수대·식기건조대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "부엌"
+      ],
+      "desc": "스테인리스 개수대와 수도꼭지, 접시·컵을 세운 식기건조대, 아래 찬장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-vanity-sink",
+      "replacesKitId": "mc-in-r10-home-vanity-sink",
+      "replacesSpecId": "home-vanity-sink",
+      "name": "욕실 세면대·거울",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "집",
+        "욕실"
+      ],
+      "desc": "나무 수납장 위 흰 세면기, 선반 달린 거울, 칫솔 컵과 비누.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-home-wall-ac",
+      "replacesKitId": "mc-in-r10-home-wall-ac",
+      "replacesSpecId": "home-wall-ac",
+      "name": "벽걸이 에어컨",
+      "w": 2,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "집",
+        "가전"
+      ],
+      "desc": "흰 실내기·루버·파란 상태 등.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "mc-in-r10-konbini-magazine-rack",
+      "replacesKitId": "mc-in-r10-konbini-magazine-rack",
+      "name": "잡지 랙",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "잡지"
+      ],
+      "desc": "창가 기울어진 선반에 색색 잡지 표지와 만화책.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-bread-rack",
+      "replacesKitId": "mc-in-r10-mart-bread-rack",
+      "name": "포장 빵 철망 선반",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "빵"
+      ],
+      "desc": "철망 선반 세 단에 식빵·번 봉지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-cake-showcase",
+      "replacesKitId": "mc-in-r10-mart-cake-showcase",
+      "name": "케이크 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "케이크"
+      ],
+      "desc": "나무 받침 유리 진열장 두 단에 홀케이크와 조각 케이크.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-cart-bay",
+      "replacesKitId": "mc-in-r10-mart-cart-bay",
+      "name": "카트 보관대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "카트"
+      ],
+      "desc": "빨간 손잡이 스테인리스 카트 넷이 포개진 보관 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-dairy-open",
+      "replacesKitId": "mc-in-r10-mart-dairy-open",
+      "name": "유제품 오픈 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "유제품",
+        "냉장"
+      ],
+      "desc": "파란 간판 아래 우유팩·요구르트·치즈가 줄지은 열린 냉장 단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-mart-donut-case",
+      "replacesKitId": "mc-in-r10-mart-donut-case",
+      "name": "도넛 셀프 진열장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "마트",
+        "베이커리",
+        "도넛"
+      ],
+      "desc": "기울어진 유리문 속 분홍·초코·설탕 도넛 단.",
+      "source": "today-cull"
+    }
+  ]
+}

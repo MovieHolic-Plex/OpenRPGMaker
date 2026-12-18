@@ -1,0 +1,1657 @@
+{
+  "packId": "world-obj-steampunk-city-sp02",
+  "title": "스팀펑크 SP02 — 스팀펑크 황동 유리온실·증기 가로수 공원 생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 스팀펑크 RPG objects (스팀펑크 황동 유리온실·증기 가로수 공원 생태계, 48 sprites)",
+  "description": "스팀펑크 SP02 (스팀펑크 황동 유리온실·증기 가로수 공원 생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "steampunk_city",
+    "스팀펑크",
+    "sp02",
+    "3/4",
+    "object-gen-v2",
+    "황동",
+    "유리온실",
+    "증기",
+    "가로수",
+    "공원",
+    "생태계"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sp-sp02-elder-brass-conservatory-tree",
+      "name": "빅토리아 황동늑골 대온실 야자양치 거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "빅토리아 황동늑골 대온실 야자양치 거목 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Monumental 3/4 Victorian brass-ribbed giant conservatory palm and fern dome patriarch encircled by curved brass-and-glass ribs and warm copper steam pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "빅토리아 황동늑골 대온실 야자양치 거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-elder-clockwork-oak",
+      "name": "시계태엽 기어 백년 참나무 대목",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "시계태엽 기어 백년 참나무 대목 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Colossal 3/4 clockwork gear-oak patriarch with interlocking gleaming brass cogwheels set into gnarled darkwood bark, copper gauges, and lush emerald canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "시계태엽 기어 백년 참나무 대목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-arch-iron-rose-arbor",
+      "name": "연철 장미덩굴·증기배관 공원아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "연철 장미덩굴·증기배관 공원아치 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Walkable 3/4 Victorian wrought-iron and copper steam-pipe rose arbor thick with crimson-pink climbing roses and emerald ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "연철 장미덩굴·증기배관 공원아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-grove-conservatory-palm-copse",
+      "name": "황동 유리온실 열대야자·양치 군락",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "황동 유리온실 열대야자·양치 군락 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Dense 3/4 Victorian glasshouse grove mixing broad tropical palms, emerald tree ferns, and riveted brass misting manifolds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 유리온실 열대야자·양치 군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-victorian-elm-grate",
+      "name": "주철 그레이트 빅토리아 느릅가로수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "주철 그레이트 빅토리아 느릅가로수 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Classic 3/4 Victorian plane/elm street shade tree rooted in an ornate circular cast-iron street grate with brass corner bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "주철 그레이트 빅토리아 느릅가로수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-copper-spiral-topiary",
+      "name": "구리코일 나선 토피어리 정원수",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "구리코일 나선 토피어리 정원수 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Clipped 3/4 helical emerald topiary spiral tree wrapped in a polished copper warming-coil tube over a riveted brass urn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "구리코일 나선 토피어리 정원수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-cloche-tropical-fern",
+      "name": "유리종 덮개 열대 나무고사리",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "유리종 덮개 열대 나무고사리 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Sculpted 3/4 tropical tree fern rising from a brass-collared Victorian glass cloche cylinder with warm steam condensation.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "유리종 덮개 열대 나무고사리"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-copper-beech-autumn",
+      "name": "스팀공원 구리빛 가을 너도밤나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "스팀공원 구리빛 가을 너도밤나무 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Broad 3/4 copper-bronze and russet-orange autumn beech park tree fitted with a riveted brass trunk collar and fallen leaf tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "스팀공원 구리빛 가을 너도밤나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-brass-rose-standard",
+      "name": "황동 화분 스탠다드 장미화목",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 화분 스탠다드 장미화목 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Sculpted 3/4 Victorian standard rose tree crowned with lush crimson-and-pink rose clusters in a banded brass pedestal urn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 화분 스탠다드 장미화목"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-weeping-steam-willow",
+      "name": "증기 수변 수양버들 정원수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "증기 수변 수양버들 정원수 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Graceful 3/4 weeping Victorian park willow draping emerald bough curtains beside a copper steam-condenser pipe stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "증기 수변 수양버들 정원수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-gilded-hawthorn",
+      "name": "황동난간 흰산사나무 공원수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황동난간 흰산사나무 공원수 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Flowering 3/4 Victorian park hawthorn tree topped with cream-white blossom tufts inside a wrought-iron and brass tree guard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동난간 흰산사나무 공원수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-cycad-brass-tub",
+      "name": "황동 대야 소철 온실수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 대야 소철 온실수 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Chunky 3/4 conservatory cycad palm with arching emerald fronds planted in a riveted oak-and-brass stave tub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 대야 소철 온실수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-grove-topiary-gear-trio",
+      "name": "기어 정원 토피어리 3주 군상",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기어 정원 토피어리 3주 군상 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Trimmed 3/4 Victorian parterre trio of sphere and cone boxwood topiaries flanking a brass pressure-gauge post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "기어 정원 토피어리 3주 군상"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-steam-orchid-planter",
+      "name": "증기난방 황동 난초 플랜터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "증기난방 황동 난초 플랜터 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Ornate 3/4 copper-piped steam-heated conservatory planter brimming with pink-and-cream tropical orchids over broad leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "증기난방 황동 난초 플랜터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-victorian-boxwood-hedge",
+      "name": "빅토리아 정형 회양목 생울타리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빅토리아 정형 회양목 생울타리 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Crisp 3/4 sculpted Victorian clipped emerald boxwood hedge bordered by cast-iron corner finials and stone curb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "빅토리아 정형 회양목 생울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-hydrangea-iron-urn",
+      "name": "주철 화병 푸른 수국 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주철 화병 푸른 수국 관목 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Fluted 3/4 cast-iron park urn overflowing with rounded sky-blue hydrangea bloom clusters and deep-green leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "주철 화병 푸른 수국 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-fern-conservatory-fronds",
+      "name": "유리온실 대왕 고사리 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "유리온실 대왕 고사리 덤불 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Lush 3/4 rosette of arching green conservatory fern fronds planted inside a brick-and-brass floor ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "유리온실 대왕 고사리 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-crimson-rose-trellis",
+      "name": "황동 격자 붉은 장미 덩굴수풀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 격자 붉은 장미 덩굴수풀 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Wrought-iron and brass garden fan-trellis covered in crimson Victorian tea roses and rich emerald leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 격자 붉은 장미 덩굴수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-water-brass-steam-fountain",
+      "name": "황동 아기천사 증기 공원분수대",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황동 아기천사 증기 공원분수대 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Multi-tiered 3/4 Victorian brass cherub steam-fountain cascading sparkling blue water into an octagonal dressed-stone basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 아기천사 증기 공원분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-water-condenser-lily-pond",
+      "name": "온수 응축기 빅토리아 수련연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "온수 응축기 빅토리아 수련연못 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — 3/4 warm steam-condenser lily pond edged in carved stone and copper pipes with giant green lilypads, pink lotus, and blue ripples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "온수 응축기 빅토리아 수련연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-water-copper-spout-trough",
+      "name": "구리 밸브 온실 급수 수조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구리 밸브 온실 급수 수조 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Riveted 3/4 stone-and-copper conservatory watering trough fed by a brass wheel-valve spout streaming blue water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "구리 밸브 온실 급수 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-rock-mossy-gear-outcrop",
+      "name": "이끼 낀 태엽바위 조경석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 태엽바위 조경석 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — 3/4 mossy park limestone boulder outcrop partially enveloping an antique brass-and-iron clockwork gearwheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "이끼 낀 태엽바위 조경석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-stump-brass-grafted-oak",
+      "name": "황동 배관 접목 고목 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 배관 접목 고목 그루터기 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Weathered 3/4 park oak stump capped with a riveted brass pressure plate, glass sap gauge, and fresh green sprouts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 배관 접목 고목 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-fungi-glow-aether-belljar",
+      "name": "에테르 발광버섯 황동 유리종",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 발광버섯 황동 유리종 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Brass-rimmed 3/4 Victorian specimen bell-jar sheltering glowing cyan-teal aether mushrooms on damp moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "에테르 발광버섯 황동 유리종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-ruin-barometer-sundial",
+      "name": "기압계 황동 해시계 석조좌대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기압계 황동 해시계 석조좌대 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Carved 3/4 Victorian limestone garden pedestal topped with a polished brass gnomon sundial, glass barometer column, and ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "기압계 황동 해시계 석조좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-craft-gaslamp-conservatory-post",
+      "name": "온실 정원 주철 가스등 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "온실 정원 주철 가스등 기둥 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Tall 3/4 Victorian cast-iron and brass conservatory park gaslamp post glowing with warm amber-orange flame and hanging basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "온실 정원 주철 가스등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-craft-brass-apiary-hive",
+      "name": "시계태엽 황동 지붕 정원벌통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시계태엽 황동 지붕 정원벌통 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Victorian 3/4 cream-wood and brass-domed botanical apiary hive stand with golden honeycomb entrance and orbiting bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "시계태엽 황동 지붕 정원벌통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-craft-steam-brazier-planter",
+      "name": "석탄 화로 겸용 온실 난방대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "석탄 화로 겸용 온실 난방대 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Ornate 3/4 cast-iron conservatory coal brazier glowing with warm orange-gold embers beside a copper leaf pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "석탄 화로 겸용 온실 난방대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-flora-gear-moss-cobble",
+      "name": "황동기어 박힌 이끼 포석 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동기어 박힌 이끼 포석 데칼 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Walkable 3/4 Victorian park cobblestone decal inlaid with sunken brass clockwork gears and velvet green moss seams.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동기어 박힌 이끼 포석 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-sp02-flora-copper-leaf-grate",
+      "name": "구리빛 낙엽 증기배수 그레이트 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구리빛 낙엽 증기배수 그레이트 데칼 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Walkable 3/4 cast-iron steam-vent grate decal scattered with fallen copper-orange and golden autumn leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "구리빛 낙엽 증기배수 그레이트 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-sp02-water-steam-condensate-puddle",
+      "name": "증기 응축수 장미꽃잎 물웅덩이 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "증기 응축수 장미꽃잎 물웅덩이 데칼 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Walkable 3/4 blue stone-walkway condensate puddle decal with floating crimson rose petals beside a copper pipe joint.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "증기 응축수 장미꽃잎 물웅덩이 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-sp02-flora-parterre-clover-tiles",
+      "name": "빅토리아 온실 타일·토끼풀 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빅토리아 온실 타일·토끼풀 매트 (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Walkable 3/4 conservatory stone-and-brick mosaic floor tiles bordered by soft green lawn clover tufts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "빅토리아 온실 타일·토끼풀 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-sp02-tree-victorian-elm-grate-v2",
+      "name": "주철 그레이트 빅토리아 느릅가로수 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "주철 그레이트 빅토리아 느릅가로수 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-tree-victorian-elm-grate (Classic 3/4 Victorian plane/elm street shade tree rooted in an ornate circular cast-iron street grate with brass corner bolts.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "주철 그레이트 빅토리아 느릅가로수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-victorian-elm-grate-v3",
+      "name": "주철 그레이트 빅토리아 느릅가로수 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "주철 그레이트 빅토리아 느릅가로수 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-tree-victorian-elm-grate (Classic 3/4 Victorian plane/elm street shade tree rooted in an ornate circular cast-iron street grate with brass corner bolts.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "주철 그레이트 빅토리아 느릅가로수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-copper-spiral-topiary-v2",
+      "name": "구리코일 나선 토피어리 정원수 (개체변형 B)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "구리코일 나선 토피어리 정원수 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-tree-copper-spiral-topiary (Clipped 3/4 helical emerald topiary spiral tree wrapped in a polished copper warming-coil tube over a riveted brass urn.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "구리코일 나선 토피어리 정원수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-copper-spiral-topiary-v3",
+      "name": "구리코일 나선 토피어리 정원수 (개체변형 C)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "구리코일 나선 토피어리 정원수 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-tree-copper-spiral-topiary (Clipped 3/4 helical emerald topiary spiral tree wrapped in a polished copper warming-coil tube over a riveted brass urn.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "구리코일 나선 토피어리 정원수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-cloche-tropical-fern-v2",
+      "name": "유리종 덮개 열대 나무고사리 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "유리종 덮개 열대 나무고사리 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-tree-cloche-tropical-fern (Sculpted 3/4 tropical tree fern rising from a brass-collared Victorian glass cloche cylinder with warm steam condensation.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "유리종 덮개 열대 나무고사리 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-cloche-tropical-fern-v3",
+      "name": "유리종 덮개 열대 나무고사리 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "유리종 덮개 열대 나무고사리 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-tree-cloche-tropical-fern (Sculpted 3/4 tropical tree fern rising from a brass-collared Victorian glass cloche cylinder with warm steam condensation.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "유리종 덮개 열대 나무고사리 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-copper-beech-autumn-v2",
+      "name": "스팀공원 구리빛 가을 너도밤나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "스팀공원 구리빛 가을 너도밤나무 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-tree-copper-beech-autumn (Broad 3/4 copper-bronze and russet-orange autumn beech park tree fitted with a riveted brass trunk collar and fallen leaf tufts.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "스팀공원 구리빛 가을 너도밤나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-copper-beech-autumn-v3",
+      "name": "스팀공원 구리빛 가을 너도밤나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "스팀공원 구리빛 가을 너도밤나무 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-tree-copper-beech-autumn (Broad 3/4 copper-bronze and russet-orange autumn beech park tree fitted with a riveted brass trunk collar and fallen leaf tufts.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "스팀공원 구리빛 가을 너도밤나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-brass-rose-standard-v2",
+      "name": "황동 화분 스탠다드 장미화목 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 화분 스탠다드 장미화목 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-tree-brass-rose-standard (Sculpted 3/4 Victorian standard rose tree crowned with lush crimson-and-pink rose clusters in a banded brass pedestal urn.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 화분 스탠다드 장미화목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-tree-brass-rose-standard-v3",
+      "name": "황동 화분 스탠다드 장미화목 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 화분 스탠다드 장미화목 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-tree-brass-rose-standard (Sculpted 3/4 Victorian standard rose tree crowned with lush crimson-and-pink rose clusters in a banded brass pedestal urn.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동 화분 스탠다드 장미화목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-steam-orchid-planter-v2",
+      "name": "증기난방 황동 난초 플랜터 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "증기난방 황동 난초 플랜터 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-bush-steam-orchid-planter (Ornate 3/4 copper-piped steam-heated conservatory planter brimming with pink-and-cream tropical orchids over broad leaves.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "증기난방 황동 난초 플랜터 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-steam-orchid-planter-v3",
+      "name": "증기난방 황동 난초 플랜터 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "증기난방 황동 난초 플랜터 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-bush-steam-orchid-planter (Ornate 3/4 copper-piped steam-heated conservatory planter brimming with pink-and-cream tropical orchids over broad leaves.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "증기난방 황동 난초 플랜터 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-victorian-boxwood-hedge-v2",
+      "name": "빅토리아 정형 회양목 생울타리 (개체변형 B)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빅토리아 정형 회양목 생울타리 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-bush-victorian-boxwood-hedge (Crisp 3/4 sculpted Victorian clipped emerald boxwood hedge bordered by cast-iron corner finials and stone curb.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "빅토리아 정형 회양목 생울타리 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-bush-victorian-boxwood-hedge-v3",
+      "name": "빅토리아 정형 회양목 생울타리 (개체변형 C)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빅토리아 정형 회양목 생울타리 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-bush-victorian-boxwood-hedge (Crisp 3/4 sculpted Victorian clipped emerald boxwood hedge bordered by cast-iron corner finials and stone curb.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "빅토리아 정형 회양목 생울타리 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sp-sp02-flora-gear-moss-cobble-v2",
+      "name": "황동기어 박힌 이끼 포석 데칼 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동기어 박힌 이끼 포석 데칼 (개체변형 B) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v2 of sp-sp02-flora-gear-moss-cobble (Walkable 3/4 Victorian park cobblestone decal inlaid with sunken brass clockwork gears and velvet green moss seams.) preserving exact occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동기어 박힌 이끼 포석 데칼 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sp-sp02-flora-gear-moss-cobble-v3",
+      "name": "황동기어 박힌 이끼 포석 데칼 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동기어 박힌 이끼 포석 데칼 (개체변형 C) (스팀펑크 · 스팀펑크 황동 유리온실·증기 가로수 공원 생태계) — Distinct non-mirrored sibling variant -v3 of sp-sp02-flora-gear-moss-cobble (Walkable 3/4 Victorian park cobblestone decal inlaid with sunken brass clockwork gears and velvet green moss seams.) preserving exact occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "steampunk_city",
+        "스팀펑크",
+        "clockwork-conservatory-steam-park-forest-ecosystem",
+        "황동",
+        "유리온실",
+        "증기",
+        "가로수",
+        "공원",
+        "생태계",
+        "황동기어 박힌 이끼 포석 데칼 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

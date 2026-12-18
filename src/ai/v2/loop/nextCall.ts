@@ -1,14 +1,10 @@
-// H3·H7·H8 — «다음 호출 한 개»를 결정적으로 고른다(할 일 고리 갈고리).
-//   H3 도구 실패 직후: 거절을 분류해 다음 호출(동사 + 채운 인자 뼈대)을 결과에 싣고, 다음 차례 그 동사를 우선한다(실행기 SoftToolRequirement).
-//   H7 멈춤 재주입: 「지금 할 것: <항목> — 다음 호출: <동사>(<인자 뼈대>)」 — 항목의 기계 확인 종류에서 뼈대를 만든다.
-//   H8 같은 거절 두 번: 같은 동사·같은 모양을 버리는 전략 안내(맵을 다시 지을 수 없으면 꾸밈 한두 번 뒤 막힘, 새 장소가 꼭 필요하면 새 맵+잇기).
-// 모델이 읽는 글(why·전략·자리표시)은 영어다(2026-10-30 사용자 결정). 도구 거절 문장을 가르는 정규식은 한국어 그대로.
-// 근거: terra boss-room r1~r3 — edit_place 거절 글이 move_event·stamp_object 를 일렀는데 모델은 다른 길을 찾지 못하고 block 했다.
+// H7 — 구조화된 할 일 확인(TodoItem.check)에서 다음 호출 뼈대를 만든다.
+// 거절 문구·할 일 문구 정규식 스크래핑 기반 루프 스티어링(callInText / nextAfterFailure / strategyAfterRepeat 분기)은 제거했다 —
+// LLM이 거절 사유를 직접 읽고 다음 호출과 대안 전략을 선택한다.
 import type { Project } from "@/project/types";
 import type { TodoItem } from "../todo/types";
-import { eventListLine, findMapId } from "./argGuard";
+import { findMapId } from "./argGuard";
 import { nameScore } from "../todo/names";
-import { findNpcGraphicMatches } from "@/assets/charsetQuery";
 
 type Obj = Record<string, unknown>;
 export interface NextCall {
@@ -16,62 +12,29 @@ export interface NextCall {
   readonly args: Obj;
   /** 왜 이 호출인가(한 줄) */
   readonly why: string;
-  /**
-   * 인자가 다 찬 «바로 그 호출» — 이것만 다음 차례에 강제한다. 자리표시(<…>)가 남았거나 거절 글에서 동사 이름만 짚은 제안은 알림 글로만 준다:
-   * 강제하면 모델이 고쳐 보낸 맞는 호출이 «pending action» 으로 실행되지 않았다(2026-11-11 map-vqa 깔기 24판: 17번, 그중 make_place 7번).
-   */
+  /** 인자가 다 찬 «바로 그 호출». */
   readonly exact?: boolean;
 }
 
-const isObj = (v: unknown): v is Obj => !!v && typeof v === "object" && !Array.isArray(v);
 /** 사람·모델이 읽는 호출 한 줄 — 자리표시는 <…> 로 둔다. */
 export function formatCall(call: NextCall): string {
   const body = JSON.stringify(call.args).replace(/"(<[^"<>]*>)"/gu, "$1");
   return `${call.verb}(${body.length > 420 ? `${body.slice(0, 420)}…` : body})`;
 }
 
-/** 호출이 가리킨 맵 id — 빈 글(엄격 스키마가 채운 필수 칸)은 «안 줬다» 다. */
-const mapOf = (args: Obj): string | undefined => [args.mapId, isObj(args.patch) ? args.patch.mapId : undefined, isObj(args.spec) ? args.spec.mapId : undefined, isObj(args.a) ? args.a.mapId : undefined]
-  .find((v): v is string => typeof v === "string" && v.trim() !== "");
 /** 자리표시(<…>)가 하나도 없는 호출인가. */
 export const isFilledCall = (call: NextCall): boolean => !/"<[^"<>]*>"/u.test(JSON.stringify(call.args));
 
-/**
- * 글 안의 «Next call: verb({...})» 가운데 verbs 에 있는 첫 호출 — 거절 글이 이미 인자를 다 채워 준 호출을 뼈대(<…>)로 바꾸지 않게 그대로 꺼낸다.
- * 글이 JSON 글 속이면(따옴표가 \" 로 적혔다) 벗겨서 읽는다. 인자를 JSON 으로 읽지 못하면(자리표시가 섞인 호출) 건너뛴다.
- */
-export function callInText(text: string, verbs: readonly string[]): NextCall | undefined {
-  for (const body of text.includes('\\"') ? [text.replace(/\\"/gu, '"').replace(/\\\\/gu, "\\"), text] : [text]) {
-    for (const m of body.matchAll(/Next call[^:\n]{0,60}: ([a-z_]+)\(\{/gu)) {
-      if (!verbs.includes(m[1]!)) continue;
-      const from = m.index! + m[0].length - 1;
-      let depth = 0, inStr = false, esc = false, end = -1;
-      for (let i = from; i < body.length && end < 0; i++) {
-        const ch = body[i]!;
-        if (inStr) { if (esc) esc = false; else if (ch === "\\") esc = true; else if (ch === '"') inStr = false; continue; }
-        if (ch === '"') inStr = true;
-        else if (ch === "{") depth++;
-        else if (ch === "}" && --depth === 0) end = i;
-      }
-      if (end < 0) continue;
-      try {
-        const args: unknown = JSON.parse(body.slice(from, end + 1));
-        if (isObj(args)) return { verb: m[1]!, args, why: "the rejection gave this call", exact: true };
-      } catch { /* 자리표시가 섞인 호출 */ }
-    }
-  }
+/** 거절 텍스트에서 다음 호출을 정규식으로 긁어 강제하는 휴리스틱 제거 — LLM이 직접 판단한다. */
+export function callInText(_text: string, _verbs: readonly string[]): NextCall | undefined {
   return undefined;
 }
-
-/** 쓰기 동사 이름이 거절 글에 들어 있나(낱말 경계). */
-const mentions = (text: string, verb: string) => new RegExp(`(^|[^a-z_])${verb}([^a-z_]|$)`, "u").test(text);
 
 /** 동사마다 «처음 부를 때» 쓰는 인자 뼈대(자리표시 <…>). mapId 를 알면 채운다. */
 export function skeletonFor(verb: string, mapId?: string, extra: Obj = {}): Obj {
   const m = mapId ?? "<mapId>";
   switch (verb) {
     case "stamp_object": return { objectId: "<id from list_spatial_designs({kind:'object'})>", mapId: m, x: "<x>", y: "<y>", ...extra };
-    // 칸을 모르면 자리 낱말로 — move_event 가 닿는 빈 칸을 고른다(전에는 x,y 뼈대뿐이라 모델이 «검증된 좌표가 없다» 며 막혔다).
     case "move_event": return "x" in extra ? { mapId: m, eventId: "<eventId>", ...extra } : { mapId: m, eventId: "<eventId>", where: "<spot word, e.g. 'next to the counter' — or dx,dy steps, or x,y>", ...extra };
     case "fill_region": return { mapId: m, x: "<x>", y: "<y>", w: "<w>", h: "<h>", tile: "<tile>", ...extra };
     case "move_object": return { mapId: m, at: { x: "<x>", y: "<y>" }, to: { x: "<x>", y: "<y>" }, ...extra };
@@ -87,120 +50,40 @@ export function skeletonFor(verb: string, mapId?: string, extra: Obj = {}): Obj 
   }
 }
 
-/**
- * H3 — 거절 하나 뒤의 다음 호출. available = 이 실행에 있는 동사, used = 거절 뒤로 이미 부른 동사(같은 제안을 되풀이하지 않게).
- * 없으면 undefined(그때는 고리의 실패 세기·막힘이 다음을 정한다).
- */
-export function nextAfterFailure(tool: string, args: unknown, failure: string, project: Project, available: ReadonlySet<string>, used: ReadonlySet<string> = new Set()): NextCall | undefined {
-  const a = isObj(args) ? args : {};
-  const body = failure.replace(/^[^:]*실행 실패:\s*/u, "");
-  const mapId = mapOf(a);
-  const has = (v: string) => available.has(v);
-  // 캐릭터 칩 관문: 칩 칸·pattern 을 손으로 고친 쓰기가 되돌려졌다 — 그림 고르기는 list_npc_graphics 로 실제 그림을 보고 그 줄을 그대로 옮기는 것뿐이다.
-  const look = /캐릭터 그림 선택을 되돌렸습니다: \S+?의 실제 칩은 「(.*?)」/u.exec(body);
-  if (look && has("list_npc_graphics")) {
-    const copy = tool === "upsert_actor" ? "that row's selectionId charset:<sheet>:<slot> as characterResourceId:'<sheet>', characterIndex:<slot>"
-      : tool === "place_field_enemy" ? "that row's selectionId into graphic.selectionId" : "that row's nativeGraphic into graphic (patch_event_page set.graphic)";
-    // 찾을 말은 모델이 원한 생김새(role·graphic.query)다 — 거절된 칩 이름으로 찾으면 그 엉뚱한 칩이 1순위로 돌아온다(2026-11-30 「여관 안주인 아주머니」).
-    const graphic = isObj(a.graphic) ? a.graphic : {};
-    // 그림 목록이 실제로 찾는 말을 고른다 — 역할 낱말(「행상인」)이 목록에 없으면 생김새(graphic.query 「merchant」)로, 둘 다 없을 때만 거절된 칩 이름.
-    const asked = [a.role, graphic.query].filter((v): v is string => typeof v === "string" && v.trim().length > 0).map((v) => v.trim());
-    // 다 맞는 낱말(whole)이 먼저, 그다음 list_npc_graphics 가 실제로 쓰는 부분 맞춤으로 무언가 나오는 낱말.
-    const wanted = asked.find((term) => findNpcGraphicMatches(term, project.charsetLabels, true).length > 0)
-      ?? asked.find((term) => findNpcGraphicMatches(term, project.charsetLabels).length > 0);
-    return { verb: "list_npc_graphics", exact: true, args: { query: wanted ?? look[1] }, why: `choose the look from the real pictures, then copy ${copy} — never type slot or pattern numbers` };
-  }
-  // 이동 칸 잇기 — 문앞이 막힘: doorAt 을 빼고 부르면 도구가 걸어 닿는 가장 가까운 칸으로 옮겨 잇는다.
-  if (tool === "create_transfer_pair" && /안전한 출입구를 만들 수 없|봉쇄|겹칩니다|doorAt/u.test(body)) {
-    const strip = (e: unknown) => { if (!isObj(e)) return e; const { doorAt: _d, ...rest } = e; return rest; };
-    return { verb: tool, exact: true, args: { ...a, a: strip(a.a), b: strip(a.b) }, why: "the door-front cell was refused — without doorAt the tool links at the nearest walkable cell" };
-  }
-  if (tool === "upsert_troop" && /최소 1마리/u.test(body)) {
-    const troop = isObj(a.troop) ? a.troop : a;
-    const allEnemies = (project.database?.enemies ?? []) as { id: string; name?: string; monsterResourceId?: string }[];
-    const nonSlime = allEnemies.filter((e) => !/(?:slime|ooze|슬라임|점액)/iu.test(`${e.id} ${e.name ?? ""}`));
-    const seenArt = new Set<string>();
-    const enemies: string[] = [];
-    for (const e of [...nonSlime, ...allEnemies]) {
-      const art = e.monsterResourceId || e.id;
-      if (seenArt.has(art)) continue;
-      seenArt.add(art);
-      enemies.push(e.id);
-      if (enemies.length >= 4) break;
+/** 구조화된 인자 결함(예: 적 없는 upsert_troop)에 대해서만 다음 호출을 제안한다(거절 문장 정규식 스크래핑 없음). */
+export function nextAfterFailure(tool: string, args: unknown, _failure: string, project: Project, available: ReadonlySet<string>, _used: ReadonlySet<string> = new Set()): NextCall | undefined {
+  if (tool === "upsert_troop" && available.has("upsert_troop") && args && typeof args === "object" && !Array.isArray(args)) {
+    const rec = args as Obj;
+    const nested = rec.troop && typeof rec.troop === "object" && !Array.isArray(rec.troop) ? (rec.troop as Obj) : undefined;
+    const troop = nested ?? rec;
+    const ids = Array.isArray(troop.enemyIds) ? troop.enemyIds : [];
+    const members = Array.isArray(troop.members) ? troop.members : [];
+    if (ids.length === 0 && members.length === 0) {
+      const enemies = (project.database?.enemies ?? []) as { id: string; name?: string }[];
+      const pick = enemies.find((e) => !e.id.toLowerCase().includes("slime")) ?? enemies[0];
+      if (pick) {
+        const fixed = { ...troop, enemyIds: [pick.id] };
+        const nextArgs = nested ? { ...rec, troop: fixed } : fixed;
+        return { verb: "upsert_troop", args: nextArgs, why: "troop needs at least one enemy", exact: true };
+      }
     }
-    return { verb: tool, args: { troop: { id: troop.id ?? "<troop id>", name: troop.name ?? "<name>", enemyIds: [enemies[0] ?? "<enemy id>"] } }, why: `put at least one enemy id in enemyIds (omit members instead of sending it empty) — enemy candidates: ${enemies.join(", ")}` };
   }
-  if (/이벤트를 찾을 수 없습니다|존재하지 않는 이벤트/u.test(body)) {
-    const list = eventListLine(project, mapId, 8);
-    const first = /이 맵의 이벤트:\s*([^\s,)…]+)/u.exec(body)?.[1];
-    if (list || first) return { verb: "get_event", args: { mapId: mapId ?? "<mapId>", eventId: "<an id from the list below>" }, why: `that id does not exist (deleted, or rebuilt with a new id) — events on that map: ${list || first}` };
-  }
-  // 칸 배치 거절: 선 장소(칸 배치로 깐 맵)는 layoutPatch 로 고치고, 아직 서지 않은 장소는 고친 배치 전체를 같은 이름으로 다시 보낸다.
-  // 없는 맵에 edit_place({mapId:""}) 를 이르면 그 호출이 다시 거절됐다(같은 판 13요청 25번) — 글에 든 find_pieces 는 id 를 찾는 보조일 뿐이다.
-  // 거절 글은 결과 JSON 그대로 올 때가 있다(따옴표가 \\" 로 온다).
-  const laid = /Rejected: the (?:interior layout|layout patch) for \\?"([^"\\]+)/u.exec(body);
-  if (laid) {
-    const stands = !!mapId && (project.maps[mapId]?.locations ?? []).some((l) => (l.tags ?? []).includes("interior-layout"));
-    if (stands && has("edit_place")) return { verb: "edit_place", args: { patch: { mapId, layoutPatch: { add_objects: [{ id: "<catalog id>", x: "<x>", y: "<y>" }] } } },
-      why: "this place stands — fix every problem the rejection names with one layout patch (remove_objects / add_objects with exact ids and cells, or replace whole fields); find_pieces(category) only looks up more ids" };
-    if (has("make_place")) return { verb: "make_place", args: { type: "interior", name: laid[1], layout: "<the full corrected layout>" },
-      why: "this place is not built yet — send the whole layout again under the same name with every named problem fixed" };
-  }
-  // 칩셋 계열 거절(도구 실행기): 이 프로젝트의 그림체가 아닌 칩셋으로 새 맵을 만들려 했다 — 빈 맵을 만들어 손으로 칠하게 하지 않고, 그 칩셋의 종류로 장소를 짓는 make_place 를 준다
-  // (2026-11-11 map-vqa 깔기 village-to-field: «create_map({})» 제안 뒤 48×36 빈 맵에 소품 12무더기만 놓였다).
-  if (/사용자 승인 없이 타일 그림체를 바꾸지 않는다/u.test(body) && has("make_place")) {
-    const name = [a.name, Array.isArray(a.names) ? a.names[0] : undefined].find((v): v is string => typeof v === "string" && v.trim() !== "");
-    return { verb: "make_place", args: { type: "<village (any outdoor place) | interior | dungeon | cave>", name: name ?? "<place name>" }, why: "this project's maps use another chipset family — make_place builds the place with that family's own pieces (no chipset to choose, no empty map to paint)" };
-  }
-  // 거절 글이 값을 채운 다음 호출을 이미 적었다(«Next call: …») — 같은 동사의 빈 뼈대를 덧붙이면 두 호출이 엇갈린다.
-  if (/(^|[^\[])Next call[^:\n]{0,60}: [a-z_]+\(/u.test(body)) return undefined;
-  // 거절 글이 다른 동사를 일렀다(«stamp_object·fill_region·move_event 로 고친다»): 그중 아직 안 쓴 것 하나.
-  const named = [...available].filter((v) => v !== tool && v !== "todo" && mentions(body, v)).sort((x, y) => body.indexOf(x) - body.indexOf(y));
-  const fresh = named.find((v) => !used.has(v)) ?? named[0];
-  if (fresh) {
-    // 고치기 결함이 짚은 칸이 있으면 뼈대에 넣는다(비평 «(3,10) 13×5»).
-    const at = /\((\d+)\s*,\s*(\d+)\)/u.exec(body);
-    const extra: Obj = at && (fresh === "stamp_object" || fresh === "move_event") ? { x: Number(at[1]), y: Number(at[2]) } : {};
-    return { verb: fresh, args: skeletonFor(fresh, mapId, extra), why: `the rejection names another way — ${fresh}` };
-  }
-  // 그림 판에 맵 밖·덮음 거절이 남았다: 빈 땅을 먼저 본다.
-  if (tool === "stamp_object" && has("inspect")) return { verb: "inspect", args: skeletonFor("inspect", mapId), why: "look for empty ground again (every nearby spot is blocked) — if there is none, todo block" };
   return undefined;
 }
 
-/**
- * H8 — 같은 항목에서 같은 거절이 두 번: 같은 동사·모양을 버리는 결정적 전략 글. 없으면 undefined.
- * item.source 가 model(새로 만들기)이면 새 맵 + 잇기, 고치기 항목(gate·critic·vqa)이면 꾸밈 한두 번 뒤 막힘.
- */
-export function strategyAfterRepeat(tool: string, failure: string, item: TodoItem | undefined, available: ReadonlySet<string>): { text: string; call?: NextCall } | undefined {
-  const body = failure.replace(/^[^:]*실행 실패:\s*/u, "");
-  const fixing = !!item && item.source !== "model";
-  if (tool === "edit_place" && /다시 짓기 안 함|다시 지을 방 구성도|기록이 없고/u.test(body)) {
-    if (fixing) return { text: "[Change strategy] Do not rebuild this place (edit_place only repeats the same refusal). Stamp one or two decorations at the flagged spot with stamp_object; if the issue remains, todo block(\"cannot rebuild this place — decorated only\") and move to the next item.", ...(available.has("stamp_object") ? { call: { verb: "stamp_object", args: skeletonFor("stamp_object", undefined), why: "decorate on top instead of rebuilding" } } : {}) };
-    return { text: "[Change strategy] Existing places are not rebuilt. If you need a new place, build a new map with make_place and link it with create_transfer_pair (the existing map stays as it is).", call: { verb: "make_place", args: skeletonFor("make_place"), why: "new map + link" } };
-  }
-  if (tool === "stamp_object" && /완성된 집|transfer 목적지|겹치지 않습니다|겹칩니다/u.test(body)) {
-    return { text: "[Change strategy] You cannot stamp here (house, transfer cell, or off the map). Pick empty ground with inspect, or if the picture is not essential, todo block(\"no place to put it\") and move to the next item.", call: { verb: "inspect", args: skeletonFor("inspect"), why: "look for empty ground" } };
-  }
-  if (tool === "create_transfer_pair") {
-    return { text: "[Change strategy] These two cells cannot be linked. Remove doorAt on both ends (the tool moves to a reachable cell) and call again with another edge road-end cell, or todo block(reason) if that fails too.", call: { verb: "create_transfer_pair", args: skeletonFor("create_transfer_pair"), why: "other cells, no doorAt" } };
-  }
+/** 같은 항목에서 같은 거절이 반복될 때 일반 전략 전환 안내만 돌려준다. */
+export function strategyAfterRepeat(tool: string, _failure: string, _item: TodoItem | undefined, _available: ReadonlySet<string>): { text: string; call?: NextCall } | undefined {
   return { text: `[Change strategy] ${tool} was refused twice for the same reason — do not repeat the same verb with the same argument shape. Use another verb, or todo block(reason) and move to the next item.` };
 }
 
 const PLACE_TYPE: Record<string, string> = { village: "village", interior: "interior", dungeon: "dungeon", cave: "cave", field: "village", street: "street" };
 
-/** H7 — 열린 항목의 다음 호출(기계 확인 종류에서). */
+/** H7 — 열린 항목의 다음 호출(구조화된 item.check 에서만). */
 export function nextForItem(item: TodoItem, project: Project, available: ReadonlySet<string>): NextCall | undefined {
   const c = item.check;
   const has = (v: string) => available.has(v);
   const mapId = (name?: string) => findMapId(project, name);
-  if (!c || c.kind === "none") {
-    // 관문·비평 항목: 글 속 맵 id 와 «edit_place·move_object·dress_room / add_event» 낱말로.
-    const m = /\((map_[\w-]+)\)/u.exec(item.content)?.[1];
-    const verb = ["add_event", "edit_place", "stamp_object", "move_event", "create_transfer_pair"].find((v) => has(v) && new RegExp(`(^|[^a-z_])${v}([^a-z_]|$)`, "u").test(item.content));
-    return verb ? { verb, args: skeletonFor(verb, m), why: "the verb named in the item" } : undefined;
-  }
+  if (!c || c.kind === "none") return undefined;
   switch (c.kind) {
     case "place":
       // 세계 청사진 게임(world.ts)이면 장소는 build_places 한 번이 짓는다 — 목록에 없는 장소면 add 로 더한다.

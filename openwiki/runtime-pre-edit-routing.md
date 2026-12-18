@@ -47,7 +47,7 @@ Phaser 에 실린 텍스처와 파일이 같다는 가정이 맞는지 확인하
 - **지상 위 돌출 구조 (`GameMap.visualTopOverhangPx`):** `src/project/mapVisualBounds.ts` 가 양수 정수(최대 4096)로 정규화하고, `playSceneCamera.ts` 가 relief 돌출과 최댓값으로 북쪽 카메라 경계를 넓힌다(타일·통행·좌표 불변).
 - **태양 지형 그림자:** 선택적 `map.sunlight`(기본 off)는 `src/project/sunlight.ts` 를 공유한다. 상세는 [sunlight-shadows.md](sunlight-shadows.md).
 - **★ 기물 뒤 주인공 실루엣 (2026-10-29):** `src/player/playerOcclusionGhost.ts`(`syncPlayerOcclusionGhost`)가 몸 칸 ★ 불투명 ≥ 0.35 또는 몸·머리 6:4 가중 ≥ 0.45 일 때 반투명(0.5) `player-occlusion-ghost` 를 ★ 그릇(250k) 위에 그린다. 충돌은 바꾸지 않는다.
-- **도트 게임 정수 배율 (2026-10-30):** `cameraZoom.pixelSnappedCameraZoom` 이 저작 배율 ≥ 1 을 가장 가까운 정수(최소 1)로 반올림해 표시한다(저장값 불변). 예외: 1 미만, `dialogueStyle: "dual-fullbody-veil"`, 논리 높이 > `PIXEL_ZOOM_SNAP_MAX_HEIGHT`(540). 도구에서는 `pixelZoomWarning` / `openingCameraZoomWarning` 으로 안내한다.
+- **도트 게임 정수 배율 (2026-10-30):** `cameraZoom.pixelSnappedCameraZoom` 이 저작 배율 ≥ 1 을 가장 가까운 정수(최소 1)로 반올림해 표시한다(저장값 불변). 예외: 1 미만, `dialogueStyle: "dual-fullbody-veil" | "cinematic-bust-veil"`, 논리 높이 > `PIXEL_ZOOM_SNAP_MAX_HEIGHT`(540). 도구에서는 `pixelZoomWarning` / `openingCameraZoomWarning` 으로 안내한다.
 - **작은 방 화면 맞춤 & 맵 밖 여백 (2026-10-28 ~ 2026-10-29):**
   - `smallMapFillZoom` / `mapViewScale.smallMapFitScale`: 두 축 모두 화면 안이면 작은 쪽, 한 축만 넘치면 좁은 축 채움(기본 시야 1.5배 상한)으로 확대한다. 단일 타일 크기 프로젝트는 `smallMapFillDensity` 로 캔버스 밀도를 2·3 까지 올려 정수 배율 확대를 확보한다.
   - `src/player/playSceneMapSkirt.ts`: 배경 그림 없는 여백 맵은 둘레 평균색(밝기 ≤ 0.32)과 4칸 이하 출구 토막을 바깥 8칸 연장하고, 어두운 둘레의 균일 천장 패턴(`ceilingFillFrame` + `coverEdgeOutlines`)으로 여백 계단 경계를 덮는다.

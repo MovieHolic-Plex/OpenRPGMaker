@@ -1,0 +1,3223 @@
+{
+  "packId": "mo2k-c18-industrial-port",
+  "title": "현대 오브젝트 2000 C18 — 공장·창고·항만·공사장 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (공장·창고·항만·공사장, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C18 (공장·창고·항만·공사장), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c18",
+    "3/4",
+    "object-gen-v2",
+    "산업",
+    "공장",
+    "창고",
+    "항만"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c18-pallet-rack-3t",
+      "name": "물류창고 3단 대형 오렌지·블루 파렛트랙",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "물류창고 3단 대형 오렌지·블루 파렛트랙 (공장·창고·항만·공사장 · c18_b01) — Heavy industrial warehouse blue-upright and orange-beam 3-tier steel pallet rack stacked with shrink-wrapped cardboard pallets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "물류창고 3단 대형 오렌지·블루 파렛트랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-forklift-yellow",
+      "name": "창고 노란색 전동 지게차(포크리프트)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "창고 노란색 전동 지게차(포크리프트) (공장·창고·항만·공사장 · c18_b01) — Compact bright-yellow industrial electric warehouse forklift with roll cage, flashing amber beacon, and steel lifting forks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "창고 노란색 전동 지게차(포크리프트)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-pallet-jack-hand",
+      "name": "수동 핸드파렛트 트럭(자키) & 목재파렛트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수동 핸드파렛트 트럭(자키) & 목재파렛트 (공장·창고·항만·공사장 · c18_b01) — Bright-orange hydraulic manual pallet jack lifting a timber shipping pallet stacked with taped brown delivery boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "수동 핸드파렛트 트럭(자키) & 목재파렛트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-parcel-conveyor",
+      "name": "택배 물류센터 자동 바코드 분류 컨베이어",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "택배 물류센터 자동 바코드 분류 컨베이어 (공장·창고·항만·공사장 · c18_b01) — Long steel warehouse roller conveyor belt with overhead red-laser barcode scanner arch sorting taped courier parcels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "택배 물류센터 자동 바코드 분류 컨베이어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-roll-cage-cart",
+      "name": "물류 롤테이너 철망 카트 & 택배박스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "물류 롤테이너 철망 카트 & 택배박스 (공장·창고·항만·공사장 · c18_b01) — Tall galvanized wire-mesh rolling warehouse rolltainer cage cart packed neatly with labeled shipping cartons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "물류 롤테이너 철망 카트 & 택배박스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-loading-dock-b",
+      "name": "물류센터 도크 레벨러 & 고무 범퍼 도어",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "물류센터 도크 레벨러 & 고무 범퍼 도어 (공장·창고·항만·공사장 · c18_b01) — Industrial warehouse truck-loading dock bay with ribbed grey shutter door, yellow/black hazard bumpers, and dock signal light",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "물류센터 도크 레벨러 & 고무 범퍼 도어"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-packing-bench-w",
+      "name": "창고 포장 작업대 & 테이프·에어캡 롤",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "창고 포장 작업대 & 테이프·에어캡 롤 (공장·창고·항만·공사장 · c18_b01) — Fulfillment packing workstation with overhead kraft-paper & bubble-wrap roll dispensers, shipping scale, and label printer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "창고 포장 작업대 & 테이프·에어캡 롤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-pallet-stack-wd",
+      "name": "창고 목재 파렛트 적재 더미 & 랩핑기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "창고 목재 파렛트 적재 더미 & 랩핑기 (공장·창고·항만·공사장 · c18_b01) — Neatly stacked pile of weathered pine warehouse Euro-pallets beside a stretch-film pallet-wrapping turntable stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "창고 목재 파렛트 적재 더미 & 랩핑기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-warehouse-scale",
+      "name": "물류창고 대형 화물 바닥 전자저울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물류창고 대형 화물 바닥 전자저울 (공장·창고·항만·공사장 · c18_b01) — Heavy diamond-plate steel industrial platform cargo floor scale linked to a tall pole LED digital weight readout",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "물류창고 대형 화물 바닥 전자저울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-hand-truck-dolly",
+      "name": "물류 구루마(핸드카트) & 종이박스 적재",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물류 구루마(핸드카트) & 종이박스 적재 (공장·창고·항만·공사장 · c18_b01) — Blue folding flatbed platform push-trolley loaded with a tall stack of taped brown moving boxes and cargo straps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "물류 구루마(핸드카트) & 종이박스 적재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-robot-arm-orange",
+      "name": "스마트공장 오렌지 산업용 6축 로봇암",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "스마트공장 오렌지 산업용 6축 로봇암 (공장·창고·항만·공사장 · c18_b02) — KUKA-style vivid safety-orange articulated 6-axis industrial welding robot arm bolted to a yellow-striped safety pedestal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "스마트공장 오렌지 산업용 6축 로봇암"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cnc-mill-machine",
+      "name": "정밀 가공공장 대형 CNC 머시닝센터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "정밀 가공공장 대형 CNC 머시닝센터 (공장·창고·항만·공사장 · c18_b02) — Enclosed white-and-navy industrial CNC vertical machining center with illuminated sliding window, coolant nozzles, and side control panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "정밀 가공공장 대형 CNC 머시닝센터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-plc-control-cab",
+      "name": "공장 자동화 PLC 전기제어반 & 경광등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공장 자동화 PLC 전기제어반 & 경광등 (공장·창고·항만·공사장 · c18_b02) — Light-grey industrial steel electrical PLC control cabinet crowned with a red/amber/green tower stack-light and analog gauges",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 자동화 PLC 전기제어반 & 경광등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-assembly-belt-ln",
+      "name": "전자공장 자동 조립 컨베이어 & 검사기",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전자공장 자동 조립 컨베이어 & 검사기 (공장·창고·항만·공사장 · c18_b02) — Clean factory automated green-belt electronics assembly conveyor carrying green PCB circuit boards under an inspection camera hood",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "전자공장 자동 조립 컨베이어 & 검사기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-hydraulic-press",
+      "name": "금속 프레스 공장 대형 유압 프레스기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금속 프레스 공장 대형 유압 프레스기 (공장·창고·항만·공사장 · c18_b02) — Heavy industrial teal-blue steel C-frame hydraulic stamping press machine with twin safety light curtains and red stop buttons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "금속 프레스 공장 대형 유압 프레스기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-welding-booth-sp",
+      "name": "철공소 용접 작업대 & 그린 차광 커튼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철공소 용접 작업대 & 그린 차광 커튼 (공장·창고·항만·공사장 · c18_b02) — Industrial steel welding table cluttered with clamps, MIG welder unit, welding helmet, and translucent green safety curtain screen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "철공소 용접 작업대 & 그린 차광 커튼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-air-compressor-i",
+      "name": "공장 대형 블루 산업용 에어콤프레셔 탱크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 대형 블루 산업용 에어콤프레셔 탱크 (공장·창고·항만·공사장 · c18_b02) — Horizontal royal-blue industrial pressurized air-compressor tank topped with twin cast-iron piston pumps, pressure dial, and coiled hose",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 대형 블루 산업용 에어콤프레셔 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-factory-kpi-brd",
+      "name": "공장 현장 무재해 현황판 & 생산목표 전광판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 현장 무재해 현황판 & 생산목표 전광판 (공장·창고·항만·공사장 · c18_b02) — Industrial green-and-white factory safety board displaying glowing LED 'SAFE DAYS: 365' and production target counters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 현장 무재해 현황판 & 생산목표 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-agv-factory-bot",
+      "name": "스마트팩토리 자율주행 물류로봇(AGV)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스마트팩토리 자율주행 물류로봇(AGV) (공장·창고·항만·공사장 · c18_b02) — Low-profile yellow-and-charcoal autonomous factory AGV mobile transport robot with cyan LIDAR bumper carrying a blue parts tote",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "스마트팩토리 자율주행 물류로봇(AGV)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-lathe-metalwork",
+      "name": "기계공장 정밀 범용 선반(메탈 레이스)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기계공장 정밀 범용 선반(메탈 레이스) (공장·창고·항만·공사장 · c18_b02) — Classic industrial slate-green metalworking precision lathe machine with chuck, carriage handwheels, work lamp, and curled steel shavings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "기계공장 정밀 범용 선반(메탈 레이스)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-tool-chest-red",
+      "name": "정비·공장 대형 레드 이동식 서랍 공구함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정비·공장 대형 레드 이동식 서랍 공구함 (공장·창고·항만·공사장 · c18_b03) — Gleaming crimson Snap-on style rolling steel mechanic's multi-drawer tool chest topped with wrenches and a socket case",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "정비·공장 대형 레드 이동식 서랍 공구함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-tool-pegboard-wk",
+      "name": "작업실 공구 벽면 페그보드 & 바이스 작업대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "작업실 공구 벽면 페그보드 & 바이스 작업대 (공장·창고·항만·공사장 · c18_b03) — Heavy steel-and-oak workshop bench with blue bench vise below a dense pegboard neatly hung with hammers, saws, and wrenches",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "작업실 공구 벽면 페그보드 & 바이스 작업대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-oil-drums-trio",
+      "name": "공장 위험물 드럼통 3종(레드·블루·옐로)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 위험물 드럼통 3종(레드·블루·옐로) (공장·창고·항만·공사장 · c18_b03) — Cluster of three ribbed 55-gallon industrial steel oil & chemical drums in crimson, royal blue, and hazard yellow on a spill pallet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 위험물 드럼통 3종(레드·블루·옐로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-ibc-chemical-tk",
+      "name": "공장 철망 케이지 IBC 대형 액체탱크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 철망 케이지 IBC 대형 액체탱크 (공장·창고·항만·공사장 · c18_b03) — Translucent white plastic 1000L industrial IBC chemical tote tank encased in a galvanized tubular steel grid cage on a pallet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 철망 케이지 IBC 대형 액체탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-gas-cylinder-rk",
+      "name": "용접용 산소·아르곤 고압가스통 보관랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "용접용 산소·아르곤 고압가스통 보관랙 (공장·창고·항만·공사장 · c18_b03) — Chained steel industrial safety cage upright-holding green oxygen, maroon acetylene, and grey argon high-pressure gas cylinders",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "용접용 산소·아르곤 고압가스통 보관랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-hazard-cabinet",
+      "name": "공장 노란색 인화성 위험물 방화 보관함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공장 노란색 인화성 위험물 방화 보관함 (공장·창고·항만·공사장 · c18_b03) — Bright safety-yellow double-door OSHA flammable liquid steel storage cabinet labeled with red flame hazard diamond placards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 노란색 인화성 위험물 방화 보관함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-eye-wash-safety",
+      "name": "공장 비상 세안·안전샤워 스테이션",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공장 비상 세안·안전샤워 스테이션 (공장·창고·항만·공사장 · c18_b03) — High-visibility safety-green and yellow industrial emergency eyewash bowl and overhead drench shower pole with green cross sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 비상 세안·안전샤워 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-hardhat-vest-rk",
+      "name": "현장 입구 안전모·안전조끼·보호구 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현장 입구 안전모·안전조끼·보호구 거치대 (공장·창고·항만·공사장 · c18_b03) — Jobsite safety rack neatly hanging white & yellow construction hardhats, neon reflective safety vests, and work gloves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "현장 입구 안전모·안전조끼·보호구 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-industrial-pipe",
+      "name": "공장 대형 밸브 매니폴드 & 압력계 배관",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 대형 밸브 매니폴드 & 압력계 배관 (공장·창고·항만·공사장 · c18_b03) — Heavy industrial steel steam-and-water pipe manifold fitted with crimson wheel shutoff valves, brass pressure gauges, and flange bolts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 대형 밸브 매니폴드 & 압력계 배관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-parts-bin-rack",
+      "name": "공장 볼트·너트 컬러 부품함 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공장 볼트·너트 컬러 부품함 선반 (공장·창고·항만·공사장 · c18_b03) — Workshop steel louvered shelving rack packed with rows of neatly sorted blue, red, and yellow stackable plastic hardware parts bins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 볼트·너트 컬러 부품함 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-container-red",
+      "name": "항만 20ft 레드 코러게이트 해상 컨테이너",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "항만 20ft 레드 코러게이트 해상 컨테이너 (공장·창고·항만·공사장 · c18_b04) — Iconic corrugated crimson-red 20-foot steel intermodal shipping container with heavy steel locking bars, white serial stencil, and corner castings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "항만 20ft 레드 코러게이트 해상 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-container-blue",
+      "name": "항만 20ft 네이비 블루 해상 컨테이너(개방)",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "항만 20ft 네이비 블루 해상 컨테이너(개방) (공장·창고·항만·공사장 · c18_b04) — Corrugated royal-blue shipping container with weathered ribs, cargo seal markings, and visible wooden crate stacks inside a cracked door",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "항만 20ft 네이비 블루 해상 컨테이너(개방)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-container-reefer",
+      "name": "항만 화이트 냉동·냉장 리퍼 컨테이너",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "항만 화이트 냉동·냉장 리퍼 컨테이너 (공장·창고·항만·공사장 · c18_b04) — Crisp white insulated maritime refrigerated reefer container fitted with an integrated front cooling fan grille and digital temp unit",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "항만 화이트 냉동·냉장 리퍼 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-port-bollard-hd",
+      "name": "부두 대형 주철 선박 계류 볼라드 & 굵은 밧줄",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 대형 주철 선박 계류 볼라드 & 굵은 밧줄 (공장·창고·항만·공사장 · c18_b04) — Massive weathered yellow-painted cast-iron harbor mooring bollard wrapped tightly in thick coiled marine hawser rope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "부두 대형 주철 선박 계류 볼라드 & 굵은 밧줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cargo-crate-wood",
+      "name": "항만 수출용 대형 목재 화물 크레이트 2종",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "항만 수출용 대형 목재 화물 크레이트 2종 (공장·창고·항만·공사장 · c18_b04) — Heavy diagonally-braced pine export shipping crates stamped with fragile glass & up-arrow stencils beside steel banding straps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "항만 수출용 대형 목재 화물 크레이트 2종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-fishing-nets-b",
+      "name": "어항 부두 그물망·주황 부표·어획물 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어항 부두 그물망·주황 부표·어획물 상자 (공장·창고·항만·공사장 · c18_b04) — Authentic harbor pier vignette of piled emerald fishing nets, glossy orange glass/plastic floats, and blue iced seafood baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "어항 부두 그물망·주황 부표·어획물 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-port-gate-check",
+      "name": "부두 항만 보안 검문 초소 & 차단바",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부두 항만 보안 검문 초소 & 차단바 (공장·창고·항만·공사장 · c18_b04) — Harbor terminal white-and-navy security checkpoint guard cabin with striped cargo barrier arm and glowing 'PORT GATE' sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "부두 항만 보안 검문 초소 & 차단바"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-anchor-chain-dk",
+      "name": "선착장 대형 철제 닻(앵커) & 녹슨 사슬",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선착장 대형 철제 닻(앵커) & 녹슨 사슬 (공장·창고·항만·공사장 · c18_b04) — Monumental dark-iron ship's anchor resting on timber dunnage beside a coiled heap of heavy rust-patinated maritime chain links",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "선착장 대형 철제 닻(앵커) & 녹슨 사슬"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-dock-crane-base",
+      "name": "부두 소형 화물 지브 크레인(호이스트)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "부두 소형 화물 지브 크레인(호이스트) (공장·창고·항만·공사장 · c18_b04) — Bright-yellow pedestal harbor pier slewing jib crane with taut steel hoist cable, yellow-striped hook block, and counterweights",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "부두 소형 화물 지브 크레인(호이스트)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-dock-buoy-bell",
+      "name": "항만 정비장 붉은 해상 등부표(부이)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "항만 정비장 붉은 해상 등부표(부이) (공장·창고·항만·공사장 · c18_b04) — Tall crimson maritime navigation channel lattice buoy sitting on the dockyard for maintenance with solar beacon lantern on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "항만 정비장 붉은 해상 등부표(부이)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-scaffold-frame",
+      "name": "공사장 강관 비계(아시바) 2단 발판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공사장 강관 비계(아시바) 2단 발판 (공장·창고·항만·공사장 · c18_b05) — Two-tier galvanized steel construction scaffolding frame with cross braces, perforated metal catwalk planks, and climbing ladder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장 강관 비계(아시바) 2단 발판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cement-mixer-or",
+      "name": "공사장 오렌지 전동 시멘트 믹서기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공사장 오렌지 전동 시멘트 믹서기 (공장·창고·항만·공사장 · c18_b05) — Wheeled bright-orange tilted-drum portable construction concrete mixer splattered with wet grey mortar beside cement bags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장 오렌지 전동 시멘트 믹서기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-diesel-generator",
+      "name": "건설현장 대형 방음 디젤 발전기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "건설현장 대형 방음 디젤 발전기 (공장·창고·항만·공사장 · c18_b05) — Industrial bright-yellow soundproofed portable construction diesel generator box with exhaust stack, louvers, and heavy power cables",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "건설현장 대형 방음 디젤 발전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-site-office-box",
+      "name": "공사현장 조립식 컨테이너 현장사무실",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "공사현장 조립식 컨테이너 현장사무실 (공장·창고·항만·공사장 · c18_b05) — White-and-blue prefabricated construction-site office cabin with aluminum window, air-conditioner unit, entrance step, and 'SITE OFFICE' plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사현장 조립식 컨테이너 현장사무실"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-portable-toilet",
+      "name": "공사현장 이동식 간이화장실(블루)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공사현장 이동식 간이화장실(블루) (공장·창고·항만·공사장 · c18_b05) — Classic royal-blue molded-plastic construction jobsite portable toilet cabin with white roof vent pipe and occupancy lock",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사현장 이동식 간이화장실(블루)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-brick-pallet-st",
+      "name": "공사장 적벽돌·시멘트포대 자재 파렛트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공사장 적벽돌·시멘트포대 자재 파렛트 (공장·창고·항만·공사장 · c18_b05) — Jobsite material staging pallet stacked neatly with terracotta red bricks, grey Portland cement sacks, and a metal mortar trough",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장 적벽돌·시멘트포대 자재 파렛트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-rebar-ibeam-stk",
+      "name": "공사장 H빔 철골·철근 묶음 적재",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공사장 H빔 철골·철근 묶음 적재 (공장·창고·항만·공사장 · c18_b05) — Heavy construction-yard stack of primer-red structural steel H-beams and bundled ribbed rebar rods resting on timber cribbing",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장 H빔 철골·철근 묶음 적재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-site-fence-rpp",
+      "name": "공사현장 가설 방음벽(RPP) & 안전수칙",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공사현장 가설 방음벽(RPP) & 안전수칙 (공장·창고·항만·공사장 · c18_b05) — Tall light-grey ribbed construction perimeter noise-barrier wall panel striped with yellow/black base and 'SAFETY FIRST' green banner",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사현장 가설 방음벽(RPP) & 안전수칙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-light-tower-job",
+      "name": "야간 공사현장 이동식 투광 조명탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "야간 공사현장 이동식 투광 조명탑 (공장·창고·항만·공사장 · c18_b05) — Wheeled yellow construction-site telescoping floodlight trailer mast beaming bright white halogen work lamps downward",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "야간 공사현장 이동식 투광 조명탑"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cable-spool-big",
+      "name": "공사장 대형 목재 전력 케이블 드럼릴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공사장 대형 목재 전력 케이블 드럼릴 (공장·창고·항만·공사장 · c18_b05) — Giant weathered wooden industrial cable drum spool wound thickly with heavy black high-voltage underground power cable",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장 대형 목재 전력 케이블 드럼릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-substation-tr",
+      "name": "변전소 대형 고압 변압기 & 애자 부싱",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "변전소 대형 고압 변압기 & 애자 부싱 (공장·창고·항만·공사장 · c18_b06) — Industrial grey high-voltage electrical substation power transformer with cooling fin banks and tall ceramic porcelain insulator bushings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "변전소 대형 고압 변압기 & 애자 부싱"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-battery-ess-cab",
+      "name": "신재생 에너지 대용량 ESS 배터리 컨테이너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "신재생 에너지 대용량 ESS 배터리 컨테이너 (공장·창고·항만·공사장 · c18_b06) — Sleek white-and-emerald grid-scale Energy Storage System (ESS) battery bank cabinet with glowing cyan charge bar and cooling louvers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "신재생 에너지 대용량 ESS 배터리 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-solar-tracker-g",
+      "name": "태양광 발전소 대형 추적식 솔라패널",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "태양광 발전소 대형 추적식 솔라패널 (공장·창고·항만·공사장 · c18_b06) — Industrial ground-mounted dual-axis pedestal solar power array angled crisply with deep-blue crystalline photovoltaic cells",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "태양광 발전소 대형 추적식 솔라패널"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-hydrogen-tank-h",
+      "name": "수소충전소 고압 수소 저장 탱크 뱅크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "수소충전소 고압 수소 저장 탱크 뱅크 (공장·창고·항만·공사장 · c18_b06) — Clean futuristic white-and-cyan horizontally stacked high-pressure hydrogen storage cylinders labeled 'H2' inside a steel frame",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "수소충전소 고압 수소 저장 탱크 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-boiler-furnace",
+      "name": "공장·기계실 대형 산업용 증기 보일러",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공장·기계실 대형 산업용 증기 보일러 (공장·창고·항만·공사장 · c18_b06) — Heavy matte-blue horizontal industrial steam boiler furnace with bright red burner head, pressure dial, and insulated flue pipe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장·기계실 대형 산업용 증기 보일러"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-water-pump-skid",
+      "name": "정수장·기계실 대형 원심 펌프 스키드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정수장·기계실 대형 원심 펌프 스키드 (공장·창고·항만·공사장 · c18_b06) — Industrial steel-skid mounted twin blue electric centrifugal water pumps connected to flanged pipes and red check valves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "정수장·기계실 대형 원심 펌프 스키드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-silo-grain-mini",
+      "name": "공장 원료 저장 원통형 스텐 사일로 호퍼",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "공장 원료 저장 원통형 스텐 사일로 호퍼 (공장·창고·항만·공사장 · c18_b06) — Tall gleaming silver cylindrical factory raw-material storage silo tank tapering to a bottom discharge hopper on steel legs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 원료 저장 원통형 스텐 사일로 호퍼"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cooling-tower-i",
+      "name": "공장 옥외 원형 냉각수 쿨링타워",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공장 옥외 원형 냉각수 쿨링타워 (공장·창고·항만·공사장 · c18_b06) — Industrial fiberglass light-blue circular water cooling tower with top fan shroud, side maintenance ladder, and misty vapor top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 옥외 원형 냉각수 쿨링타워"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-telecom-tower-b",
+      "name": "산업단지 5G·마이크로웨이브 통신 철탑 기지국",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "산업단지 5G·마이크로웨이브 통신 철탑 기지국 (공장·창고·항만·공사장 · c18_b06) — Galvanized lattice steel industrial communications mast fitted with white 5G sector antennas, drum relay dish, and red beacon",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "산업단지 5G·마이크로웨이브 통신 철탑 기지국"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-scada-control-r",
+      "name": "발전소 중앙제어실(SCADA) 대형 감시 콘솔",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "발전소 중앙제어실(SCADA) 대형 감시 콘솔 (공장·창고·항만·공사장 · c18_b06) — High-tech power-plant SCADA operations console desk with triple glowing schematic grid displays, mimic dials, and red emergency stop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "발전소 중앙제어실(SCADA) 대형 감시 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-rail-buffer-stp",
+      "name": "철도 종점 선로 차막이(버퍼 스톱)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철도 종점 선로 차막이(버퍼 스톱) (공장·창고·항만·공사장 · c18_b07) — Heavy weathered steel railway track end buffer-stop painted with bright red-and-white warning stripes and twin round bumpers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "철도 종점 선로 차막이(버퍼 스톱)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-rail-signal-mast",
+      "name": "철도 화물선 3색 갠트리 신호기 기둥",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "철도 화물선 3색 갠트리 신호기 기둥 (공장·창고·항만·공사장 · c18_b07) — Slender railway steel mast mounting a black hooded 3-aspect red/amber/green signal head, ladder rungs, and relay cabinet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "철도 화물선 3색 갠트리 신호기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-rail-switch-lev",
+      "name": "차량기지 수동 선로전환기(포인트 레버)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "차량기지 수동 선로전환기(포인트 레버) (공장·창고·항만·공사장 · c18_b07) — Classic yellow-and-black weighted cast-iron railway yard manual track switch throw-lever beside steel rail sleepers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "차량기지 수동 선로전환기(포인트 레버)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-mine-ore-cart",
+      "name": "광산·터널 공사 레일 광차(트럭카트)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광산·터널 공사 레일 광차(트럭카트) (공장·창고·항만·공사장 · c18_b07) — Rugged rusted-steel narrow-gauge tunnel excavation rail tipper cart brimming with crushed grey granite boulders and gravel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "광산·터널 공사 레일 광차(트럭카트)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-hopper-chute-gr",
+      "name": "채석장 골재·자갈 배출 호퍼 슈트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "채석장 골재·자갈 배출 호퍼 슈트 (공장·창고·항만·공사장 · c18_b07) — Elevated weathered steel quarry gravel-loading funnel hopper on braced H-beam legs pouring a neat pyramid of pale crushed stone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "채석장 골재·자갈 배출 호퍼 슈트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-conveyor-bulk",
+      "name": "골재장 경사 벌크 자갈 컨베이어 벨트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "골재장 경사 벌크 자갈 컨베이어 벨트 (공장·창고·항만·공사장 · c18_b07) — Inclined steel truss industrial bulk-aggregate conveyor belt carrying dark gravel upward over rubber idler rollers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "골재장 경사 벌크 자갈 컨베이어 벨트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-train-wheelset",
+      "name": "철도 차량기지 예비 철도차륜 대차(보기)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철도 차량기지 예비 철도차륜 대차(보기) (공장·창고·항만·공사장 · c18_b07) — Heavy industrial machined-steel locomotive wheelset axle assembly resting on yellow safety chocks in a rail maintenance depot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "철도 차량기지 예비 철도차륜 대차(보기)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-tunnel-fan-jet",
+      "name": "터널·지하공사 대형 제트 환기 송풍기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "터널·지하공사 대형 제트 환기 송풍기 (공장·창고·항만·공사장 · c18_b07) — Cylindrical safety-yellow industrial tunnel axial ventilation jet-fan turbine with protective front mesh grille and exhaust duct",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "터널·지하공사 대형 제트 환기 송풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-weighbridge-cab",
+      "name": "덤프트럭 계근대(트럭 스케일) 검수 초소",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "덤프트럭 계근대(트럭 스케일) 검수 초소 (공장·창고·항만·공사장 · c18_b07) — Quarry/freight-yard compact steel weighbridge scale-house booth with glowing red LED tonnage sign reading '24.8t'",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "덤프트럭 계근대(트럭 스케일) 검수 초소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-sand-gravel-pile",
+      "name": "공사장·골재장 모래·자갈 야적 더미 & 삽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공사장·골재장 모래·자갈 야적 더미 & 삽 (공장·창고·항만·공사장 · c18_b07) — Mounded golden construction sand & grey crushed-stone stockpile edged with concrete retention blocks and a leaning steel shovel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장·골재장 모래·자갈 야적 더미 & 삽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-brewery-tank-ss",
+      "name": "수제맥주 양조장 스텐 발효 브라이트탱크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수제맥주 양조장 스텐 발효 브라이트탱크 (공장·창고·항만·공사장 · c18_b08) — Gleaming mirror-polished conical stainless-steel craft-brewery fermentation tank with pressure gauge, sight glass, and sanitary pipes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "수제맥주 양조장 스텐 발효 브라이트탱크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-bottling-line-f",
+      "name": "음료·맥주공장 자동 병입·라벨링 라인",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "음료·맥주공장 자동 병입·라벨링 라인 (공장·창고·항만·공사장 · c18_b08) — Clean stainless-steel beverage bottling conveyor line marching neat rows of emerald glass bottles beneath a filler capping head",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "음료·맥주공장 자동 병입·라벨링 라인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-keg-stack-metal",
+      "name": "양조장 스텐 생맥주 케그통 4개 파렛트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "양조장 스텐 생맥주 케그통 4개 파렛트 (공장·창고·항만·공사장 · c18_b08) — Four brushed-stainless beer kegs strapped neatly onto a blue plastic brewery pallet ready for bar dispatch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "양조장 스텐 생맥주 케그통 4개 파렛트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cold-storage-dr",
+      "name": "식품창고 대형 스텐 냉동창고 슬라이딩도어",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "식품창고 대형 스텐 냉동창고 슬라이딩도어 (공장·창고·항만·공사장 · c18_b08) — Thick insulated stainless walk-in cold-storage freezer sliding door with heavy lever latch, '-18°C' LED display, and plastic strip curtain",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "식품창고 대형 스텐 냉동창고 슬라이딩도어"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-scrap-baler-pr",
+      "name": "재활용센터 폐지·캔 압축 베일러 기계",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "재활용센터 폐지·캔 압축 베일러 기계 (공장·창고·항만·공사장 · c18_b08) — Industrial forest-green hydraulic cardboard & aluminum-can recycling baler machine beside a tightly wired cube of crushed boxes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "재활용센터 폐지·캔 압축 베일러 기계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-scrap-metal-bin",
+      "name": "고물상·재활용장 대형 철제 고철 스킵 컨테이너",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "고물상·재활용장 대형 철제 고철 스킵 컨테이너 (공장·창고·항만·공사장 · c18_b08) — Weathered blue-grey open-top industrial roll-off scrap-metal skip bin overflowing with twisted pipes, gears, and sheet steel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "고물상·재활용장 대형 철제 고철 스킵 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-grain-sacks-pal",
+      "name": "식자재창고 밀가루·쌀 20kg 포대 파렛트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "식자재창고 밀가루·쌀 20kg 포대 파렛트 (공장·창고·항만·공사장 · c18_b08) — Crisply stacked warehouse timber pallet piled high with plump beige woven burlap & kraft flour/rice sacks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "식자재창고 밀가루·쌀 20kg 포대 파렛트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cleanroom-airsh",
+      "name": "반도체·식품공장 클린룸 에어샤워 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "반도체·식품공장 클린룸 에어샤워 부스 (공장·창고·항만·공사장 · c18_b08) — Sterile white-and-glass high-tech factory cleanroom air-shower entry booth glowing soft cyan with stainless air-jet nozzles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "반도체·식품공장 클린룸 에어샤워 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-coffee-roast-xl",
+      "name": "대형 로스터리 공장 산업용 원두 로스터",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 로스터리 공장 산업용 원두 로스터 (공장·창고·항만·공사장 · c18_b08) — Heavy matte-black and brass industrial 30kg coffee bean roasting drum connected to a circular cooling tray & chaff cyclone tower",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "대형 로스터리 공장 산업용 원두 로스터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-milk-pasteurize",
+      "name": "유가공 공장 스텐 살균 탱크 & 배관 패널",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유가공 공장 스텐 살균 탱크 & 배관 패널 (공장·창고·항만·공사장 · c18_b08) — Sanitary stainless-steel dairy-plant pasteurizer tank cluster with curved milk transfer tubes and glowing digital temp monitor",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "유가공 공장 스텐 살균 탱크 & 배관 패널"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-mini-excavator",
+      "name": "공사장 노란색 미니 굴착기(포크레인)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공사장 노란색 미니 굴착기(포크레인) (공장·창고·항만·공사장 · c18_b09) — Compact bright-yellow rubber-tracked mini hydraulic construction excavator with glass cab, articulated boom arm, and toothed steel bucket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장 노란색 미니 굴착기(포크레인)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-scissor-lift-yl",
+      "name": "창고·현장 전동 시저리프트 고소작업대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "창고·현장 전동 시저리프트 고소작업대 (공장·창고·항만·공사장 · c18_b09) — Safety-orange and steel mobile electric scissor-lift aerial work platform with criss-cross hydraulic struts and top guardrail deck",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "창고·현장 전동 시저리프트 고소작업대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-road-roller-sm",
+      "name": "아스팔트 공사 소형 진동 롤러 장비",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아스팔트 공사 소형 진동 롤러 장비 (공장·창고·항만·공사장 · c18_b09) — Compact yellow-and-black walk-behind/ride-on asphalt compaction road roller with heavy steel cylindrical drum",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "아스팔트 공사 소형 진동 롤러 장비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-plate-compactor",
+      "name": "보도블록 공사 콤팩터 다짐기 & 컷팅기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보도블록 공사 콤팩터 다짐기 & 컷팅기 (공장·창고·항만·공사장 · c18_b09) — Construction sidewalk paving equipment pair: yellow vibrating plate compactor beside a wheeled red concrete floor saw",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "보도블록 공사 콤팩터 다짐기 & 컷팅기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-jackhammer-cart",
+      "name": "도로 굴착 착암기(브레이커) & 에어호스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 굴착 착암기(브레이커) & 에어호스 (공장·창고·항만·공사장 · c18_b09) — Heavy pneumatic street-breaking jackhammer leaning on a yellow wheel cart trailing a thick coiled air-compressor hose",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "도로 굴착 착암기(브레이커) & 에어호스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-survey-total-st",
+      "name": "토목 측량 삼각대 토탈스테이션(광파기)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "토목 측량 삼각대 토탈스테이션(광파기) (공장·창고·항만·공사장 · c18_b09) — Bright-yellow surveyor's aluminum tripod mounting a precision orange-and-black optical total-station laser transit instrument",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "토목 측량 삼각대 토탈스테이션(광파기)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-site-wheelbarrow",
+      "name": "공사장 철제 손수레(리야카) & 모래·삽",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공사장 철제 손수레(리야카) & 모래·삽 (공장·창고·항만·공사장 · c18_b09) — Weathered blue steel construction wheelbarrow heaped with grey mortar mix, brick trowel, and rubber boots beside it",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사장 철제 손수레(리야카) & 모래·삽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-step-ladder-al",
+      "name": "현장 대형 알루미늄 A형 사다리 & 페인트통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "현장 대형 알루미늄 A형 사다리 & 페인트통 (공장·창고·항만·공사장 · c18_b09) — Tall silver folding aluminum construction A-frame stepladder perched with a yellow paint bucket, roller, and warning cone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "현장 대형 알루미늄 A형 사다리 & 페인트통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-flood-pump-hose",
+      "name": "현장 배수 엔진 양수기 & 대형 배수호스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "현장 배수 엔진 양수기 & 대형 배수호스 (공장·창고·항만·공사장 · c18_b09) — Red tubular-frame portable gasoline dewatering pump connected to a flat-rolled blue heavy-duty discharge hose",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "현장 배수 엔진 양수기 & 대형 배수호스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-site-blueprint-t",
+      "name": "공사현장 설계도면 테이블 & 안전모",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공사현장 설계도면 테이블 & 안전모 (공장·창고·항만·공사장 · c18_b09) — Plywood sawhorse jobsite supervisor table spread with unrolled architectural blue-line drawings, yellow hardhat, radio, and coffee thermos",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공사현장 설계도면 테이블 & 안전모"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-fire-ext-cart",
+      "name": "공장 대형 바퀴식 소화기 카트 & 모래함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 대형 바퀴식 소화기 카트 & 모래함 (공장·창고·항만·공사장 · c18_b10) — Bright-crimson industrial wheeled large-capacity fire-extinguisher cylinder beside a red metal fire-sand bucket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 대형 바퀴식 소화기 카트 & 모래함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cable-reel-orange",
+      "name": "현장 오렌지 산업용 공업 리드선 릴",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "현장 오렌지 산업용 공업 리드선 릴 (공장·창고·항만·공사장 · c18_b10) — Heavy-duty safety-orange industrial extension-cord steel reel wound with thick black jobsite power cable",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "현장 오렌지 산업용 공업 리드선 릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-jerrycans-fuel",
+      "name": "현장 경유·휘발유 금속 제리캔 3개 세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "현장 경유·휘발유 금속 제리캔 3개 세트 (공장·창고·항만·공사장 · c18_b10) — Row of rugged stamped-steel military/industrial fuel jerrycans in crimson gasoline red, diesel yellow, and olive drab",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "현장 경유·휘발유 금속 제리캔 3개 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-work-light-tripod",
+      "name": "현장 2구 LED 삼각대 작업등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "현장 2구 LED 삼각대 작업등 (공장·창고·항만·공사장 · c18_b10) — Yellow telescoping construction tripod work light beaming twin dazzling white LED floodlamp panels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "현장 2구 LED 삼각대 작업등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-cardboard-bale-p",
+      "name": "창고 접힌 택배박스 번들 & 랩롤 소품",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "창고 접힌 택배박스 번들 & 랩롤 소품 (공장·창고·항만·공사장 · c18_b10) — Tidy warehouse staging bundle of flattened corrugated shipping cartons tied with twine beside clear stretch-wrap rolls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "창고 접힌 택배박스 번들 & 랩롤 소품"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-shop-vac-drum",
+      "name": "공장 업소용 대형 스텐 습식 진공청소기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 업소용 대형 스텐 습식 진공청소기 (공장·창고·항만·공사장 · c18_b10) — Heavy wheeled stainless-steel and yellow industrial wet/dry shop-vac drum cleaner with corrugated black suction hose",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 업소용 대형 스텐 습식 진공청소기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-spill-kit-drum",
+      "name": "공장 노란색 화학물질 누출방제 키트통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 노란색 화학물질 누출방제 키트통 (공장·창고·항만·공사장 · c18_b10) — Bright hazard-yellow industrial spill-response wheeled overpack drum stamped 'SPILL KIT' with white absorbent pads peeking out",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 노란색 화학물질 누출방제 키트통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-toolbox-drill-st",
+      "name": "현장 전동드릴·임팩드라이버 & 공구박스",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "현장 전동드릴·임팩드라이버 & 공구박스 (공장·창고·항만·공사장 · c18_b10) — Compact jobsite tradesman vignette: teal/yellow cordless power drill, spare battery charger, tape measure, and black tool case",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "현장 전동드릴·임팩드라이버 & 공구박스"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-pallet-totes-blu",
+      "name": "공장 파란색 플라스틱 부품 상자(단프라) 4단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공장 파란색 플라스틱 부품 상자(단프라) 4단 (공장·창고·항만·공사장 · c18_b10) — Crisply interlocking stack of four royal-blue ribbed industrial plastic parts-tote crates with white barcode label cards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "공장 파란색 플라스틱 부품 상자(단프라) 4단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c18-safety-mirror-wh",
+      "name": "물류창고 천장·벽면 돔형 안전 반사경 & 표지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물류창고 천장·벽면 돔형 안전 반사경 & 표지 (공장·창고·항만·공사장 · c18_b10) — Warehouse aisle safety wall cluster featuring a gleaming domed convex forklift-warning mirror above a yellow 'FORKLIFT ZONE' sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c18_industrial_port",
+        "산업",
+        "공장",
+        "창고",
+        "항만",
+        "물류창고 천장·벽면 돔형 안전 반사경 & 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

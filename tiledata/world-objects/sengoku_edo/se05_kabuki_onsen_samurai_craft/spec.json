@@ -1,0 +1,753 @@
+{
+  "packId": "world-obj-sengoku-edo-se05",
+  "title": "전국·에도 SE05 — 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원 (20종)",
+  "summary": "Carbon Medium 1-pass 3/4 전국·에도 RPG objects (전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원, 20 sprites)",
+  "description": "전국·에도 SE05 (전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원), 20 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sengoku_edo",
+    "전국·에도",
+    "se05",
+    "3/4",
+    "object-gen-v2",
+    "전국",
+    "에도",
+    "가부키",
+    "극장",
+    "온천",
+    "여관",
+    "도검"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "se-w05-kab-cur",
+      "name": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Iconic Edo Kabuki theater pleated stage curtain in bold emerald, persimmon-orange, and charcoal vertical stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "초록·감색·주황 3색 줄무늬 에도 가부키 무대 막"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w05-kab-lnt",
+      "name": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Timber Edo theater marquee rack hung with a glowing row of plump crimson-and-white paper chochin lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "극장 입구 붉은 문자 적힌 대형 종이 제등 걸이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-kab-drm",
+      "name": "금칠 받침 위 극장 반주용 대형 다이코 북",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금칠 받침 위 극장 반주용 대형 다이코 북 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Lacquered crimson-and-gold Japanese taiko festival drum mounted on a carved wood stand with drumsticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "금칠 받침 위 극장 반주용 대형 다이코 북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-ons-tub",
+      "name": "김 모락모락 피어오르는 편백나무 노천 온천 욕조",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "김 모락모락 피어오르는 편백나무 노천 온천 욕조 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Aromatic hinoki-cypress outdoor hot-spring bath tub brimming with steaming sky-blue mineral water and wooden pail.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "김 모락모락 피어오르는 편백나무 노천 온천 욕조"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w05-ons-bmb",
+      "name": "노천탕 물 흘러내리는 대나무 온천 급수구 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노천탕 물 흘러내리는 대나무 온천 급수구 바위 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Mossy hot-spring rocks fitted with a bamboo spout pouring sparkling steaming water into stone basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "노천탕 물 흘러내리는 대나무 온천 급수구 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-ons-scr",
+      "name": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금박 소나무 그려진 4폭 접이식 에도 고급 병풍 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Four-panel folding gilded Japanese byobu screen painted with pine boughs and drifting gold clouds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "금박 소나무 그려진 4폭 접이식 에도 고급 병풍"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w05-ons-fut",
+      "name": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Neatly laid traditional Japanese ryokan cotton futon mattress with patterned indigo quilt and bolster pillow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "감색·붉은 문양 이불 펼쳐진 여관 다다미 요이불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-ons-dng",
+      "name": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Charming Edo roadside wagashi stall with crimson awning displaying three-color dango skewers and tea bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "삼색 당고·말차 파는 붉은 천막 에도 화과자 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-ons-nor",
+      "name": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Hanging three-panel indigo Japanese split noren entrance curtain printed with a crisp white hot-spring emblem.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "온천 마크 그려진 남색 3폭 여관 입구 노렌 천막"
+      ],
+      "block": []
+    },
+    {
+      "id": "se-w05-ons-bkt",
+      "name": "온천 목욕용 편백 나무통·수건·바가지 바닥 세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "온천 목욕용 편백 나무통·수건·바가지 바닥 세트 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Small hinoki-wood bath bucket topped with a neatly folded white cotton tenugui towel and dipper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "온천 목욕용 편백 나무통·수건·바가지 바닥 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-frg",
+      "name": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Traditional Japanese swordsmith clay-brick charcoal forge strung with sacred shimenawa rope and glowing embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "금줄·부적 걸린 에도 도검 명장 타타라 대장간 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-kat",
+      "name": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Polished black-and-gold lacquered katanakake stand displaying three curved samurai swords in ornate scabbards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "검은 칠 3단 거치대 위 명검 카타나·와키자시 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-kil",
+      "name": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청자·다완 굽는 에도 도예가 흙벽돌 오름가마 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Domed rustic clay Japanese pottery kiln glowing warm ember firebox beside stacked ceramic tea bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "청자·다완 굽는 에도 도예가 흙벽돌 오름가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-bon",
+      "name": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Carved dark-wood stand holding a glazed stoneware tray with an artistically gnarled miniature pine bonsai.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "원목 좌대 위 정성껏 가꾼 명품 소나무 분재 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-shs",
+      "name": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Mossy Japanese garden stone basin rigged with a rocking green bamboo shishi-odoshi water fountain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "시냇물 받아 딱 소리 내는 정원 대나무 시시오도시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-koi",
+      "name": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은·흰 비단잉어 헤엄치는 정원 석조 연못 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Natural stone-edged Edo garden pond teeming with bright orange-and-white koi carp and green lily pads.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "붉은·흰 비단잉어 헤엄치는 정원 석조 연못"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w05-crf-lnt",
+      "name": "이끼 낀 석조 눈맞이 유키미 정원 석등롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 석조 눈맞이 유키미 정원 석등롱 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Wide-umbrella carved granite Japanese yukimi-doro snow-viewing stone garden lantern glowing warm candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "이끼 낀 석조 눈맞이 유키미 정원 석등롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-tea",
+      "name": "붉은 모전 깔린 다도 정원 야외 찻자리 평상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 모전 깔린 다도 정원 야외 찻자리 평상 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Traditional outdoor Japanese tea bench draped in crimson felt cloth with iron kettle and matcha whisk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "붉은 모전 깔린 다도 정원 야외 찻자리 평상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w05-crf-map",
+      "name": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Graceful curved Japanese crimson autumn maple tree with layered irregular serrated scarlet foliage pads.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "붉은 단풍 물든 정원 전지된 에도 아기 단풍나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w05-crf-rkd",
+      "name": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원 (전국·에도 · 전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원) — Flat raked white-gravel Japanese zen karesansui wave pattern surrounding two small mossy stones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se05_kabuki_onsen_samurai_craft",
+        "전국",
+        "에도",
+        "가부키",
+        "극장",
+        "온천",
+        "여관",
+        "도검",
+        "공방",
+        "다도",
+        "정원",
+        "물결 무늬 정갈하게 긁은 고산수 흰 모래 정원"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

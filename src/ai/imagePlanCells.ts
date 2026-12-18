@@ -172,8 +172,16 @@ function components(map: CellMap, member: (ch: string) => boolean): Comp[] {
   return out;
 }
 
-const BOSS_KINDS = /throne|altar|boss|shrine|statue|rose_window/u;
-const TREASURE_KINDS = /chest|treasure|library|armory/u;
+const BOSS_KIND_TOKENS = ["throne", "altar", "boss", "shrine", "statue", "rose_window"] as const;
+const TREASURE_KIND_TOKENS = ["chest", "treasure", "library", "armory"] as const;
+const ENTRY_LABEL_TOKENS = ["입구", "정문", "현관", "entrance", "entry"] as const;
+const NON_ENTRY_LABEL_TOKENS = ["보스", "비밀", "숨은", "boss", "secret", "hidden"] as const;
+const NON_ENTRY_KINDS = ["throne", "altar", "boss", "rose_window", "chest", "treasure", "shrine", "library", "armory"] as const;
+const hasKindToken = (kind: string, tokens: readonly string[]): boolean => tokens.some((tok) => kind.includes(tok));
+const hasLabelToken = (label: string, tokens: readonly string[]): boolean => {
+  const low = label.toLowerCase();
+  return tokens.some((tok) => low.includes(tok));
+};
 
 /** 도안 칸 → 맵 칸 배율. 자리와 크기를 같은 배율로 옮겨야 고리·대칭이 남는다(옛 읽기는 자리 ×2·크기 ×1.25 라 깨졌다). 맵 상한 80×70 안. */
 export function dungeonCellScale(map: CellMap): number {
@@ -204,16 +212,16 @@ export function dungeonPlanFromCells(map: CellMap, scale = dungeonCellScale(map)
   // 이름표가 입구를 말하는 랜드마크(보스방·비밀 통로의 입구는 빼고)가 있는 방만 후보 — 여럿이면 아래 가장자리 점수로 고른다. kind 「gate」만으로는 안쪽 문일 수 있어 보지 않는다(AMEND #4326).
   const roomScore = (i: number) => { const c = comps[i]!; return c.y1 * 4 - Math.abs((c.x0 + c.x1) / 2 - W / 2); };
   const entryRooms = new Set(map.landmarks
-    .filter((l) => /입구|정문|현관|\bentrance\b|\bentry\b/iu.test(l.label ?? "") && !/보스|비밀|숨은|\bboss\b|\bsecret\b|\bhidden\b/iu.test(l.label ?? ""))
+    .filter((l) => hasLabelToken(l.label ?? "", ENTRY_LABEL_TOKENS) && !hasLabelToken(l.label ?? "", NON_ENTRY_LABEL_TOKENS))
     .map((l) => roomOf[Math.min(map.rows - 1, l.y + Math.floor(l.h / 2)) * W + Math.min(W - 1, l.x + Math.floor(l.w / 2))]!)
-    .filter((r) => r >= 0 && !map.landmarks.some((m) => /throne|altar|boss|rose_window|chest|treasure|shrine|library|armory/u.test(m.kind) ? roomOf[Math.min(map.rows - 1, m.y + Math.floor(m.h / 2)) * W + Math.min(W - 1, m.x + Math.floor(m.w / 2))] === r : false)));
+    .filter((r) => r >= 0 && !map.landmarks.some((m) => hasKindToken(m.kind, NON_ENTRY_KINDS) ? roomOf[Math.min(map.rows - 1, m.y + Math.floor(m.h / 2)) * W + Math.min(W - 1, m.x + Math.floor(m.w / 2))] === r : false)));
   const candidates = entryRooms.size ? [...entryRooms] : comps.map((_, i) => i);
   const entry = candidates.sort((a, b) => roomScore(b) - roomScore(a))[0]!;
   const kindOf = (c: Comp, i: number): string => {
     if (i === entry) return "entrance";
     const marks = map.landmarks.filter((l) => l.x + l.w / 2 >= c.x0 && l.x + l.w / 2 <= c.x1 + 1 && l.y + l.h / 2 >= c.y0 && l.y + l.h / 2 <= c.y1 + 1);
-    if (marks.some((l) => BOSS_KINDS.test(l.kind))) return "boss";
-    if (marks.some((l) => TREASURE_KINDS.test(l.kind))) return "vault";
+    if (marks.some((l) => hasKindToken(l.kind, BOSS_KIND_TOKENS))) return "boss";
+    if (marks.some((l) => hasKindToken(l.kind, TREASURE_KIND_TOKENS))) return "vault";
     return "hall";
   };
   const order = [entry, ...comps.map((_, i) => i).filter((i) => i !== entry)];
@@ -352,11 +360,13 @@ export function villageArgsFromCells(map: CellMap, longSide = 56): Record<string
   const forests = components(map, (ch) => ch === "t").filter((c) => c.cells.length >= 6).sort((a, b) => b.cells.length - a.cells.length).slice(0, 8).map(centre);
   if (forests.length) layout.forests = forests;
   const marks = [...map.landmarks].sort((a, b) => b.w * b.h - a.w * a.h);
-  const plaza = marks.find((l) => /plaza|well|fountain|market/u.test(l.kind));
+  const PLAZA_KINDS = ["plaza", "well", "fountain", "market"] as const;
+  const WORK_KINDS = ["sawmill", "windmill", "mill", "barn"] as const;
+  const plaza = marks.find((l) => PLAZA_KINDS.some((tok) => l.kind.includes(tok)));
   if (plaza) layout.gather = { ...pt(plaza.x + plaza.w / 2 - 0.5, plaza.y + plaza.h / 2 - 0.5), plaza: true };
   const big = marks.find((l) => l !== plaza);
   if (big) layout.landmark = pt(big.x + big.w / 2 - 0.5, big.y + big.h / 2 - 0.5);
-  const work = marks.find((l) => /sawmill|windmill|mill|barn/u.test(l.kind));
+  const work = marks.find((l) => WORK_KINDS.some((tok) => l.kind.includes(tok)));
   if (work) layout.work = pt(work.x + work.w / 2 - 0.5, work.y + work.h / 2 - 0.5);
   const exits: string[] = [];
   const edge = (cells: string) => cells.includes("=");

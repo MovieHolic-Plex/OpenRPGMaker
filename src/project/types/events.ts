@@ -357,6 +357,14 @@ export type MessageWindowPosition = "top" | "center" | "bottom";
  * 선택지 한 줄. `showWhen` 이 거짓이면 목록에서 빠지고, `enableWhen` 이 거짓이면 흐리게 보이며 고를 수 없다
  * (`disabledText` 가 그 이유 한 줄). 둘 다 없으면 예전과 같이 늘 보이고 고를 수 있다. project/choiceView.ts.
  */
+export type ChanceBranch = {
+  /** 편집기 이름. 실행에는 쓰이지 않는다. */
+  label?: string;
+  /** 상대 가중치. 0 이하는 뽑히지 않는다. */
+  weight: number;
+  then: Command[];
+};
+
 export type ChoiceOption = {
   text: string;
   branch: Command[];
@@ -423,7 +431,7 @@ export type LightingState = {
   readonly vignette?: number;
 };
 
-export type WeatherKind = "none" | "rain" | "storm" | "snow" | "fog";
+export type WeatherKind = "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals";
 
 export type EmoteTarget = "player" | { readonly eventId: string };
 
@@ -477,7 +485,7 @@ export type Command =
       /** bustSide "stage" 에서 듣는 인물의 흉상을 아직 못 봤을 때 쓸 흉상 리소스(그 인물이 한 번 말하면 그 흉상을 기억해 쓴다). */
       listenerBust?: string;
     }
-  | ({ kind: "changeFace"; appearanceId?: string } & FaceGraphic)
+  | ({ kind: "changeFace"; appearanceId?: string; expression?: string } & FaceGraphic)
   | {
       kind: "choices";
       prompt?: string;
@@ -504,6 +512,12 @@ export type Command =
       consume?: boolean;
     }
   | { kind: "fork"; condition: Condition; then: Command[]; else?: Command[] }
+  /**
+   * 확률: 가중치가 있는 분기 중 하나를 뽑아 실행한다. 빈 분기는 아무 일도 없다.
+   * resultVariableId 가 있으면 뽑힌 번호(양수 가중치 행만, 기본 1부터)를 그 변수에 넣는다.
+   * resultIndexBase 가 0 이면 옛 가중 분기 호환으로 0부터 센다.
+   */
+  | { kind: "chance"; branches: ChanceBranch[]; resultVariableId?: string; resultIndexBase?: 0 | 1 }
   | { kind: "wait"; ms: number; /** 설정 시 이 변수 값(ms)만큼 대기. */ variableId?: string }
   | { kind: "inputWait"; variableId?: string }
   | {
@@ -1283,8 +1297,22 @@ export interface EventPage {
    * 그리기는 player/playScenePixelFx.
    */
   pixelFx?: EventPixelFx;
+  /**
+   * 액션 전투 맵에서 이 이벤트 페이지를 현장 액션 적/보스로 직접 바인딩한다(Enemy→Troop→FieldSpawn 3단 우회 제거).
+   * 페이지 조건(예: 대화 종료 셀프스위치 A)이 충족되어 활성화되는 순간 실시간 전투원으로 진입하고,
+   * 처치되면 onDefeatSelfSwitch / onDefeatSwitchId 를 켜서 다음 페이지(보상·개방·쓰러진 연출)로 자연스럽게 넘긴다.
+   */
+  actionEnemy?: EventPageActionEnemy;
   movement: EventPageMovement;
   commands: Command[];
+}
+
+export interface EventPageActionEnemy {
+  enemyId: string;
+  boss?: boolean;
+  factionId?: string;
+  onDefeatSwitchId?: string;
+  onDefeatSelfSwitch?: "A" | "B" | "C" | "D";
 }
 
 export interface EventPixelFx extends PixelFxSpec {

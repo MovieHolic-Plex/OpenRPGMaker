@@ -50,6 +50,7 @@ import { openHelpModal } from "@/editor/panels/helpModal";
 import { uiLabel } from "@/editor/uiCopy";
 import { createConnectionsPanel } from "@/editor/panels/databaseConnectionsPanel";
 import { getDatabaseSubLocation, subscribeDatabaseSubLocation } from "@/editor/panels/databaseWayfinding";
+import { openCombatStudioModalLazy } from "@/editor/panels/combatStudioModalLazy";
 
 // 창 컨트롤 아이콘 — 예전에는 "⇥ □ x" 텍스트 글리프였다. 글꼴에 따라 굵기·베이스라인이
 // 제각각이고 x 는 소문자 엑스라 닫기 버튼으로 읽히지 않았다. 규격은 레일 아이콘과 같다
@@ -282,6 +283,11 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
       // 검토 카드의 「이동 →」. 컬렉션 이름은 모델이 아니라 diff 가 만든 것이지만, 탭으로 넘기기 전에
       // 실제 프로젝트 키인지 확인한다 — 없는 탭으로 전환하면 본문이 빈 화면이 된다.
       navigate: (collection, recordId) => {
+        if (collection === "opening") {
+          switchDatabaseActiveTab("opening", body);
+          refreshDatabasePanel(body);
+          return;
+        }
         const database = store.getCurrent().database as unknown as Record<string, unknown>;
         // 유효하지 않으면 조용히 무시하지 않는다 — 버튼을 눌렀는데 아무 일도 안 일어나면
         // 사용자는 UI 가 멈춘 줄 안다. 같은 실패의 다른 경로는 이미 토스트로 말한다.
@@ -339,6 +345,76 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
     aiBar.refreshContext();
     connections.paint(tab);
   });
+  const slimStorageKey = "oprn:db-combat-separated";
+  let combatSeparated = false;
+  try {
+    combatSeparated = window.localStorage.getItem(slimStorageKey) === "1";
+  } catch {
+    combatSeparated = false;
+  }
+  const syncCombatSeparated = (): void => {
+    body.classList.toggle("is-combat-separated", combatSeparated);
+    slimCombatToggleBtn.textContent = combatSeparated ? "전투 탭 숨김 ON (14탭)" : "전투 분리(슬림)";
+    slimCombatToggleBtn.setAttribute("aria-pressed", String(combatSeparated));
+  };
+  const slimCombatToggleBtn = el("button", {
+    class: "db-cs-db-header-pill",
+    attrs: {
+      type: "button",
+      title: "자료집에서 전투 9개 탭을 접고 이야기·파티·아이템만 심플하게 봅니다 (전투는 전투 스튜디오에서 전담)",
+      "aria-pressed": String(combatSeparated),
+    },
+    dataset: { testid: "database-slim-combat-toggle" },
+    text: "전투 분리(슬림)",
+    on: {
+      click: () => {
+        combatSeparated = !combatSeparated;
+        try {
+          if (combatSeparated) window.localStorage.setItem(slimStorageKey, "1");
+          else window.localStorage.removeItem(slimStorageKey);
+        } catch {
+          // 무시
+        }
+        syncCombatSeparated();
+      },
+    },
+  });
+  syncCombatSeparated();
+
+  const openCombatStudioBtn = el("button", {
+    class: "db-cs-db-header-pill is-primary",
+    attrs: {
+      type: "button",
+      title: "전투 스튜디오 열기 — 전투 엔진·손맛·보스 패턴·RTS·격자 SRPG 전용 워크벤치 (Alt+B)",
+    },
+    dataset: { testid: "database-open-combat-studio" },
+    text: "⚔ 전투 스튜디오",
+    on: {
+      click: () => {
+        const curTab = getDatabaseActiveTab();
+        if (curTab === "items") {
+          openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "weapons", weaponId: selectedRecordIdForSession("equipment") });
+        } else if (curTab === "skills") {
+          openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "skills", skillId: selectedRecordIdForSession("skills") });
+        } else if (curTab === "enemies") {
+          openCombatStudioModalLazy({ section: "enemies", enemyId: selectedRecordIdForSession("enemies") });
+        } else if (curTab === "factions") {
+          openCombatStudioModalLazy({ section: "rts" });
+        } else if (curTab === "troops") {
+          openCombatStudioModalLazy({ section: "troops" });
+        } else if (curTab === "battleCommands") {
+          openCombatStudioModalLazy({ section: "battleCommands" });
+        } else if (curTab === "elements") {
+          openCombatStudioModalLazy({ section: "rules", rulesMode: "elements" });
+        } else if (curTab === "states") {
+          openCombatStudioModalLazy({ section: "rules", rulesMode: "states" });
+        } else {
+          openCombatStudioModalLazy({ section: "arch" });
+        }
+      },
+    },
+  });
+
   const header = el("header", {
     class: "database-modal-header",
     children: [
@@ -346,6 +422,8 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
       // 다른 이름이 된다. 라벨 정본을 쓴다.
       el("div", { class: "database-modal-heading", children: [el("h2", { text: databaseSurfaceLabel() }), crumb] }),
       deferredChip,
+      slimCombatToggleBtn,
+      openCombatStudioBtn,
       aiToggleButton,
       windowControls,
     ],

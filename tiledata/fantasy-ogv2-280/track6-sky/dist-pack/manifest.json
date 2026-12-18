@@ -1,0 +1,4433 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "천공 부유섬·구름 성소·비공정 계류장 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 천공 부유섬·구름 성소·비공정 계류장 기물 20종 (20종, sky-island.json)",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_fantasy-340-t6-sky": {
+        "id": "tex_fantasy-340-t6-sky",
+        "name": "fantasy-340-t6-sky.png",
+        "kind": "tileset",
+        "blob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 80,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 119
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-340-t6-sky": {
+        "id": "ts_fantasy-340-t6-sky",
+        "name": "천공 부유섬·구름 성소·비공정 계류장 기물 20종",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-340-t6-sky"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 119,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "천공 에테르 나침반 팔각 석대 (1,1)",
+            "description": "Part of kit si-ogv2-aether-compass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "나침반",
+              "에테르마석",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 에테르 나침반 팔각 석대 (2,1)",
+            "description": "Part of kit si-ogv2-aether-compass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "나침반",
+              "에테르마석",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 에테르 나침반 팔각 석대 (1,2)",
+            "description": "Part of kit si-ogv2-aether-compass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "나침반",
+              "에테르마석",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천공 에테르 나침반 팔각 석대 (2,2)",
+            "description": "Part of kit si-ogv2-aether-compass-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "나침반",
+              "에테르마석",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비공정 황동 고리 계류 기둥 (1,1)",
+            "description": "Part of kit si-ogv2-skyship-brass-mooring-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정선착장",
+              "계류기둥",
+              "황동고리",
+              "마법밧줄"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비공정 황동 고리 계류 기둥 (2,1)",
+            "description": "Part of kit si-ogv2-skyship-brass-mooring-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정선착장",
+              "계류기둥",
+              "황동고리",
+              "마법밧줄"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비공정 황동 고리 계류 기둥 (1,2)",
+            "description": "Part of kit si-ogv2-skyship-brass-mooring-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정선착장",
+              "계류기둥",
+              "황동고리",
+              "마법밧줄"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비공정 황동 고리 계류 기둥 (2,2)",
+            "description": "Part of kit si-ogv2-skyship-brass-mooring-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정선착장",
+              "계류기둥",
+              "황동고리",
+              "마법밧줄"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 수호여신 백대리석 조각상 (1,1)",
+            "description": "Part of kit si-ogv2-winged-valkyrie-marble-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "수호여신상",
+              "백대리석",
+              "황금창"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 수호여신 백대리석 조각상 (2,1)",
+            "description": "Part of kit si-ogv2-winged-valkyrie-marble-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "수호여신상",
+              "백대리석",
+              "황금창"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 수호여신 백대리석 조각상 (1,2)",
+            "description": "Part of kit si-ogv2-winged-valkyrie-marble-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "수호여신상",
+              "백대리석",
+              "황금창"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 수호여신 백대리석 조각상 (2,2)",
+            "description": "Part of kit si-ogv2-winged-valkyrie-marble-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "수호여신상",
+              "백대리석",
+              "황금창"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 수호여신 백대리석 조각상 (1,3)",
+            "description": "Part of kit si-ogv2-winged-valkyrie-marble-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "수호여신상",
+              "백대리석",
+              "황금창"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 수호여신 백대리석 조각상 (2,3)",
+            "description": "Part of kit si-ogv2-winged-valkyrie-marble-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "수호여신상",
+              "백대리석",
+              "황금창"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (1,1)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (2,1)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (3,1)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (1,2)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (2,2)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (3,2)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (1,3)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (2,3)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 원형 단상 황동 천구의 (3,3)",
+            "description": "Part of kit si-ogv2-celestial-armillary-orrery. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "천구의",
+              "황동궤도",
+              "에테르구체"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 조각 백석 바람 공명 하프 (1,1)",
+            "description": "Part of kit si-ogv2-wind-chime-golden-harp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "공명하프",
+              "황금현",
+              "바람종"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 조각 백석 바람 공명 하프 (2,1)",
+            "description": "Part of kit si-ogv2-wind-chime-golden-harp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "공명하프",
+              "황금현",
+              "바람종"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 조각 백석 바람 공명 하프 (1,2)",
+            "description": "Part of kit si-ogv2-wind-chime-golden-harp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "공명하프",
+              "황금현",
+              "바람종"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 조각 백석 바람 공명 하프 (2,2)",
+            "description": "Part of kit si-ogv2-wind-chime-golden-harp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "공명하프",
+              "황금현",
+              "바람종"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 조각 백석 바람 공명 하프 (1,3)",
+            "description": "Part of kit si-ogv2-wind-chime-golden-harp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "공명하프",
+              "황금현",
+              "바람종"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 조각 백석 바람 공명 하프 (2,3)",
+            "description": "Part of kit si-ogv2-wind-chime-golden-harp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "공명하프",
+              "황금현",
+              "바람종"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금테 대리석 받침 부유 마석 기둥 (1,1)",
+            "description": "Part of kit si-ogv2-levitating-mana-crystal-spire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "부유마석",
+              "결계석",
+              "하늘빛수정",
+              "대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금테 대리석 받침 부유 마석 기둥 (2,1)",
+            "description": "Part of kit si-ogv2-levitating-mana-crystal-spire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "부유마석",
+              "결계석",
+              "하늘빛수정",
+              "대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금테 대리석 받침 부유 마석 기둥 (1,2)",
+            "description": "Part of kit si-ogv2-levitating-mana-crystal-spire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "부유마석",
+              "결계석",
+              "하늘빛수정",
+              "대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금테 대리석 받침 부유 마석 기둥 (2,2)",
+            "description": "Part of kit si-ogv2-levitating-mana-crystal-spire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "부유마석",
+              "결계석",
+              "하늘빛수정",
+              "대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금테 대리석 받침 부유 마석 기둥 (1,3)",
+            "description": "Part of kit si-ogv2-levitating-mana-crystal-spire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "부유마석",
+              "결계석",
+              "하늘빛수정",
+              "대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금테 대리석 받침 부유 마석 기둥 (2,3)",
+            "description": "Part of kit si-ogv2-levitating-mana-crystal-spire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "부유마석",
+              "결계석",
+              "하늘빛수정",
+              "대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (1,1)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (2,1)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (3,1)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (1,2)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (2,2)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (3,2)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (1,3)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (2,3)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 이단 구름 안개 분수 (3,3)",
+            "description": "Part of kit si-ogv2-cloud-cascade-marble-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공분수",
+              "백대리석수반",
+              "구름안개",
+              "하늘빛물결"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 프로펠러 비공정 정비 엔진 (1,1)",
+            "description": "Part of kit si-ogv2-airship-propeller-engine-rig. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정정비",
+              "프로펠러",
+              "에테르엔진",
+              "목재거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 프로펠러 비공정 정비 엔진 (2,1)",
+            "description": "Part of kit si-ogv2-airship-propeller-engine-rig. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정정비",
+              "프로펠러",
+              "에테르엔진",
+              "목재거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 프로펠러 비공정 정비 엔진 (3,1)",
+            "description": "Part of kit si-ogv2-airship-propeller-engine-rig. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정정비",
+              "프로펠러",
+              "에테르엔진",
+              "목재거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 프로펠러 비공정 정비 엔진 (1,2)",
+            "description": "Part of kit si-ogv2-airship-propeller-engine-rig. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정정비",
+              "프로펠러",
+              "에테르엔진",
+              "목재거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 프로펠러 비공정 정비 엔진 (2,2)",
+            "description": "Part of kit si-ogv2-airship-propeller-engine-rig. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정정비",
+              "프로펠러",
+              "에테르엔진",
+              "목재거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 프로펠러 비공정 정비 엔진 (3,2)",
+            "description": "Part of kit si-ogv2-airship-propeller-engine-rig. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정정비",
+              "프로펠러",
+              "에테르엔진",
+              "목재거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금빛 덩굴 백대리석 정원 벤치 (1,1)",
+            "description": "Part of kit si-ogv2-sunlit-marble-colonnette-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공정원",
+              "대리석벤치",
+              "금빛덩굴",
+              "화분쌍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금빛 덩굴 백대리석 정원 벤치 (2,1)",
+            "description": "Part of kit si-ogv2-sunlit-marble-colonnette-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공정원",
+              "대리석벤치",
+              "금빛덩굴",
+              "화분쌍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금빛 덩굴 백대리석 정원 벤치 (3,1)",
+            "description": "Part of kit si-ogv2-sunlit-marble-colonnette-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공정원",
+              "대리석벤치",
+              "금빛덩굴",
+              "화분쌍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금빛 덩굴 백대리석 정원 벤치 (1,2)",
+            "description": "Part of kit si-ogv2-sunlit-marble-colonnette-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공정원",
+              "대리석벤치",
+              "금빛덩굴",
+              "화분쌍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금빛 덩굴 백대리석 정원 벤치 (2,2)",
+            "description": "Part of kit si-ogv2-sunlit-marble-colonnette-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공정원",
+              "대리석벤치",
+              "금빛덩굴",
+              "화분쌍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금빛 덩굴 백대리석 정원 벤치 (3,2)",
+            "description": "Part of kit si-ogv2-sunlit-marble-colonnette-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공정원",
+              "대리석벤치",
+              "금빛덩굴",
+              "화분쌍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 낙하산과 에테르 보급 화물 더미 (1,1)",
+            "description": "Part of kit si-ogv2-skyfarer-cargo-parachute-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정화물",
+              "낙하산보급품",
+              "보급상자",
+              "에테르통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 낙하산과 에테르 보급 화물 더미 (2,1)",
+            "description": "Part of kit si-ogv2-skyfarer-cargo-parachute-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정화물",
+              "낙하산보급품",
+              "보급상자",
+              "에테르통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 낙하산과 에테르 보급 화물 더미 (3,1)",
+            "description": "Part of kit si-ogv2-skyfarer-cargo-parachute-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정화물",
+              "낙하산보급품",
+              "보급상자",
+              "에테르통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 낙하산과 에테르 보급 화물 더미 (1,2)",
+            "description": "Part of kit si-ogv2-skyfarer-cargo-parachute-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정화물",
+              "낙하산보급품",
+              "보급상자",
+              "에테르통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 낙하산과 에테르 보급 화물 더미 (2,2)",
+            "description": "Part of kit si-ogv2-skyfarer-cargo-parachute-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정화물",
+              "낙하산보급품",
+              "보급상자",
+              "에테르통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 낙하산과 에테르 보급 화물 더미 (3,2)",
+            "description": "Part of kit si-ogv2-skyfarer-cargo-parachute-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "비공정화물",
+              "낙하산보급품",
+              "보급상자",
+              "에테르통"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별자리 원판 천공 해시계 석대 (1,1)",
+            "description": "Part of kit si-ogv2-astral-sundial-mosaic-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "해시계",
+              "별자리원판",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별자리 원판 천공 해시계 석대 (2,1)",
+            "description": "Part of kit si-ogv2-astral-sundial-mosaic-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "해시계",
+              "별자리원판",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별자리 원판 천공 해시계 석대 (1,2)",
+            "description": "Part of kit si-ogv2-astral-sundial-mosaic-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "해시계",
+              "별자리원판",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별자리 원판 천공 해시계 석대 (2,2)",
+            "description": "Part of kit si-ogv2-astral-sundial-mosaic-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천문관측",
+              "해시계",
+              "별자리원판",
+              "백대리석석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 날개 장식 항로 이정표 기둥 (1,1)",
+            "description": "Part of kit si-ogv2-feather-crest-wayfinder-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "항로이정표",
+              "날개장식",
+              "수정등불",
+              "백대리석기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 날개 장식 항로 이정표 기둥 (2,1)",
+            "description": "Part of kit si-ogv2-feather-crest-wayfinder-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "항로이정표",
+              "날개장식",
+              "수정등불",
+              "백대리석기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 날개 장식 항로 이정표 기둥 (1,2)",
+            "description": "Part of kit si-ogv2-feather-crest-wayfinder-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "항로이정표",
+              "날개장식",
+              "수정등불",
+              "백대리석기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 날개 장식 항로 이정표 기둥 (2,2)",
+            "description": "Part of kit si-ogv2-feather-crest-wayfinder-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "항로이정표",
+              "날개장식",
+              "수정등불",
+              "백대리석기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 날개 장식 항로 이정표 기둥 (1,3)",
+            "description": "Part of kit si-ogv2-feather-crest-wayfinder-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "항로이정표",
+              "날개장식",
+              "수정등불",
+              "백대리석기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 날개 장식 항로 이정표 기둥 (2,3)",
+            "description": "Part of kit si-ogv2-feather-crest-wayfinder-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "항로이정표",
+              "날개장식",
+              "수정등불",
+              "백대리석기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (1,1)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (2,1)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (3,1)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (1,2)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (3,2)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (1,3)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (2,3)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘꽃 덩굴 금장 천공 회랑 아치문 (3,3)",
+            "description": "Part of kit si-ogv2-golden-archway-cloud-trellis. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공회랑",
+              "아치문",
+              "코린트기둥",
+              "하늘꽃덩굴"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 성화 에테르 불꽃 화로 (1,1)",
+            "description": "Part of kit si-ogv2-aether-lantern-brazier-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "성화화로",
+              "에테르불꽃",
+              "백대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 성화 에테르 불꽃 화로 (2,1)",
+            "description": "Part of kit si-ogv2-aether-lantern-brazier-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "성화화로",
+              "에테르불꽃",
+              "백대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 성화 에테르 불꽃 화로 (1,2)",
+            "description": "Part of kit si-ogv2-aether-lantern-brazier-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "성화화로",
+              "에테르불꽃",
+              "백대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백대리석 성화 에테르 불꽃 화로 (2,2)",
+            "description": "Part of kit si-ogv2-aether-lantern-brazier-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "성화화로",
+              "에테르불꽃",
+              "백대리석받침"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (1,1)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (2,1)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (3,1)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (1,2)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (2,2)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (3,2)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (1,3)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (2,3)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 팔각 별 청옥 광장 바닥 문장 (3,3)",
+            "description": "Part of kit si-ogv2-starlight-mosaic-round-seal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공광장",
+              "바닥문장",
+              "별빛모자이크",
+              "청옥타일"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 횃대와 안장 그리핀 계류대 (1,1)",
+            "description": "Part of kit si-ogv2-griffin-roost-perch-stand. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "그리핀계류대",
+              "황금횃대",
+              "가죽안장",
+              "깃털둥지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 횃대와 안장 그리핀 계류대 (2,1)",
+            "description": "Part of kit si-ogv2-griffin-roost-perch-stand. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "그리핀계류대",
+              "황금횃대",
+              "가죽안장",
+              "깃털둥지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 횃대와 안장 그리핀 계류대 (1,2)",
+            "description": "Part of kit si-ogv2-griffin-roost-perch-stand. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "그리핀계류대",
+              "황금횃대",
+              "가죽안장",
+              "깃털둥지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 횃대와 안장 그리핀 계류대 (2,2)",
+            "description": "Part of kit si-ogv2-griffin-roost-perch-stand. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "그리핀계류대",
+              "황금횃대",
+              "가죽안장",
+              "깃털둥지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 횃대와 안장 그리핀 계류대 (1,3)",
+            "description": "Part of kit si-ogv2-griffin-roost-perch-stand. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "그리핀계류대",
+              "황금횃대",
+              "가죽안장",
+              "깃털둥지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 횃대와 안장 그리핀 계류대 (2,3)",
+            "description": "Part of kit si-ogv2-griffin-roost-perch-stand. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "그리핀계류대",
+              "황금횃대",
+              "가죽안장",
+              "깃털둥지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘빛 차양 구름열매 다과 수레 (1,1)",
+            "description": "Part of kit si-ogv2-cloudberry-nectar-market-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공시장",
+              "다과수레",
+              "구름열매",
+              "황금주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘빛 차양 구름열매 다과 수레 (2,1)",
+            "description": "Part of kit si-ogv2-cloudberry-nectar-market-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공시장",
+              "다과수레",
+              "구름열매",
+              "황금주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘빛 차양 구름열매 다과 수레 (3,1)",
+            "description": "Part of kit si-ogv2-cloudberry-nectar-market-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공시장",
+              "다과수레",
+              "구름열매",
+              "황금주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘빛 차양 구름열매 다과 수레 (1,2)",
+            "description": "Part of kit si-ogv2-cloudberry-nectar-market-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공시장",
+              "다과수레",
+              "구름열매",
+              "황금주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘빛 차양 구름열매 다과 수레 (2,2)",
+            "description": "Part of kit si-ogv2-cloudberry-nectar-market-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공시장",
+              "다과수레",
+              "구름열매",
+              "황금주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "하늘빛 차양 구름열매 다과 수레 (3,2)",
+            "description": "Part of kit si-ogv2-cloudberry-nectar-market-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공시장",
+              "다과수레",
+              "구름열매",
+              "황금주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 부조 대리석 석판 기록대 (1,1)",
+            "description": "Part of kit si-ogv2-ancient-sky-tablet-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "석판기록대",
+              "날개부조",
+              "대리석독서대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 부조 대리석 석판 기록대 (2,1)",
+            "description": "Part of kit si-ogv2-ancient-sky-tablet-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "석판기록대",
+              "날개부조",
+              "대리석독서대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 부조 대리석 석판 기록대 (1,2)",
+            "description": "Part of kit si-ogv2-ancient-sky-tablet-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "석판기록대",
+              "날개부조",
+              "대리석독서대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "날개 부조 대리석 석판 기록대 (2,2)",
+            "description": "Part of kit si-ogv2-ancient-sky-tablet-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공성소",
+              "석판기록대",
+              "날개부조",
+              "대리석독서대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 날개 청옥 자물쇠 천공 보물함 (1,1)",
+            "description": "Part of kit si-ogv2-gilded-wing-treasure-coffer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공보물함",
+              "황금날개",
+              "청옥자물쇠",
+              "백은색상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 날개 청옥 자물쇠 천공 보물함 (2,1)",
+            "description": "Part of kit si-ogv2-gilded-wing-treasure-coffer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공보물함",
+              "황금날개",
+              "청옥자물쇠",
+              "백은색상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 날개 청옥 자물쇠 천공 보물함 (1,2)",
+            "description": "Part of kit si-ogv2-gilded-wing-treasure-coffer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공보물함",
+              "황금날개",
+              "청옥자물쇠",
+              "백은색상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 날개 청옥 자물쇠 천공 보물함 (2,2)",
+            "description": "Part of kit si-ogv2-gilded-wing-treasure-coffer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "천공보물함",
+              "황금날개",
+              "청옥자물쇠",
+              "백은색상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 풍배 대리석 기상 풍속 관측탑 (1,1)",
+            "description": "Part of kit si-ogv2-wind-vane-anemometer-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "기상관측탑",
+              "풍속계",
+              "황동풍배",
+              "백대리석탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 풍배 대리석 기상 풍속 관측탑 (2,1)",
+            "description": "Part of kit si-ogv2-wind-vane-anemometer-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "기상관측탑",
+              "풍속계",
+              "황동풍배",
+              "백대리석탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 풍배 대리석 기상 풍속 관측탑 (1,2)",
+            "description": "Part of kit si-ogv2-wind-vane-anemometer-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "기상관측탑",
+              "풍속계",
+              "황동풍배",
+              "백대리석탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 풍배 대리석 기상 풍속 관측탑 (2,2)",
+            "description": "Part of kit si-ogv2-wind-vane-anemometer-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "기상관측탑",
+              "풍속계",
+              "황동풍배",
+              "백대리석탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 풍배 대리석 기상 풍속 관측탑 (1,3)",
+            "description": "Part of kit si-ogv2-wind-vane-anemometer-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "기상관측탑",
+              "풍속계",
+              "황동풍배",
+              "백대리석탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 풍배 대리석 기상 풍속 관측탑 (2,3)",
+            "description": "Part of kit si-ogv2-wind-vane-anemometer-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "sky_island",
+              "object-gen-v2",
+              "하늘섬",
+              "기상관측탑",
+              "풍속계",
+              "황동풍배",
+              "백대리석탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "si-ogv2-aether-compass-pedestal",
+            "kind": "section",
+            "name": "천공 에테르 나침반 팔각 석대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백대리석 팔각 석대 위에 황금 링과 하늘빛 마석이 회전하는 천공 나침반",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공성소",
+                "나침반",
+                "에테르마석",
+                "백대리석석대",
+                "천공 에테르 나침반 팔각 석대",
+                "si-ogv2-aether-compass-pedestal"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-skyship-brass-mooring-post",
+            "kind": "section",
+            "name": "비공정 황동 고리 계류 기둥",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금장 백석 기단 위에 굵은 마법 밧줄과 고리를 감은 비공정 계류 기둥",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "비공정선착장",
+                "계류기둥",
+                "황동고리",
+                "마법밧줄",
+                "비공정 황동 고리 계류 기둥",
+                "si-ogv2-skyship-brass-mooring-post"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-winged-valkyrie-marble-statue",
+            "kind": "section",
+            "name": "날개 수호여신 백대리석 조각상",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금빛 창을 든 날개 달린 천공 수호여신 백대리석 조각상과 꽃 기단",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공성소",
+                "수호여신상",
+                "백대리석",
+                "황금창",
+                "날개 수호여신 백대리석 조각상",
+                "si-ogv2-winged-valkyrie-marble-statue"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-celestial-armillary-orrery",
+            "kind": "section",
+            "name": "백대리석 원형 단상 황동 천구의",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15,
+                  16
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  17,
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21,
+                  22
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "대리석 원형 단상 위 세 겹의 황동 궤도 고리와 푸른 에테르 구체 천구의",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천문관측",
+                "천구의",
+                "황동궤도",
+                "에테르구체",
+                "백대리석 원형 단상 황동 천구의",
+                "si-ogv2-celestial-armillary-orrery"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-wind-chime-golden-harp",
+            "kind": "section",
+            "name": "날개 조각 백석 바람 공명 하프",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  23,
+                  24
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  25,
+                  26
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "날개 조각 백석 프레임에 황금 현이 달린 바람의 공명 하프",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공성소",
+                "공명하프",
+                "황금현",
+                "바람종",
+                "날개 조각 백석 바람 공명 하프",
+                "si-ogv2-wind-chime-golden-harp"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-levitating-mana-crystal-spire",
+            "kind": "section",
+            "name": "금테 대리석 받침 부유 마석 기둥",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  29,
+                  30
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  32
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금테 대리석 받침 위로 공중에 떠서 하늘빛 광채를 뿜는 부유 마석 기둥",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "부유마석",
+                "결계석",
+                "하늘빛수정",
+                "대리석받침",
+                "금테 대리석 받침 부유 마석 기둥",
+                "si-ogv2-levitating-mana-crystal-spire"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-cloud-cascade-marble-basin",
+            "kind": "section",
+            "name": "백대리석 이단 구름 안개 분수",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  35,
+                  36,
+                  37
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  38,
+                  39,
+                  40
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  41,
+                  42,
+                  43
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "하얀 백대리석 이단 수반에서 맑은 하늘빛 물줄기와 구름 안개가 흐르는 분수",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공분수",
+                "백대리석수반",
+                "구름안개",
+                "하늘빛물결",
+                "백대리석 이단 구름 안개 분수",
+                "si-ogv2-cloud-cascade-marble-basin"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-airship-propeller-engine-rig",
+            "kind": "section",
+            "name": "황동 프로펠러 비공정 정비 엔진",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  44,
+                  45,
+                  46
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  47,
+                  48,
+                  49
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "나무 거치대 위에 황동 날개 프로펠러와 에테르 실린더를 얹은 정비 엔진",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "비공정정비",
+                "프로펠러",
+                "에테르엔진",
+                "목재거치대",
+                "황동 프로펠러 비공정 정비 엔진",
+                "si-ogv2-airship-propeller-engine-rig"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-sunlit-marble-colonnette-bench",
+            "kind": "section",
+            "name": "금빛 덩굴 백대리석 정원 벤치",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  50,
+                  51,
+                  52
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54,
+                  55
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금빛 덩굴 부조를 새긴 반원형 백대리석 정원 벤치와 화분 쌍",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공정원",
+                "대리석벤치",
+                "금빛덩굴",
+                "화분쌍",
+                "금빛 덩굴 백대리석 정원 벤치",
+                "si-ogv2-sunlit-marble-colonnette-bench"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-skyfarer-cargo-parachute-crates",
+            "kind": "section",
+            "name": "흰 낙하산과 에테르 보급 화물 더미",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  57,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60,
+                  61
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "접힌 흰 낙하산 천과 황동 자물쇠 보급 상자 에테르 통을 묶은 화물 더미",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "비공정화물",
+                "낙하산보급품",
+                "보급상자",
+                "에테르통",
+                "흰 낙하산과 에테르 보급 화물 더미",
+                "si-ogv2-skyfarer-cargo-parachute-crates"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-astral-sundial-mosaic-plinth",
+            "kind": "section",
+            "name": "별자리 원판 천공 해시계 석대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  62,
+                  63
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  64,
+                  65
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황금 바늘과 푸른 별자리 눈금 원판을 올린 천공 해시계 석대",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천문관측",
+                "해시계",
+                "별자리원판",
+                "백대리석석대",
+                "별자리 원판 천공 해시계 석대",
+                "si-ogv2-astral-sundial-mosaic-plinth"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-feather-crest-wayfinder-post",
+            "kind": "section",
+            "name": "흰 날개 장식 항로 이정표 기둥",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  66,
+                  67
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  68,
+                  69
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  70,
+                  71
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "흰 날개 장식과 하늘빛 수정 등불이 매달린 백대리석 항로 이정표",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "항로이정표",
+                "날개장식",
+                "수정등불",
+                "백대리석기둥",
+                "흰 날개 장식 항로 이정표 기둥",
+                "si-ogv2-feather-crest-wayfinder-post"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-golden-archway-cloud-trellis",
+            "kind": "section",
+            "name": "하늘꽃 덩굴 금장 천공 회랑 아치문",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  72,
+                  73,
+                  74
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  -1,
+                  76
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78,
+                  79
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금장 코린트식 쌍기둥과 푸른 하늘꽃 덩굴이 얽힌 천공 회랑 아치문",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공회랑",
+                "아치문",
+                "코린트기둥",
+                "하늘꽃덩굴",
+                "하늘꽃 덩굴 금장 천공 회랑 아치문",
+                "si-ogv2-golden-archway-cloud-trellis"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-aether-lantern-brazier-pair",
+            "kind": "section",
+            "name": "백대리석 성화 에테르 불꽃 화로",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백대리석 잔 받침 위에서 청백색 에테르 불꽃이 타오르는 성화 화로",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공성소",
+                "성화화로",
+                "에테르불꽃",
+                "백대리석받침",
+                "백대리석 성화 에테르 불꽃 화로",
+                "si-ogv2-aether-lantern-brazier-pair"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-starlight-mosaic-round-seal",
+            "kind": "section",
+            "name": "황금 팔각 별 청옥 광장 바닥 문장",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  84,
+                  85,
+                  86
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  87,
+                  88,
+                  89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91,
+                  92
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백대리석과 황금 팔각 별 문양 청옥 타일을 정교하게 맞춘 천공 광장 바닥 문장",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공광장",
+                "바닥문장",
+                "별빛모자이크",
+                "청옥타일",
+                "황금 팔각 별 청옥 광장 바닥 문장",
+                "si-ogv2-starlight-mosaic-round-seal"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-griffin-roost-perch-stand",
+            "kind": "section",
+            "name": "황금 횃대와 안장 그리핀 계류대",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  93,
+                  94
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  95,
+                  96
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  98
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황금 횃대와 가죽 안장 깃털 둥지를 갖춘 하늘섬 그리핀 계류대",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "그리핀계류대",
+                "황금횃대",
+                "가죽안장",
+                "깃털둥지",
+                "황금 횃대와 안장 그리핀 계류대",
+                "si-ogv2-griffin-roost-perch-stand"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-cloudberry-nectar-market-cart",
+            "kind": "section",
+            "name": "하늘빛 차양 구름열매 다과 수레",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  99,
+                  100,
+                  101
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103,
+                  104
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "하늘빛 차양 수레 위에 구름열매 바구니와 황금 주전자를 진열한 다과 수레",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공시장",
+                "다과수레",
+                "구름열매",
+                "황금주전자",
+                "하늘빛 차양 구름열매 다과 수레",
+                "si-ogv2-cloudberry-nectar-market-cart"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-ancient-sky-tablet-lectern",
+            "kind": "section",
+            "name": "날개 부조 대리석 석판 기록대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  105,
+                  106
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  107,
+                  108
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "날개 부조 대리석 독서대 위에 황금 문양 석판을 펼쳐 둔 천공 기록대",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공성소",
+                "석판기록대",
+                "날개부조",
+                "대리석독서대",
+                "날개 부조 대리석 석판 기록대",
+                "si-ogv2-ancient-sky-tablet-lectern"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-gilded-wing-treasure-coffer",
+            "kind": "section",
+            "name": "황금 날개 청옥 자물쇠 천공 보물함",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  109,
+                  110
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  111,
+                  112
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "백은색 몸체에 황금 날개 장식과 청옥 자물쇠를 단 천공 보물함",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "천공보물함",
+                "황금날개",
+                "청옥자물쇠",
+                "백은색상자",
+                "황금 날개 청옥 자물쇠 천공 보물함",
+                "si-ogv2-gilded-wing-treasure-coffer"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "si-ogv2-wind-vane-anemometer-tower",
+            "kind": "section",
+            "name": "황동 풍배 대리석 기상 풍속 관측탑",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  113,
+                  114
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  115,
+                  116
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  117,
+                  118
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황동 풍배와 방향 날개가 회전하는 대리석 기상 풍속 관측탑",
+              "placementRules": "",
+              "tags": [
+                "sky_island",
+                "object-gen-v2",
+                "하늘섬",
+                "기상관측탑",
+                "풍속계",
+                "황동풍배",
+                "백대리석탑",
+                "황동 풍배 대리석 기상 풍속 관측탑",
+                "si-ogv2-wind-vane-anemometer-tower"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "b5e2c94051f87a31b6a3a842eb3955d3e6cbb71ec62266288a09264b78418808"
+  ],
+  "blobs": [
+    {
+      "sha256": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+      "mime": "image/png",
+      "bytes": 21036
+    },
+    {
+      "sha256": "b5e2c94051f87a31b6a3a842eb3955d3e6cbb71ec62266288a09264b78418808",
+      "mime": "image/png",
+      "bytes": 25199
+    }
+  ]
+}

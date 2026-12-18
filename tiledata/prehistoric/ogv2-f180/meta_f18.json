@@ -1,0 +1,95 @@
+[
+  {
+    "id": "pr-f18-bld-dino-tamer-corral-lodge",
+    "name": "공룡 조련사 축사·부화 산장",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (공룡 발자국·부화 알 원시 픽토그램 명판 내장)"
+    },
+    "tags": [
+      "prehistoric",
+      "dino-tamer",
+      "hatchery",
+      "barn",
+      "lodge",
+      "raptor",
+      "building"
+    ],
+    "description": "거대 공룡 갈비뼈 서까래와 이끼 양치 초가지붕, 소철 잎·생고기 여물통과 붉은 황토 가죽 안장 걸이대, 세 발가락 공룡 발자국·부화 알 원시 픽토그램 명판을 갖춘 공룡 조련사 축사 산장."
+  },
+  {
+    "id": "pr-f18-bld-amber-shell-trader",
+    "name": "원시 호박·암모나이트 교역 상점",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (발광 호박 보석·나선 암모나이트 원시 픽토그램 명판 내장)"
+    },
+    "tags": [
+      "prehistoric",
+      "amber",
+      "ammonite",
+      "shell",
+      "trader",
+      "shop",
+      "building"
+    ],
+    "description": "적토 기하 문양 가죽 차양과 호박 구슬·자개 조개 목걸이 장식, 원석 호박과 거대 암모나이트 화석 진열대, 발광 호박 보석·나선 암모나이트 원시 픽토그램 명판을 갖춘 부족 교역 상점."
+  },
+  {
+    "id": "pr-f18-bld-herbalist-medicine-hut",
+    "name": "밀림 약초사 제조 오두막",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (돌절구·공이와 양치 잎사귀 원시 픽토그램 명판 내장)"
+    },
+    "tags": [
+      "prehistoric",
+      "herbalist",
+      "apothecary",
+      "medicine",
+      "cycad",
+      "cauldron",
+      "building"
+    ],
+    "description": "겹겹이 엮은 소철 야자잎 원추 박공 지붕과 말린 약초 다발·조롱박 약병 처마 장식, 에메랄드 약탕 가마솥과 돌절구·양치 잎사귀 원시 픽토그램 명판을 갖춘 밀림 약초사 오두막."
+  },
+  {
+    "id": "pr-f18-bld-hide-round-yurt",
+    "name": "매머드 가죽·유목 원형 유르트",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "yurt",
+      "mammoth-hide",
+      "dwelling",
+      "residence",
+      "hearth",
+      "building"
+    ],
+    "description": "상아 핀으로 기워 이은 따뜻한 매머드 가죽 돔 지붕과 연기 구멍, 붉은 황토 기하 문양 허리띠 장식과 모피 덧댐 가죽 휘장 남향 출입구를 갖춘 원시 부족 가족 유르트."
+  }
+]

@@ -1,0 +1,185 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-occult-zombie-topoff-oz04-2026-12-11 (30 Carbon Medium 1-pass occult_zombie sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-alt.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-alt"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-flg.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-flg"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-brz.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-brz"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-bel.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-bel"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-shn.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-shn"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-dor.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-dor"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-cab.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-cab"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-mir.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-mir"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-lnt.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b01/pieces/oz-w04-exo-cir.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-cir"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-rad.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-rad"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-shf.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-shf"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-bar.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-bar"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-bed.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-bed"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-wep.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-wep"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-gen.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-gen"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-map.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-map"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-trp.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-trp"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-med.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-med"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b02/pieces/oz-w04-bnk-bld.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-bld"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-poj.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-poj"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-tel.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-tel"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-vnd.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-vnd"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-tbl.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-lmp.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-bin.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-bin"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-mtr.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-mtr"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-ac.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-ac"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-sgn.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/occult_zombie/oz04_exorcism_bunker_nightmarket/oz04_b03/pieces/oz-w04-aly-pdl.png",
+      "kind": "other",
+      "chipset": "occult_zombie",
+      "label": "occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-pdl"
+    }
+  ]
+}

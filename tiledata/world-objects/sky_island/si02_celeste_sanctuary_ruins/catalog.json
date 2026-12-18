@@ -1,0 +1,874 @@
+{
+  "code": "SI02",
+  "slug": "si02_celeste_sanctuary_ruins",
+  "nameKo": "백대리석 천공 신전·태양석 천문대·날개 석상·부유 수정 유적",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "batches": {
+    "si02_b01": {
+      "title": "백대리석 신전 기둥·아치·조각 난간·신전 계단 (10)",
+      "items": [
+        {
+          "id": "si-w02-tmp-col",
+          "nameKo": "황금 주두 백대리석 신전 기둥",
+          "w": 2,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall fluted white-marble Corinthian temple pillar inlaid with gilded wing motifs."
+        },
+        {
+          "id": "si-w02-tmp-arc",
+          "nameKo": "태양 문양 백대리석 신전 관문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental white-marble temple portal archway crowned with a radiant golden sunburst keystone."
+        },
+        {
+          "id": "si-w02-tmp-str",
+          "nameKo": "황금 테두리 백대리석 신전 계단",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad white-marble sanctuary steps accented with gold inlay strips.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-tmp-rln",
+          "nameKo": "날개 부조 대리석 신전 난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate white-marble sanctuary parapet carved with relief feathers and azure crystal finials."
+        },
+        {
+          "id": "si-w02-tmp-dor",
+          "nameKo": "청금 상감 천공 신전 이중문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering cream-marble and gold-inlaid temple double doors glowing softly along the seam."
+        },
+        {
+          "id": "si-w02-tmp-brz",
+          "nameKo": "신전 입구 황금 성화 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tripod gilded-brass sanctuary brazier atop marble pedestal burning pure golden-white flame."
+        },
+        {
+          "id": "si-w02-tmp-pil",
+          "nameKo": "에테르 띠 감긴 신전 짧은 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Medium fluted white-marble plinth column encircled by a glowing cyan aether band."
+        },
+        {
+          "id": "si-w02-tmp-wll",
+          "nameKo": "태양·달 부조 신전 대리석 벽판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved white-marble wall bas-relief depicting twin winged sun and crescent moon.",
+          "hang": true
+        },
+        {
+          "id": "si-w02-tmp-ped",
+          "nameKo": "황금 테두리 대리석 성물 받침대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Octagonal white-marble sanctuary display pedestal cushioned with azure velvet."
+        },
+        {
+          "id": "si-w02-tmp-can",
+          "nameKo": "사각 기둥 천공 신전 소형 정자",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Open four-column white-marble temple pavilion topped with azure-and-gold domed roof."
+        }
+      ]
+    },
+    "si02_b02": {
+      "title": "날개 천사·그리핀·페가수스·천공 수호자 대리석 석상 (10)",
+      "items": [
+        {
+          "id": "si-w02-stt-ang",
+          "nameKo": "양날개 펼친 천공 천사 대리석상",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Majestic white-marble winged seraph statue raising a glowing cyan crystal star above plinth."
+        },
+        {
+          "id": "si-w02-stt-grf",
+          "nameKo": "웅크린 황금날개 그리핀 석상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Noble white-marble griffin guardian statue with gilded wingtips and proud beak."
+        },
+        {
+          "id": "si-w02-stt-peg",
+          "nameKo": "도약하는 천공 페가수스 석상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted rearing winged horse statue in luminous white marble atop cloud-carved plinth."
+        },
+        {
+          "id": "si-w02-stt-knt",
+          "nameKo": "창 든 천공 수호기사 대리석상",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall armored celestial knight marble statue holding a gilded winged spear and shield."
+        },
+        {
+          "id": "si-w02-stt-owl",
+          "nameKo": "지혜의 천공 올빼미 대리석상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Serene perched marble owl statue wearing a subtle golden star-crown on fluted column."
+        },
+        {
+          "id": "si-w02-stt-phx",
+          "nameKo": "태양 불사조 황금·대리석 석상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Rising phoenix sculpture crafted from white marble and gleaming golden feather crests."
+        },
+        {
+          "id": "si-w02-stt-hrp",
+          "nameKo": "하프 연주하는 천공 무녀 석상",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Graceful draped white-marble muse statue cradling a gilded celestial lyre."
+        },
+        {
+          "id": "si-w02-stt-wng",
+          "nameKo": "쌍둥이 날개 조각 성소 기념비",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Paired curving white-marble angel wings framing a glowing floating teal orb."
+        },
+        {
+          "id": "si-w02-stt-drg",
+          "nameKo": "구름 감긴 백룡 대리석 기둥상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender sky-dragon coiled elegantly around a fluted white-marble obelisk."
+        },
+        {
+          "id": "si-w02-stt-bst",
+          "nameKo": "고대 천공 현자 대리석 흉상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Laurel-crowned sage bust in crisp white marble atop a gold-trimmed column."
+        }
+      ]
+    },
+    "si02_b03": {
+      "title": "태양석 아스트롤라베·천체 혼천의·성좌 망원경·천문대 (10)",
+      "items": [
+        {
+          "id": "si-w02-ast-tel",
+          "nameKo": "황동·대리석 대형 천공 망원경",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Grand brass astronomical refractor mounted on a geared white-marble observatory pedestal."
+        },
+        {
+          "id": "si-w02-ast-orr",
+          "nameKo": "공중 회전 황금 천체 모형기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate gilded brass planetary orrery orbiting glowing cyan and gold spheres."
+        },
+        {
+          "id": "si-w02-ast-ast",
+          "nameKo": "거대 부유 태양석 아스트롤라베",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Interlocking golden astronomical rings hovering around a luminous sunstone core."
+        },
+        {
+          "id": "si-w02-ast-sun",
+          "nameKo": "백대리석·황금 대형 해시계",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wide circular white-marble plaza sundial inlaid with gold Roman rays and pierced brass gnomon."
+        },
+        {
+          "id": "si-w02-ast-chr",
+          "nameKo": "성좌 기록 천문 관측 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved mahogany observatory desk cluttered with star charts, brass sextant, and lens."
+        },
+        {
+          "id": "si-w02-ast-dom",
+          "nameKo": "소형 천문대 황동 관측 돔",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slotted azure-and-brass miniature celestial observatory dome perched on marble base."
+        },
+        {
+          "id": "si-w02-ast-prs",
+          "nameKo": "별빛 분광 수정 프리즘 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Marble optical bench aligning a faceted crystal prism refracting cyan and gold beams."
+        },
+        {
+          "id": "si-w02-ast-glb",
+          "nameKo": "천구 별자리 황동 거대 구체의",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Engraved deep-navy celestial star globe ringed by graduated brass meridian circles."
+        },
+        {
+          "id": "si-w02-ast-clk",
+          "nameKo": "천문 위상 표시 대형 천공 시계",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall ornate astronomical clock pillar showing golden sun and silver moon phases."
+        },
+        {
+          "id": "si-w02-ast-lns",
+          "nameKo": "예비 연마 수정 렌즈 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Padded wooden observatory stand holding gleaming circular cyan-tinted optical glass lenses."
+        }
+      ]
+    },
+    "si02_b04": {
+      "title": "부유 에테르 수정·프리즘 첨탑·광선 중계기·부유 제단 (10)",
+      "items": [
+        {
+          "id": "si-w02-aet-spr",
+          "nameKo": "공중 부유 거대 에테르 첨탑",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Monumental double-pointed luminous cyan crystal obelisk levitating above a carved marble base."
+        },
+        {
+          "id": "si-w02-aet-alt",
+          "nameKo": "부유 고리 회전 에테르 제단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-marble sanctuary altar crowned by slowly hovering golden rings and a bright teal gem."
+        },
+        {
+          "id": "si-w02-aet-rel",
+          "nameKo": "광선 굴절 에테르 중계 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender marble-and-gold pylon cradling a floating diamond prism beaming pale light."
+        },
+        {
+          "id": "si-w02-aet-clt",
+          "nameKo": "하늘빛 발광 에테르 수정 군락",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Radiant cluster of sky-cyan and white prismatic crystals erupting from mossy white stone."
+        },
+        {
+          "id": "si-w02-aet-gtw",
+          "nameKo": "고대 천공 순간이동 고리 관문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Circular white-marble and gold portal ring filled with a swirling translucent sky-blue veil."
+        },
+        {
+          "id": "si-w02-aet-orb",
+          "nameKo": "부유 에테르 구체 석조 받침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Four-clawed gilded marble pedestal suspending a bright swirling azure energy sphere."
+        },
+        {
+          "id": "si-w02-aet-anc",
+          "nameKo": "부유섬 고정 거대 에테르 닻석",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive rune-banded marble anchor monolith pulsing with teal levitation veins."
+        },
+        {
+          "id": "si-w02-aet-bwl",
+          "nameKo": "에테르 이슬 모으는 수정 성배",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fluted white-marble chalice overflowing with luminous sparkling sky-blue mist."
+        },
+        {
+          "id": "si-w02-aet-stf",
+          "nameKo": "태양석 지팡이 봉안 대리석대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate sanctuary stand holding a radiant gilded staff topped with a cyan crystal."
+        },
+        {
+          "id": "si-w02-aet-chm",
+          "nameKo": "공중 부유 작은 룬 돌고리 3종",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Three small carved white-marble rune stones hovering in staggered vertical harmony."
+        }
+      ]
+    },
+    "si02_b05": {
+      "title": "천공 도서관·성전 서가·부유 고서·황금 독서대 (10)",
+      "items": [
+        {
+          "id": "si-w02-lib-shf",
+          "nameKo": "백대리석 아치 천공 대형 서가",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall arched white-and-cedar sanctuary bookcase packed with azure, cream, and gold-spined tomes."
+        },
+        {
+          "id": "si-w02-lib-lct",
+          "nameKo": "날개 조각 황금 성전 독서대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gilded wing-shaped lectern supporting an open illuminated celestial codex."
+        },
+        {
+          "id": "si-w02-lib-flt",
+          "nameKo": "공중 부유 빛나는 고대 마도서",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Small marble pedestal with an open golden-paged tome floating above glowing teal sparkles."
+        },
+        {
+          "id": "si-w02-lib-scr",
+          "nameKo": "천공 두루마리 원통 보관 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Honeycomb cedar-and-brass scroll rack stuffed with ribbon-tied azure parchment tubes."
+        },
+        {
+          "id": "si-w02-lib-tbl",
+          "nameKo": "도서관 열람용 백대리석 장탁",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Elegant marble-topped library table set with stacked codices, quill stand, and brass lamp."
+        },
+        {
+          "id": "si-w02-lib-lad",
+          "nameKo": "서가 이동용 황동 바퀴 사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim polished cedar library rolling ladder fitted with gleaming brass rails."
+        },
+        {
+          "id": "si-w02-lib-tab",
+          "nameKo": "고대 천공어 석판 전시 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slanted velvet-lined display easel holding a fractured gold-inlaid limestone tablet."
+        },
+        {
+          "id": "si-w02-lib-dsk",
+          "nameKo": "필사 사제 전용 경사 필사 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sloped cedar scriptorium desk with ink pots, gold leaf jar, and half-painted scroll."
+        },
+        {
+          "id": "si-w02-lib-chs",
+          "nameKo": "금박 고서 보관 대리석 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "White-and-gold reliquary chest filled with rare azure-bound manuscripts."
+        },
+        {
+          "id": "si-w02-lib-cnd",
+          "nameKo": "도서관 다단 황금 촛대 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall slender brass candelabrum bearing seven warm ivory taper candles."
+        }
+      ]
+    },
+    "si02_b06": {
+      "title": "구름 샘 분수·성수 반·무지개 프리즘 수조·대리석 수로 (10)",
+      "items": [
+        {
+          "id": "si-w02-fnt-gnt",
+          "nameKo": "삼단 백대리석 천공 대분수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Grand three-tier white-marble plaza fountain cascading sparkling cyan water and sunlit foam."
+        },
+        {
+          "id": "si-w02-fnt-wng",
+          "nameKo": "날개 조각 벽면 사자수 분수",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved marble wall fountain pouring bright turquoise water into a scalloped shell basin."
+        },
+        {
+          "id": "si-w02-fnt-bth",
+          "nameKo": "하늘 정원 대리석 연꽃 수반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide shallow circular marble reflection basin dotted with floating pale pink lotuses."
+        },
+        {
+          "id": "si-w02-fnt-prs",
+          "nameKo": "무지개 빛 비치는 프리즘 수조",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Octagonal glass-and-marble pool cradling a glowing crystal prism shimmering in pastel hues."
+        },
+        {
+          "id": "si-w02-fnt-aqd",
+          "nameKo": "백대리석 공중 수로 아치 조각",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful arched white-marble miniature aqueduct channel carrying bright blue spring water."
+        },
+        {
+          "id": "si-w02-fnt-wel",
+          "nameKo": "황금 돔 지붕 백대리석 성수 우물",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Circular carved marble sanctuary well topped with gilded filigree dome and crystal bucket."
+        },
+        {
+          "id": "si-w02-fnt-can",
+          "nameKo": "대리석 직선 정원 수로 타일",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white-marble bordered garden water channel shimmering with ripples.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-fnt-urn",
+          "nameKo": "물 쏟아지는 기울어진 대리석 항아리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Decorative sculpted white-marble amphora pouring a steady sparkling cyan stream."
+        },
+        {
+          "id": "si-w02-fnt-brg",
+          "nameKo": "작은 백대리석 정원 아치 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low curved ornamental white-marble garden footbridge with brass finials."
+        },
+        {
+          "id": "si-w02-fnt-bdr",
+          "nameKo": "천공새 백대리석 새목욕 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fluted pedestal marble birdbath brimming with clear azure water and fallen petals."
+        }
+      ]
+    },
+    "si02_b07": {
+      "title": "풍화된 고대 하늘 유적·무너진 기둥·이끼 비문·폐허 아치 (10)",
+      "items": [
+        {
+          "id": "si-w02-rui-col",
+          "nameKo": "이끼 낀 부러진 대리석 신전 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Fractured fluted white-marble ruin column draped with emerald moss and trailing ivy."
+        },
+        {
+          "id": "si-w02-rui-fln",
+          "nameKo": "쓰러진 대리석 기둥 토막들",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Toppled segmented white-marble pillar drums half-blanketed in clover and moss."
+        },
+        {
+          "id": "si-w02-rui-arc",
+          "nameKo": "반쯤 무너진 고대 천공 아치",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered asymmetrical ruined white-marble arch overgrown with flowering vines."
+        },
+        {
+          "id": "si-w02-rui-stl",
+          "nameKo": "이끼 덮인 고대 천공 비문석",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked weathered limestone stele faintly glowing with cyan sky-runes through moss."
+        },
+        {
+          "id": "si-w02-rui-hd1",
+          "nameKo": "쓰러진 천사 석상 대리석 머리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Serene fallen white-marble angel statue head resting peacefully amid flowers."
+        },
+        {
+          "id": "si-w02-rui-wal",
+          "nameKo": "덩굴 감긴 무너진 신전 담장",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crumbling section of white-marble ruin wall threaded with creeping green vines."
+        },
+        {
+          "id": "si-w02-rui-alt",
+          "nameKo": "갈라진 고대 부유 제단 폐허",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked mossy temple altar with a dim fractured cyan crystal resting in its bowl."
+        },
+        {
+          "id": "si-w02-rui-wng",
+          "nameKo": "부러져 떨어진 거대 대리석 날개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shattered sculpted white-marble feathered wing lying dramatically on grass."
+        },
+        {
+          "id": "si-w02-rui-rub",
+          "nameKo": "고대 대리석 조각·부조 잔해더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Picturesque heap of tumbled carved white-marble blocks, gold shards, and moss."
+        },
+        {
+          "id": "si-w02-rui-gtw",
+          "nameKo": "부유 돌조각 흩어진 폐허 포털",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Broken ancient portal arch with detached white stone blocks hovering gently mid-air."
+        }
+      ]
+    },
+    "si02_b08": {
+      "title": "천공 의회 홀·황금 옥좌·날개 배너·의식용 향로 (10)",
+      "items": [
+        {
+          "id": "si-w02-thr-kng",
+          "nameKo": "황금 날개 백대리석 천공 옥좌",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Grand white-marble and gold-leaf celestial throne upholstered in deep sky-blue velvet."
+        },
+        {
+          "id": "si-w02-thr-pod",
+          "nameKo": "천공 의회 반원형 발언 연단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved white-marble senate podium embossed with golden sunburst emblem and scroll."
+        },
+        {
+          "id": "si-w02-thr-bnc",
+          "nameKo": "의회 홀 청금 벨벳 곡선 좌석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tiered white-marble assembly bench cushioned in plush azure-and-gold velvet."
+        },
+        {
+          "id": "si-w02-thr-bnr",
+          "nameKo": "벽걸이 청금 태양 날개 태피스트리",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Long vertical royal-blue silk wall banner embroidered with golden wings and stars.",
+          "hang": true
+        },
+        {
+          "id": "si-w02-thr-inc",
+          "nameKo": "황금 사슬 매단 대형 의식 향로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall gilded brass tripod censer wafting serene pale-cyan aromatic incense curls."
+        },
+        {
+          "id": "si-w02-thr-tbl",
+          "nameKo": "의회 원형 백대리석 회의 탁자",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Broad circular white-marble council table inlaid with a central golden compass emblem."
+        },
+        {
+          "id": "si-w02-thr-chr",
+          "nameKo": "천공 의회 귀족 팔걸이 의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved ivory-and-gold ceremonial chair padded with powder-blue silk."
+        },
+        {
+          "id": "si-w02-thr-crp",
+          "nameKo": "황금 술 달린 청색 의전 카펫",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat royal-azure ceremonial runner carpet trimmed with gold fretwork borders.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-thr-chs",
+          "nameKo": "천공 성물 보관 황금 성궤",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate winged gilded reliquary ark resting on carved marble lion feet."
+        },
+        {
+          "id": "si-w02-thr-lmp",
+          "nameKo": "백대리석 홀 수정 샹들리에 스탠드",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Floor-standing brass-and-crystal hall lamp tree glowing with warm golden orbs."
+        }
+      ]
+    },
+    "si02_b09": {
+      "title": "바람 종탑·하프 석비·에테르 오르간·공명 크리스탈 (10)",
+      "items": [
+        {
+          "id": "si-w02-mus-bel",
+          "nameKo": "백대리석 아치 천공 바람 종탑",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Slender arched white-marble belfry suspending a gleaming golden celestial bell."
+        },
+        {
+          "id": "si-w02-mus-hrp",
+          "nameKo": "바람에 울리는 대형 에올리언 하프",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall curving golden-and-marble wind harp strung with shimmering luminous cyan strings."
+        },
+        {
+          "id": "si-w02-mus-org",
+          "nameKo": "수정 파이프 천공 에테르 오르간",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Grand sanctuary pipe organ with gleaming brass and translucent cyan crystal pipes."
+        },
+        {
+          "id": "si-w02-mus-chm",
+          "nameKo": "수정 프리즘 매단 정원 풍경 아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful gilded arch hanging graduated crystal tubes that chime in cloud breezes."
+        },
+        {
+          "id": "si-w02-mus-gng",
+          "nameKo": "태양 문양 황금 공명 징 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved marble frame suspending a broad radiant golden ceremonial sky-gong."
+        },
+        {
+          "id": "si-w02-mus-tun",
+          "nameKo": "거대 공명 음차 백대리석 비석",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Forked gilded-brass giant tuning monument humming with pale-cyan aura ripples."
+        },
+        {
+          "id": "si-w02-mus-pds",
+          "nameKo": "악보 놓인 황금 지휘자 보면대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate brass music stand holding an open celestial choir parchment."
+        },
+        {
+          "id": "si-w02-mus-fl1",
+          "nameKo": "바람 통하는 구멍 뚫린 음향 돌기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Fluted acoustic marble pillar pierced with musical wind-ports that whistle softly."
+        },
+        {
+          "id": "si-w02-mus-cry",
+          "nameKo": "음계별 5단 공명 수정 실로폰대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low marble stand holding five graduated luminous cyan resonance crystals."
+        },
+        {
+          "id": "si-w02-mus-bnc",
+          "nameKo": "성가대 백대리석 합창단 계단석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier curved white-marble choir riser bench trimmed with azure cloth."
+        }
+      ]
+    },
+    "si02_b10": {
+      "title": "대리석 태양 모자이크·에테르 마법진·별자리 바닥 데칼 (10)",
+      "items": [
+        {
+          "id": "si-w02-dec-sun",
+          "nameKo": "황금 태양 원형 대리석 모자이크",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat circular white-marble plaza medallion inlaid with radiant gold-and-azure sunburst.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-rng",
+          "nameKo": "발광 하늘빛 에테르 마법진",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat glowing cyan geometric celestial magic circle with winged cardinal sigils.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-str",
+          "nameKo": "별자리 선 이어진 남색 바닥판",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat deep-navy marble floor inlay tracing golden constellation lines and bright stars.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-wng",
+          "nameKo": "대리석 바닥 천공 날개 문장",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat carved gold-and-white spread-wing crest inlaid into temple flagstones.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-crk",
+          "nameKo": "이끼 자란 고대 대리석 균열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered cracks across pale marble pavers sprouting bright emerald moss.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-cmp",
+          "nameKo": "바닥 매립 황금 나침반 방위표",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat eight-point gilded brass compass rose inlaid into white plaza stone.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-shd",
+          "nameKo": "빛나는 에테르 수정 가루 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate sparkling cyan crystal dust and tiny shards scattered across stone.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-pth",
+          "nameKo": "구름 위 백대리석 징검판 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of smooth floating white-marble stepping slabs bordered in gold.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-lvs",
+          "nameKo": "황금잎·꽃잎 흩날린 대리석 바닥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soft scatter of pale pink blossoms and golden leaves over sunlit marble.",
+          "decal": true
+        },
+        {
+          "id": "si-w02-dec-sig",
+          "nameKo": "단일 빛나는 천공 룬 각인판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Single radiant cyan celestial glyph etched cleanly into square white tile.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

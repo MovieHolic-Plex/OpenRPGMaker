@@ -19,7 +19,197 @@
         2,
         3
       ],
-      "sha256": "b091516d25d579b1ebcec5d8a54728e6f30c7241a9c98417acae328024fd67e7"
+      "sha256": "2871fc21d674844938a067083a6620d3589cf1749cd00f85d27684ff321ab275"
+    },
+    {
+      "sheet": 2,
+      "id": "oprn-boss-charset-fantasy1",
+      "textureKey": "tex_oprn_boss_charset_fantasy1",
+      "fileName": "FantasyBoss1.png",
+      "path": "assets/generated/boss-charsets/FantasyBoss1.png",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "0b1aaadce58fdf5564e4c62232bcfb56fe99d3dd93656c228f67f14262431f16"
+    },
+    {
+      "sheet": 3,
+      "id": "oprn-boss-charset-tall-fantasy1",
+      "textureKey": "tex_oprn_boss_charset_tall_fantasy1",
+      "fileName": "BossTall_Fantasy1.png",
+      "path": "assets/generated/boss-charsets/BossTall_Fantasy1.png",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sha256": "863c089ef3fe836333e59125033e948c19ce3309455f1ea9013878d34aa99e27"
+    },
+    {
+      "sheet": 4,
+      "id": "oprn-boss-charset-tall-realms1",
+      "textureKey": "tex_oprn_boss_charset_tall_realms1",
+      "fileName": "BossTall_Realms1.png",
+      "path": "assets/generated/boss-charsets/BossTall_Realms1.png",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sha256": "7f6e33c6a0ee6bc6251eede1f26c8baf16407a202a5981ee2973fa33a69a46f8"
+    },
+    {
+      "sheet": 5,
+      "id": "oprn-boss-charset-tall-genres1",
+      "textureKey": "tex_oprn_boss_charset_tall_genres1",
+      "fileName": "BossTall_Genres1.png",
+      "path": "assets/generated/boss-charsets/BossTall_Genres1.png",
+      "cellWidth": 48,
+      "cellHeight": 64,
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sha256": "9b26be86b9e7deb3d9cb9e58a48a31e611079a065e7625ce217363656e2eea8e"
+    },
+    {
+      "sheet": 6,
+      "id": "oprn-boss-charset-wide-dragons1",
+      "textureKey": "tex_oprn_boss_charset_wide_dragons1",
+      "fileName": "BossWide_Dragons1.png",
+      "path": "assets/generated/boss-charsets/BossWide_Dragons1.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sha256": "730c1bd8765a8d229fd574d23d19a93ddc760ff78c8c3494a969eb1643a15903"
+    },
+    {
+      "sheet": 7,
+      "id": "oprn-boss-charset-wide-beasts1",
+      "textureKey": "tex_oprn_boss_charset_wide_beasts1",
+      "fileName": "BossWide_Beasts1.png",
+      "path": "assets/generated/boss-charsets/BossWide_Beasts1.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sha256": "9af3fd63e97a164bd9283f52c587414c4df0a0f511a573bbc6cd56069395ae6d"
+    },
+    {
+      "sheet": 8,
+      "id": "oprn-boss-charset-wide-monstrosities1",
+      "textureKey": "tex_oprn_boss_charset_wide_monstrosities1",
+      "fileName": "BossWide_Monstrosities1.png",
+      "path": "assets/generated/boss-charsets/BossWide_Monstrosities1.png",
+      "cellWidth": 64,
+      "cellHeight": 64,
+      "footprint": {
+        "width": 4,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1
+      ],
+      "sha256": "4345e02662f798ad1612173329c133bc489eec090a43e52e46240ac286858850"
+    },
+    {
+      "sheet": 9,
+      "id": "oprn-boss-charset-tower-apex1",
+      "textureKey": "tex_oprn_boss_charset_tower_apex1",
+      "fileName": "BossTower_Apex1.png",
+      "path": "assets/generated/boss-charsets/BossTower_Apex1.png",
+      "cellWidth": 48,
+      "cellHeight": 80,
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "sha256": "cda467035d39bcb0b5b350fc281d4f9fbfd3e27e9adbbb57e223aa203014dbea"
     }
   ],
   "characters": [
@@ -137,6 +327,1109 @@
       ],
       "sheet": 1,
       "index": 3
+    },
+    {
+      "id": "boss_ancient_red_dragon",
+      "name": "고대 화염 드래곤",
+      "desc": "3×3 거대 보스(48×48) — 진홍 비늘 날개와 황금 쌍뿔, 용암 불꽃이 이글거리는 황금 흉곽과 거대 발톱을 지닌 태고의 화룡 군주",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 화룡왕",
+      "tags": [
+        "고대 화염 드래곤",
+        "화룡왕",
+        "적룡왕",
+        "고대 적룡",
+        "드래곤 로드",
+        "화염 드래곤",
+        "드래곤 보스",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "ancient red dragon",
+        "elder dragon",
+        "dragon lord"
+      ],
+      "sheet": 2,
+      "index": 0
+    },
+    {
+      "id": "boss_colossal_rune_titan",
+      "name": "태고의 룬 거신병",
+      "desc": "3×3 거대 보스(48×48) — 청동 뿔투구와 화강암 중장갑 견갑, 푸른 마력 원자로 흉부와 대지 분쇄 건틀릿을 지닌 고대 마도 거신",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 마도 타이탄",
+      "tags": [
+        "태고의 룬 거신병",
+        "룬 거신병",
+        "룬 타이탄",
+        "마도 거신",
+        "고대 거신병",
+        "타이탄",
+        "거신병",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "colossal rune titan",
+        "rune titan",
+        "ancient colossus"
+      ],
+      "sheet": 2,
+      "index": 1
+    },
+    {
+      "id": "boss_abyssal_demon_archfiend",
+      "name": "심연의 대마왕",
+      "desc": "3×3 거대 보스(48×48) — 황금 대뿔과 네 장의 마익, 진홍 왕실 망토와 지옥불 대검·마염 오브를 휘두르는 심연의 아크데몬 군주",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 아크데몬",
+      "tags": [
+        "심연의 대마왕",
+        "대마왕",
+        "아크데몬",
+        "아크핀드",
+        "지옥 대군주",
+        "마왕 보스",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "abyssal demon archfiend",
+        "demon overlord",
+        "archdemon",
+        "archfiend"
+      ],
+      "sheet": 2,
+      "index": 2
+    },
+    {
+      "id": "boss_hydra_behemoth",
+      "name": "삼두 마수 히드라",
+      "desc": "3×3 거대 보스(48×48) — 보라 독 지느러미가 돋친 세 개의 포효하는 독룡 머리와 에메랄드 중갑 몸통을 지닌 태고의 삼두 괴수",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 삼두 괴수",
+      "tags": [
+        "삼두 마수 히드라",
+        "태고 히드라",
+        "고대 히드라",
+        "거대 히드라",
+        "심연 히드라",
+        "히드라 보스",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "three headed hydra",
+        "hydra behemoth",
+        "elder hydra"
+      ],
+      "sheet": 2,
+      "index": 3
+    },
+    {
+      "id": "boss_p50_abyssal_demon_archfiend",
+      "name": "심연의 대마왕 (3×4)",
+      "desc": "3×4 거대 직립 보스(48×64) — 거대한 뿔과 박쥐 날개, 대검과 화염구를 지닌 심연의 대마왕",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "심연의 대마왕",
+        "abyssal demon archfiend",
+        "abyssal-demon-archfiend",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 0
+    },
+    {
+      "id": "boss_p50_colossal_rune_titan",
+      "name": "태고의 룬 거신병 (3×4)",
+      "desc": "3×4 거대 직립 보스(48×64) — 고대 청옥 룬 핵과 중장갑을 두른 태고의 룬 거신병",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "태고의 룬 거신병",
+        "colossal rune titan",
+        "colossal-rune-titan",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 1
+    },
+    {
+      "id": "boss_p50_minotaur_warlord",
+      "name": "미노타우로스 대군주",
+      "desc": "3×4 거대 직립 보스(48×64) — 양날 전투도끼와 철갑 견갑을 장착한 미노타우로스 대군주",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "미노타우로스 대군주",
+        "minotaur warlord",
+        "minotaur-warlord",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 2
+    },
+    {
+      "id": "boss_p50_obsidian_gargoyle_lord",
+      "name": "흑요석 가고일 군주",
+      "desc": "3×4 거대 직립 보스(48×64) — 날카로운 흑요석 날개와 석조 갑주를 두른 가고일 군주",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "흑요석 가고일 군주",
+        "obsidian gargoyle lord",
+        "obsidian-gargoyle-lord",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 3
+    },
+    {
+      "id": "boss_p50_volcanic_ifrit",
+      "name": "화산 이프리트 군주",
+      "desc": "3×4 거대 직립 보스(48×64) — 타오르는 화염 갈기와 용암 갑옷을 두른 화산 이프리트 군주",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "화산 이프리트 군주",
+        "volcanic ifrit",
+        "volcanic-ifrit",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 4
+    },
+    {
+      "id": "boss_p50_elder_treant_sovereign",
+      "name": "태고의 세계수 트렌트",
+      "desc": "3×4 거대 직립 보스(48×64) — 고대 수목 뿔과 빛나는 룬 껍질을 지닌 세계수 트렌트",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "태고의 세계수 트렌트",
+        "elder treant sovereign",
+        "elder-treant-sovereign",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 5
+    },
+    {
+      "id": "boss_p50_cyclops_berserker",
+      "name": "외눈 거인 사이클롭스",
+      "desc": "3×4 거대 직립 보스(48×64) — 거대한 철퇴를 어깨에 메고 돌진하는 외눈 거인 사이클롭스",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "외눈 거인 사이클롭스",
+        "cyclops berserker",
+        "cyclops-berserker",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 6
+    },
+    {
+      "id": "boss_p50_seraph_valkyrie_boss",
+      "name": "타락 치천사 발키리",
+      "desc": "3×4 거대 직립 보스(48×64) — 여섯 장의 암흑 깃털 날개와 성창을 든 타락 치천사 발키리",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "타락 치천사 발키리",
+        "seraph valkyrie boss",
+        "seraph-valkyrie-boss",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 3,
+      "index": 7
+    },
+    {
+      "id": "boss_p50_archlich_overlord",
+      "name": "리치 대군주 (3×4)",
+      "desc": "3×4 거대 직립 보스(48×64) — 해골 지팡이와 비취 영혼불을 거느린 부유 리치 대군주",
+      "genre": "undead",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "리치 대군주",
+        "archlich overlord",
+        "archlich-overlord",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 0
+    },
+    {
+      "id": "boss_p50_flesh_abomination",
+      "name": "거대 시체 누더기 괴수 (3×4)",
+      "desc": "3×4 거대 직립 보스(48×64) — 거대한 도살 도끼와 봉합 흉터를 지닌 거대 시체 누더기 괴수",
+      "genre": "undead",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "거대 시체 누더기 괴수",
+        "flesh abomination",
+        "flesh-abomination",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 1
+    },
+    {
+      "id": "boss_p50_crimson_vampire_lord",
+      "name": "진홍 흡혈귀 공작",
+      "desc": "3×4 거대 직립 보스(48×64) — 높은 깃의 진홍 망토와 세검을 든 고위 흡혈귀 공작",
+      "genre": "undead",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "진홍 흡혈귀 공작",
+        "crimson vampire lord",
+        "crimson-vampire-lord",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 2
+    },
+    {
+      "id": "boss_p50_frost_giant_jarl",
+      "name": "북방 서리 거인 야를",
+      "desc": "3×4 거대 직립 보스(48×64) — 서리 전투도끼와 뿔 투구를 쓴 북방 서리 거인 야를",
+      "genre": "snow_north",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "북방 서리 거인 야를",
+        "frost giant jarl",
+        "frost-giant-jarl",
+        "snow_north",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 3
+    },
+    {
+      "id": "boss_p50_ice_queen_archon",
+      "name": "빙설의 여왕 아르콘",
+      "desc": "3×4 거대 직립 보스(48×64) — 수정 얼음 지팡이와 부유 빙정 날개를 두른 빙설의 여제 아르콘",
+      "genre": "snow_north",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "빙설의 여왕 아르콘",
+        "ice queen archon",
+        "ice-queen-archon",
+        "snow_north",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 4
+    },
+    {
+      "id": "boss_p50_ghost_pirate_admiral",
+      "name": "심해 유령 해적 제독",
+      "desc": "3×4 거대 직립 보스(48×64) — 삼각모와 유령 랜턴, 커틀러스를 든 심해 유령 해적 제독",
+      "genre": "pirate_isles",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "심해 유령 해적 제독",
+        "ghost pirate admiral",
+        "ghost-pirate-admiral",
+        "pirate_isles",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 5
+    },
+    {
+      "id": "boss_p50_pharaoh_sun_avatar",
+      "name": "태양 파라오 화신",
+      "desc": "3×4 거대 직립 보스(48×64) — 황금 네메스 두건과 앙크 지팡이를 든 태양 파라오 화신",
+      "genre": "desert",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "태양 파라오 화신",
+        "pharaoh sun avatar",
+        "pharaoh-sun-avatar",
+        "desert",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 6
+    },
+    {
+      "id": "boss_p50_oni_shogun",
+      "name": "혈귀 대장군 오니",
+      "desc": "3×4 거대 직립 보스(48×64) — 쌍뿔 투구와 대태도를 든 동양 혈귀 대장군 오니",
+      "genre": "joseon",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "혈귀 대장군 오니",
+        "oni shogun",
+        "oni-shogun",
+        "joseon",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 4,
+      "index": 7
+    },
+    {
+      "id": "boss_p50_chronos_clockwork_colossus",
+      "name": "태엽 거신 크로노스",
+      "desc": "3×4 거대 직립 보스(48×64) — 황동 톱니바퀴와 시계판 흉부를 지닌 태엽 거신 크로노스",
+      "genre": "steampunk",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "태엽 거신 크로노스",
+        "chronos clockwork colossus",
+        "chronos-clockwork-colossus",
+        "steampunk",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 0
+    },
+    {
+      "id": "boss_p50_steam_furnace_juggernaut",
+      "name": "용광로 증기 저거너트",
+      "desc": "3×4 거대 직립 보스(48×64) — 붉은 용광로 노심과 증기 굴뚝을 짊어진 증기 저거너트",
+      "genre": "steampunk",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "용광로 증기 저거너트",
+        "steam furnace juggernaut",
+        "steam-furnace-juggernaut",
+        "steampunk",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 1
+    },
+    {
+      "id": "boss_p50_omega_assault_mech",
+      "name": "오메가 강습 메카",
+      "desc": "3×4 거대 직립 보스(48×64) — 플라즈마 캐논과 에너지 블레이드를 장착한 오메가 강습 메카",
+      "genre": "cyberpunk",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "오메가 강습 메카",
+        "omega assault mech",
+        "omega-assault-mech",
+        "cyberpunk",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 2
+    },
+    {
+      "id": "boss_p50_cyber_samurai_shogun",
+      "name": "사이버 쇼군 메카",
+      "desc": "3×4 거대 직립 보스(48×64) — 네온 뿔 투구와 발광 대태도를 든 사이버 쇼군 메카",
+      "genre": "cyberpunk",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "사이버 쇼군 메카",
+        "cyber samurai shogun",
+        "cyber-samurai-shogun",
+        "cyberpunk",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 3
+    },
+    {
+      "id": "boss_p50_bio_mutant_tyrant",
+      "name": "생체변이 타이런트",
+      "desc": "3×4 거대 직립 보스(48×64) — 변이 발톱과 발광 생체 조직을 지닌 생체변이 타이런트",
+      "genre": "scifi",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "생체변이 타이런트",
+        "bio mutant tyrant",
+        "bio-mutant-tyrant",
+        "scifi",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 4
+    },
+    {
+      "id": "boss_p50_murim_iron_buddha",
+      "name": "무림 금강불괴 나한",
+      "desc": "3×4 거대 직립 보스(48×64) — 황금 후광과 염주, 선장을 든 무림 금강불괴 나한",
+      "genre": "murim",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "무림 금강불괴 나한",
+        "murim iron buddha",
+        "murim-iron-buddha",
+        "murim",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 5
+    },
+    {
+      "id": "boss_p50_astral_void_emperor",
+      "name": "성계 공허의 황제",
+      "desc": "3×4 거대 직립 보스(48×64) — 성운 망토와 부유 수정 고리를 거느린 성계 공허 대제",
+      "genre": "scifi",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "성계 공허의 황제",
+        "astral void emperor",
+        "astral-void-emperor",
+        "scifi",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 6
+    },
+    {
+      "id": "boss_p50_crystal_prism_sentinel",
+      "name": "수정 프리즘 수호자",
+      "desc": "3×4 거대 직립 보스(48×64) — 다면체 자수정 견갑과 청옥·자홍 이중 코어를 지닌 수정 프리즘 수호신",
+      "genre": "fantasy",
+      "role": "3×4 거대 직립 보스(48×64)",
+      "tags": [
+        "수정 프리즘 수호자",
+        "crystal prism sentinel",
+        "crystal-prism-sentinel",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×4",
+        "colossus_tall"
+      ],
+      "sheet": 5,
+      "index": 7
+    },
+    {
+      "id": "boss_p50_ancient_red_dragon",
+      "name": "고대 화염 드래곤 (4×4)",
+      "desc": "4×4 거대 익룡 보스(64×64) — 진홍 비늘과 거대한 불꽃 날개를 펼친 고대 화염 드래곤",
+      "genre": "fantasy",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "고대 화염 드래곤",
+        "ancient red dragon",
+        "ancient-red-dragon",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 0
+    },
+    {
+      "id": "boss_p50_bone_dragon",
+      "name": "고대 해골 드래곤 (4×4)",
+      "desc": "4×4 거대 익룡 보스(64×64) — 거대한 해골 날개와 푸른 영혼불 흉곽을 지닌 고대 해골 드래곤",
+      "genre": "undead",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "고대 해골 드래곤",
+        "bone dragon",
+        "bone-dragon",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 1
+    },
+    {
+      "id": "boss_p50_hydra_behemoth",
+      "name": "삼두 마수 히드라 (4×4)",
+      "desc": "4×4 거대 익룡 보스(64×64) — 세 개의 독룡 머리와 비늘 꼬리를 휘두르는 삼두 마수 히드라",
+      "genre": "fantasy",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "삼두 마수 히드라",
+        "hydra behemoth",
+        "hydra-behemoth",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 2
+    },
+    {
+      "id": "boss_p50_frost_wyrm_elder",
+      "name": "북방 서리 고룡",
+      "desc": "4×4 거대 익룡 보스(64×64) — 얼음 결정 뿔과 서리 날개를 펼친 북방 서리 고룡",
+      "genre": "snow_north",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "북방 서리 고룡",
+        "frost wyrm elder",
+        "frost-wyrm-elder",
+        "snow_north",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 3
+    },
+    {
+      "id": "boss_p50_thunder_azure_dragon",
+      "name": "동양 청룡 신수",
+      "desc": "4×4 거대 익룡 보스(64×64) — 여의주와 뇌운을 감고 비상하는 동양 청룡 신수",
+      "genre": "joseon",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "동양 청룡 신수",
+        "thunder azure dragon",
+        "thunder-azure-dragon",
+        "joseon",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 4
+    },
+    {
+      "id": "boss_p50_emerald_forest_wyvern",
+      "name": "에메랄드 숲 와이번",
+      "desc": "4×4 거대 익룡 보스(64×64) — 비취빛 비늘 날개와 황금 뿔을 지닌 에메랄드 숲 와이번",
+      "genre": "fantasy",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "에메랄드 숲 와이번",
+        "emerald forest wyvern",
+        "emerald-forest-wyvern",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 5
+    },
+    {
+      "id": "boss_p50_phoenix_solar_bird",
+      "name": "태양 불사조 피닉스",
+      "desc": "4×4 거대 익룡 보스(64×64) — 황금빛 불꽃 깃털과 꼬리 불길을 펼친 태양 불사조 피닉스",
+      "genre": "fantasy",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "태양 불사조 피닉스",
+        "phoenix solar bird",
+        "phoenix-solar-bird",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 6
+    },
+    {
+      "id": "boss_p50_shadow_abyss_drake",
+      "name": "심연 암흑 비룡",
+      "desc": "4×4 거대 익룡 보스(64×64) — 암흑 보라 날개와 심연의 눈동자를 지닌 심연 암흑 비룡",
+      "genre": "undead",
+      "role": "4×4 거대 익룡·다두 보스(64×64)",
+      "tags": [
+        "심연 암흑 비룡",
+        "shadow abyss drake",
+        "shadow-abyss-drake",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 6,
+      "index": 7
+    },
+    {
+      "id": "boss_p50_dread_deathlord",
+      "name": "심연 사령 기마왕 (4×4)",
+      "desc": "4×4 거대 기마 보스(64×64) — 해골 군마 위에 서리 대검과 해골 방패를 든 심연 사령 기마왕",
+      "genre": "undead",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "심연 사령 기마왕",
+        "dread deathlord",
+        "dread-deathlord",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 0
+    },
+    {
+      "id": "boss_p50_golden_sphinx_guardian",
+      "name": "황금 스핑크스 수호신",
+      "desc": "4×4 거대 야수 보스(64×64) — 황금 두건과 날개를 갖춘 사막의 황금 스핑크스 수호신",
+      "genre": "desert",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "황금 스핑크스 수호신",
+        "golden sphinx guardian",
+        "golden-sphinx-guardian",
+        "desert",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 1
+    },
+    {
+      "id": "boss_p50_royal_chimera_alpha",
+      "name": "고대 왕실 키메라",
+      "desc": "4×4 거대 야수 보스(64×64) — 사자·산양·독사 꼬리가 결합된 고대 마수 키메라",
+      "genre": "fantasy",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "고대 왕실 키메라",
+        "royal chimera alpha",
+        "royal-chimera-alpha",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 2
+    },
+    {
+      "id": "boss_p50_cerberus_hellhound",
+      "name": "지옥문 삼두견 케르베로스",
+      "desc": "4×4 거대 야수 보스(64×64) — 불타는 세 머리와 쇠사슬 목줄을 찬 지옥문 삼두견 케르베로스",
+      "genre": "undead",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "지옥문 삼두견 케르베로스",
+        "cerberus hellhound",
+        "cerberus-hellhound",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 3
+    },
+    {
+      "id": "boss_p50_armored_war_mammoth",
+      "name": "설원 철갑 전투 매머드",
+      "desc": "4×4 거대 야수 보스(64×64) — 거대한 상아와 철갑 안장을 두른 설원 철갑 전투 매머드",
+      "genre": "snow_north",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "설원 철갑 전투 매머드",
+        "armored war mammoth",
+        "armored-war-mammoth",
+        "snow_north",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 4
+    },
+    {
+      "id": "boss_p50_iron_behemoth_bull",
+      "name": "황동 거수 베헤모스",
+      "desc": "4×4 거대 야수 보스(64×64) — 휘어진 황금 뿔과 흑요석 근육을 지닌 황동 거수 베헤모스",
+      "genre": "fantasy",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "황동 거수 베헤모스",
+        "iron behemoth bull",
+        "iron-behemoth-bull",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 5
+    },
+    {
+      "id": "boss_p50_tyrannosaur_rex_alpha",
+      "name": "태고 폭군 티라노사우루스",
+      "desc": "4×4 거대 야수 보스(64×64) — 날카로운 이빨과 등뼈 돌기를 지닌 태고 폭군 티라노사우루스",
+      "genre": "fantasy",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "태고 폭군 티라노사우루스",
+        "tyrannosaur rex alpha",
+        "tyrannosaur-rex-alpha",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 6
+    },
+    {
+      "id": "boss_p50_crimson_white_tiger_lord",
+      "name": "동양 백호 신수",
+      "desc": "4×4 거대 야수 보스(64×64) — 푸른 영염 갈기와 흰 줄무늬를 지닌 동양 백호 신수",
+      "genre": "joseon",
+      "role": "4×4 거대 기마·야수 보스(64×64)",
+      "tags": [
+        "동양 백호 신수",
+        "crimson white tiger lord",
+        "crimson-white-tiger-lord",
+        "joseon",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 7,
+      "index": 7
+    },
+    {
+      "id": "boss_p50_abyssal_kraken_lord",
+      "name": "심해 크라켄 군주",
+      "desc": "4×4 거대 심해 보스(64×64) — 발광 반점과 다중 촉수로 파도를 일으키는 심해 크라켄 군주",
+      "genre": "pirate_isles",
+      "role": "4×4 거대 심해·절지 보스(64×64)",
+      "tags": [
+        "심해 크라켄 군주",
+        "abyssal kraken lord",
+        "abyssal-kraken-lord",
+        "pirate_isles",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 8,
+      "index": 0
+    },
+    {
+      "id": "boss_p50_broodmother_arachnid",
+      "name": "거미 여왕 브루드마더",
+      "desc": "4×4 거대 절지 보스(64×64) — 여덟 다리와 독액 복부를 지닌 거대 거미 모체 브루드마더",
+      "genre": "fantasy",
+      "role": "4×4 거대 심해·절지 보스(64×64)",
+      "tags": [
+        "거미 여왕 브루드마더",
+        "broodmother arachnid",
+        "broodmother-arachnid",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "4×4",
+        "colossus_wide"
+      ],
+      "sheet": 8,
+      "index": 1
+    },
+    {
+      "id": "boss_p50_tower_demon_emperor",
+      "name": "마계 초월 대마제",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 진홍 망토와 거대 마검을 든 마계 초월 대마제",
+      "genre": "fantasy",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "마계 초월 대마제",
+        "tower demon emperor",
+        "tower-demon-emperor",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 0
+    },
+    {
+      "id": "boss_p50_tower_celestial_archangel",
+      "name": "천계 심판 대천사",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 찬란한 여섯 날개와 심판의 성장을 든 천계 심판 대천사",
+      "genre": "fantasy",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "천계 심판 대천사",
+        "tower celestial archangel",
+        "tower-celestial-archangel",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 1
+    },
+    {
+      "id": "boss_p50_tower_world_titan_atlas",
+      "name": "대지 거신 아틀라스",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 고대 신전 왕관과 비취 동력핵을 품은 대지 거신 아틀라스",
+      "genre": "fantasy",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "대지 거신 아틀라스",
+        "tower world titan atlas",
+        "tower-world-titan-atlas",
+        "fantasy",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 2
+    },
+    {
+      "id": "boss_p50_tower_eclipse_lich_god",
+      "name": "월식 사령신",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 초승달 대낫과 영혼 불꽃을 거느린 월식 사령신",
+      "genre": "undead",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "월식 사령신",
+        "tower eclipse lich god",
+        "tower-eclipse-lich-god",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 3
+    },
+    {
+      "id": "boss_p50_tower_clockwork_emperor",
+      "name": "황동 시계탑 거신",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 대형 톱니 후광과 할버드를 든 황동 시계탑 거신",
+      "genre": "steampunk",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "황동 시계탑 거신",
+        "tower clockwork emperor",
+        "tower-clockwork-emperor",
+        "steampunk",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 4
+    },
+    {
+      "id": "boss_p50_tower_cyber_overlord_eva",
+      "name": "사이버 오메가 타이탄",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 날개형 장갑과 플라즈마 랜스를 든 사이버 오메가 타이탄",
+      "genre": "cyberpunk",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "사이버 오메가 타이탄",
+        "tower cyber overlord eva",
+        "tower-cyber-overlord-eva",
+        "cyberpunk",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 5
+    },
+    {
+      "id": "boss_p50_tower_pharaoh_colossus",
+      "name": "피라미드 오벨리스크 거신",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 황금 네메스와 태양 홀을 든 피라미드 오벨리스크 거신",
+      "genre": "desert",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "피라미드 오벨리스크 거신",
+        "tower pharaoh colossus",
+        "tower-pharaoh-colossus",
+        "desert",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 6
+    },
+    {
+      "id": "boss_p50_tower_void_eldritch_avatar",
+      "name": "심연 외신 화신",
+      "desc": "3×5 초거대 타워 최종보스(48×80) — 다중 눈동자 왕관과 공허 촉수를 두른 심연 외신 화신",
+      "genre": "undead",
+      "role": "3×5 초거대 타워 최종보스(48×80)",
+      "tags": [
+        "심연 외신 화신",
+        "tower void eldritch avatar",
+        "tower-void-eldritch-avatar",
+        "undead",
+        "보스",
+        "거대 보스",
+        "거대보스",
+        "3×5",
+        "colossus_tower"
+      ],
+      "sheet": 9,
+      "index": 7
     }
   ]
 }

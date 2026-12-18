@@ -92,6 +92,8 @@ const WEATHER_CHIPS = [
   { id: "storm", label: "폭풍" },
   { id: "snow", label: "눈" },
   { id: "fog", label: "안개" },
+  { id: "meteor", label: "유성우" },
+  { id: "petals", label: "꽃잎" },
 ] as const;
 
 const ANIMATION_TARGET_SEGMENTS = [
@@ -764,7 +766,7 @@ function flashScreenBody(context: CommandEditContext, cmd: M2Command): HTMLEleme
   wrap.append(
     intentCard("화면 플래시", "화면을 지정 색으로 번쩍입니다.", "flash-screen-intent"),
     layout(
-      [fieldBlock("색상", color.root), fieldBlock("시간", durationInput)],
+      [fieldBlock("색상", color.root), fieldBlock("시간 (ms)", durationInput)],
       preview
     )
   );
@@ -822,7 +824,7 @@ function shakeScreenBody(context: CommandEditContext, cmd: M2Command): HTMLEleme
   wrap.append(
     intentCard("화면 흔들기", "카메라 흔들림으로 충격을 표현합니다.", "shake-screen-intent"),
     layout(
-      [fieldBlock("강도", intensity.root), fieldBlock("시간", durationInput)],
+      [fieldBlock("강도", intensity.root), fieldBlock("시간 (ms)", durationInput)],
       preview
     )
   );
@@ -2103,7 +2105,7 @@ function parseWeatherValue(raw: string): { kind: string; intensity: number } {
   let kind = "none";
   let intensity = 0.5;
   for (const token of tokens) {
-    if (["none", "rain", "storm", "snow", "fog"].includes(token)) {
+    if (["none", "rain", "storm", "snow", "fog", "meteor", "petals"].includes(token)) {
       kind = token;
       continue;
     }

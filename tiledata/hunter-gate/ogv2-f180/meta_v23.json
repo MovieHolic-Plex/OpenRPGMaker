@@ -1,0 +1,174 @@
+[
+  {
+    "id": "hg-f18-prop-memorial-cenotaph",
+    "name": "순직 헌터 추모 오벨리스크",
+    "type": "structure",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "structure",
+      "memorial",
+      "cenotaph",
+      "obelisk",
+      "mana-flame",
+      "wreath",
+      "plaza"
+    ],
+    "description": "연마된 흑화강석 계단식 기단과 헌터 방패 문장 명판 위로 영원히 타오르는 청색 마나 불꽃과 백색 추모 화환이 놓인 순직 헌터 추모 오벨리스크"
+  },
+  {
+    "id": "hg-f18-prop-potion-vending-duo",
+    "name": "마나·회복 포션 자판기 한 쌍",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "vending-machine",
+      "potion",
+      "mana-potion",
+      "recovery",
+      "plaza"
+    ],
+    "description": "빛나는 청색 마나 포션과 에메랄드 회복 엘릭서 병이 백라이트 진열창에 나란히 진열된 현대식 스마트 포션 자판기 한 쌍"
+  },
+  {
+    "id": "hg-f18-prop-drone-dock-pad",
+    "name": "정찰 드론 충전 패드",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "drone",
+      "landing-pad",
+      "charging-pad",
+      "recon",
+      "staging"
+    ],
+    "description": "시안 마나 유도 링이 점등된 팔각 착륙 패드 위로 호버링 중인 쿼드로터 마나 카메라 정찰 드론과 측면 충전·관제 제어함"
+  },
+  {
+    "id": "hg-f18-prop-street-lamp-banner",
+    "name": "헌터협회 문장 가로등",
+    "type": "prop",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "street-lamp",
+      "banner",
+      "emblem",
+      "hunter-association",
+      "plaza"
+    ],
+    "description": "현대식 건메탈 트윈 LED 가로등 기둥에 무문자 네이비·골드 방패 성휘 배너가 걸린 헌터협회 문장 가로등"
+  },
+  {
+    "id": "hg-f18-prop-granite-planter-bench",
+    "name": "협회 광장 화강석 화단 벤치",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "planter",
+      "bench",
+      "granite",
+      "shrub",
+      "plaza"
+    ],
+    "description": "단정하게 전정된 관목이 심긴 회색 화강석 플랜터 박스와 삼나무 슬랫 좌석이 일체형으로 결합된 협회 광장 화강석 화단 벤치"
+  },
+  {
+    "id": "hg-f18-prop-weapon-field-rack",
+    "name": "레이드 현장 무구 거치대",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "weapon-rack",
+      "greatsword",
+      "spear",
+      "shield",
+      "gauntlet",
+      "raid"
+    ],
+    "description": "중량 강철 A프레임 거치대에 룬 대검·장창·배틀액스·타워 실드·파워 건틀릿이 정돈된 레이드 현장 무구 거치대"
+  },
+  {
+    "id": "hg-f18-prop-mana-core-crates",
+    "name": "특수 봉인 마정석 수송 상자",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "crate",
+      "mana-core",
+      "mana-crystal",
+      "titanium-case",
+      "raid"
+    ],
+    "description": "충격 흡수 폼 내부에 빛나는 청색·진홍색 마정석 결정이 수납된 개방형 강화 티타늄 특수 봉인 수송 상자 세트"
+  },
+  {
+    "id": "hg-f18-prop-field-stretcher-station",
+    "name": "현장 응급 들것·회복 키트",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "stretcher",
+      "medical",
+      "med-case",
+      "iv-drip",
+      "raid"
+    ],
+    "description": "전술 접이식 들것과 에메랄드 그린 십자(`green[4]`) 응급 하드케이스, 마나·회복 수액 걸이가 갖춰진 현장 응급 들것·회복 키트"
+  },
+  {
+    "id": "hg-f18-prop-portable-comm-console",
+    "name": "휴대용 게이트 통신 콘솔",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "console",
+      "radar",
+      "comm-station",
+      "pelican-case",
+      "tripod"
+    ],
+    "description": "삼각대 스탠드 위에 거치된 러기드 펠리컨 개방형 지휘 케이스와 듀얼 게이트 레이더·파형 모니터를 갖춘 휴대용 게이트 통신 콘솔"
+  },
+  {
+    "id": "hg-f18-prop-warning-holo-sign",
+    "name": "홀로그램 위험 경보 표지탑",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "hologram",
+      "warning-sign",
+      "projector",
+      "portal",
+      "hazard"
+    ],
+    "description": "중량 안전 스트라이프 프로젝터 기단 위로 시안 차원 포털 소용돌이와 주황색 위험 삼각 홀로그램 픽토그램을 투사하는 무문자 경보 표지탑"
+  }
+]

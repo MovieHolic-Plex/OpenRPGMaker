@@ -2,6 +2,7 @@ import { MULTI_HIT_LIMIT, normalizeFixedDamage } from "@/project/skillBattleRule
 import { withJosa } from "@/util/josa";
 import { starterChoiceCommands } from "@/project/starterChoice";
 import { resolveGraphic } from "./eventCompile";
+import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { withNpcGraphicCatalogFilter } from "@/assets/charsetQuery";
 import { genreLockCharsetCatalogFilter } from "@/project/genreLockCharsets";
 import { ensureNamedSwitch } from "./flagHelpers";
@@ -45,6 +46,7 @@ import { monsterBattleStatsForSpecies, monsterSkillIdsAtLevel, monsterSpeciesByI
 import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { fillDefaultItemIcon } from "./defaultItemIcon";
 import { clearPlaceholderIcon, markPlaceholderIcon, type IconCollection } from "./itemIconTools";
+import { expandIconShorthand, expandMonsterShorthand } from "@/assets/assetShorthand";
 import { findOpeningStillScene, parseOpeningStill } from "@/project/openingStill";
 import { countLimitedRuntimeSupportCommands } from "@/project/lint/projectLint";
 import { ensureMonsterGraphic } from "./monsterGraphicAssignment";
@@ -900,9 +902,14 @@ const skillRecordSchema = objectSchema({
 const equipmentRecordSchema = objectSchema({
   battleMotionStyle: {type:"string",enum:[...CHARACTER_MOTION_STYLES]},
   actionWeapon: objectSchema({
+    archetype: { type: "string", enum: ["sword", "spear", "dagger", "heavy", "ranged"] },
     swingRange: integerSchema("스윙 부채꼴 거리(타일, 생략 = 시스템 기본 1)"),
     swingCooldownMs: integerSchema("스윙 쿨다운 ms(생략 = 시스템 기본)"),
     swingDamageBonus: integerSchema("스윙 피해 가산(생략 = 0)"),
+    finisherMultiplier: { type: "number", description: "콤보 막타 피해 배율(1.0~3.5)" },
+    knockbackScale: { type: "number", description: "무기별 넉백 강도 배율(0~2.5)" },
+    poiseDamage: integerSchema("보스 체간 1타 감쇄량(1~200)"),
+    visualScale: { type: "number", description: "분리형 무기 비주얼 크기 배율(0.5~2.0)" },
   }, "실시간 액션 전투에서 이 무기로 휘두를 때의 값. 턴제 전투에는 쓰이지 않는다"),
   id: stringSchema(),
   name: stringSchema(),
@@ -1201,17 +1208,23 @@ function coerceMonsterFieldItem(record: ItemRecord, warnings: string[]): void {
 }
 
 function resolveIconResourceId(project: Project, record: { iconResourceId?: string }, label: string, warnings: string[]): void {
-  const requested = record.iconResourceId;
-  if (!requested) return;
+  const raw = record.iconResourceId;
+  if (!raw) return;
   const resourceIds = collectResourceIds(project);
-  if (resourceIds.has(requested)) return;
+  if (resourceIds.has(raw)) return;
   const sibling = [...project.database.items, ...project.database.equipment]
-    .find((entry) => entry.id === requested && entry.iconResourceId && resourceIds.has(entry.iconResourceId));
+    .find((entry) => entry.id === raw && entry.iconResourceId && resourceIds.has(entry.iconResourceId));
   if (sibling?.iconResourceId) {
     record.iconResourceId = sibling.iconResourceId;
-    warnings.push(`${label}.iconResourceId "${requested}" 는 그림 id 가 아니라 레코드 id 라 그 레코드의 그림 "${sibling.iconResourceId}" 로 바꿨습니다.`);
+    warnings.push(`${label}.iconResourceId "${raw}" 는 그림 id 가 아니라 레코드 id 라 그 레코드의 그림 "${sibling.iconResourceId}" 로 바꿨습니다.`);
     return;
   }
+  const expanded = expandIconShorthand(raw);
+  if (expanded !== raw && resourceIds.has(expanded)) {
+    record.iconResourceId = expanded;
+    return;
+  }
+  const requested = expanded;
   delete record.iconResourceId;
   const word = requested.replace(/^(item|equip|icon)_/u, "").split(/[_-]/u)[0] ?? "";
   const close = word ? [...resourceIds].filter((id) => id.includes(word)).slice(0, 6) : [];
@@ -1832,8 +1845,10 @@ const upsertEnemy: ToolDefinition = {
     const repaired = repairRecordArgs("enemy", "enemy", rawArgs, enemyRecordSchema, upsertEnemy.parameters);
     const args = repaired.args;
     {
-      const chip = (args.enemy as { walkChip?: { characterResourceId?: unknown } } | undefined)?.walkChip;
+      const enemyObj = args.enemy as { walkChip?: { characterResourceId?: unknown }; monsterResourceId?: unknown } | undefined;
+      const chip = enemyObj?.walkChip;
       if (chip && typeof chip.characterResourceId === "string") chip.characterResourceId = heroCharacterResourceId(chip.characterResourceId.trim());
+      if (enemyObj && typeof enemyObj.monsterResourceId === "string") enemyObj.monsterResourceId = expandMonsterShorthand(enemyObj.monsterResourceId);
     }
     validateEnemyCombatPatch(args.enemy);
     validateEnemyReactions(draft, args.enemy);
@@ -1890,6 +1905,23 @@ const upsertEnemy: ToolDefinition = {
           record.skillIds = filled.skillIds;
           warnings.push(`피해 행동이 없어 종 ${species.name} Lv${level} 습득 기술을 넣었습니다(${added.join(", ")}). 다른 기술을 쓰려면 actions 에 피해 기술을 지정하세요.`);
         }
+      }
+    } else if ((record.actions ?? []).length === 0 && (record.skillIds ?? []).length === 0) {
+      const basicAttack = draft.database.skills.find((s) => s.id === "skill_attack")
+        ?? draft.database.skills.find((s) => skillDamagesFoe(draft, s.id));
+      if (basicAttack) {
+        const filled = normalizeEnemyRecord({
+          ...record,
+          actions: [{
+            skillId: basicAttack.id,
+            priority: 5,
+            condition: { kind: "always" as const },
+            switchOnAfterAction: { enabled: false },
+            switchOffAfterAction: { enabled: false },
+          }],
+        });
+        record.actions = filled.actions;
+        record.skillIds = filled.skillIds;
       }
     }
     const existed = draft.database.enemies.some(entry => entry.id === record.id);
@@ -2263,30 +2295,149 @@ function actorCurveTwin(actors: readonly ActorRecord[], record: ActorRecord): Ac
   return actors.find((other) => other.id !== record.id && signature(other) === mine);
 }
 
+/** upsert_actor 에서 아직 미등록된 classId 를 넘긴 경우(병렬 호출 등) '전사'(class_hero)로 덮어쓰지 않고 역할에 맞는 초기 직업을 자동 생성한다(JRPG R6 01·05·06 P1). */
+function inferAutoClassName(classId: string, actorObj: Record<string, unknown>): string {
+  const hint = `${classId} ${String(actorObj.nickname ?? "")} ${String(actorObj.name ?? "")}`.toLowerCase();
+  if (/netrunner|hacker|decker|넷러너|해커/u.test(hint)) return "넷러너";
+  if (/merc|cyborg|gunner|soldier|용병|거너|사이버/u.test(hint)) return "사이버 용병";
+  if (/healer|cleric|priest|saint|치유|성직|사제|힐러/u.test(hint)) return "치유사";
+  if (/mage|wizard|sorcer|witch|마도|마법|술사/u.test(hint)) return "마도사";
+  if (/exorcist|taoist|shaman|miko|퇴마|도사|무녀|음양/u.test(hint)) return "퇴마사";
+  if (/engineer|mechanic|tinker|artificer|기관|기술|엔지니어|정비/u.test(hint)) return "증기 기술자";
+  if (/investigator|detective|inspector|수사|탐정|조사/u.test(hint)) return "수사관";
+  if (/captain|pirate|corsair|선장|해적/u.test(hint)) return "해적 선장";
+  if (/navigator|helmsman|sailor|항해|선원/u.test(hint)) return "항해사";
+  if (/knight|paladin|templar|기사|성기사/u.test(hint)) return "기사";
+  if (/ranger|archer|hunter|scout|궁수|정찰|사냥꾼/u.test(hint)) return "정찰병";
+  if (/rogue|thief|assassin|ninja|도적|암살|닌자/u.test(hint)) return "도적";
+  const nick = typeof actorObj.nickname === "string" ? actorObj.nickname.trim() : "";
+  if (nick && nick !== "없음" && nick.length <= 16) return nick;
+  const cleaned = classId.replace(/^(?:class|job)[_-]+/iu, "").replace(/[_-]+/gu, " ").trim();
+  return cleaned || "모험가";
+}
+
 const upsertActor: ToolDefinition = {
   name: "upsert_actor",
   description: "아군 액터 레코드를 등록/수정한다. 기존 id는 전달 필드만 병합하고 나머지를 보존한다.",
   mode: "write",
   parameters: parametersForRecord("actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>", maxLevel: 99 }),
   run(draft, rawArgs): ToolExecResult {
-    const repaired = repairRecordArgs("actor", "actor", rawArgs, actorRecordSchema, upsertActor.parameters);
+    const preNotes: string[] = [];
+    // 병렬 upsert_actor + upsert_class 호출에서 아직 미등록인 classId 가 class_hero('전사')로 강제 덮어쓰이지 않도록
+    // 이름 매칭 또는 역할 기반 초기 직업을 자동 등록해 고유 직업명을 보존한다(JRPG R6 P1).
+    const rawActorObj = rawArgs?.actor && typeof rawArgs.actor === "object" && !Array.isArray(rawArgs.actor)
+      ? (rawArgs.actor as Record<string, unknown>)
+      : undefined;
+    const rawRequestedClass = typeof rawActorObj?.classId === "string"
+      ? rawActorObj.classId.trim()
+      : typeof rawActorObj?.class === "string"
+        ? rawActorObj.class.trim()
+        : typeof rawActorObj?.job === "string"
+          ? rawActorObj.job.trim()
+          : "";
+    if (rawRequestedClass && !draft.database.classes.some((c) => c.id === rawRequestedClass)) {
+      const byName = draft.database.classes.find((c) => c.name.trim().toLowerCase() === rawRequestedClass.toLowerCase());
+      if (byName && rawActorObj) {
+        if (typeof rawActorObj.classId === "string") rawActorObj.classId = byName.id;
+        else if (typeof rawActorObj.class === "string") rawActorObj.class = byName.id;
+        else if (typeof rawActorObj.job === "string") rawActorObj.job = byName.id;
+        preNotes.push(`직업 이름 '${rawRequestedClass}' 을(를) 기존 직업 '${byName.id}'(${byName.name})으로 연결했습니다.`);
+      } else if (rawRequestedClass !== "class_hero" && rawActorObj) {
+        if (typeof rawActorObj.classId === "string") rawActorObj.classId = rawRequestedClass;
+        else if (typeof rawActorObj.class === "string") rawActorObj.class = rawRequestedClass;
+        else if (typeof rawActorObj.job === "string") rawActorObj.job = rawRequestedClass;
+        const autoName = inferAutoClassName(rawRequestedClass, rawActorObj);
+        const templateCommands = draft.database.classes[0]?.battleCommands;
+        const createdClass = normalizeClassRecord({
+          id: rawRequestedClass,
+          name: autoName,
+          ...(templateCommands?.length ? { battleCommands: structuredClone(templateCommands) } : {}),
+        });
+        draft.database.classes.push(createdClass);
+        preNotes.push(`미등록 직업 '${rawRequestedClass}' 을(를) 초기 직업 '${autoName}' 으로 자동 등록했습니다(필요 시 upsert_class 로 세부 조정 가능).`);
+      }
+    }
+    const defaultClassId = draft.database.classes.find((entry) => entry.id === "class_hero")?.id
+      ?? draft.database.classes[0]?.id;
+    const repaired = repairRecordArgs("actor", "actor", rawArgs, actorRecordSchema, upsertActor.parameters, {
+      existingIds: new Set(draft.database.actors.map((entry) => entry.id)),
+      ...(defaultClassId ? { defaultClassId } : {}),
+      knownClassIds: new Set(draft.database.classes.map((entry) => entry.id)),
+    });
     const args = repaired.args;
-    const warnings: string[] = [...repaired.notes];
+    const warnings: string[] = [...preNotes, ...repaired.notes];
     expandShortParameterCurves(args.actor, "actor", warnings);
+    const actorPatch = args.actor as Record<string, unknown>;
+    // list_npc_graphics 가 반환하는 핸들 문자열("charset:tex_oprn_charset_modern2:5") 또는 텍스처 키("tex_*")를 정본 resourceId + characterIndex 로 정규화한다(rom3-08·rom3-23).
+    if (typeof actorPatch.characterResourceId === "string" && actorPatch.characterResourceId.trim()) {
+      const rawChar = actorPatch.characterResourceId.trim();
+      const handleMatch = /^charset:([^:]+)(?::(\d+))?$/u.exec(rawChar);
+      const texOrId = handleMatch ? handleMatch[1]! : rawChar;
+      const resolved = findCharsetAsset(texOrId);
+      if (resolved) {
+        const changedId = resolved.id !== rawChar;
+        const setIdx = handleMatch?.[2] !== undefined && actorPatch.characterIndex === undefined;
+        actorPatch.characterResourceId = resolved.id;
+        if (setIdx) {
+          actorPatch.characterIndex = Number(handleMatch[2]);
+        }
+        if (changedId || setIdx) {
+          warnings.push(`characterResourceId '${rawChar}' → '${resolved.id}'${setIdx ? ` (index ${handleMatch[2]})` : ""} 로 정규화했습니다.`);
+        }
+      }
+    }
+    // 다인 걷기 시트(tex_oprn_charset_* · oprn-charset-* · uploaded charset)를 battleCharacterResourceId 에 넣으면
+    // 전투 화면에 96스프라이트 시트가 통째로 출력된다(JRPG R6 P0) — 걷기 시트는 제거해 런타임이 걷기 칩 1칸을 자동 크롭하게 한다.
+    if (typeof actorPatch.battleCharacterResourceId === "string" && actorPatch.battleCharacterResourceId.trim()) {
+      const rawBattle = actorPatch.battleCharacterResourceId.trim();
+      const isWalkSheet = !charsetBattler(rawBattle) && (
+        Boolean(findCharsetAsset(rawBattle))
+        || /^(?:charset:|(?:tex[-_])?(?:oprn|easyrpg|scarloxy)[-_]charset[-_])/iu.test(rawBattle)
+        || draft.assets?.uploaded?.[rawBattle]?.kind === "charset"
+      );
+      if (isWalkSheet) {
+        actorPatch.battleCharacterResourceId = "";
+        warnings.push(`battleCharacterResourceId '${rawBattle}' 은 다인 걷기 칩 시트이므로 비웠습니다(전투에서는 배우의 걷기 칩 1칸 또는 짝 전투 시트를 자동 사용합니다).`);
+      }
+    }
     const merged = mergeRecord(draft.database.actors, args.actor, "actor", actorRecordSchema, { id: "actor_new_ally", name: "새 동료", classId: "<existing class id>" }, ["name", "classId"],
       (key) => key === "classId"
         ? `classId 는 직업 id 입니다 — 지금 있는 직업: ${knownIds(draft.database.classes, 12)}. 새 직업이 필요하면 upsert_class 로 먼저 만드세요(직업이 곧 능력치 곡선·전투 명령).`
         : undefined);
-    const actorPatch = args.actor as Record<string, unknown>;
     if (typeof actorPatch.appearanceId === "string"
       && !draft.database.characterAppearances?.some((appearance) => appearance.id === actorPatch.appearanceId)) {
       throw new ToolError(`공유 캐릭터 외형을 찾을 수 없습니다: ${actorPatch.appearanceId}`, { code: "appearance-not-found" });
     }
     const record = normalizeActorRecord(merged as Parameters<typeof normalizeActorRecord>[0]);
+    // 공유 외형(appearanceId)에 업로드된 전용 흉상·얼굴이 연결됐는데 예전 누락·미번들 faceResourceId(generated-faceset-missing-*, shared-modern-*)가 남아 있으면 교체·정리해 404 콘솔 오류를 막는다(rom3-08·rom3-22).
+    if (record.appearanceId && !("faceResourceId" in actorPatch)) {
+      const linkedApp = draft.database.characterAppearances?.find((a) => a.id === record.appearanceId);
+      const customPortraitId = linkedApp?.face?.resourceId ?? linkedApp?.bust?.resourceId;
+      const staleFace = typeof record.faceResourceId === "string"
+        && (/^generated-faceset-missing-/u.test(record.faceResourceId) || /^shared-modern-/u.test(record.faceResourceId));
+      if (staleFace) {
+        if (customPortraitId && draft.assets?.uploaded?.[customPortraitId]) record.faceResourceId = customPortraitId;
+        else delete record.faceResourceId;
+      }
+    }
     reconcileActorFace(record, actorPatch, warnings);
     reconcileActorBattler(record, actorPatch, warnings);
     validateActorTechPoints(args.actor);
     dropUnknownElementRates(draft, record, "actor", warnings);
+    // 병렬 upsert_actor + upsert_equipment 호출에서 아직 등록되지 않은 initialEquipment id 때문에 커밋 전체가 거부(v2.todo.auto_block)되는 것을 방지(jrpg4-05).
+    if (record.initialEquipment && typeof record.initialEquipment === "object") {
+      const equipIds = new Set(draft.database.equipment.map((entry) => entry.id));
+      const dropped: string[] = [];
+      for (const [slot, equipId] of Object.entries(record.initialEquipment)) {
+        if (typeof equipId === "string" && equipId && !equipIds.has(equipId)) {
+          delete (record.initialEquipment as Record<string, unknown>)[slot];
+          dropped.push(`${slot}:${equipId}`);
+        }
+      }
+      if (dropped.length > 0) {
+        warnings.push(`아직 등록되지 않은 initialEquipment(${dropped.join(", ")})는 임시 제외하고 액터를 저장했습니다 — upsert_equipment 생성 후 다시 지정하세요.`);
+      }
+    }
     if (record.battleCommandIds) {
       const klass = draft.database.classes.find((entry) => entry.id === record.classId);
       const unknown = record.battleCommandIds.filter((id) =>
@@ -2296,6 +2447,19 @@ const upsertActor: ToolDefinition = {
     // 쌍둥이 곡선 갈아끼우기는 새 배우에만 — 이미 있는 배우의 이름만 고치는 부분 수정이 곡선을 바꾸면 안 된다
     // (2026-10-24 비교: {id,name} 만 보낸 개명이 주인공 maxHp 514→560 으로 바꿨다).
     const existed = draft.database.actors.some((entry) => entry.id === record.id);
+    // 새로 만든 액터에 걷기 시트(characterResourceId)가 비어 있으면(__MISSING 녹색 박스 방지, rom1-17)
+    // 주인공 또는 장르 기본 걷기 칩으로 안전하게 채워 둔다.
+    if (!existed && !record.characterResourceId?.trim()) {
+      const lead = draft.database.actors.find((entry) => entry.id === "actor_hero") ?? draft.database.actors[0];
+      if (lead?.characterResourceId?.trim()) {
+        record.characterResourceId = lead.characterResourceId;
+        record.characterIndex = lead.characterIndex ?? 0;
+      } else {
+        record.characterResourceId = draft.system.genreLock?.preset === "romance" ? "oprn-charset-modern1" : "oprn-charset-heroes1";
+        record.characterIndex = 0;
+      }
+      warnings.push(`새 액터 '${record.name}' 에 걷기 시트가 비어 있어 기본 걷기 시트(${record.characterResourceId}:${record.characterIndex})를 안전하게 채웠습니다.`);
+    }
     const twin = existed ? undefined : actorCurveTwin(draft.database.actors, record);
     if (twin && !("parameterCurves" in actorPatch)) {
       const roleHint = `${record.id} ${record.classId} ${record.name} ${record.nickname ?? ""}`;

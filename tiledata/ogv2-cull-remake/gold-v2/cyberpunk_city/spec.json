@@ -1,0 +1,238 @@
+{
+  "packId": "ogv2-gold-v2-cyberpunk-city",
+  "title": "cyberpunk_city Retired Objects Remake (8 items, object-gen-v2 Carbon Medium)",
+  "summary": "Option C Carbon Medium 1-pass remake of 8 retired non-building props/furniture in cyberpunk_city.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "tileset": "cyberpunk_city",
+  "palette": "../../../../harness/object-gen-v2/palettes/hunter-gate.json",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "cyberpunk_city",
+    "remake",
+    "object-gen-v2",
+    "3/4",
+    "option-c"
+  ],
+  "items": [
+    {
+      "id": "cp-v1-in-x-ray-lightboard-desk",
+      "replacesKitId": "cp-v1-in-x-ray-lightboard-desk",
+      "replacesSpecId": "cp-v1-in-x-ray-lightboard-desk",
+      "name": "사이버골격 엑스레이 판독 데스크",
+      "w": 3,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "ripperdoc-clinic",
+        "object"
+      ],
+      "desc": "사이버골격 엑스레이 판독 데스크 — 사이버펑크(ripperdoc-clinic) 실내 기물.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-v1-in-holo-liquor-backbar",
+      "replacesKitId": "cp-v1-in-holo-liquor-backbar",
+      "replacesSpecId": "cp-v1-in-holo-liquor-backbar",
+      "name": "홀로그램 보틀 백바 진열장",
+      "w": 4,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ],
+      "desc": "홀로그램 보틀 백바 진열장 — 사이버펑크(neon-club) 실내 기물.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-v1-in-arcade-cabinet-pair",
+      "replacesKitId": "cp-v1-in-arcade-cabinet-pair",
+      "replacesSpecId": "cp-v1-in-arcade-cabinet-pair",
+      "name": "네온 레트로 아케이드 캐비닛 페어",
+      "w": 2,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "object"
+      ],
+      "desc": "네온 레트로 아케이드 캐비닛 페어 — 사이버펑크(neon-club) 실내 기물.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-v1-in-dancefloor-neon-rug",
+      "replacesKitId": "cp-v1-in-dancefloor-neon-rug",
+      "replacesSpecId": "cp-v1-in-dancefloor-neon-rug",
+      "name": "네온 매트릭스 댄스플로어 패드",
+      "w": 4,
+      "h": 3,
+      "kind": "flat",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "neon-club",
+        "ground"
+      ],
+      "desc": "네온 매트릭스 댄스플로어 패드 — 사이버펑크(neon-club) 실내 기물.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "cp-v1-in-tangled-cable-junction",
+      "replacesKitId": "cp-v1-in-tangled-cable-junction",
+      "replacesSpecId": "cp-v1-in-tangled-cable-junction",
+      "name": "바닥 고압 케이블 분기 정션박스",
+      "w": 2,
+      "h": 2,
+      "kind": "flat",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "netrunner-den",
+        "ground"
+      ],
+      "desc": "바닥 고압 케이블 분기 정션박스 — 사이버펑크(netrunner-den) 실내 기물.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "cp-v1-in-holo-city-projection-table",
+      "replacesKitId": "cp-v1-in-holo-city-projection-table",
+      "replacesSpecId": "cp-v1-in-holo-city-projection-table",
+      "name": "홀로그램 도심 스카이라인 작전 테이블",
+      "w": 3,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "megacorp-lobby",
+        "object"
+      ],
+      "desc": "홀로그램 도심 스카이라인 작전 테이블 — 사이버펑크(megacorp-lobby) 실내 기물.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-v1-in-capsule-sleep-pod-stack",
+      "replacesKitId": "cp-v1-in-capsule-sleep-pod-stack",
+      "replacesSpecId": "cp-v1-in-capsule-sleep-pod-stack",
+      "name": "구룡 2층 캡슐 수면 포드 스택",
+      "w": 3,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ],
+      "desc": "구룡 2층 캡슐 수면 포드 스택 — 사이버펑크(capsule-hab) 실내 기물.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-v1-in-neon-window-shrine",
+      "replacesKitId": "cp-v1-in-neon-window-shrine",
+      "replacesSpecId": "cp-v1-in-neon-window-shrine",
+      "name": "네온 향로 사이버 벽감 신단",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "cyberpunk",
+        "indoor",
+        "capsule-hab",
+        "object"
+      ],
+      "desc": "네온 향로 사이버 벽감 신단 — 사이버펑크(capsule-hab) 실내 기물.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

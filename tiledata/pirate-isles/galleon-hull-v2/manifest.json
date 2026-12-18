@@ -1,0 +1,101 @@
+{
+  "version": 3,
+  "parts": [
+    {
+      "id": "pi-gal-stern-nw",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "9d12644bbb6e1983c51cb5ddbfd17196377add3b2e72f9649d3c9f6d78596889",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0155
+    },
+    {
+      "id": "pi-gal-stern-mid",
+      "size": [
+        64,
+        80
+      ],
+      "sha256": "41d95bb38af311e0c2fcf15eaf3a0333ea6cb2786361eb3a2c7d39dee4a49712",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0026
+    },
+    {
+      "id": "pi-gal-stern-sw",
+      "size": [
+        64,
+        96
+      ],
+      "sha256": "0fb619d5795873dba8c894d2e6db939f45b22bdb68b92ff9ba0e1f397c21a57a",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.1117
+    },
+    {
+      "id": "pi-gal-qd-rail-n",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "7d8a6a2f6545c284c8d5c4f76cba651d83e68efa3a80c84e95ba27d9dbc2017f",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0
+    },
+    {
+      "id": "pi-gal-qd-hull-s",
+      "size": [
+        32,
+        96
+      ],
+      "sha256": "d32fb760d08a5b274292779eb1c1b922beb8d0899134a636d4d00d333636bc16",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.1249
+    },
+    {
+      "id": "pi-gal-bow-north",
+      "size": [
+        160,
+        64
+      ],
+      "sha256": "e2ed79968949e9b9b868612ae17d4f360767c83ab5c56999c7f674cb89ba39a5",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.028
+    },
+    {
+      "id": "pi-gal-bow-prow",
+      "size": [
+        160,
+        64
+      ],
+      "sha256": "ca4566dc15e1fed2434ec25dd723d0758ccec62a78d517f7172f102fec9badf0",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0569
+    },
+    {
+      "id": "pi-gal-bow-south",
+      "size": [
+        128,
+        80
+      ],
+      "sha256": "af7cb77e33abdbe84dace9177c70b017445c4d36d064999d4ac22e4da1bcf6ae",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.1033
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "code": "SN04",
+  "slug": "sn04_polar_expedition_camp",
+  "nameKo": "극지 탐험대 베이스캠프·이글루·개썰매·동계 수송",
+  "count": 50,
+  "palette": "harness/object-gen-v2/palettes/snow-north.json",
+  "batches": {
+    "sn04_b01": {
+      "title": "설원 이글루·가죽 유르트·방한 탐험 텐트·모피 침낭 (10)",
+      "items": [
+        {
+          "id": "sn-w04-cmp-igl",
+          "nameKo": "눈 블록으로 쌓은 전통 이글루",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic domed polar igloo built from staggered white-and-ice-blue snow blocks with low tunnel entry."
+        },
+        {
+          "id": "sn-w04-cmp-yrt",
+          "nameKo": "순록 가죽 북방 원형 유르트",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sturdy conical-roofed hide and felt tundra yurt crowned with venting wood smoke."
+        },
+        {
+          "id": "sn-w04-cmp-tnt",
+          "nameKo": "극지 탐험대 방한 A형 텐트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy red-and-cream insulated expedition canvas tent guyed to snow stakes with warm lantern glow."
+        },
+        {
+          "id": "sn-w04-cmp-bag",
+          "nameKo": "모피 안감 극지 탐험 침낭",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thick rolled-out red-wool and white-fur polar sleeping bag resting on timber slats."
+        },
+        {
+          "id": "sn-w04-cmp-st1",
+          "nameKo": "텐트용 연통 달린 철제 난로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact cast-iron expedition woodstove glowing warm orange with tall vertical stovepipe."
+        },
+        {
+          "id": "sn-w04-cmp-fir",
+          "nameKo": "설원 야영지 눈벽 방풍 모닥불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Campfire blazing inside a semicircular snow-block windbreak ringed by log seats."
+        },
+        {
+          "id": "sn-w04-cmp-cot",
+          "nameKo": "접이식 탐험대 캔버스 야전침대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy wood-and-canvas expedition folding cot draped with folded plaid wool blanket."
+        },
+        {
+          "id": "sn-w04-cmp-lnt",
+          "nameKo": "야영지 삼각대 걸이 호롱불대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lashed birch tripod suspending a bright brass storm lantern above snow."
+        },
+        {
+          "id": "sn-w04-cmp-dry",
+          "nameKo": "젖은 방한 장갑·양말 건조대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low wooden camp rack drying thick wool mittens, fur hat, and heavy boots near fire."
+        },
+        {
+          "id": "sn-w04-cmp-mat",
+          "nameKo": "눈 위 깐 방수 캔버스 야영 깔개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat heavy tan canvas expedition groundsheet weighted at corners by stones.",
+          "decal": true
+        }
+      ]
+    },
+    "sn04_b02": {
+      "title": "개썰매·순록 썰매·스키·설피·얼음 도끼 거치대 (10)",
+      "items": [
+        {
+          "id": "sn-w04-veh-dog",
+          "nameKo": "극지 탐험 경량 허스키 개썰매",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved-bow birch dog sled lashed with rawhide, carrying red gear bag and rear handlebar."
+        },
+        {
+          "id": "sn-w04-veh-rnd",
+          "nameKo": "황동 방울 장식 순록 썰매",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate crimson-painted Nordic sleigh with curled runners, fur seat, and brass bells."
+        },
+        {
+          "id": "sn-w04-veh-crg",
+          "nameKo": "대형 화물 운반 극지 보급썰매",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Heavy wide-runner expedition freight sled piled with strapped supply crates and oil drums."
+        },
+        {
+          "id": "sn-w04-veh-ski",
+          "nameKo": "나무 스키·폴대 설원 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber rack holding three pairs of curved ash Nordic skis and leather-basket poles."
+        },
+        {
+          "id": "sn-w04-veh-shw",
+          "nameKo": "가죽 그물 설피·등산화 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low snowbank frame leaning traditional tear-drop rawhide snowshoes and crampon boots."
+        },
+        {
+          "id": "sn-w04-veh-axe",
+          "nameKo": "피켈·아이젠 빙벽 등반 장비대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden camp stand displaying steel ice axes, coiled climbing rope, and iron pitons."
+        },
+        {
+          "id": "sn-w04-veh-kay",
+          "nameKo": "가죽 씌운 극지 이누이트 카약",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek stretched-hide polar kayak resting on snow trestles with double-bladed paddle."
+        },
+        {
+          "id": "sn-w04-veh-hrn",
+          "nameKo": "썰매개 하네스·목줄 거치 말뚝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Driven timber post hung with braided sled-dog harnesses, gangline, and feeding bowls."
+        },
+        {
+          "id": "sn-w04-veh-tob",
+          "nameKo": "말린 앞코 나무 토보건 썰매",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat steam-curled birch toboggan strapped with bundled tent canvas and rope."
+        },
+        {
+          "id": "sn-w04-veh-rpr",
+          "nameKo": "썰매 날 수리·왁싱 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sawhorse bench holding an inverted sled runner, wax tins, and woodworking rasps."
+        }
+      ]
+    },
+    "sn04_b03": {
+      "title": "극지 기상 관측기·설원 망원경·측량 삼각대·탐험 지도대 (10)",
+      "items": [
+        {
+          "id": "sn-w04-sci-wth",
+          "nameKo": "백엽상 극지 기상 관측소",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Louvered white-painted wooden Stevenson weather screen on stilted legs with spinning anemometer."
+        },
+        {
+          "id": "sn-w04-sci-tel",
+          "nameKo": "황동 극지 오로라 관측 망원경",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Polished brass refractor telescope angled skyward atop a frost-dusted hardwood tripod."
+        },
+        {
+          "id": "sn-w04-sci-map",
+          "nameKo": "극지 해도·나침반 탐험 지도대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy expedition plank table spread with polar fjord maps, brass dividers, and oil lamp."
+        },
+        {
+          "id": "sn-w04-sci-srv",
+          "nameKo": "빙하 측량 삼각대 데오돌라이트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brass optical surveyor's theodolite mounted on collapsible red-and-wood tripod."
+        },
+        {
+          "id": "sn-w04-sci-rad",
+          "nameKo": "초기 극지 무선 전신 안테나대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Guyed timber mast sporting copper dipole wires and small wooden battery box at base."
+        },
+        {
+          "id": "sn-w04-sci-cor",
+          "nameKo": "빙하 코어 시추 삼각대 리그",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall braced tripod ice-core drilling rig extracting a clear cyan glacial ice cylinder."
+        },
+        {
+          "id": "sn-w04-sci-log",
+          "nameKo": "탐험 일지·잉크병 야전 책상",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact folding wooden field desk with open leather expedition journal and frost lantern."
+        },
+        {
+          "id": "sn-w04-sci-smp",
+          "nameKo": "빙하 광물·화석 채집 표본함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compartmentalized oak field chest displaying labeled ice crystals and dark fjord stones."
+        },
+        {
+          "id": "sn-w04-sci-bal",
+          "nameKo": "기상 관측 풍선 계류 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tethered pale-cream canvas weather balloon floating above a snow-anchored winch."
+        },
+        {
+          "id": "sn-w04-sci-flg",
+          "nameKo": "극점 정복 깃발·측량 표지봉",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall red-and-white striped polar survey pole flying a bright crimson expedition pennant."
+        }
+      ]
+    },
+    "sn04_b04": {
+      "title": "설원 보급품·빙상 화물 상자·등유 난로·비상 신호탄·보온 솥 (10)",
+      "items": [
+        {
+          "id": "sn-w04-sup-crt",
+          "nameKo": "탐험대 식량 보급 상자 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked snow-dusted wooden supply crates stenciled with dark bands and iron corners."
+        },
+        {
+          "id": "sn-w04-sup-oil",
+          "nameKo": "등유·연료 강철 드럼통 묶음",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Trio of weathered navy-and-red expedition kerosene barrels capped with fresh snow."
+        },
+        {
+          "id": "sn-w04-sup-stv",
+          "nameKo": "황동 등유 캠프 스토브·주전자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact brass expedition kerosene burner boiling a steaming steel coffee pot on crate."
+        },
+        {
+          "id": "sn-w04-sup-flr",
+          "nameKo": "비상 신호탄·구급 상자 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Red-cross white expedition medical and flare crate open to show crimson signal flares."
+        },
+        {
+          "id": "sn-w04-sup-cch",
+          "nameKo": "눈속 비상 식량 데포 깃발탑",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tarpaulin-wrapped snow-covered supply cache marked by a tall bright orange locator flag."
+        },
+        {
+          "id": "sn-w04-sup-pck",
+          "nameKo": "탐험대 배낭·로프 묶음 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Canvas rucksacks strapped with bedrolls, tin cups, and coiled hemp climbing lines."
+        },
+        {
+          "id": "sn-w04-sup-wat",
+          "nameKo": "눈 녹이는 대형 구리 물솥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide copper snow-melting kettle perched over a sheltered camp fire ring."
+        },
+        {
+          "id": "sn-w04-sup-fod",
+          "nameKo": "썰매개 건어물·페미컨 식량통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Banded oak provision cask overflowing with wrapped pemmican blocks and dried fish."
+        },
+        {
+          "id": "sn-w04-sup-btr",
+          "nameKo": "방한 목재 축전지·랜턴 충전함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy brass-bound wooden expedition battery box with glowing indicator lamp."
+        },
+        {
+          "id": "sn-w04-sup-sck",
+          "nameKo": "밀가루·귀리 마대 자루 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Plump stitched burlap grain sacks stacked on a low timber pallet out of snow."
+        }
+      ]
+    },
+    "sn04_b05": {
+      "title": "극지 쇄빙선 갑판 소품·구명보트·방한 깃발·빙하 등대 (10)",
+      "items": [
+        {
+          "id": "sn-w04-shp-lht",
+          "nameKo": "빙하 절벽 소형 철제 극지 등대",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Red-and-white banded polar iron-and-stone lighthouse beaming warm golden beacon light."
+        },
+        {
+          "id": "sn-w04-shp-bot",
+          "nameKo": "극지 탐험선 목제 구명보트",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy cream-and-red clinker-built expedition lifeboat resting on icy timber chocks."
+        },
+        {
+          "id": "sn-w04-shp-cap",
+          "nameKo": "서리 낀 선박 닻 감는 캡스턴",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy wrought-iron and oak ship capstan drum wound with frozen anchor chain."
+        },
+        {
+          "id": "sn-w04-shp-whl",
+          "nameKo": "빙설 덮인 선박 목제 조타륜",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered brass-rimmed ship helm wheel mounted beside a frosted binnacle compass."
+        },
+        {
+          "id": "sn-w04-shp-fun",
+          "nameKo": "증기 쇄빙선 연통 환기구",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Riveted dark-steel and red-banded deck ventilator cowl dusted with sea frost."
+        },
+        {
+          "id": "sn-w04-shp-buo",
+          "nameKo": "항로 표시 빙해 부표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy riveted red steel polar channel bell buoy encrusted with icicles."
+        },
+        {
+          "id": "sn-w04-shp-sig",
+          "nameKo": "극지 기지 깃발 게양대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Guyed white-painted timber flagpole flying a navy-and-gold northern expedition flag."
+        },
+        {
+          "id": "sn-w04-shp-bel",
+          "nameKo": "서리 낀 황동 선박 안개종",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished brass ship fog-bell hung inside a snow-dusted oak deck frame."
+        },
+        {
+          "id": "sn-w04-shp-win",
+          "nameKo": "갑판 화물 증기 윈치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact dark-iron deck winch drum with gears and frosted steel cable."
+        },
+        {
+          "id": "sn-w04-shp-lfg",
+          "nameKo": "빙해 구조 튜브·갈고리 걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber wharf post holding red-and-white lifebuoy ring and long wooden ice-hook pole."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,869 @@
+{
+  "code": "FM01",
+  "slug": "fm01_crops_orchard_greenhouse",
+  "nameKo": "계절작물·과수원·온실·원예기구",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "batches": {
+    "fm01_b01": {
+      "title": "봄·여름 밭작물 두둑·채소 군락 (10)",
+      "items": [
+        {
+          "id": "fm-w01-crp-cabbage",
+          "nameKo": "통통한 양배추 밭두둑 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tilled rich brown garden bed growing rows of crisp layered emerald cabbages."
+        },
+        {
+          "id": "fm-w01-crp-carrot",
+          "nameKo": "잎 무성한 주황 당근 밭두둑",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mounded soil bed sprouting feathery green carrot tops with bright orange shoulders peeking out."
+        },
+        {
+          "id": "fm-w01-crp-radish",
+          "nameKo": "붉은 알타리·래디시 채소 밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Neat garden rows of plump red-and-white radishes with lush green leaves."
+        },
+        {
+          "id": "fm-w01-crp-melon",
+          "nameKo": "줄무늬 수박·멜론 덩굴 밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sprawling vine patch bearing big dark-striped watermelons and golden cantaloupes."
+        },
+        {
+          "id": "fm-w01-crp-pepper",
+          "nameKo": "붉은·노란 파프리카 지주대 밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Staked summer pepper plants laden with glossy crimson and sunny yellow bell peppers."
+        },
+        {
+          "id": "fm-w01-crp-eggplt",
+          "nameKo": "보랏빛 가지 주렁주렁 채소 밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bushy dark-green eggplant rows hung with shiny deep-violet eggplants."
+        },
+        {
+          "id": "fm-w01-crp-beans",
+          "nameKo": "대나무 격자 덩굴 강낭콩 지지대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall A-frame bamboo trellis climbed by flowering green bean vines."
+        },
+        {
+          "id": "fm-w01-crp-potato",
+          "nameKo": "수확 중인 감자 이랑·바구니",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dug earthen furrow showing freshly unearthed golden potatoes beside a wicker basket."
+        },
+        {
+          "id": "fm-w01-crp-onion",
+          "nameKo": "파릇한 대파·양파 밭두둑",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tidy rows of upright green scallion stalks and pale golden onion bulbs."
+        },
+        {
+          "id": "fm-w01-crp-sprout",
+          "nameKo": "갓 싹튼 모종 이랑 흙두둑(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable tilled dark soil patch dotted with tiny twin green seedling sprouts.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b02": {
+      "title": "가을·겨울 작물·화훼·허브 정원 (10)",
+      "items": [
+        {
+          "id": "fm-w01-flw-tulip",
+          "nameKo": "알록달록 봄 튤립 꽃밭 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber-bordered garden bed blooming with bright red, yellow, and pink tulips."
+        },
+        {
+          "id": "fm-w01-flw-lavend",
+          "nameKo": "보랏빛 향기 라벤더 이랑 밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Neat parallel rows of vibrant purple lavender spikes framed by pale stone curbs."
+        },
+        {
+          "id": "fm-w01-flw-rose",
+          "nameKo": "붉은·분홍 정원 장미 덤불 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush thorny garden shrub bed bursting with crimson and blush-pink roses."
+        },
+        {
+          "id": "fm-w01-flw-hydran",
+          "nameKo": "하늘빛·연보라 수국 꽃 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Plump mounding garden hydrangea bush crowned with clustered sky-blue flower globes."
+        },
+        {
+          "id": "fm-w01-flw-herb",
+          "nameKo": "목재 십자 칸막이 허브 텃밭 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Raised cedar planter box divided into four quadrants of rosemary, mint, basil, and thyme."
+        },
+        {
+          "id": "fm-w01-flw-rice",
+          "nameKo": "황금빛 익은 벼 이삭 논두렁",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dense swaying golden-yellow ripe rice stalks standing above shallow shimmering paddy water."
+        },
+        {
+          "id": "fm-w01-flw-barley",
+          "nameKo": "바람에 눕는 보리·귀리 황금 밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thick sunny patch of tall bearded golden barley and oat sheaves."
+        },
+        {
+          "id": "fm-w01-flw-turnip",
+          "nameKo": "하얀 순무·겨울 무 밭두둑",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cool-season soil rows showing round ivory-and-purple winter turnips."
+        },
+        {
+          "id": "fm-w01-flw-berry",
+          "nameKo": "블루베리·라즈베리 열매 관목 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rounded orchard berry bush studded with ripe blue and ruby berries."
+        },
+        {
+          "id": "fm-w01-flw-petal",
+          "nameKo": "정원 바닥 흩날린 꽃잎·클로버(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable meadow decal of tiny white clover blossoms and fallen pastel petals.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b03": {
+      "title": "과수원 과일나무·포도밭·수확 소품 (10)",
+      "items": [
+        {
+          "id": "fm-w01-orc-orange",
+          "nameKo": "주황 귤·오렌지 주렁주렁 과수나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Sunlit orchard citrus tree with glossy emerald foliage dotted with bright orange fruits."
+        },
+        {
+          "id": "fm-w01-orc-cherry",
+          "nameKo": "분홍 벚꽃 만개 과수원 벚나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Graceful orchard cherry tree crowned with billowy pale-pink spring blossom clusters."
+        },
+        {
+          "id": "fm-w01-orc-pear",
+          "nameKo": "노란 배 열매 달린 과수원 배나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Full-canopy orchard pear tree hung with golden teardrop pears over a sturdy trunk."
+        },
+        {
+          "id": "fm-w01-orc-fig",
+          "nameKo": "가을 단풍·감 주렁주렁 감나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Autumn orchard persimmon tree with russet leaves and bright vermilion persimmons."
+        },
+        {
+          "id": "fm-w01-orc-vine-r",
+          "nameKo": "와이너리 포도나무 덩굴 지지대 열",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Vineyard timber post-and-wire trellis laden with heavy purple grape clusters."
+        },
+        {
+          "id": "fm-w01-orc-ladder",
+          "nameKo": "과수원 수확용 원목 A자 사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy wooden orchard picking stepladder with a wicker fruit basket on top."
+        },
+        {
+          "id": "fm-w01-orc-crate-a",
+          "nameKo": "빨간 사과 가득한 나무 수확 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slatted timber orchard crates overflowing with shiny red and green apples."
+        },
+        {
+          "id": "fm-w01-orc-crate-p",
+          "nameKo": "복숭아·포도 가득한 수확 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Woven willow harvest baskets brimming with blush peaches and purple grapes."
+        },
+        {
+          "id": "fm-w01-orc-press",
+          "nameKo": "과수원 수제 사과즙 원목 압착기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional wooden slatted cider press with iron screw handle and jug below."
+        },
+        {
+          "id": "fm-w01-orc-fall-dc",
+          "nameKo": "과수원 나무 밑 떨어진 과일·잎(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable orchard ground decal of fallen red apples and scattered green leaves.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b04": {
+      "title": "유리 온실·화분·모종대·화원 소품 (10)",
+      "items": [
+        {
+          "id": "fm-w01-gh-bench",
+          "nameKo": "온실 목재 모종 트레이·화분 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Potting table lined with black seedling trays, terracotta pots, and hand trowel."
+        },
+        {
+          "id": "fm-w01-gh-shelf",
+          "nameKo": "온실 백색 철제 3단 화분 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Airy white wrought-iron tiered plant stand packed with ferns, succulents, and blooms."
+        },
+        {
+          "id": "fm-w01-gh-coldfr",
+          "nameKo": "유리 뚜껑 목재 미니 육묘 온상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low timber garden cold-frame box with propped-open glass sash over young sprouts."
+        },
+        {
+          "id": "fm-w01-gh-orchids",
+          "nameKo": "온실 희귀 난초·열대 화분 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Display bench showcasing potted pastel orchids, monstera leaves, and glass misting bottle."
+        },
+        {
+          "id": "fm-w01-gh-hang-r",
+          "nameKo": "행잉 바스켓 꽃화분 원목 거치 아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden garden trellis frame suspending three overflowing floral hanging baskets."
+        },
+        {
+          "id": "fm-w01-gh-pots",
+          "nameKo": "크기별 테라코타 토분 적재 선반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic wooden rack stacked with nested orange clay flowerpots and burlap soil sack."
+        },
+        {
+          "id": "fm-w01-gh-hose",
+          "nameKo": "온실 황동 수도꼭지·감긴 녹색 호스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber garden faucet post paired with a neat wall reel of coiled green water hose."
+        },
+        {
+          "id": "fm-w01-gh-heater",
+          "nameKo": "온실 보온용 주철 화목 난로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact vintage cast-iron greenhouse stove with stovepipe and stacked kindling."
+        },
+        {
+          "id": "fm-w01-gh-florist",
+          "nameKo": "화원 꽃다발 포장·리본 작업 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming wooden florist shop table with buckets of cut flowers, kraft paper, and shears."
+        },
+        {
+          "id": "fm-w01-gh-water-dc",
+          "nameKo": "온실 바닥 물뿌린 젖은 타일(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable greenhouse floor decal with sparkling water droplets and leaf clippings.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b05": {
+      "title": "농기구·트랙터·관개·퇴비 시설 (10)",
+      "items": [
+        {
+          "id": "fm-w01-eq-tractor",
+          "nameKo": "농장 클래식 붉은 소형 트랙터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cheerful vintage red farm tractor with big ribbed rear tires, steering wheel, and exhaust."
+        },
+        {
+          "id": "fm-w01-eq-trailer",
+          "nameKo": "건초·작물 적재 농장 트레일러 수레",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber-sided farm flatbed wagon trailer stacked high with golden hay bales."
+        },
+        {
+          "id": "fm-w01-eq-rack",
+          "nameKo": "괭이·삽·갈퀴 원목 농기구 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Free-standing timber tool rack holding iron hoe, spade, rake, and pitchfork."
+        },
+        {
+          "id": "fm-w01-eq-compost",
+          "nameKo": "목재 3칸 농장 유기농 퇴비함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slatted timber triple-bin farm compost box brimming with rich dark humus and straw."
+        },
+        {
+          "id": "fm-w01-eq-barrel",
+          "nameKo": "빗물 저장 나무 통·물뿌리개 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered oak rain-catchment barrel with brass tap and green metal watering can."
+        },
+        {
+          "id": "fm-w01-eq-pump",
+          "nameKo": "밭 가장자리 주철 수동 지하수 펌프",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic painted green-and-iron hand water pump over a wet cobblestone splash basin."
+        },
+        {
+          "id": "fm-w01-eq-canal",
+          "nameKo": "목재 수문 농수로 물길 칸막이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small timber farm irrigation sluice gate spanning a shallow stone-lined ditch."
+        },
+        {
+          "id": "fm-w01-eq-fertil",
+          "nameKo": "유기농 비료·씨앗 자루 팔레트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden pallet stacked with plump sewn cream burlap sacks of seeds and fertilizer."
+        },
+        {
+          "id": "fm-w01-eq-scare",
+          "nameKo": "밀짚모자·체크셔츠 농장 허수아비",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Friendly straw farm scarecrow wearing a wide straw sunhat and red plaid shirt."
+        },
+        {
+          "id": "fm-w01-eq-rut-dc",
+          "nameKo": "농로 바닥 트랙터 바퀴 자국(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dirt farm road decal showing twin curved tractor tire treads.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b06": {
+      "title": "목장 축사·외양간·가축 먹이·울타리 (10)",
+      "items": [
+        {
+          "id": "fm-w01-lv-cow-st",
+          "nameKo": "외양간 젖소 목재 먹이통·건초 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber barn stall manger packed with golden hay and metal salt-lick block."
+        },
+        {
+          "id": "fm-w01-lv-milk-cn",
+          "nameKo": "은빛 스테인리스 우유 통 3개 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of classic polished steel dairy milk churn cans with side handles."
+        },
+        {
+          "id": "fm-w01-lv-pig-tr",
+          "nameKo": "돼지 우리 원목 여물통·진흙 구유",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy plank pig trough filled with mash beside a wooden bucket."
+        },
+        {
+          "id": "fm-w01-lv-sheep-p",
+          "nameKo": "양털 깎기 작업대·양털 자루 바구니",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Farmyard shearing bench paired with wicker baskets overflowing with fluffy white wool."
+        },
+        {
+          "id": "fm-w01-lv-nest-bx",
+          "nameKo": "닭장 산란함 나무 상자·달걀 바구니",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of straw-lined wooden hen nesting boxes holding speckled white and brown eggs."
+        },
+        {
+          "id": "fm-w01-lv-horse-s",
+          "nameKo": "마구간 가죽 말안장·편자 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber saddle horse supporting a brown leather western saddle and coiled lasso."
+        },
+        {
+          "id": "fm-w01-lv-water-t",
+          "nameKo": "목장 대형 원목 가축 급수 물구유",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iron-banded timber ranch water trough brimming with cool reflective blue water."
+        },
+        {
+          "id": "fm-w01-lv-bale-sq",
+          "nameKo": "사각 압축 황금 건초 더미 (3단)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat pyramid of twine-tied rectangular golden straw bales for barn storage."
+        },
+        {
+          "id": "fm-w01-lv-duck-hs",
+          "nameKo": "연못가 아담한 흰 오리 집·경사로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cute white-painted floating wooden duck house with little plank ramp."
+        },
+        {
+          "id": "fm-w01-lv-hay-dc",
+          "nameKo": "외양간 바닥 흩어진 황금 건초(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable barn floor decal of scattered bright golden straw wisps.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b07": {
+      "title": "양봉·낙농·치즈·제빵·와이너리 공방 (10)",
+      "items": [
+        {
+          "id": "fm-w01-art-hive",
+          "nameKo": "파스텔 목재 양봉 벌통 2단 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked cream-and-yellow Langstroth wooden beehive boxes with tiny landing board."
+        },
+        {
+          "id": "fm-w01-art-honey",
+          "nameKo": "황금 꿀 추출기·유리 꿀병 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden honey-house bench with steel extractor drum and glowing amber honey jars."
+        },
+        {
+          "id": "fm-w01-art-cheese",
+          "nameKo": "치즈 숙성실 원목 3단 치즈 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden aging rack lined with golden waxed cheese wheels and sliced wedges."
+        },
+        {
+          "id": "fm-w01-art-oven",
+          "nameKo": "농장 벽돌 장작 화덕 빵가마",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Domed red-brick outdoor farm bake oven glowing warmly inside with wooden bread peel."
+        },
+        {
+          "id": "fm-w01-art-bread",
+          "nameKo": "갓 구운 바게트·식빵 원목 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bakery table piled with crusty golden loaves, wicker bread baskets, and flour sack."
+        },
+        {
+          "id": "fm-w01-art-wine-r",
+          "nameKo": "와이너리 오크 와인통 3단 숙성 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy timber wine-cellar rack holding stacked oak casks with brass spigots."
+        },
+        {
+          "id": "fm-w01-art-bottle",
+          "nameKo": "수제 와인·사과주 병입 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Artisan bottling table lined with emerald wine bottles, corker press, and labels."
+        },
+        {
+          "id": "fm-w01-art-jam",
+          "nameKo": "과일잼 가마솥·유리병 조리 화덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Copper jam-boiling kettle simmering strawberry preserves beside clean canning jars."
+        },
+        {
+          "id": "fm-w01-art-mill",
+          "nameKo": "곡물 제분 소형 석조 맷돌 작업대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden mill table mounting a round granite grist stone dusted with white flour."
+        },
+        {
+          "id": "fm-w01-art-flour",
+          "nameKo": "제빵실 바닥 흩어진 밀가루 가루(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable kitchen floor decal of dusted white wheat flour and rolling pin smudge.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b08": {
+      "title": "시골 마을 광장·직거래 장터·수확 축제 (10)",
+      "items": [
+        {
+          "id": "fm-w01-mkt-stall-a",
+          "nameKo": "붉은 줄무늬 차양 채소 직거래 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cheerful red-and-white awning farmers market stall stocked with fresh vegetables and price slate."
+        },
+        {
+          "id": "fm-w01-mkt-stall-b",
+          "nameKo": "초록 줄무늬 차양 과일·꿀 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Green-and-cream striped market booth displaying apples, berries, pies, and honey jars."
+        },
+        {
+          "id": "fm-w01-mkt-stall-c",
+          "nameKo": "파란 차양 수제 치즈·빵 직판대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Blue-and-white awning artisan booth filled with golden cheese wheels and rustic loaves."
+        },
+        {
+          "id": "fm-w01-mkt-sign",
+          "nameKo": "마을 광장 목재 축제 공지 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shingle-roofed village notice board pinned with harvest festival posters and market hours."
+        },
+        {
+          "id": "fm-w01-mkt-bunt",
+          "nameKo": "마을 축제 알록달록 깃발 줄 장식",
+          "w": 4,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Festive overhead bunting rope strung with pastel triangle flags.",
+          "hang": true
+        },
+        {
+          "id": "fm-w01-mkt-stage",
+          "nameKo": "수확 축제 통나무 야외 공연 단상",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low timber village festival stage decorated with pumpkins, hay bales, and garlands."
+        },
+        {
+          "id": "fm-w01-mkt-pumpk",
+          "nameKo": "가을 수확제 거대 호박·건초 포토존",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Festive farm display of stacked hay bales, prize pumpkins, sunflowers, and cornstalks."
+        },
+        {
+          "id": "fm-w01-mkt-bench",
+          "nameKo": "마을 광장 화분 일체형 원목 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm timber village square park bench flanked by blooming flower planter boxes."
+        },
+        {
+          "id": "fm-w01-mkt-lamp",
+          "nameKo": "시골 마을 주철 등불 가로등",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming dark-green vintage countryside street lantern with warm golden glass."
+        },
+        {
+          "id": "fm-w01-mkt-scale",
+          "nameKo": "직거래 장터 농산물 황동 매달림 저울대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden market weighing stand with hanging brass produce pan and chalkboard."
+        }
+      ]
+    },
+    "fm01_b09": {
+      "title": "시골 농가 실내 주방·거실·침실 가구 (10)",
+      "items": [
+        {
+          "id": "fm-w01-hom-stove",
+          "nameKo": "농가 주방 주철 장작 레인지·주전자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy black-and-cream vintage farmhouse range stove with simmering soup pot and kettle."
+        },
+        {
+          "id": "fm-w01-hom-table",
+          "nameKo": "체크 식탁보 농가 원목 4인 식탁",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm pine farmhouse dining table with red gingham runner, apple pie, and ceramic mugs."
+        },
+        {
+          "id": "fm-w01-hom-cupbd",
+          "nameKo": "시골 주방 파스텔 도자기 찬장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cream-painted country kitchen hutch displaying blue porcelain plates and jam jars."
+        },
+        {
+          "id": "fm-w01-hom-sink",
+          "nameKo": "농가 도자기 싱크대·목재 조리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Farmhouse apron-front white ceramic sink set in a butcher-block oak counter."
+        },
+        {
+          "id": "fm-w01-hom-sofa",
+          "nameKo": "거실 퀼트 담요 덮인 포근한 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plush cream country living-room sofa draped with a colorful patchwork quilt."
+        },
+        {
+          "id": "fm-w01-hom-hearth",
+          "nameKo": "농가 거실 강돌 벽난로·장작 바구니",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm river-stone cottage fireplace with glowing logs, mantel clock, and copper kettle."
+        },
+        {
+          "id": "fm-w01-hom-bed",
+          "nameKo": "농가 침실 패치워크 이불 원목 침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Turned-post honey-pine farmhouse bed dressed in cheerful patchwork quilt and fluffy pillows."
+        },
+        {
+          "id": "fm-w01-hom-rocker",
+          "nameKo": "베란다 원목 흔들의자·뜨개 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic wooden rocking chair with seat cushion beside a wicker yarn basket."
+        },
+        {
+          "id": "fm-w01-hom-pantry",
+          "nameKo": "저장실 피클·잼·감자 원목 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy pine pantry rack stocked with canned preserves, hanging onions, and flour jars."
+        },
+        {
+          "id": "fm-w01-hom-rug-dc",
+          "nameKo": "농가 실내 타원형 꼬임 러그(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable cozy braided oval country wool floor rug in cream, green, and rust.",
+          "decal": true
+        }
+      ]
+    },
+    "fm01_b10": {
+      "title": "강가 낚시터·피크닉·숲길 채집·캠핑 (10)",
+      "items": [
+        {
+          "id": "fm-w01-nat-pier",
+          "nameKo": "시골 개울가 원목 낚시 부두·양동이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sunlit plank creekside fishing dock with bamboo rod holder and galvanized fish bucket."
+        },
+        {
+          "id": "fm-w01-nat-boat",
+          "nameKo": "연못가 파란 나무 나룻배·노",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming weathered sky-blue wooden rowboat moored with wooden oars inside."
+        },
+        {
+          "id": "fm-w01-nat-picnic",
+          "nameKo": "목초지 원목 피크닉 테이블·도시락",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic A-frame outdoor wooden picnic table laid with basket, lemonade, and sandwiches."
+        },
+        {
+          "id": "fm-w01-nat-tent",
+          "nameKo": "언덕 위 크림색 캔버스 캠핑 텐트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy pitched cream canvas bell tent with rolled flap, lantern, and sleeping mat."
+        },
+        {
+          "id": "fm-w01-nat-fire",
+          "nameKo": "강가 돌 모닥불·꼬치구이 삼각대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stone-ringed outdoor campfire roasting fish and marshmallows on wooden skewers."
+        },
+        {
+          "id": "fm-w01-nat-sign",
+          "nameKo": "시골 산책로 나무 방향 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rustic wooden trailhead signpost pointing toward farm, orchard, lake, and village."
+        },
+        {
+          "id": "fm-w01-nat-swing",
+          "nameKo": "큰 나무 옆 원목 정원 그네 벤치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "A-frame timber porch swing bench hung on iron chains with floral cushions."
+        },
+        {
+          "id": "fm-w01-nat-mush",
+          "nameKo": "숲길 그루터기 야생 버섯·고사리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy tree stump sprouting golden chanterelle mushrooms and wild woodland ferns."
+        },
+        {
+          "id": "fm-w01-nat-bridge",
+          "nameKo": "개울 위 아치형 돌 징검다리 발판",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable smooth rounded river stepping stones laid across shallow creek water.",
+          "decal": true
+        },
+        {
+          "id": "fm-w01-nat-log",
+          "nameKo": "숲길 옆 쓰러진 자작나무 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen white-bark birch log bordered by wildflowers and woodland moss."
+        }
+      ]
+    }
+  }
+}

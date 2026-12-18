@@ -340,10 +340,10 @@ function phaseLabel(value: TimePhase): string {
   return ({ morning: "아침", day: "낮", evening: "저녁", night: "밤" })[value];
 }
 
-const WEATHER_KINDS: readonly WeatherKind[] = ["none", "rain", "storm", "snow", "fog"];
+const WEATHER_KINDS: readonly WeatherKind[] = ["none", "rain", "storm", "snow", "fog", "meteor", "petals"];
 
 function weatherLabel(value: WeatherKind): string {
-  return ({ none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개" })[value];
+  return ({ none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개", meteor: "유성우", petals: "꽃잎" })[value];
 }
 
 function seasonLabel(value: Season): string {

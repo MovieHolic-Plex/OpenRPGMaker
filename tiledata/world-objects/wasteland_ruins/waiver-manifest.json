@@ -1,0 +1,305 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-wasteland-ruins-topoff-wl05-2026-12-11 (50 Carbon Medium 1-pass wasteland_ruins sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-bgy.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-bgy"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-trk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-trk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-mtr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-mtr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-fue.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-fue"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-tir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-tir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-eng.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-eng"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-wld.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-wld"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-bar.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-sgn.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b01/pieces/wl-w05-cnv-oil.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-cnv-oil"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-wtr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-wtr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-wnd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-sol.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-sol"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-grh.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-grh"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-cac.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-cac"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-tre.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-tre"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-pmp.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-dry.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-dry"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-bth.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-bth"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b02/pieces/wl-w05-oas-pdl.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-oas-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-twr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-twr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-dsk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-dsh.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-dsh"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-gen.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-gen"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-map.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-map"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-bat.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-bat"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-spk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-spk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-rec.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-rec"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-mon.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-mon"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b03/pieces/wl-w05-rad-wir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-rad-wir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-cge.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-cge"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-brz.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-brz"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-thr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-thr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-rck.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-gon.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-gon"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-blc.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-blc"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-tot.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-tot"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-bth.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-bth"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-lgt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b04/pieces/wl-w05-arn-mrk.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-arn-mrk"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-bar.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-dor.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-dor"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-med.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-med"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-trd.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-trd"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-fir.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-fir"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-bed.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-bed"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-lkr.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-lkr"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-fil.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-fil"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-bnt.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-bnt"
+    },
+    {
+      "png": "tiledata/world-objects/wasteland_ruins/wl05_convoy_oasis_radio_arena/wl05_b05/pieces/wl-w05-bnk-rug.png",
+      "kind": "other",
+      "chipset": "wasteland_ruins",
+      "label": "wasteland_ruins/world_objects/wl05_convoy_oasis_radio_arena/wl-w05-bnk-rug"
+    }
+  ]
+}

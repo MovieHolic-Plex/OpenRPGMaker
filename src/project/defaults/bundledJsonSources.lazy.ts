@@ -20,6 +20,7 @@ import modernCampusTilesetUrl from "@/assets/modernCampusTileset.json?url";
 import steampunkCityTilesetUrl from "@/assets/steampunkCityTileset.json?url";
 import cyberpunkCityTilesetUrl from "@/assets/cyberpunkCityTileset.json?url";
 import farmValleyTilesetUrl from "@/assets/farmValleyTileset.json?url";
+import wildFrontierTilesetUrl from "@/assets/wildFrontierTileset.json?url";
 import hunterGateTilesetUrl from "@/assets/hunterGateTileset.json?url";
 import occultZombieTilesetUrl from "@/assets/occultZombieTileset.json?url";
 import snowNorthTilesetUrl from "@/assets/snowNorthTileset.json?url";
@@ -59,6 +60,7 @@ const URLS: Record<BundledJsonKey, string> = {
   steampunkCityTileset: steampunkCityTilesetUrl,
   cyberpunkCityTileset: cyberpunkCityTilesetUrl,
   farmValleyTileset: farmValleyTilesetUrl,
+  wildFrontierTileset: wildFrontierTilesetUrl,
   hunterGateTileset: hunterGateTilesetUrl,
   occultZombieTileset: occultZombieTilesetUrl,
   snowNorthTileset: snowNorthTilesetUrl,

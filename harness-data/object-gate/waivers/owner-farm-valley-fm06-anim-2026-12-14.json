@@ -1,0 +1,3339 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-farm-valley-fm06-anim-2026-12-14",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · 남은거 다 해 2026-12-14)",
+ "decidedAt": "2026-12-14",
+ "recordedBy": "Antigravity (owner standing waiver 2026-11-12; farm_valley/fm06 mechanical & VQA PASS + 4-frame tailTile animations)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "cbaa46db27d409bc04b072779b30211994763026f1fde06f7bf82b2f2d272f50",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4935a4c8979f8162",
+     "b4724c2488ee523a",
+     "d54bb7968e99980f",
+     "de134bcca51525d6",
+     "e34ac40cab09f533",
+     "f78a3e04e9a32143"
+    ],
+    "24": [
+     "1d1fb3c94efefa20",
+     "277ea4a1f51f4e2a",
+     "55e39541efae74a0",
+     "5a91bc0f06ffca44",
+     "89b425351789de32",
+     "c6993137ac2b9ee5",
+     "cb96015bdb5e1d87",
+     "fbd59ad50cbdedc5"
+    ],
+    "32": [
+     "52599b8a0aa2c45f",
+     "5cb6ad46afd0cddb",
+     "7f526db4e0338060",
+     "cbf5f845032f02f5",
+     "dc9efb4ab410525d",
+     "edf21118ad857b90"
+    ],
+    "48": [
+     "b73b588834d5bd83",
+     "cb4c33d6a14a3784"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "004c75399b674f2979b182d1efad9aa781dac16b5f844ff6564228883591ea1f",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "192c0d97df822dbb",
+     "567fd73b1cc28f12",
+     "e8192f7ef8c9cd6b",
+     "ef09e30c0d426e50"
+    ],
+    "24": [
+     "00bc404aa82ab2ec",
+     "13e8463b1dd50445",
+     "17df8d5b8c71c40a",
+     "1aa45dd1c5c4ec43",
+     "32a38df757563a95",
+     "33eadb4a5258c425",
+     "46b0985be1a29b5d",
+     "68ec2f8afeaec319",
+     "6f2deb73ce83b705",
+     "8091834880e8962d",
+     "82c315c54f7ef5db",
+     "83c7e67a10cdec7a",
+     "9ef2a85df8b8fa96",
+     "a848b427fff8dcba",
+     "c049309aa24d6c8a",
+     "cbbcf85dce6ea681",
+     "ddb8e43d7a28eb21",
+     "df17e691efe162bc",
+     "e7c4938318c6dc09",
+     "ef45fe17799d17c1",
+     "f59fe6c3634070db",
+     "f8bdd729663b8ef8",
+     "f8ee7322698dcfb2",
+     "ff4d44aa18e7a2d9"
+    ],
+    "32": [
+     "a162d840fb15a45e"
+    ],
+    "48": [
+     "05566c0ec540f4d8",
+     "083d4cb48c93660a",
+     "585c511764cc49f7",
+     "8f98ff6bcdb4b0ce",
+     "ad1c0fc75eb4c1d0",
+     "b782ab5c7d1127f0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5e483ea20d23fd34806d3266595a816a9cd64db637039cea3b3148c9872e701d",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-harvest-crate-cluster",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0573345a9d3db777",
+     "93bd8e478b51ec49",
+     "9d584c3ff2dbc134",
+     "ca0c419df23b698b"
+    ],
+    "24": [
+     "00c0714be5a1d444",
+     "04eeaa4472caa478",
+     "09b8cba97091a271",
+     "17b32d1f1c9eaa79",
+     "1a5c267c0b9b4509",
+     "3006272f295a4773",
+     "3b82839056c3ff1f",
+     "4200bceb8fbdad98",
+     "60002219b21d2f69",
+     "6d4cf1d6619d204e",
+     "7ccc71daf929d298",
+     "886af0f812787a9a",
+     "8cd0e1d41918085c",
+     "a4ba6db8199f8b1a",
+     "a6830a63665281c6",
+     "ac0884322912c2d0",
+     "b373d661c8e5a060",
+     "c4167e60bc6ffc70",
+     "c8b1459c08c852a6",
+     "d7afa3b9d806c96b",
+     "ea9c8c418faa5fc7",
+     "f397b464e3b502a6"
+    ],
+    "32": [
+     "b7762301fd17c104"
+    ],
+    "48": [
+     "0d876a2aed2eb8ca",
+     "1cbbb26629e623f6",
+     "20fca822cd472db8",
+     "577629bdf28c6542",
+     "cdc31cebda3bae6f",
+     "dd5ed69c015d3798"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1c09eb95635438d52950c6121b0a83e2ce96cde005aecd0f8ee608af2ed2c237",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "87e39236555e2ea6",
+     "893c6cd8b99bc1b5",
+     "9cb7b88d06624dc1",
+     "c4e2d3e5c91c5216",
+     "ccc42686b252ee98",
+     "dcb0f3dda85a2b46"
+    ],
+    "24": [
+     "346287c6ce11e891",
+     "6a97f3a164557c8d",
+     "72ace980784bb190",
+     "7537bfbb5c48d668",
+     "8dad2a1c62c9b540",
+     "95496664cfa9d56f",
+     "ae2ab353442b266c",
+     "f8b33cbe0ea9a6a1"
+    ],
+    "32": [
+     "0ee65b9c3529b124",
+     "66bfb3553aad2b74",
+     "a0eaf00c129f987f",
+     "ba200a87724ec1ec",
+     "ccaa863c1a945799",
+     "e5b651551379dba4"
+    ],
+    "48": [
+     "5973c1d7ee721ca1",
+     "9b29728ab42c9f8b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e7dc0fb95e507d7eabd79d8edf5e2c8628ea618c80e826b21c5752114632fc30",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-stone-bread-hearth-oven",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "05b22d8b83027275",
+     "0eb1202ddd79367b",
+     "25e005a3fdb4ca0d",
+     "3c728eebb7f0415e",
+     "7e47eda8665cb690",
+     "95a64ae9efd1d794",
+     "a34e700a00da9599",
+     "ac9a7110fd7ff288",
+     "cab67b6bd3dee925"
+    ],
+    "24": [
+     "49f8f57dba6cd162",
+     "6f58cbedc8fa26aa",
+     "718d0f353c4eb6d7",
+     "d9e767575747a750"
+    ],
+    "32": [
+     "152ba9fe644d7d3b",
+     "1b699fec352fb02d",
+     "2221d67098ac8fd1",
+     "2a04e7bcacb00c58",
+     "30e833c6fbfb5945",
+     "315e1318dffe01a6",
+     "31f9af87bf1a919a",
+     "33421f17cb1d7380",
+     "343c6aac99ac69e7",
+     "4aea24a8f19c723c",
+     "593d2f7d929d04e3",
+     "6a62b363bcd09e57",
+     "72db53110c8e4a01",
+     "8597ec4574f2e981",
+     "8eddac178a6e0637",
+     "99fa8afa88bffb28",
+     "a892a471df2d1171",
+     "aceb5db3ea0f3368",
+     "ad230be3d989de57",
+     "b31c1b04448fa3de",
+     "d1f77bc80775fb9f",
+     "e9229384b33451be",
+     "f24bfb375f423cd6",
+     "f87b78bde3bf486a"
+    ],
+    "48": [
+     "fb9318b8b84b1f41"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9bc767f18f19d1378ecbbff19b078bb91d627b4066c4dba843c2e85ddec5282e",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-timber-wind-pump",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "1a46763214646a9f",
+     "1aaf1386326c7946",
+     "650335acddc2a3bd",
+     "a390016fca98624e",
+     "a827a66d9940fe43",
+     "b70ef4d43561c574",
+     "c83908179ea4806c",
+     "f7cc2cee3b24baeb"
+    ],
+    "24": [
+     "0446df994a8950ce",
+     "058cf7f456a6e413",
+     "0788beeb38cfc78f",
+     "172b5f251d7b7c67",
+     "20efdf201a004643",
+     "21239129cc4281e2",
+     "33eed247d77aba75",
+     "414451232a087923",
+     "43c8973a7aef4048",
+     "457b771ac42bbb44",
+     "5437166cfb897770",
+     "546fcfb20b7cb20f",
+     "58d23efe2e4e94fd",
+     "5ee4cb7a569bc21e",
+     "750afeb12b48900b",
+     "7c86aec77ad3e341",
+     "7deb97a247a484ef",
+     "8b700904b6856e07",
+     "995e9547c5fd7c82",
+     "9bca1e3548ec6990",
+     "a39e18c0b4944cc2",
+     "a6bec4d40c7fdcea",
+     "a7bbc79725ed8f88",
+     "a82744a507d87304",
+     "aea5b016fd4be26b",
+     "b4acd527c34079a0",
+     "b7a2254e3fe7fc2c",
+     "c139ca2eee0ceda7",
+     "c7d64bb801afbbe2",
+     "d41296ec0459a5a8",
+     "e9e7a5797756a178",
+     "ea126590b227a0e5",
+     "f35b4a7164a00c02",
+     "f8f2fbc86f172fff",
+     "ff7ff9c3c0c70162"
+    ],
+    "32": [
+     "07352de63e3f775b",
+     "7649b76ba18ed7a5"
+    ],
+    "48": [
+     "15d2d7df96c989c8",
+     "185b2946618e1226",
+     "1c6ae2754a4a29fb",
+     "1eec05cf683a256f",
+     "6cc6329a9f572d58",
+     "842499dcf7693530",
+     "8ddc72784daa90aa",
+     "9b3635dd1301c0bf",
+     "a29593aee7619751",
+     "c2a2c44d6e817110",
+     "d4b1147c0c9cb66d",
+     "d5fa233860dce038"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d42ca2142ac97992f09f0f01f5b45c8833f7e13a8d862f1609418e49c313c007",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-handpump-water-trough",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "19ecdd1fb82415e1",
+     "442e12482cca37e0",
+     "518f1f57edf49f5f",
+     "53e10e79de1ef7fc",
+     "65421f4da9f33416",
+     "ca8bf73620fa739a"
+    ],
+    "24": [
+     "10ba3eaed93eaaca",
+     "30f60fe0a02b7caf",
+     "4e95b1b517082996",
+     "77d5a7cc171882d5",
+     "87ccf922fcaa9ff2",
+     "a60cb8a303083010",
+     "f740e3a5727f1e7c"
+    ],
+    "32": [
+     "17eece1c32912c9d",
+     "512110b58507b764",
+     "525f63188f986ec3",
+     "63ebe43d01200bc3",
+     "d0239d7e23acf361",
+     "d21c4e1a5a436c9b"
+    ],
+    "48": [
+     "e6d7b1dd96b9965e",
+     "f5a032c4feffacc0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b51739f563c04a54e5c614a415bbbb1311277df3c03cad7dd602b3127bdb396c",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-golden-apiary-beehive",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1345b554c41c6be2",
+     "63781a021ef01ccb",
+     "683ace09ee319c30",
+     "c74ea86a1110fcb5"
+    ],
+    "24": [
+     "0d9047218a837380",
+     "13dfbc9ba68763b2",
+     "1d3187f9d93ee344",
+     "3206ad32ae971f09",
+     "32545e46ec7879f6",
+     "46778c5f3fb81351",
+     "4ef8cf3baad8024c",
+     "5244e0f0610ff463",
+     "53de4e3555a0c048",
+     "55c9d6952fcd9547",
+     "64ea1ccae685311f",
+     "658100a8807baabf",
+     "746f1c29d8d7e214",
+     "7df1dc08e68c1a83",
+     "8002be84f22f2cf1",
+     "84f0ce11bb80331b",
+     "94e630a78e19f374",
+     "9ae231a9c2887e6a",
+     "a6bb840df7f8ab70",
+     "af2ca48a7edd77ec",
+     "c7fc2c5bc5808c9c",
+     "d9133f0d00bee0cf",
+     "eb718b8b7886420d",
+     "f4b8682db2c09516"
+    ],
+    "32": [
+     "5f4b5d74af221fa2"
+    ],
+    "48": [
+     "1e9cd25c79626b6d",
+     "202fdc7432c05d03",
+     "4fb13d68e36ac936",
+     "5349a5de3534197f",
+     "61c8eb086883abe0",
+     "ca769a33a2080434"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bb28a3428f4f07744b36c5033c0c56fb08bb1ce3b7142b54e6b5b3b67bddd5da",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-farmstead-cider-press",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "013be5c588dbb53f",
+     "65994d28a9dbff39",
+     "9ab6b3f3596a2c2d",
+     "d3e56ce82cb88b6c",
+     "e24b5db40a8771d3",
+     "eb9a93538970e6e6"
+    ],
+    "24": [
+     "29d63b7d80e67ab2",
+     "2a30c7a8eb5ce09e",
+     "333af0643efc854d",
+     "3b6c2e5594d8d555",
+     "53ac2091177f25e9",
+     "a597e46ee7c28f9c",
+     "d161c0b5c60a2302",
+     "d2a0ae5ab0d9539c",
+     "e50ddb3e8867e8a6",
+     "e7bf47f7ac1a5d39",
+     "fcbd89ce5d22e0c8",
+     "ff08b83e3956f6fc"
+    ],
+    "32": [
+     "834661641c8fb63f",
+     "861eedd11254d8a3",
+     "9cb0f872dfcf038b",
+     "fce59a3ddba929a4"
+    ],
+    "48": [
+     "2b741ba90609c1a1",
+     "7fd8b89aa99c5786",
+     "be1fe746cd8fe5e4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5dff2b1e15631f90fdc6803fc4c70efe4cce4934cc1ae49beb5564969a2decf6",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-milk-butter-cart",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0b25196a6ec8f9eb",
+     "1920079b6c924e62",
+     "19c219d3691e8d2c",
+     "19f34dea6402033c",
+     "5e4cabc657ee9a72",
+     "8ed92d916c9f4ebb"
+    ],
+    "24": [
+     "0cce1aa26dac246f",
+     "4cd38d88b9c5b2f5",
+     "7dcd7ce8e1bdd103",
+     "8432a855028fc4ef",
+     "b7cecd5a04260c7f",
+     "c64940d6fdd4206e",
+     "c8a3813f8d75af09",
+     "de1eb1bd39500b8f"
+    ],
+    "32": [
+     "0bb1c5eef1de8488",
+     "1c699ae354b77d02",
+     "1de85e76ecfc9d5d",
+     "5a5796b9059a4694",
+     "96b90f6100845ea6",
+     "fce533eea0dd5608"
+    ],
+    "48": [
+     "0f0171a0141d3eb0",
+     "4d6ab65a1a44bd73"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b4fe858988683a1690997ef53acec25809e79c8a64d48c7d37feb6e1ed4c9c0b",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-farm-shop-sign",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "26c97fa2b26a61c6",
+     "2f38a81c635f6df1",
+     "88262e986c4afcf5",
+     "9e956a537cee206b",
+     "a732999f3dc424f6",
+     "d12d7c9ddc9fc89e"
+    ],
+    "24": [
+     "073785edf4d0b358",
+     "29d1e06ab38bff46",
+     "3dfb9d2d880db492",
+     "4d6bebbbab88bdaf",
+     "6c3fa821f2ee32f1",
+     "72c4f00974b0eb38",
+     "74352438dfcd7ef6",
+     "98f9e68e47b91dc7",
+     "992e5eb028ab3c97",
+     "9ad296c111dc3f95",
+     "db4a15f07155bdaa",
+     "ef5201f1ef93373b"
+    ],
+    "32": [
+     "51036ed6ae3b3c10",
+     "a1a06ad99b785a88",
+     "aa1815ae5c1dc17a",
+     "df2408caa488b192"
+    ],
+    "48": [
+     "388d51fbd7e5dde4",
+     "70d75cf2af288199",
+     "d6f6ad18a5fbc742"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "76a730bb690a00ebba1f49e5253ec6aff4999eeee9041d9b51445ed2a44336aa",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-chicken-feeder-coop",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "99789405d9c12766",
+     "b2f1d5818b0ce229",
+     "bcf4f47f57ed5300",
+     "dcb6d7f99b7839b3",
+     "e4ff137fb20cb5e9",
+     "e6f8f97f1bf03165"
+    ],
+    "24": [
+     "2e769f327175f4d3",
+     "3f9ef652ddf487c5",
+     "6807a334fe925f8b",
+     "6a27ff899bed8d0e",
+     "6d1d2ff900501836",
+     "abe59de9f967dbee",
+     "c9883aa1b871ea60",
+     "f27b9907416a68ee"
+    ],
+    "32": [
+     "12e307cf2f5757e4",
+     "2716d5140448388b",
+     "2e541c227a783075",
+     "35ecfbc2381053b1",
+     "5ef537ba5c1686dc",
+     "e45062d525275ca2"
+    ],
+    "48": [
+     "471b9372a799effb",
+     "a25101e91fd4ea1f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0381c04a9cd3d470d4e53cea812c05a73ba152085020cf154122c41bc64d05c1",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-copper-jam-campfire",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "21b1bd647a4d901c",
+     "2c29748ae47dc521",
+     "76e69ce778cb29ec",
+     "c5c898bc64e0de04"
+    ],
+    "24": [
+     "16afe0d2d51bac62",
+     "3017f6ab176512ac",
+     "371ade7b394619c6",
+     "3856d467430ea0b9",
+     "69bbd485373c1f3c",
+     "7134aa99e6dedbe3",
+     "7a923f42d9749947",
+     "8641151b8b91d2b9",
+     "90f50d3d94f5c1f4",
+     "9e41ac58c3152242",
+     "a9909d217a39832b",
+     "af801df3559c113c",
+     "b71caff5de5a1006",
+     "bb929df8c756ac51",
+     "c18efdd85baac6f1",
+     "c3106cef3004300b",
+     "ccafb580d0f566f2",
+     "d34b0b2804472190",
+     "ea6d70a8324b3811",
+     "f47bdbc054a3ae31",
+     "f5d3dce98c4ff3a0",
+     "fa0b34c055e2f03a"
+    ],
+    "32": [
+     "6faa3f8c24cc7019"
+    ],
+    "48": [
+     "087c91bd3b439348",
+     "0e63127f26bb2b15",
+     "28a4894bac429a46",
+     "2dae06a557c052f1",
+     "767fc06a1457c1a5",
+     "7fa26fac523ffe68"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "deb9b558e0379cee5d256f6a04378d09bbf9380a5b608ad7246abc7161f1c835",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-duckweed-mill-pond",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "179d20ae5f319420",
+     "4e418622d2fd3cda",
+     "5d02513f08653b54",
+     "5ee5102906ed4096",
+     "6085f095adacc8ea",
+     "6a4826765f1d635b",
+     "7be0b5c0c48fe821",
+     "ecee43a5a3e7ce24"
+    ],
+    "24": [
+     "046a59c3fc20064b",
+     "08912c82f5a2c889",
+     "0ef32c33bc693674",
+     "1475bae0afd3b383",
+     "156c71fabc8494d1",
+     "15852aed3816df5f",
+     "2041c59dafe4dc24",
+     "2cb0bb422bb2021f",
+     "3828d9352e45ad64",
+     "3871f923c5d50c77",
+     "3936e596676b670d",
+     "4a693b7819289015",
+     "4dcc2ffb3f462b62",
+     "5324d1bfe528ea1a",
+     "5f0a478446f7db27",
+     "636519435fa330d9",
+     "67917f62b2951484",
+     "6fd4c84b62f8dab9",
+     "70eeacdd010f2739",
+     "7a0e8b2f37660b53",
+     "937da577d2a0ebf1",
+     "9c130cfaae0edae0",
+     "9e4223eeeace1169",
+     "9e925fac2ee3bffd",
+     "a99affa600bc193a",
+     "b46510572c19159c",
+     "bb8f9dcad7b9196e",
+     "c7c8e95132cb40cb",
+     "cb5132b200fb5c79",
+     "e0930ff4b4d7d587",
+     "e5fb1ed14f08fd36",
+     "e6b997b914be2fe4",
+     "ecfd893f8dcb8e4b",
+     "ee10839e7c6fb72f",
+     "efb748ff313e7fc7",
+     "f2fb4d90e307aac2"
+    ],
+    "32": [
+     "af85c8c06d755049",
+     "f828f5563aa8c54d"
+    ],
+    "48": [
+     "040b327dd7a05d8b",
+     "1a26b9bcde3d793b",
+     "1abc5573ed7b9a59",
+     "23d29c3fc6b3a834",
+     "24e361cedcbeaff6",
+     "25e8dcd2f8ce5d85",
+     "269e43ad0c81bf71",
+     "416bf400de6bf181",
+     "43a08de38f40e151",
+     "84545b5a5b570c05",
+     "8e37807488b1ed5d",
+     "d68b457d12ba3257"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "19108e83b1f3621d04e2f5ee7df12f7908dc4375162617a1260f3fe605ffe156",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-decal-hay-wildflower",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2901d36b43cb2e47",
+     "36058e7d30045859",
+     "4ecce2fb87962b5e",
+     "7a30b15490b68651"
+    ],
+    "24": [
+     "07a99ee17ad2c5db",
+     "10f5e3305c2d20b6",
+     "110b28f6e21a41a7",
+     "1418e702e1e5e23a",
+     "1d54333db1d44b44",
+     "232177d7d52c9de7",
+     "2e5f572377eebdae",
+     "4058085896061781",
+     "42214804189eb49d",
+     "4d4961d22024d04f",
+     "543dd914a4613dcc",
+     "5b0c67bd631437dc",
+     "6c3d925f741e9425",
+     "7ee30b92c98e23cb",
+     "9a02f5da226c20a7",
+     "9baedb0766b9d7b4",
+     "a976de4e47d6e78b",
+     "a977d56a3c9969bf",
+     "acefddcd97dd2ee8",
+     "b831c269a6a93dcd",
+     "cdb41167eac150ba",
+     "d239d33c081aa445",
+     "d6b87959a235a421",
+     "debbce6c98f64e1f"
+    ],
+    "32": [
+     "fe270d3d46c451ce"
+    ],
+    "48": [
+     "576b639c41cecb3b",
+     "74b28a5efaca765c",
+     "9c28185ad9a4c4fe",
+     "b8a74db77173ec63",
+     "cdbdfb2263a536ff",
+     "de83b4331c50b30a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4dee95b374aa932bd7cb7f669d6eecde4071fde52f3e0e6e39359cd3b902a641",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-decal-muddy-rain-puddle",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5aed92abfb6df401",
+     "9883ca0cbde312c3",
+     "b62211f2912a8bd9",
+     "e5556cdf70ec6558"
+    ],
+    "24": [
+     "02228e59622cadec",
+     "0d9e6d3baf0b98d8",
+     "1038328417a09947",
+     "162b4fdeddf732e2",
+     "222a2d3f9cdc4f9d",
+     "370ea26123aa5a48",
+     "3fab9953fee6d9ea",
+     "4888d2a009b47787",
+     "4ee011cf20b476d4",
+     "4ff530d57e587a29",
+     "515fb90d109d1e1e",
+     "5f50862cbc339bbf",
+     "60f490cc89076979",
+     "650645561c79b2c0",
+     "81dc59b769f788d5",
+     "8e7b760843c5e91e",
+     "8f4418554c842ac3",
+     "a673ff0f796a9969",
+     "b1610c12ac8ef73c",
+     "e214aabab21a7037",
+     "e533621abde7a848",
+     "e950fcbe28b892a3",
+     "f473ba866e5a407a",
+     "faf4a887f7a6415e"
+    ],
+    "32": [
+     "71fd4d97bd70d407"
+    ],
+    "48": [
+     "07204531d7208d28",
+     "3016982bf1946ab8",
+     "3fba652104112ae1",
+     "46d41982d7e3e9b5",
+     "ababe245c26e8230",
+     "f87a14141265a102"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4185410bc0bec71462e17e9b6959ad63bd4d83cd88c39625c6f1d9d479d6952e",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "280306f628b8efa0",
+     "301c7d671f46b82a",
+     "5998c4fe91576a91",
+     "689cef57dec69f24",
+     "991a9a91f49e589c",
+     "caac84b4415d41b4"
+    ],
+    "24": [
+     "309355f6171305ea",
+     "3ddb197a9a9ed8a5",
+     "54c70a4c4f969b0c",
+     "92c7d873d07d4dad",
+     "a90540f71a586f5d",
+     "ad0e3f46bf93b3b9",
+     "bffbfe0e47f4cabd",
+     "d3465d13729b91f1"
+    ],
+    "32": [
+     "0768d11cd32bd875",
+     "45716d84758e10f7",
+     "61a379a3ee3c43d5",
+     "bb3e4a88a4af69b9",
+     "c67f3a74c6c1099c",
+     "f1e89df1efebd698"
+    ],
+    "48": [
+     "2c8da7fdcc8b9791",
+     "d7e46562524b6e16"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cbee4bad1c17f30b3a3fb7c4ee0c4880529036fd9f76ed4351cafadc70961e81",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "314a5af4f00a483c",
+     "7bffaa033dcfb9d4",
+     "816fe1e801ed1739",
+     "9346193a3b5ffd1d",
+     "a0c11a7a62658f51",
+     "af8cf2eff879f236"
+    ],
+    "24": [
+     "3646ecffd52d3749",
+     "52c7914533d5a8e8",
+     "6883e3a358195778",
+     "8af06a6ac6240915",
+     "a4dbd9e7d065ba88",
+     "ad03ce284465ca13",
+     "b0dd3db24a0d2f63",
+     "eae6dc551c7e374a"
+    ],
+    "32": [
+     "3a70d5468b1d82a8",
+     "40d3148c77e8001a",
+     "4ddcc3387595183a",
+     "6b75fc71ca3349cd",
+     "6c22f0d6757d73b1",
+     "cabb5d7fbb0a4bd5"
+    ],
+    "48": [
+     "6aa700ed31a57a41",
+     "aa7df4da1acf86bb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "90393e5c83e69371980913c58bcd15a0cfaf46a2b4faa20040c6c5e3298ca8db",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "26a894025a94cfdd",
+     "a00c34456612cb6c",
+     "aef8ef204fc1274f",
+     "bb0ae750d67ac633"
+    ],
+    "24": [
+     "09c92a5699b1485f",
+     "0d9896708f0dca49",
+     "25208aaac60613b9",
+     "359748bfac643ae5",
+     "37a126f2b577dbb1",
+     "3d2469f87802e338",
+     "4ec9b65bdc2869b4",
+     "563a95411ccae027",
+     "69340431ee62150c",
+     "7294dc5e4e40479f",
+     "739f6987e727e88f",
+     "8d6f476c5d4e2727",
+     "b34b35ace132255a",
+     "bbdd46304e289206",
+     "bd34ff97ae910ea3",
+     "c2896c1a85fa61ae",
+     "c980d26a56748bf1",
+     "d0393abac2aede7a",
+     "d112a4767d434196",
+     "d8c9838847bdd072",
+     "d90d48e4e6b2dc2f",
+     "f7548bca7046d4f5",
+     "f8bdd729663b8ef8",
+     "fe13128c82cbc172"
+    ],
+    "32": [
+     "b16ee7a72726fe82"
+    ],
+    "48": [
+     "02f302e01bcda5f7",
+     "8c71dd1fc6e068da",
+     "8db97f9c962a43c6",
+     "911b5ce61ba19c56",
+     "e328a36546623533",
+     "efcd45b1d0e7eb0c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f5d977d4eaa21e0c389266e68ac87d0513f47bbfca8b9ac7a08d138dd29b8c09",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "78dd808ce5521307",
+     "9355ed3c8de0e60d",
+     "b9b5e967e593adf5",
+     "de53aa42e3321378"
+    ],
+    "24": [
+     "2eb94f4de90d7560",
+     "352c5777734b0948",
+     "3fd45985c968b579",
+     "440a4dff90f490d5",
+     "4ec9b65bdc2869b4",
+     "500be5ee100b601d",
+     "6698f13473c02428",
+     "66c825b92fad329f",
+     "67cac531693a3867",
+     "6ddb32cc72087a9e",
+     "76277ff75e21e203",
+     "8fbd939037dbc33c",
+     "91478750698c308a",
+     "b12b27259d425c06",
+     "bb88a03fe71fc3a3",
+     "bf69e8e38388e208",
+     "df1c4abefb32c3d1",
+     "e2ff42263e250bea",
+     "eaab1ab459590f04",
+     "ef05d57dce511ded",
+     "f7f0ed088372e35c",
+     "f8bdd729663b8ef8",
+     "fb04515ffcd1e1ad",
+     "fc4b4ee493ad3dcd"
+    ],
+    "32": [
+     "499989db2f513503"
+    ],
+    "48": [
+     "111e9b7dcb8d6ef6",
+     "1e473cc646880bc5",
+     "514c010ac474e028",
+     "5c75751be8788324",
+     "d9c6e4409948bfae",
+     "ea39434d7c064a0e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d37c43807ef90648af42cb5f3f8dc9131d6c868d245adda9b47392e40bcfa023",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-harvest-crate-cluster-v2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "23c025fddd9712be",
+     "5d27f90ce68af298",
+     "a3f36c3b10df9e43",
+     "c3bf4acbafaeaa20"
+    ],
+    "24": [
+     "109c0f7bb2c00c53",
+     "124cff6fca151b49",
+     "24c7f79423ce4974",
+     "2570ce6f58bb1393",
+     "2a0082b3fd795fa5",
+     "2d5b7a6241dbf17d",
+     "33c880930c189f5e",
+     "3bb6a10669ac6d4b",
+     "3d4ec79949792829",
+     "6989ac48746466fd",
+     "86b02a43934b73f0",
+     "8d9af242027e53d8",
+     "8f3365b4f926afa6",
+     "96f8484e055b6689",
+     "a0f5ab1261127e8f",
+     "af2335727d5f8bd2",
+     "d250ba9eaa25aae4",
+     "d4601686338a7c92",
+     "e65d3c3f295ef3a3",
+     "ecbecb09162be664",
+     "f3c6d2c0a8c376a4",
+     "f89469af732c4e0f",
+     "fb0c7668ed4874de"
+    ],
+    "32": [
+     "d64438f0d0e9dbb6"
+    ],
+    "48": [
+     "266730d4f433c904",
+     "91a195ee928585c2",
+     "dfd9873d4dd69657",
+     "e37a0635661ffd34",
+     "f239a586bad54c95",
+     "f38069261a432fca"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3fe5f6c2adb10951ecd4b0cc1f361cdb411be6edd8773697d81faf1329a3e8b7",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-harvest-crate-cluster-v3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1c203324714a1593",
+     "32e53748e5d4ec1b",
+     "5241bd69f62583b4",
+     "73d1811a62b85512"
+    ],
+    "24": [
+     "0184abb2629d4f21",
+     "01ab0ebd43a12cf9",
+     "11a95ddc31afea9f",
+     "1a657925e13fece9",
+     "3a73de5676cab4b3",
+     "3aa1854df411ba2f",
+     "42acbb5d038bf59a",
+     "546aebed23a22825",
+     "58020a8f58d08fd3",
+     "5dff16a0f3c11713",
+     "6103c10c3de208d7",
+     "617b8d920061570c",
+     "7a7d2a6e603a1948",
+     "a8b3208f4bfca69f",
+     "ae992a6e90697460",
+     "b50c16cf34a222a0",
+     "bdac82e5f78d4bc3",
+     "cb0681aa09c55112",
+     "cd12a9cffbea6bef",
+     "ded19713f7802c0f",
+     "e312b9afd86d6d86",
+     "f6f2914a07ca7eef",
+     "f726d7fc04eb3aa3"
+    ],
+    "32": [
+     "10c43f84ff186811"
+    ],
+    "48": [
+     "0a2e58b56ae8cb8a",
+     "3470234e6da12c41",
+     "5620467ac85820a0",
+     "988a229360f12b6b",
+     "bb0236738811ea83",
+     "de12b12e199df111"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cbb07381455b2eae4e02162e7216d109b0b2e1d8074c7a706b6c65e82e9f37ee",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "299e55748acf894c",
+     "3a1a0f72ba41d6a0",
+     "61aca1967ae3e5de",
+     "a0b70693275d1db9",
+     "b960efaee52fca13",
+     "cb7f98090da7f440"
+    ],
+    "24": [
+     "20f92f00b7bf8c2b",
+     "219c6b3a1b9ca722",
+     "ad16e1c1c504b971",
+     "c9eb2574c24001ac",
+     "e887c96a727a3a59",
+     "f3ad34558b62b697",
+     "f53dbe097ded1115",
+     "f5872ebc49836b85"
+    ],
+    "32": [
+     "22bd2c49e4908dd5",
+     "309b176b09e764dd",
+     "51b17a2ff395e62f",
+     "56ad19e34d0cba86",
+     "84d819385a2183b1",
+     "dd9e14f8f708ed1e"
+    ],
+    "48": [
+     "af582ce20c5b5d64",
+     "d90ca5863c0dd104"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d9aaa9c3f9c1b5412d54162aeba6eb608e5e168353f80905cb23402f9d6f2e01",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0ef6a82b625d6432",
+     "8b7c1258d79a418f",
+     "9c37564b55cc77ea",
+     "ab254e21f8dcdb54",
+     "ceeac2c46b47d796",
+     "e14d65423b73c891"
+    ],
+    "24": [
+     "08a5a41514b4931c",
+     "14fff4f652284987",
+     "436b6059380520f1",
+     "6243232c339cad66",
+     "73fc571be3e149d7",
+     "79782defd10191f9",
+     "ade1e954f959c6f4",
+     "f2488e3bc1f2751b"
+    ],
+    "32": [
+     "11e9cb47cf54b628",
+     "41224e7b53f03265",
+     "560fc5f7048ad926",
+     "6959827709599291",
+     "a2ad4e5c5a64e36e",
+     "b59d3c43129400e4"
+    ],
+    "48": [
+     "058ad3ce8fde5451",
+     "bda0a417f4432cbb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "eac0da479488f171f5291154153517331120bfc09291d933756f636c3f3f7f50",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-copper-jam-campfire#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "724b527e2beb56bf",
+     "7738dce2d50bc5c0",
+     "ba23b7731be2d43c",
+     "fe3efeceb424f1c4"
+    ],
+    "24": [
+     "0a281411e22590da",
+     "16afe0d2d51bac62",
+     "3856d467430ea0b9",
+     "3f9b1627caf4bc2e",
+     "4c4646fd529aa0b8",
+     "69bbd485373c1f3c",
+     "6dd0915dce299d62",
+     "7134aa99e6dedbe3",
+     "74fc3a57c5a7c994",
+     "7b2f7698b1989494",
+     "7fe4d0ccdd9e1276",
+     "8a27b1503378d3f2",
+     "9c3b2a8814627323",
+     "9e41ac58c3152242",
+     "a9909d217a39832b",
+     "b59025dc7217d6d0",
+     "ba76135246380eec",
+     "c3106cef3004300b",
+     "d34b0b2804472190",
+     "dbfb4fc67905fec2",
+     "ea6d70a8324b3811",
+     "f47bdbc054a3ae31"
+    ],
+    "32": [
+     "fa005a529a868b8c"
+    ],
+    "48": [
+     "1e84e417c52ffe4e",
+     "464d733c678644e5",
+     "4a5dc7115ad89387",
+     "5ceb19b080b850bb",
+     "9027335d2dc4646b",
+     "e59a7673dd42f715"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9f0b861dbdbf8d02b9e887fb634fccd7a834981768e0f47d04c46c06536a6dfa",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-copper-jam-campfire#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "276afc08d569bc02",
+     "54eec2eff20c8953",
+     "ba23b7731be2d43c",
+     "fe3efeceb424f1c4"
+    ],
+    "24": [
+     "0a281411e22590da",
+     "16afe0d2d51bac62",
+     "23f87ecc005b9c60",
+     "3856d467430ea0b9",
+     "3f9b1627caf4bc2e",
+     "5e9e0ffc80050f0e",
+     "69bbd485373c1f3c",
+     "7134aa99e6dedbe3",
+     "71e70c8429773e92",
+     "77b4f0c62b81578b",
+     "7fe4d0ccdd9e1276",
+     "9c3b2a8814627323",
+     "9e41ac58c3152242",
+     "a9909d217a39832b",
+     "b59025dc7217d6d0",
+     "c3106cef3004300b",
+     "cdadfee1bb875718",
+     "d34b0b2804472190",
+     "dbfb4fc67905fec2",
+     "e6cb85b1254ef3b8",
+     "ea6d70a8324b3811",
+     "f47bdbc054a3ae31"
+    ],
+    "32": [
+     "73765d0d27aa1c9b"
+    ],
+    "48": [
+     "7d539cbf2376eb3d",
+     "9ea31207334247ac",
+     "b1bd0d6096d941ff",
+     "c07fb28ff92222f9",
+     "c58a90925a37dba0",
+     "f8425d8f65b84430"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "af4b4095c5c1b138c59b7b9871c75da81c64f7d933280490dea18b8e9a4dfcf1",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-copper-jam-campfire#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "276afc08d569bc02",
+     "ba23b7731be2d43c",
+     "f89898f9530421da",
+     "fe3efeceb424f1c4"
+    ],
+    "24": [
+     "0a281411e22590da",
+     "15e6b64bccb2644d",
+     "16afe0d2d51bac62",
+     "1c870c063092a0a5",
+     "3856d467430ea0b9",
+     "39c43c0a82d91736",
+     "3f9b1627caf4bc2e",
+     "69bbd485373c1f3c",
+     "7134aa99e6dedbe3",
+     "7fe4d0ccdd9e1276",
+     "8513701eec411fe7",
+     "94e213a4951c4943",
+     "9c3b2a8814627323",
+     "9e41ac58c3152242",
+     "a9909d217a39832b",
+     "b59025dc7217d6d0",
+     "c3106cef3004300b",
+     "d34b0b2804472190",
+     "dbfb4fc67905fec2",
+     "ea6d70a8324b3811",
+     "f47bdbc054a3ae31",
+     "f6283f621142c291"
+    ],
+    "32": [
+     "d20959cb58fbda50"
+    ],
+    "48": [
+     "1bfabb2fec857d97",
+     "42ad57abc539108f",
+     "7d624a5b9558a83b",
+     "ab8d57fbe22c6cdf",
+     "ae33eec48dc0e4c5",
+     "f409c06d421a9f81"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bb978f3ba10ef7e94b68c5545644904b3ee1005d1b9244fd1f617b3f43aa7f94",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2f43ad0c58d3d909",
+     "83f9eb44dde8a617",
+     "8b36209446574c24",
+     "92e6dba45b67a8a2"
+    ],
+    "24": [
+     "13e8463b1dd50445",
+     "19b430c8262a3f73",
+     "219c9eefc1dfdf9b",
+     "240fca3ccb875f12",
+     "38c59bfcdca722cc",
+     "3ee51923bb6bb8c7",
+     "46b0985be1a29b5d",
+     "5967fc0a164c1ce7",
+     "68ec2f8afeaec319",
+     "6f2deb73ce83b705",
+     "736fef17be3dc48d",
+     "77d1b05782a47e67",
+     "83c7e67a10cdec7a",
+     "8f2141618465248e",
+     "9903f376c4f4a649",
+     "a2cbe835b0dbc94c",
+     "ab4ec4312919b4ca",
+     "ae1372cd36fad691",
+     "cdb186639b225ea0",
+     "df17e691efe162bc",
+     "e96d31e57cacc49a",
+     "ec7e1d63c032f311",
+     "f8bdd729663b8ef8",
+     "f8ee7322698dcfb2"
+    ],
+    "32": [
+     "e854633a57c51f15"
+    ],
+    "48": [
+     "1fbc0917f01ed9c2",
+     "4181044ef38c8193",
+     "8d1dcab8f04269e7",
+     "b77d2253c2c35084",
+     "c8389841b586da70",
+     "cda98467b2e14e84"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7588dc3be2d7fd449965957dc75615b95632172365b511d1c8c8714b97269f19",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "475265e8a8bc464a",
+     "517f33b29bf2b346",
+     "a1a32a58a28a0758",
+     "c37443a673581c03"
+    ],
+    "24": [
+     "085493979c018bfd",
+     "0c40ce5440527148",
+     "156d4db88045fb1c",
+     "390eca4776d2b4b2",
+     "46b0985be1a29b5d",
+     "5037e1dcd88176f3",
+     "55398bb0178bb97c",
+     "66c72537c9df869c",
+     "68ec2f8afeaec319",
+     "6f2deb73ce83b705",
+     "763b023ec1cd68b8",
+     "83c7e67a10cdec7a",
+     "897aaaac93199bf1",
+     "9260466baa7e5fee",
+     "93f15148fe7bd788",
+     "942792e1e40a7d24",
+     "a359d0a8c8c68b0c",
+     "a8587b0f78574b5e",
+     "ad646c6946e74713",
+     "bced1b622ea325c5",
+     "d4b19df220c30b61",
+     "df17e691efe162bc",
+     "e87850348b527296",
+     "f8ee7322698dcfb2"
+    ],
+    "32": [
+     "1a1564aa57dd06ad"
+    ],
+    "48": [
+     "475963b3f5e2d7fe",
+     "5344c29f87a0ec30",
+     "b290d01b78214483",
+     "dcef071a64f50de1",
+     "f8cb3681f3fe359c",
+     "f9d98427b077bdec"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c9273afdc8273a0c7a61205e199b161a2bce8ef6d7f636d33d411f5e527c9451",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "192c0d97df822dbb",
+     "19566ef0add35b90",
+     "567fd73b1cc28f12",
+     "7e123b20e9f5b589"
+    ],
+    "24": [
+     "00bc404aa82ab2ec",
+     "13e8463b1dd50445",
+     "17df8d5b8c71c40a",
+     "1aa45dd1c5c4ec43",
+     "25c8e40f00ea650b",
+     "32a38df757563a95",
+     "46b0985be1a29b5d",
+     "4a72df42afe16fef",
+     "68ec2f8afeaec319",
+     "6f2deb73ce83b705",
+     "82c315c54f7ef5db",
+     "83c7e67a10cdec7a",
+     "95400a619e6f898a",
+     "b6cf881702e998de",
+     "cbbcf85dce6ea681",
+     "ddb8e43d7a28eb21",
+     "df17e691efe162bc",
+     "e156f81c7d9f0dff",
+     "e7b0a2129db078ce",
+     "e7c4938318c6dc09",
+     "ec6653eb80b4a150",
+     "f26c08c5b50e1977",
+     "f8bdd729663b8ef8",
+     "f8ee7322698dcfb2"
+    ],
+    "32": [
+     "b4f0812387da5796"
+    ],
+    "48": [
+     "0211ec6740539f1b",
+     "11f5041ea247cfcb",
+     "18aea907ed5d7551",
+     "6cc884ee8f70027e",
+     "be66e0a66dadebf8",
+     "e39cc4487d15ead3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4ce52dd6dd6d1ebb36551ead8c271d380a84ef6cdaaafd543331dc37361e8d44",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v2#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "23b2824f14346d7d",
+     "a00c34456612cb6c",
+     "bb0ae750d67ac633",
+     "c85021a1ecea0c43"
+    ],
+    "24": [
+     "0d9896708f0dca49",
+     "3d2469f87802e338",
+     "4ec9b65bdc2869b4",
+     "563a95411ccae027",
+     "59eb9c72d563a4d3",
+     "5ab8d9908fd6afca",
+     "5b5d0800dc0ed93f",
+     "5b6d1f14c968e7b8",
+     "5e3b427a969f8bd1",
+     "5f992133469fe03d",
+     "71604ffc3f26d906",
+     "739f6987e727e88f",
+     "9cefd79a4689e74c",
+     "a07634a37d8c9c51",
+     "af474ed8890746b7",
+     "b34b35ace132255a",
+     "bb004f81910eafe2",
+     "bb027bcc2f9bd5b8",
+     "bc22d033c3306fb0",
+     "c2896c1a85fa61ae",
+     "c980d26a56748bf1",
+     "d90d48e4e6b2dc2f",
+     "f8bdd729663b8ef8",
+     "fe13128c82cbc172"
+    ],
+    "32": [
+     "6451988ed05c01f5"
+    ],
+    "48": [
+     "3dbb755fa6dc9087",
+     "4c5e0e09dbceaa0f",
+     "6e9f59f9c9b65769",
+     "7a34c3692bfc5105",
+     "7b34bb1ed46ecd89",
+     "b0014fc72bc16230"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "17c7c973f82124196e314611cb9a6688f9f23c364dd5dc1b42c6d0e5d174004f",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v2#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5eb1bbed16ec66ca",
+     "8099594bbd8d772f",
+     "a00c34456612cb6c",
+     "bb0ae750d67ac633"
+    ],
+    "24": [
+     "06bd675efbcafa3b",
+     "0d9896708f0dca49",
+     "22b131649a5cf08a",
+     "2659ba9c1e191d3c",
+     "2d8dc679746dea83",
+     "332b9a6a717ecf0d",
+     "3b6100b777a9ad6c",
+     "3d2469f87802e338",
+     "4ec9b65bdc2869b4",
+     "6845e1e9ca3157cc",
+     "ace1924773e40df1",
+     "adc59483ed2715f5",
+     "b34b35ace132255a",
+     "b55d713347b15293",
+     "bfdff805b6d0d662",
+     "c2896c1a85fa61ae",
+     "c5146912ec623e85",
+     "c5a535dcf5b5dbc6",
+     "c980d26a56748bf1",
+     "cebdf519637700d5",
+     "ec7a35f0b4517d61",
+     "effcee19c25b8514",
+     "fd7f361a850a421c",
+     "fe13128c82cbc172"
+    ],
+    "32": [
+     "463b4dbc63d8af8f"
+    ],
+    "48": [
+     "3d9bc3b2be8adb0b",
+     "7b5e3fa7e39c1e16",
+     "8fb704aa85390b79",
+     "abcaa5830accb698",
+     "ad52739bc003d2c0",
+     "e8b780d77d0775b7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "960502843aa27655ad92099b98312050a0b0ba717e930976298a1b0465bd25a6",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v2#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "a00c34456612cb6c",
+     "bb0ae750d67ac633",
+     "c0e13619d5704872",
+     "c5543677cf53b4a1"
+    ],
+    "24": [
+     "09c92a5699b1485f",
+     "0d9896708f0dca49",
+     "2d8dc679746dea83",
+     "37fbe712923c1bb3",
+     "3d2469f87802e338",
+     "43a74230fa8642e1",
+     "44216b05bb6276fb",
+     "467926a9769428f8",
+     "4ec9b65bdc2869b4",
+     "69340431ee62150c",
+     "7294dc5e4e40479f",
+     "7c82a6024ce34de0",
+     "8a0d16b450a10ac6",
+     "9daf5eaa6786ab03",
+     "9f895be1d111a47a",
+     "b34b35ace132255a",
+     "bc579461dceabbad",
+     "c2896c1a85fa61ae",
+     "c5a535dcf5b5dbc6",
+     "c980d26a56748bf1",
+     "cc0bef85af5a0d2c",
+     "d0393abac2aede7a",
+     "eb5a5682208deae9",
+     "fe13128c82cbc172"
+    ],
+    "32": [
+     "981fa81d971d48e8"
+    ],
+    "48": [
+     "2bb4de7ea4ceaac7",
+     "98e9fa1aa65edd85",
+     "b1a81051f32007d8",
+     "b90137f036b65ac5",
+     "d9f500be5b4bb184",
+     "e32791f79b74026b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6cbf6b0b94f5995c1c9f98b8a1e17cbdd6fc5718035a3b4e773f892e7636501e",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v3#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "182aa0738649d11c",
+     "2a7a9be5e8b57595",
+     "9355ed3c8de0e60d",
+     "de53aa42e3321378"
+    ],
+    "24": [
+     "0aa3f4716c58c5e0",
+     "13088654ef6ea60c",
+     "2eb94f4de90d7560",
+     "352c5777734b0948",
+     "440a4dff90f490d5",
+     "463a53f3bcbc3c6c",
+     "4733550ae0147d21",
+     "4ec9b65bdc2869b4",
+     "500be5ee100b601d",
+     "5ddbd8f6110ead3a",
+     "6ddb32cc72087a9e",
+     "7c704e3da564b5cf",
+     "859fa312821f580a",
+     "8fbd939037dbc33c",
+     "bb0d37b149b5d4a4",
+     "bf69e8e38388e208",
+     "c4e8bef082397cd8",
+     "c8478741a9a5385a",
+     "cb05b7930ad3b65f",
+     "df1c4abefb32c3d1",
+     "e2ff42263e250bea",
+     "e3398c8bc4d9b6e4",
+     "e609302a1d6ea9d0",
+     "f8bdd729663b8ef8"
+    ],
+    "32": [
+     "2908b5b82347fdea"
+    ],
+    "48": [
+     "18b5ac342d324f19",
+     "3f04f5e4ba61075e",
+     "e5984c3aca6cef2e",
+     "eaf778c02857b3ff",
+     "ec471671b1da7ab2",
+     "fa220a9d7c3eb93e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6f33dce6ef264cd05f81133ef6e55e62833ade84328da067cf19ed2c9020532c",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v3#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "481533270b5ad6c6",
+     "54cc373fb2dcc867",
+     "bf27ccdb2248d297",
+     "cdc7f7d383ce236b"
+    ],
+    "24": [
+     "23c8106d625f4862",
+     "2e5f82e40e7e6fe2",
+     "352c5777734b0948",
+     "500be5ee100b601d",
+     "52546d89311a98aa",
+     "669d921a0900a326",
+     "6ddb32cc72087a9e",
+     "7061608c5ad2e893",
+     "73a926b0a5209782",
+     "8fbd939037dbc33c",
+     "90bcaa9eea919a57",
+     "9b7aa509c0471f71",
+     "ab49e90d7619c198",
+     "bc58b4fda137536d",
+     "bf69e8e38388e208",
+     "c450e1295d5fba6d",
+     "c4d5ff736338f248",
+     "ca21a6c90bce2bf5",
+     "cdfcf0b4b484a87e",
+     "d0c5062fb9c60004",
+     "dd3f2633015c1aee",
+     "df1c4abefb32c3d1",
+     "eeb11af035bc97ad",
+     "f9158837163c5459"
+    ],
+    "32": [
+     "4f3852b9f197ecaf"
+    ],
+    "48": [
+     "22338e950f70e3df",
+     "3deafad855e1584d",
+     "4ed6e70756689a75",
+     "5cc59b4e60023136",
+     "9879d510ff13a959",
+     "e91afa4885b8facc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a95f3947f5b32310683bae6f85ca77ee7af4307095066f18ffc5f1098d68a03c",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-cottage-flowerbox-planter-v3#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "008fc09a12442057",
+     "9355ed3c8de0e60d",
+     "de53aa42e3321378",
+     "fbd60d3aa5252fd5"
+    ],
+    "24": [
+     "1e30a7f523e6463a",
+     "20ac77c2b6b051cc",
+     "2d306a19388e93c0",
+     "352c5777734b0948",
+     "500be5ee100b601d",
+     "54d469475ef863c0",
+     "600e4495b8f2e67e",
+     "628b82153a426a08",
+     "681beaac081bf2ba",
+     "6b8bb2c69a24e426",
+     "6ddb32cc72087a9e",
+     "8fbd939037dbc33c",
+     "9487b3dbf1c1f859",
+     "bdd3d9ff6da5024c",
+     "bedc882fec10264e",
+     "bf69e8e38388e208",
+     "c0eb7cf5aa175f47",
+     "c450e1295d5fba6d",
+     "ca21a6c90bce2bf5",
+     "db39c790889705a2",
+     "df1c4abefb32c3d1",
+     "e18446f9e0c01645",
+     "fde43d91c8f475b0",
+     "ffccaa2d9f8e5d05"
+    ],
+    "32": [
+     "57feb8e35398900d"
+    ],
+    "48": [
+     "06e653191b7c3703",
+     "2ac9dc0c38b33469",
+     "40f7562a06a84979",
+     "b0094cf3db92d62d",
+     "e7de07a9dbccce3a",
+     "ee9bffa49568a20a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0900017671a2f1e507ac2939f2dc156e5a2d6c5cf8603e025dec6d9a4ce685d8",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2ad3da66e5028c8f",
+     "5021d1fd6c4b259a",
+     "b3392459f9fc69cf",
+     "b86f1fdd050c0246",
+     "de134bcca51525d6",
+     "eaa690f32a78e10d"
+    ],
+    "24": [
+     "1d1fb3c94efefa20",
+     "3f86c0aa597283f3",
+     "5a91bc0f06ffca44",
+     "89b425351789de32",
+     "b6dc06ed13eb2cf9",
+     "c1ce5830c7ab7ddf",
+     "f4bd34425815790c",
+     "fbd59ad50cbdedc5"
+    ],
+    "32": [
+     "3f8694fb519111ca",
+     "5d0618eef5a2b89c",
+     "86e7e2897fcf67fd",
+     "eac20d490b9403ab",
+     "f38169251b4ea964",
+     "f98f87ff98a33e53"
+    ],
+    "48": [
+     "d254bd0420d83ce0",
+     "dc1a93d85e18ceea"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a7232455d361f0c1210ed787679556b48a500b0bcaa37d88ae6150139db08e67",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "57eb50d98d24a083",
+     "5c310cce27ac0bf3",
+     "7550c40ce0911204",
+     "83cda08f74625370",
+     "dc4fc84d8fadc5a3",
+     "de134bcca51525d6"
+    ],
+    "24": [
+     "1d1fb3c94efefa20",
+     "5a91bc0f06ffca44",
+     "7f892ac3c18f46ef",
+     "89b425351789de32",
+     "9dfd4bd91c33bcc9",
+     "ac6e69b6a8a54638",
+     "fa3ad69815ecfb2b",
+     "fbd59ad50cbdedc5"
+    ],
+    "32": [
+     "0816b832de8fcfa9",
+     "20225e928bfaa569",
+     "87eae73788a29c71",
+     "ab374c539777dcf4",
+     "b15995259729f507",
+     "bc34ed4e1e3efe64"
+    ],
+    "48": [
+     "7d9957af8b18cfb0",
+     "bc3515cf86b4ae1f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "85d27040e7b0c218adf75913883f406e6fd1aae018b6917564b2196a86e6797a",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "303cf79f636e936c",
+     "770eb079ac81e392",
+     "7fa6c80e07b66739",
+     "9ecddc0312809ed9",
+     "ae1f378e733b4124",
+     "b7c7be641a728f22"
+    ],
+    "24": [
+     "1d1fb3c94efefa20",
+     "3827ae8d2c99c8f3",
+     "40b1f98a131335ae",
+     "5a91bc0f06ffca44",
+     "842a703223a0920b",
+     "89b425351789de32",
+     "d091ef33fdc0a902",
+     "fbd59ad50cbdedc5"
+    ],
+    "32": [
+     "07cffb9d2e0af461",
+     "515c959fd8905eb9",
+     "9fb61230e4da8c98",
+     "a35bb6f3aa0aed45",
+     "e8a0e2e4d2b07fc7",
+     "fc31bb5b7f8dd76e"
+    ],
+    "48": [
+     "4d247ab50b8f238e",
+     "9dea9137ade72524"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0be3ff0de670118aede3cbdf67182ed887195681819ea78ab55c5f6e982896b0",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v2#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "301c7d671f46b82a",
+     "3f46aea5b76881c2",
+     "43351d6b6c605bb9",
+     "5998c4fe91576a91",
+     "ab1bbd27b8309760",
+     "de954b03ec9e140c"
+    ],
+    "24": [
+     "3ddb197a9a9ed8a5",
+     "54c70a4c4f969b0c",
+     "77964cd58485b281",
+     "9fa5e8008ada0256",
+     "a90540f71a586f5d",
+     "ad0e3f46bf93b3b9",
+     "c259919f45d84cb6",
+     "c3887d8f788e6099"
+    ],
+    "32": [
+     "005bf40c12492132",
+     "39fa38870c66cbd8",
+     "45716d84758e10f7",
+     "875d38e57e27b541",
+     "95f2e80a7d0b57c6",
+     "c1a6d7005d688a1a"
+    ],
+    "48": [
+     "22d940c5f90450b6",
+     "5bd90e8f174b0f3d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4143d308ca658f9e512984aac48c01378eec6efde70aee91270f2d52e4c030c9",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v2#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f9919f9e2ca97cb",
+     "644cd2ffcf4c775f",
+     "665f6a7f44c52c87",
+     "cae320ff927409be",
+     "dae80130edfb5956",
+     "eb635049f680bd74"
+    ],
+    "24": [
+     "3ddb197a9a9ed8a5",
+     "4b309fd4bb6e1db0",
+     "4bd07ef24c2156b6",
+     "54c70a4c4f969b0c",
+     "75cc67c1063dd0e6",
+     "a6c155b493b3e034",
+     "a90540f71a586f5d",
+     "ad0e3f46bf93b3b9"
+    ],
+    "32": [
+     "1a6daa38093b307f",
+     "3622f52794e6fffa",
+     "82c4d8b339233b23",
+     "9c4bba80ee37f34d",
+     "a38e19deeee90203",
+     "eef68ffebc32d222"
+    ],
+    "48": [
+     "3793fd7ba8ba089d",
+     "98cb7825c696a9e5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "97a327ad63541abbfaf8f1f54f6d2917797dfc9803f2bf0edd90ccc5b0377424",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v2#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03878f7fbdf9a522",
+     "261dcd8a60275d6e",
+     "2e9178637c67a79f",
+     "4eaad41f83ca94d0",
+     "c86b3778a822fa61",
+     "eb635049f680bd74"
+    ],
+    "24": [
+     "20a8c3c9a340a86b",
+     "3ddb197a9a9ed8a5",
+     "4f06bd0ebd4197bd",
+     "54c70a4c4f969b0c",
+     "940f5d51096853e9",
+     "990a097f961e94b8",
+     "a90540f71a586f5d",
+     "ad0e3f46bf93b3b9"
+    ],
+    "32": [
+     "1513dd9db408af7c",
+     "39c07cd6c4c557d7",
+     "727d5cd9055d6ead",
+     "7442a6a0ffb14f56",
+     "dbac3e87ed6f9561",
+     "e1ab3db41e122884"
+    ],
+    "48": [
+     "6f6614e5b4c813e8",
+     "b1f80201064785ba"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f19d020b39e3aa5dceacd630d8722cbd01279531e6c9f2caa558d3514194b958",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v3#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "57dfde1e8d1abc1d",
+     "66ac9e3f925d3165",
+     "935af9c2d5e8762b",
+     "c71b52a6492069f7",
+     "eae2d9b261f42db1",
+     "fa87e5418156575f"
+    ],
+    "24": [
+     "52c7914533d5a8e8",
+     "6883e3a358195778",
+     "7693d44427563fa3",
+     "7aab75376c767111",
+     "a4dbd9e7d065ba88",
+     "ad03ce284465ca13",
+     "bf60b4ac55c18fe8",
+     "d2ec95cf532e3dc0"
+    ],
+    "32": [
+     "23558c88bbeeff55",
+     "3f39d75aaebf480b",
+     "561c209d39b17485",
+     "62c37556e319c71a",
+     "7e9bec0e2e79c25a",
+     "c8d28047d43c10f8"
+    ],
+    "48": [
+     "55d132d979eb2248",
+     "d91379e5649dce93"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "31a7a162d895ae515a0ff389dfe73ba72154aa97d1b2d2a8a3d6c44e2875732c",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v3#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5db29f79ab9a930e",
+     "7bffaa033dcfb9d4",
+     "992a111119d53859",
+     "cbfb42a0f7b86c79",
+     "e98d03b96039dd7b",
+     "f320120c0eed60a3"
+    ],
+    "24": [
+     "0190edf0f98d6c32",
+     "18b2567af69a4201",
+     "1b92335f14bf36b0",
+     "22bdf72719d38cff",
+     "52c7914533d5a8e8",
+     "6883e3a358195778",
+     "a4dbd9e7d065ba88",
+     "ad03ce284465ca13"
+    ],
+    "32": [
+     "061587ea0986cdaa",
+     "477007bc3f885e0e",
+     "5d223a53379c08e9",
+     "6471087bf917b86b",
+     "800dfcdad010554f",
+     "f5b12edc8a7bbb23"
+    ],
+    "48": [
+     "a5297d8a4f3da0ac",
+     "b3d60157ca3e6af7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bcfa82746291793ccb06f0f5ce9c4e544c5aef1b8335b39b476486b7fd0841e6",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-country-clothesline-v3#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "167d86cca521a4e0",
+     "5594ee1d54ee45e9",
+     "93a30ab0fb61e712",
+     "d100cb07a5a68f1b",
+     "e9ddff6663c40b90",
+     "f31edd75b537e200"
+    ],
+    "24": [
+     "0f3f40d4d7884185",
+     "3a38529578632ade",
+     "4ee97159b8372443",
+     "52c7914533d5a8e8",
+     "62a981e89a003f21",
+     "6883e3a358195778",
+     "a4dbd9e7d065ba88",
+     "ad03ce284465ca13"
+    ],
+    "32": [
+     "20e09c60d7ede27e",
+     "2ad2d14632a66338",
+     "52f3616527e6b98a",
+     "8ee4fb4b07cd2c9c",
+     "918188135d10a3df",
+     "ab8465e71be58b73"
+    ],
+    "48": [
+     "5d06ca43c63032d8",
+     "f5007cba140fe6b2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6ab0783e3ecc9bcd137fb7eaac116575b93214e88663fddbfd2e946e4053a26d",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-decal-muddy-rain-puddle#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "114aa743aed89382",
+     "11be6445fe1bc5e4",
+     "814439b9a8670bfa",
+     "f9e37e7442b3fa6e"
+    ],
+    "24": [
+     "02228e59622cadec",
+     "162b4fdeddf732e2",
+     "1b19e46b9ff16bd3",
+     "1e0ffba90db058ed",
+     "2d2c48328ae3b0a3",
+     "333b336bec5be4e9",
+     "3b5d545b78b9398e",
+     "481ccece0521632c",
+     "4888d2a009b47787",
+     "5be0ebb4ead505e7",
+     "5f50862cbc339bbf",
+     "60f490cc89076979",
+     "81dc59b769f788d5",
+     "8f4418554c842ac3",
+     "a396f375784f119a",
+     "a539427b1e4f9121",
+     "b1610c12ac8ef73c",
+     "c307bbe3484b4ff8",
+     "e214aabab21a7037",
+     "e81db6a28c064be2",
+     "e950fcbe28b892a3",
+     "f473ba866e5a407a",
+     "faf4a887f7a6415e",
+     "ff80c3f2f46fc90e"
+    ],
+    "32": [
+     "977ac537e8b64221"
+    ],
+    "48": [
+     "0183b628f4ca137b",
+     "2e24f461f1e512c8",
+     "35aa22fd9972c39c",
+     "710715a2e6148454",
+     "a08fdc4d8ade33b5",
+     "eec2324f38682cb2"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5fb166042d163ff17c70c0557f3b3815574514703321a94b502df50ce5312885",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-decal-muddy-rain-puddle#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09641b40bfc45f8a",
+     "7037243dd0b8c07d",
+     "b4a6ffa5f5ddd039",
+     "f250bb31863299d1"
+    ],
+    "24": [
+     "02228e59622cadec",
+     "162b4fdeddf732e2",
+     "16aee75158263dd0",
+     "1b8e11d3e0c06309",
+     "1f95a0dd22002534",
+     "217b7332f0db9301",
+     "4888d2a009b47787",
+     "5f50862cbc339bbf",
+     "60a18b18ebefe245",
+     "60f490cc89076979",
+     "739c6906ada702ff",
+     "81dc59b769f788d5",
+     "8f4418554c842ac3",
+     "b1610c12ac8ef73c",
+     "b4afe951509aea19",
+     "c52625c228f835e2",
+     "e214aabab21a7037",
+     "e950fcbe28b892a3",
+     "ead3ab50a14947a1",
+     "f331fa2fc4ee77c0",
+     "f3b853783d0fef7b",
+     "f473ba866e5a407a",
+     "f7131b4c80dd9e29",
+     "faf4a887f7a6415e"
+    ],
+    "32": [
+     "9a77102f58e21f4e"
+    ],
+    "48": [
+     "2186b9b9b6d63ab6",
+     "224e013fb2722ed6",
+     "410e509f9984aa58",
+     "a56420cb28834a5d",
+     "a747693c66ff5625",
+     "cafe8de2ba2dc439"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c4d1492bfb872dbafc2d586fa4d869b0abb4f1a0834c3578168ea72909660c36",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-decal-muddy-rain-puddle#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "199e72ca5b6435d2",
+     "2673da51e9bf1645",
+     "a9704b0f12cc8852",
+     "f7242edbb98d7d12"
+    ],
+    "24": [
+     "01470abdb0f7f624",
+     "02228e59622cadec",
+     "094df81819ffd141",
+     "0e16f5c68b414ac8",
+     "162b4fdeddf732e2",
+     "3b5d545b78b9398e",
+     "481ccece0521632c",
+     "4888d2a009b47787",
+     "5f50862cbc339bbf",
+     "60f490cc89076979",
+     "62ce3eda0e463c2f",
+     "765b0cc98b8ba345",
+     "7fe19b86bfeb5ff8",
+     "81dc59b769f788d5",
+     "8f4418554c842ac3",
+     "a539427b1e4f9121",
+     "b1610c12ac8ef73c",
+     "d453071010984035",
+     "e214aabab21a7037",
+     "e749d5fc31f675e7",
+     "e81db6a28c064be2",
+     "e950fcbe28b892a3",
+     "f473ba866e5a407a",
+     "faf4a887f7a6415e"
+    ],
+    "32": [
+     "7a04e609ddcda95a"
+    ],
+    "48": [
+     "22808c5055bddf4f",
+     "2812a9d3e85df71a",
+     "d09c493088dbfbe1",
+     "dd9b0136bf6bb92b",
+     "fc56e80c1d4ba297",
+     "ff32c48b7458dc6b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "422139c36e99b7ab7e6fc47210880aee0329d1247e07e2d127a90e235d57010b",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-duckweed-mill-pond#f1",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "00ecd1b023ab0f5e",
+     "1031cc3f42b31d08",
+     "2f02fecf3137eb81",
+     "7f14bfa061e58fa9",
+     "a18b8027ec516bce",
+     "a21af53cd83de816",
+     "c2e256d0b455f32d",
+     "ded1fd92658cea3c"
+    ],
+    "24": [
+     "08912c82f5a2c889",
+     "0bfb72f9f202fb22",
+     "0e98dda0632af701",
+     "128289c0cf6f9281",
+     "1c7232c8a1a6af3f",
+     "1ddc25a15332b034",
+     "24a6218b4d4e86fc",
+     "29b2aa065dc59b79",
+     "3936e596676b670d",
+     "39e9067d0a936f08",
+     "3c8fe0b07988c63e",
+     "542eff747531cc2f",
+     "5f0a478446f7db27",
+     "6afeaf87b4c25442",
+     "6ebb8eb5e6749edf",
+     "6fd4c84b62f8dab9",
+     "7a0e8b2f37660b53",
+     "7daee6c21bd3f311",
+     "7dbf6d31ae3b7dec",
+     "89f04b5062b5c800",
+     "911e2d98ac58f4b2",
+     "9c130cfaae0edae0",
+     "9e925fac2ee3bffd",
+     "9e9e61694110e2b8",
+     "a3e339c0b2fc87b4",
+     "aaccb205780bfb65",
+     "abdf9f24490a2e46",
+     "bb8f9dcad7b9196e",
+     "cae7afb1233f3202",
+     "cb5132b200fb5c79",
+     "cf318897f4259373",
+     "da8b666aeb7e056e",
+     "da8dd82b95b98b2e",
+     "e0930ff4b4d7d587",
+     "ecfd893f8dcb8e4b",
+     "ef76fb1154e692ff"
+    ],
+    "32": [
+     "37693ed86d88a9ba",
+     "78fa8f3e828303ac"
+    ],
+    "48": [
+     "0096385de9aa4845",
+     "15ecd52b0a748530",
+     "173f40189039c516",
+     "46487de781b50e70",
+     "4d8a4197f5a69cad",
+     "54bb68c54a3d3af6",
+     "66d52dc4370d461a",
+     "958dfd9c8743386e",
+     "9fc8eb617c62cbe2",
+     "a2830c06809997e4",
+     "e655a8a6538ce680",
+     "fc0a46ca06bd06a3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1bc5711b9feb6a597ea17dbb7aa93f1b9e86f5c89e92ab0a3ee470a1572a7fd9",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-duckweed-mill-pond#f2",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2a13ffafb885aab0",
+     "43d0de1c7ef4843f",
+     "4cab6b92d7ebcea4",
+     "6085f095adacc8ea",
+     "91dd987156948624",
+     "a2711d6305d0d8c7",
+     "a4e49eb8dd0e996e",
+     "fea19803a3728c59"
+    ],
+    "24": [
+     "062fda099125d8d7",
+     "08912c82f5a2c889",
+     "113c554f1e2a01b6",
+     "173290205376e077",
+     "17543fabd1ac45ad",
+     "1a11c0d0c566b227",
+     "1a4b30c6519b010b",
+     "291ffbfc5bcc6a5b",
+     "2c103655e60df726",
+     "36e149c9f15b65b1",
+     "3936e596676b670d",
+     "398e8189086c9682",
+     "3db37daf2d8e5222",
+     "59f086ac0b281e4a",
+     "5f0a478446f7db27",
+     "5f797c1ed3b1cf32",
+     "67173641a5d17069",
+     "6fd4c84b62f8dab9",
+     "7a0e8b2f37660b53",
+     "85527fdc478b1549",
+     "8fa93f6e7a000850",
+     "9c130cfaae0edae0",
+     "9e925fac2ee3bffd",
+     "a26d65017cd73f7a",
+     "a2f9b75f35eb8ab6",
+     "bb8f9dcad7b9196e",
+     "cb5132b200fb5c79",
+     "d5306b1ae1d6e99d",
+     "dca7d7e39f91d321",
+     "dfc96d2c00803319",
+     "e0930ff4b4d7d587",
+     "eadf115e74e51b99",
+     "ecfd893f8dcb8e4b",
+     "f4f99670cf471e3e",
+     "fbd7ef8b62ca9e09",
+     "fd956aee4f7e76cc"
+    ],
+    "32": [
+     "1b1d4ae6bfe7304f",
+     "e5fc67a493aab02b"
+    ],
+    "48": [
+     "2474677acdda029e",
+     "3ff321c5782dba8d",
+     "4251cf8382ad392c",
+     "59d81d4e632037cf",
+     "5bfbbe05a5e0d4d7",
+     "6971a43f526f225c",
+     "7c306800e5c99b53",
+     "7cbd3b92b5871bb8",
+     "a60e001553a960de",
+     "e02a882ee20e42b6",
+     "f1cd5f0bfe5b6605",
+     "f717b3c0eededb58"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6d2c588a89e4fb84af0ef4c76879e3c360f6aa46bce59071a75ae8d3b9579caa",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-duckweed-mill-pond#f3",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "109580695e1ba5c1",
+     "2337bfd6d057e1af",
+     "261aabe7f6dfeda2",
+     "839e6c7a1a142f34",
+     "876444a799d603fc",
+     "d203580e8b18c514",
+     "e191a838558199e8",
+     "fd36377344912635"
+    ],
+    "24": [
+     "03ef2223a6610861",
+     "08912c82f5a2c889",
+     "0c89e9f68222ad52",
+     "0e27c11a6a10727d",
+     "11a6c0087a6605eb",
+     "143ba34338070b4a",
+     "2a5db19e399f1f72",
+     "31babd45a8c49501",
+     "3936e596676b670d",
+     "3e829b5a0748af4d",
+     "45de549e55a20781",
+     "589d2175bc24ae5b",
+     "5f0a478446f7db27",
+     "6fd4c84b62f8dab9",
+     "73ecee37a513fb67",
+     "7a0e8b2f37660b53",
+     "802f4dc2aeb8bb2e",
+     "839e333bdbfed981",
+     "85ce590595956138",
+     "9c130cfaae0edae0",
+     "9e925fac2ee3bffd",
+     "9eef15db7baf8e4c",
+     "bb8f9dcad7b9196e",
+     "bfd398febbdf0407",
+     "c39610c7178ae506",
+     "c71c2c6b8c9723b5",
+     "cb5132b200fb5c79",
+     "cc100c32582438c4",
+     "d3d4986f0082d39b",
+     "d67e577f3be626d3",
+     "d6e981bab2c6345c",
+     "dd26d94adf64fa5f",
+     "ddb664b1147a874a",
+     "e0930ff4b4d7d587",
+     "e78977979a35884b",
+     "ecfd893f8dcb8e4b"
+    ],
+    "32": [
+     "10e637f6b5f2bad0",
+     "878f614119bf383c"
+    ],
+    "48": [
+     "1fd582f3fcb25267",
+     "3f2bd0fc6bd73823",
+     "649c7436371227d4",
+     "64bbd54fe49f6988",
+     "6b8f1e0b22ef046e",
+     "a056ae64c8eff151",
+     "bb0abba85f2502bc",
+     "bb5b552dbc16b1cf",
+     "c84bb44079fd69f2",
+     "cc999245bd4e3fcd",
+     "e3100b7ff2c22aa5",
+     "f0bcb645e852d523"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "021fd50c94816f3852326fdc6393738fb3570cbd36d8e3ea6ccd5f9170606110",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-golden-apiary-beehive#f1",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "63781a021ef01ccb",
+     "683ace09ee319c30",
+     "c74ea86a1110fcb5",
+     "f408511db140e3e9"
+    ],
+    "24": [
+     "0d9047218a837380",
+     "13dfbc9ba68763b2",
+     "1d3187f9d93ee344",
+     "3206ad32ae971f09",
+     "32545e46ec7879f6",
+     "46778c5f3fb81351",
+     "4ef8cf3baad8024c",
+     "5244e0f0610ff463",
+     "53de4e3555a0c048",
+     "55c9d6952fcd9547",
+     "658100a8807baabf",
+     "6722edd15bd321f0",
+     "6723ad6c62a18080",
+     "6cb3f2b8ed6f7542",
+     "746f1c29d8d7e214",
+     "7df1dc08e68c1a83",
+     "8f364ac083a2ce23",
+     "9ae231a9c2887e6a",
+     "a2b14b4ac5718812",
+     "a6bb840df7f8ab70",
+     "af2ca48a7edd77ec",
+     "bbbdcfdef4776464",
+     "d9133f0d00bee0cf",
+     "eb718b8b7886420d"
+    ],
+    "32": [
+     "5e8c2df7a62b1e86"
+    ],
+    "48": [
+     "17dbd46924229693",
+     "4a5f6b0ed5dc4de4",
+     "4ff46a89a1bdf083",
+     "90bfcec770440542",
+     "9258a0e662f42f68",
+     "acfee401661c3acf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8b9f83a302502dfa3aaf3b11c990628f6909bb4b4b143a2b385da8c53ac255b7",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-golden-apiary-beehive#f2",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "63781a021ef01ccb",
+     "683ace09ee319c30",
+     "c74ea86a1110fcb5",
+     "dbccd00e4c858fac"
+    ],
+    "24": [
+     "0d9047218a837380",
+     "13dfbc9ba68763b2",
+     "162470197af7d963",
+     "1d3187f9d93ee344",
+     "3206ad32ae971f09",
+     "32545e46ec7879f6",
+     "46778c5f3fb81351",
+     "4ef8cf3baad8024c",
+     "5244e0f0610ff463",
+     "53de4e3555a0c048",
+     "55c9d6952fcd9547",
+     "60a7752c3fa36fc1",
+     "658100a8807baabf",
+     "72582cf52a83644b",
+     "746f1c29d8d7e214",
+     "7df1dc08e68c1a83",
+     "8cc5ace611c27c30",
+     "9ae231a9c2887e6a",
+     "a6bb840df7f8ab70",
+     "af2ca48a7edd77ec",
+     "d9133f0d00bee0cf",
+     "e01391784f27703a",
+     "eb718b8b7886420d",
+     "f32f4f22ea5797ad"
+    ],
+    "32": [
+     "610d11829542f082"
+    ],
+    "48": [
+     "0d390a82989aa7c9",
+     "2029c800b725a747",
+     "301274c7e2497c87",
+     "74c6f7d53a0e383a",
+     "8363e425da27a075",
+     "adf3cfa08e07a460"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "afce8aadba75df3caaa610c2dcea00e60cafd7684b2228e0e0a8d1521531e279",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-golden-apiary-beehive#f3",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0cf26897ebb188f2",
+     "63781a021ef01ccb",
+     "683ace09ee319c30",
+     "c74ea86a1110fcb5"
+    ],
+    "24": [
+     "0d9047218a837380",
+     "13dfbc9ba68763b2",
+     "1d3187f9d93ee344",
+     "23f5f10795bc9711",
+     "3206ad32ae971f09",
+     "32545e46ec7879f6",
+     "46778c5f3fb81351",
+     "4c5cb2194bc877dd",
+     "4ef8cf3baad8024c",
+     "5244e0f0610ff463",
+     "53de4e3555a0c048",
+     "55c9d6952fcd9547",
+     "658100a8807baabf",
+     "746f1c29d8d7e214",
+     "7df1dc08e68c1a83",
+     "9ae231a9c2887e6a",
+     "9f06c33e67ae5c20",
+     "a6bb840df7f8ab70",
+     "aef7020c563a0102",
+     "af2ca48a7edd77ec",
+     "d9133f0d00bee0cf",
+     "e351a1d7640f3c26",
+     "eb718b8b7886420d",
+     "f2039e8b2e16489d"
+    ],
+    "32": [
+     "ee9a71a6c5fe870f"
+    ],
+    "48": [
+     "1130b3512c08dcfa",
+     "3ce09d173017da92",
+     "495d1b0c997a9f57",
+     "70a5f3ea0d00c745",
+     "86e99e6392af5fee",
+     "cb7d6757fc657e74"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6a19cd20a8a5cdafc8e3aba9d12f378c4b168448ff8c65d7210b3d2ae152c743",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-handpump-water-trough#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "33c5e9fe1db7e085",
+     "518f1f57edf49f5f",
+     "7aba5e19c2ffe875",
+     "91f440be0ee51edb",
+     "bec6f5a2062fc61a",
+     "ca8bf73620fa739a"
+    ],
+    "24": [
+     "02c7e9acc340f907",
+     "2ae1f31087d5b241",
+     "4e95b1b517082996",
+     "722cf3cd83a95a8f",
+     "87ccf922fcaa9ff2",
+     "9293065e2760f348",
+     "a60cb8a303083010"
+    ],
+    "32": [
+     "14a64c2f7922712e",
+     "365ac1ad9e062a3d",
+     "63ebe43d01200bc3",
+     "ab3e98465a06f472",
+     "d5edf9dd355bac32",
+     "d7af03c2f7362c7b"
+    ],
+    "48": [
+     "4439ced4fa82b41a",
+     "f184d9b75c3ef6d4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7f6a4b4211c9c32b4f93a6f9db73ad6d516abeac5badc0518f9d963fc00cb75a",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-handpump-water-trough#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "518f1f57edf49f5f",
+     "65d7f4b8aeae9b6c",
+     "c9d2ef607241451a",
+     "ca8bf73620fa739a",
+     "edd77469586090b2",
+     "f86709fd76d6bd78"
+    ],
+    "24": [
+     "4e95b1b517082996",
+     "5c20236e72ec2ef3",
+     "87ccf922fcaa9ff2",
+     "95b7c28748d6ff02",
+     "a60cb8a303083010",
+     "b1ba6e22d2528cd0",
+     "dd49fff1b7381bf8"
+    ],
+    "32": [
+     "094fc5062784db17",
+     "63ebe43d01200bc3",
+     "800e8779791718b2",
+     "b6c813ccee18c313",
+     "d2a363b3202df68a",
+     "d8b4ac213f74c066"
+    ],
+    "48": [
+     "2f469b18d937f3ce",
+     "cf46189a9714d081"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "34b275b478c574cb71f402398062e6900b94826b66edbbd9453b9feb0e0330d9",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-handpump-water-trough#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "04ef57a8956f0a44",
+     "16fe36db01f9f748",
+     "518f1f57edf49f5f",
+     "71fd4cf9be3d539e",
+     "a4357354bf685481",
+     "ca8bf73620fa739a"
+    ],
+    "24": [
+     "4760f295251acbb0",
+     "4e95b1b517082996",
+     "8795d977671dd365",
+     "87ccf922fcaa9ff2",
+     "894ad3c2b7bfda3e",
+     "a60cb8a303083010",
+     "cc8eb1b30851e0c5"
+    ],
+    "32": [
+     "2e971563b940b136",
+     "63ebe43d01200bc3",
+     "6fd0ef6945456b9c",
+     "8b76001ad6d1b243",
+     "b2bcaeb887b3e848",
+     "cdf65e68d0d253e1"
+    ],
+    "48": [
+     "e54be2f21b563a1d",
+     "f1f9ade6d3984ebd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5dfac59170463726800f921ebb39a97efcf038b2e6f46f2c5c148a173bd40b0d",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6020ca209e8031f2",
+     "8d0dab2c7a85d893",
+     "97146b0c4b517037",
+     "aa11e196d40c6e97",
+     "bf05607fb7fa29e2",
+     "fc2557eec5a797d4"
+    ],
+    "24": [
+     "120dbf2a54c40628",
+     "72ace980784bb190",
+     "7d13ba123cd88e19",
+     "8dad2a1c62c9b540",
+     "97cc0eeabbd8f252",
+     "a632b0c121173832",
+     "c0f8c77873ac8fab",
+     "c8d9de069a34a949"
+    ],
+    "32": [
+     "239acd0b88a6e50c",
+     "68401e376080d644",
+     "92dfe1e020291507",
+     "af18ee7e98be07e7",
+     "b738e1cf16ab22ab",
+     "cae7e658839aba14"
+    ],
+    "48": [
+     "563a44d8c4df4594",
+     "ef277ccfa847a360"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bd294fcf77bd353e2d490a807e3675e7a650ef64fd5ab8dfb5eb27ebbedc812d",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3758bcdab2ff8080",
+     "3b78fad67c2aef20",
+     "473b4f8a4991dedd",
+     "7c7b8ec07403a05e",
+     "add7dad0834851a7",
+     "cb985b0e56739884"
+    ],
+    "24": [
+     "04c6c140c366e87f",
+     "13731266edaa3336",
+     "72ace980784bb190",
+     "8d460f7470d21d49",
+     "8dad2a1c62c9b540",
+     "9b033bcfa83cc9f8",
+     "f51411e31fcb3f8c",
+     "f7243166bf7b3ab0"
+    ],
+    "32": [
+     "23dd13f5224510c7",
+     "4e25749a6421aa4b",
+     "80b29359c9b72c7f",
+     "ae19773b9b7c4381",
+     "b11dfb5d70c7e062",
+     "da270703f73b802c"
+    ],
+    "48": [
+     "167d1a0ec0bb9058",
+     "6b4724bfb859202c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6b99e6607f127d6030d810d1906e4376675446eb997f8672139020922540017c",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4be30c4085275240",
+     "4f35dd01b6a4ad3e",
+     "87e39236555e2ea6",
+     "893c6cd8b99bc1b5",
+     "9cb7b88d06624dc1",
+     "d13df96fc6fb38bb"
+    ],
+    "24": [
+     "2f098cef00086f14",
+     "30477bf0a1f05d6e",
+     "346287c6ce11e891",
+     "72ace980784bb190",
+     "8dad2a1c62c9b540",
+     "95496664cfa9d56f",
+     "a6983e27c0434665",
+     "f24905d9ce7a4136"
+    ],
+    "32": [
+     "075b52922c4760a8",
+     "48af66aaff29562c",
+     "66a2621f2eab274c",
+     "71d0c81b3d4ab7b7",
+     "e2f907493b856778",
+     "f2dc21571046ca6a"
+    ],
+    "48": [
+     "27181f96cd75a12c",
+     "ca5a40035f7698d1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9e51ddda444937422fa51a500beef39504a66ec69b492c993fd87b9d218b857a",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v2#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "34b8f0f8629d8604",
+     "79ef3b39521bee6c",
+     "82a117703b26c001",
+     "9a26493667ce5764",
+     "a7837b59ed51464c",
+     "afed1e2a7d88c940"
+    ],
+    "24": [
+     "20f92f00b7bf8c2b",
+     "47364575768ce705",
+     "519bfb46937e574c",
+     "b03317b81ed98f55",
+     "ba4a402a55b9dfa0",
+     "c9eb2574c24001ac",
+     "d69005d290a2cad0",
+     "e4c37c7bc2fdb5ab"
+    ],
+    "32": [
+     "10415edc45fe6bce",
+     "64eafc1d533c81b6",
+     "881ea68a8de28433",
+     "9a1dedaae9ea98b3",
+     "de20bf1c4e6ac34e",
+     "e818e8a5bb51331f"
+    ],
+    "48": [
+     "f74fbc06e0f5371e",
+     "fae15772deba4807"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "954d321bb3790d1d17bf55a2e4f55ca2b37e8ab4ba2fabcb3c7454d8a15d7af5",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v2#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5c00c555674e616f",
+     "8ad438c6b1bc7557",
+     "9247426dcfbd797d",
+     "a3ea0362dc4abf82",
+     "c386f4c832bab530",
+     "d79fbb34255a194f"
+    ],
+    "24": [
+     "20f92f00b7bf8c2b",
+     "5c0bbd9f77fff1f7",
+     "859a938a924ea210",
+     "c7172202668bcbb2",
+     "c9eb2574c24001ac",
+     "d272272463cc1e4f",
+     "e1855f2abdc59df1",
+     "e3983c7bd653ca39"
+    ],
+    "32": [
+     "6216afcf54f139cf",
+     "78dbb77b4c77f4b9",
+     "8b48e5da1caaf87f",
+     "a93797857dd60b77",
+     "e60148c184a5968f",
+     "f45cf74f537ca607"
+    ],
+    "48": [
+     "f986bc7fea533125",
+     "feb6dc1b14b1806e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0ba198b221fdab5be7eb515c80a56144b92d555a6f812362b901a952b4f12c6c",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v2#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0fb0fc9e3864fe1b",
+     "1e39b262c264e41d",
+     "299e55748acf894c",
+     "3a1a0f72ba41d6a0",
+     "61aca1967ae3e5de",
+     "95f0eb57445c256f"
+    ],
+    "24": [
+     "0fc138d59295dc33",
+     "20f92f00b7bf8c2b",
+     "55bd25e900710220",
+     "ad16e1c1c504b971",
+     "af51c84435d5d593",
+     "afb8ca220a24db3c",
+     "c9eb2574c24001ac",
+     "e887c96a727a3a59"
+    ],
+    "32": [
+     "3c881a251e8e7651",
+     "4031e6ea156cb051",
+     "4a6fc3f39add8bdc",
+     "cae1ff25ee378ece",
+     "ef42b84de7053114",
+     "f6cd82ac7be399d7"
+    ],
+    "48": [
+     "561f38fa295f0a5e",
+     "e57ca8c563662e72"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fb7b1029e0181472e538fd973923696b949f7e45e830010b520c5aa70a8b5bb9",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v3#f1",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03621057a53abc57",
+     "73e1c9157295b8aa",
+     "8b7c1258d79a418f",
+     "930a7a249eec2c56",
+     "af6d1c1931de7d7a",
+     "e14d65423b73c891"
+    ],
+    "24": [
+     "033308b2b4aa5e8c",
+     "14fff4f652284987",
+     "2e9cfefe7c8ecac0",
+     "438aaab061f97e80",
+     "79782defd10191f9",
+     "8a44c141dfcf9663",
+     "9879b712ec11c06f",
+     "f2488e3bc1f2751b"
+    ],
+    "32": [
+     "15c71f5e17d39ee1",
+     "2160ee37a4da6b77",
+     "3910f42c08cdcfff",
+     "6a641f424b7e43bf",
+     "d6f2c76711784367",
+     "e9e928b750e76f7b"
+    ],
+    "48": [
+     "09219a332f049e66",
+     "d9edfe351b97981e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7bef4ee0af5c94e7a8fc28e08377c4f02f489efa745c7573811c4ca39d3d9c66",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v3#f2",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03f85766c13e3338",
+     "8b7c1258d79a418f",
+     "9c37564b55cc77ea",
+     "ba44f0a7dae6919d",
+     "d14ea68f422eb220",
+     "e14d65423b73c891"
+    ],
+    "24": [
+     "0d397eb6dddb925e",
+     "125295a82e4769e1",
+     "4a95c64bc5b27eb0",
+     "79782defd10191f9",
+     "a912af1171dd52d6",
+     "aa27a18157ad5e67",
+     "d0ece2a4aba56aa3",
+     "f2488e3bc1f2751b"
+    ],
+    "32": [
+     "093a7e512b6bc245",
+     "62fcc8a864de8cca",
+     "8324d35d8dbf059b",
+     "85c9aa2dadcae13e",
+     "c6c6a33b3060d43b",
+     "f85f39448b2cd9a5"
+    ],
+    "48": [
+     "485354b80dc6381f",
+     "6238d4daf69bd20b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0f21935bc08471da86206c4e4cdcddfb08dc235329c5f628d76dcf7551b5f0b6",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-picket-sunflower-fence-v3#f3",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "51f0f2ce0bd48375",
+     "8b7c1258d79a418f",
+     "9c37564b55cc77ea",
+     "ab254e21f8dcdb54",
+     "c59b16551b64619e",
+     "e14d65423b73c891"
+    ],
+    "24": [
+     "04e83a76b92e977b",
+     "08a5a41514b4931c",
+     "436b6059380520f1",
+     "79782defd10191f9",
+     "e32785c7bfb316cf",
+     "e3c8668ba95935ad",
+     "f2488e3bc1f2751b",
+     "f7221a2c64ae647a"
+    ],
+    "32": [
+     "1b58049e661cce75",
+     "4c9249dca29b1617",
+     "76aaae10b412212e",
+     "7ecc5aebff85c79c",
+     "8a0f0af8975d019e",
+     "a2ad4e5c5a64e36e"
+    ],
+    "48": [
+     "5b6adc6273100127",
+     "fe3ef6a0b95a626c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "116b5269a02ce995ee296c7b30a7e54109d707af5d105e3094774edbebbf3b49",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-stone-bread-hearth-oven#f1",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "05b22d8b83027275",
+     "0eb1202ddd79367b",
+     "25e005a3fdb4ca0d",
+     "2978d367af68fce0",
+     "3c728eebb7f0415e",
+     "95a64ae9efd1d794",
+     "a34e700a00da9599",
+     "a376b9ecdd4334dd",
+     "cab67b6bd3dee925"
+    ],
+    "24": [
+     "171fb5d83b9c457d",
+     "718d0f353c4eb6d7",
+     "9eab22d23c759245",
+     "d9e767575747a750"
+    ],
+    "32": [
+     "040856f2a35b7111",
+     "09eebcfef0bd8629",
+     "152ba9fe644d7d3b",
+     "2845498736d7435b",
+     "2a04e7bcacb00c58",
+     "30e833c6fbfb5945",
+     "315e1318dffe01a6",
+     "31f9af87bf1a919a",
+     "33421f17cb1d7380",
+     "343c6aac99ac69e7",
+     "593d2f7d929d04e3",
+     "682c7c7dbd99bc57",
+     "6a62b363bcd09e57",
+     "72db53110c8e4a01",
+     "8597ec4574f2e981",
+     "945268b373e50fb1",
+     "a96d516c3ba4dad3",
+     "aceb5db3ea0f3368",
+     "ad230be3d989de57",
+     "b31c1b04448fa3de",
+     "d1f77bc80775fb9f",
+     "e9229384b33451be",
+     "e9bc6e5629789978",
+     "f55f07966eeb063d"
+    ],
+    "48": [
+     "d73d114e61951213"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0a156dd039b71687e083b92415fcf39114f3310b3827441640570d9f13b8918f",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-timber-wind-pump#f1",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "045b8a8fc86ff1bc",
+     "053fbc0426b6a3d2",
+     "1a46763214646a9f",
+     "25b849bd82ba812c",
+     "4e76b2221a08b176",
+     "a390016fca98624e",
+     "a827a66d9940fe43",
+     "b70ef4d43561c574"
+    ],
+    "24": [
+     "0446df994a8950ce",
+     "058cf7f456a6e413",
+     "0788beeb38cfc78f",
+     "20018675cbcb21a1",
+     "20efdf201a004643",
+     "21620da0de838bb5",
+     "378fab427d29b5a7",
+     "414451232a087923",
+     "42be669f394bf70e",
+     "44f17e46ca0e0303",
+     "457b771ac42bbb44",
+     "45e21a104ff26e3d",
+     "4adac8ecd627bb80",
+     "5437166cfb897770",
+     "546fcfb20b7cb20f",
+     "589b6a196350b54d",
+     "5b0a3dca38f879a8",
+     "5ee4cb7a569bc21e",
+     "7deb97a247a484ef",
+     "84b2ce04f970f4a6",
+     "8b6bcd694f070102",
+     "8b700904b6856e07",
+     "9bca1e3548ec6990",
+     "a39e18c0b4944cc2",
+     "a82744a507d87304",
+     "aea5b016fd4be26b",
+     "b7a2254e3fe7fc2c",
+     "c7d64bb801afbbe2",
+     "ce5bc622d1e260ae",
+     "d41296ec0459a5a8",
+     "da97379640ef79ec",
+     "e9e7a5797756a178",
+     "eda1aa633b737d14",
+     "f35b4a7164a00c02",
+     "ff7ff9c3c0c70162"
+    ],
+    "32": [
+     "07352de63e3f775b",
+     "f7d8e8dfb22e05b0"
+    ],
+    "48": [
+     "1eec05cf683a256f",
+     "2708e892dc70dff2",
+     "3763152e59b72043",
+     "5c6d9be94fc509d7",
+     "66cb3373dbc2c483",
+     "823d585aac792495",
+     "8c027fc920283b71",
+     "9ee74b903aefc749",
+     "a29593aee7619751",
+     "a947969627a66dbb",
+     "afafebfb32a25ac4",
+     "c2a2c44d6e817110"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "03146de386368184e8982eb76a7034a63b761a926abf933ba30713c1c6b99039",
+   "kind": "other",
+   "label": "farm_valley/farm_valley/world_objects/fm06_pastoral_windmill_hearth_town_life/fm-fm06-timber-wind-pump#f2",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "11e5c5c56bf4d26f",
+     "1a46763214646a9f",
+     "4610e4ce7a950a13",
+     "76ab2d2448d21a71",
+     "a390016fca98624e",
+     "a827a66d9940fe43",
+     "b70ef4d43561c574",
+     "f96a8c69eeaf55fb"
+    ],
+    "24": [
+     "0446df994a8950ce",
+     "0788beeb38cfc78f",
+     "2053237cbcfc3cf6",
+     "20849efd98b8d8fc",
+     "20efdf201a004643",
+     "414451232a087923",
+     "457b771ac42bbb44",
+     "5437166cfb897770",
+     "546fcfb20b7cb20f",
+     "5ee4cb7a569bc21e",
+     "6d178ff4268addf6",
+     "7deb97a247a484ef",
+     "8b700904b6856e07",
+     "8c59d655ab466d2d",
+     "9ee61e80eb540f92",
+     "a39e18c0b4944cc2",
+     "a7492112e19a3097",
+     "a82744a507d87304",
+     "aa667410a1a75bc1",
+     "b1816662d69b1c8c",
+     "b45900af305590d8",
+     "b670950662eec86e",
+     "b74a68ce9b12eb65",
+     "b7508f445e904b5c",
+     "b7a2254e3fe7fc2c",
+     "c7d64bb801afbbe2",
+     "cc2fd5c84bfad6b2",
+     "d2ceb0aa11d786f1",
+     "d41296ec0459a5a8",
+     "dc3bf6627d1bb3d9",
+     "e2e454dc9c4c27c1",
+     "e9e7a5797756a178",
+     "ee65beb82b3c7523",
+     "fee546494fff41ab",
+     "ff7ff9c3c0c70162"
+    ],
+    "32": [
+     "07352de63e3f775b",
+     "cb1d8586e3f48941"
+    ],
+    "48": [
+     "0a38fa95d3fc011f",
+     "1cf8efe1cea2f626",
+     "1eec05cf683a256f",
+     "43b3a0848927b417",
+     "4f65cb18c64f4080",
+     "9f78d4d676bdd884",
+     "a29593aee7619751",
+     "a80f6b13ea4d9d93",
+     "c2a2c44d6e817110",
+     "cd16148b68313427",
+     "e9b37cd302953569",
+     "f5ba273fc8ef2f9c"
+    ]
+   }
+  }
+ ]
+}

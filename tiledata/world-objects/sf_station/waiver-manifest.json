@@ -1,0 +1,545 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-sf-station-topoff-sf04-2026-12-11 (90 Carbon Medium 1-pass sf_station sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-pod.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-pod"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-bed.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-bed"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-con.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-con"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-tnk.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-lkr.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-lkr"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-crt.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-crt"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-scn.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-scn"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-pip.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-pip"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-mon.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-mon"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b01/pieces/sf-w04-cry-grd.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-cry-grd"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-cor.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cor"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-cll.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cll"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-con.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-con"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-gen.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-gen"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-cnd.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-bat.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-bat"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-arm.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-arm"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-rad.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-rad"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-sgn.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b02/pieces/sf-w04-rct-hz.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-rct-hz"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-tnk.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-hyd.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-hyd"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-tbl.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-dom.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-dom"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-dna.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-dna"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-cab.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-cab"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-bot.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-bot"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-shw.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-shw"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-mon.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-mon"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b03/pieces/sf-w04-xen-spl.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-xen-spl"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-hol.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-hol"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-chr.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-chr"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-nav.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-nav"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-tac.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-tac"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-com.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-com"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-scr.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-scr"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-pod.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-pod"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-map.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-map"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-drd.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-drd"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b04/pieces/sf-w04-brg-flr.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-brg-flr"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-fgt.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-fgt"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-lif.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-lif"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-fue.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-fue"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-crn.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-crn"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-ctr.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-ctr"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-tol.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-tol"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-bcn.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-mch.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-mch"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-bar.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b05/pieces/sf-w04-hng-pad.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hng-pad"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-rck.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-rck"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-tur.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-tur"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-arm.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-arm"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-cel.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-cel"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-dsk.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-drn.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-drn"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-tgt.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-tgt"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-box.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-box"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-cam.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-cam"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b06/pieces/sf-w04-arm-bar.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-arm-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-bdt.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-bdt"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-rep.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-rep"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-tbl.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-sof.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-sof"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-vnd.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-vnd"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-dsk.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-gym.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-gym"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-plt.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-plt"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-win.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-win"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b07/pieces/sf-w04-hab-rug.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hab-rug"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-drl.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-drl"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-sml.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-sml"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-hop.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-hop"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-cnv.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-cnv"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-rck.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-rck"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-bot.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-bot"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-ing.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-ing"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-lgt.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-tnk.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b08/pieces/sf-w04-min-deb.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-min-deb"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-ant.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-ant"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-ksk.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-ksk"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-rep.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-rep"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-trd.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-trd"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-mon.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-mon"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-bnc.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-bin.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-bin"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-gat.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-gat"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-sgn.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/sf_station/sf04_cryo_reactor_xenolab_fleet/sf04_b09/pieces/sf-w04-hub-flr.png",
+      "kind": "other",
+      "chipset": "sf_station",
+      "label": "sf_station/world_objects/sf04_cryo_reactor_xenolab_fleet/sf-w04-hub-flr"
+    }
+  ]
+}

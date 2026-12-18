@@ -1,0 +1,857 @@
+{
+  "category": "c02_kitchen_utility",
+  "nameKo": "현대 주방·다용도실",
+  "total": 100,
+  "batches": {
+    "c02_b01": {
+      "title": "냉장고·김치냉장고·냉동고 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-fridge-bespoke-4d",
+          "nameKo": "비스포크 4도어 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern Korean 4-door matte pastel-cream & sage Bespoke refrigerator with crisp horizontal top plane and recessed vertical handles"
+        },
+        {
+          "id": "mo2k-c02-fridge-stainless-2d",
+          "nameKo": "스테인리스 양문형 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brushed silver side-by-side fridge with ice/water dispenser alcove, cyan LED temp display, and clean 5px top"
+        },
+        {
+          "id": "mo2k-c02-fridge-retro-mint",
+          "nameKo": "레트로 민트 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rounded-corner 1950s retro mint-teal refrigerator with chrome bar handles and small magnetic notes"
+        },
+        {
+          "id": "mo2k-c02-fridge-single-sm",
+          "nameKo": "원룸 소형 2도어 냉장고",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact matte-white 2-door studio apartment refrigerator with colorful magnets and top microwave space"
+        },
+        {
+          "id": "mo2k-c02-fridge-kimchi-stand",
+          "nameKo": "스탠드형 김치냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek metallic-champagne Korean 3-zone standing kimchi refrigerator with bottom drawers and crisp status bar"
+        },
+        {
+          "id": "mo2k-c02-fridge-kimchi-lid",
+          "nameKo": "뚜껑형 김치냉장고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic Korean top-opening dual-lid kimchi freezer chest with bright 7px top lids and control strip"
+        },
+        {
+          "id": "mo2k-c02-fridge-mini-bar",
+          "nameKo": "미니 큐브 냉장고",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Glossy crimson mini cube fridge with clean 4px top, chrome handle, and small drink can resting on top"
+        },
+        {
+          "id": "mo2k-c02-freezer-chest-home",
+          "nameKo": "가정용 대용량 냉동고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white deep-freeze horizontal chest freezer with hinged 7px top lid and front lock dial"
+        },
+        {
+          "id": "mo2k-c02-fridge-french-wood",
+          "nameKo": "빌트인 우드 냉장고장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Integrated warm-oak paneled built-in kitchen refrigerator with brass handles and upper cabinet transoms"
+        },
+        {
+          "id": "mo2k-c02-water-purifier-std",
+          "nameKo": "스탠드 냉온정수기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern slim silver-and-white tankless hot/cold water purifier with stainless drip tray and red/blue tap LEDs"
+        }
+      ]
+    },
+    "c02_b02": {
+      "title": "싱크대·조리대·아일랜드 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-sink-counter-oak",
+          "nameKo": "원목 상판 주방 싱크대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern kitchen sink counter with deep stainless basin, swan-neck faucet, dish soap bottle, and white shaker cabinets below"
+        },
+        {
+          "id": "mo2k-c02-sink-double-bowl",
+          "nameKo": "대형 더블볼 싱크대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide dark-slate kitchen counter with dual stainless sink bowls, drying rack with plates, and clean under-sink doors"
+        },
+        {
+          "id": "mo2k-c02-island-marble-3x2",
+          "nameKo": "대리석 아일랜드 조리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Luxury kitchen island with thick veined cream-marble 8px top, wooden cutting board, chef knife, herb pot, and navy base"
+        },
+        {
+          "id": "mo2k-c02-island-bar-stools",
+          "nameKo": "아일랜드 바 & 스툴 세트",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long oak-top kitchen breakfast island with 3 matching black-steel bar stools tucked in front and fruit bowl on top"
+        },
+        {
+          "id": "mo2k-c02-prep-counter-wood",
+          "nameKo": "도마·조리 준비 카운터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm butcher-block kitchen prep counter with fresh chopped carrots, ceramic mixing bowl, and lower drawer storage"
+        },
+        {
+          "id": "mo2k-c02-counter-corner-l",
+          "nameKo": "L자형 코너 주방 하부장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modular white-and-walnut L-corner kitchen base cabinet with toaster and ceramic utensil crock on top"
+        },
+        {
+          "id": "mo2k-c02-butcher-block-cart",
+          "nameKo": "이동식 우드 조리 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling thick-oak butcher-block kitchen island cart with towel bar, slatted wine shelf, and metal casters"
+        },
+        {
+          "id": "mo2k-c02-dish-rack-counter",
+          "nameKo": "식기 건조대 카운터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact kitchen counter topped with a 2-tier stainless dish drying rack loaded with clean white plates and mugs"
+        },
+        {
+          "id": "mo2k-c02-kitchen-peninsula",
+          "nameKo": "미니 홈바 주방 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern slate-and-oak kitchen peninsula counter with pendant snack tray, olive oil bottles, and wine glasses"
+        },
+        {
+          "id": "mo2k-c02-sink-utility-laundry",
+          "nameKo": "다용도실 애벌빨래 싱크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Deep utilitarian white ceramic laundry washbasin cabinet with wall-style high faucet and detergent bottles"
+        }
+      ]
+    },
+    "c02_b03": {
+      "title": "가스레인지·인덕션·오븐·후드 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-stove-gas-4b",
+          "nameKo": "4구 가스레인지 오븐",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless steel 4-burner gas range with cast-iron grates, bubbling soup pot on burner, knobs, and windowed oven below"
+        },
+        {
+          "id": "mo2k-c02-stove-induction-3b",
+          "nameKo": "3구 화이트 인덕션 조리대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek flush black-glass 3-zone induction cooktop set in white counter with glowing red heat ring and frying pan"
+        },
+        {
+          "id": "mo2k-c02-oven-built-in-tall",
+          "nameKo": "빌트인 광파오븐 수납장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark-wood kitchen appliance tower housing an eye-level stainless wall oven with glowing warm interior"
+        },
+        {
+          "id": "mo2k-c02-range-hood-chimney",
+          "nameKo": "침니형 스테인리스 후드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted brushed-steel inverted-T chimney range hood with bright under-hood task light strip"
+        },
+        {
+          "id": "mo2k-c02-range-hood-island",
+          "nameKo": "아일랜드 블랙 박스 후드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek matte-black ceiling-hung kitchen island range hood with glowing amber LED strip"
+        },
+        {
+          "id": "mo2k-c02-microwave-cabinet",
+          "nameKo": "전자레인지 전용 수납장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Oak-and-white kitchen appliance cabinet with open middle niche holding a retro cream microwave and top coffee maker"
+        },
+        {
+          "id": "mo2k-c02-airfryer-counter",
+          "nameKo": "대용량 에어프라이어 선반",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact kitchen stand topped with a sleek matte-black digital basket air fryer with glowing LED timer"
+        },
+        {
+          "id": "mo2k-c02-dishwasher-built",
+          "nameKo": "빌트인 식기세척기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Integrated stainless dishwasher under white quartz counter with subtle top control strip and blue cycle LED"
+        },
+        {
+          "id": "mo2k-c02-pizza-oven-home",
+          "nameKo": "가정용 미니 화덕 오븐",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Countertop matte-black domed electric home pizza oven with glowing orange baking mouth and wooden peel"
+        },
+        {
+          "id": "mo2k-c02-gas-burner-portable",
+          "nameKo": "부르스타·전골 조리대",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Compact table portable butane gas stove with bubbling Korean ceramic ttukbaegi pot on top"
+        }
+      ]
+    },
+    "c02_b04": {
+      "title": "소형 주방가전 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-rice-cooker-kr",
+          "nameKo": "압력 전기밥솥 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Kitchen appliance stand with sleek metallic-red-and-black Korean IH pressure rice cooker on slide-out shelf"
+        },
+        {
+          "id": "mo2k-c02-espresso-home",
+          "nameKo": "가정용 반자동 에스프레소",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Chrome-and-cream home espresso machine with portafilter, pressure gauge, and small white demitasse cup"
+        },
+        {
+          "id": "mo2k-c02-toaster-retro",
+          "nameKo": "레트로 2구 토스터기",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Pastel-cream rounded 2-slot pop-up toaster with golden toast slices peeking out the top"
+        },
+        {
+          "id": "mo2k-c02-kettle-gooseneck",
+          "nameKo": "드립용 구즈넥 전기포트",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Matte-black electric gooseneck pour-over kettle on digital temperature base beside ceramic dripper"
+        },
+        {
+          "id": "mo2k-c02-blender-smoothie",
+          "nameKo": "초고속 블렌더 믹서기",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Heavy-duty kitchen countertop blender with clear pitcher filled with bright mango-orange smoothie"
+        },
+        {
+          "id": "mo2k-c02-stand-mixer-red",
+          "nameKo": "레드 스탠드 반죽 믹서",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Iconic glossy crimson planetary stand mixer with brushed stainless mixing bowl and whisk"
+        },
+        {
+          "id": "mo2k-c02-balmuda-toaster",
+          "nameKo": "스팀 미니 오븐토스터",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Minimalist matte-black Japanese steam toaster oven with glowing warm interior glass door and knobs"
+        },
+        {
+          "id": "mo2k-c02-food-processor",
+          "nameKo": "멀티 푸드프로세서",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact white-and-steel food processor with clear chopping bowl and herb garnish"
+        },
+        {
+          "id": "mo2k-c02-waffle-maker",
+          "nameKo": "와플·샌드위치 메이커",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Mint-green clamshell waffle iron with golden waffle grid peeking out and ready LED"
+        },
+        {
+          "id": "mo2k-c02-soda-maker",
+          "nameKo": "탄산수 제조기 스테이션",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Sleek vertical matte-white sparkling water carbonator with clear bubbling bottle attached"
+        }
+      ]
+    },
+    "c02_b05": {
+      "title": "주방 수납장·팬트리·상부장 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-pantry-cabinet-open",
+          "nameKo": "오픈형 식자재 팬트리장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden pantry shelf stocked with glass pasta jars, cereal boxes, olive oil bottles, and woven baskets"
+        },
+        {
+          "id": "mo2k-c02-pantry-doors-white",
+          "nameKo": "화이트 양문 팬트리장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall clean cream-white pantry cupboard with louvered upper doors and brass handles"
+        },
+        {
+          "id": "mo2k-c02-upper-cab-glass",
+          "nameKo": "유리문 주방 상부장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wall-mounted oak-and-glass kitchen upper cabinet displaying stacked white bowls, mugs, and tea tins"
+        },
+        {
+          "id": "mo2k-c02-upper-cab-plain",
+          "nameKo": "모던 무광 화이트 상부장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek handleless matte-white wall-mounted kitchen upper cabinet with warm under-cabinet LED strip"
+        },
+        {
+          "id": "mo2k-c02-spice-rack-wall",
+          "nameKo": "벽걸이 향신료·조리도구 랙",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Slim oak kitchen wall rail with colorful glass spice jars above and hanging ladle, whisk, and spatula"
+        },
+        {
+          "id": "mo2k-c02-baker-rack-steel",
+          "nameKo": "스틸 베이커스 주방 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Open black-iron and oak kitchen baker's rack holding cast-iron Dutch oven, bread box, and mixing bowls"
+        },
+        {
+          "id": "mo2k-c02-wine-rack-tall",
+          "nameKo": "원목 18병 와인 랙",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slatted walnut vertical wine rack filled with emerald and amber wine bottles with cork ends visible"
+        },
+        {
+          "id": "mo2k-c02-plate-hutch-wood",
+          "nameKo": "컨트리 원목 그릇장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm pine country kitchen dresser with open plate-display upper shelves and closed lower cupboards"
+        },
+        {
+          "id": "mo2k-c02-rolling-pantry-cart",
+          "nameKo": "3단 메쉬 야채 트롤리",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling 3-tier sage-green steel mesh kitchen trolley filled with potatoes, onions, oranges, and snacks"
+        },
+        {
+          "id": "mo2k-c02-knife-block-set",
+          "nameKo": "원목 식도 블록 & 도마",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Angled walnut countertop knife block with steel chef knives beside an upright wooden cutting board"
+        }
+      ]
+    },
+    "c02_b06": {
+      "title": "조리기구·식기·음식 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-pot-dutch-oven",
+          "nameKo": "주물 냄비 & 스튜",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Vibrant orange-red enameled cast-iron Dutch oven pot with elliptical lid and brass knob"
+        },
+        {
+          "id": "mo2k-c02-pot-stack-copper",
+          "nameKo": "구리 냄비·프라이팬 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Stacked shiny copper saucepans and cast-iron skillet neatly arranged on a trivet"
+        },
+        {
+          "id": "mo2k-c02-bread-box-wood",
+          "nameKo": "원목 롤탑 브레드박스",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Warm beechwood roll-top countertop bread box with golden baguette peeking out"
+        },
+        {
+          "id": "mo2k-c02-fruit-basket-2tier",
+          "nameKo": "2단 와이어 과일 바구니",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Two-tier matte-black wire fruit basket piled with red apples, yellow bananas, and oranges"
+        },
+        {
+          "id": "mo2k-c02-coffee-drip-bar",
+          "nameKo": "핸드드립 커피 트레이",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Wooden tray with glass coffee server, V60 ceramic dripper, bean canister, and coffee scale"
+        },
+        {
+          "id": "mo2k-c02-cutting-board-meal",
+          "nameKo": "요리 재료 손질 도마",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Thick oak cutting board with sliced tomatoes, green herbs, garlic, and chef's knife"
+        },
+        {
+          "id": "mo2k-c02-cake-stand-dome",
+          "nameKo": "유리 돔 케이크 스탠드",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Pedestal ceramic cake stand covered by a glass cloche dome protecting a strawberry shortcake"
+        },
+        {
+          "id": "mo2k-c02-kimchi-jars-set",
+          "nameKo": "반찬통 & 유리 밀폐용기",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Neat stack of clear glass lock-lid containers filled with red kimchi, pickled radish, and side dishes"
+        },
+        {
+          "id": "mo2k-c02-tea-kettle-enamel",
+          "nameKo": "법랑 주전자 & 머그",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Classic sky-blue enameled whistling kettle with wooden handle beside two stacked ceramic mugs"
+        },
+        {
+          "id": "mo2k-c02-dish-stack-tower",
+          "nameKo": "정돈된 세라믹 접시 탑",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Clean stack of handmade cream ceramic dinner plates, soup bowls, and wooden chopstick rest"
+        }
+      ]
+    },
+    "c02_b07": {
+      "title": "세탁기·건조기·다용도실 가전 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-washer-tower-kr",
+          "nameKo": "워시타워 세탁·건조기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern Korean stacked matte-cream & forest-green WashTower washer-dryer with dual circular dark glass doors"
+        },
+        {
+          "id": "mo2k-c02-washer-front-load",
+          "nameKo": "드럼 세탁기(단독)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek white front-load drum washing machine with chrome-rimmed round glass porthole, detergent drawer, and clean 6px top"
+        },
+        {
+          "id": "mo2k-c02-dryer-heatpump",
+          "nameKo": "히트펌프 의류건조기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-silver front-load clothes dryer with dark tinted circular door, digital dial, and folded towel basket on top"
+        },
+        {
+          "id": "mo2k-c02-washer-top-load",
+          "nameKo": "통돌이 전자동 세탁기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic Korean top-loading washing machine with translucent smoked-glass top lid and rear control panel"
+        },
+        {
+          "id": "mo2k-c02-styler-clothing",
+          "nameKo": "의류관리기 스타일러",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall sleek mirror-bronze Korean garment steam care closet (Styler) with vertical glowing touch bar"
+        },
+        {
+          "id": "mo2k-c02-laundry-counter-cab",
+          "nameKo": "세탁실 폴딩 카운터장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Laundry room folding counter over cabinets with neatly folded pastel towel stacks and detergent jugs"
+        },
+        {
+          "id": "mo2k-c02-boiler-wall-kr",
+          "nameKo": "벽걸이 가스 보일러",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Korean residential white rectangular wall-mounted gas combi boiler with copper pipes underneath and small LCD"
+        },
+        {
+          "id": "mo2k-c02-shoe-dryer-cab",
+          "nameKo": "신발 살균 건조기장",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact modern matte-white shoe care sterilizer cabinet with glass front showing sneakers inside"
+        },
+        {
+          "id": "mo2k-c02-steamer-garment",
+          "nameKo": "스탠드 스팀 다리미",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Upright telescopic garment steamer on wheeled base with hanging shirt and gentle white steam puff"
+        },
+        {
+          "id": "mo2k-c02-ironing-board-set",
+          "nameKo": "접이식 다림질판 & 다리미",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Striped-fabric padded ironing board on slim X-frame metal legs with cordless steam iron resting on end"
+        }
+      ]
+    },
+    "c02_b08": {
+      "title": "빨래건조대·세탁 바구니·청소도구 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-drying-rack-wing",
+          "nameKo": "날개형 빨래 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Open stainless folding wing-type clothes drying rack draped with crisp white shirts, jeans, and socks"
+        },
+        {
+          "id": "mo2k-c02-drying-rack-tower",
+          "nameKo": "3단 타워 빨래 건조대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall vertical folding laundry drying rack hung with colorful bath towels and small garments"
+        },
+        {
+          "id": "mo2k-c02-laundry-hamper-2bin",
+          "nameKo": "2칸 분리 빨래 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dual-compartment bamboo-and-canvas laundry sorter hamper with clothes peeking from light/dark bins"
+        },
+        {
+          "id": "mo2k-c02-laundry-basket-full",
+          "nameKo": "빨래 가득한 세탁 바구니",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Round perforated cream plastic laundry basket overflowing with freshly washed folded towels"
+        },
+        {
+          "id": "mo2k-c02-vac-cordless-stand",
+          "nameKo": "무선 청소기 거치대",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sleek metallic cordless stick vacuum docked vertically on a clean white floor charging stand"
+        },
+        {
+          "id": "mo2k-c02-broom-mop-stand",
+          "nameKo": "빗자루·밀대 청소 거치대",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact utility corner stand holding a wooden broom, dustpan, microfiber flat mop, and feather duster"
+        },
+        {
+          "id": "mo2k-c02-mop-bucket-wringer",
+          "nameKo": "회전 물걸레 버킷 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Two-tone blue-and-white spin mop bucket with vertical mop handle resting in wringer basket"
+        },
+        {
+          "id": "mo2k-c02-detergent-shelf",
+          "nameKo": "세탁 세제·섬유유연제 선반",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slim 3-tier white rolling gap cart packed with blue detergent jugs, softener bottles, and laundry pods"
+        },
+        {
+          "id": "mo2k-c02-step-stool-folding",
+          "nameKo": "접이식 2단 주방 사다리",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clean white-and-oak 2-step folding household step stool with non-slip treads and A-frame depth"
+        },
+        {
+          "id": "mo2k-c02-utility-broom-cab",
+          "nameKo": "다용도실 청소도구 수납장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall matte-grey utility broom closet with half-open door revealing vacuum, shelves, and paper towel rolls"
+        }
+      ]
+    },
+    "c02_b09": {
+      "title": "분리수거·주방 폐기물·저장 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-recycle-bin-3way",
+          "nameKo": "3구 가정용 분리수거함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean matte-white 3-compartment recycling station with color-coded lids (plastic/paper/can) and icons"
+        },
+        {
+          "id": "mo2k-c02-food-waste-proc",
+          "nameKo": "가정용 음식물처리기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek compact cream-and-silver countertop/floor kitchen food waste dehydrator with top lid"
+        },
+        {
+          "id": "mo2k-c02-trash-pedal-tall",
+          "nameKo": "페달형 대형 주방 휴지통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall matte-black step-on kitchen trash can with stainless foot pedal and crisp lid"
+        },
+        {
+          "id": "mo2k-c02-rice-bin-dispenser",
+          "nameKo": "계량형 쌀통 수납함",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact cream countertop rice storage dispenser with clear grain level window and measuring cup"
+        },
+        {
+          "id": "mo2k-c02-water-bottle-pack",
+          "nameKo": "생수 2L 묶음 & 음료 박스",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Shrink-wrapped 6-pack of clear blue 2L bottled water stacked beside a cardboard ramen box"
+        },
+        {
+          "id": "mo2k-c02-storage-bins-stack",
+          "nameKo": "다용도실 리빙박스 3단",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Three stacked translucent-and-beige lidded plastic storage totes neatly labeled for pantry stock"
+        },
+        {
+          "id": "mo2k-c02-wire-shelf-pantry",
+          "nameKo": "4단 메탈 크롬 팬트리 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Open chrome steel wire utility rack holding canned goods, paper towel packs, bottled water, and pots"
+        },
+        {
+          "id": "mo2k-c02-compost-caddy",
+          "nameKo": "미니 음식물 캐디 통",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Small mint-green ceramic countertop compost bin with charcoal-filter lid and wire handle"
+        },
+        {
+          "id": "mo2k-c02-cooler-box-home",
+          "nameKo": "캠핑·장보기 아이스박스",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sturdy sage-and-white hard-shell insulated cooler box with heavy latches and folding handle"
+        },
+        {
+          "id": "mo2k-c02-grocery-tote-cart",
+          "nameKo": "접이식 장보기 카트",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Foldable charcoal rolling grocery crate cart filled with fresh green scallions, milk carton, and bread"
+        }
+      ]
+    },
+    "c02_b10": {
+      "title": "베란다·보조주방·홈가드닝 10종",
+      "items": [
+        {
+          "id": "mo2k-c02-veranda-herb-rack",
+          "nameKo": "베란다 허브 화분 선반",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "2-tier wooden balcony herb rack overflowing with lush basil, rosemary, and mint terracotta pots"
+        },
+        {
+          "id": "mo2k-c02-hydroponic-grower",
+          "nameKo": "가정용 LED 식물재배기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern matte-white indoor hydroponic kitchen garden with bright grow light illuminating fresh green lettuce"
+        },
+        {
+          "id": "mo2k-c02-veranda-bench-box",
+          "nameKo": "베란다 수납 우드 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm cedar balcony storage bench with hinged 6px top plank, outdoor cushion, and watering can beside it"
+        },
+        {
+          "id": "mo2k-c02-veranda-bistro-set",
+          "nameKo": "베란다 티타임 미니세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact round folding cafe table with two slim slatted bistro chairs and iced coffee on top"
+        },
+        {
+          "id": "mo2k-c02-kitchen-cart-narrow",
+          "nameKo": "틈새 4단 주방 수납카트",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Ultra-slim white rolling kitchen gap trolley stocked with soy sauce, sesame oil, spices, and foil"
+        },
+        {
+          "id": "mo2k-c02-sink-mat-board",
+          "nameKo": "주방 매트 & 풋레스트",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat floor-layer cushioned geometric beige-and-terracotta anti-fatigue kitchen floor mat"
+        },
+        {
+          "id": "mo2k-c02-coffee-capsule-rack",
+          "nameKo": "캡슐 커피 타워 & 머그트리",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Rotating chrome capsule rack filled with colorful espresso pods next to a wooden 4-mug tree"
+        },
+        {
+          "id": "mo2k-c02-dish-towel-rack",
+          "nameKo": "행주 건조대 & 고무장갑",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Small stainless countertop bar rack draping checkered dish towels and a pair of pink kitchen gloves"
+        },
+        {
+          "id": "mo2k-c02-air-fryer-oven",
+          "nameKo": "스텐 올인원 에어프라이어",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Brushed stainless steel countertop rotisserie air-fryer oven with clear door and warm interior"
+        },
+        {
+          "id": "mo2k-c02-kitchen-scale-bowl",
+          "nameKo": "디지털 주방저울 & 베이킹",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Sleek white digital kitchen scale topped with stainless bowl, flour jar, and wooden rolling pin"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "id": "wl-f18-in-vault-safe-strongbox",
+    "name": "반쯤 열린 볼트 다이얼 강철 금고·병뚜껑 보물",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "vault",
+      "safe",
+      "strongbox",
+      "bottle-caps",
+      "holotape",
+      "pre-war"
+    ],
+    "description": "전쟁 전 주강 장갑으로 제작된 묵직한 다이얼 바닥 금고가 반쯤 열려 내부 선반의 지폐 다발과 금괴가 비치고, 상판과 바닥에 홀로테이프 릴과 병뚜껑이 쏟아져 나온 가죽 주머니가 놓인 생존자 전리품 금고."
+  },
+  {
+    "id": "wl-f18-in-mattress-pallet-bed",
+    "name": "파렛트 야전 침대·덕트테이프 베개·산탄총",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "bed",
+      "pallet",
+      "mattress",
+      "footlocker",
+      "shotgun",
+      "survivor"
+    ],
+    "description": "지게차 홈이 보이는 목재 수송 파렛트와 판재 머리판 위에 덕트테이프로 수선한 베개와 천 조각을 덧댄 국방색 군용 모포 매트리스를 깔고, 발치의 철제 군장함과 옆에 기댄 펌프액션 산탄총을 갖춘 생존자 침상."
+  },
+  {
+    "id": "wl-f18-in-wood-drum-stove",
+    "name": "용접 폐드럼통 철근 화목난로·무쇠 프라이팬",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "stove",
+      "heater",
+      "oil-drum",
+      "stovepipe",
+      "skillet",
+      "fire"
+    ],
+    "description": "철근 다리와 방열 철판 위에 눕혀 용접한 55갤런 폐드럼통 실내 화목난로로, 댐퍼가 달린 높은 연통 굴뚝과 이글거리는 불꽃이 비치는 창살 화구문, 장작 더미, 달걀과 고기가 익는 무쇠 프라이팬을 갖춘 난방·조리 화덕."
+  },
+  {
+    "id": "wl-f18-in-patched-tarp-rug",
+    "name": "기운 군용 방수포·폐타이어 엮음·기하학 러그",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "place": "decal",
+    "passage": "walkable",
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "rug",
+      "mat",
+      "tarp",
+      "tire-rubber",
+      "patchwork"
+    ],
+    "description": "황동 아일렛과 덕트테이프로 마감한 올리브 군용 방수포 바탕 위에 폐타이어 고무줄을 격자로 엮은 매트와 빛바랜 전쟁 전 기하학 문양 직조 융단을 굵은 실로 기워 바닥에 평평히 펼친 황무지 깔개."
+  }
+]

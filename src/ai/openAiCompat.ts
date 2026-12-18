@@ -130,17 +130,18 @@ export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 export const OPENROUTER_DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash";
 export const OPENROUTER_KEYS_URL = "https://openrouter.ai/keys";
 
-const EFFORT_SUFFIX = /-(?:minimal|low|medium|high|xhigh)$/u;
+const EFFORT_SUFFIXES = ["-minimal", "-low", "-medium", "-high", "-xhigh"] as const;
 
 /** suffix 방식의 실제 모델 ID. 이미 강도 접미사가 있는 ID 와 강도 없음(off)은 그대로 둔다. */
 export function openAiCompatSuffixedModelId(modelId: string, level: string | undefined): string {
   if (level !== "low" && level !== "medium" && level !== "high") return modelId;
-  return EFFORT_SUFFIX.test(modelId) ? modelId : `${modelId}-${level}`;
+  return EFFORT_SUFFIXES.some((s) => modelId.endsWith(s)) ? modelId : `${modelId}-${level}`;
 }
 
 /** 강도 접미사를 뗀 기본 ID(gemini-4-argon-high → gemini-4-argon). */
 export function openAiCompatBaseModelId(modelId: string): string {
-  return modelId.replace(EFFORT_SUFFIX, "");
+  const hit = EFFORT_SUFFIXES.find((s) => modelId.endsWith(s));
+  return hit ? modelId.slice(0, -hit.length) : modelId;
 }
 
 /**

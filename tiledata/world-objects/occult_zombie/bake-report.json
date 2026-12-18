@@ -1,0 +1,33 @@
+{
+  "world": "occult_zombie",
+  "dry": false,
+  "categories": [
+    "oz05_cursed_ritual_forest"
+  ],
+  "gate": {
+    "bundle_open": 168,
+    "owner_waiver": {
+      "batch": "owner-occult-zombie-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 168
+    }
+  },
+  "kits_before": 546,
+  "kits_after": 603,
+  "kits_added": 57,
+  "variants_added": 12,
+  "animation_strips_added": 365,
+  "tileGroups_added": 1,
+  "tiles_before": 5970,
+  "tiles_after": 7626,
+  "cells_baked": 1656,
+  "sheet_size_before": [
+    768,
+    2000
+  ],
+  "sheet_size_after": [
+    768,
+    2544
+  ],
+  "prior_tiles_changed": 0
+}

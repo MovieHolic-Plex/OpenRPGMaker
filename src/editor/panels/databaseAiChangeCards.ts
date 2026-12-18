@@ -25,6 +25,7 @@ const ART_KEYS_BY_COLLECTION: Readonly<Record<string, readonly string[]>> = {
   enemies: ["monsterResourceId"],
   items: ["iconResourceId", "imageResourceId"],
   equipment: ["iconResourceId", "imageResourceId"],
+  opening: ["resourceId"],
 };
 
 const VERB_LABEL: Readonly<Record<DatabaseRecordChange["change"], string>> = {

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "fm-f18-prop-flower-stall",
+    "name": "생화 화분 장터 노점",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "market",
+      "stall",
+      "flower-stall",
+      "sunflower",
+      "tulip",
+      "rose",
+      "terracotta"
+    ],
+    "description": "초록·크림색 줄무늬 3/4 천막과 물결 밸런스 아래 해바라기·튤립·장미 양동이와 테라코타 화분, 구리 물뿌리개, 무문자 해바라기 엠블럼 현판을 갖춘 생화 화분 장터 노점."
+  },
+  {
+    "id": "fm-f18-prop-cheese-honey-stall",
+    "name": "수제 치즈·꿀 장터 매대",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "market",
+      "stall",
+      "cheese",
+      "honey",
+      "honeycomb",
+      "beehive",
+      "artisan"
+    ],
+    "description": "황금·크림 줄무늬 천막 아래 둥근 숙성 치즈 휠과 호박빛 유리 꿀병, 밀랍 벌집 틀, 황동 저울, 전면 크림색 벌통·오크 숙성통 및 벌집·꿀벌 엠블럼 현판을 갖춘 수제 치즈·꿀 장터 매대."
+  },
+  {
+    "id": "fm-f18-prop-bakery-pie-stall",
+    "name": "화덕 파이·빵 장터 매대",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "market",
+      "stall",
+      "bakery",
+      "pie",
+      "bread",
+      "gingham",
+      "wicker-basket"
+    ],
+    "description": "빨강·크림 깅엄 체크 3/4 천막과 벽돌 화덕 하단부, 격자무늬 베리 파이·사워도우 빵·유리 돔 타르트와 바게트가 가득 담긴 고리버들 바구니를 갖춘 무문자 화덕 파이·빵 장터 매대."
+  },
+  {
+    "id": "fm-f18-str-harvest-festival-arch",
+    "name": "수확제 환영 화환 아치문",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "festival",
+      "arch",
+      "harvest",
+      "wheat-garland",
+      "lantern",
+      "bunting"
+    ],
+    "description": "중앙 2타일 보행 통로가 완전히 열린 강돌 기단 목조 아치문 위로 가을 밀이삭·단풍 화환과 삼각 깃발 번팅, 따스한 등불, 무문자 태양·밀이삭 원형 문장을 장식한 수확제 환영 화환 아치문."
+  },
+  {
+    "id": "fm-f18-prop-giant-pumpkin-podium",
+    "name": "품평회 대왕 호박 전시대",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "festival",
+      "pumpkin",
+      "giant-pumpkin",
+      "podium",
+      "blue-ribbon",
+      "harvest-fair"
+    ],
+    "description": "짚단 쿠션을 깐 3/4 목재 품평회 전시대 위에 굵은 골이 진 초대형 주황 대왕 호박을 올리고 무문자 파란 로제트 일등 리본을 단 품평회 대왕 호박 전시대."
+  },
+  {
+    "id": "fm-f18-str-country-band-stage",
+    "name": "농촌 축제 통나무 무대",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "festival",
+      "stage",
+      "band-stage",
+      "guitar",
+      "fiddle",
+      "string-lights"
+    ],
+    "description": "통나무 스커트와 전면 계단을 갖춘 3/4 널빤지 야외 무대 위로 모서리 건초 더미, 스탠드 어쿠스틱 기타, 벨벳 안감 피들 케이스와 스탠드 마이크, 따스한 스트링 조명을 설치한 농촌 축제 통나무 무대."
+  }
+]

@@ -32,10 +32,7 @@ const BOARD_SCALE = 2;
 // 실험 전용: 사고 강도를 바꿔 같은 표본을 다시 잰다(OBJECT_GATE_EFFORT=high). 프로필 해시가 바뀌므로 이 영수증·프로필은 효력이 없다.
 if (process.env.OBJECT_GATE_EFFORT) for (const j of OBJECT_GATE_PROFILE.judges as Array<{ effort: string }>) j.effort = process.env.OBJECT_GATE_EFFORT;
 
-/** 3/4 판정 안내 그림(합성 도형, build_view34_guide.py) — 모든 호출에 같은 그림을 붙인다. */
-let guideBuffer: Buffer | null = null;
-const guidePng = () => (guideBuffer ??= readFileSync(resolve(GATE_DATA, 'view34-guide.png')));
-/** 같은 물건의 옛 그림(위반, 빨강)·새 그림(합격, 초록) 실제 쌍(build_view34_pairs.py) — 3/4 호출의 2번 그림. */
+/** 같은 물건의 옛 그림(위반, 빨강)·새 그림(합격, 초록) 실제 쌍 — 3/4 호출의 2번 그림. */
 let pairsBuffer: Buffer | null = null;
 const pairsPng = () => (pairsBuffer ??= readFileSync(resolve(GATE_DATA, 'view34-pairs.png')));
 
@@ -116,7 +113,7 @@ export function styleBoard(candidate: { width: number; height: number; data: Uin
 function userText(half: Half, item: Item, styleKind: ObjectGateStyleKind, refNames: string[], candidate: { width: number; height: number; data: Uint8Array }, refFacts: string[], refSet?: ObjectGateStyleRefSet) {
   if (half === 'view34') {
     return `Object name: ${item.name}\nKind: ${item.kind} — ${OBJECT_GATE_KINDS[item.kind]?.meaning ?? 'other'}\n`
-      + `Image 1 = the candidate magnified 10x with source row numbers on the left.\nImage 2 = REAL reference pairs (red frame = WRONG drawing, green frame = RIGHT drawing, same objects).\nImage 3 = the fixed synthetic GUIDE (green = right, red = wrong).\n\n`
+      + `Image 1 = the candidate magnified 10x with source row numbers on the left.\nImage 2 = REAL reference pairs (red frame = WRONG drawing, green frame = RIGHT drawing, same objects).\n\n`
       + `${columnScan(candidate)}\n\n${widthProfile(candidate)}`;
   }
   // 버들항 묶음(기본·대체)은 2026-10-23 이전과 바이트까지 같은 문구다 — 버들항 그림의 판정이 바뀌지 않게.
@@ -256,7 +253,7 @@ async function judgeItems(items: Item[], opts: JudgeOpts): Promise<ObjectGateRec
     const cand = { width, height, data };
     const refFacts = refs.map(r => factsLine(`reference ${r.name}`, styleFacts(readPng(r.path))));
     for (const judge of OBJECT_GATE_PROFILE.judges) for (let run = 1; run <= runsPerJudge; run++) {
-      if (!item.skipHalves?.includes('view34')) jobs.push({ half: 'view34', kind: item.kind, sha, images: [image, pairsPng(), guidePng()], text: userText('view34', item, styleKind, refNames, cand, refFacts), judge, run });
+      if (!item.skipHalves?.includes('view34')) jobs.push({ half: 'view34', kind: item.kind, sha, images: [image, pairsPng()], text: userText('view34', item, styleKind, refNames, cand, refFacts), judge, run });
       // 주의(2026-10-20 실측): 눈 호출은 판정 회차 루프 안에 있어 같은 답 3개(캐시 run 1~3)가 회차마다 다시 들어가 12표로 센다 — 거부권 문턱 2 는 실제로 「고유 답 3개 중 wrong 1개」다.
       // 이것을 문서대로(3개 중 2개)로 고치면 개발 확실 위반 slot_machine__w46-A 가 통과해 버린다(규칙 v9 조정 실측). 그래서 지금 동작을 유지한다 — 바꾸려면 문턱·보정을 함께 다시.
       if (!item.skipHalves?.includes('view34') && !OBJECT_GATE_KINDS[item.kind]?.exempt) for (let e = 1; e <= OBJECT_GATE_PROFILE.eyeRuns; e++) jobs.push({ half: 'eye', sha, images: [plainMagnify(width, height, data), pairsPng()], text: item.kind === 'seat' ? 'The object is a seat (chair, sofa, bench, pew or stool). Candidate (image 1) and references (image 2). Verdict?' : 'Candidate (image 1) and references (image 2). Verdict?', judge, run: e, ...(item.kind === 'seat' ? { kind: 'seat' } : {}) });
@@ -356,11 +353,11 @@ async function referCheck(item: Item, receipt: ObjectGateReceipt): Promise<{ ver
   const { refs } = resolveStyleRefs(styleKind, item.chipset ?? chipsetOfLabel(item.label));
   const b64 = (b: Buffer) => ({ type: 'image', source: { type: 'base64', media_type: 'image/png', data: b.toString('base64') } });
   const text = `Object name: ${item.name}\nKind: ${item.kind} — ${OBJECT_GATE_KINDS[item.kind]?.meaning ?? ''}\n`
-    + `Image 1 = the candidate magnified with source row numbers. Image 2 = REAL reference pairs (red = wrong, green = right). Image 3 = the synthetic 3/4 guide. Image 4 = the candidate next to shipped chipset references of the same style kind.\n`
+    + `Image 1 = the candidate magnified with source row numbers. Image 2 = REAL reference pairs (red = wrong, green = right). Image 3 = the candidate next to shipped chipset references of the same style kind.\n`
     + `The undecided review said: ${[...(receipt.view34?.reasons ?? []), ...(receipt.style?.reasons ?? []), ...receipt.reasons].slice(0, 8).join(' · ') || '(no reason given)'}\n\n${columnScan({ width, height, data })}\n\n${widthProfile({ width, height, data })}`;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      const answer = await askClaude(judge, REFER_SYSTEM, [{ type: 'text', text }, b64(magnify(width, height, data).png), b64(pairsPng()), b64(guidePng()), b64(styleBoard({ width, height, data }, refs.map(r => r.path)).png)]);
+      const answer = await askClaude(judge, REFER_SYSTEM, [{ type: 'text', text }, b64(magnify(width, height, data).png), b64(pairsPng()), b64(styleBoard({ width, height, data }, refs.map(r => r.path)).png)]);
       const match = answer.match(/\{[\s\S]*\}/);
       const parsed = match ? JSON.parse(match[0]) as { verdict?: string; sure?: boolean; reasons?: unknown } : null;
       if (!parsed || (parsed.verdict !== 'pass' && parsed.verdict !== 'fail')) continue;

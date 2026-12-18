@@ -1,0 +1,427 @@
+[
+  {
+    "id": "abi-ogv2-royal-lion-throne-dais",
+    "name": "왕성 사자문장 진홍 단상 대옥좌",
+    "desc": "이단 백대리석 진홍 양탄자 단상 위에 황금 사자 팔걸이와 홍옥 보주 대옥좌를 올린 알현실 중심 좌석",
+    "w": 4,
+    "total_h": 3,
+    "h": 2,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "throne",
+    "category_ko": "알현실",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "왕성",
+      "옥좌",
+      "알현실",
+      "단상",
+      "사자문장",
+      "왕실"
+    ]
+  },
+  {
+    "id": "abi-ogv2-council-war-map-table",
+    "name": "왕국 전략 지형모형 작전 원탁",
+    "desc": "양피지 대륙 지도 위에 채색 성채와 군기 모형 및 황동 컴퍼스와 촛불을 배치한 참나무 작전 탁자",
+    "w": 4,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "throne",
+    "category_ko": "알현실",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "작전탁자",
+      "전략지도",
+      "지형모형",
+      "왕성",
+      "알현실",
+      "회의"
+    ]
+  },
+  {
+    "id": "abi-ogv2-heraldic-sword-shield-crest",
+    "name": "쌍검 교차 왕가 방패 벽장식",
+    "desc": "은빛 대검 두 자루를 교차하고 황금 사자 문장과 진홍 리본을 두른 왕가 방패를 건 벽면 장식",
+    "w": 2,
+    "total_h": 2,
+    "h": 0,
+    "up": 32,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "decor",
+    "category_ko": "장식",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "방패장식",
+      "쌍검",
+      "왕가문장",
+      "벽장식",
+      "기사",
+      "왕성"
+    ]
+  },
+  {
+    "id": "abi-ogv2-velvet-royal-banner-gold",
+    "name": "금수놓이 진홍 왕실 수직 배너",
+    "desc": "황동 가로봉 아래 황금 태양 왕관 자수와 금실 술을 매단 제비꼬리 진홍 벨벳 왕실 배너",
+    "w": 1,
+    "total_h": 3,
+    "h": 0,
+    "up": 48,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "decor",
+    "category_ko": "장식",
+    "use": [],
+    "tags": [
+      "왕실배너",
+      "진홍깃발",
+      "금수",
+      "벽걸이",
+      "알현실",
+      "왕관문양"
+    ]
+  },
+  {
+    "id": "abi-ogv2-azure-knight-banner-silver",
+    "name": "은빛 독수리 청색 기사단 배너",
+    "desc": "창끝 장식봉에 걸린 짙은 청색 비단 바탕 위 은빛 쌍날개 독수리 문장과 은술 기사단 배너",
+    "w": 1,
+    "total_h": 3,
+    "h": 0,
+    "up": 48,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "decor",
+    "category_ko": "장식",
+    "use": [],
+    "tags": [
+      "기사단배너",
+      "청색깃발",
+      "독수리문장",
+      "은술",
+      "벽걸이",
+      "왕성"
+    ]
+  },
+  {
+    "id": "abi-ogv2-palace-feast-roast-table",
+    "name": "통구이 만찬과 은촛대 연회 식탁",
+    "desc": "백색 식탁보와 진홍 러너 위에 노릇한 통구이 대접시와 과일 그릇 및 삼지 은촛대를 차린 연회상",
+    "w": 4,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "table",
+    "category_ko": "식탁",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "연회식탁",
+      "만찬",
+      "통구이",
+      "은촛대",
+      "궁전연회",
+      "식탁"
+    ]
+  },
+  {
+    "id": "abi-ogv2-royal-canopy-bed-crimson",
+    "name": "금관 천개 진홍 비단 왕실 침대",
+    "desc": "황금 왕관 천개와 묶어 올린 진홍 비단 휘장 및 금박 자수 침구를 갖춘 호두나무 사주 왕실 침대",
+    "w": 3,
+    "total_h": 3,
+    "h": 2,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "bed",
+    "category_ko": "침대",
+    "use": [
+      "sleep"
+    ],
+    "tags": [
+      "왕실침대",
+      "천개침대",
+      "진홍휘장",
+      "귀족침실",
+      "호두나무",
+      "침구"
+    ]
+  },
+  {
+    "id": "abi-ogv2-carved-oak-throne-chair",
+    "name": "금장 조각 참나무 귀빈 팔걸이의자",
+    "desc": "누빔 진홍 벨벳 등받이와 황동 징을 박고 소용돌이 조각 팔걸이를 더한 참나무 귀빈 의자",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "chair",
+    "category_ko": "의자",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "귀빈의자",
+      "팔걸이의자",
+      "벨벳의자",
+      "참나무",
+      "왕성가구",
+      "좌석"
+    ]
+  },
+  {
+    "id": "abi-ogv2-gilded-treasure-coffer",
+    "name": "보석 박힌 왕실 황금 보물궤",
+    "desc": "둥근 금장 덮개에 청옥과 홍옥을 박고 정면에 황금 사자 머리 걸쇠를 단 중후한 왕실 보물궤",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "container",
+    "category": "storage",
+    "category_ko": "수납",
+    "use": [
+      "open"
+    ],
+    "tags": [
+      "보물궤",
+      "황금상자",
+      "보석상자",
+      "왕실금고",
+      "수납함",
+      "사자장식"
+    ]
+  },
+  {
+    "id": "abi-ogv2-marble-bust-pedestal-king",
+    "name": "초대 국왕 백대리석 흉상 기단",
+    "desc": "월계 왕관과 망토를 두른 수염 난 국왕 흉상을 세로 홈 조각 백대리석 기단 위에 올린 조형물",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "decor",
+    "category_ko": "장식",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "대리석흉상",
+      "국왕조각",
+      "기단",
+      "궁전장식",
+      "조각상",
+      "왕실"
+    ]
+  },
+  {
+    "id": "abi-ogv2-wrought-chandelier-brazier",
+    "name": "육각 연철 촛불 대형 입식 화로대",
+    "desc": "묵직한 삼각 연철 받침 위에 붉은 숯불 화구와 촛불 여섯 개를 두른 청동 고리형 입식 화로대",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "lighting",
+    "category_ko": "조명",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "입식화로",
+      "촛불조명",
+      "연철받침",
+      "화로대",
+      "궁전조명",
+      "불빛"
+    ]
+  },
+  {
+    "id": "abi-ogv2-royal-red-gold-runner",
+    "name": "황금 테두리 진홍 궁전 직조 양탄자",
+    "desc": "진홍 바탕에 황금 덩굴 테두리와 네 귀퉁이 청옥 메달리온 및 양끝 술을 직조한 궁전 양탄자",
+    "w": 3,
+    "total_h": 2,
+    "h": 2,
+    "up": 0,
+    "kind": "flat",
+    "gate_kind": "other",
+    "category": "rug",
+    "category_ko": "깔개",
+    "use": [
+      "walk"
+    ],
+    "tags": [
+      "궁전양탄자",
+      "진홍카펫",
+      "금박문양",
+      "깔개",
+      "알현실바닥",
+      "직조러그"
+    ]
+  },
+  {
+    "id": "abi-ogv2-stained-lancet-sun-window",
+    "name": "태양문양 첨두 스테인드글라스 창",
+    "desc": "뾰족한 석조 아치 틀 안에 황금 태양광과 청색 하늘 및 보석빛 색유리를 끼운 궁전 첨두창",
+    "w": 2,
+    "total_h": 3,
+    "h": 0,
+    "up": 48,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "window",
+    "category_ko": "창문",
+    "use": [],
+    "tags": [
+      "스테인드글라스",
+      "첨두창",
+      "태양문양",
+      "색유리창",
+      "석조아치",
+      "궁전창문"
+    ]
+  },
+  {
+    "id": "abi-ogv2-nobles-wine-goblet-sideboard",
+    "name": "황금 성배와 포도주병 귀족 찬장",
+    "desc": "레이스 덮개를 깐 호두나무 찬장 위에 은주전자와 홍빛 포도주병 및 황금 잔을 진열한 가구",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "low_furniture",
+    "category": "storage",
+    "category_ko": "수납",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "귀족찬장",
+      "포도주병",
+      "황금성배",
+      "호두나무",
+      "연회가구",
+      "수납장"
+    ]
+  },
+  {
+    "id": "abi-ogv2-court-scribe-lectern-desk",
+    "name": "양피지 칙서와 깃펜 재상 집무대",
+    "desc": "밀랍 인장을 찍은 양피지 칙서와 흰 깃펜 및 황동 잉크병과 촛불을 올린 경사형 재상 집무대",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "desk",
+    "category_ko": "책상",
+    "use": [
+      "read",
+      "search"
+    ],
+    "tags": [
+      "재상집무대",
+      "경사책상",
+      "양피지칙서",
+      "깃펜",
+      "잉크병",
+      "궁전서재"
+    ]
+  },
+  {
+    "id": "abi-ogv2-ceremonial-halberd-rack",
+    "name": "금장 미늘창과 의장검 거치 선반",
+    "desc": "붉은 술이 달린 은빛 금장 미늘창과 왕실 의장검을 나란히 세워 보관하는 참나무 무기 거치대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "weapon",
+    "category_ko": "무기",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "무기거치대",
+      "미늘창",
+      "의장검",
+      "근위대",
+      "왕성무기고",
+      "창거치대"
+    ]
+  },
+  {
+    "id": "abi-ogv2-palace-hearth-mantelpiece",
+    "name": "사자 부조 대리석 궁전 대벽난로",
+    "desc": "사자 머리 기둥과 금장 상부 장식을 갖추고 황동 장작받침 뒤로 불꽃이 타오르는 대리석 벽난로",
+    "w": 3,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "wall",
+    "gate_kind": "structure",
+    "category": "hearth",
+    "category_ko": "벽난로",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "대리석벽난로",
+      "궁전난로",
+      "사자부조",
+      "장작불",
+      "귀족침실",
+      "난방"
+    ]
+  },
+  {
+    "id": "abi-ogv2-gilded-folding-screen",
+    "name": "금박 문양 삼폭 귀족 탈의 병풍",
+    "desc": "황동 경첩으로 이은 흑단 틀 안에 황금 학과 덩굴 그림 비단을 장식한 삼폭 접이식 귀족 병풍",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "decor",
+    "category_ko": "장식",
+    "use": [],
+    "tags": [
+      "삼폭병풍",
+      "금박병풍",
+      "학문양",
+      "귀족침실",
+      "접이식가림막",
+      "궁전장식"
+    ]
+  }
+]

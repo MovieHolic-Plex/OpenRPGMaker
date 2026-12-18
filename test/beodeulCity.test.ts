@@ -185,7 +185,8 @@ describe("beodeulRefBuildings", () => {
         b.rows.forEach((row, y) => row.forEach((n, x) => {
           if (n < 0) return;
           expect(passage.has(`${x},${y}`), `${b.id} (${x},${y})`).toBe(false);
-          expect(closed(n), `${b.id} (${x},${y})`).toBe(blocked.has(`${x},${y}`));
+          // PR #5766 walk-behind passability converts upper roof overhangs (y < height - 1) to open ★ (upper + passable).
+          if (y === b.height - 1) expect(closed(n), `${b.id} (${x},${y})`).toBe(blocked.has(`${x},${y}`));
           expect(ts.priority[n]).toBe("upper");
         }));
         b.lowerRows.forEach((row, y) => row.forEach((n, x) => {

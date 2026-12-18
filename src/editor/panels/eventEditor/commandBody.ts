@@ -26,13 +26,16 @@ export function renderCommandBody(context: CommandEditContext, cmd: Command): HT
     });
     wrap.append(kindSel);
   }
-  wrap.append(
-    el("div", {
-      class: "cream-command-form-head",
-      text: commandKindLabel(cmd.kind),
-      dataset: { testid: "event-command-edit-summary" },
-    })
-  );
+  // 확률은 창 제목이 이미 종류를 말하므로 본문 헤더를 중복으로 두지 않는다.
+  if (cmd.kind !== "chance") {
+    wrap.append(
+      el("div", {
+        class: "cream-command-form-head",
+        text: commandKindLabel(cmd.kind),
+        dataset: { testid: "event-command-edit-summary" },
+      })
+    );
+  }
 
   const body =
     // 스키마 등재 명령이 먼저다. 미등재 명령은 그대로 기존 체인으로 떨어진다.

@@ -1,0 +1,1576 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Modern City Interior Window Views & Venue Expansion (object-gen-v2 Carbon Medium",
+  "summary": "5 varied modern exterior window views (rainy night neon alley, sunset skyline, daytime park, spring sakura, snowy winter night) + 5 catalog-ceiling breaker venu",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "modern-city",
+    "interior",
+    "windows",
+    "venues",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_modern-city-ogv2-interior-expansion": {
+        "id": "tex_modern-city-ogv2-interior-expansion",
+        "name": "modern-city-ogv2-interior-expansion.png",
+        "kind": "tileset",
+        "blob": "1cf1c89f6ba60d60c35734aa8adcc6014cd5789881a384c2f7b7b660c7470002",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 48,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 40
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_modern-city-ogv2-interior-expansion": {
+        "id": "ts_modern-city-ogv2-interior-expansion",
+        "name": "Modern City Interior Window Views & Venue Expansion (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_modern-city-ogv2-interior-expansion"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 40,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "비 오는 밤 네온 골목 창 (1,1)",
+            "description": "Part of kit mci-window-rain-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "비",
+              "야경",
+              "밤",
+              "네온"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비 오는 밤 네온 골목 창 (2,1)",
+            "description": "Part of kit mci-window-rain-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "비",
+              "야경",
+              "밤",
+              "네온"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비 오는 밤 네온 골목 창 (1,2)",
+            "description": "Part of kit mci-window-rain-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "비",
+              "야경",
+              "밤",
+              "네온"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비 오는 밤 네온 골목 창 (2,2)",
+            "description": "Part of kit mci-window-rain-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "비",
+              "야경",
+              "밤",
+              "네온"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노을 지는 도시 스카이라인 창 (1,1)",
+            "description": "Part of kit mci-window-sunset. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "노을",
+              "석양",
+              "저녁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노을 지는 도시 스카이라인 창 (2,1)",
+            "description": "Part of kit mci-window-sunset. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "노을",
+              "석양",
+              "저녁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노을 지는 도시 스카이라인 창 (1,2)",
+            "description": "Part of kit mci-window-sunset. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "노을",
+              "석양",
+              "저녁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노을 지는 도시 스카이라인 창 (2,2)",
+            "description": "Part of kit mci-window-sunset. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "노을",
+              "석양",
+              "저녁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맑은 낮 공원·가로수 거리 창 (1,1)",
+            "description": "Part of kit mci-window-day-park. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "낮",
+              "공원",
+              "가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맑은 낮 공원·가로수 거리 창 (2,1)",
+            "description": "Part of kit mci-window-day-park. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "낮",
+              "공원",
+              "가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맑은 낮 공원·가로수 거리 창 (1,2)",
+            "description": "Part of kit mci-window-day-park. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "낮",
+              "공원",
+              "가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "맑은 낮 공원·가로수 거리 창 (2,2)",
+            "description": "Part of kit mci-window-day-park. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "낮",
+              "공원",
+              "가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "봄 벚꽃길 파노라마 창 (1,1)",
+            "description": "Part of kit mci-window-sakura. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "봄",
+              "벚꽃",
+              "낮"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "봄 벚꽃길 파노라마 창 (2,1)",
+            "description": "Part of kit mci-window-sakura. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "봄",
+              "벚꽃",
+              "낮"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "봄 벚꽃길 파노라마 창 (1,2)",
+            "description": "Part of kit mci-window-sakura. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "봄",
+              "벚꽃",
+              "낮"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "봄 벚꽃길 파노라마 창 (2,2)",
+            "description": "Part of kit mci-window-sakura. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "봄",
+              "벚꽃",
+              "낮"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 내리는 겨울 밤 가로등 창 (1,1)",
+            "description": "Part of kit mci-window-snow-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "눈",
+              "겨울",
+              "밤",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 내리는 겨울 밤 가로등 창 (2,1)",
+            "description": "Part of kit mci-window-snow-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "눈",
+              "겨울",
+              "밤",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 내리는 겨울 밤 가로등 창 (1,2)",
+            "description": "Part of kit mci-window-snow-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "눈",
+              "겨울",
+              "밤",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 내리는 겨울 밤 가로등 창 (2,2)",
+            "description": "Part of kit mci-window-snow-night. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "창",
+              "창문",
+              "눈",
+              "겨울",
+              "밤",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 과자·봉지라면 진열대 (1,1)",
+            "description": "Part of kit mci-gondola-snacks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "과자",
+              "진열대",
+              "곤돌라"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 과자·봉지라면 진열대 (2,1)",
+            "description": "Part of kit mci-gondola-snacks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "과자",
+              "진열대",
+              "곤돌라"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 과자·봉지라면 진열대 (1,2)",
+            "description": "Part of kit mci-gondola-snacks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "과자",
+              "진열대",
+              "곤돌라"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 과자·봉지라면 진열대 (2,2)",
+            "description": "Part of kit mci-gondola-snacks. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "과자",
+              "진열대",
+              "곤돌라"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 삼각김밥·도시락 냉장 오픈쇼케이스 (1,1)",
+            "description": "Part of kit mci-gondola-bento. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "도시락",
+              "삼각김밥",
+              "냉장",
+              "쇼케이스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 삼각김밥·도시락 냉장 오픈쇼케이스 (2,1)",
+            "description": "Part of kit mci-gondola-bento. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "도시락",
+              "삼각김밥",
+              "냉장",
+              "쇼케이스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 삼각김밥·도시락 냉장 오픈쇼케이스 (1,2)",
+            "description": "Part of kit mci-gondola-bento. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "도시락",
+              "삼각김밥",
+              "냉장",
+              "쇼케이스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "편의점 삼각김밥·도시락 냉장 오픈쇼케이스 (2,2)",
+            "description": "Part of kit mci-gondola-bento. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "편의점",
+              "매장",
+              "도시락",
+              "삼각김밥",
+              "냉장",
+              "쇼케이스"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재즈·위스키 바 월넛 원목 카운터 (1,1)",
+            "description": "Part of kit mci-whiskey-bar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "바",
+              "재즈바",
+              "위스키",
+              "칵테일",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재즈·위스키 바 월넛 원목 카운터 (2,1)",
+            "description": "Part of kit mci-whiskey-bar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "바",
+              "재즈바",
+              "위스키",
+              "칵테일",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재즈·위스키 바 월넛 원목 카운터 (3,1)",
+            "description": "Part of kit mci-whiskey-bar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "바",
+              "재즈바",
+              "위스키",
+              "칵테일",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재즈·위스키 바 월넛 원목 카운터 (1,2)",
+            "description": "Part of kit mci-whiskey-bar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "바",
+              "재즈바",
+              "위스키",
+              "칵테일",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재즈·위스키 바 월넛 원목 카운터 (2,2)",
+            "description": "Part of kit mci-whiskey-bar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "바",
+              "재즈바",
+              "위스키",
+              "칵테일",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "재즈·위스키 바 월넛 원목 카운터 (3,2)",
+            "description": "Part of kit mci-whiskey-bar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "바",
+              "재즈바",
+              "위스키",
+              "칵테일",
+              "카운터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "LP 턴테이블 & 하이파이 스피커 콘솔 (1,1)",
+            "description": "Part of kit mci-jazz-turntable-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "재즈바",
+              "바",
+              "LP",
+              "턴테이블",
+              "스피커",
+              "음악"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "LP 턴테이블 & 하이파이 스피커 콘솔 (2,1)",
+            "description": "Part of kit mci-jazz-turntable-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "재즈바",
+              "바",
+              "LP",
+              "턴테이블",
+              "스피커",
+              "음악"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "LP 턴테이블 & 하이파이 스피커 콘솔 (1,2)",
+            "description": "Part of kit mci-jazz-turntable-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "재즈바",
+              "바",
+              "LP",
+              "턴테이블",
+              "스피커",
+              "음악"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "LP 턴테이블 & 하이파이 스피커 콘솔 (2,2)",
+            "description": "Part of kit mci-jazz-turntable-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "재즈바",
+              "바",
+              "LP",
+              "턴테이블",
+              "스피커",
+              "음악"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 패브릭 침대 발치 벤치 (1,1)",
+            "description": "Part of kit mci-bedroom-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "집",
+              "아파트",
+              "침실",
+              "벤치",
+              "가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "원목 패브릭 침대 발치 벤치 (2,1)",
+            "description": "Part of kit mci-bedroom-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "집",
+              "아파트",
+              "침실",
+              "벤치",
+              "가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "mci-window-rain-night",
+            "kind": "section",
+            "name": "비 오는 밤 네온 골목 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "비 오는 밤 네온 골목 창 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창",
+                "창문",
+                "비",
+                "야경",
+                "밤",
+                "네온"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-window-sunset",
+            "kind": "section",
+            "name": "노을 지는 도시 스카이라인 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "노을 지는 도시 스카이라인 창 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창",
+                "창문",
+                "노을",
+                "석양",
+                "저녁"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-window-day-park",
+            "kind": "section",
+            "name": "맑은 낮 공원·가로수 거리 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "맑은 낮 공원·가로수 거리 창 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창",
+                "창문",
+                "낮",
+                "공원",
+                "가로수"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-window-sakura",
+            "kind": "section",
+            "name": "봄 벚꽃길 파노라마 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "봄 벚꽃길 파노라마 창 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창",
+                "창문",
+                "봄",
+                "벚꽃",
+                "낮"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-window-snow-night",
+            "kind": "section",
+            "name": "눈 내리는 겨울 밤 가로등 창",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈 내리는 겨울 밤 가로등 창 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "창",
+                "창문",
+                "눈",
+                "겨울",
+                "밤",
+                "가로등"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-gondola-snacks",
+            "kind": "section",
+            "name": "편의점 과자·봉지라면 진열대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "편의점 과자·봉지라면 진열대 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "편의점",
+                "매장",
+                "과자",
+                "진열대",
+                "곤돌라"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-gondola-bento",
+            "kind": "section",
+            "name": "편의점 삼각김밥·도시락 냉장 오픈쇼케이스",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  26,
+                  27
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "편의점 삼각김밥·도시락 냉장 오픈쇼케이스 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "편의점",
+                "매장",
+                "도시락",
+                "삼각김밥",
+                "냉장",
+                "쇼케이스"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-whiskey-bar-counter",
+            "kind": "section",
+            "name": "재즈·위스키 바 월넛 원목 카운터",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29,
+                  30
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  32,
+                  33
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "재즈·위스키 바 월넛 원목 카운터 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "바",
+                "재즈바",
+                "위스키",
+                "칵테일",
+                "카운터"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-jazz-turntable-rack",
+            "kind": "section",
+            "name": "LP 턴테이블 & 하이파이 스피커 콘솔",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  34,
+                  35
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "LP 턴테이블 & 하이파이 스피커 콘솔 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "재즈바",
+                "바",
+                "LP",
+                "턴테이블",
+                "스피커",
+                "음악"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mci-bedroom-bench",
+            "kind": "section",
+            "name": "원목 패브릭 침대 발치 벤치",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  38,
+                  39
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "원목 패브릭 침대 발치 벤치 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "집",
+                "아파트",
+                "침실",
+                "벤치",
+                "가구"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "7f9d0919fc6ce6dae31070c22bafc25ffb6b159407b53cb32b2266087b9801cf"
+  ],
+  "blobs": [
+    {
+      "sha256": "1cf1c89f6ba60d60c35734aa8adcc6014cd5789881a384c2f7b7b660c7470002",
+      "mime": "image/png",
+      "bytes": 10153
+    },
+    {
+      "sha256": "7f9d0919fc6ce6dae31070c22bafc25ffb6b159407b53cb32b2266087b9801cf",
+      "mime": "image/png",
+      "bytes": 12004
+    }
+  ]
+}

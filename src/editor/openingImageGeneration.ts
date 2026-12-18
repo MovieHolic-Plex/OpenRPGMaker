@@ -48,14 +48,24 @@ export function buildCinematicStillPrompt(prompt: string, purpose: "opening" | "
   const composition = brief?.shot === "close-up" ? "a tight close-up: one face, hand or object fills a third or more of the frame; the surroundings are only hinted"
     : brief?.shot === "medium" ? "a medium shot that reads the characters' body language and their immediate surroundings"
     : "a wide establishing shot with a clear foreground, middle ground and background, and a small human-scale cue";
+  const aestheticRule = brief?.aesthetic === "matte-anime-watercolor"
+    ? "RESTRAINED ANIME EDITORIAL ART DIRECTION: Quiet Japanese TV anime cel-animation with airy hand-painted watercolor/gouache backgrounds. Soft low-saturation pastel palette, clean dark-brown/sepia ink lines, flat 2-tone matte cel shading. Leave 55%+ calm negative space (pale sky, quiet stone wall, calm water) for editorial typography. STRICTLY NO HDR bloom, NO volumetric god-rays, NO glowing neon aura or Milky Way sparkles, NO floating dust motes, NO glossy/3D/plastic rendering, NO overcrowded wallpaper detail. Ensure natural human anatomy and head-shoulder posture."
+    : brief?.aesthetic === "ink-monochrome"
+      ? "MONOCHROME MANGA INK DIRECTION: Crisp black ink pen linework, restrained gray watercolor/screentone shading, generous white paper margins. NO color glow, NO bloom, NO 3D shading."
+      : null;
+  const castBibleLine = brief?.castBible
+    ? `CHARACTER DESIGN INVARIANTS (MUST MATCH ACROSS ALL SHOTS): ${brief.castBible.replace(/\s+/gu, " ").trim()}`
+    : null;
   return [
     `One frame from the ${screen} of a 2D JRPG, ${brief?.aspectRatio ?? "16:9"}. Treat it as a film still with a single idea, not as wallpaper.`,
     "STORY MOMENT: " + JSON.stringify(prompt.replace(/\s+/gu, " ").trim()) + ". Show what changed and its visible consequence; do not just depict a pretty place.",
     `FOCAL POINT: ${brief?.focus ?? "the single most important subject of the brief"}. The eye must land here first; everything else supports it and is rendered with less contrast and detail.`,
     `CAMERA: ${composition}. ${brief?.angle ? `Vantage: ${brief.angle}.` : "Choose a deliberate vantage rather than the default eye-level view."} Avoid dead-centre symmetry: put the focal point off-centre, use leading lines and overlapping depth planes. An establishing shot, medium shot and close-up must look visibly different.`,
     `CAST: ${brief?.cast && /^(none|nobody|empty|없음)$/iu.test(brief.cast.trim()) ? "STRICTLY NO PEOPLE, NO CHARACTERS, NO HUMANS, NO KNIGHTS, NO VILLAGERS, NO SILHOUETTES ANYWHERE IN THE IMAGE. Paint ONLY the empty environment/architecture/landscape so sprite actors can be composited on top later." : (brief?.cast ?? "only the people or creatures named in the story moment may appear")}. Do not add extra figures, silhouettes, cloaked bystanders, crowds or animals; an empty place stays empty.`,
+    ...(castBibleLine ? [castBibleLine] : []),
     `LIGHT AND COLOUR: ${brief?.light ?? "one motivated key light source that is visible or clearly implied in the scene"}. Build a clear dark / mid / light value hierarchy; ${brief?.palette ? `use this palette: ${brief.palette}.` : "limit colour to three or four related hues plus one accent on the focal point."}`,
     `STYLE: ${brief?.artStyle ?? "rich modern 16-bit/32-bit pixel art game illustration (crisp pixel clusters, subtle dithered lighting, cohesive palette harmonizing with 16px pixel-art RPG maps and sprites)"}. Keep the same drawing language shot to shot. Use confident, specific marks and lived-in details (wear, asymmetry, scale cues, signs of use) that carry the story instead of generic set dressing. Avoid photographic rendering and 3D-rendered surfaces.`,
+    ...(aestheticRule ? [aestheticRule] : []),
     clearArea,
     ...(brief?.referenceResourceIds.length ? ["Use the supplied reference images to preserve the same object design, character, location, palette and drawing style while composing the requested new shot. Show the specific story change, not a repeated view of the reference. Do not copy any labels or reference-sheet layout."] : []),
     "AVOID the generic AI-wallpaper look: glowing orbs or floating dust motes everywhere, default teal-and-orange grading, every object lit equally, a crowded shelf of props, a symmetrical postcard layout, stock hero poses, plastic or over-smoothed gradients, decorative lens flare.",
@@ -144,7 +154,11 @@ export async function generateCinematicStill(
     }
     const isLayer = Boolean(brief?.layerRole && brief.layerRole !== 'background') || (purpose === 'opening' && args.role === 'foreground');
     const keyed = brief?.layerRole && brief.layerRole !== 'background' ? await removeOpeningChroma(image.dataUrl, options.signal) : image.dataUrl;
-    const dataUrl = purpose === 'opening' && args.pixelArt !== false ? await pixelizeOpeningImage(keyed, isLayer) : keyed;
+    const shouldPixelize = purpose === 'opening'
+      && args.pixelArt !== false
+      && brief?.pixelArt !== false
+      && (!brief?.aesthetic || brief.aesthetic === 'pixel-jrpg');
+    const dataUrl = shouldPixelize ? await pixelizeOpeningImage(keyed, isLayer) : keyed;
     return { ok: true, resourceId: genId(purpose === "gameOver" ? "gameover_still" : brief?.layerRole ? "opening_layer" : "opening_still"), name, prompt, dataUrl };
   } catch (error) {
     if (error instanceof ImageGenerationError) {

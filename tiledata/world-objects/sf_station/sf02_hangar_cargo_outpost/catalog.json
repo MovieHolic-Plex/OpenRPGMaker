@@ -1,0 +1,871 @@
+{
+  "code": "SF02",
+  "slug": "sf02_hangar_cargo_outpost",
+  "nameKo": "격납고·화물베이·메카·행성전초기지",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "sf02_b01": {
+      "title": "우주선 격납고·셔틀·정비 크레인·급유기 (10)",
+      "items": [
+        {
+          "id": "sf-w02-hng-fighter",
+          "nameKo": "격납고 단좌형 우주 요격 전투기",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sleek swept-wing white-and-cyan single-seat starfighter parked on landing struts."
+        },
+        {
+          "id": "sf-w02-hng-loader",
+          "nameKo": "격납고 노란 화물 운반 파워 로더",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact industrial yellow-and-steel cargo forklift tug with magnetic forks."
+        },
+        {
+          "id": "sf-w02-hng-fuel",
+          "nameKo": "셔틀 연료 주입 이동식 탱크 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled pressurized fuel tender cart with coiled heavy refueling hose and pressure gauge."
+        },
+        {
+          "id": "sf-w02-hng-gantry",
+          "nameKo": "격납고 기체 정비 철골 작업 발판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mobile steel maintenance scaffolding ladder with safety rails and tool shelf."
+        },
+        {
+          "id": "sf-w02-hng-beacon",
+          "nameKo": "착륙 패드 유도 발광 신호등 기둥",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy armored landing-pad guide pylon blinking with amber and cyan beacons."
+        },
+        {
+          "id": "sf-w02-hng-engine",
+          "nameKo": "정비 거치대 위 대형 추진 엔진",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Disassembled starship thruster nacelle cradled on a heavy wheeled steel jig."
+        },
+        {
+          "id": "sf-w02-hng-tug",
+          "nameKo": "무인 자동 셔틀 견인 트랙터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low-profile armored airport-style space tug vehicle with blinking amber bar."
+        },
+        {
+          "id": "sf-w02-hng-cabinet",
+          "nameKo": "격납고 대형 강철 정비 공구 캐비닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rolling crimson-and-steel mechanic tool chest topped with diagnostic scanner."
+        },
+        {
+          "id": "sf-w02-hng-hose",
+          "nameKo": "격납고 벽면 대형 연료·전력 호스 릴",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial wall-mounted steel reel wound with thick yellow power umbilical cable."
+        },
+        {
+          "id": "sf-w02-hng-pad-dc",
+          "nameKo": "격납고 바닥 착륙 패드 H 표식(바닥)",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable weathered yellow-and-white landing pad bracket markings on dark decking.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b02": {
+      "title": "화물 베이·컨테이너·크레인·적재 팔레트 (10)",
+      "items": [
+        {
+          "id": "sf-w02-crg-cont-bl",
+          "nameKo": "우주 화물 표준 청색 컨테이너",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Corrugated reinforced blue-slate interstellar shipping container with corner locks."
+        },
+        {
+          "id": "sf-w02-crg-cont-or",
+          "nameKo": "위험물 주황 장갑 화물 컨테이너",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy ribbed orange-and-grey armored cargo pod marked with clean industrial stripes."
+        },
+        {
+          "id": "sf-w02-crg-pallet",
+          "nameKo": "자기부상 호버 화물 운송 팔레트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low hover-sled pallet stacked with strapped silver alloy crates glowing blue underneath."
+        },
+        {
+          "id": "sf-w02-crg-stack",
+          "nameKo": "다단 적재 티타늄 보급 상자 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked interlocking sci-fi polymer cargo cases with green latch indicators."
+        },
+        {
+          "id": "sf-w02-crg-scan",
+          "nameKo": "화물 세관 X선 보안 검색 게이트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial conveyor archway scanning passing cargo boxes with a pale cyan beam."
+        },
+        {
+          "id": "sf-w02-crg-scale",
+          "nameKo": "화물 중량 계측 바닥 플랫폼·콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Reinforced steel weigh-station plate linked to a standing digital readout post."
+        },
+        {
+          "id": "sf-w02-crg-shelf",
+          "nameKo": "화물창 3단 대형 철제 물류 랙",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall industrial warehouse racking loaded with labeled sci-fi storage pods and drums."
+        },
+        {
+          "id": "sf-w02-crg-desk",
+          "nameKo": "화물 베이 출하 관리 검수 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rugged metal shipping clerk podium with barcode scanner, manifest screen, and lamp."
+        },
+        {
+          "id": "sf-w02-crg-bar",
+          "nameKo": "화물 구역 황흑 자동 차단기 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Motorized safety gate post with striped security barrier arm."
+        },
+        {
+          "id": "sf-w02-crg-track-dc",
+          "nameKo": "화물 베이 바닥 자동 운송 레일(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable recessed floor guide rail for automated warehouse cargo bots.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b03": {
+      "title": "메카·로봇 정비 베이·드론 공방 (10)",
+      "items": [
+        {
+          "id": "sf-w02-mch-bay",
+          "nameKo": "대형 이족보행 메카 정비 도크 프레임",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall steel mech-bay gantry frame with overhead clamps and glowing calibration floodlights."
+        },
+        {
+          "id": "sf-w02-mch-torso",
+          "nameKo": "정비 중인 장갑 메카 상체 모듈",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored white-and-slate bipedal mech cockpit hull suspended on support jacks."
+        },
+        {
+          "id": "sf-w02-mch-arm",
+          "nameKo": "거치대 위 예비 메카 매니퓰레이터 팔",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Articulated hydraulic mechanical robot arm mounted on a heavy steel test stand."
+        },
+        {
+          "id": "sf-w02-mch-bot-st",
+          "nameKo": "작업용 휴머노이드 안드로이드 충전대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vertical illuminated charging alcove holding a parked utility robot frame."
+        },
+        {
+          "id": "sf-w02-mch-drone-rk",
+          "nameKo": "다목적 정찰·수리 드론 정비 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Workshop rack lined with three multi-rotor and spherical sci-fi drones and spare parts."
+        },
+        {
+          "id": "sf-w02-mch-weld",
+          "nameKo": "로봇 조립용 다관절 자동 용접 암",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial yellow-and-titanium robotic factory arm anchored to a bolted floor base."
+        },
+        {
+          "id": "sf-w02-mch-diag",
+          "nameKo": "메카 신경동기화·진단 이동 콘솔",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled rugged diagnostic terminal displaying a cyan wireframe robot schematic."
+        },
+        {
+          "id": "sf-w02-mch-armor",
+          "nameKo": "예비 메카 장갑판·관절 부품 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy metal parts rack holding curved white armor plates and hydraulic pistons."
+        },
+        {
+          "id": "sf-w02-mch-core",
+          "nameKo": "메카 동력원 소형 융합 코어 크래들",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Armored shock-mounted cradle carrying a glowing blue miniature mech reactor."
+        },
+        {
+          "id": "sf-w02-mch-oil-dc",
+          "nameKo": "정비 베이 바닥 유압유 얼룩·자국(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable workshop floor decal of dark hydraulic fluid sheen and wrench marks.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b04": {
+      "title": "행성 전초기지·탐사 로버·채굴 드릴 (10)",
+      "items": [
+        {
+          "id": "sf-w02-out-rover",
+          "nameKo": "행성 표면 6륜 우주 탐사 로버",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rugged white-and-orange six-wheeled planetary exploration rover with solar deck and sensor mast."
+        },
+        {
+          "id": "sf-w02-out-drill",
+          "nameKo": "행성 지질 시추 자동 채굴 드릴 리그",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy tripod planetary mining rig driving a steel auger drill into rocky ground."
+        },
+        {
+          "id": "sf-w02-out-habitat",
+          "nameKo": "모듈형 백색 행성 돔 텐트 쉘터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pressurized inflatable white-and-silver hexagonal planetary outpost dome with airlock hatch."
+        },
+        {
+          "id": "sf-w02-out-relay",
+          "nameKo": "행성 장거리 위성 통신 중계 타워",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall lattice planetary communications mast with dish array and blinking red beacon."
+        },
+        {
+          "id": "sf-w02-out-solar",
+          "nameKo": "행성 기지 전개형 태양광 날개 배열",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dual-wing deep-blue photovoltaic solar array angled toward sunlight on steel struts."
+        },
+        {
+          "id": "sf-w02-out-atmo",
+          "nameKo": "행성 대기 정화·산소 생성 타워",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cylindrical industrial terraforming atmospheric processor venting cool clean vapor."
+        },
+        {
+          "id": "sf-w02-out-beacon",
+          "nameKo": "행성 탐사 경계 발광 웨이포인트 말뚝",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact tripod survey beacon flashing cyan over rocky alien terrain."
+        },
+        {
+          "id": "sf-w02-out-ore-cr",
+          "nameKo": "채굴 희귀 광석·수정 운반 컨테이너",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open reinforced mining bin brimming with raw glowing cyan crystal ore chunks."
+        },
+        {
+          "id": "sf-w02-out-fence",
+          "nameKo": "전초기지 방어 레이저 경계 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Armored perimeter fence posts projecting faint twin cyan energy barrier wires."
+        },
+        {
+          "id": "sf-w02-out-tire-dc",
+          "nameKo": "행성 지면 로버 6륜 바퀴 자국(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dust decal showing crisp ribbed planetary rover tread marks.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b05": {
+      "title": "외계 행성 지형·발광 수정·고대 외계 유물 (10)",
+      "items": [
+        {
+          "id": "sf-w02-xno-crystal",
+          "nameKo": "외계 행성 거대 청록 에너지 수정 군락",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Jagged cluster of translucent luminous cyan alien crystals erupting from dark basalt."
+        },
+        {
+          "id": "sf-w02-xno-monolith",
+          "nameKo": "고대 외계 문명 검은 합금 오벨리스크",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sleek dark obsidian-alloy alien monolith floating slightly with glowing geometric glyphs."
+        },
+        {
+          "id": "sf-w02-xno-flora",
+          "nameKo": "외계 행성 발광 포자 우산 식물",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Bioluminescent teal-and-violet alien fungal tree with glowing underside gills."
+        },
+        {
+          "id": "sf-w02-xno-arch",
+          "nameKo": "고대 외계 워프 포털 석조 링 아치",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered metallic-stone ancient alien ring gate pulsing with pale cyan energy nodes."
+        },
+        {
+          "id": "sf-w02-xno-egg",
+          "nameKo": "미지 생물체 반투명 알 군락 둥지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Leathery organic alien pod cluster glowing faintly amber inside on rocky ground."
+        },
+        {
+          "id": "sf-w02-xno-geyser",
+          "nameKo": "행성 표면 증기 분출 화산 분화구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Craggy basalt hydrothermal vent puffing bright pale-cyan mineral steam."
+        },
+        {
+          "id": "sf-w02-xno-wreck",
+          "nameKo": "추락한 고대 탐사선 잔해 조각",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Half-buried scorched titanium starship wing wreckage sticking out of alien regolith."
+        },
+        {
+          "id": "sf-w02-xno-console",
+          "nameKo": "고대 외계 문명 부유 수정 제어반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Triangular dark-metal alien pedestal projecting floating geometric light runes."
+        },
+        {
+          "id": "sf-w02-xno-boulder",
+          "nameKo": "행성 표면 다공질 현무암 거석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered cratered grey-slate alien volcanic rock formation."
+        },
+        {
+          "id": "sf-w02-xno-crater-dc",
+          "nameKo": "행성 지면 소형 운석 충돌구(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable shallow impact crater decal with radial dust streaks.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b06": {
+      "title": "네온 우주 항구 상가·자판기·간판·노점 (10)",
+      "items": [
+        {
+          "id": "sf-w02-mkt-noodle",
+          "nameKo": "우주 항구 네온 즉석 누들 포장마차",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact cyber-station street noodle kiosk with glowing cyan sign, steam hood, and stools."
+        },
+        {
+          "id": "sf-w02-mkt-vend-a",
+          "nameKo": "우주 정거장 발광 음료·배터리 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek metallic vending machine displaying backlit blue cans and energy bars."
+        },
+        {
+          "id": "sf-w02-mkt-vend-b",
+          "nameKo": "정거장 캡슐 부품·칩 판매 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark-titanium street kiosk dispensing glowing hardware modules and data chips."
+        },
+        {
+          "id": "sf-w02-mkt-holo-ad",
+          "nameKo": "정거장 광장 부유 홀로그램 광고 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Metallic street projector plinth casting a vivid translucent cyan-and-gold holo banner."
+        },
+        {
+          "id": "sf-w02-mkt-stall",
+          "nameKo": "우주 암시장 중고 부품·칩 노점대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Canopied metal bazaar counter piled with circuit boards, optics, and glowing power cells."
+        },
+        {
+          "id": "sf-w02-mkt-phone",
+          "nameKo": "아공간 화상 공중전화 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved glass-and-chrome public holo-comm booth with glowing cyan keypad inside."
+        },
+        {
+          "id": "sf-w02-mkt-atm",
+          "nameKo": "은하 크레딧 무인 환전 ATM 단말기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact armored financial kiosk with backlit blue screen and card slot."
+        },
+        {
+          "id": "sf-w02-mkt-sign-v",
+          "nameKo": "우주 상가 세로 네온 LED 돌출 간판",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim vertical futuristic glowing cyan-and-amber storefront neon sign.",
+          "hang": true
+        },
+        {
+          "id": "sf-w02-mkt-bench",
+          "nameKo": "항구 상가 발광 하부조명 금속 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern cantilevered dark-steel plaza bench casting a clean cyan underglow."
+        },
+        {
+          "id": "sf-w02-mkt-grate-dc",
+          "nameKo": "상가 거리 네온 반사 빗물 웅덩이(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable metallic walkway decal with glowing cyan-and-amber puddle reflection.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b07": {
+      "title": "우주 정거장 세관·보안 검색대·감옥 구치소 (10)",
+      "items": [
+        {
+          "id": "sf-w02-sec-gate",
+          "nameKo": "우주 항구 승객 생체 보안 검색 아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek white-and-cyan full-body sci-fi security scanner portal with status bar."
+        },
+        {
+          "id": "sf-w02-sec-desk",
+          "nameKo": "항구 출입국 심사 관제 부스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Armored glass-fronted customs checkpoint desk with holographic passport scanner."
+        },
+        {
+          "id": "sf-w02-sec-cell",
+          "nameKo": "구치소 에너지 역장 차단 감방 벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy steel brig doorway frame sealed by shimmering vertical cyan energy forcefield bars."
+        },
+        {
+          "id": "sf-w02-sec-cctv",
+          "nameKo": "보안실 다중 감시 모니터 관제 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark security station desk with six tiled blue-lit surveillance camera screens."
+        },
+        {
+          "id": "sf-w02-sec-stasis",
+          "nameKo": "위험 죄수 정지장 격리 캡슐",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced hexagonal containment pod glowing amber with magnetic lock clamps."
+        },
+        {
+          "id": "sf-w02-sec-turret",
+          "nameKo": "천장·기둥형 보안 자동 스캔 카메라",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek armored turret camera housing with glowing crimson optical lens.",
+          "hang": true
+        },
+        {
+          "id": "sf-w02-sec-bollard",
+          "nameKo": "항구 통제구역 자동 승강 볼라드",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Row of thick titanium retractable security posts with glowing amber warning rings."
+        },
+        {
+          "id": "sf-w02-sec-locker",
+          "nameKo": "보안대원 압수품 보관 강철 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy numbered evidence lockers secured with glowing biometric keypad panels."
+        },
+        {
+          "id": "sf-w02-sec-sign",
+          "nameKo": "출입 제한 보안 구역 홀로 경고판",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact floor projector displaying a crisp amber holographic restricted-area icon."
+        },
+        {
+          "id": "sf-w02-sec-scan-dc",
+          "nameKo": "검색대 바닥 발자국 스캔 패드(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable glowing floor scanner plate with twin cyan footprint alignment markers.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b08": {
+      "title": "우주 교통·호버 바이크·셔틀 정류장·모노레일 (10)",
+      "items": [
+        {
+          "id": "sf-w02-trn-bike",
+          "nameKo": "네온 추진 호버 바이크 (가로)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek aerodynamic white-and-cyan hoverbike floating slightly above soft blue thrusters."
+        },
+        {
+          "id": "sf-w02-trn-car",
+          "nameKo": "궤도 시티 유선형 호버 세단 (가로)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Futuristic streamlined silver-and-blue hovercar with tinted wraparound canopy."
+        },
+        {
+          "id": "sf-w02-trn-bus",
+          "nameKo": "정거장 순환 무인 호버 셔틀 밴",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean boxy white-and-cyan automated orbital transit shuttle with wide windows."
+        },
+        {
+          "id": "sf-w02-trn-stop",
+          "nameKo": "모노레일 유리 돔 승강장 쉘터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved glass-and-titanium transit stop shelter with glowing holographic route map."
+        },
+        {
+          "id": "sf-w02-trn-charge",
+          "nameKo": "호버 비히클 급속 무선 충전 기둥",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek twin-port futuristic vehicle energy charging pylon with blue charge bar."
+        },
+        {
+          "id": "sf-w02-trn-ticket",
+          "nameKo": "궤도 열차 승차권 무인 발권 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern white-and-slate transit ticket machine with illuminated route touchscreen."
+        },
+        {
+          "id": "sf-w02-trn-turnst",
+          "nameKo": "승강장 자동 광선 개찰구 게이트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of brushed-steel transit turnstiles with glowing cyan tap-pass pads."
+        },
+        {
+          "id": "sf-w02-trn-board",
+          "nameKo": "우주항 출발·도착 대형 전광판 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall futuristic departure board listing orbital shuttle schedules in crisp cyan rows."
+        },
+        {
+          "id": "sf-w02-trn-luggage",
+          "nameKo": "승객용 자동 추종 부유 수하물 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hovering airport-style luggage sled stacked with sleek metallic space suitcases."
+        },
+        {
+          "id": "sf-w02-trn-lane-dc",
+          "nameKo": "호버 차선 바닥 청록 유도선(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable deck roadway decal of crisp dashed cyan hover-lane markers.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b09": {
+      "title": "사이버네틱스·클리닉·가상현실 아케이드 (10)",
+      "items": [
+        {
+          "id": "sf-w02-cyb-chair",
+          "nameKo": "사이버네틱스 신경 접속 리클라이너 의자",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Articulated metallic neuro-link surgery chair crowned with optical headset visor."
+        },
+        {
+          "id": "sf-w02-cyb-limb",
+          "nameKo": "의수·의족 바이오닉 부품 유리 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Backlit glass clinic showcase displaying sleek titanium prosthetic arms and optics."
+        },
+        {
+          "id": "sf-w02-cyb-vrpod",
+          "nameKo": "풀다이브 가상현실 체험 캡슐 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Futuristic dark-and-cyan egg-shaped VR simulation booth with glowing interior screen."
+        },
+        {
+          "id": "sf-w02-cyb-arcade",
+          "nameKo": "우주 정거장 홀로그램 아케이드 기기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek futuristic standing game cabinet projecting bright cyan pixel graphics."
+        },
+        {
+          "id": "sf-w02-cyb-sim",
+          "nameKo": "비행 시뮬레이터 3축 조종 캡슐",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact hydraulic-mounted cockpit simulator pod with wraparound cyan visor."
+        },
+        {
+          "id": "sf-w02-cyb-repair",
+          "nameKo": "임플란트·드론 정밀 납땜 수리 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tech workbench with illuminated magnifier lens, micro-servos, and glowing chip trays."
+        },
+        {
+          "id": "sf-w02-cyb-chip",
+          "nameKo": "신경 칩·소프트웨어 판매 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glass-top cyber-shop retail counter displaying glowing microchips and neural cables."
+        },
+        {
+          "id": "sf-w02-cyb-mirror",
+          "nameKo": "홀로그램 의상 피팅 스마트 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Full-length chrome smart-mirror projecting glowing blue silhouette scan lines."
+        },
+        {
+          "id": "sf-w02-cyb-sofa",
+          "nameKo": "아케이드 라운지 네온 테두리 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern low cyber-lounge bench accented with crisp cyan edge piping."
+        },
+        {
+          "id": "sf-w02-cyb-grid-dc",
+          "nameKo": "VR 훈련실 바닥 홀로 격자 패턴(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable luminous cyan holodeck grid floor decal.",
+          "decal": true
+        }
+      ]
+    },
+    "sf02_b10": {
+      "title": "우주선 외부 설비·선외 구조물·통신 안테나 (10)",
+      "items": [
+        {
+          "id": "sf-w02-ext-dish",
+          "nameKo": "선외 대형 파라볼라 심우주 안테나",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Articulated white deep-space satellite dish mounted on an armored hull turret base."
+        },
+        {
+          "id": "sf-w02-ext-thrust",
+          "nameKo": "선체 측면 자세제어 RCS 추진 노즐",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Quad-nozzle titanium maneuvering thruster cluster bolted to heavy hull plating."
+        },
+        {
+          "id": "sf-w02-ext-rad",
+          "nameKo": "선외 열방출 대형 라디에이터 핀",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Accordion-folded white-and-copper spacecraft thermal radiator panel array."
+        },
+        {
+          "id": "sf-w02-ext-hatch",
+          "nameKo": "선외 비상 탈출 포드 도킹 해치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Circular armored escape-pod launch ring set into reinforced hull deck."
+        },
+        {
+          "id": "sf-w02-ext-mast",
+          "nameKo": "정거장 외벽 기상·방사선 센서 마스트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek multi-probe scientific sensor spire blinking with cyan telemetry tips."
+        },
+        {
+          "id": "sf-w02-ext-tank",
+          "nameKo": "선외 구형 액체수소 추진제 탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ribbed spherical white-and-orange orbital propellant tank in a truss frame."
+        },
+        {
+          "id": "sf-w02-ext-light",
+          "nameKo": "선외 작업용 대형 LED 투광 조명탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored floodlight mast casting bright cool-white work illumination."
+        },
+        {
+          "id": "sf-w02-ext-rail",
+          "nameKo": "선외 우주유영 안전 핸드레일 바",
+          "w": 4,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Yellow-and-titanium EVA grab-rail bar bolted across exterior hull plates."
+        },
+        {
+          "id": "sf-w02-ext-box",
+          "nameKo": "선외 전력 접속 방수 정션 박스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rugged riveted metallic hull junction box with heavy insulated conduits."
+        },
+        {
+          "id": "sf-w02-ext-vent-dc",
+          "nameKo": "선체 외판 배기 그릴·리벳 패널(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable recessed hull vent louver decal with crisp metallic rivets.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

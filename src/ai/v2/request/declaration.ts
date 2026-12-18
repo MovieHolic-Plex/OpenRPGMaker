@@ -24,9 +24,10 @@ export const HERO_AGES = ["child", "young", "old"] as const;
  * "none" = 현대·학교·병원·단독 건물·맞춤 실내처럼 정해진 세계 구성기에 끼워 맞추면 안 되는 요청. 비우면 열린 요청으로 보고 기존 해시 풀이 고른다.
  */
 export const TURN_WORLDS = [
-  "beodeul", "snow_north", "desert_east", "pirate_isles", "sky_island",
+  "beodeul", "wild_frontier", "snow_north", "desert_east", "pirate_isles", "sky_island",
   "steampunk_city", "prehistoric", "sengoku_edo", "sf_station", "cyberpunk_city",
   "wasteland", "wizarding_world", "gothic_manor", "joseon_baram", "murim_wuxia",
+  "farm_valley", "hunter_gate", "occult_zombie",
   "none",
 ] as const;
 export type TurnWorld = typeof TURN_WORLDS[number];
@@ -57,20 +58,20 @@ export const TURN_DECLARATION_SCHEMA = {
   type: "object",
   description: "init: declare this turn once — what the request is. Tools, cards and checks follow this declaration (nothing is guessed from the request words). Omitted = scope edit with a small tool set.",
   properties: {
-    scope: { type: "string", enum: [...TURN_SCOPES], description: "question = only asks or wants to be shown something · audio = only music/sound work · wholeGame = make or finish a whole game · continue = carry on the previous run · place = build or rebuild a place (map) · edit = add or change people, objects, events, dialogue or data in what exists" },
+    scope: { type: "string", enum: [...TURN_SCOPES], description: "question = only asks or wants to be shown something · audio = only music/BGM/sound work (incl. setting all game music) · wholeGame = make or finish a whole game · continue = carry on the previous run · place = build or rebuild a place (map) · edit = add or change people, objects, events, dialogue or data in what exists" },
     oneRoom: { type: "boolean", description: "one room or one map only (or a one-room game such as an escape room)" },
     manyMaps: { type: "boolean", description: "several maps plus a story line in one go" },
-    audio: { type: "string", enum: [...TURN_AUDIO], description: "the request asks for background music, sound effects or both" },
+    audio: { type: "string", enum: [...TURN_AUDIO], description: "REQUIRED whenever the request mentions music/BGM/sound effects/tracks (even with scope edit/place/wholeGame) — loads store_find_music and the music guide" },
     encounters: { type: "boolean", description: "random encounters are wanted (or grinding/levelling that needs them)" },
     foes: { type: "boolean", description: "enemies/monsters to fight are wanted" },
     boss: { type: "boolean", description: "a boss fight is wanted" },
-    topics: { type: "array", items: { type: "string", enum: [...GAME_TOPICS] }, description: "game topics the request names (each loads its card line and tools)" },
+    topics: { type: "array", items: { type: "string", enum: [...GAME_TOPICS] }, description: "game topics the request names (each loads its card line and tools; fieldCommand = Chrono-style seamless on-map ATB/spatial/combo battle, tacticsBattle = 8x6 SRPG tactical grid battle, monsters/starter/trainer = Gen1 monster capture)" },
     kits: { type: "array", items: { type: "string", enum: [...TOOL_KIT_IDS] }, description: `tool kits this turn needs: ${TOOL_KIT_IDS.map((k) => `${k} = ${TOOL_KITS[k]}`).join("; ")}` },
     genre: { type: "string", enum: [...TURN_GENRES], description: "the game's genre when the request names one or you are making a whole game (adventure = sword-and-quest RPG; recall = flashback story; warm = slice of life)" },
     world: {
       type: "string",
       enum: [...TURN_WORLDS],
-      description: "when scope is wholeGame on a new project: pick the world chipset that matches the request's setting — beodeul (medieval countryside/fantasy) · snow_north (snowy north) · desert_east (Arabian desert/oasis/palace) · pirate_isles (tropical pirate islands) · sky_island (floating sky islands) · steampunk_city (Victorian brass/clocktower/steam/gears) · prehistoric (primeval/dinosaur) · sengoku_edo (Edo Japan) · sf_station (space station/moon) · cyberpunk_city (neon cyberpunk) · wasteland (post-apocalyptic ruins) · wizarding_world (magic school/castle/clocktower/dorm) · gothic_manor (haunted gothic manor/crypt) · joseon_baram (Joseon Korea) · murim_wuxia (wuxia martial world) · none (modern Korean/Japanese city, school, hospital, custom interior or unique setting that should NOT be forced into a preset world). Omit ONLY when the request has no specific setting and any world works.",
+      description: "when scope is wholeGame on a new project: pick the world chipset that matches the request's setting — beodeul (medieval countryside/fantasy) · wild_frontier (BoTW-style open-world fantasy kingdom: highlands/plateaus, Sheikah shrines, 4-biome caves, Kakariko/Hateno/Lurelin villages, Zora/Goron/Gerudo/Rito domains, Hyrule Castle, Temple of Time, Korok Forest/Great Deku Tree & live animations) · snow_north (snowy north) · desert_east (Arabian desert/oasis/palace) · pirate_isles (tropical pirate islands) · sky_island (floating sky islands) · steampunk_city (Victorian brass/clocktower/steam/gears) · prehistoric (primeval/dinosaur) · sengoku_edo (Edo Japan) · sf_station (space station/moon) · cyberpunk_city (neon cyberpunk) · wasteland (post-apocalyptic ruins) · wizarding_world (magic school/castle/clocktower/dorm) · gothic_manor (haunted gothic manor/crypt) · joseon_baram (Joseon Korea) · murim_wuxia (wuxia martial world) · farm_valley (pastoral farm/ranch/orchard/festival valley) · hunter_gate (modern dungeon-gate hunter guild/bunker) · occult_zombie (quarantined zombie/occult outbreak district/shrine/hospital) · none (modern Korean/Japanese city, school, hospital, custom interior or unique setting that should NOT be forced into a preset world). Omit ONLY when the request has no specific setting and any world works.",
     },
     hero: { type: "object", properties: { gender: { type: "string", enum: [...HERO_GENDERS] }, age: { type: "string", enum: [...HERO_AGES] } }, description: "the player hero's look when the request says who the hero is (a girl → female child; a heroine → female young; an old man → male old)" },
     jobs: { type: "array", items: { type: "string", enum: [...TURN_JOBS] }, description: "small-job shape: people = place new people · logic = conditions, dialogue or events · move = move or remove existing things · sell = buying and selling" },

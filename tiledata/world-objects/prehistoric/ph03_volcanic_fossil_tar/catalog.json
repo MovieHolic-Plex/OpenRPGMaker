@@ -1,0 +1,878 @@
+{
+  "code": "PH03",
+  "slug": "ph03_volcanic_fossil_tar",
+  "nameKo": "화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "batches": {
+    "ph03_b01": {
+      "title": "현무암 주상절리·흑요석 노두·화산 유리 암석군 (10)",
+      "items": [
+        {
+          "id": "ph-w03-bas-col",
+          "nameKo": "육각 현무암 주상절리 기둥군",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Clustered dark grey hexagonal basalt columns stepping up at staggered volcanic heights."
+        },
+        {
+          "id": "ph-w03-bas-obs",
+          "nameKo": "날카로운 흑요석 유리 암맥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Jagged glossy blue-black volcanic obsidian blades jutting from dark basalt scree."
+        },
+        {
+          "id": "ph-w03-bas-arc",
+          "nameKo": "현무암 천연 용암 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark weathered volcanic basalt bridge arch glowing faintly with warm embers underneath."
+        },
+        {
+          "id": "ph-w03-bas-bld",
+          "nameKo": "구멍 송송 뚫린 거대 현무암",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive porous dark volcanic boulder dusted with pale grey volcanic ash."
+        },
+        {
+          "id": "ph-w03-bas-spr",
+          "nameKo": "뾰족한 화산 용암 첨탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall twisted spindle of cooled black pahoehoe lava rising sharply from basalt rock."
+        },
+        {
+          "id": "ph-w03-bas-stp",
+          "nameKo": "계단식 주상절리 암반 턱",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad terraced platform of flat-topped hexagonal basalt blocks."
+        },
+        {
+          "id": "ph-w03-bas-scr",
+          "nameKo": "현무암·흑요석 자갈 무더기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angular talus heap of fractured basalt blocks and shiny obsidian shards."
+        },
+        {
+          "id": "ph-w03-bas-pil",
+          "nameKo": "기울어진 육각 현무암 석주",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Leaning bundle of cracked hexagonal volcanic pillars flecked with yellow sulfur."
+        },
+        {
+          "id": "ph-w03-bas-crg",
+          "nameKo": "용암 껍질 갈라진 암반 둔덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Domed crust of ropy cooled basalt showing warm orange heat deep inside fissures."
+        },
+        {
+          "id": "ph-w03-bas-pum",
+          "nameKo": "가벼운 다공질 화산 부석 무더기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of pale-grey pitted volcanic pumice rocks resting on dark ash."
+        }
+      ]
+    },
+    "ph03_b02": {
+      "title": "용암 분기공·유황 온천·간헐천·열수 분출구 (10)",
+      "items": [
+        {
+          "id": "ph-w03-lav-vnt",
+          "nameKo": "불타는 소형 용암 분기공",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Craggy basalt cone crater brimming with molten orange-yellow magma."
+        },
+        {
+          "id": "ph-w03-lav-gey",
+          "nameKo": "증기 뿜는 태고 간헐천 굴뚝",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Pale mineral-encrusted geyser cone erupting a bright plume of white-cyan steam."
+        },
+        {
+          "id": "ph-w03-lav-sul",
+          "nameKo": "노란 유황 결정 화산 분출구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steaming rocky fissure ringed with bright yellow crystalline sulfur deposits."
+        },
+        {
+          "id": "ph-w03-lav-spa",
+          "nameKo": "청록 열수 유황 온천 웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Steaming terraced mineral hot spring glowing vibrant cyan-teal with ochre rim."
+        },
+        {
+          "id": "ph-w03-lav-mud",
+          "nameKo": "부글거리는 진흙 열수 구덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Grey volcanic mudpot bubbling with concentric rings and faint steam wisps."
+        },
+        {
+          "id": "ph-w03-lav-fis",
+          "nameKo": "용암 흐르는 갈라진 균열",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Jagged glowing magma crack splitting dark volcanic basalt ground.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-lav-ter",
+          "nameKo": "계단식 석회 화산 온천단",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cream-and-ochre travertine sinter terraces holding shallow steaming teal pools."
+        },
+        {
+          "id": "ph-w03-lav-cnd",
+          "nameKo": "식어가는 붉은 화산탄 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked teardrop volcanic bomb boulder still glowing red-orange in its seams."
+        },
+        {
+          "id": "ph-w03-lav-chm",
+          "nameKo": "유황 연기 피어오르는 돌굴뚝",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall hollow dark fumarole chimney venting yellowish volcanic haze."
+        },
+        {
+          "id": "ph-w03-lav-ash",
+          "nameKo": "화산재 쌓인 검은 둔덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wind-rippled drift of fine charcoal volcanic ash embedded with pale charred twigs."
+        }
+      ]
+    },
+    "ph03_b03": {
+      "title": "부글거리는 타르 웅덩이·아스팔트 늪·매몰 뼈대 (10)",
+      "items": [
+        {
+          "id": "ph-w03-tar-pit",
+          "nameKo": "거대 부글거리는 검은 타르 늪",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wide glossy dark-ink tar pit bubbling with domed blisters and half-sunk logs."
+        },
+        {
+          "id": "ph-w03-tar-tsk",
+          "nameKo": "타르 늪에 잠긴 매머드 엄니",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Dark tar pool with gleaming curved ivory tusks and skull crown jutting upward."
+        },
+        {
+          "id": "ph-w03-tar-rib",
+          "nameKo": "타르에 갇힌 공룡 갈비뼈대",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sticky asphalt mire trapping curved pale dinosaur ribs and half-submerged vertebrae."
+        },
+        {
+          "id": "ph-w03-tar-sab",
+          "nameKo": "타르 가장자리 검치호 해골",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tar-stained sabertooth skull with long curved fangs resting on black asphalt crust."
+        },
+        {
+          "id": "ph-w03-tar-bbl",
+          "nameKo": "거대 가스 방울 터지는 타르 구멍",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small viscous tar seep swelling with a glossy dark-blue-black gas bubble."
+        },
+        {
+          "id": "ph-w03-tar-oil",
+          "nameKo": "무지개빛 원시 석유 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shallow dark oil-seep puddle reflecting iridescent teal, purple, and amber rings.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-tar-trp",
+          "nameKo": "타르 굳은 고목 뼈대 잔해",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Blackened tar-coated dead snag leaning awkwardly out of a hardened asphalt rim."
+        },
+        {
+          "id": "ph-w03-tar-jaw",
+          "nameKo": "타르 웅덩이 육식공룡 턱뼈",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Serrated giant jawbone protruding at an angle from glossy dark tar."
+        },
+        {
+          "id": "ph-w03-tar-stp",
+          "nameKo": "타르 늪 건너는 뼈·돌 징검다리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Treacherous stepping path of sunken boulders and bleached femurs across tar.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-tar-sep",
+          "nameKo": "바위 틈 흘러내리는 천연 타르",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked cliff boulder weeping thick glossy dark asphalt streaks onto gravel."
+        }
+      ]
+    },
+    "ph03_b04": {
+      "title": "거대 공룡 두개골·척추·갈비뼈·발톱 화석군 (10)",
+      "items": [
+        {
+          "id": "ph-w03-fos-trx",
+          "nameKo": "거대 티라노사우루스 두개골",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive weathered cream-ivory tyrannosaur skull with gaping serrated jaws half-buried in ochre dirt."
+        },
+        {
+          "id": "ph-w03-fos-tri",
+          "nameKo": "거대 트리케라톱스 삼각뿔 해골",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Broad frilled ceratopsian skull with three sweeping ivory horns resting among ferns."
+        },
+        {
+          "id": "ph-w03-fos-rib",
+          "nameKo": "거대 용각류 아치형 갈비뼈대",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curving ribcage cage of massive bleached prehistoric ribs forming a dramatic natural tunnel."
+        },
+        {
+          "id": "ph-w03-fos-spn",
+          "nameKo": "구불구불 이어진 거대 척추 화석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Articulated curving row of massive sun-bleached dinosaur vertebrae emerging from earth."
+        },
+        {
+          "id": "ph-w03-fos-stg",
+          "nameKo": "스테고사우루스 등판 골판 화석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of diamond-shaped fossilized stegosaur dorsal plates and tail spikes embedded in stone."
+        },
+        {
+          "id": "ph-w03-fos-clw",
+          "nameKo": "거대 수각류 발뼈·발톱 화석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Giant articulated three-toed fossilized raptor foot with sickle-shaped claw."
+        },
+        {
+          "id": "ph-w03-fos-fem",
+          "nameKo": "거대 공룡 대퇴골 뼈대 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crossed massive bleached prehistoric thigh bones resting beside ochre rocks."
+        },
+        {
+          "id": "ph-w03-fos-tal",
+          "nameKo": "채찍 꼬리뼈 화석 열",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long tapering curve of prehistoric tail vertebrae half-buried in sand.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-fos-egg",
+          "nameKo": "화석화된 석회 공룡알 클러치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stone-embedded cluster of mineralized fossil dinosaur eggs cracked in cross-section."
+        },
+        {
+          "id": "ph-w03-fos-pil",
+          "nameKo": "공룡 유골 무덤 뼈 무더기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Jumbled graveyard heap of sun-bleached prehistoric skulls, ribs, and limb bones."
+        }
+      ]
+    },
+    "ph03_b05": {
+      "title": "매머드·검치호·익룡·수장룡 유골·상아 군락 (10)",
+      "items": [
+        {
+          "id": "ph-w03-bon-mam",
+          "nameKo": "거대 매머드 두개골과 쌍엄니",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Towering bleached woolly mammoth skull with two grand sweeping spiral ivory tusks."
+        },
+        {
+          "id": "ph-w03-bon-tsk",
+          "nameKo": "땅에 꽂힌 거대 매머드 상아쌍",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Matched pair of massive weathered ivory tusks arching skyward from mossy rocks."
+        },
+        {
+          "id": "ph-w03-bon-elk",
+          "nameKo": "거대 큰뿔사슴 해골과 뿔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bleached prehistoric megaloceros skull crowned with wide palmate antlers."
+        },
+        {
+          "id": "ph-w03-bon-ptr",
+          "nameKo": "날개 펼친 익룡 골격 화석",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Delicate fossilized pterosaur skeleton with long crested beak and splayed wing bones.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-bon-pls",
+          "nameKo": "긴 목 수장룡 해안 유골",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sinuous fossilized plesiosaur neck, flippers, and ribcage stranded on stone."
+        },
+        {
+          "id": "ph-w03-bon-shk",
+          "nameKo": "거대 메갈로돈 턱뼈 아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Enormous semicircular prehistoric shark jaw lined with rows of triangular serrated teeth."
+        },
+        {
+          "id": "ph-w03-bon-slh",
+          "nameKo": "거대 땅늘보 골격 바위덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy fossilized giant ground-sloth pelvis and long curved claw bones."
+        },
+        {
+          "id": "ph-w03-bon-arm",
+          "nameKo": "글립토돈 거대 갑주 화석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Domed tessellated fossil carapace of a giant prehistoric armadillo half-buried in clay."
+        },
+        {
+          "id": "ph-w03-bon-tur",
+          "nameKo": "거대 아르켈론 바다거북 등껍질",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Oversized ribbed prehistoric sea-turtle shell resting on gravel."
+        },
+        {
+          "id": "ph-w03-bon-hrd",
+          "nameKo": "초식짐승 뿔·두개골 산포",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Group of smaller weathered ancient bison and rhino skulls in dry grass."
+        }
+      ]
+    },
+    "ph03_b06": {
+      "title": "암모나이트·삼엽충·거대 어룡 석회암 화석 벽면/석판 (10)",
+      "items": [
+        {
+          "id": "ph-w03-slb-amm",
+          "nameKo": "거대 나선 암모나이트 석판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Standing mossy limestone slab displaying a huge ribbed spiral ammonite fossil."
+        },
+        {
+          "id": "ph-w03-slb-trl",
+          "nameKo": "대형 삼엽충 군집 화석 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat dark shale slab studded with three finely ridged prehistoric trilobites."
+        },
+        {
+          "id": "ph-w03-slb-fsh",
+          "nameKo": "고대 경골어류 화석 석판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Split pale sedimentary slab preserving a complete ribbed prehistoric fish skeleton."
+        },
+        {
+          "id": "ph-w03-slb-frn",
+          "nameKo": "고대 양치식물 잎맥 화석석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark slate stone imprinted with delicate pale prehistoric fern frond impressions."
+        },
+        {
+          "id": "ph-w03-slb-ich",
+          "nameKo": "거대 어룡 전신 화석 암반",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad limestone outcrop exposing a long-snouted ichthyosaur fossil in relief."
+        },
+        {
+          "id": "ph-w03-slb-crn",
+          "nameKo": "바다나리 군락 석회암 벽판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vertical pale fossil slab carved with feathery prehistoric crinoid stems.",
+          "hang": true
+        },
+        {
+          "id": "ph-w03-slb-drg",
+          "nameKo": "거대 고대 잠자리 화석 석판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fine-grained limestone plate preserving giant veined dragonfly wings."
+        },
+        {
+          "id": "ph-w03-slb-str",
+          "nameKo": "고대 스트로마톨라이트 돔군",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of banded domed primordial microbial reef mounds near shallow water."
+        },
+        {
+          "id": "ph-w03-slb-shl",
+          "nameKo": "거대 오르토세라스 직각조개 화석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long tapering chambered prehistoric nautiloid shell embedded in grey stone."
+        },
+        {
+          "id": "ph-w03-slb-fpt",
+          "nameKo": "화석화된 삼지 공룡 발자국 암판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hardened sandstone slab bearing twin sunken fossil dinosaur tracks.",
+          "decal": true
+        }
+      ]
+    },
+    "ph03_b07": {
+      "title": "석회 동굴 종유석·석순·석주·동굴 수정 군락 (10)",
+      "items": [
+        {
+          "id": "ph-w03-cav-stm",
+          "nameKo": "거대 석회암 동굴 석순군",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of ridged cream-and-stone limestone stalagmites dripping pale mineral sheen."
+        },
+        {
+          "id": "ph-w03-cav-pil",
+          "nameKo": "천장 이어진 거대 동굴 석주",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive fluted cavern limestone column formed by fused stalactite and stalagmite."
+        },
+        {
+          "id": "ph-w03-cav-flw",
+          "nameKo": "커튼형 동굴 유석 폭포 벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rippled amber-and-cream drapery of wet cave flowstone formations."
+        },
+        {
+          "id": "ph-w03-cav-pol",
+          "nameKo": "동굴 석회화 단구 물웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shallow scalloped rimstone cave pool holding crystal-clear cyan subterranean water."
+        },
+        {
+          "id": "ph-w03-cav-qtz",
+          "nameKo": "동굴 발광 청록 수정 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Prismatic cluster of glowing cyan-teal cave crystals erupting from dark rock."
+        },
+        {
+          "id": "ph-w03-cav-amb",
+          "nameKo": "동굴 황금 방해석 결정군",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Chunky translucent golden-orange calcite crystals studded on grey limestone."
+        },
+        {
+          "id": "ph-w03-cav-bat",
+          "nameKo": "동굴 박쥐 구아노·뼈 둔덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark cave-floor mound of guano dotted with pale tiny bones and glowing cave fungi."
+        },
+        {
+          "id": "ph-w03-cav-msh",
+          "nameKo": "동굴 발광 푸른 버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate pale-blue luminescent cavern mushrooms sprouting around wet stalagmites."
+        },
+        {
+          "id": "ph-w03-cav-brn",
+          "nameKo": "동굴곰 발톱 자국 바위벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall cave boulder scarred with deep parallel prehistoric cave-bear claw marks."
+        },
+        {
+          "id": "ph-w03-cav-pit",
+          "nameKo": "어두운 석회 동굴 수직 싱크홀",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ragged limestone sinkhole opening ringed by stalagmite nubs and hanging roots.",
+          "decal": true
+        }
+      ]
+    },
+    "ph03_b08": {
+      "title": "황금 호박 원석 광맥·화산 수정·원시 적철광·부싯돌 노두 (10)",
+      "items": [
+        {
+          "id": "ph-w03-ore-amb",
+          "nameKo": "거대 황금 호박 원석 노두",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy ancient cliff boulder inlaid with huge glowing golden amber chunks."
+        },
+        {
+          "id": "ph-w03-ore-flt",
+          "nameKo": "흑요석·부싯돌 채굴 암맥",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark chert-and-obsidian seam chipped with prehistoric mining marks and loose nodules."
+        },
+        {
+          "id": "ph-w03-ore-och",
+          "nameKo": "붉은 적철광 안료 광맥 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rust-crimson hematite ochre outcrop streaked with powdery red pigment."
+        },
+        {
+          "id": "ph-w03-ore-cop",
+          "nameKo": "원시 자연동 녹청 광석 덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy weathered boulder veined with raw coppery-orange metal and teal verdigris."
+        },
+        {
+          "id": "ph-w03-ore-jad",
+          "nameKo": "태고 비취 옥석 원석 노두",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Smooth stream-washed boulder revealing lustrous deep-emerald prehistoric jade core."
+        },
+        {
+          "id": "ph-w03-ore-qtz",
+          "nameKo": "우유빛 석영 암맥 돌무더기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angular milky-white quartz veins cutting sharply across dark slate rock."
+        },
+        {
+          "id": "ph-w03-ore-slt",
+          "nameKo": "붉은 암염 결정 절벽 덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crystalline pinkish-white rock-salt outcrop licked smooth by prehistoric herds."
+        },
+        {
+          "id": "ph-w03-ore-pyt",
+          "nameKo": "황철석 부싯돌 불씨 광맥",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cubic brassy-gold iron pyrite crystals clustered inside dark volcanic basalt."
+        },
+        {
+          "id": "ph-w03-ore-geo",
+          "nameKo": "쪼개진 거대 수정 정동 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked spherical basalt geode exposing a dazzling hollow of cyan-purple crystals."
+        },
+        {
+          "id": "ph-w03-ore-pet",
+          "nameKo": "보석화된 태고 규화목 원목",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen prehistoric tree trunk completely petrified into banded ochre, red, and stone."
+        }
+      ]
+    },
+    "ph03_b09": {
+      "title": "적토 협곡 기암·풍화 바위 아치·선인장·건조 관목 (10)",
+      "items": [
+        {
+          "id": "ph-w03-cyn-hod",
+          "nameKo": "적토 협곡 버섯모양 기암",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Wind-carved red-ochre canyon hoodoo pillar topped by a wide flat sandstone caprock."
+        },
+        {
+          "id": "ph-w03-cyn-arc",
+          "nameKo": "붉은 사암 천연 협곡 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Striated terracotta-ochre natural sandstone arch bridging red gravel."
+        },
+        {
+          "id": "ph-w03-cyn-mes",
+          "nameKo": "층리 무늬 붉은 암반 단구",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped horizontal strata of sun-baked crimson and ochre canyon sandstone."
+        },
+        {
+          "id": "ph-w03-cyn-shb",
+          "nameKo": "건조 협곡 가시 관목 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gnarled olive-sage desert scrub bush with dry ochre twigs and tiny thorns."
+        },
+        {
+          "id": "ph-w03-cyn-agv",
+          "nameKo": "태고 건조 소철·용설란 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Spiky rosette of blue-green leathery prehistoric desert succulent blades."
+        },
+        {
+          "id": "ph-w03-cyn-trp",
+          "nameKo": "바람에 깎인 고사목 그루터기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twisted sun-bleached driftwood snag perched among red canyon pebbles."
+        },
+        {
+          "id": "ph-w03-cyn-cairn",
+          "nameKo": "적토 돌무더기 길잡이 탑",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked flat red sandstone slabs forming an ancient desert trail cairn."
+        },
+        {
+          "id": "ph-w03-cyn-crk",
+          "nameKo": "말라붙은 진흙 거북등 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-baked polygonal cracked ochre mudflat crust.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-cyn-skl",
+          "nameKo": "협곡 모래 반묻힌 짐승 해골",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-bleached horned skull resting beside dry canyon grass and red gravel."
+        },
+        {
+          "id": "ph-w03-cyn-oas",
+          "nameKo": "협곡 틈 작은 야자 웅덩이",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tiny shaded canyon water seep ringed by bright emerald sedge and red boulders."
+        }
+      ]
+    },
+    "ph03_b10": {
+      "title": "화산재 균열·용암 웅덩이 데칼·화석 발자국·뼈 조각 산포 (10)",
+      "items": [
+        {
+          "id": "ph-w03-dec-lav",
+          "nameKo": "작은 끓는 용암 웅덩이 데칼",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glowing molten orange-yellow lava puddle crusted around dark basalt edges.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-ash",
+          "nameKo": "화산재 바람결 퇴적 패치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Soft charcoal volcanic ash drift scattered with pale pumice pebbles.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-sul",
+          "nameKo": "유황 가루 물든 화산 지면",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bright yellow sulfur-stained stone patch around tiny steaming pinhole cracks.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-tar",
+          "nameKo": "작은 검은 타르 얼룩 웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glossy black tar splatter pooled over cracked stone.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-bon",
+          "nameKo": "부서진 선사 뼈 조각 산포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of bleached rib fragments, teeth, and vertebrae on dirt.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-obs",
+          "nameKo": "흑요석 파편 흩어진 지면",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glinting black obsidian chips and flint flakes scattered over basalt.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-crk",
+          "nameKo": "검은 현무암 균열 무늬",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Radiating fractures across dark volcanic rock surface.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-shl",
+          "nameKo": "고대 조개껍질 화석 자갈판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat gravel scatter embedded with tiny spiral fossil shells.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-emb",
+          "nameKo": "식어가는 붉은 숯불 자국",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Smoldering orange-red ash embers glowing gently on dark earth.",
+          "decal": true
+        },
+        {
+          "id": "ph-w03-dec-och",
+          "nameKo": "적토 발자국·벽화 안료 얼룩",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Powdery red-ochre and white-chalk pigment spills beside flat stone.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

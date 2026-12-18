@@ -149,7 +149,7 @@ const specs = {
   setWeather: {
     title: "날씨 설정",
     fields: {
-      weather: choice("날씨 효과 없음, 비, 폭풍, 눈, 안개 중 하나.", ["none", "rain", "storm", "snow", "fog"]),
+      weather: choice("날씨 효과 없음, 비, 폭풍, 눈, 안개, 유성우, 꽃잎 중 하나.", ["none", "rain", "storm", "snow", "fog", "meteor", "petals"]),
       intensity: fraction("날씨 효과의 세기. 0은 없음, 1은 최대."),
       transitionMs: time("날씨가 바뀌는 시간(밀리초)."),
     },

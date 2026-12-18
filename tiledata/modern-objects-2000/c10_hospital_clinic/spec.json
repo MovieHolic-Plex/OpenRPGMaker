@@ -1,0 +1,3063 @@
+{
+  "packId": "mo2k-c10-hospital-clinic",
+  "title": "현대 오브젝트 2000 C10 — 병원·약국·클리닉 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (병원·약국·클리닉, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C10 (병원·약국·클리닉), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c10",
+    "3/4",
+    "object-gen-v2",
+    "의료",
+    "병원",
+    "약국",
+    "클리닉"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c10-hosp-bed-std",
+      "name": "입원실 전동 병원 침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "입원실 전동 병원 침대 (병원·약국·클리닉 · c10_b01) — Clean modern adjustable hospital bed with pale-blue folded blanket, white pillow, chrome side rails, and head panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "입원실 전동 병원 침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-icu-bed-monitor",
+      "name": "중환자실(ICU) 침대 & 생체모니터",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "중환자실(ICU) 침대 & 생체모니터 (병원·약국·클리닉 · c10_b01) — Intensive-care motorized bed flanked by a glowing green ECG vital-signs monitor and infusion pump tower",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "중환자실(ICU) 침대 & 생체모니터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-iv-drip-stand",
+      "name": "이동식 링거 수액 폴대(2백)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 링거 수액 폴대(2백) (병원·약국·클리닉 · c10_b01) — Slim chrome 5-caster rolling hospital IV pole hanging two translucent saline & nutrient drip bags with tubing",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "이동식 링거 수액 폴대(2백)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-bedside-locker",
+      "name": "병실 침대협탁 & 식사 오버테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병실 침대협탁 & 식사 오버테이블 (병원·약국·클리닉 · c10_b01) — Warm cream-and-wood hospital bedside cabinet with rolling meal overbed tray holding water carafe, cup, and fruit basket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병실 침대협탁 & 식사 오버테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-privacy-screen",
+      "name": "병실 이동식 3단 커튼 파티션",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "병실 이동식 3단 커튼 파티션 (병원·약국·클리닉 · c10_b01) — Three-panel folding rolling hospital privacy screen draped in calm pastel-mint and cream pleated fabric",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병실 이동식 3단 커튼 파티션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-vitals-cart-mon",
+      "name": "이동식 활력징후(ECG) 모니터 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 활력징후(ECG) 모니터 카트 (병원·약국·클리닉 · c10_b01) — Rolling clinical vitals cart topped with a slim screen displaying crisp green heartbeat waveform, SpO2, and blood pressure",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "이동식 활력징후(ECG) 모니터 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-oxygen-tank-cart",
+      "name": "의료용 산소통 이동 카트",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "의료용 산소통 이동 카트 (병원·약국·클리닉 · c10_b01) — Compact green-and-silver medical oxygen cylinder strapped onto a wheeled hand dolly with brass pressure gauge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "의료용 산소통 이동 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-wheelchair-hosp",
+      "name": "병원용 접이식 휠체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병원용 접이식 휠체어 (병원·약국·클리닉 · c10_b01) — Crisp chrome-and-navy modern hospital wheelchair with spoked rear wheels, footrests, and push handles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원용 접이식 휠체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-stretcher-gurney",
+      "name": "응급실 이동식 환자 침대(스트레처)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "응급실 이동식 환자 침대(스트레처) (병원·약국·클리닉 · c10_b01) — Wheeled hospital transport gurney with padded teal mattress, foldable chrome rails, and lower oxygen-tank tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급실 이동식 환자 침대(스트레처)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-caregiver-sofa",
+      "name": "입원실 보호자용 접이식 간이침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "입원실 보호자용 접이식 간이침대 (병원·약국·클리닉 · c10_b01) — Compact beige vinyl hospital-room caregiver sleeper sofa with folded plaid throw blanket and pillow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "입원실 보호자용 접이식 간이침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-doctor-desk-exam",
+      "name": "외래 진료실 의사 책상 & 듀얼모니터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "외래 진료실 의사 책상 & 듀얼모니터 (병원·약국·클리닉 · c10_b02) — Clean white clinic doctor's desk with slim X-ray/EMR dual monitors, stethoscope, chart folder, and swivel chair",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "외래 진료실 의사 책상 & 듀얼모니터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-exam-table-clin",
+      "name": "진료실 진찰대 & 발판 스텝",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진료실 진찰대 & 발판 스텝 (병원·약국·클리닉 · c10_b02) — Padded sky-blue vinyl clinic examination couch with paper roll head strip, storage drawers, and steel step stool",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "진료실 진찰대 & 발판 스텝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-xray-lightbox",
+      "name": "벽걸이 X-ray 필름 판독 뷰박스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 X-ray 필름 판독 뷰박스 (병원·약국·클리닉 · c10_b02) — Backlit white medical X-ray illuminator wall panel displaying glowing monochrome chest ribcage & skull radiographs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "벽걸이 X-ray 필름 판독 뷰박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-bp-monitor-auto",
+      "name": "병원 복도 자동 혈압 측정기 대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병원 복도 자동 혈압 측정기 대 (병원·약국·클리닉 · c10_b02) — Clinical corridor sit-down automatic arm-cuff blood-pressure kiosk on a white desk with stool and receipt printer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원 복도 자동 혈압 측정기 대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-ultrasound-mach",
+      "name": "초음파 진단기(소노) 이동 장비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "초음파 진단기(소노) 이동 장비 (병원·약국·클리닉 · c10_b02) — Wheeled sleek white diagnostic ultrasound console with slim monitor displaying dark scan image, keyboard, and probe holders",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "초음파 진단기(소노) 이동 장비"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-ent-unit-clinic",
+      "name": "이비인후과 진료유닛 & 흡인기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이비인후과 진료유닛 & 흡인기 (병원·약국·클리닉 · c10_b02) — Clean stainless-and-white ENT doctor workstation stocked with spray bottles, suction tubes, cotton jars, and examination stool",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "이비인후과 진료유닛 & 흡인기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-eye-exam-slit",
+      "name": "안과 세극등·시력굴절 검사대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "안과 세극등·시력굴절 검사대 (병원·약국·클리닉 · c10_b02) — Ophthalmology motorized table holding an optical slit-lamp chin-rest microscope and glowing lens analyzer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "안과 세극등·시력굴절 검사대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pediatric-scale",
+      "name": "소아과 영유아 체중계 & 기린 키재기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "소아과 영유아 체중계 & 기린 키재기 (병원·약국·클리닉 · c10_b02) — Cheerful pastel pediatric clinic counter with curved digital baby scale beside a playful yellow giraffe height chart",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "소아과 영유아 체중계 & 기린 키재기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-med-supply-cab",
+      "name": "진료실 유리문 의료기구·붕대장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "진료실 유리문 의료기구·붕대장 (병원·약국·클리닉 · c10_b02) — Tall white clinical glass-front cabinet neatly lined with gauze rolls, syringes, disinfectant bottles, and kidney trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "진료실 유리문 의료기구·붕대장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-anatomy-poster-c",
+      "name": "진료실 인체 근육·신경 해부도 액자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진료실 인체 근육·신경 해부도 액자 (병원·약국·클리닉 · c10_b02) — Framed clinical educational wall chart illustrating human anatomy & circulatory diagrams in crisp red/blue detail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "진료실 인체 근육·신경 해부도 액자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-mri-scanner-lg",
+      "name": "영상의학과 대형 MRI·CT 스캐너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "영상의학과 대형 MRI·CT 스캐너 (병원·약국·클리닉 · c10_b03) — Sleek futuristic white circular-bore hospital MRI/CT diagnostic scanner ring with sliding padded patient table and cyan accent LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "영상의학과 대형 MRI·CT 스캐너"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-operating-table",
+      "name": "수술실 중앙 전동 수술대 & 무영등",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "수술실 중앙 전동 수술대 & 무영등 (병원·약국·클리닉 · c10_b03) — Sterile articulated stainless-and-teal surgical operating table lit from above by a glowing multi-lens surgical shadowless lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "수술실 중앙 전동 수술대 & 무영등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-anesthesia-mach",
+      "name": "수술실 전신마취기·인공호흡기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수술실 전신마취기·인공호흡기 (병원·약국·클리닉 · c10_b03) — Hospital surgical anesthesia workstation with twin gas flowmeters, slim vital monitor, breathing bellows, and drawers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "수술실 전신마취기·인공호흡기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-crash-cart-er",
+      "name": "응급실 빨간 코드블루 제세동 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "응급실 빨간 코드블루 제세동 카트 (병원·약국·클리닉 · c10_b03) — Iconic bright-crimson emergency medical crash cart topped with a biphasic defibrillator monitor and defibrillator paddles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급실 빨간 코드블루 제세동 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-surgical-tray-st",
+      "name": "수술실 스텐 기구상(메스·포셉)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수술실 스텐 기구상(메스·포셉) (병원·약국·클리닉 · c10_b03) — Rolling chrome surgical Mayo stand draped with sterile teal cloth neatly laying out scalpels, clamps, and gauze",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "수술실 스텐 기구상(메스·포셉)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-xray-c-arm-unit",
+      "name": "이동식 C-Arm X선 촬영 장비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 C-Arm X선 촬영 장비 (병원·약국·클리닉 · c10_b03) — Curved white-and-charcoal hospital mobile C-arm fluoroscopy X-ray machine on lockable heavy casters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "이동식 C-Arm X선 촬영 장비"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-scrub-sink-or",
+      "name": "수술실 앞 스텐 손소독 스크럽 싱크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수술실 앞 스텐 손소독 스크럽 싱크 (병원·약국·클리닉 · c10_b03) — Deep two-bay brushed stainless surgical scrub basin with tall gooseneck sensor faucets and betadine soap dispensers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "수술실 앞 스텐 손소독 스크럽 싱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-blood-bank-frz",
+      "name": "응급실 혈액은행 전용 유리냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "응급실 혈액은행 전용 유리냉장고 (병원·약국·클리닉 · c10_b03) — White-and-red-trim medical blood-bank refrigerator displaying neatly racked crimson blood-plasma bags and temp LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급실 혈액은행 전용 유리냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-autoclave-steril",
+      "name": "중앙공급실 고압증기 멸균기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "중앙공급실 고압증기 멸균기 (병원·약국·클리닉 · c10_b03) — Heavy brushed-steel hospital autoclave sterilizer chamber with pressure dial, digital cycle panel, and wrapped instrument packs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "중앙공급실 고압증기 멸균기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-biohazard-bin-er",
+      "name": "의료폐기물 전용함 & 주사기 수거통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "의료폐기물 전용함 & 주사기 수거통 (병원·약국·클리닉 · c10_b03) — Pair of bright yellow medical biohazard foot-pedal waste box and red sharps-disposal container on clinical stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "의료폐기물 전용함 & 주사기 수거통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-dental-chair-un",
+      "name": "치과 진료용 유니트 체어",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "치과 진료용 유니트 체어 (병원·약국·클리닉 · c10_b04) — Reclined mint-teal modern dental treatment chair with overhead articulating lamp, cuspidor basin, and drill instrument arm",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "치과 진료용 유니트 체어"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-dental-xray-pan",
+      "name": "치과 파노라마 CT 촬영기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "치과 파노라마 CT 촬영기 (병원·약국·클리닉 · c10_b04) — Upright sleek white dental panoramic X-ray column with rotating C-head sensor arm and bite-block chin support",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "치과 파노라마 CT 촬영기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-dental-cabinet",
+      "name": "치과 기구·치아모형 수납장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "치과 기구·치아모형 수납장 (병원·약국·클리닉 · c10_b04) — Clean white dental clinic supply cabinet topped with an oversized tooth model, glove dispenser, and curing light",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "치과 기구·치아모형 수납장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-derma-laser-dev",
+      "name": "피부과 레이저 시술 장비 & 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "피부과 레이저 시술 장비 & 카트 (병원·약국·클리닉 · c10_b04) — Sleek white-and-gold dermatology aesthetic laser tower with articulated beam arm, touch screen, and protective goggles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "피부과 레이저 시술 장비 & 카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-physio-bed-ir",
+      "name": "물리치료실 적외선 치료기 & 베드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물리치료실 적외선 치료기 & 베드 (병원·약국·클리닉 · c10_b04) — Physical-therapy treatment table paired with a glowing warm-red infrared heat lamp stand and hot-pack towel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "물리치료실 적외선 치료기 & 베드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-rehab-parallel-b",
+      "name": "재활치료실 보행 평행봉",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "재활치료실 보행 평행봉 (병원·약국·클리닉 · c10_b04) — Hospital rehabilitation wooden-deck gait training parallel bars with polished stainless adjustable handrails",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "재활치료실 보행 평행봉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hanui-herb-cab",
+      "name": "한의원 원목 약재 서랍장(약장)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "한의원 원목 약재 서랍장(약장) (병원·약국·클리닉 · c10_b04) — Traditional-meets-modern dark-wood Korean medicine clinic apothecary chest with dozens of labeled brass-pull herb drawers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "한의원 원목 약재 서랍장(약장)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hanui-decoction",
+      "name": "한의원 한약 탕전기 2구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "한의원 한약 탕전기 2구 (병원·약국·클리닉 · c10_b04) — Modern stainless-and-glass Korean herbal medicine boiling extractor pair simmering amber herbal decoction",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "한의원 한약 탕전기 2구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-acupuncture-cart",
+      "name": "한의원 침·부항 치료 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "한의원 침·부항 치료 트롤리 (병원·약국·클리닉 · c10_b04) — Rolling clinical trolley neatly arranged with clear cupping therapy jars, sterile acupuncture packs, and moxa box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "한의원 침·부항 치료 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-cryo-hotpack-un",
+      "name": "물리치료실 온찜질기 & 전기치료기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물리치료실 온찜질기 & 전기치료기 (병원·약국·클리닉 · c10_b04) — Stainless hospital hydrocollator hot-pack heating tank beside a rolling TENS electrotherapy stimulation console",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "물리치료실 온찜질기 & 전기치료기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-counter",
+      "name": "약국 처방전 접수·복약지도 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "약국 처방전 접수·복약지도 카운터 (병원·약국·클리닉 · c10_b05) — Bright clean green-and-white pharmacy dispensing counter with slim POS screen, paper medicine envelopes, and vitamin display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 처방전 접수·복약지도 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-pill-wall",
+      "name": "약국 조제실 전문의약품 약품장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "약국 조제실 전문의약품 약품장 (병원·약국·클리닉 · c10_b05) — Dense clinical pharmacy shelving packed with color-coded prescription pill bottles, ointment boxes, and labeled bins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 조제실 전문의약품 약품장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-atc-mach",
+      "name": "약국 자동 약포장기(ATC 머신)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "약국 자동 약포장기(ATC 머신) (병원·약국·클리닉 · c10_b05) — Modern Korean pharmacy automated pill-pouch packaging machine with digital panel and continuous strip of white pill packets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 자동 약포장기(ATC 머신)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-otc-shelf",
+      "name": "약국 일반의약품·비타민·파스 매대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "약국 일반의약품·비타민·파스 매대 (병원·약국·클리닉 · c10_b05) — Bright illuminated pharmacy customer gondola stocked with yellow vitamin bottles, cold-syrup boxes, and pain-relief patches",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 일반의약품·비타민·파스 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-drink-cool",
+      "name": "약국 피로회복제·자양강장제 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "약국 피로회복제·자양강장제 냉장고 (병원·약국·클리닉 · c10_b05) — Glass-door pharmacy beverage cooler lined with amber glass tonic energy bottles and golden vitamin drinks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 피로회복제·자양강장제 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-worktable",
+      "name": "조제실 약분배·계수 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "조제실 약분배·계수 작업대 (병원·약국·클리닉 · c10_b05) — Clean white pharmacist compounding table with pill counting tray, mortar & pestle, electronic scale, and prescription slips",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "조제실 약분배·계수 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-cross-sign",
+      "name": "약국 입구 그린 LED 십자 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "약국 입구 그린 LED 십자 스탠드 (병원·약국·클리닉 · c10_b05) — Bright glowing emerald-green illuminated pharmacy cross sidewalk sign pedestal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 입구 그린 LED 십자 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-bandaid-rk",
+      "name": "약국 마스크·밴드·구급함 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "약국 마스크·밴드·구급함 진열대 (병원·약국·클리닉 · c10_b05) — Compact pharmacy impulse stand holding boxes of white KF94 masks, adhesive bandages, and compact first-aid kits",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 마스크·밴드·구급함 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-wait-chair",
+      "name": "약국 대기용 민트 3인 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약국 대기용 민트 3인 벤치 (병원·약국·클리닉 · c10_b05) — Clean curved-frame mint-and-white 3-seat pharmacy waiting chair with small health-brochure side holder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "약국 대기용 민트 3인 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pharm-med-fridge",
+      "name": "조제실 백신·인슐린 냉장보관고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "조제실 백신·인슐린 냉장보관고 (병원·약국·클리닉 · c10_b05) — Compact medical-grade glass vaccine & insulin cold-storage fridge with digital 4C temperature gauge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "조제실 백신·인슐린 냉장보관고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-nurse-station-lg",
+      "name": "병동 중앙 간호사 스테이션 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "병동 중앙 간호사 스테이션 데스크 (병원·약국·클리닉 · c10_b06) — Curved white-and-oak hospital ward nurse station with dual slim patient-monitoring screens, binder rack, and call board",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병동 중앙 간호사 스테이션 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hosp-reception",
+      "name": "종합병원 로비 접수·수납 창구",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "종합병원 로비 접수·수납 창구 (병원·약국·클리닉 · c10_b06) — Bright hospital main lobby registration counter with glass partition, slim POS screens, queue display, and brochure tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "종합병원 로비 접수·수납 창구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hosp-wait-bench4",
+      "name": "병원 대기실 4인 연결 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "병원 대기실 4인 연결 벤치 (병원·약국·클리닉 · c10_b06) — Classic hospital outpatient corridor 4-seat beam waiting bench in calm blue-grey vinyl with silver armrests",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원 대기실 4인 연결 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hosp-kiosk-pay",
+      "name": "병원 무인 수납·처방전 발급기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "병원 무인 수납·처방전 발급기 (병원·약국·클리닉 · c10_b06) — Modern white-and-teal hospital self-payment & prescription-print kiosk with slim touch display and card slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원 무인 수납·처방전 발급기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-queue-tv-clinic",
+      "name": "진료 대기순번 안내 대형 모니터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진료 대기순번 안내 대형 모니터 (병원·약국·클리닉 · c10_b06) — Wall-mounted slim hospital waiting-room display showing green/blue room numbers and patient queue ticket list",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "진료 대기순번 안내 대형 모니터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-med-chart-rack",
+      "name": "간호사실 환자 차트 이동식 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "간호사실 환자 차트 이동식 카트 (병원·약국·클리닉 · c10_b06) — Rolling aluminum hospital ward chart trolley filled with color-tabbed patient medical clipboards and laptop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "간호사실 환자 차트 이동식 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-med-dispense-crt",
+      "name": "병동 투약 카트(서랍식 메드카트)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병동 투약 카트(서랍식 메드카트) (병원·약국·클리닉 · c10_b06) — Wheeled blue-and-white multi-drawer nurse medication-dispensing cart with top pill cups and scanner",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병동 투약 카트(서랍식 메드카트)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-sanitizer-stand",
+      "name": "병원 입구 자동 손소독기 & 체온계",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "병원 입구 자동 손소독기 & 체온계 (병원·약국·클리닉 · c10_b06) — Sleek white hospital entrance contactless hand-sanitizer stand with facial thermal scanner screen on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원 입구 자동 손소독기 & 체온계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hosp-dir-sign",
+      "name": "종합병원 진료과 층별 안내판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "종합병원 진료과 층별 안내판 (병원·약국·클리닉 · c10_b06) — Clean color-coded hospital directory pillar marking ER (red), Internal Med (blue), Pediatrics (yellow), and Pharmacy (green)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "종합병원 진료과 층별 안내판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-linen-hamper-h",
+      "name": "병동 세탁물·시트 수거 린넨카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병동 세탁물·시트 수거 린넨카트 (병원·약국·클리닉 · c10_b06) — Wheeled tubular hospital housekeeping cart with heavy blue canvas linen hamper bag and folded clean white sheets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병동 세탁물·시트 수거 린넨카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-blood-draw-chair",
+      "name": "채혈실 채혈 의자 & 팔받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "채혈실 채혈 의자 & 팔받침대 (병원·약국·클리닉 · c10_b07) — Clean padded phlebotomy blood-draw chair with wide adjustable armrest, tourniquet, and tray of color-capped blood vials",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "채혈실 채혈 의자 & 팔받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hematology-analy",
+      "name": "임상병리실 자동 혈액분석기 대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "임상병리실 자동 혈액분석기 대 (병원·약국·클리닉 · c10_b07) — Clinical pathology benchtop holding a boxy white automated blood-chemistry analyzer, slim monitor, and test-tube racks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "임상병리실 자동 혈액분석기 대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-biosafety-cab",
+      "name": "임상랩 생물안전작업대(클린벤치)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "임상랩 생물안전작업대(클린벤치) (병원·약국·클리닉 · c10_b07) — Glowing white hospital biosafety laminar-flow hood with glass sash, blue UV glow, pipette stand, and culture plates",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "임상랩 생물안전작업대(클린벤치)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-specimen-fridge",
+      "name": "검체 보관 초저온 냉동고(-80C)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "검체 보관 초저온 냉동고(-80C) (병원·약국·클리닉 · c10_b07) — Heavy insulated white laboratory ultra-low medical specimen freezer with bolted handle and digital subzero display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "검체 보관 초저온 냉동고(-80C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-audiometry-booth",
+      "name": "건강검진 청력검사 방음 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "건강검진 청력검사 방음 부스 (병원·약국·클리닉 · c10_b07) — Compact soundproof clinic hearing-test booth with small window, interior stool, and hanging diagnostic headphones",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "건강검진 청력검사 방음 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-inbody-analyzer",
+      "name": "검진센터 인바디 체성분 측정기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "검진센터 인바디 체성분 측정기 (병원·약국·클리닉 · c10_b07) — Sleek white-and-silver clinical body-composition analyzer platform with hand electrode bars and slim screen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "검진센터 인바디 체성분 측정기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-endoscopy-tower",
+      "name": "내시경 검사실 비디오 타워 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "내시경 검사실 비디오 타워 카트 (병원·약국·클리닉 · c10_b07) — Tall rolling hospital endoscopy rack carrying slim HD monitor, light processor, and coiled black scope cable",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "내시경 검사실 비디오 타워 카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-dialysis-machine",
+      "name": "인공신장실 혈액투석기 & 리클라이너",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "인공신장실 혈액투석기 & 리클라이너 (병원·약국·클리닉 · c10_b07) — Comfortable medical dialysis recliner chair beside a gleaming white-and-blue hemodialysis pump machine",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "인공신장실 혈액투석기 & 리클라이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-checkup-lockers",
+      "name": "건강검진센터 탈의실 가운 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "건강검진센터 탈의실 가운 사물함 (병원·약국·클리닉 · c10_b07) — Warm light-wood and white health-checkup locker bank with folded pastel exam gowns and slipper cubbies",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "건강검진센터 탈의실 가운 사물함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-specimen-passbox",
+      "name": "채혈실 검체 전달 패스박스 창구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "채혈실 검체 전달 패스박스 창구 (병원·약국·클리닉 · c10_b07) — Clinical sample collection window counter with stainless pass-through tray holding numbered test-tube racks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "채혈실 검체 전달 패스박스 창구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-vet-exam-table",
+      "name": "동물병원 스텐 반려동물 진찰대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동물병원 스텐 반려동물 진찰대 (병원·약국·클리닉 · c10_b08) — Brushed stainless veterinary examination table with built-in scale mat, treat jar, stethoscope, and paw chart",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "동물병원 스텐 반려동물 진찰대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-vet-kennel-bank",
+      "name": "동물병원 2단 입원 케이지장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "동물병원 2단 입원 케이지장 (병원·약국·클리닉 · c10_b08) — Clean stainless-and-white 4-bay veterinary recovery kennel stack lined with cozy pastel blankets and water bowls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "동물병원 2단 입원 케이지장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-vet-groom-tub",
+      "name": "동물병원 약욕·미용 워시 욕조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동물병원 약욕·미용 워시 욕조 (병원·약국·클리닉 · c10_b08) — Elevated stainless pet clinic bathing tub with handheld shower sprayer, pet shampoos, and rubber ramp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "동물병원 약욕·미용 워시 욕조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-vet-rx-food-shf",
+      "name": "동물병원 처방식 사료·영양제 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "동물병원 처방식 사료·영양제 선반 (병원·약국·클리닉 · c10_b08) — Clean veterinary clinic display shelf neatly stocked with white-and-blue clinical prescription pet diet bags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "동물병원 처방식 사료·영양제 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-baby-incubator",
+      "name": "신생아실 투명 인큐베이터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "신생아실 투명 인큐베이터 (병원·약국·클리닉 · c10_b08) — Clear domed neonatal intensive-care infant incubator with warm soft glow, circular hand ports, and wheeled base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "신생아실 투명 인큐베이터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-baby-bassinet-row",
+      "name": "산부인과 신생아 투명 요람 2대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산부인과 신생아 투명 요람 2대 (병원·약국·클리닉 · c10_b08) — Pair of clear acrylic rolling hospital newborn nursery bassinets lined with soft pink & sky-blue swaddle blankets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "산부인과 신생아 투명 요람 2대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-counseling-sofa",
+      "name": "정신건강의학과 상담실 안락소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정신건강의학과 상담실 안락소파 (병원·약국·클리닉 · c10_b08) — Warm reassuring therapy-office cream linen couch paired with tissue box, indoor ficus, and small wood coffee table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "정신건강의학과 상담실 안락소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-counselor-chair",
+      "name": "상담실 심리상담사 암체어 & 협탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "상담실 심리상담사 암체어 & 협탁 (병원·약국·클리닉 · c10_b08) — Cozy sage-green upholstered therapist armchair beside a wooden side table with clipboard, hourglass, and teacup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "상담실 심리상담사 암체어 & 협탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-optician-lens-tb",
+      "name": "안경원·안과 검안 렌즈케이스 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "안경원·안과 검안 렌즈케이스 테이블 (병원·약국·클리닉 · c10_b08) — Optical clinic wooden fitting desk displaying an open velvet trial-lens case, mirror, and frame trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "안경원·안과 검안 렌즈케이스 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-pet-scale-floor",
+      "name": "동물병원 대형견 바닥 체중계",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "동물병원 대형견 바닥 체중계 (병원·약국·클리닉 · c10_b08) — Low flat stainless-and-rubber veterinary walk-on dog weight scale with small digital wall readout",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "동물병원 대형견 바닥 체중계"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-blood-donor-chr",
+      "name": "헌혈의집 리클라이너 헌혈의자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "헌혈의집 리클라이너 헌혈의자 (병원·약국·클리닉 · c10_b09) — Bright red-and-white blood-donation center reclining lounge chair paired with compact blood-bag rocker scale",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "헌혈의집 리클라이너 헌혈의자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-triage-desk-er",
+      "name": "응급실 중증도 분류(트리아지) 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "응급실 중증도 분류(트리아지) 데스크 (병원·약국·클리닉 · c10_b09) — Emergency-room entry triage counter with red 'ER TRIAGE' header, slim monitor, vitals cuff, and color wristband rack",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급실 중증도 분류(트리아지) 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-negative-press-un",
+      "name": "음압격리실 이동식 헤파 음압기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "음압격리실 이동식 헤파 음압기 (병원·약국·클리닉 · c10_b09) — White-and-blue clinical HEPA negative-pressure air-scrubber tower with flexible exhaust duct and gauge panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "음압격리실 이동식 헤파 음압기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-ppe-station-rack",
+      "name": "격리실 방호복·마스크·장갑 착의대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "격리실 방호복·마스크·장갑 착의대 (병원·약국·클리닉 · c10_b09) — Hospital isolation-entry organizer cabinet stocked with blue nitrile gloves, face shields, yellow gowns, and N95 masks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "격리실 방호복·마스크·장갑 착의대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-temp-tent-desk",
+      "name": "선별진료소 검체 채취 아크릴 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "선별진료소 검체 채취 아크릴 부스 (병원·약국·클리닉 · c10_b09) — Clean white-and-clear acrylic outdoor medical testing booth with built-in glove ports and specimen cooler box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "선별진료소 검체 채취 아크릴 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-ambulance-bag-st",
+      "name": "응급구조대 트라우마 백 & 척추고정판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "응급구조대 트라우마 백 & 척추고정판 (병원·약국·클리닉 · c10_b09) — Bright orange EMS paramedic trauma backpack leaning beside a yellow rigid spine-board stretcher and neck collar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급구조대 트라우마 백 & 척추고정판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-organ-cooler-box",
+      "name": "응급 혈액·장기 이송 쿨러박스",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "응급 혈액·장기 이송 쿨러박스 (병원·약국·클리닉 · c10_b09) — Reinforced red-and-white insulated medical transport cooler stamped with red cross and digital cold-chain seal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급 혈액·장기 이송 쿨러박스"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-uv-disinfect-bot",
+      "name": "병원 자율주행 UV-C 살균 로봇",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "병원 자율주행 UV-C 살균 로봇 (병원·약국·클리닉 · c10_b09) — Modern cylindrical hospital autonomous UV-C disinfection robot glowing crisp violet-blue germicidal lamps on wheels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원 자율주행 UV-C 살균 로봇"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-er-curtain-bay",
+      "name": "응급실 처치 베드 & 벽면 가스패널",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "응급실 처치 베드 & 벽면 가스패널 (병원·약국·클리닉 · c10_b09) — Hospital ER trauma bay headboard unit mounting oxygen/suction wall ports over a crisp blue-curtained exam stretcher",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급실 처치 베드 & 벽면 가스패널"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-decon-shower-cab",
+      "name": "응급실 이동식 제독·세척 샤워부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "응급실 이동식 제독·세척 샤워부스 (병원·약국·클리닉 · c10_b09) — Bright yellow-and-white hospital emergency decontamination stall with translucent strip curtain and warning stripe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "응급실 이동식 제독·세척 샤워부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-crutches-walker",
+      "name": "목발·보행기·지팡이 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목발·보행기·지팡이 거치대 (병원·약국·클리닉 · c10_b10) — Neat aluminum hospital mobility-aid grouping: folding 4-leg walker, pair of underarm crutches, and quad cane",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "목발·보행기·지팡이 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-firstaid-kit-lg",
+      "name": "대형 구급함 & 의료트레이 비네트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "대형 구급함 & 의료트레이 비네트 (병원·약국·클리닉 · c10_b10) — Open white red-cross first-aid box surrounded by gauze bandages, antiseptic bottle, thermometer, and stethoscope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "대형 구급함 & 의료트레이 비네트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-flower-getwell",
+      "name": "병문안 꽃바구니·과일바구니 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병문안 꽃바구니·과일바구니 세트 (병원·약국·클리닉 · c10_b10) — Cheerful get-well hospital visitor gift grouping: woven fruit basket with apples/oranges beside a sunny flower bouquet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병문안 꽃바구니·과일바구니 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hospital-meal-tr",
+      "name": "환자식 보온 배식 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "환자식 보온 배식 카트 (병원·약국·클리닉 · c10_b10) — Insulated stainless-and-beige hospital ward meal-delivery trolley holding covered warm patient food trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "환자식 보온 배식 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-wheelchair-park",
+      "name": "병원 현관 대여용 휠체어 주차존",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "병원 현관 대여용 휠체어 주차존 (병원·약국·클리닉 · c10_b10) — Pair of neatly parked blue hospital loaner wheelchairs beside a crisp blue wheelchair-borrow sign post",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원 현관 대여용 휠체어 주차존"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-med-waste-chute",
+      "name": "병동 스테인리스 기구 세척대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "병동 스테인리스 기구 세척대 (병원·약국·클리닉 · c10_b10) — Compact stainless hospital utility room sluice sink and drying rack for bedpans and stainless trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병동 스테인리스 기구 세척대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-doctor-coat-rack",
+      "name": "의사 가운·청진기 벽걸이 랙",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "의사 가운·청진기 벽걸이 랙 (병원·약국·클리닉 · c10_b10) — Clinic staff wall coat rail hanging a crisp white doctor coat, teal scrubs top, and black stethoscope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "의사 가운·청진기 벽걸이 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-kids-play-clinic",
+      "name": "소아과 대기실 키즈 놀이테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소아과 대기실 키즈 놀이테이블 (병원·약국·클리닉 · c10_b10) — Colorful pediatric clinic waiting-room wooden bead-maze play table with two tiny yellow & sky-blue toddler stools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "소아과 대기실 키즈 놀이테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hosp-pneumatic",
+      "name": "종합병원 기송관(검체 에어슈트)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "종합병원 기송관(검체 에어슈트) (병원·약국·클리닉 · c10_b10) — Futuristic hospital wall pneumatic-tube dispatch station with clear cylindrical tube and arriving red sample capsule",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "종합병원 기송관(검체 에어슈트)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c10-hosp-wall-cross",
+      "name": "병원 벽면 응급·금연·진료안내 표지",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "병원 벽면 응급·금연·진료안내 표지 (병원·약국·클리닉 · c10_b10) — Clean hospital hallway signage cluster: glowing red cross plaque, no-smoking emblem, and quiet-zone notice",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c10_hospital_clinic",
+        "의료",
+        "병원",
+        "약국",
+        "클리닉",
+        "병원 벽면 응급·금연·진료안내 표지"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

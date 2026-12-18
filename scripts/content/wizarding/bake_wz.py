@@ -356,8 +356,17 @@ def bake(dry=False, take_all=False):
                         cur_ts[fld].extend(prev_ts_doc[fld][old_n:])
                     cur_ts['count'] = prev_ts_doc['count']
                     cur_ts['libraryEnd'] = prev_ts_doc['count']
+                    base_kids = {k['id'] for k in cur_ts.get('structureKits', [])}
+                    cur_ts['structureKits'] = cur_ts.get('structureKits', []) + [k for k in prev_ts_doc.get('structureKits', []) if k['id'] not in base_kids]
                     wr(P['tileset'], cur_ts, separators=(',', ':'))
             rep['ogv2_v2'] = mod_v2.bake_v2(dry=False)
+        f280_path = os.path.join(ROOT, 'scripts', 'content', 'ogv2-fantasy-280', 'bake_fantasy_280.py')
+        if os.path.exists(f280_path):
+            import importlib.util
+            spec_f280 = importlib.util.spec_from_file_location('bake_fantasy_280', f280_path)
+            mod_f280 = importlib.util.module_from_spec(spec_f280)
+            spec_f280.loader.exec_module(mod_f280)
+            rep['ogv2_fantasy280'] = mod_f280.cmd_bake(dry=False, only_theme='wizarding_world')
         d_final = json.load(open(P['tileset'], encoding='utf-8'))
         rs_final = json.load(open(P['roomspec'], encoding='utf-8'))
         fc = d_final['count']

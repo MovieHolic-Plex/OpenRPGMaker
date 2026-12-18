@@ -1,0 +1,18 @@
+{
+  "cells": {
+    "oz-bus2-shelter:0,0": 5885,
+    "oz-bus2-shelter:0,1": 5889,
+    "oz-bus2-shelter:0,2": 5893,
+    "oz-bus2-shelter:1,0": 5886,
+    "oz-bus2-shelter:1,1": 5890,
+    "oz-bus2-shelter:1,2": 5894,
+    "oz-bus2-shelter:2,0": 5887,
+    "oz-bus2-shelter:2,1": 5891,
+    "oz-bus2-shelter:2,2": 5895,
+    "oz-bus2-shelter:3,0": 5888,
+    "oz-bus2-shelter:3,1": 5892,
+    "oz-bus2-shelter:3,2": 5896
+  },
+  "kitId": "oz-bus2-shelter",
+  "world": "occult_zombie"
+}

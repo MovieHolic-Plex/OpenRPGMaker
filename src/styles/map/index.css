@@ -71,4 +71,5 @@
 @import "./canvas-tool-pill.css" layer(map);
 @import "./canvas-command-bar.css" layer(map);
 @import "./region-result-card.css" layer(map);
+@import "./essentials-alert-toast.css" layer(map);
 @import "./touch-targets-narrow.css" layer(map);

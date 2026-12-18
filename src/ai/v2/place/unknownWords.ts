@@ -14,9 +14,22 @@ const SIZED = /^([a-z-]+) (\d+)x(\d+)$/u;
  */
 export const LAYOUT_REJECTION_MAX = 1500;
 
+function alphaWords(input: string): string[] {
+  const low = String(input).toLowerCase();
+  const out: string[] = [];
+  let cur = "";
+  for (let i = 0; i < low.length; i += 1) {
+    const ch = low[i]!;
+    if (ch >= "a" && ch <= "z") cur += ch;
+    else if (cur) { out.push(cur); cur = ""; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
 /** id → 낱말(소문자, 글자만 — 크기 2x1·방향 N·폭 3w 는 떨어진다, 복수 s 는 뗀다). */
 function wordsOf(id: string): string[] {
-  return String(id).toLowerCase().split(/[^a-z]+/u).filter((w) => w.length > 1).map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+  return alphaWords(id).filter((w) => w.length > 1).map((w) => (w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
 }
 /** 두 낱말이 얼마나 같은가: 같으면 1, 한쪽이 다른 쪽의 머리(3자 이상)·꼬리(4자 이상)면 0.6 — logdark~log · roundtable~round·table · workbench~work. */
 function alike(a: string, b: string): number {
@@ -122,8 +135,9 @@ export function carpetMiss(S: HandInteriorSpec, id: string): string {
 
 /** 표에 없는 낱말을 가장 가까운 표의 id 로 바꾼 것 하나 — 결과 글에 한 줄씩 적는다. */
 export interface WordSwap { readonly what: "wall" | "floor" | "piece" | "carpet"; readonly from: string; readonly to: string; readonly n: number }
-export const swapLine = (w: WordSwap): string => w.what === "carpet" && / \(this chipset has no rect carpets\)$/u.test(w.to)
-  ? `swapped carpet "${w.from}" → "${w.to.replace(/ \(this chipset has no rect carpets\)$/u, "")}" laid in its rect (this chipset has no rect carpets — its nearest rug piece)`
+const NO_RECT_CARPETS_SUFFIX = " (this chipset has no rect carpets)";
+export const swapLine = (w: WordSwap): string => w.what === "carpet" && w.to.endsWith(NO_RECT_CARPETS_SUFFIX)
+  ? `swapped carpet "${w.from}" → "${w.to.slice(0, -NO_RECT_CARPETS_SUFFIX.length)}" laid in its rect (this chipset has no rect carpets — its nearest rug piece)`
   : `swapped ${w.what} "${w.from}"${w.n > 1 ? ` ×${w.n}` : ""} → "${w.to}" (not in this chipset's table — its nearest id)`;
 
 type AnyObj = Record<string, unknown>;
@@ -153,7 +167,7 @@ export function nearestByShape(id: string, S: HandInteriorSpec, others: readonly
   const kindOf = (d: { kind: string; stairs?: string }) => (d.stairs ? `stairs-${d.stairs}` : d.kind);
   const same = ids.filter((c) => kindOf(S.objects[c]!) === kindOf(src));
   // 이름 낱말을 같이 가진 것(«bed blue» → bed …, «potted fern» → potted …)이 먼저, 그다음 같은 갈래, 그다음 크기가 가까운 것 — 낱말은 두 표의 id 에서 온다.
-  const words = (x: string) => x.toLowerCase().split(/[^a-z]+/u).filter((w) => w.length >= 3);
+  const words = (x: string) => alphaWords(x).filter((w) => w.length >= 3);
   const mine = new Set(words(id));
   const shared = (c: string) => words(c).filter((w) => mine.has(w)).length;
   const cat = (c: string) => (S.objects[c]!.category === src.category ? 1 : 0);

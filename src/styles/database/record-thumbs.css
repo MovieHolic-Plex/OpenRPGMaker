@@ -76,8 +76,8 @@
 }
 
 .db-image-placeholder-label {
-  font-size: 9px;
-  line-height: 1.1;
+  font-size: 11px;
+  line-height: 1.25;
   max-width: 100%;
   overflow: hidden;
   padding: 0 3px;
@@ -611,7 +611,7 @@
 
 .db-monster-species-empty-row {
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: 11px;
   margin: 0;
   padding: 4px 2px;
 }
@@ -646,7 +646,7 @@
 
 .db-monster-species-evo-cond > span {
   color: var(--text-dim);
-  font-size: 10px;
+  font-size: 11px;
   white-space: nowrap;
 }
 

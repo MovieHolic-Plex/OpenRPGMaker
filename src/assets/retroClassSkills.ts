@@ -170,8 +170,15 @@ export const RETRO_CLASS_SKILLS: readonly RetroClassSkill[] = [
   { id: "skill_witch_moon_sabbath", classId: "class_witch", actorId: "actor_witch", name: "월식의 연회", level: 22, motion: "finisher", description: "검은 달 아래 마녀의 연회가 열리는 필살기", layers: [{ key: "witch_sabbath_sky", anchor: "screen", frame: 128, frames: 12 }, { key: "witch_sabbath_hit", anchor: "allTargets", frame: 64, frames: 10 }] },
 ];
 
+/** 추가 도트 이펙트 시트(직업 기본 96개 스킬 밖에서 연출 레코드·전투 애니메이션이 직접 선택 가능한 시트). */
+export const RETRO_EXTRA_FX_SHEETS: readonly RetroFxLayer[] = [
+  { key: "frieren_zoltraak", anchor: "target", frame: 64, frames: 8, contactFrame: 2 },
+  { key: "frieren_hex_barrier", anchor: "user", frame: 64, frames: 8, contactFrame: 2 },
+  { key: "frieren_flower_field", anchor: "allAllies", frame: 64, frames: 8, contactFrame: 2 },
+];
+
 /** 모든 레이어 시트(키 중복 제거). 생성기·프리로드·검증이 쓴다. */
-export const RETRO_FX_SHEETS: readonly RetroFxLayer[] = [...new Map(RETRO_CLASS_SKILLS.flatMap((skill) => skill.layers).map((layer) => [layer.key, layer])).values()];
+export const RETRO_FX_SHEETS: readonly RetroFxLayer[] = [...new Map([...RETRO_CLASS_SKILLS.flatMap((skill) => skill.layers), ...RETRO_EXTRA_FX_SHEETS].map((layer) => [layer.key, layer])).values()];
 
 export function retroClassSkill(id: string | undefined): RetroClassSkill | undefined {
   return id ? RETRO_CLASS_SKILLS.find((skill) => skill.id === id) : undefined;

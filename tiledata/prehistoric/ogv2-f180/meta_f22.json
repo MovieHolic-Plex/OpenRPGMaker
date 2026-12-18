@@ -1,0 +1,104 @@
+[
+  {
+    "id": "pr-f18-tree-giant-tree-fern",
+    "name": "거대 쥐라기 딕소니아 나무고사리",
+    "type": "prop",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "flora",
+      "tree",
+      "tree-fern",
+      "dicksonia",
+      "fiddlehead"
+    ],
+    "description": "마름모 엽흔과 섬유질 공중뿌리가 얽힌 갈색 줄기 위로 2단 에메랄드 깃털 양치 수관이 사방으로 펼쳐지고 황금빛 고비 태엽 새순이 말려 올라오는 거대 쥐라기 나무고사리."
+  },
+  {
+    "id": "pr-f18-tree-cycad-sago-palm",
+    "name": "황금 구과 갑주줄기 선사 소철나무",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "flora",
+      "tree",
+      "cycad",
+      "sago-palm",
+      "seed-cone"
+    ],
+    "description": "비늘 갑주처럼 두툼한 원통형 비늘줄기와 새끼 소철 구근 위로 짙은 에메랄드 가시 잎이 아치형으로 뻗고 중앙에 솜털 감싼 황금 종자 구과가 솟은 선사 소철."
+  },
+  {
+    "id": "pr-f18-tree-araucaria-monkey-pine",
+    "name": "고대 층상 우산수관 아라우카리아 공룡소나무",
+    "type": "prop",
+    "w": 5,
+    "h": 6,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "flora",
+      "tree",
+      "araucaria",
+      "monkey-pine",
+      "conifer"
+    ],
+    "description": "이끼 낀 현무암을 움켜쥔 판근과 파충류 비늘 수피 기둥 위로 네 겹의 우산형 윤생 가지와 바늘잎 군락, 황금 구과가 층층이 펼쳐진 고대 아라우카리아 거목."
+  },
+  {
+    "id": "pr-f18-prop-carnivorous-pitcher-plant",
+    "name": "진홍 반점 거대 벌레잡이통풀·파리지옥 군락",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "flora",
+      "carnivorous",
+      "pitcher-plant",
+      "nepenthes",
+      "venus-flytrap"
+    ],
+    "description": "이끼 덮인 정글 현무암 위로 청록 소화액이 고인 줄무늬 입술과 반점 덮개를 지닌 거대 진홍 반점 네펜데스 포충낭 세 송이와 상아 가시 이빨 파리지옥 덫이 얽힌 식충식물 군락."
+  },
+  {
+    "id": "pr-f18-prop-horsetail-reed-clump",
+    "name": "거대 마디 칼라미테스 속새 대나무·습지 양치 군락",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "flora",
+      "calamites",
+      "horsetail",
+      "reed",
+      "marsh"
+    ],
+    "description": "얕은 이탄 늪지 물웅덩이와 양치 덤불 위로 마디마다 별 모양 돌려나기 침엽과 황금 포자수 콘이 달린 거대 석탄기·쥐라기 칼라미테스 속새 줄기 군락."
+  },
+  {
+    "id": "pr-f18-prop-fallen-hollow-log",
+    "name": "이끼·선반버섯·양치 쓰러진 거대 속빈 레드우드 고목",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "flora",
+      "fallen-log",
+      "hollow-log",
+      "redwood",
+      "shelf-fungi"
+    ],
+    "description": "어두운 공동 입구와 쪼개진 심재가 드러난 쓰러진 거대 레드우드 통나무 등 위로 두툼한 융단 이끼와 고사리 새순, 주황·크림색 말굽 선반버섯이 자라난 원시림 고목."
+  }
+]

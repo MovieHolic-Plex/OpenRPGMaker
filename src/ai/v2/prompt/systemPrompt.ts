@@ -9,9 +9,8 @@ import { JOSEON_CARD } from "../place/builders/joseon";
 import { WIZARDING_CARD } from "../place/builders/wizarding";
 import { STEAMPUNK_CARD } from "../place/builders/steampunk";
 import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
-import { PEOPLE_CARD } from "../place/people";
+import { PEOPLE_CARD, peopleCardFor } from "../place/people";
 import { EVENT_CARD } from "../story/events";
-import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
 import { SCENE_CARD } from "../story/scene";
 import { DRESS_CARD, TERRAIN_CARD } from "./mapEditCards";
@@ -31,11 +30,18 @@ import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT, WORL
 import { isWorldPaceMap } from "@/project/worldMapPace";
 import { v2Cards, PlaceSpecKind, PLACE_SPEC_INDEX, interiorCatalogCard } from "./placeSpecs";
 import { projectBrief } from "./projectBrief";
+import { assetCatalogCardsFor } from "./assetCatalogs";
 import { lifeSimClosedCard } from "@/editor/tools/lifeSimClosure";
 import { storeAutoSearchActive } from "@/assetStore/storeAccess";
 
 const STORE_AUTO_SEARCH_CARD =
   "[Asset store auto-search: ON] When the project lacks a fitting character, portrait, object kit or tileset for the user's request, proactively search the asset store with store_search{query, kind} (load via load_tools or declare kit 'store_assets') before settling for an ill-fitting stand-in, and install a matching pack with store_install{slug} when appropriate.";
+const GENERATIVE_ART_CARD =
+  "[Bespoke generative art: AVAILABLE] Image generation IS active in this run. Do NOT settle for generic bundled stills, map screenshots, or mismatched stand-ins for focal visuals — actively craft story-specific art in cohesive 16-bit/32-bit pixel-art style (pass referenceResourceId from your first generated CG to keep palette & craft unified; only switch medium when asked): "
+  + "(1) Title, opening CGs, ending art, dramatic cutscene/flashback CGs, game-over art, and custom battle backdrops → generate_art{target:'title'|'opening'|'ending'|'cg'|'gameOver'|'battleBackdrop', prompt, name?, referenceResourceId?, mapId?, troopId?}. "
+  + "(2) Map-matched pixelized side-view battle backdrops (320×180 locked to map palette) → generate_battle_backdrop{mapId, troopId?, target?, note?}. "
+  + "(3) Key cast portraits (protagonist, companions, main boss, or user-described looks) → generate_character_appearance{name, description, slot:'bust', portraitStyle?:'pixel-hd'|'smooth', expressions?, actorIds?, replace:true}. "
+  + "(4) For dedicated art/CG/backdrop edit turns, declare kit 'art_gen'. Keep 16px map tiles, walk chips, icons, audio, and battle enemy sprites on existing catalogs/dot tools (never generate those with image models).";
 export interface V2PromptOptions {
   readonly model?: string | null;
   readonly canGenerateImages?: boolean;
@@ -44,7 +50,7 @@ export interface V2PromptOptions {
 /** 지시문이 처음부터 싣는 화풍 판 카드 — 지금 맵(없으면 시작 맵)의 칩셋이 그 화풍일 때. make_place 의 화풍 관문(tools/context.ts styleGate)이 같은 답을 쓴다. */
 export function stylePromptCards(project: Project, currentMapId?: string): ReadonlySet<"joseon" | "wizarding" | "steampunk" | "cyberpunk" | "monster"> {
   const id = project.maps[currentMapId ?? project.startMapId]?.tilesetId;
-  const monster = /^oprn-monster/u.test(project.tilesets?.[id ?? ""]?.family ?? "");
+  const monster = (project.tilesets?.[id ?? ""]?.family ?? "").startsWith("oprn-monster");
   return new Set(id === "joseon_baram" ? ["joseon"] : id === "wizarding_world" ? ["wizarding"] : id === "steampunk_city" ? ["steampunk"] : id === "cyberpunk_city" ? ["cyberpunk"] : monster ? ["monster"] : []);
 }
 
@@ -73,8 +79,10 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
   return [
     ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []), ...(steampunk ? [STEAMPUNK_CARD] : []), ...(cyberpunk ? [CYBERPUNK_CARD] : []),
     ...(contract ? [SCENE_CARD] : []), ...byRequest,
+    ...assetCatalogCardsFor(project, intent, currentMapId),
     ...(tools.terrain && !audio.only ? [TERRAIN_CARD] : []), ...(tools.dress && !audio.only ? [DRESS_CARD] : []), ...(tools.store ? [storeCard(tools)] : []),
     ...(storeAutoSearchActive() && !audio.only ? [STORE_AUTO_SEARCH_CARD] : []),
+    ...(openingPolicy?.canGenerateImages && !audio.only && intent.scope !== "question" ? [GENERATIVE_ART_CARD] : []),
     ...(makeGameOn() && intent.makeGame ? [MAKE_GAME_CARD] : []),
     // 농사·낚시를 말한 요청 — 생활 시스템이 닫혀 있으면 흉내 내지 않고 알린다(editor/tools/lifeSimClosure.ts).
     ...lifeSimClosedCard(intent.topics),
@@ -93,13 +101,15 @@ export function smallJobCardKinds(project: Project, task: string): readonly Plac
   const intent = classifyRequest(task, project);
   return intent.scope !== "audio" && intent.job.people ? ["people"] : [];
 }
-function smallJobCards(intent: RequestIntent): string[] {
+function smallJobCards(intent: RequestIntent, project: Project, currentMapId?: string): string[] {
   if (intent.scope === "audio") return [];
   const events = intent.wholeGame || (!intent.job.moveOnly && (intent.scope !== "question" || intent.job.logic));
-  return [...(intent.job.people ? [PEOPLE_CARD] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
+  return [...(intent.job.people ? [peopleCardFor(project, currentMapId)] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
 }
 
-const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
+function worldCards(project: Project, currentMapId?: string, includePeopleCatalog = false): readonly string[] {
+  return [includePeopleCatalog ? peopleCardFor(project, currentMapId) : PEOPLE_CARD, EVENT_CARD];
+}
 
 /**
  * 지식 카드 — 청사진 쓰는 법·세계·변주·요청 종류별 카드·조건 카드. 지시문(buildV2SystemPrompt)과 선언 뒤 카드(turn/declare.ts)가 같은 함수를 쓴다:
@@ -108,10 +118,11 @@ const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CAR
 export function knowledgeCards(project: Project, currentMapId?: string, task?: string, projectKey?: string, options?: V2PromptOptions): string[] {
   const intent = classifyRequest(task, project);
   const lean = leanPromptFor(project, task);
+  const includePeopleCatalog = intent.wholeGame || intent.job.people || intent.topics.includes("hero");
   // 이 게임의 세계(게임마다 다른 칩셋 한 벌) — 청사진 카드 바로 뒤에 싣는다. 구성기 세계면 장소 설계 카드는 싣지 않는다.
   const world = worldForRequest(project, projectKey, task);
   const composed = isComposedWorld(world);
-  const cards = lean ? smallJobCards(intent) : composed ? WORLD_CARDS : v2Cards(projectKey, task);
+  const cards = lean ? smallJobCards(intent, project, currentMapId) : composed ? worldCards(project, currentMapId, includePeopleCatalog) : v2Cards(projectKey, task, project, currentMapId, includePeopleCatalog);
   // 청사진은 핵심 지시 바로 뒤에 박아 매 모델 차례가 대조하게 한다. 청사진 쓰는 법(카드)은 게임 하나를 짓는 턴과 장소를 짓는 턴에만 싣는다.
   const blueprintCard = intent.wholeGame || (!!project.gameBlueprint && !lean);
   // 이 게임의 변주 — 첫 게임 하나를 짓는 턴에만(청사진이 있으면 장소는 이미 정해졌다). 세계 카드 바로 뒤.

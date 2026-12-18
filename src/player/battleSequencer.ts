@@ -662,12 +662,13 @@ export function createBattleSequencer(
       return;
     }
     if (!visual) {
+      if (entry.animation) hooks.onEntryAnimation?.(entry.animation);
       hooks.onDirectorState(directorBase);
       hooks.onSyncView();
       // 시각 효과가 없는 엔트리(상태 부여·해제·행동 불가·MP 소모 등)도 **읽을 시간**을
       // 준다. 예전에는 지연이 0 이라 여러 줄이 같은 프레임에 뭉쳐 사라졌다 — 읽을 수
       // 없는 로그는 없는 로그다.
-      if (directorBase.lines.length > 0) delay(continueNext, BATTLE_LOG_MS);
+      if (directorBase.lines.length > 0 || entry.animation) delay(continueNext, BATTLE_LOG_MS);
       else continueNext();
       return;
     }

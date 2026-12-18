@@ -1,0 +1,94 @@
+[
+  {
+    "id": "pr-f18-bld-mammoth-chieftain-hall",
+    "name": "매머드 엄니 족장 대집회소",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "prehistoric",
+      "building",
+      "chieftain",
+      "mammoth",
+      "tusk",
+      "lodge",
+      "totem"
+    ],
+    "description": "거대한 탈색 매머드 갈비뼈 아치와 쌍엄니가 꿰맨 가죽 지붕을 감싸고, 적토 문양 상인방과 매머드 두개골·태양창 픽토그램 토템 현판 및 횃불 남향 출입구를 갖춘 족장 대집회소"
+  },
+  {
+    "id": "pr-f18-bld-obsidian-flint-smithy",
+    "name": "흑요석 화산암 석기 대장간",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "prehistoric",
+      "building",
+      "smithy",
+      "forge",
+      "obsidian",
+      "flint",
+      "kiln"
+    ],
+    "description": "현무암 판석과 억새 초가 지붕 위로 용암 숯불이 타오르는 붉은 점토 가마 굴뚝과 흑요석 결정이 솟아 있고, 석기 날 선반과 흑요석 주먹도끼·불꽃 픽토그램 현판이 달린 원시 석기 대장간"
+  },
+  {
+    "id": "pr-f18-bld-shaman-spirit-cave",
+    "name": "주술사 정령 바위동굴 성소",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "prehistoric",
+      "building",
+      "shaman",
+      "sanctuary",
+      "cave",
+      "triceratops",
+      "petroglyph"
+    ],
+    "description": "이끼 낀 원시 절벽 처마 위에 거대한 트리케라톱스 두개골 왕관이 얹혀 있고, 뼈 풍경과 적토 손바닥·정령 나선 암각화 현판 및 횃불이 밝히는 동굴 입구를 갖춘 주술사 성소"
+  },
+  {
+    "id": "pr-f18-bld-hunter-longhouse",
+    "name": "부족 사냥꾼 통나무 초가 장옥",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "prehistoric",
+      "building",
+      "hunter",
+      "longhouse",
+      "thatch",
+      "pelt",
+      "antler"
+    ],
+    "description": "힘줄로 단단히 묶은 야자·양치초가 3/4 용마루 지붕과 처마의 말리는 모피·사슴뿔 장식, 교차한 뼈창·검치 송곳니 픽토그램 토템 현판이 있는 부족 사냥꾼 장옥"
+  }
+]

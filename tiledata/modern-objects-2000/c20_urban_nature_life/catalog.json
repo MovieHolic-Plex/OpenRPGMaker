@@ -1,0 +1,867 @@
+{
+  "category": "c20_urban_nature_life",
+  "nameKo": "도시 조경·계절·축제·생활",
+  "total": 100,
+  "batches": {
+    "c20_b01": {
+      "title": "도시 가로수·계절 수목 대로형(tree-boulevard 3×4 & tree-sidewalk 2×3) 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-tree-zelkova-sum",
+          "nameKo": "대로변 푸른 느티나무 가로수(대로형 3×4)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "urbanClass": "tree-boulevard",
+          "brief": "Urban standard 3x4 (48x64) lush summer Korean zelkova boulevard street tree with 7-9 organic layered leaf clusters (zero lollipop sphere), textured bark trunk in iron tree grate, and 2-step cast shadow"
+        },
+        {
+          "id": "mo2k-c20-tree-ginkgo-aut",
+          "nameKo": "가을 황금빛 은행나무 가로수(대로형 3×4)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "urbanClass": "tree-boulevard",
+          "brief": "Urban standard 3x4 brilliant golden-yellow autumn Korean ginkgo boulevard tree with rich organic foliage clusters, pale furrowed trunk, stone curb pit, and fallen golden leaves"
+        },
+        {
+          "id": "mo2k-c20-tree-cherry-spr",
+          "nameKo": "봄날 만개한 벚나무 가로수(대로형 3×4)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "urbanClass": "tree-boulevard",
+          "brief": "Urban standard 3x4 breathtaking spring cherry-blossom street tree bursting with soft pastel-pink and cream petal clusters, dark banded cherry bark, and scattered pink petals on curb"
+        },
+        {
+          "id": "mo2k-c20-tree-maple-red",
+          "nameKo": "가을 붉은 단풍나무 가로수(대로형 3×4)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "urbanClass": "tree-boulevard",
+          "brief": "Urban standard 3x4 vivid crimson and burnt-orange autumn Japanese/Korean maple boulevard tree with organic clustered canopy, graceful forked limbs, and fallen scarlet leaves"
+        },
+        {
+          "id": "mo2k-c20-tree-pine-kr",
+          "nameKo": "광장 조경 소나무 반송(대로형 3×4)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "urbanClass": "tree-boulevard",
+          "brief": "Urban standard 3x4 sculpted Korean red pine architectural plaza tree with gnarled reddish-brown curving trunk and tiered dark-emerald needle pads over mossy rocks"
+        },
+        {
+          "id": "mo2k-c20-tree-snow-win",
+          "nameKo": "겨울 눈 덮인 상록 침엽수(대로형 3×4)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "urbanClass": "tree-boulevard",
+          "brief": "Urban standard 3x4 winter snow-laden urban evergreen spruce/pine tree with crisp white snow pillows resting over deep teal-green clustered boughs"
+        },
+        {
+          "id": "mo2k-c20-tree-sidewalk-gr",
+          "nameKo": "보도 소형 이팝·가로수(보도형 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "urbanClass": "tree-sidewalk",
+          "brief": "Urban standard 2x3 (32x48) compact sidewalk ornamental green street tree with organic clustered crown, wooden staking support poles, and granite curb frame"
+        },
+        {
+          "id": "mo2k-c20-tree-sidewalk-pk",
+          "nameKo": "보도 소형 겹벚꽃·목련나무(보도형 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "urbanClass": "tree-sidewalk",
+          "brief": "Urban standard 2x3 petite urban sidewalk flowering magnolia/blossom tree covered in creamy pink-white petal clusters rising from an iron tree grate"
+        },
+        {
+          "id": "mo2k-c20-tree-palm-jeju",
+          "nameKo": "해안도시·제주 워싱턴 야자수(대로형 3×4)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "urbanClass": "tree-boulevard",
+          "brief": "Urban standard 3x4 breezy coastal boulevard palm tree with textured ringed trunk and gracefully arching sunlit emerald palm fronds"
+        },
+        {
+          "id": "mo2k-c20-tree-winter-bare",
+          "nameKo": "겨울 알전구 감긴 앙상한 가로수(보도형 2×3)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "urbanClass": "tree-sidewalk",
+          "brief": "Urban standard 2x3 atmospheric winter deciduous boulevard tree with bare sculptural branches wrapped in twinkling warm-gold fairy lights"
+        }
+      ]
+    },
+    "c20_b02": {
+      "title": "도심 화단·생울타리·옥상텃밭·플랜터 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-hedge-boxwood-3",
+          "nameKo": "도심 화강석 화단 회양목 생울타리",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neatly trimmed textured emerald boxwood sidewalk hedge planted inside a crisp light-grey granite street curb planter"
+        },
+        {
+          "id": "mo2k-c20-flowerbed-tulip",
+          "nameKo": "봄날 광장 튤립·팬지 컬러 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Vibrant spring urban plaza raised brick planter bursting with clusters of crimson, yellow, and pink tulips and pansies"
+        },
+        {
+          "id": "mo2k-c20-planter-olive-m",
+          "nameKo": "카페·상가 앞 대형 테라코타 올리브 화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Stylish boutique-front large terracotta urn planter growing a silvery-green Mediterranean olive tree with organic clustered foliage"
+        },
+        {
+          "id": "mo2k-c20-planter-bamboo",
+          "nameKo": "모던 빌딩 앞 콘크리트 대나무 가림 화단",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sleek architectural concrete trough planter sprouting slender segmented emerald bamboo stalks and feathery leaf clusters"
+        },
+        {
+          "id": "mo2k-c20-rooftop-garden-b",
+          "nameKo": "옥상 텃밭 상자(상추·고추·방울토마토)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sunny urban rooftop wooden garden planter box overflowing with leafy lettuce, red cherry tomatoes on bamboo stakes, and basil"
+        },
+        {
+          "id": "mo2k-c20-vertical-green-w",
+          "nameKo": "친환경 빌딩 벽면 수직정원(그린월)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern eco-building vertical living plant wall frame richly textured with layered ferns, trailing ivy, and contrasting lime/emerald foliage"
+        },
+        {
+          "id": "mo2k-c20-hydrangea-bush",
+          "nameKo": "여름 길가 파란·보라 수국 꽃덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Lush early-summer urban garden hydrangea shrub packed with rounded sky-blue, periwinkle, and soft-pink blossom clusters"
+        },
+        {
+          "id": "mo2k-c20-pampas-grass-pl",
+          "nameKo": "가을 감성 핑크뮬리·억새 조경 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Dreamy autumn urban landscaping bed swaying with soft pastel-pink muhly grass plumes and silvery-gold pampas reeds"
+        },
+        {
+          "id": "mo2k-c20-flower-tower-st",
+          "nameKo": "도심 광장 3단 피라미드 꽃탑 화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive municipal 3-tier cascading vertical flower-tower planter overflowing with bright petunias, marigolds, and trailing greenery"
+        },
+        {
+          "id": "mo2k-c20-moss-rock-zen",
+          "nameKo": "빌딩 중정 화강석 이끼·단풍 소정원",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Refined contemporary courtyard zen landscaping cluster of mossy granite boulders, white pebbles, dwarf fern, and small lantern"
+        }
+      ]
+    },
+    "c20_b03": {
+      "title": "크리스마스·연말 일루미네이션·겨울축제 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-xmas-tree-plaza",
+          "nameKo": "도심 광장 대형 크리스마스 트리(별·장식)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Magnificent holiday plaza Christmas fir tree twinkling with warm gold fairy lights, crimson/gold baubles, ribbons, gift boxes, and glowing top star"
+        },
+        {
+          "id": "mo2k-c20-xmas-gift-pile",
+          "nameKo": "트리 아래 리본 크리스마스 선물상자 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Festive cluster of crisply wrapped holiday gift boxes in crimson, emerald, cream, and gold foil tied with neat ribbon bows"
+        },
+        {
+          "id": "mo2k-c20-xmas-market-hut",
+          "nameKo": "크리스마스 마켓 우드 샬레 노점 부스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy European-Seoul winter Christmas-market timber chalet booth with snow-dusted roof, evergreen wreath, fairy lights, and steaming mulled wine"
+        },
+        {
+          "id": "mo2k-c20-reindeer-light",
+          "nameKo": "연말 광장 골드 LED 루돌프 사슴 조형물",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sparkling winter-festival wireframe reindeer sculpture glowing brilliant warm gold LEDs with festive red ribbon neck bow"
+        },
+        {
+          "id": "mo2k-c20-xmas-wreath-wall",
+          "nameKo": "상가 정문 대형 크리스마스 리스 & 가랜드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush evergreen holiday pine swag garland and circular wreath adorned with crimson velvet bow, golden bells, and warm fairy bulbs"
+        },
+        {
+          "id": "mo2k-c20-santa-mailbox",
+          "nameKo": "겨울 광장 빨간 산타 소원 우체통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Whimsical snow-capped crimson holiday 'NORTH POLE' wish mailbox trimmed in gold beside tiny wrapped letters"
+        },
+        {
+          "id": "mo2k-c20-winter-arch-led",
+          "nameKo": "연말 거리 빛축제 별빛 LED 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Dazzling downtown winter illumination tunnel archway woven with sparkling warm-gold and icy-blue starlight garlands"
+        },
+        {
+          "id": "mo2k-c20-nutcracker-guard",
+          "nameKo": "백화점 입구 대형 호두까기 인형 조형물",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive crimson-and-gold tall department-store holiday wooden toy soldier nutcracker statue standing at attention on a plinth"
+        },
+        {
+          "id": "mo2k-c20-snow-globe-photo",
+          "nameKo": "광장 초대형 크리스마스 스노우볼 포토존",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Enchanting walk-in clear-glass holiday plaza snow-globe dome display set on a festive crimson-and-gold base with miniature snowy pines"
+        },
+        {
+          "id": "mo2k-c20-winter-hotchoco",
+          "nameKo": "겨울 붕어빵·군고구마·핫초코 리어카 노점",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heartwarming Korean winter street-food cart featuring a steaming roasted-sweet-potato iron drum, golden bungeoppang waffle iron, and warm bulb"
+        }
+      ]
+    },
+    "c20_b04": {
+      "title": "할로윈·추석·설날·야시장·거리축제 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-halloween-pumpk",
+          "nameKo": "할로윈 잭오랜턴 호박 무더기 & 건초더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Festive autumn Halloween cafe-front display of glowing carved orange jack-o'-lantern pumpkins stacked atop a golden hay bale"
+        },
+        {
+          "id": "mo2k-c20-halloween-arch",
+          "nameKo": "할로윈 보라·오렌지 풍선 아치 & 유령장식",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Playful downtown Halloween festival entrance arch twisted with purple, orange, and black balloons, bat cutouts, and glowing string lights"
+        },
+        {
+          "id": "mo2k-c20-nightmarket-stl",
+          "nameKo": "야시장 청사초롱·빨간 등불 먹거리 매대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lively East-Asian night-market street-food stall glowing with red-and-gold paper lanterns, sizzling skewer grill, and colorful banners"
+        },
+        {
+          "id": "mo2k-c20-flea-market-tbl",
+          "nameKo": "주말 플리마켓 핸드메이드 천막 테이블",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Breezy cream-canopy weekend park flea-market pop-up booth displaying handmade ceramics, linen tote bags, candles, and dried flowers"
+        },
+        {
+          "id": "mo2k-c20-festival-lanterns",
+          "nameKo": "서울 연등·청사초롱 전통 등불 아치 스탠드",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive Korean cultural-street illuminated stand stringing vibrant crimson, blue, yellow, and lotus-pink traditional silk lanterns"
+        },
+        {
+          "id": "mo2k-c20-lunar-newyear-gn",
+          "nameKo": "설날·추석 명절 복주머니·전통 포토존",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Celebratory Korean Lunar New Year & Chuseok plaza display featuring a glowing full-moon backdrop, red lucky pouches, and traditional drum"
+        },
+        {
+          "id": "mo2k-c20-sakura-picnic-st",
+          "nameKo": "봄 벚꽃축제 핑크 팝업 음료 가판대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Adorable pastel-pink spring cherry-blossom festival kiosk serving strawberry lattes and sakura cotton candy under a floral awning"
+        },
+        {
+          "id": "mo2k-c20-beer-fest-barrel",
+          "nameKo": "수제맥주 페스티벌 오크통 스탠딩 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Outdoor craft-beer festival weathered oak barrel standing table topped with foaming golden beer pitchers, pretzels, and bunting flag"
+        },
+        {
+          "id": "mo2k-c20-festival-stage-s",
+          "nameKo": "거리축제 소형 야외 버스킹 데크 무대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact timber-and-steel neighborhood street-festival acoustic performance platform bordered by warm footlights and colorful bunting"
+        },
+        {
+          "id": "mo2k-c20-fireworks-crate",
+          "nameKo": "해변·축제 폭죽·풍등·야광봉 판매대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Festive evening festival vendor stand overflowing with colorful sparkler packs, glowing neon glowsticks, and star wands"
+        }
+      ]
+    },
+    "c20_b05": {
+      "title": "이사·택배·배달·집수리 생활 현장 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-moving-boxes-lg",
+          "nameKo": "포장이사 바구니·테이핑 박스 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Authentic Korean moving-day stack of blue plastic moving crates, taped kraft cardboard cartons, bubble wrap roll, and blue dolly"
+        },
+        {
+          "id": "mo2k-c20-parcel-doorstep",
+          "nameKo": "현관 앞 로켓배송·새벽배송 보냉백 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Quintessential Korean apartment doorstep cluster of mint/purple insulated dawn-delivery fresh bags and taped brown parcel boxes"
+        },
+        {
+          "id": "mo2k-c20-ladder-car-basket",
+          "nameKo": "이삿짐 사다리차 적재 바스켓 & 가구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Steel Korean moving-lift aluminum carrier platform loaded with a padded wrapped dresser, moving blankets, and taped cartons"
+        },
+        {
+          "id": "mo2k-c20-paint-reno-kit",
+          "nameKo": "셀프 인테리어 페인트통·롤러·마스킹테이프",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "DIY home-renovation drop-cloth cluster: open pastel-blue & cream paint cans, paint tray with roller, wooden ladder, and masking tape"
+        },
+        {
+          "id": "mo2k-c20-laundry-drying-r",
+          "nameKo": "베란다·옥상 접이식 빨래건조대(이불·셔츠)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sunlit Korean balcony/rooftop stainless folding laundry drying rack draped with crisp white sheets, pastel shirts, and clothespins"
+        },
+        {
+          "id": "mo2k-c20-kimchi-jars-onggi",
+          "nameKo": "옥상·마당 전통 갈색 장독대 항아리 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Nostalgic Korean rooftop/courtyard stone terrace holding three glossy chestnut-brown glazed earthenware onggi kimchi & soy-sauce crocks"
+        },
+        {
+          "id": "mo2k-c20-mattress-bulky-w",
+          "nameKo": "대형폐기물 스티커 붙은 매트리스·의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Realistic neighborhood curb bulky-waste pickup cluster: leaning quilted mattress and broken desk chair tagged with official pink/yellow disposal stickers"
+        },
+        {
+          "id": "mo2k-c20-carpet-roll-move",
+          "nameKo": "이사철 말아놓은 러그·전신거울·스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Moving-in apartment vignette of a rolled patterned wool rug, bubble-wrapped floor mirror, and taped lamp shade box"
+        },
+        {
+          "id": "mo2k-c20-winter-snow-shov",
+          "nameKo": "겨울 제설함·눈삽·염화칼슘 포대 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Snowy-day neighborhood readiness cluster: wide red snow shovel, white bags of de-icing calcium chloride, and yellow grit bin"
+        },
+        {
+          "id": "mo2k-c20-umbrella-dry-ent",
+          "nameKo": "비오는 날 현관 젖은 우산꽂이 & 발매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rainy-day doorway rack brimming with clear vinyl, navy, and yellow umbrellas beside a dark absorbent rain doormat"
+        }
+      ]
+    },
+    "c20_b06": {
+      "title": "반려동물(강아지·고양이) 용품·놀이터·하우스 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-cat-tower-wood",
+          "nameKo": "거실 대형 원목 3단 캣타워 & 해먹",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Cozy birch-wood multi-level indoor cat tree tower with sisal scratching posts, clear acrylic bowl hammock, and plush cream condo cube"
+        },
+        {
+          "id": "mo2k-c20-dog-house-yard",
+          "nameKo": "마당 귀여운 우드 반려견 집 & 밥그릇",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming warm-cedar pitched-roof outdoor doghouse with bone nameplate, plush cushion inside, and twin stainless food/water bowls"
+        },
+        {
+          "id": "mo2k-c20-pet-bed-toys",
+          "nameKo": "강아지 푹신한 방석·뼈다귀·공 바구니",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Cozy checkered plush round dog bed nestled beside a woven basket overflowing with yellow tennis ball, rope bone, and squeaky toy"
+        },
+        {
+          "id": "mo2k-c20-cat-litter-cab",
+          "nameKo": "고양이 숨숨집 자동 화장실 & 스크래처",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek white globe-style automatic smart cat litter box paired with a corrugated cardboard sofa-shaped cat scratcher"
+        },
+        {
+          "id": "mo2k-c20-pet-feeder-auto",
+          "nameKo": "반려동물 스마트 자동급식기 & 정수기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white-and-mint smart Wi-Fi timed pet kibble dispenser beside a glowing bubbling flower-top pet water fountain"
+        },
+        {
+          "id": "mo2k-c20-pet-stroller-pk",
+          "nameKo": "공원 산책용 접이식 개모차(반려견 유모차)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Trendy Korean neighborhood cream-and-navy pet stroller buggy with breathable mesh canopy window and cup-holder handlebar"
+        },
+        {
+          "id": "mo2k-c20-aquarium-planted",
+          "nameKo": "대형 열대어 수초 어항(네온테트라·조명)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Luminous rimless planted freshwater aquarium on a minimalist white cabinet glowing emerald aquatic plants, driftwood, and tiny neon fish"
+        },
+        {
+          "id": "mo2k-c20-birdcage-stand",
+          "nameKo": "화이트 골드 대형 앵무새 새장 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Elegant white-and-brass domed indoor birdcage on wheeled stand furnished with wooden perches, swing ring, and bright parakeet silhouette"
+        },
+        {
+          "id": "mo2k-c20-terrarium-reptil",
+          "nameKo": "파충류·게코 유리 테라리움 사육장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm amber heat-lamp illuminated glass reptile vivarium furnished with desert driftwood branch, moss hideout, and basking stone"
+        },
+        {
+          "id": "mo2k-c20-pet-fence-playp",
+          "nameKo": "실내 강아지 안전 울타리 & 배변패드 존",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clean white modular indoor puppy playpen fence enclosing a soft pastel mat, chew bone, and tiny water dish"
+        }
+      ]
+    },
+    "c20_b07": {
+      "title": "옥상 감성 쉼터·발코니·테라스 생활 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-rooftop-table-lt",
+          "nameKo": "옥탑방 감성 평상·모기장·캠핑테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic Korean rooftop-room (옥탑방) wooden pyeongsang deck platform topped with a folding low table, watermelon bowl, and electric fan"
+        },
+        {
+          "id": "mo2k-c20-balcony-bistro-2",
+          "nameKo": "아파트 베란다 홈카페 원형 테이블 & 의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sunny apartment balcony bistro corner: petite marble cafe table with two iced lattes flanked by slim rattan chairs and potted monstera"
+        },
+        {
+          "id": "mo2k-c20-rooftop-bbq-mini",
+          "nameKo": "옥상 파티 미니 바비큐 그릴 & 아이스버킷",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cozy rooftop evening party corner with red portable charcoal grill, tongs, iced beer bucket, and warm string light pole"
+        },
+        {
+          "id": "mo2k-c20-rooftop-projector",
+          "nameKo": "옥상 야외 영화감상 빔프로젝터 & 스크린",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Romantic rooftop open-air cinema setup featuring a tripod white pull-up movie screen glowing a starry night film scene"
+        },
+        {
+          "id": "mo2k-c20-rooftop-beanbag",
+          "nameKo": "루프탑 테라스 대형 빈백 쿠션 2개 & 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chill rooftop lounge corner with plush mustard and teal oversized beanbag loungers resting on an outdoor woven rug with lantern"
+        },
+        {
+          "id": "mo2k-c20-balcony-plant-sh",
+          "nameKo": "베란다 다육이·몬스테라 3단 철제 식물선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Airy white wire 3-tier apartment balcony plant stand crowded with terracotta succulents, trailing pothos, and a brass mister bottle"
+        },
+        {
+          "id": "mo2k-c20-rooftop-green-tb",
+          "nameKo": "옥상 녹색 우레탄 방수 쉼터 파라솔 세트",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic Korean building rooftop patio table shaded by a bright cream market umbrella with four stackable chairs"
+        },
+        {
+          "id": "mo2k-c20-balcony-swing-ch",
+          "nameKo": "테라스 라탄 행잉 에그 스윙체어",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Boho woven-wicker teardrop hanging egg swing chair suspended from a curved dark-iron stand with plump cream cushion"
+        },
+        {
+          "id": "mo2k-c20-rooftop-dog-pool",
+          "nameKo": "여름 옥상·마당 접이식 미니 에어풀장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cheerful sky-blue and white striped inflatable summer kiddie/terrace wading pool brimming with sparkling water and yellow rubber duck"
+        },
+        {
+          "id": "mo2k-c20-balcony-storage",
+          "nameKo": "베란다·테라스 방수 수납 벤치 데크박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean charcoal-and-wood weatherproof outdoor terrace deck storage bench box topped with striped throw pillows"
+        }
+      ]
+    },
+    "c20_b08": {
+      "title": "한국 전통·현대 조화 골목 문화·기념물 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-hanok-lamp-post",
+          "nameKo": "북촌·익선동 한옥거리 전통 기와 가로등",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Refined Bukchon Hanok-district dark-iron streetlamp crowned with a miniature curved Korean giwa-tile roof lantern glowing warm amber"
+        },
+        {
+          "id": "mo2k-c20-stone-wall-doldam",
+          "nameKo": "덕수궁·한옥마을 기와 돌담장 섹션",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Authentic Korean historic palace/alley stone-and-clay wall section (돌담길) patterned with warm earth tiles and grey curved giwa roof cap"
+        },
+        {
+          "id": "mo2k-c20-heritage-plaque",
+          "nameKo": "도심 문화재·사적지 석재 안내 비석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished dark-granite Korean cultural-heritage historical site informational stele with gold-etched text beside a low stone curb"
+        },
+        {
+          "id": "mo2k-c20-wish-wall-locks",
+          "nameKo": "남산타워형 사랑의 자물쇠 펜스 트리",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic Namsan-Seoul overlook railing densely encrusted with hundreds of colorful pastel pink, red, blue, and gold lovers' padlocks"
+        },
+        {
+          "id": "mo2k-c20-pojangmacha-cart",
+          "nameKo": "밤거리 주황 천막 포장마차 리어카",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Beloved iconic Seoul night-street bright-orange vinyl tarpaulin pojangmacha street-bar tent glowing warm light over steaming tteokbokki & odeng"
+        },
+        {
+          "id": "mo2k-c20-tea-pavilion-tbl",
+          "nameKo": "인사동 전통 찻집 다기·병풍 좌식상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Serene Insadong traditional Korean teahouse low lacquered soban table set with celadon teapot, cups, rice cakes, and silk floor cushions"
+        },
+        {
+          "id": "mo2k-c20-drum-bell-pav",
+          "nameKo": "관광광장 체험용 전통 북(대고) 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Vibrant ornate Korean cultural festival wooden stand suspending a crimson-and-gold painted ceremonial drum with dragon motif and drumsticks"
+        },
+        {
+          "id": "mo2k-c20-souvenir-magnet",
+          "nameKo": "명동·인사동 관광기념품 부채·자석 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Colorful Seoul tourist souvenir kiosk displaying painted folding hand-fans, miniature hanbok dolls, keychains, and postcard spinner"
+        },
+        {
+          "id": "mo2k-c20-street-portrait",
+          "nameKo": "홍대·인사동 거리 캐리커처 화가 이젤",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Charming street-artist sidewalk setup: wooden easel clipped with smiling caricature sketches, pastel chalk box, and twin folding stools"
+        },
+        {
+          "id": "mo2k-c20-slow-mailbox",
+          "nameKo": "관광지 1년뒤 배달 느린 빨간 우체통",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall nostalgic crimson Korean 'SLOW MAILBOX' pillar post with wooden roof trim and small attached postcard writing ledge"
+        }
+      ]
+    },
+    "c20_b09": {
+      "title": "재난대비·날씨·환경·스마트시티 생활기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-air-quality-mon",
+          "nameKo": "도심 미세먼지·날씨 신호등(초록·빨강)",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern Korean smart-city sidewalk air-quality LED indicator pole glowing a cheerful green smiley face and 'PM2.5 GOOD' readout"
+        },
+        {
+          "id": "mo2k-c20-aed-outdoor-box",
+          "nameKo": "공원·거리 옥외 자동심장충격기(AED) 함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-visibility emerald-and-white outdoor emergency AED defibrillator cabinet pole with glowing red heart-lightning emblem and siren top"
+        },
+        {
+          "id": "mo2k-c20-flood-barrier-g",
+          "nameKo": "장마철 지하상가 차수판 & 모래주머니",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rainy-season urban flood-protection aluminum entrance barrier gate backed neatly by stacked tan canvas sandbags"
+        },
+        {
+          "id": "mo2k-c20-solar-bench-usb",
+          "nameKo": "스마트시티 태양광 무선충전 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek futuristic urban sidewalk bench inlaid with dark-blue glass solar cells, glowing cyan USB/wireless phone charging pads, and Wi-Fi icon"
+        },
+        {
+          "id": "mo2k-c20-delivery-bot-sw",
+          "nameKo": "보도 자율주행 6륜 배달로봇(깃발)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Adorable modern white-and-orange 6-wheel sidewalk autonomous delivery robot with glowing LED eyes, cargo lid, and tall safety pennant flag"
+        },
+        {
+          "id": "mo2k-c20-drone-pad-smart",
+          "nameKo": "스마트시티 드론 택배 이착륙 패드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek octagonal dark-slate urban drone-delivery landing station edged with glowing cyan perimeter lights and bold 'H / DRONE' stencil"
+        },
+        {
+          "id": "mo2k-c20-emergency-bell",
+          "nameKo": "안심귀갓길 여성안심 비상벨 노란 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Seoul bright-yellow safe-alleyway emergency SOS glass shelter booth topped with flashing blue/red beacon, CCTV dome, and '112' button"
+        },
+        {
+          "id": "mo2k-c20-weather-station",
+          "nameKo": "공원 자동 기상관측소(풍향계·우량계)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Clean white municipal urban micro-weather telemetry mast topped with spinning cup anemometer, solar panel, and cylindrical rain gauge"
+        },
+        {
+          "id": "mo2k-c20-pet-bottle-ai-vm",
+          "nameKo": "스마트 AI 투명페트병·캔 무인회수기(네프론)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Trendy pastel-mint and white Korean smart AI recycling reverse-vending machine (Nephron-style) with glowing touch screen and bottle chute"
+        },
+        {
+          "id": "mo2k-c20-ev-battery-swap",
+          "nameKo": "전기오토바이 배터리 공유 교환 스테이션",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek matte-charcoal and glowing emerald-green urban e-scooter battery-swapping kiosk (Gogoro/D-Station style) packed with 8 lit battery slots"
+        }
+      ]
+    },
+    "c20_b10": {
+      "title": "도시 일상 스토리텔링 마이크로 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c20-fallen-leaves-p",
+          "nameKo": "가을 보도 은행·단풍 낙엽 더미 & 대빗자루",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Poetic autumn sidewalk vignette: heaped mound of golden ginkgo and crimson maple leaves beside a rustic bamboo yard broom"
+        },
+        {
+          "id": "mo2k-c20-snow-pile-shovel",
+          "nameKo": "겨울 길가 눈더미 & 미니 눈오리 3마리",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Adorable Korean winter sidewalk vignette: sculpted snow mound lined with three tiny cute white snow-ducks (눈오리) and yellow duck maker"
+        },
+        {
+          "id": "mo2k-c20-sakura-petals-b",
+          "nameKo": "봄날 벚꽃잎 흩날린 보도 웅덩이 소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Dreamy spring street detail: delicate drift of pastel-pink cherry-blossom petals floating on a clear rain puddle"
+        },
+        {
+          "id": "mo2k-c20-pigeon-flock-pk",
+          "nameKo": "광장 모이 쪼는 비둘기 3마리 & 빵봉지",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Lively city-plaza micro-vignette of three plump grey-and-white urban pigeons pecking breadcrumbs beside a kraft bakery bag"
+        },
+        {
+          "id": "mo2k-c20-chalk-hopscotch",
+          "nameKo": "놀이터·골목 분필 사방치기 낙서 & 분필통",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Nostalgic pastel sidewalk-chalk hopscotch grid and tiny sun/flower doodles drawn on pavement beside a box of colored chalk sticks"
+        },
+        {
+          "id": "mo2k-c20-skateboard-bag",
+          "nameKo": "광장 스케이트보드·백팩·이어폰 휴식 소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Youthful plaza step vignette: graphic skateboard with teal wheels leaning beside a canvas backpack and iced drink cup"
+        },
+        {
+          "id": "mo2k-c20-flower-bouquet-b",
+          "nameKo": "벤치·바닥 꽃다발·쇼핑백·커피 2잔 소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Sweet city-date micro-vignette: kraft-wrapped bouquet of red tulips, boutique paper shopping bag, and twin iced-coffee carrier"
+        },
+        {
+          "id": "mo2k-c20-lost-umbrella-st",
+          "nameKo": "노란 장화·장우산·우비 비오는날 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cheerful rainy-day entryway vignette: glossy yellow rubber rain boots beside a folded sky-blue umbrella and hanging raincoat"
+        },
+        {
+          "id": "mo2k-c20-picnic-basket-s",
+          "nameKo": "라탄 피크닉 바구니·바게트·꽃다발·와인",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Idyllic woven-wicker picnic hamper peeking out crusty French baguette, red-checkered napkin, daisies, and grape bunch"
+        },
+        {
+          "id": "mo2k-c20-city-welcome-arc",
+          "nameKo": "현대도시 2000 피날레 'WELCOME' 광장 조형물",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic vibrant monumental city-plaza 3D letter landmark sculpture spelling bold colorful 'CITY' / 'SEOUL' heart emblem on a white granite base"
+        }
+      ]
+    }
+  }
+}

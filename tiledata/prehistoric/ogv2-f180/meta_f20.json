@@ -1,0 +1,116 @@
+[
+  {
+    "id": "pr-f18-str-trex-ribcage-arch",
+    "name": "거대 탈색 티라노 두개골·갈비뼈 아치 관문",
+    "type": "structure",
+    "w": 7,
+    "h": 5,
+    "block": [
+      [0, 2], [1, 2], [5, 2], [6, 2],
+      [0, 3], [1, 3], [2, 3], [4, 3], [5, 3], [6, 3],
+      [0, 4], [1, 4], [2, 4], [4, 4], [5, 4], [6, 4]
+    ],
+    "tags": [
+      "prehistoric",
+      "structure",
+      "skeleton",
+      "trex",
+      "dinosaur",
+      "ribcage",
+      "archway",
+      "ochre",
+      "vines"
+    ],
+    "description": "붉은 황토 언덕과 고대 양치 덩굴에 반쯤 파묻힌 채 날카로운 이빨이 돋친 거대 탈색 티라노사우루스 두개골과 골반·꼬리뼈 사이로 굽이치는 등뼈·갈비뼈가 웅장한 통로 아치를 이루는 화석 관문."
+  },
+  {
+    "id": "pr-f18-prop-mammoth-skeleton-tar",
+    "name": "부글거리는 타르 웅덩이 매머드 두개골·나선 상아",
+    "type": "prop",
+    "w": 5,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "mammoth",
+      "skeleton",
+      "ivory-tusks",
+      "tar-pit",
+      "asphalt",
+      "fossil"
+    ],
+    "description": "검은 역청 기포가 부글거리며 터지는 원시 타르 웅덩이 한가운데서 높은 이마 돔을 지닌 고대 털매머드 두개골과 갈비뼈, 양옆으로 거대하게 휘어 솟구친 탈색 나선 상아 엄니가 드러난 화석 늪."
+  },
+  {
+    "id": "pr-f18-prop-ammonite-fossil-slab",
+    "name": "이끼 석회암 거대 암모나이트·삼엽충 화석 석판",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "fossil",
+      "ammonite",
+      "trilobite",
+      "limestone",
+      "moss",
+      "boulder"
+    ],
+    "description": "에메랄드 이끼와 어린 고사리 순이 자라난 3/4 석회암 바위 단면 속에 황금빛 격실 봉합선이 선명한 거대 나선형 암모나이트와 세 갈래 체절 삼엽충 양각 화석이 박힌 태고 화석암."
+  },
+  {
+    "id": "pr-f18-prop-amber-outcrop-insect",
+    "name": "고대 잠자리 봉인 발광 호박 원석 노두",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "amber",
+      "resin",
+      "dragonfly",
+      "meganeura",
+      "basalt",
+      "glowing"
+    ],
+    "description": "육각 주상절리 현무암과 규화목 뿌리 위로 솟아오른 반투명 황금·주홍빛 태고 호박 수지 결정 속에 네 장의 날개 시맥이 선명한 고대 거대 잠자리(메가네우라)와 황금 기포가 영원히 갇힌 발광 원석."
+  },
+  {
+    "id": "pr-f18-prop-lava-fumarole-vent",
+    "name": "용암 균열·유황 결정 현무암 화산 분기공",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "volcano",
+      "fumarole",
+      "lava",
+      "magma",
+      "sulfur",
+      "basalt"
+    ],
+    "description": "검게 식은 다층 현무암 화산추 정상 분화구에서 백열 주홍 마그마가 끓어오르고, 갈라진 사면 용암 균열과 선명한 노란 유황 결정 침상 군락에서 불티가 피어오르는 활화산 분기공."
+  },
+  {
+    "id": "pr-f18-prop-dino-nest-eggs",
+    "name": "양치·진흙 둔덕 반점 공룡알 부화 둥지",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "dinosaur",
+      "nest",
+      "eggs",
+      "hatchling",
+      "fern",
+      "mud-mound"
+    ],
+    "description": "마른 나뭇가지와 양치 잎사귀를 엮어 높게 다져 올린 붉은 진흙 공룡 둥지 안에 상아빛·비취빛 반점 공룡알 4개가 놓여 있고, 앞쪽 알 하나가 지그재그로 깨지며 호기심 어린 아기 공룡의 호박색 눈동자가 엿보이는 부화 둥지."
+  }
+]

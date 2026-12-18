@@ -90,6 +90,7 @@ import { recordSceneSafetyStop } from "@/player/playSceneSafetyStop";
 import { runtimeEventViewsForMap, runtimePageContext, type RuntimeEventView } from "@/project/runtimeEventState"
 import {
   CUTSCENE_END_LABEL,
+  isCutsceneInputLocked,
   isCutsceneSkippable,
   releaseCutsceneControlForOwner,
 } from "@/player/cutsceneControl";
@@ -113,6 +114,7 @@ import { completeDetectionEncounter } from "@/project/npcBehavior";
 import { diagnosticObserved, diagnosticToken, publishDiagnostic } from "@/util/diagnosticObserver";
 import { getCharacterProfile, resolveCharacterSpeaker } from "@/project/characterProfiles";
 import { resolveDialogueLook } from "@/project/dialogueStyles";
+import { effectiveDialogueStyleId } from "@/project/uiLook";
 import { dialogueSceneHooks } from "@/player/playSceneDialogueHooks";
 import { reportEndingClear } from "@/player/playSceneOverlays";
 import { activeEventRunLog } from "@/player/eventRunLog";
@@ -423,6 +425,12 @@ export async function runCommands(
     skipController.dispose(); releaseCutsceneControlForOwner(activeSession, currentEventId);
     // 빨리 감다가 라벨 전에 이벤트가 끝났다(맵 이동으로 끝나는 이벤트 등) — 연출 카메라를 남기지 않는다.
     if (cameraRestorePending && scene.session === activeSession) restoreCameraAfterCutsceneSkip(scene);
+    // 컷신 이벤트가 정상 종료·취소·맵 이동 중 어느 경로로 끝나든 잠금이 풀렸으면 레터박스와 Esc 힌트를 확실히 걷는다(jrpg4-03).
+    const orphanScreen = activeSession.m2Runtime?.screen;
+    if (orphanScreen?.letterbox && !isCutsceneInputLocked(activeSession)) {
+      delete orphanScreen.letterbox;
+      orphanScreen.letterboxDurationMs = 0;
+    }
     const owns = scene.session === activeSession && foregroundOwner(scene) === owner && !owner?.signal.aborted
       && !scene.battleAbortController && scene.sys?.isActive() !== false;
     if (owns) {
@@ -434,7 +442,13 @@ export async function runCommands(
       if (lease) { lease.release(); releaseOrphanedFadeOut(scene); }
       else { scene.running = previousRunning; scene.setInputEnabled(previousInputEnabled); }
       dialogue.close(); scene.refreshRuntimeSurfaces();
-    } else lease?.release(false);
+    } else {
+      // 맵 이동·전투 진입·중단으로 소유권이 끝날 때도 컷신 건너뛰기 힌트가 다음 맵으로 새지 않게 내린다(jrpg1-02·03 · jrpg4-03).
+      if (!isCutsceneSkippable(activeSession) || !isCutsceneInputLocked(activeSession) || scene.battleAbortController || scene.sys?.isActive() === false) {
+        scene.clearRuntimeOverlay("cutscene-skip-hint");
+      }
+      lease?.release(false);
+    }
   }
 }
 
@@ -580,7 +594,11 @@ async function consumeBlockingStep(
       const staged = stageBusts(scene, step);
       const shown = dialogue.showText({
         speaker,
-        look: resolveDialogueLook(project, {
+        look: resolveDialogueLook(
+          !project.system.dialogueStyle && project.maps && project.tilesets
+            ? { ...project, system: { ...project.system, dialogueStyle: effectiveDialogueStyleId(project) } }
+            : project,
+          {
           speaker,
           characterId: event?.characterId,
           style: step.style,
@@ -588,7 +606,7 @@ async function consumeBlockingStep(
           container: step.container,
           emotion: step.emotion,
         }),
-        ...dialogueSceneHooks(scene, { speaker, currentEventId }),
+        ...dialogueSceneHooks(scene, { speaker, speakerActor: step.speakerActor, currentEventId }),
         body: step.body,
         face: staged ? staged.face : step.face,
         ...(staged ? { stageListener: true, ...(staged.listenerFace ? { listenerFace: staged.listenerFace } : {}) } : step.listenerFace ? { listenerFace: step.listenerFace } : {}),

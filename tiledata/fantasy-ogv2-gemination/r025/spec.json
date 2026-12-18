@@ -1,0 +1,839 @@
+{
+  "packId": "fantasy-ogv2-gemination-r025",
+  "title": "Gemination 판타지 기물 r025 (41종)",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 기물 41종 — Gemination 경유 gemini-web-carbon, object-gate workshop 적대적 VQA 통과분만",
+  "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2",
+    "carbon",
+    "fantasy",
+    "gemination"
+  ],
+  "items": [
+    {
+      "id": "fa-tilted-froth-flask",
+      "name": "거품 넘친 삼각병",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "거품 넘친 삼각병",
+        "fa-tilted-froth-flask"
+      ],
+      "description": "거품 넘친 삼각병 — A broad triangular flask rests on its side, with three lobes of mint-green foam spilling from its open neck onto the ground.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b00-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-rose-petal-hamper",
+      "name": "장미꽃잎 광주리",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "장미꽃잎 광주리",
+        "fa-rose-petal-hamper"
+      ],
+      "description": "장미꽃잎 광주리 — A low willow hamper has a high bent handle and a mound of crimson rose petals spilling over its pale braided front rim.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b00-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-apothecary-dropper-flask",
+      "name": "고무 꼭지 약병",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "고무 꼭지 약병",
+        "fa-apothecary-dropper-flask"
+      ],
+      "description": "고무 꼭지 약병 — A floor-sized square amber bottle has clipped shoulders, a brass collar and a large pear-shaped black rubber bulb rising from its neck.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p2b00-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-poppy-oil-dispenser",
+      "name": "양귀비기름 꼭지병",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "양귀비기름 꼭지병",
+        "fa-poppy-oil-dispenser"
+      ],
+      "description": "양귀비기름 꼭지병 — A tall teardrop of honey-colored glass sits in a short oak cradle, with a cork crown and a broad downturned brass tap at the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p2b00-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-layered-pigment-bin",
+      "name": "네칸 안료함",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "네칸 안료함",
+        "fa-layered-pigment-bin"
+      ],
+      "description": "네칸 안료함 — Thick wooden dividers split a squat open box into four wells heaped with ochre, brick red, chalk white and leaf green powder.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b02-r0.py",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-split-lemon",
+      "name": "반으로 가른 왕레몬",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "반으로 가른 왕레몬",
+        "fa-split-lemon"
+      ],
+      "description": "반으로 가른 왕레몬 — Two halves of a giant lemon rest back to back, one showing a pointed yellow rind and the other a pale star of juicy wedges.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b02-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-spiral-glass-carboy",
+      "name": "꽈배기 유리대병",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "꽈배기 유리대병",
+        "fa-spiral-glass-carboy"
+      ],
+      "description": "꽈배기 유리대병 — A cobalt floor bottle twists upward in three thick glass ribs from a broad flat foot to a squat square stopper.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b02-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-cork-stopper-hopper",
+      "name": "병마개 나무통",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "병마개 나무통",
+        "fa-cork-stopper-hopper"
+      ],
+      "description": "병마개 나무통 — A scooped opening cuts deep into the front of a wooden bin, exposing a jumble of chunky tapered corks beneath its sloping sides.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p2b01-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-paste-roller-slab",
+      "name": "약반죽 밀돌판",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "약반죽 밀돌판",
+        "fa-paste-roller-slab"
+      ],
+      "description": "약반죽 밀돌판 — A heavy white stone roller rests across a thick violet sheet of paste on a low slate slab, with a raised curl of paste along its front edge.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p2b01-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-chamomile-clump",
+      "name": "캐모마일 꽃포기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "alchemy",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "캐모마일 꽃포기",
+        "fa-chamomile-clump"
+      ],
+      "description": "캐모마일 꽃포기 — Three white daisy heads with domed yellow centers rise at uneven heights above a compact mound of feathery green leaves.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p2b01-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-stone-puzzle-pawn",
+      "name": "대리석 졸말",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "대리석 졸말",
+        "fa-stone-puzzle-pawn"
+      ],
+      "description": "대리석 졸말 — A knee-high chess pawn carved from white marble has a ball crown, a narrow neck and a broad stepped foot chipped on one side.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p4b00-r0.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-labyrinth-ball-board",
+      "name": "쇠구슬 미로판",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "쇠구슬 미로판",
+        "fa-labyrinth-ball-board"
+      ],
+      "description": "쇠구슬 미로판 — A low square oak tray holds a single large iron ball between chunky raised ridges that turn twice around a round central well.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p4b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-rope-bucket-seat",
+      "name": "승강 가죽안장",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "승강 가죽안장",
+        "fa-rope-bucket-seat"
+      ],
+      "description": "승강 가죽안장 — A deep brown leather lift seat rests on the floor, with a rigid oval rim and two thick straps meeting at an iron ring above it.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b05-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-copper-echo-horn",
+      "name": "동굴 메아리 나팔",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "동굴 메아리 나팔",
+        "fa-copper-echo-horn"
+      ],
+      "description": "동굴 메아리 나팔 — A copper listening horn sits on a wedge-shaped stone foot, its huge dark bell facing forward and its short curved earpiece turned upward.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b05-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-grate-basket",
+      "name": "배수 찌꺼기통",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "배수 찌꺼기통",
+        "fa-grate-basket"
+      ],
+      "description": "배수 찌꺼기통 — A lifted iron strainer basket stands on its flat bottom, with four large slots across its bowed front and wet leaves heaped under the handle.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b05-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-flooded-cask-remnant",
+      "name": "벌어진 폐통",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "벌어진 폐통",
+        "fa-flooded-cask-remnant"
+      ],
+      "description": "벌어진 폐통 — The bottom half of a waterlogged cask stands in a loose iron hoop, its tallest three staves splaying outward like a broken fan.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b06-r0.py",
+      "gateKind": "debris"
+    },
+    {
+      "id": "fa-lamp-oil-sledge",
+      "name": "등유통 끌썰매",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "등유통 끌썰매",
+        "fa-lamp-oil-sledge"
+      ],
+      "description": "등유통 끌썰매 — Two square oil cans with high loop handles stand side by side on a low wooden sledge with broad upturned runners.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b06-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-cavern-mud-bubbles",
+      "name": "동굴 진흙방울",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "dungeon",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "동굴 진흙방울",
+        "fa-cavern-mud-bubbles"
+      ],
+      "description": "동굴 진흙방울 — Three smooth clay bubbles swell from one low patch of ochre mud, with the largest split open into a thick ragged cup.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b07-r1.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-moon-slice-rocker",
+      "name": "반달 흔들의자",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "반달 흔들의자",
+        "fa-moon-slice-rocker"
+      ],
+      "description": "반달 흔들의자 — Two thick silver crescents form the sides and runners of a low rocking chair, cupping a midnight-blue seat between their upturned tips.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b08-r1.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-giant-spell-top",
+      "name": "별무늬 마법팽이",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "별무늬 마법팽이",
+        "fa-giant-spell-top"
+      ],
+      "description": "별무늬 마법팽이 — A melon-sized lacquered spinning top lies tipped against its gold rim, with a thick winding peg at one end and a blunt ivory point at the other.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b08-r1.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-lightning-bolt-lamp",
+      "name": "번개 탁등",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "번개 탁등",
+        "fa-lightning-bolt-lamp"
+      ],
+      "description": "번개 탁등 — A solid zigzag of yellow glass leans from a squat black iron foot, with a bright white bevel along its upper left edge.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b08-r1.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-velvet-card-fan",
+      "name": "부채꼴 예언패",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "부채꼴 예언패",
+        "fa-velvet-card-fan"
+      ],
+      "description": "부채꼴 예언패 — Three large ivory fortune cards fan out from a plum velvet floor stand, each bearing one bold shape in gold, a sun, a drop or a crescent.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b09-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-ink-quill-planter",
+      "name": "깃펜 잎 화분",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "깃펜 잎 화분",
+        "fa-ink-quill-planter"
+      ],
+      "description": "깃펜 잎 화분 — Three broad quill-shaped leaves sprout from a squat ink-black pot, with one pale central rib dividing each indigo blade.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b09-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-wizards-music-box",
+      "name": "별태엽 오르골",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "별태엽 오르골",
+        "fa-wizards-music-box"
+      ],
+      "description": "별태엽 오르골 — An open violet music box reveals a gold star fixed to a short spindle, with a large butterfly-shaped winding key projecting from one side.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b10-r0.py",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-raincloud-snow-globe",
+      "name": "비구름 유리구",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "비구름 유리구",
+        "fa-raincloud-snow-globe"
+      ],
+      "description": "비구름 유리구 — A clear glass globe on a flared copper foot encloses a scalloped gray cloud joined to a blue pool by three solid glass rain streaks.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b10-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-star-quilt-cape-stand",
+      "name": "별망토 펼침대",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "별망토 펼침대",
+        "fa-star-quilt-cape-stand"
+      ],
+      "description": "별망토 펼침대 — A forked oak stand spreads a short indigo cape into a triangle, with a gold star clasp at its peak and three deep points along the hem.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b10-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-infinite-ribbon-sculpture",
+      "name": "무한매듭 청동상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "무한매듭 청동상",
+        "fa-infinite-ribbon-sculpture"
+      ],
+      "description": "무한매듭 청동상 — A single thick bronze ribbon twists into a sideways figure eight on a low black plinth, leaving two large openings through its center.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b11-r1.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-wishing-lamp",
+      "name": "소원등잔 좌대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "소원등잔 좌대",
+        "fa-wishing-lamp"
+      ],
+      "description": "소원등잔 좌대 — A broad hammered-gold wishing lamp sits on a purple footrest, with a long upswept spout balancing an open loop handle.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b11-r1.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-giant-bellflower-bell",
+      "name": "도라지꽃 종",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "magic",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "도라지꽃 종",
+        "fa-giant-bellflower-bell"
+      ],
+      "description": "도라지꽃 종 — A thick bent stalk holds one enormous violet bellflower above a low leaf rosette, with a golden clapper peeking below its scalloped lip.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b11-r1.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-tavern-lidded-stein-seat",
+      "name": "맥주잔 수납걸상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "맥주잔 수납걸상",
+        "fa-tavern-lidded-stein-seat"
+      ],
+      "description": "맥주잔 수납걸상 — A stool-sized oak tankard has a flat pewter seat lid, a broad squared handle and two dark bands around its staved belly.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b12-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-sausage-coil-platter",
+      "name": "돌돌 만 소시지판",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "돌돌 만 소시지판",
+        "fa-sausage-coil-platter"
+      ],
+      "description": "돌돌 만 소시지판 — A thick russet sausage curls twice around a low oval wooden platter, with one browned end projecting past the rim.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b12-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-tavern-bagpipes",
+      "name": "가죽 백파이프",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "가죽 백파이프",
+        "fa-tavern-bagpipes"
+      ],
+      "description": "가죽 백파이프 — A plump red plaid bag rests on the floor with three dark wooden pipes fanning upward from brass collars along its back.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b12-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-shut-the-box-game",
+      "name": "숫자판 대신 그림패 놀이함",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "숫자판 대신 그림패 놀이함",
+        "fa-shut-the-box-game"
+      ],
+      "description": "숫자판 대신 그림패 놀이함 — An open oak game box has a green felt bed and a row of hinged ivory tiles, some upright and others tipped flat to show bold red diamonds.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b13-r0.py",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-spilled-pretzel-sack",
+      "name": "프레첼 쏟은 자루",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "프레첼 쏟은 자루",
+        "fa-spilled-pretzel-sack"
+      ],
+      "description": "프레첼 쏟은 자루 — A tipped flour sack spills three thick brown pretzels, with the largest resting upright against the cuff so its three openings show. Reviewer rejected the previous drawing: a pretzel reads as a face. Draw a tipped-over cloth sack with many small pretzels spilling out in a fan on the floor, pretzels drawn as simple twisted knots, scattered at different angles.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p11b04-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-embers-foot-warmer",
+      "name": "숯불 발온기",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "숯불 발온기",
+        "fa-embers-foot-warmer"
+      ],
+      "description": "숯불 발온기 — A low oval copper foot warmer rests on two oak skids, with a domed slotted top and a broad bail folded against its front. Reviewer rejected the previous drawing: reads as a pie. Draw a small square brass box with a pierced lid of many tiny holes glowing orange, on four short feet, a carrying handle folded on top.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p11b04-r0.py",
+      "gateKind": "box"
+    },
+    {
+      "id": "fa-rush-seated-corner-chair",
+      "name": "세모 골풀의자",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "세모 골풀의자",
+        "fa-rush-seated-corner-chair"
+      ],
+      "description": "세모 골풀의자 — Two short oak backs meet at a right angle around a triangular woven rush seat, with one splayed leg directly beneath its front point.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p4b01-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-wassail-bowl",
+      "name": "사과주 잔치대접",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "사과주 잔치대접",
+        "fa-wassail-bowl"
+      ],
+      "description": "사과주 잔치대접 — A red-glazed communal bowl stands on a broad ceramic foot, with two high loop handles and three golden apples showing above the dark cider.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p4b01-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-pie-peel-rack",
+      "name": "빵삽 부채걸이",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "빵삽 부채걸이",
+        "fa-pie-peel-rack"
+      ],
+      "description": "빵삽 부채걸이 — Three broad wooden bread peels stand blade-up in a low slotted block, their flour-dusted paddles forming a staggered fan.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p4b01-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-tavern-truckle-bed",
+      "name": "바퀴 달린 덧침대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "바퀴 달린 덧침대",
+        "fa-tavern-truckle-bed"
+      ],
+      "description": "바퀴 달린 덧침대 — A shallow oak bed on four squat wooden wheels holds a striped straw mattress, with a thick pull loop centered on its low front board.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b15-r0.py",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-pub-vinegar-cruet",
+      "name": "식초 어미병",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "식초 어미병",
+        "fa-pub-vinegar-cruet"
+      ],
+      "description": "식초 어미병 — A squat chestnut stoneware jug has a short pouring beak, a single thick handle and a cream cloth cap tied around its wide neck.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b15-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-guest-parcel-pigeonholes",
+      "name": "손님 봇짐 칸장",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "tavern",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "손님 봇짐 칸장",
+        "fa-guest-parcel-pigeonholes"
+      ],
+      "description": "손님 봇짐 칸장 — A narrow pine cabinet has four deep open cubbies, with a blue knotted bundle bulging from one and a rolled red cloak from another.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r025/p1b15-r0.py",
+      "gateKind": "tall_furniture"
+    }
+  ]
+}

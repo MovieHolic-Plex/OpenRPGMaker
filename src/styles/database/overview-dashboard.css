@@ -139,7 +139,7 @@
   border: 1px solid var(--db-studio-border-subtle);
   border-radius: 5px;
   color: var(--db-studio-text-2);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   padding: 2px 7px;
 }
@@ -258,7 +258,7 @@
 .database-modal-backdrop .db-overview-opening-text-preview {
   align-items: center;
   background: linear-gradient(160deg, rgba(16, 20, 32, 0.92), rgba(28, 34, 52, 0.88));
-  color: var(--db-studio-on-accent);
+  color: var(--white-soft);
   display: flex;
   height: 100%;
   justify-content: center;
@@ -280,8 +280,8 @@
   background: rgba(12, 15, 24, 0.78);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  color: var(--db-studio-on-accent);
-  font: 700 10px/1.2 var(--font-mono);
+  color: var(--white-soft);
+  font: 700 11px/1.25 var(--font-mono);
   left: 8px;
   padding: 3px 8px;
   position: absolute;
@@ -292,7 +292,7 @@
 .database-modal-backdrop .db-overview-title-overlay {
   align-items: center;
   background: linear-gradient(to top, rgba(8, 10, 18, 0.78), rgba(8, 10, 18, 0.14));
-  color: var(--db-studio-on-accent);
+  color: var(--white-soft);
   display: flex;
   flex-direction: column;
   inset: 0;
@@ -313,7 +313,7 @@
 }
 
 .database-modal-backdrop .db-overview-title-overlay-menu {
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 2px;
   opacity: 0.9;
 }
@@ -326,7 +326,7 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
   color: var(--db-studio-on-accent);
   display: inline-flex;
-  font-size: 10px;
+  font-size: 11px;
   height: 20px;
   justify-content: center;
   position: absolute;
@@ -408,8 +408,8 @@
 }
 
 .database-modal-backdrop .db-overview-bgm-icon {
-  font-size: 9.5px;
-  line-height: 1;
+  font-size: 11px;
+  line-height: 1.25;
 }
 
 .database-modal-backdrop .db-overview-bgm-title {
@@ -453,7 +453,7 @@
 
 .database-modal-backdrop .db-overview-neighbors-arrow {
   color: var(--db-studio-text-3);
-  font-size: 10.5px;
+  font-size: 11px;
   margin-right: 2px;
 }
 
@@ -464,7 +464,7 @@
   border-radius: 999px;
   color: var(--db-studio-text-2);
   cursor: pointer;
-  font: 500 10.5px/1.2 var(--font-ui);
+  font: 500 11px/1.25 var(--font-ui);
   padding: 3px 8px;
   transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
 }
@@ -507,7 +507,7 @@
   background: var(--db-studio-accent-soft);
   border-radius: 999px;
   color: var(--db-studio-accent);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   padding: 2px 8px;
   white-space: nowrap;
@@ -746,7 +746,7 @@
 
 .database-modal-backdrop .db-overview-eyebrow {
   color: var(--db-studio-accent);
-  font: 800 10px/1.2 var(--font-mono);
+  font: 800 11px/1.25 var(--font-mono);
   letter-spacing: .14em;
 }
 
@@ -973,11 +973,11 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-overview-axis-label {
   fill: var(--db-studio-text-3);
-  font: 400 10px/1 var(--font-ui);
+  font: 400 11px/1.25 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-overview-axis-label-y {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-overview-curve-attack {
@@ -1188,7 +1188,7 @@
   border: 1px solid var(--db-studio-border-subtle);
   border-radius: 4px;
   color: var(--db-studio-text-3);
-  font-size: 10px;
+  font-size: 11px;
   padding: 0 5px;
 }
 
@@ -1201,7 +1201,7 @@
 .database-modal-backdrop .db-overview-story-id {
   color: var(--db-studio-text-3);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .database-modal-backdrop .db-overview-story-hint { color: var(--db-studio-text-3); }

@@ -1,0 +1,516 @@
+{
+  "version": 1,
+  "source": "scripts/content/ogv2-gold-wave3/bake_wave3_all.py — K-오컬트·도심 격리 Carbon 골드 방 견본",
+  "templates": {
+    "occult_zombie": [
+      {
+        "id": "oz-hospital-ward:quarantine_icu_ward#0",
+        "map": "oz-hospital-ward",
+        "building": "oz_hospital",
+        "kind": "quarantine_icu_ward",
+        "w": 13,
+        "h": 9,
+        "floor": "oz-ter-ward-tile",
+        "wall": "oz-in-wall-hospital",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-in-broken-med-cabinet",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-icu-curtain-bed",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-xray-lightboard",
+            "x": 9,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "oz-in-operating-table-light",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-in-gurney-iv-stand",
+            "x": 8,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-hospital-ward:autopsy_morgue#0",
+        "map": "oz-hospital-ward",
+        "building": "oz_hospital",
+        "kind": "autopsy_morgue",
+        "w": 11,
+        "h": 8,
+        "floor": "oz-ter-ward-tile",
+        "wall": "oz-in-wall-hospital",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-in-morgue-coolers",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-vaccine-centrifuge-bench",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-biohazard-autoclave",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-surgical-tray-cart",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-shaman-sanctum:spirit_gut_hall#0",
+        "map": "oz-shaman-sanctum",
+        "building": "oz_shaman",
+        "kind": "spirit_gut_hall",
+        "w": 12,
+        "h": 8,
+        "floor": "oz-ter-shrine-wood",
+        "wall": "oz-in-wall-shrine",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-in-shaman-main-altar",
+            "x": 3,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-spirit-bell-sword-rack",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-gut-ritual-straw-mat",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-brass-candle-stand-pair",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-memorial-incense-table",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-shaman-sanctum:talisman_archive#0",
+        "map": "oz-shaman-sanctum",
+        "building": "oz_shaman",
+        "kind": "talisman_archive",
+        "w": 11,
+        "h": 8,
+        "floor": "oz-ter-shrine-wood",
+        "wall": "oz-in-wall-shrine",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-in-cursed-jar-cabinet",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-folding-curse-screen",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-in-talisman-desk",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-divination-coin-cushion",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-subway-shelter:metro_survivor_camp#0",
+        "map": "oz-subway-shelter",
+        "building": "oz_subway",
+        "kind": "metro_survivor_camp",
+        "w": 14,
+        "h": 9,
+        "floor": "oz-f18-ter-subway-concourse-tile",
+        "wall": "oz-f18-in-wall-subway",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-in-shelter-pop-tent",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-subway-route-wallmap",
+            "x": 5,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-ticket-booth-shutter",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-in-survivor-radio-map",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-camp-stove-pot-set",
+            "x": 7,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-in-supply-water-stack",
+            "x": 10,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "oz-subway-shelter:villa_safe_room#0",
+        "map": "oz-subway-shelter",
+        "building": "oz_subway",
+        "kind": "villa_safe_room",
+        "w": 11,
+        "h": 8,
+        "floor": "oz-f18-ter-school-wood-floor",
+        "wall": "oz-f18-in-wall-school",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-f18-in-boarded-window-wall",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-kimchi-fridge-pair",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-survivor-sleeping-mats",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-craft-weapon-workbench",
+            "x": 6,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-cursed-classroom:barricaded_classroom#0",
+        "map": "oz-cursed-classroom",
+        "building": "oz_classroom",
+        "kind": "barricaded_classroom",
+        "w": 13,
+        "h": 9,
+        "floor": "oz-f18-ter-school-wood-floor",
+        "wall": "oz-f18-in-wall-school",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-f18-in-chalkboard-podium",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-school-steel-lockers",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-student-desk-cluster",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-desk-chair-barricade",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-cursed-classroom:school_science_room#0",
+        "map": "oz-cursed-classroom",
+        "building": "oz_classroom",
+        "kind": "school_science_room",
+        "w": 11,
+        "h": 8,
+        "floor": "oz-f18-ter-school-wood-floor",
+        "wall": "oz-f18-in-wall-school",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-f18-in-anatomy-model-cabinet",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-pa-broadcast-console",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-occult-circle-rug",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-infirmary-cot-screen",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-looted-mart-in:ransacked_mart_aisle#0",
+        "map": "oz-looted-mart-in",
+        "building": "oz_looted_mart",
+        "kind": "ransacked_mart_aisle",
+        "w": 13,
+        "h": 8,
+        "floor": "oz-f18-ter-subway-concourse-tile",
+        "wall": "oz-f18-in-wall-mart",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-f18-in-dairy-beverage-cooler",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-ransacked-gondola-shelf",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-toppled-shopping-carts",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-mart-checkout-lane",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-looted-mart-in:pharmacy_backroom#0",
+        "map": "oz-looted-mart-in",
+        "building": "oz_looted_mart",
+        "kind": "pharmacy_backroom",
+        "w": 11,
+        "h": 8,
+        "floor": "oz-ter-ward-tile",
+        "wall": "oz-f18-in-wall-mart",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-f18-in-pharmacy-pill-counter",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-convenience-cup-noodle-bar",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-cardboard-box-pallet",
+            "x": 3,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-police-outpost:police_dispatch_armory#0",
+        "map": "oz-police-outpost",
+        "building": "oz_police_outpost",
+        "kind": "police_dispatch_armory",
+        "w": 12,
+        "h": 8,
+        "floor": "oz-ter-ward-tile",
+        "wall": "oz-f18-in-wall-police",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-f18-in-gun-riot-gear-cage",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-quarantine-map-whiteboard",
+            "x": 5,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-cctv-monitor-rack",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-police-dispatch-desk",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-evidence-steel-cabinet",
+            "x": 8,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "oz-police-outpost:holding_cell_block#0",
+        "map": "oz-police-outpost",
+        "building": "oz_police_outpost",
+        "kind": "holding_cell_block",
+        "w": 11,
+        "h": 8,
+        "floor": "oz-f18-ter-subway-concourse-tile",
+        "wall": "oz-f18-in-wall-police",
+        "items": [
+          {
+            "t": "o",
+            "id": "oz-f18-in-holding-cell-bars",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-fire-turnout-gear-rack",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "oz-f18-in-interrogation-table",
+            "x": 4,
+            "y": 5
+          }
+        ]
+      }
+    ]
+  },
+  "programs": {
+    "occult_zombie": {
+      "oz_hospital": [
+        {
+          "map": "oz-hospital-ward",
+          "kinds": [
+            "quarantine_icu_ward",
+            "autopsy_morgue"
+          ]
+        }
+      ],
+      "oz_shaman": [
+        {
+          "map": "oz-shaman-sanctum",
+          "kinds": [
+            "spirit_gut_hall",
+            "talisman_archive"
+          ]
+        }
+      ],
+      "oz_subway": [
+        {
+          "map": "oz-subway-shelter",
+          "kinds": [
+            "metro_survivor_camp",
+            "villa_safe_room"
+          ]
+        }
+      ],
+      "oz_classroom": [
+        {
+          "map": "oz-cursed-classroom",
+          "kinds": [
+            "barricaded_classroom",
+            "school_science_room"
+          ]
+        }
+      ],
+      "oz_looted_mart": [
+        {
+          "map": "oz-looted-mart-in",
+          "kinds": [
+            "ransacked_mart_aisle",
+            "pharmacy_backroom"
+          ]
+        }
+      ],
+      "oz_police_outpost": [
+        {
+          "map": "oz-police-outpost",
+          "kinds": [
+            "police_dispatch_armory",
+            "holding_cell_block"
+          ]
+        }
+      ]
+    }
+  }
+}

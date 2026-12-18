@@ -1,0 +1,22 @@
+{
+  "packId": "modern-city-ogv2-interior-expansion",
+  "title": "Modern City Interior Window Views & Venue Expansion (object-gen-v2 Carbon Medium)",
+  "summary": "5 varied modern exterior window views (rainy night neon alley, sunset skyline, daytime park, spring sakura, snowy winter night) + 5 catalog-ceiling breaker venue props (snacks gondola, chilled bento case, jazz whiskey bar counter, vinyl LP turntable rack, warm oak bedroom bench) authored via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["modern-city", "interior", "windows", "venues", "object-gen-v2", "3/4"],
+  "items": [
+    { "id": "mci-window-rain-night", "name": "비 오는 밤 네온 골목 창", "w": 2, "h": 2, "place": "roof", "tags": ["창", "창문", "비", "야경", "밤", "네온"] },
+    { "id": "mci-window-sunset", "name": "노을 지는 도시 스카이라인 창", "w": 2, "h": 2, "place": "roof", "tags": ["창", "창문", "노을", "석양", "저녁"] },
+    { "id": "mci-window-day-park", "name": "맑은 낮 공원·가로수 거리 창", "w": 2, "h": 2, "place": "roof", "tags": ["창", "창문", "낮", "공원", "가로수"] },
+    { "id": "mci-window-sakura", "name": "봄 벚꽃길 파노라마 창", "w": 2, "h": 2, "place": "roof", "tags": ["창", "창문", "봄", "벚꽃", "낮"] },
+    { "id": "mci-window-snow-night", "name": "눈 내리는 겨울 밤 가로등 창", "w": 2, "h": 2, "place": "roof", "tags": ["창", "창문", "눈", "겨울", "밤", "가로등"] },
+    { "id": "mci-gondola-snacks", "name": "편의점 과자·봉지라면 진열대", "w": 2, "h": 2, "block": [[0,1],[1,1]], "tags": ["편의점", "매장", "과자", "진열대", "곤돌라"] },
+    { "id": "mci-gondola-bento", "name": "편의점 삼각김밥·도시락 냉장 오픈쇼케이스", "w": 2, "h": 2, "block": [[0,1],[1,1]], "tags": ["편의점", "매장", "도시락", "삼각김밥", "냉장", "쇼케이스"] },
+    { "id": "mci-whiskey-bar-counter", "name": "재즈·위스키 바 월넛 원목 카운터", "w": 3, "h": 2, "block": [[0,1],[1,1],[2,1]], "tags": ["바", "재즈바", "위스키", "칵테일", "카운터"] },
+    { "id": "mci-jazz-turntable-rack", "name": "LP 턴테이블 & 하이파이 스피커 콘솔", "w": 2, "h": 2, "block": [[0,1],[1,1]], "tags": ["재즈바", "바", "LP", "턴테이블", "스피커", "음악"] },
+    { "id": "mci-bedroom-bench", "name": "원목 패브릭 침대 발치 벤치", "w": 2, "h": 1, "block": [[0,0],[1,0]], "tags": ["집", "아파트", "침실", "벤치", "가구"] }
+  ]
+}

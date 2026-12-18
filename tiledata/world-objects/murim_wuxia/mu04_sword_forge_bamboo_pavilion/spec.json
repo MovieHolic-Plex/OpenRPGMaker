@@ -1,0 +1,765 @@
+{
+  "packId": "world-obj-murim-wuxia-mu04",
+  "title": "무림 강호 MU04 — 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대 (20종)",
+  "summary": "Carbon Medium 1-pass 3/4 무림 강호 RPG objects (무림 강호 명검 주조방·죽림 정자·비급 서고·비무대, 20 sprites)",
+  "description": "무림 강호 MU04 (무림 강호 명검 주조방·죽림 정자·비급 서고·비무대), 20 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "murim_wuxia",
+    "무림 강호",
+    "mu04",
+    "3/4",
+    "object-gen-v2",
+    "무림",
+    "강호",
+    "명검",
+    "주조방",
+    "죽림",
+    "정자",
+    "비급"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mu-w04-frg-kil",
+      "name": "푸른 영화 타오르는 무림 신병기 단조 용광로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "푸른 영화 타오르는 무림 신병기 단조 용광로 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Carved dragon-relief stone wuxia master-swordsmith forge blazing fierce amber-and-cyan spirit fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "푸른 영화 타오르는 무림 신병기 단조 용광로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-frg-rck",
+      "name": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Ornate crimson-and-gold hardwood martial sect weapon rack displaying jian swords, guandao halberd, and spear.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-frg-anv",
+      "name": "천년 한철 벼리는 검은 현철 모루·담금질 수조",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "천년 한철 벼리는 검은 현철 모루·담금질 수조 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Heavy dark meteoric-iron wuxia anvil set on banded hardwood stump beside steaming quenching trough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "천년 한철 벼리는 검은 현철 모루·담금질 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-frg-swd",
+      "name": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Craggy jade-veined mountain rock pedestal pierced upright by a gleaming silver wuxia sword with cyan aura.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-frg-drm",
+      "name": "용 문양 새겨진 비무대회 개시 대형 전고 북",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "용 문양 새겨진 비무대회 개시 대형 전고 북 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Massive crimson-lacquered wuxia tournament war drum painted with a gold dragon on carved timber stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "용 문양 새겨진 비무대회 개시 대형 전고 북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-frg-bnr",
+      "name": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall jade-finial hardwood banner pole flying a dramatic crimson-and-gold martial sect swallowtail flag.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w04-frg-stl",
+      "name": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Weathered tall carved granite wuxia sword-intent monument stele etched with glowing gold calligraphy.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w04-frg-dmy",
+      "name": "무림 수련용 회전 팔 달린 목인장 무술 인형",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "무림 수련용 회전 팔 달린 목인장 무술 인형 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Polished dark-rosewood traditional martial-arts Wing Chun wooden training dummy anchored to cross base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "무림 수련용 회전 팔 달린 목인장 무술 인형"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-frg-med",
+      "name": "영약·금창약 담긴 청자 호리병·약절구 선반대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "영약·금창약 담긴 청자 호리병·약절구 선반대 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Carved sandalwood martial-clinic table lined with celadon healing gourds, bronze mortar, and scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "영약·금창약 담긴 청자 호리병·약절구 선반대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-frg-yin",
+      "name": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Flat inlaid marble-and-slate circular taiji yin-yang martial arena floor medallion.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w04-pav-qng",
+      "name": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Elegant dark-rosewood scholar table holding a seven-string guqin zither, bronze censer, and celadon cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-pav-go",
+      "name": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Carved pale-stone garden Weiqi go-game table set with inlaid grid, bamboo bowls, and twin stone stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-pav-shf",
+      "name": "무공 비급·두루마리 가득한 문파 장경각 대형 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall carved red-sandalwood wuxia library scroll cabinet packed with silk-bound martial manuals and scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-pav-inc",
+      "name": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Ornate patinated bronze tripod temple incense cauldron curling pale fragrant smoke above carved plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-pav-lnt",
+      "name": "비단 술 드리운 육각 홍목 문파 궁등 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall carved rosewood palace floor lantern framed with warm glowing silk panels and red tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-pav-bmb",
+      "name": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall cluster of slender jointed jade wuxia bamboo culms crowned with serrated feathery organic leaf sprays.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w04-pav-pin",
+      "name": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Dramatic twisted cliffside martial-peak pine tree with layered irregular dark-needle cloud pads and gnarled roots.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w04-pav-brg",
+      "name": "연못 건너는 붉은 난간 아치형 무림 정원 목교",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Graceful arched vermilion-railed Chinese garden wooden footbridge spanning a misty lotus pond.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w04-pav-scr",
+      "name": "수묵 산수화 그려진 벽걸이 비단 대형 족자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Hanging silk scroll painting depicting misty mountain peaks and cranes with jade roller rod.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+      ],
+      "block": []
+    },
+    {
+      "id": "mu-w04-pav-ltx",
+      "name": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Flat floating emerald lotus pads accented with delicate pink wuxia pond lotus blossoms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu04_sword_forge_bamboo_pavilion",
+        "무림",
+        "강호",
+        "명검",
+        "주조방",
+        "죽림",
+        "정자",
+        "비급",
+        "서고",
+        "비무대",
+        "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

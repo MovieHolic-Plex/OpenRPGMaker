@@ -1149,6 +1149,7 @@ function validateCommand(
       return;
     case "changeFace": require("reference.resource.missing", "얼굴 리소스", command.resourceId, refs.resources, true); return;
     case "fork": validateForkCondition(command.condition, pageId, refs, issues, path, [], mapId); return;
+    case "chance": require("reference.variable.missing", "확률 결과 변수", command.resultVariableId, refs.variables, true); return;
     case "wait": require("reference.variable.missing", "대기 변수", command.variableId, refs.variables, true); return;
     case "inputWait": require("reference.variable.missing", "입력 대기 변수", command.variableId, refs.variables, true); return;
     case "inputNumber": require("reference.variable.missing", "숫자 입력 변수", command.variableId, refs.variables); return;
@@ -1985,5 +1986,6 @@ function commandHasEffect(command: Command): boolean {
   if (command.kind === "m2Command" && command.commandId.endsWith("comment")) return false;
   if (command.kind === "loop") return command.body.some(commandHasEffect);
   if (command.kind === "fork") return command.then.some(commandHasEffect) || (command.else?.some(commandHasEffect) ?? false);
+  if (command.kind === "chance") return command.branches.some((branch) => branch.then.some(commandHasEffect));
   return true;
 }

@@ -46,10 +46,10 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → `npm run harness -- charset-actor <단계>` · 문서 `openwiki/harnesses/charset-actor.md`
   → GPT 6.1 sol high가 자유롭게 픽셀 저작 → 결손 검사 → GIF. 사람이 남기기/폐기를 결정하며 남긴 칩만 팩으로 만든다. `produce --count 100`으로 시작하고 설치는 별도다.
 
-- **공식 EasyRPG RTP 2등신·Scarloxy 2.5등신 골격(`doll12`·`partedit`·`full12`) 또는 참조 원화 이미지(`seed-image`)로 24×32 12프레임 캐릭터칩을 신규 배치 제작하거나 에디터 기본 세트(`FantasyPeople1~25`, 200종)를 증설·검증할 때**
-  → 독립 레포 `MovieHolic-Plex/char-gen-v2` (`/home/main/char-gen-v2`, 글로벌 스킬 `char-gen-v2`)
-  → `char-gen-v2 check-model|seed|seed-image|ref-check|doll-check|verify|qa-prep|qa-verdict|pack|store-pack|install-oprn`
-  → 모노레포 비대화 방지를 위해 생성기 코드와 200종 원본 `.chr.txt` 픽(`catalog/fantasy-people-200/`)은 `char-gen-v2`에서 관리하고, 이 저장소에는 런타임 시트(`public/assets/generated/charsets/FantasyPeople1~25.png`)와 카탈로그(`src/assets/fantasyPeopleCharsets.json`)만 둔다(`char-gen-v2 install-oprn --oprn <루트> --check`). **권장 LLM은 `Carbon`(`gemini-4-carbon`)·`Fable`(`fable` 계열) 전용이다 — 이외의 LLM에서는 잘 작동하지 않으므로 반드시 경고한다.**
+- **공식 EasyRPG RTP 2등신·Scarloxy 2.5등신 골격(`doll12`·`partedit`·`full12`) 또는 참조 원화 이미지(`--image` / `seed-image`)로 24×32 12프레임 캐릭터칩·포즈·5표정 이중초상화를 신규 배치 제작·커스텀 생성하거나 에디터 기본 세트(`FantasyPeople1~25`, 200종)를 증설·검증할 때**
+  → 독립 레포 `MovieHolic-Plex/char-gen-v3` (`/home/main/char-gen-v3`, CLI `char-gen-v3`, 글로벌 스킬 `char-gen-v3`; 구버전 `char-gen-v2`는 `/home/main/char-gen-v2`에 레거시 보존)
+  → 원스톱 자율 실행: `char-gen-v3 generate --spec <spec.json> --out <dir> --model gpt-6.3-astra --effort medium --concurrency 8` (저수준 v2 호환 명령 `check-model|seed|seed-image|ref-check|doll-check|verify|qa-prep|qa-verdict|pack|store-pack|install-oprn` 전부 지원)
+  → 모노레포 비대화 방지를 위해 생성기 코드·200종 정본(`char-gen-v3/catalog/fantasy-people-200/`)은 독립 레포(`char-gen-v3`)에서 관리하고, 이 저장소에는 런타임 시트(`public/assets/generated/charsets/FantasyPeople1~25.png`)와 카탈로그(`src/assets/fantasyPeopleCharsets.json`)만 둔다(`char-gen-v3 install-oprn --oprn <루트> --check`). **공식 권장 사양은 `GPT-6.3 Astra (gpt-6.3-astra, medium)` · 로컬 Codex CLI 자립 실행이다** (`Carbon`(`gemini-4-carbon`)·`Fable` 계열 하위 호환 — 이외의 비권장 LLM에서는 관문 탈락이 발생하므로 반드시 경고한다). EasyRPG 정통 `Template:0`/`Actor` 안쪽 앞뒤 3D 팔 스윙 관문, Scarloxy `D0/U0` 중심축(`x=12.5`) 고정, 커스텀 선글라스·바이저(`eyewear: true`) 안면 관문 및 2종 카나리 디코이 블라인드 QA를 내장한다.
 
 - **전투 화면의 트레이너 그림(상대 앞모습·내 뒷모습·볼 던지기)을 만들 때** → `battle-trainer-sprites` · 시드 `harness-data/battle-trainer-sprites/seed.json` · `npm run harness -- battle-trainer-sprites draw|status|sheet|pick|bake` · 문서 `openwiki/harnesses/battle-trainer-sprites.md`. 몬스터 종 하네스와 같은 「생성형 이미지(이미지 서버) → 격자 도트화 → 사람이 고름」, 몬스터 수집 전용 그림체 샘플을 참고 이미지로 쓴다(Actor1·편집 모드 폐기). 사람이 시트에서 고른 것만 굽는다. object-gate 영수증 없음·사람 선택 경로.
 - **대사 흉상(초상·포트레잇)을 새로 만들거나 다시 그릴 때 — 아스트라 등 캐스트가 있는 프로젝트** → `cast-portrait` · 시드 `harness-data/cast-portrait/seed.json`(프로젝트별 규격 `projects/<project>.json`) · `npm run harness -- cast-portrait calibrate|calibrate-review|draw|import|fix|check|lineup|dialogue|review|verdict|pick|install|status` · 문서 `openwiki/harnesses/cast-portrait.md`. 캐스트를 만든 그 경로로만 그린다(아스트라: char-gen + `bake_astra_busts64`, 64×64·16색·투명·머리 위 1~4·인접색 윤곽 ≥70%·얼굴만 바꾸는 표정). 원본 축소·자르기 금지, 기계 검사 → 캐스트 줄·실제 대사창 → 눈가림 Argon 「같은 작가?」 5번(중앙값 ≥6.5·과반, 실제 캐스트/반려작으로 보정, `review`·`calibrate-review`) → 사람 선택(현재 해시). 에이전트는 고르지 않는다. 다른 방법(코드 손 도트·공용 흉상 재채색)으로 그린 박사 후보는 사용자 반려(2026-10-24).
@@ -81,10 +81,6 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → `npm run harness -- joseon-baram <단계>` (palette·validate·list·gate·verdict·build·map·review·status) · 문서 `openwiki/harnesses/joseon-baram.md`
   → 기존 `scripts/content/lib/joseon/` 도구를 한 입구로 묶은 것이다. 그림은 코드 도트만(생성 이미지·생성 캐릭터 금지, Actor1 사용), 바람의나라 스크린샷 커밋 금지, 판정은 해시에 묶이니 손으로 고치지 말 것.
 - **무림(중국 무협) 칩셋 murim_wuxia 의 바닥·벽·지붕·객잔 가구·도장 기물·산문 같은 조각 후보를 그리거나 사람에게 고르게 할 때** → `murim-chipset` · 시드 `harness-data/murim-chipset/seed.json`(묶음 style·frame·inn·dojo·outdoor, 잠긴 팔레트 `palette.json`) · `npm run harness -- murim-chipset validate|palette|list|draw|gate|sheet|pick|reject|status` · 문서 `openwiki/harnesses/murim-chipset.md`. 행 문자열 격자 코드 손 도트만(생성 이미지·사람 그리기 금지, 비교는 Actor1). 화풍은 **컨셉 줄**(A 밝은 문파 주 줄 · B 강남 무관)마다 따로 간다 — style-r1 뒤 판은 줄마다 후보(A1 A2 B1 B2)를 그 줄 style-r1 조각과 같은 색·결·윤곽으로 그린다. 관문 통과는 합격이 아니다. **감독·에이전트는 고르지 않는다** — 시트 `~/claude-viz/murim-<판>.html` 에서 사람이 고른 후보만 그림 해시에 묶어 (항목, 줄)마다 기록하고, 번들에는 굽지 않는다.
-
-- **지금 맵 칩셋에 없는 물건을 공방에서 그려 그 칩셋에 넣을 때(조수 「없는 타일」 카드의 「직접 그려 줘」, 손 도트 실내 밖 16px 맵)**
-  → `map-objects` · 문서 `openwiki/harnesses/map-objects.md` · 에디터 왼쪽 막대 「공방」 → 「맵 기물」.
-  → 팔레트는 그 칩셋에서 뽑아 정의에 넣고, 사람이 고른 것만 굽는다. 번들 칩셋의 공방 칸은 `ensureBundledTilesets` 가 떼었다 다시 붙인다.
 
 - **시대별 상호작용 오브젝트(상자·옷장·서랍·항아리·파괴·던전 기믹·현대·조선·SF·무림·스팀펑크 100종)의 멀티프레임 PNG 스트립을 제작·검사·굽기할 때**
   → `interactive-props` · 시드 `harness-data/interactive-props/seed.json` · `npm run harness -- interactive-props validate|list|gate|sheet|pick|build|status` · 문서 `openwiki/harnesses/interactive-props.md`.
@@ -121,10 +117,21 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → `interview-scene-bank` · 시드 `harness-data/interview-scene-bank/seed.json` · 문서 `openwiki/harnesses/interview-scene-bank.md`
   → 1,457개 선택 조합을 계획하고, 원본 도트 규격과 해시에 묶인 실제 그림 검수를 모두 통과한 배경만 배포한다.
 
-- **16px 격자 3/4 오브젝트·실내 가구·상점/시설 기물·차량을 Carbon Medium(`gemini-4-carbon`, `medium`) 1-Pass 배치로 대량 제작·재작화하거나 `oprn-store-pack/1`로 묶을 때**
+- **16px 격자 3/4 오브젝트·실내 가구·상점/시설 기물·차량 및 `S`·`M`(`≤8×8`) 중소형 건물을 Carbon Medium(`gemini-4-carbon`, `medium`) 1-Pass 배치로 대량 제작·재작화하거나 `oprn-store-pack/1`로 묶을 때**
   → `object-gen-v2` (비공개 서브레포 `MovieHolic-Plex/object-gen-v2` ↔ 모노레포 사본 `harness/object-gen-v2/`, 동기화 `npm run object-gen-v2:sync -- status|export|import`, 버전 고정 `tiledata/gen-kits.lock.json`)
   → 시드 `harness-data/object-gen-v2/seed.json` · `npm run harness -- object-gen-v2 status|init-batch|verify|sheet|pack|test|sync` · 문서 `openwiki/harnesses/object-gen-v2.md` · 스킬 `assistant-skills/object-gen-v2/SKILL.md`
   → 권장 LLM은 `gemini-4-carbon` (`thought_level: medium`) 전용이며, 모든 출력은 잠금 팔레트(`fable-city.json` `pv=0`)·이진 알파(`av=0`)·순흑 금지(`#000000` 0px) 기계 검증(`verify`)과 4배율 시트(`sheet`)를 통과해야 한다. 번들 시트·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
+  → **GBA/DS 포켓몬 라이크(Scarloxy 등) 고명도 파스텔 3/4 칩셋·타운 건물·자연물·실내 가구**를 그릴 때는 `oprn-beodeul` 중세 화풍 대신 **`--craft-spine gba-pokemon`** + `harness/object-gen-v2/references/guides/pokemon-craft-sheet.png` + `harness/object-gen-v2/palettes/gba-pokemon.json` (`hk>=0.58`, `dc<=0.10`, `dk<=0.85`, `fl<=0.55`, 권장 `gpt-6.3-astra medium`)와 전용 스킬 **`assistant-skills/pokemon-tile-gen/SKILL.md`** 를 사용한다.
+
+- **다양한 스타일·월드의 중·대형(`M`·`L`·`XL`) 고품질 건물을 조립형 건축 부품 타일셋과 다중 시공 토폴로지(중정·구름다리·비대칭탑·돌출포치·축대계단·캐노피·아케이드·회랑)로 제작·검증·번들 굽기 및 구형 건물 퇴역을 수행할 때**
+  → `building-gen` (서브레포 사본 `harness/building-gen/`, 동기화 `npm run building-gen:sync -- status|export|import`)
+  → 시드 `harness-data/building-gen/seed.json` · `npm run harness -- building-gen status|topologies|init-kit|verify|assemble|sheet|pack|bake|ledger|test|sync` · 문서 `openwiki/harnesses/building-gen.md` · 스킬 `assistant-skills/building-gen/SKILL.md`
+  → 소형 부품 관문(`P1~P10`: 잠금 팔레트·무먹테 재질 명암·16px/사선 이음·박공 골 `^`·2층고 대형 포털·개방 통로·3/4 투영·접지 기단·윗구멍 굴뚝·통기둥 무결성) + 단지 조립 관문(`C1~C6`: 체급·비상자·문접근·토폴로지 다양성·기둥 상하단 직결·계단 오버바이트 연속성)을 통과한 뒤 Track 1(`oprn-store-pack/1`)과 Track 2(`bake`: 번들 칩셋 굽기 + 미참조 구형 건물 퇴역, `pin_diffs == 0`)로 배포한다(구형 에디터 '공방' 경로는 폐기됨). 번들·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
+
+- **2-Layer 모듈러(lower 벽/지붕 + upper 투명 창/간판/천창 + 4프레임 문 메타) 기반 건축 카탈로그(026 평지붕·단차 매스 포함)를 공간감 규율(SD1~SD5)에 맞춰 제작·검증·번들 굽기 및 AI 조수 전수 연동을 확인할 때**
+  → `building-gen-v2` (별칭 `bgen-v2`, `catalog100`) · 시드 `harness-data/building-gen-v2/seed.json`
+  → `npm run harness -- building-gen-v2 status|inventory|build|verify|bake|verify-assistant` · 문서 `openwiki/harnesses/building-gen-v2.md` · 스킬 `assistant-skills/building-gen-v2/SKILL.md`
+  → 권장 LLM은 `gemini-4-carbon` (`thought_level: medium`)이며, 5대 공간감 규율(`SD1` 망루·포티코 `±1~2`칸 전후 오프셋 · `SD2` 지붕색/창격자 통일 · `SD3` 진짜 3/4 볼륨 · `SD4` `026` 평지붕/단차 플래그십 · `SD5` 2-Layer 중복 제거·입구 전용 슬롯·조수 `verify-assistant` 100% 통과)을 강제한다. 번들·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
 
 ## 코딩 에이전트의 에셋 스토어 제출 (hard rule, 2026-10-20)
 
@@ -133,6 +140,10 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
 `~/.config/oprn-store/agent-token`(권한 600)에서 읽는다 — 값을 출력·커밋·채팅에 넣지 않는다. 제출은 **항상 확인 대기**이고 주인이 `/admin` 에서 공개한다.
 「공개됐다」가 아니라 「확인 대기로 제출(url)」로 보고한다. 타사 소재(Rasak·REFMAP·PAW·MV/MZ·RTP) 금지, 타일·기물 시트는 3/4 관문 영수증 필수(지금은 보정 전이라 막힌다 — 우회 금지).
 운영자 세션·`STORE_LINK_TOKEN`·서버 셸로 대신 올리지 않는다. 문서 `openwiki/store-agent-contribution.md`, 스킬 `assistant-skills/store-contribution/SKILL.md`.
+
+- **완성·수정된 게임의 실제 플레이를 10초 단위 MP4 동영상으로 녹화해 직접 시청하며 적대적 QA·VQA 채점 및 Before/After 리포트를 수행할 때**
+  → `video-vqa` · 시드 `harness-data/video-vqa/seed.json` · `npm run harness -- video-vqa list|record|verdict|status|report` · 문서 `openwiki/harnesses/video-vqa.md` · 스킬 `assistant-skills/video-vqa/SKILL.md`.
+  → 콘택트 시트(`strip-*.png`) 단독 채점 금지 — 멀티모달 에이전트가 `video-manifest.json`의 **모든 10초 `.mp4` 클립 원본을 직접 시청(`watchedMode: "direct-mp4"`)**하고 클립별 SHA-256 해시에 결박된 `verdict.json`만 유효하다.
 
 새 하네스를 만들면 `src/harnesses/<id>/` 폴더 하나에 두고, `src/harnesses/_core/registry.ts` 에 등록하고,
 `npm run harness -- list` 로 INDEX 를 다시 쓰고, 이 목록에 한 줄을 더한다.

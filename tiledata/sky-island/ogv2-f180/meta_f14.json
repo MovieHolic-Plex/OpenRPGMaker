@@ -1,0 +1,57 @@
+[
+  {
+    "id": "si-f18-in-wall-cloud-cottage",
+    "name": "하늘 오두막 반목조 실내벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": ["실내", "벽", "오두막", "구조물"],
+    "description": "구름 창밖 풍경과 꽃화분 창틀·삼나무 웨인스코팅이 가로 무한 반복되는 하늘섬 민가 실내벽."
+  },
+  {
+    "id": "si-f18-in-silk-weaver-loom",
+    "name": "구름비단 목재 베틀",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": ["실내", "공방", "베틀", "가구"],
+    "description": "은은한 셀레스트·순백 날실과 북·직조된 구름비단 두루마리가 걸린 목재 베틀."
+  },
+  {
+    "id": "si-f18-in-aether-hearth-stove",
+    "name": "백석 에테르 난로와 주전자",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": ["실내", "난로", "주방", "가구"],
+    "description": "연통과 끓는 구리 주전자·청록 에테르 잉걸불이 타오르는 백석·청동 실내 난로."
+  },
+  {
+    "id": "si-f18-in-skyfarer-wardrobe",
+    "name": "비공정 항해사 양문 옷장",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": ["실내", "침실", "옷장", "가구"],
+    "description": "날개 문양 양각과 황동 장식·상단 모자상자·비행 망토가 얹힌 천공 삼나무 옷장."
+  },
+  {
+    "id": "si-f18-in-parchment-drafting-desk",
+    "name": "비공정 설계 제도 책상",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": ["실내", "공방", "책상", "가구"],
+    "description": "비공정 청사진 도면과 T자·황동 캘리퍼스·스툴이 놓인 경사형 3/4 제도 작업대."
+  },
+  {
+    "id": "si-f18-in-hanging-aether-chandelier",
+    "name": "청동 에테르 수정 샹들리에",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": true,
+    "tags": ["실내", "조명", "샹들리에", "벽걸이"],
+    "description": "6개의 발광 시안 에테르 수정과 중앙 프리즘이 달린 단조 청동 원형 샹들리에."
+  }
+]

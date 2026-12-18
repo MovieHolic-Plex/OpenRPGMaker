@@ -1,0 +1,397 @@
+{
+  "slug": "04_twin_gable_gatehouse",
+  "title": "쌍둥이 앞박공 · 마차 아치 게이트하우스",
+  "palette": "harness/building-gen/palettes/beodeul-city.json",
+  "partsCount": 27,
+  "unique2LayerTiles": 188,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "parts": [
+    {
+      "id": "tg_gable5_north_cap_5x2",
+      "file": "tg_gable5_north_cap_5x2.png",
+      "role": "gable_valley",
+      "w": 5,
+      "h": 2,
+      "description": "5칸(80px) 쌍둥이 앞박공 북측 3/4 뾰족 용마루 마감 지붕",
+      "opaquePixels": 1256,
+      "uniqueColors": 19,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_gable5_slope_5x1",
+      "file": "tg_gable5_slope_5x1.png",
+      "role": "gable_slope",
+      "w": 5,
+      "h": 1,
+      "description": "5칸(80px) 쌍둥이 박공 8px 주기 무이음 사선 기와 사면",
+      "opaquePixels": 1280,
+      "uniqueColors": 21,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_gable5_front_ashlar_5x3",
+      "file": "tg_gable5_front_ashlar_5x3.png",
+      "role": "gable_front",
+      "w": 5,
+      "h": 3,
+      "description": "5칸(80px) 석재 코핑·크림 회반죽 정면 대형 박공 페디먼트(쌍란셋 다락창)",
+      "opaquePixels": 3792,
+      "uniqueColors": 48,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_gable4_north_cap_4x2",
+      "file": "tg_gable4_north_cap_4x2.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "description": "4칸(64px) H자 독립 박공 북측 3/4 뾰족 용마루 마감 지붕",
+      "opaquePixels": 1188,
+      "uniqueColors": 21,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_gable4_front_plaster_4x2",
+      "file": "tg_gable4_front_plaster_4x2.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "description": "4칸(64px) 석재 코핑·크림 회반죽 정면 박공 페디먼트",
+      "opaquePixels": 2036,
+      "uniqueColors": 45,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_bridge_roof_terrace_6x3",
+      "file": "tg_bridge_roof_terrace_6x3.png",
+      "role": "roof_mid",
+      "w": 6,
+      "h": 3,
+      "description": "게이트하우스 중앙 평테라스·기와 연결지붕(좌측 3/4 박공 그림자 포함, 6x3)",
+      "opaquePixels": 3776,
+      "uniqueColors": 35,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_roof_verge_l_1x3",
+      "file": "tg_roof_verge_l_1x3.png",
+      "role": "roof_left",
+      "w": 1,
+      "h": 3,
+      "description": "연속 본관 수직 박공처마 마감 지붕 좌측(1x3)",
+      "opaquePixels": 630,
+      "uniqueColors": 29,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_roof_verge_r_1x3",
+      "file": "tg_roof_verge_r_1x3.png",
+      "role": "roof_right",
+      "w": 1,
+      "h": 3,
+      "description": "연속 본관 수직 박공처마 마감 지붕 우측(1x3)",
+      "opaquePixels": 630,
+      "uniqueColors": 28,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_arch_carriage_4x4",
+      "file": "tg_arch_carriage_4x4.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 4,
+      "description": "4x4(64x64) 대형 석조 홍예 마차 아치 터널(3/4 원통 볼트 천장·40px 잔디 관통)",
+      "opaquePixels": 2774,
+      "uniqueColors": 34,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_cavity_gate_arch_2x2",
+      "file": "tg_cavity_gate_arch_2x2.png",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 2,
+      "description": "석회암 홍예 보스턴 현관 개구부(18px 내경, 4프레임 철장 아치문 호환)",
+      "opaquePixels": 820,
+      "uniqueColors": 18,
+      "interiorDark0Ratio": 0.0413
+    },
+    {
+      "id": "tg_win_mullion_3x2_lit",
+      "file": "tg_win_mullion_3x2_lit.png",
+      "role": "window",
+      "w": 3,
+      "h": 2,
+      "description": "5칸 박공 중심 정렬용 3x2 석조 멀리언 쌍창(촛불 점등)",
+      "opaquePixels": 787,
+      "uniqueColors": 20,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_win_guard_lancet_2x2",
+      "file": "tg_win_guard_lancet_2x2.png",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "description": "게이트하우스 중앙 2층 연결홀 쌍아치 경비창(촛불 점등, 2x2)",
+      "opaquePixels": 453,
+      "uniqueColors": 15,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_wall_plaster2f_l",
+      "file": "tg_wall_plaster2f_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "description": "2층 크림 회반죽·석회암 귀돌(Quoin) 좌측 외벽",
+      "opaquePixels": 448,
+      "uniqueColors": 15,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_wall_plaster2f_mA",
+      "file": "tg_wall_plaster2f_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "description": "2층 크림 회반죽 중앙 외벽 A",
+      "opaquePixels": 512,
+      "uniqueColors": 9,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_wall_plaster2f_mB",
+      "file": "tg_wall_plaster2f_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "description": "2층 크림 회반죽·철제 앵커 타이 중앙 외벽 B",
+      "opaquePixels": 512,
+      "uniqueColors": 12,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_wall_plaster2f_r",
+      "file": "tg_wall_plaster2f_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "description": "2층 크림 회반죽·석회암 귀돌(Quoin) 우측 외벽",
+      "opaquePixels": 448,
+      "uniqueColors": 14,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_band_stone_l",
+      "file": "tg_band_stone_l.png",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "description": "석회암 치형(Dentil) 층간 코니스 좌측",
+      "opaquePixels": 230,
+      "uniqueColors": 24,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_band_stone_m",
+      "file": "tg_band_stone_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "description": "석회암 치형(Dentil) 층간 코니스 중앙",
+      "opaquePixels": 256,
+      "uniqueColors": 19,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_band_stone_r",
+      "file": "tg_band_stone_r.png",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "description": "석회암 치형(Dentil) 층간 코니스 우측",
+      "opaquePixels": 230,
+      "uniqueColors": 21,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_wall_plaster2f_shaded_m",
+      "file": "tg_wall_plaster2f_shaded_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "description": "후퇴 내각 접합부 음영 2층 회반죽 배경벽(1x2)",
+      "opaquePixels": 512,
+      "uniqueColors": 6,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_band_stone_shaded_m",
+      "file": "tg_band_stone_shaded_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "description": "후퇴 내각 접합부 음영 석회암 층간 코니스(1x1)",
+      "opaquePixels": 256,
+      "uniqueColors": 12,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_wall_stone1f_shaded_m",
+      "file": "tg_wall_stone1f_shaded_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "description": "후퇴 내각 접합부 음영 1층 석축 배경벽(1x2)",
+      "opaquePixels": 512,
+      "uniqueColors": 14,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_courtyard_roof_shadow_l_2x3",
+      "file": "tg_courtyard_roof_shadow_l_2x3.png",
+      "role": "ao_shadow",
+      "w": 2,
+      "h": 3,
+      "description": "H자 후퇴 중앙 지붕 좌측 3/4 대각선 기와 그림자 오버레이(2x3)",
+      "opaquePixels": 609,
+      "uniqueColors": 16,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_courtyard_wall_shadow_l_1x3",
+      "file": "tg_courtyard_wall_shadow_l_1x3.png",
+      "role": "ao_shadow",
+      "w": 1,
+      "h": 3,
+      "description": "H자 중정 좌측 벽면·코니스 3/4 수직 투영 그림자(1x3)",
+      "opaquePixels": 264,
+      "uniqueColors": 16,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_bridge_shadow_l_1x3",
+      "file": "tg_bridge_shadow_l_1x3.png",
+      "role": "ao_shadow",
+      "w": 1,
+      "h": 3,
+      "description": "게이트하우스 2층 연결홀 좌측 3/4 수직 투영 그림자(1x3)",
+      "opaquePixels": 168,
+      "uniqueColors": 12,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_u_courtyard_shadow_l_1x5",
+      "file": "tg_u_courtyard_shadow_l_1x5.png",
+      "role": "ao_shadow",
+      "w": 1,
+      "h": 5,
+      "description": "U자 돌출 쌍박공 중앙 중정 좌측 3/4 수직 그림자(1x5)",
+      "opaquePixels": 328,
+      "uniqueColors": 23,
+      "interiorDark0Ratio": 0.0
+    },
+    {
+      "id": "tg_u_flank_shadow_l_1x5",
+      "file": "tg_u_flank_shadow_l_1x5.png",
+      "role": "ao_shadow",
+      "w": 1,
+      "h": 5,
+      "description": "U자 돌출 쌍박공 우측 본관 외벽 5px 3/4 수직 그림자(1x5)",
+      "opaquePixels": 440,
+      "uniqueColors": 24,
+      "interiorDark0Ratio": 0.0
+    }
+  ],
+  "houses": [
+    {
+      "id": "tg-house-01-arch-gatehouse",
+      "file": "house_01_arch_gatehouse.png",
+      "name": "쌍둥이 5칸 앞박공 · 중앙 마차 아치 게이트하우스 (14×11)",
+      "archetype": "twin_gable_arch_gatehouse",
+      "gridWidth": 14,
+      "gridHeight": 11,
+      "sceneWidthPx": 256,
+      "sceneHeightPx": 224,
+      "lowerOnlyCells": 63,
+      "upperOnlyCells": 38,
+      "dualLayerCells": 43,
+      "fallbackCompositeCells": 4,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "tg_cavity_gate_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "frames": 4
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "tg_cavity_gate_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "tg-house-02-h-twin-gable",
+      "file": "house_02_h_twin_gable.png",
+      "name": "H자 평면 쌍둥이 수직박공 · 후퇴 중앙익 저택 (12×10)",
+      "archetype": "h_plan_twin_gable",
+      "gridWidth": 12,
+      "gridHeight": 10,
+      "sceneWidthPx": 224,
+      "sceneHeightPx": 208,
+      "lowerOnlyCells": 36,
+      "upperOnlyCells": 30,
+      "dualLayerCells": 38,
+      "fallbackCompositeCells": 5,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "tg_cavity_gate_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "tg-house-03-u-projecting-gables",
+      "file": "house_03_u_projecting_gables.png",
+      "name": "12칸 본관 · 전면 U중정 돌출 쌍박공 길드저택 (12×10)",
+      "archetype": "u_projecting_twin_gables",
+      "gridWidth": 12,
+      "gridHeight": 10,
+      "sceneWidthPx": 224,
+      "sceneHeightPx": 208,
+      "lowerOnlyCells": 25,
+      "upperOnlyCells": 34,
+      "dualLayerCells": 53,
+      "fallbackCompositeCells": 9,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

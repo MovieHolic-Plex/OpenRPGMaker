@@ -1,0 +1,107 @@
+[
+  {
+    "id": "se-f18-in-kaidan-dansu-step-chest",
+    "name": "에도 케야키 느티나무·흑철 장석 계단장·청화백자 매병",
+    "type": "furniture",
+    "w": 4,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "sengoku",
+      "indoor",
+      "furniture",
+      "kaidan-dansu",
+      "step-chest",
+      "keyaki",
+      "tansu",
+      "porcelain-vase"
+    ],
+    "description": "따뜻한 적갈색 나뭇결의 케야키(느티나무) 원목으로 4단 우상향 디딤판을 짠 에도 시대 계단장(階段箪笥)으로, 단조 흑철 모서리 장석(隅金具)·고리 손잡이와 원형 자물쇠 앞바탕, 미닫이 격자문·여닫이 금고칸을 갖추고 최상단 디딤판에 홍매화 가지를 꽂은 아리타 청화백자 화병을 올린 실내 수납장."
+  },
+  {
+    "id": "se-f18-in-katana-kake-tansu-set",
+    "name": "무가 서원 흑칠 대소도 카타나카케·오동나무 의상장·금박 부채",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "indoor",
+      "furniture",
+      "samurai",
+      "katana-kake",
+      "sword-rack",
+      "kiri-dansu",
+      "sensu"
+    ],
+    "description": "은은한 미색 오동나무 기모노 의상장(桐箪笥) 상판 위로 흑칠 마키에 2단 도검 거치대(刀掛け)에 남색 마름모 손잡이끈과 금장 코등이를 갖춘 타도(打刀)·주칠 와키자시(脇差) 대소 한 쌍을 거치하고, 우측에 붉은 원문양 금박 접부채(扇子)를 펼쳐 놓은 무가 처소 가구."
+  },
+  {
+    "id": "se-f18-in-izakaya-robata-counter",
+    "name": "에도 이자카야 노송나무 로바타 숯불구이·도쿠리·벤토 카운터",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "indoor",
+      "furniture",
+      "izakaya",
+      "robata",
+      "counter",
+      "tokkuri",
+      "bento",
+      "noren"
+    ],
+    "description": "기하학 가문 문양을 물들인 남색 미즈히키 노렌 상단 장식과 세로 천본격자(千本格子) 전면부를 갖춘 통노송나무(檜) 카운터 상판 위로 이글거리는 비장탄 숯불 꼬치구이 화로, 청화백자 도쿠리 술병과 마스 잔, 주칠·흑칠 2단 찬합(重箱)과 4칸 모둠 도시락을 차려낸 에도 주점 카운터."
+  },
+  {
+    "id": "se-f18-in-dojo-makiwara-shinai-rack",
+    "name": "검술 도장 죽도·목도 거치대 및 마키와라 타격 기둥",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "indoor",
+      "furniture",
+      "dojo",
+      "kenjutsu",
+      "kendo",
+      "shinai",
+      "bokken",
+      "makiwara"
+    ],
+    "description": "삼나무 도장 무구 거치대 좌측에 흰 사슴가죽 자루와 코등이를 갖춘 죽도(竹刀) 4자루를 세우고 우측에 적가시·백가시·흑단 목도(木刀) 3자루와 상단 남색 수건을 정돈하여 배치했으며, 옆에 흑마 로프로 단단히 동여맨 볏짚 마키와라(巻藁) 타격 수련 기둥을 나란히 세운 검술 도장 설비."
+  },
+  {
+    "id": "se-f18-in-shikibuton-bedding-set",
+    "name": "에도 진홍 아사노하 문양 이부자리·메밀베개·각행등 침구 세트",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "indoor",
+      "furniture",
+      "futon",
+      "shikibuton",
+      "asanoha",
+      "andon",
+      "bedding"
+    ],
+    "description": "폭신한 순면 요(敷布団) 위로 양끝을 묶은 메밀껍질 베개(そば殻枕)와 남색 테두리·진홍 삼잎(麻の葉) 기하학 별격자 문양 겹이불(掛け布団)을 정갈하게 펴고, 머리맡에 은은한 등불이 비치는 화지 각행등(角行灯)과 주칠 찻쟁반·청자 찻잔을 함께 둔 에도 침실 이부자리."
+  }
+]

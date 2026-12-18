@@ -28,7 +28,8 @@ import { DEFAULT_TEAM_SWAP_COST } from "@/battle/battleTeams";
 import { TEAM_SWAP_COST_LABELS, isTeamSwapCost } from "@/project/battleTeamModel";
 import { resourcePickerControl } from "@/editor/panels/databaseResourcePickerDialog";
 import { battleBackdropPreviewUrl, battleSceneryField, customPickerResourceId, nextBattleScenery } from "@/editor/panels/battleSceneryPicker";
-import { battleMethodOf, BATTLE_METHOD_LABELS } from "@/project/battleMethod";
+import { extractKeyedCharsetCell, resolveEditorEnemyFieldChip } from "@/editor/panels/databaseEnemyFieldChipPreview";
+import { battleMethodOf, BATTLE_METHOD_LABELS, isFieldBattleMode } from "@/project/battleMethod";
 import { requestDatabaseModalClose } from "@/editor/panels/databaseModal";
 import { renderTroopBattleEventPanel } from "@/editor/panels/databaseTroopBattleEventPanel";
 import { renderTroopAfterBattlePanel } from "@/editor/panels/databaseTroopAfterBattlePanel";
@@ -285,43 +286,13 @@ function troopSummary(record: TroopRecord): HTMLElement {
 }
 
 function configurationPanel(record: TroopRecord, rerender: () => void): HTMLElement {
-  const side = battleMethodOf(store.getCurrent()) === "side";
-  return studioCard({
-    title: "설정",
-    hint: side
-      ? "전투 배경은 종류(풀밭·숲·동굴·설원·사막)로 고릅니다. 자동이면 싸우는 곳의 지형 효과를 따릅니다."
-      : "전투 배경은 지형 레코드에 등록된 것에서 고릅니다.",
-    children: [troopFold("config", "배경·배치 방식·인원·겹·트레이너·결투", "db-troop-config-toggle", el("div", { children: [
-      el("div", {
-        class: "db-troop-config-grid",
-        children: [
-          el("div", {
-            class: "db-troop-radio-group",
-            attrs: { role: "radiogroup", "aria-label": "배치 방식" },
-            children: [
-              el("span", { class: "db-troop-field-label", text: "배치 방식" }),
-              el("div", {
-                class: "db-troop-radio-pills",
-                children: [
-                  radioField("수동", "manual", !record.autoAlign, () => {
-                    updateDatabaseRecord("troops", record.id, { autoAlign: false });
-                    rerender();
-                  }),
-                  radioField("자동", "automatic", record.autoAlign === true, () => {
-                    updateDatabaseRecord("troops", record.id, { autoAlign: true, members: arrangeMembers(record.members ?? []) });
-                    rerender();
-                  }),
-                ],
-              }),
-            ],
-          }),
-          activeSlotsField(record, rerender),
-          ...(store.getCurrent().system.battleTeams?.length ? [teamSwapCostField(record, rerender)] : []),
-        ],
-      }),
+  const project = store.getCurrent();
+  const method = battleMethodOf(project);
+  const side = method === "side";
+  const fieldMode = isFieldBattleMode(project);
+  const legacyBackdropWrap = el("div", {
+    children: [
       backdropField(record, rerender),
-      // 스크롤·물결·색 순환은 그림 한 장을 움직이는 효과라 그림을 그대로 까는 몬스터 대치에서만 보인다.
-      // 도트 측면은 겹 배경이 그 그림을 덮는다(battleFieldDom: scenery "layered" 면 applyBattleBackdropMotion 을 건너뜀).
       ...(side ? [] : [backdropAnimationField(record, rerender)]),
       backdropLayersField(record, rerender),
       el("div", {
@@ -329,8 +300,56 @@ function configurationPanel(record: TroopRecord, rerender: () => void): HTMLElem
         children: [trainerBattleField(record, rerender), uncapturableField(record, rerender)],
       }),
       duelRulesField(record, rerender),
-      victoryBannerField(record),
-    ] }))],
+    ],
+  });
+  legacyBackdropWrap.hidden = fieldMode;
+  if (fieldMode) legacyBackdropWrap.style.display = "none";
+
+  return studioCard({
+    title: fieldMode ? "현장 조우 · 편대 설정" : "설정",
+    hint: fieldMode
+      ? "맵 현장 전투(현장 커맨드 · 실시간 액션)는 별도 전투 배경 없이 맵 타일 위에서 공용 4방향 보행 칩셋으로 싸웁니다."
+      : side
+        ? "전투 배경은 종류(풀밭·숲·동굴·설원·사막)로 고릅니다. 자동이면 싸우는 곳의 지형 효과를 따릅니다."
+        : "전투 배경은 지형 레코드에 등록된 것에서 고릅니다.",
+    children: [troopFold(
+      "config",
+      fieldMode ? "동시 참전 수 · 승리 문구" : "배경·배치 방식·인원·겹·트레이너·결투",
+      "db-troop-config-toggle",
+      el("div", { children: [
+        el("div", {
+          class: "db-troop-config-grid",
+          children: [
+            ...(fieldMode ? [] : [
+              el("div", {
+                class: "db-troop-radio-group",
+                attrs: { role: "radiogroup", "aria-label": "배치 방식" },
+                children: [
+                  el("span", { class: "db-troop-field-label", text: "배치 방식" }),
+                  el("div", {
+                    class: "db-troop-radio-pills",
+                    children: [
+                      radioField("수동", "manual", !record.autoAlign, () => {
+                        updateDatabaseRecord("troops", record.id, { autoAlign: false });
+                        rerender();
+                      }),
+                      radioField("자동", "automatic", record.autoAlign === true, () => {
+                        updateDatabaseRecord("troops", record.id, { autoAlign: true, members: arrangeMembers(record.members ?? []) });
+                        rerender();
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+            ]),
+            activeSlotsField(record, rerender),
+            ...(project.system.battleTeams?.length ? [teamSwapCostField(record, rerender)] : []),
+          ],
+        }),
+        legacyBackdropWrap,
+        victoryBannerField(record),
+      ] }),
+    )],
     testid: "db-troop-config-card",
     extraClass: "db-troop-card-config",
   });
@@ -719,20 +738,36 @@ function memberEditor(
 // 미리보기 무대
 // ---------------------------------------------------------------------------
 
+function fieldFormationSlot(index: number, total: number): { readonly x: number; readonly y: number } {
+  const slots: readonly { x: number; y: number }[] = [
+    { x: 112, y: 84 },
+    { x: 64, y: 52 },
+    { x: 68, y: 118 },
+    { x: 146, y: 48 },
+    { x: 148, y: 120 },
+    { x: 38, y: 86 },
+  ];
+  if (total === 1) return { x: 108, y: 86 };
+  return slots[index % slots.length]!;
+}
+
 function troopBattlePreview(record: TroopRecord, selectedIndex: number, rerender: () => void): HTMLElement {
   const project = store.getCurrent();
+  const fieldMode = isFieldBattleMode(project);
   const skinId = resolveSkinId(project.system.battleUiStyle);
   const layout = BATTLE_SKINS[skinId]?.layout;
   const members = record.members ?? [];
-  const positions = resolveSkinEnemyPositions(
-    skinId,
-    members.map((member) => ({ x: member.x, y: member.y })),
-    record.autoAlign,
-  );
+  const positions = fieldMode
+    ? members.map((_, idx) => fieldFormationSlot(idx, members.length))
+    : resolveSkinEnemyPositions(
+      skinId,
+      members.map((member) => ({ x: member.x, y: member.y })),
+      record.autoAlign,
+    );
   const sprites = members.map((member, index) => {
     const enemy = project.database.enemies.find((entry) => entry.id === member.enemyId);
     const skinPos = positions[index] ?? { x: 160, y: 96 };
-    const sprite = enemySprite(enemy, member, skinPos, record.id, index, index === selectedIndex, rerender);
+    const sprite = enemySprite(enemy, member, skinPos, record.id, index, index === selectedIndex, rerender, fieldMode);
     sprite.dataset.memberIndex = String(index);
     return sprite;
   });
@@ -740,26 +775,37 @@ function troopBattlePreview(record: TroopRecord, selectedIndex: number, rerender
   const stage = el("div", {
     class: "db-troop-battle-preview-stage",
     dataset: { testid: "db-troop-preview-stage" },
-    children: layout === "sideview"
+    children: !fieldMode && layout === "sideview"
       ? [recenterGuideLine(), ...partyMarkers(skinId), ...children]
       : [...partyMarkers(skinId), ...children],
   });
-  // 도트 측면은 배경 종류의 겹 배경을 깐다 — 미리보기도 그 종류의 그림으로 보인다(업로드 그림만 그대로).
-  const backgroundUrl = battleBackdropPreviewUrl(project, record.previewBackgroundResourceId, { showAuto: true });
-  if (backgroundUrl) {
-    stage.style.backgroundImage = `linear-gradient(180deg, rgba(128, 184, 232, 0.18), rgba(85, 161, 61, 0.12)), url("${cssUrl(backgroundUrl)}")`;
+  if (fieldMode) {
+    stage.style.backgroundImage = "repeating-conic-gradient(#1f3327 0% 25%, #243b2d 0% 50%)";
+    stage.style.backgroundSize = "32px 32px";
+  } else {
+    // 도트 측면은 배경 종류의 겹 배경을 깐다 — 미리보기도 그 종류의 그림으로 보인다(업로드 그림만 그대로).
+    const backgroundUrl = battleBackdropPreviewUrl(project, record.previewBackgroundResourceId, { showAuto: true });
+    if (backgroundUrl) {
+      stage.style.backgroundImage = `linear-gradient(180deg, rgba(128, 184, 232, 0.18), rgba(85, 161, 61, 0.12)), url("${cssUrl(backgroundUrl)}")`;
+    }
   }
 
   const card = studioCard({
-    title: "배치 미리보기",
-    hint: previewHint(record),
+    title: fieldMode ? "현장 편대 미리보기" : "배치 미리보기",
+    hint: fieldMode
+      ? "현장 커맨드 전투는 맵의 통과 가능 타일에 편대가 산개해 4방향 보행 칩셋으로 싸웁니다."
+      : previewHint(record),
     children: [
       stage,
-      el("div", { class: "db-troop-preview-caption", dataset: { testid: "db-troop-preview-caption" }, text: previewCaption(record) }),
+      el("div", { class: "db-troop-preview-caption", dataset: { testid: "db-troop-preview-caption" }, text: fieldMode ? `편대 인원 ${members.length}기 · 1번 슬롯이 조우 중심(대장·보스)에 서고 나머지는 호위 타일에 산개합니다.` : previewCaption(record) }),
       el("div", {
         class: "db-troop-preview-legend",
-        children:
-          layout === "sideview"
+        children: fieldMode
+          ? [
+            legendChip("db-troop-legend-party", "① ~ ④ 아군 산개 진형"),
+            legendChip("db-troop-legend-recenter", "4방향 필드 보행 칩셋 출전"),
+          ]
+          : layout === "sideview"
             ? [
               legendChip("db-troop-legend-party", "① ~ ④ 아군 진형 (읽기 전용)"),
               legendChip("db-troop-legend-recenter", "점선 = 재배치 경계 (x > 150)"),
@@ -830,6 +876,42 @@ function manualDivergenceCount(record: TroopRecord, skinId: BattleSkinId): numbe
   }).length;
 }
 
+function renderFieldChipOnTroopCanvas(canvas: HTMLCanvasElement, enemy: EnemyRecord): void {
+  const project = store.getCurrent();
+  const resolved = resolveEditorEnemyFieldChip(project, enemy);
+  if (!resolved.sheetUrl || typeof Image === "undefined") return;
+  const img = new Image();
+  img.onload = () => {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingEnabled = false;
+    if (resolved.kind === "derived-foe") {
+      const source = extractKeyedCharsetCell(img, 0, 0, img.naturalWidth, img.naturalHeight);
+      const scale = Math.min(56 / Math.max(1, img.naturalWidth), 56 / Math.max(1, img.naturalHeight));
+      const dw = Math.round(img.naturalWidth * scale);
+      const dh = Math.round(img.naturalHeight * scale);
+      ctx.drawImage(source, Math.round((canvas.width - dw) / 2), Math.round((canvas.height - dh) / 2), dw, dh);
+      return;
+    }
+    // 우측(아군 방향, rowOff = 1) 프레임 표시
+    const blockCol = (resolved.characterIndex % 4) * 3;
+    const blockRow = Math.floor(resolved.characterIndex / 4) * 4;
+    const cw = resolved.cellWidth;
+    const ch = resolved.cellHeight;
+    const sx = (blockCol + 1) * cw;
+    const sy = (blockRow + 1) * ch;
+    const scale = resolved.isGiant ? 1.4 : 1.9;
+    const dw = Math.round(cw * scale);
+    const dh = Math.round(ch * scale);
+    if (sx + cw <= img.naturalWidth && sy + ch <= img.naturalHeight) {
+      const cellSource = extractKeyedCharsetCell(img, sx, sy, cw, ch);
+      ctx.drawImage(cellSource, 0, 0, cw, ch, Math.round((canvas.width - dw) / 2), Math.round((canvas.height - dh) / 2), dw, dh);
+    }
+  };
+  img.src = resolved.sheetUrl;
+}
+
 function enemySprite(
   enemy: EnemyRecord | undefined,
   member: TroopMemberRecord,
@@ -837,9 +919,12 @@ function enemySprite(
   troopId: string,
   index: number,
   selected: boolean,
-  rerender: () => void
+  rerender: () => void,
+  fieldMode = false,
 ): HTMLElement {
-  const url = resolveAssetResourceUrl(enemy?.monsterResourceId, { project: store.getCurrent() });
+  const url = fieldMode
+    ? (enemy ? resolveEditorEnemyFieldChip(store.getCurrent(), enemy).sheetUrl : undefined)
+    : resolveAssetResourceUrl(enemy?.monsterResourceId, { project: store.getCurrent() });
   if (!url) return el("span", { class: "db-troop-empty-member", text: enemy?.name ?? "(없음)" });
   const canvas = el("canvas", {
     class: `db-troop-member-sprite${selected ? " active" : ""}${member.hidden ? " hidden-member" : ""}`,
@@ -854,7 +939,8 @@ function enemySprite(
     selectedMemberIndexes.set(troopId, index);
     rerender();
   });
-  renderChromaKeyImage(canvas, url);
+  if (fieldMode && enemy) renderFieldChipOnTroopCanvas(canvas, enemy);
+  else renderChromaKeyImage(canvas, url);
   return canvas;
 }
 
@@ -865,13 +951,14 @@ function enemySprite(
  */
 function memberRows(record: TroopRecord, selectedIndex: number, rerender: () => void): HTMLElement {
   const project = store.getCurrent();
+  const fieldMode = isFieldBattleMode(project);
   const members = record.members ?? [];
   const children =
     members.length > 0
       ? members.map((member, index) => {
           const enemy = project.database.enemies.find((entry) => entry.id === member.enemyId);
           const enemyName = enemy?.name ?? member.enemyId;
-          const coords = `X${member.x} Y${member.y}`;
+          const coords = fieldMode ? (index === 0 ? "선두·대장" : `호위 #${index}`) : `X${member.x} Y${member.y}`;
           return el("button", {
             class: `db-troop-member-row${index === selectedIndex ? " active" : ""}${member.hidden ? " is-hidden-member" : ""}`,
             attrs: { type: "button", title: `${index + 1} · ${enemyName} · ${coords}`, "aria-pressed": index === selectedIndex ? "true" : "false" },

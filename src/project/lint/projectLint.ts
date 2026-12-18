@@ -2,6 +2,7 @@ import { lintHorrorAuthoring } from "./horrorAuthoringLint";
 import { OPENING_PICTURE_WALKERS_CODE, openingPictureWalkers } from "@/project/openingAuthoringReview";
 import { lintHazardEffects } from "./hazardEffectLint";
 import { lintBattleStateReach } from "./battleStateReachLint";
+import { pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 // project/lint/projectLint.ts
 // 프로젝트 무결성 정적 검사기. 순수 함수(Node 헤드리스에서도 동작 — 브라우저 전역 접근 금지).
 // 예외를 던지지 않고 모든 문제를 LintIssue 배열로 수집한다(왕복/참조 검증이 throw하면 catch).
@@ -1095,10 +1096,12 @@ function checkPresentItemIntegrity(project: Project, issues: LintIssue[]): void 
 }
 
 function checkTileGrafts(project: Project, issues: LintIssue[]): void {
-  for (const [tilesetId, tileset] of Object.entries(project.tilesets)) {
+  for (const tilesetId of Object.keys(project.tilesets)) {
+    if (pendingDefaultTilesetBuilder(project.tilesets, tilesetId)) continue;
+    const tileset = project.tilesets[tilesetId]!;
     for (const graft of activeTileGrafts(tileset)) {
       const sourceExists = Boolean(
-        project.tilesets[graft.sourceChipset] ||
+        Object.prototype.hasOwnProperty.call(project.tilesets, graft.sourceChipset) ||
           project.assets.uploaded[graft.sourceChipset] ||
           project.assets.sprites[graft.sourceChipset]
       );
@@ -1252,6 +1255,18 @@ function checkSystemOptInConsistency(project: Project, issues: LintIssue[]): voi
   // 11. action combat maps but system switch off
   if (actionCombatMaps.length > 0 && system.actionCombat?.enabled !== true) {
     issues.push({ severity: "warning", code: "opt-in:action-combat-map-without-system", message: "맵이 액션 전투를 켰으나 시스템 스위치가 꺼져 무시됩니다." });
+  }
+  // 11b. actionCombat + fieldCommand collision on the same map
+  for (const m of maps) {
+    const fcActive = m.fieldCommandPreset ? m.fieldCommandPreset !== "off" : system.fieldCommand?.enabled === true;
+    const acActive = m.actionCombat === true && system.actionCombat?.enabled === true;
+    if (fcActive && acActive) {
+      issues.push({
+        severity: "warning",
+        code: "opt-in:combat-engine-conflict",
+        message: `맵 '${m.name}' 에 실시간 액션 전투와 현장 커맨드 전투가 동시에 켜져 있습니다(전투 이벤트는 현장 커맨드로, 필드 스폰 접촉은 액션 전투로 갈립니다).`,
+      });
+    }
   }
   // 12. craftRecipes but no calling commands
   if ((system.craftRecipes ?? []).length > 0 && craftRecipeCalls === 0) {

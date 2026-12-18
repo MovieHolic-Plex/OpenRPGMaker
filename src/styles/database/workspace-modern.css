@@ -308,7 +308,7 @@
   background: var(--db-studio-inset);
   border-radius: 999px;
   color: var(--db-studio-text-3);
-  font: 600 10.5px/16px var(--font-ui);
+  font: 600 11px/16px var(--font-ui);
   padding: 0 6px;
 }
 
@@ -361,7 +361,7 @@
   color: var(--db-studio-text-3);
   cursor: pointer;
   font-size: 11px;
-  line-height: 1;
+  line-height: 1.25;
   /* ▸ 한 글자만한 14×19px 이라 누르기 어려웠다(vm-qa15 #32). 글자는 두고 누르는 칸만 24px 로. */
   min-height: 24px;
   min-width: 24px;
@@ -415,7 +415,7 @@
   border: 1px solid var(--db-studio-border-subtle, rgba(15, 23, 42, 0.08));
   border-radius: 8px;
   color: var(--db-studio-text-1);
-  font: 700 15px/1 var(--font-mono);
+  font: 700 15px/1.25 var(--font-mono);
   justify-self: start;
   padding: 8px 14px;
 }
@@ -447,7 +447,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-range-label {
   color: var(--db-studio-text-3);
-  font: 600 10.5px/1.4 var(--font-ui);
+  font: 600 11px/1.4 var(--font-ui);
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-ws-range input {
@@ -503,7 +503,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-preview-title {
   color: var(--db-ws-preview-text-dim);
-  font: 700 10px/1.4 var(--font-ui);
+  font: 700 11px/1.4 var(--font-ui);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -562,7 +562,7 @@
   color: var(--db-studio-text-3);
   cursor: pointer;
   flex: 0 0 auto;
-  font: 500 11px/1 var(--font-ui);
+  font: 500 11px/1.25 var(--font-ui);
   min-height: 24px;
   padding: 0 7px;
   white-space: nowrap;
@@ -609,7 +609,7 @@
   font-size: 20px;
   height: 44px;
   justify-content: center;
-  line-height: 1;
+  line-height: 1.25;
   width: 44px;
 }
 
@@ -746,7 +746,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-term-status {
   color: var(--db-studio-text-3);
-  font: 500 10.5px/16px var(--font-ui);
+  font: 500 11px/16px var(--font-ui);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -764,7 +764,7 @@
   color: var(--db-studio-text-2);
   cursor: pointer;
   flex: 0 0 auto;
-  font: 500 10.5px/1 var(--font-ui);
+  font: 500 11px/1.25 var(--font-ui);
   min-height: 20px;
   padding: 0 6px;
 }
@@ -796,7 +796,7 @@
   border-radius: 999px;
   color: var(--db-studio-text-3);
   flex: 0 0 auto;
-  font: 600 10px/16px var(--font-ui);
+  font: 600 11px/16px var(--font-ui);
   padding: 0 7px;
 }
 
@@ -847,7 +847,7 @@
   border-radius: 999px;
   color: var(--db-studio-text-3);
   flex: 0 0 auto;
-  font: 600 10px/16px var(--font-ui);
+  font: 600 11px/16px var(--font-ui);
   max-width: 40%;
   overflow: hidden;
   padding: 0 7px;

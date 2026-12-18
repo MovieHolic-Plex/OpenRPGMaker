@@ -1,0 +1,370 @@
+{
+  "fa-forge-twin-axle-cradle": {
+    "file": "1f2047fa5cb3e7cebd74deb8afecf3f87167fb54b20fddc5a384807592005ed1",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T10:16:31.456Z"
+  },
+  "fa-forge-copper-watering-can": {
+    "file": "fb9726bf777975368b6b8194df2d4d005c8bf9613a92ae042fda776666afd947",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-ring-handle-sled": {
+    "file": "a31769c89450c9f53f477083a8911557b569d301713d4f276aa454d3c117d60a",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-giant-clothes-peg": {
+    "file": "1023ad4695dc38afe3c675b0ba58b1fb097131e3028200a3284f0534d0439d95",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-copper-hip-flask": {
+    "file": "7b10caccbcfb2ea9620190bd2efc66456d6ab31972acaa77a04e36bbdafb2b73",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-horseshoe-table": {
+    "file": "0d31b357aef78696438a096826004c518da5c61f3216011a2c725ebeeebf87c6",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-buckled-breastplate-bin": {
+    "file": "be5884737e70745ab2313cfdffcd3c7070a6fac209b522d79f92e474a76c4f03",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-giant-hex-nuts": {
+    "file": "4ebb74c5da8f16a54f4b8ec472fea9dc0ce0f41b9d2a43454fe9ef04a5658695",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T10:16:31.456Z"
+  },
+  "fa-forge-copper-bath-pail": {
+    "file": "1e5b95fdfca66a7b35f6b92859fabd2a8d02451435a0a02d42dae37cce35d258",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-hammer-head-stool": {
+    "file": "387874310ec51c26179920c52685f7e2eb462fe426a92dd9737a813b1f948218",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-stacked-copper-kettledrums": {
+    "file": "7e7c5b5d7cb68f3ffa73135d03bb7161bbede579dec58dc774ff34e1b8ddbcdf",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-iron-bottle-crate": {
+    "file": "5d9e3efa5c13064c7cb80298d0f2dc17d83711c6bf2ef143479d9fa56f33f448",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-firewood-fork-cart": {
+    "file": "768aca7cd140cdf1d735094faf721405e49270b6bac8c448a9b7c6fccdbd494d",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T10:16:31.456Z"
+  },
+  "fa-forge-tall-bell-clapper": {
+    "file": "23ae1c2d72f40540eeda131076354a6e247644afbccb6ca6120b0113062f0214",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-forge-stacked-bread-tins": {
+    "file": "324480e990b7477889cdf195497e1a46e9cccd0558a03b0d94140dcbf56fc20e",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-boot-shaped-log-basket": {
+    "file": "22b51bc1a12f5da1efefafb6c96d15757d172ebbb7bc9321c9eccd70b7f3fa67",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-bed-with-sled-drawer": {
+    "file": "ea9c55d66768ad6f4f5f614518a4bbfdb871c01efb6af1128f20260706bacb45",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-falcon-bath": {
+    "file": "51fd7da692462688fa627b01e740161edef2683d62a63d16e3944304ace0b4ff",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-birch-bark-bread-bin": {
+    "file": "ba3b8287889b935276f90d56d723c064fdd749458fefa20bcb3dda1763573e25",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T10:16:31.456Z"
+  },
+  "fa-lodge-split-back-pack-chair": {
+    "file": "485f40cf07861314acd4f16be6b1b21a66cb81a16f61d9f47017b345aec906f3",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-sap-keg-yoke": {
+    "file": "e5d1bb94cfae81a2902db66dacd5ce73a67f22446a1a11af22bdf6d49a5f5560",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-rolled-hide-bolsters": {
+    "file": "6b028dbb49340ebecaa79e81a2d934cf20b3327b8b65d06df13ffd7c0d83b35e",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-nut-cracking-block": {
+    "file": "331fabcf98e1c409ff61c0ac44362bc6e8dec500d47b16ca7e883c7095c85723",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-canoe-seat-swing": {
+    "file": "2f729c6ebe9868645511516ca9ecc1f500397895bed6132e0149de45f7ce0d25",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-hound-biscuit-tub": {
+    "file": "22e5272aee58a8434eb0a07b5a11cb0082cd026209d1a73924ee5a6982d1b889",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-cattail-seat-rushes": {
+    "file": "2202d01ab0384c2077ed57319f3d929a0c168f1e93f2c181a0b6320f8bf40c89",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-pinecone-clock-case": {
+    "file": "48d6072d8f6f843e60b5a5478211096df5785821ea905aea0879769d2bd00aed",
+    "kind": "tall_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-wading-seat": {
+    "file": "6915c23e30950f443c5b03c007a5e7d3f46a57345b210de88089d1ba381afb8c",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-pine-marten-statue": {
+    "file": "ecca0d4759220f2e2c19207147fcd8328fc8aecbbf243d0f8814f13adfff10a1",
+    "kind": "figure",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-waxed-coat-bundle": {
+    "file": "8e588d113c742aac1064b9e260a9bc06033fe059801a130d264947b37ccbb5d6",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-lodge-jug-shelf-stool": {
+    "file": "f54cf75eb815531917970b039387d724e31472684756d62ed4a42edca7c99cbc",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.680Z"
+  },
+  "fa-wilds-bent-aspen-pair": {
+    "file": "4892eb5ad618f745c35e98c71676ea08c7b69095c555976fa503e70251cbf54d",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-milkweed-pods": {
+    "file": "066309c9c2d42670c2176f65a9f045c822b417be73e4aae86eb87c4180714e5e",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-child-puffball": {
+    "file": "f81b2f5f29673a847a619e48da576d783ecb27bea5f2d3900bed917408d96bcb",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-blackberry-cane-loop": {
+    "file": "8e51baf7a38d805d4433f8e5590353567987835d8120fcadfd6f7c55006b68e3",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-red-clay-flake": {
+    "file": "1c79083d116a9ed7c850fd6ae92ee4aa729fad79a9bdcb62ad95561e73b175cc",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T10:31:20.745Z"
+  },
+  "fa-wilds-oak-leaf-cup": {
+    "file": "db38ad5d1a1104ab6baaf569d25cdbf6dac45852429dfe7b298f43f9ef65c2ce",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-split-reed-plume": {
+    "file": "145683f0581735ab26e77cc8eae9d92342c9f1d2e5a9ade60add48343bc3c530",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-hazel-nut-cluster": {
+    "file": "d51ce2d6ebac4f741a194310d53d019c0b2a9ed8e46e9f7a4f068f6e858193fd",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-wild-carrot-head": {
+    "file": "5236834c181fdb98fcfb6c0b403767919173da2cc386ee11da807d92da9048bb",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-sandstone-split-ball": {
+    "file": "b685674c242f703fad8d84bf442294ad1d23cfc9bf364ca9917e7d011eb5d765",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-reed-root-raft": {
+    "file": "cd42bcbf013fcdc6c2609146562fec1650c3a59497d1b8dab8c4a0dbce9855e0",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-buttercup-clump": {
+    "file": "c826975a4ce211524404b8ecd135af83f17dd10a7b71e295696f0834cae50b0b",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-fallen-magnolia-bloom": {
+    "file": "3bc1e825c46e4e0f2c392e845dd88ac46b74dd163ce915a3916be5188c8cb3bf",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-riverstone-bowl": {
+    "file": "9758ae4295490ce0e325b71819df74abfc729c75d89ffe094681b40fd8315fb5",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  },
+  "fa-wilds-splayed-teasel": {
+    "file": "77ed94ee7fbcfef370842a0b86dd76624397328c960f58ea78a71c90c8e81787",
+    "kind": "organic",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-11T09:52:46.681Z"
+  }
+}

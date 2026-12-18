@@ -77,7 +77,7 @@ export function isLegacyRomanceHud(hud: FieldHudConfig | undefined): boolean {
 }
 
 /** 연애 프로젝트에 결정론 기본값을 깐다. 깐 항목 이름을 돌려준다(이미 있던 것은 목록에 없다). */
-export function applyRomanceDefaults(project: Project, options: { readonly force?: boolean; readonly dayLoop?: boolean } = {}): string[] {
+export function applyRomanceDefaults(project: Project, options: { readonly force?: boolean; readonly dayLoop?: boolean; readonly skipCannedCopy?: boolean } = {}): string[] {
   // force: 인터뷰 없이 채팅 한 줄(「연애 게임을 만들고 싶어」)로 시작한 게임 — 조수 v2 가 첫 장소를 지은 뒤 부른다(2026-10-25 조수 단독 게임 G17/G18).
   if (!options.force && !isRomanceInterviewProject(project)) return [];
   // dayLoop:false — 이야기형 연애(장면이 정해진 순서로 흐르는 데모·비주얼 노벨). 하루 루프(시간·대화 칸·기한 엔딩)와 시계 HUD 없이
@@ -130,7 +130,7 @@ export function applyRomanceDefaults(project: Project, options: { readonly force
   // 타이틀 문구: 기본 「A NEW ADVENTURE / 이야기가 시작되는 곳」은 모험 게임 문구다(연애 첫 실측: 연애 그림 위에 그대로 남음). 글자 질감을 정하면 그 기본 문구가 숨고 부제만 남는다.
   // 제목 자체는 조수가 게임에 맞게 정한다(set_title_screen title) — 코드는 기본 문구만 걷고 부드러운 부제를 둔다. 저작자가 정한 값은 건드리지 않는다.
   const copy = system.titleScreen;
-  if (copy && copy.logoStyle === undefined && copy.logoSubtitle === undefined && isRomanceTitleArtId(copy.backgroundResourceId)) {
+  if (!options.skipCannedCopy && copy && copy.logoStyle === undefined && copy.logoSubtitle === undefined && isRomanceTitleArtId(copy.backgroundResourceId)) {
     system.titleScreen = { ...copy, logoStyle: "glow", logoSubtitle: ROMANCE_TITLE_SUBTITLE };
     applied.push("titleCopy");
   }
@@ -140,7 +140,7 @@ export function applyRomanceDefaults(project: Project, options: { readonly force
     if (enableGenreLockSettled(project, "romance")) applied.push("genreLock");
   }
   const hero = project.database.actors[0];
-  if (hero && /^(?:주인공|모험가|배우\s*\d+|Hero|Actor\s*\d+)$/iu.test(hero.name.trim())) {
+  if (!options.skipCannedCopy && hero && /^(?:주인공|모험가|배우\s*\d+|Hero|Actor\s*\d+)$/iu.test(hero.name.trim())) {
     hero.name = "한결";
     if (hero.nickname === "없음") hero.nickname = "";
     applied.push("heroName");

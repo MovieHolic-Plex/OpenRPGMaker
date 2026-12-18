@@ -1,0 +1,3320 @@
+{
+  "packId": "jp-j09-school-clubs-pool-fest",
+  "title": "일본 오브젝트 J09 — 부활동 6대 부실·수영장·운동장·문화제 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (부활동 6대 부실·수영장·운동장·문화제, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J09 (부활동 6대 부실·수영장·운동장·문화제), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j09",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "부활동",
+    "수영장",
+    "운동장",
+    "문화제"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j09-band-drum-kit",
+      "name": "경음부 5기통 드럼 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경음부 5기통 드럼 세트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Japanese high-school light music club 5-piece acoustic drum kit with glossy red shells, bass drum, snare, gleaming brass crash/ride cymbals and drum throne. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "경음부 5기통 드럼 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-electric-guitar-amp",
+      "name": "일렉기타 스탠드와 앰프",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일렉기타 스탠드와 앰프 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Two electric guitars (cherry-sunburst Les Paul and sky-blue Strat) resting on metal stands beside a classic dark-gold-trim tube combo guitar amplifier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "일렉기타 스탠드와 앰프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-synth-keyboard-st",
+      "name": "경음부 신디사이저 키보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경음부 신디사이저 키보드 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Sleek black-and-silver 61-key synthesizer keyboard mounted on a steel X-frame stand with glowing LED buttons, sheet music rest and sustain pedal. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "경음부 신디사이저 키보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-club-tea-table-k",
+      "name": "경음부 부실 찻상과 케이크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경음부 부실 찻상과 케이크 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Cozy clubroom long wooden table set for after-school tea time with floral teapot, four teacups, strawberry shortcake slices on plates and open music binder. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "경음부 부실 찻상과 케이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pa-speaker-mixer",
+      "name": "부실 PA 스피커와 마이크 스탠드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부실 PA 스피커와 마이크 스탠드 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Pair of boxy black clubroom PA loudspeaker cabinets flanking a vocal boom microphone stand and compact table mixer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "부실 PA 스피커와 마이크 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-brass-band-tuba-s",
+      "name": "취주악부 금관악기 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "취주악부 금관악기 거치대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Concert brass band instrument stand displaying gleaming golden tuba, alto saxophone, trumpet and black music stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "취주악부 금관악기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-music-stand-row",
+      "name": "악보 펼쳐진 보면대 3열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "악보 펼쳐진 보면대 3열 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Three black folding steel concert music stands aligned side by side holding open white orchestral sheet music scores.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "악보 펼쳐진 보면대 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-guitar-cases-pile",
+      "name": "기타 하드·소프트 케이스 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기타 하드·소프트 케이스 더미 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Three guitar gig-bags and tweed/black hardshell instrument cases leaning casually together against a clubroom wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "기타 하드·소프트 케이스 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-metronome-tuner-tb",
+      "name": "악기 정비 책상과 메트로놈",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "악기 정비 책상과 메트로놈 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Small school music-room side desk topped with a classic wooden pyramid metronome, coiled amp cable, tuner pedal and extra guitar strings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "악기 정비 책상과 메트로놈"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-soundproof-wall-p",
+      "name": "음악실 방음 타공판 벽과 포스터",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "음악실 방음 타공판 벽과 포스터 (부활동 6대 부실·수영장·운동장·문화제 · j09_b01) — Cream perforated acoustic soundproof music-room wall panel decorated with live-concert band posters, framed composer portrait and round clock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "음악실 방음 타공판 벽과 포스터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-art-easel-canvas",
+      "name": "미술부 나무 이젤과 유화 캔버스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미술부 나무 이젤과 유화 캔버스 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Tall paint-flecked wooden tripod art club easel holding a bright framed oil-painting canvas of blue sky and sunflowers with brushes on ledge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "미술부 나무 이젤과 유화 캔버스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-plaster-bust-stand",
+      "name": "미술실 데생용 석고상과 받침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미술실 데생용 석고상과 받침대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Classic white plaster classical drawing bust sculpture resting atop a sturdy square wooden art-room pedestal stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "미술실 데생용 석고상과 받침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-still-life-table",
+      "name": "정물화 세팅 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정물화 세팅 테이블 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Art club wooden still-life table draped with crimson cloth holding a green glass wine bottle, red apples, lemon and glazed ceramic pitcher.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "정물화 세팅 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-paint-supply-rack",
+      "name": "물감·캔버스 보관 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물감·캔버스 보관 선반 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Paint-splattered wooden art room supply cabinet stocked with colorful acrylic/oil paint tubes, brush jars, turpentine bottles and vertical stacked canvases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "물감·캔버스 보관 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-art-sink-splatter",
+      "name": "물감 얼룩 미술실 세면대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물감 얼룩 미술실 세면대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Wide ceramic art-room utility sink splattered with colorful paint drips, chrome taps, soaking brush cups and yellow rinse bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "물감 얼룩 미술실 세면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-darkroom-enlarger",
+      "name": "사진부 암실 확대기와 붉은 안전등",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사진부 암실 확대기와 붉은 안전등 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Photography club darkroom table with tall vertical film enlarger column, glowing red safelight lamp and three white chemical developing trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "사진부 암실 확대기와 붉은 안전등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-photo-drying-line",
+      "name": "암실 흑백 사진 건조 줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "암실 흑백 사진 건조 줄 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Horizontal drying wire strung between wooden posts clipping five freshly developed black-and-white photographic prints with wooden clothespins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "암실 흑백 사진 건조 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-manga-club-desk",
+      "name": "만화연구부 작화 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "만화연구부 작화 책상 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Manga club drawing desk topped with glowing LED light-pad, inked comic manuscript page, G-pen dip nibs, black ink bottle and screentone sheets. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "만화연구부 작화 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-calligraphy-club-m",
+      "name": "서예부 대형 바닥 붓글씨 작업",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서예부 대형 바닥 붓글씨 작업 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Dark navy felt calligraphy club floor mat weighted with a long sheet of white paper bearing bold black kanji strokes, giant mop brush and ink basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "서예부 대형 바닥 붓글씨 작업"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pottery-kiln-art",
+      "name": "미술실 도자기 전기 가마",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미술실 도자기 전기 가마 (부활동 6대 부실·수영장·운동장·문화제 · j09_b02) — Compact boxy grey-and-brick school art-room electric pottery kiln with temperature dial beside raw clay bowls drying on a tiny rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "미술실 도자기 전기 가마"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-science-lab-bench",
+      "name": "과학실 검은 내산 실험대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "과학실 검은 내산 실험대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Wide matte-black chemical-resistant Japanese school science lab table with central brass water tap, gas cocks, glass beakers and wooden stools tucked under. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "과학실 검은 내산 실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-chemistry-flask-set",
+      "name": "화학 실험 기구와 플라스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화학 실험 기구와 플라스크 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Lab counter setup with metal ring stand clamping a boiling Erlenmeyer flask over blue-flame alcohol lamp plus test-tube rack with red, blue and emerald solutions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "화학 실험 기구와 플라스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-microscope-table",
+      "name": "생물실 광학 현미경 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생물실 광학 현미경 세트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Biology lab desk carrying two black-and-silver compound optical microscopes, wooden slide box and open observation notebook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "생물실 광학 현미경 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-specimen-shelf-lab",
+      "name": "생물실 유리 표본장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "생물실 유리 표본장 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Tall oak glass-fronted biology cabinet storing amber specimen jars, pinned butterfly display frames, ammonite fossil and mineral rocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "생물실 유리 표본장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-periodic-table-bd",
+      "name": "과학실 벽면 주기율표 차트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "과학실 벽면 주기율표 차트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Large color-coded Japanese school chemistry periodic table of elements wall poster mounted in a slim wooden frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "과학실 벽면 주기율표 차트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-telescope-tripod",
+      "name": "천문부 굴절 천체망원경",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천문부 굴절 천체망원경 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Astronomy club white-tube equatorial refractor telescope angled skyward on a tall sturdy wooden-and-steel tripod with counterweight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "천문부 굴절 천체망원경"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-star-chart-globe",
+      "name": "천구의·지구본 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "천구의·지구본 책상 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Small astronomy club table displaying a blue celestial star globe in brass meridian ring beside a circular constellation planisphere and flashlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "천구의·지구본 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-computer-club-pc",
+      "name": "컴퓨터부 데스크톱 PC 2대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "컴퓨터부 데스크톱 PC 2대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — School computer club desk holding two glowing blue-code desktop monitors, beige/dark keyboards, tower cases and coiled LAN cables. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "컴퓨터부 데스크톱 PC 2대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-robotics-workbench",
+      "name": "로봇공학부 공작 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "로봇공학부 공작 작업대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Electronics & robotics club workbench cluttered with soldering iron station, green PCB circuit board, small tracked robot chassis and red parts bins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "로봇공학부 공작 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fume-hood-chem",
+      "name": "화학실 유리 흄후드 장치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "화학실 유리 흄후드 장치 (부활동 6대 부실·수영장·운동장·문화제 · j09_b03) — Tall grey steel chemistry lab glass-sash exhaust fume hood cabinet illuminated inside with reagent bottles and ventilation duct on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "화학실 유리 흄후드 장치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-kendo-armor-stand",
+      "name": "검도부 호구 거치대 2조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검도부 호구 거치대 2조 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Wooden kendo dojo rack displaying two complete indigo-and-crimson bogu armor sets (grilled men helmet, glossy lacquer do chestplate and kote gloves).",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "검도부 호구 거치대 2조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-shinai-bamboo-rack",
+      "name": "죽도·목검 세로 보관대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "죽도·목검 세로 보관대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Tall natural cedar martial-arts dojo weapon stand neatly holding eight split-bamboo shinai kendo swords and dark oak bokken.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "죽도·목검 세로 보관대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-kyudo-target-mound",
+      "name": "궁도장 흙 과녁판 아즈치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "궁도장 흙 과녁판 아즈치 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Traditional Japanese kyudo archery dojo covered earthen embankment (azuchi) mounting three crisp black-and-white concentric mato targets with a few feathered arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "궁도장 흙 과녁판 아즈치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-kyudo-bow-rack",
+      "name": "궁도부 장궁·화살통 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "궁도부 장궁·화살통 거치대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Tall wooden kyudo rack holding four asymmetrical long Japanese yumi bows beside a cylindrical quiver packed with white-fletched bamboo arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "궁도부 장궁·화살통 거치대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-judo-tatami-stack",
+      "name": "유도장 다다미 매트 적재",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유도장 다다미 매트 적재 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Neatly stacked square green and blue vinyl judo dojo tatami mats with a folded white judogi and black belt resting on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "유도장 다다미 매트 적재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-dojo-kamidana-flag",
+      "name": "무도장 신단과 필승 현판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무도장 신단과 필승 현판 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Dojo front wall assembly with small cypress kamidana shrine shelf flanked by a framed bold black-on-white vertical/horizontal calligraphy plaque.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "무도장 신단과 필승 현판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-dojo-wooden-bench",
+      "name": "도장 원목 벤치와 하카마",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도장 원목 벤치와 하카마 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Sturdy aged cedar dojo sideline bench holding a neatly pleated indigo hakama uniform, white tenugui headcloth and water bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "도장 원목 벤치와 하카마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-table-tennis-club",
+      "name": "탁구부 경기용 탁구대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "탁구부 경기용 탁구대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Regulation tournament navy-blue folding school ping-pong table with white boundary stripes, crisp center net, red paddles and white balls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "탁구부 경기용 탁구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-club-locker-sports",
+      "name": "운동부 부실 철제 사물함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "운동부 부실 철제 사물함 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — Three-door grey steel sports-club locker bank with middle door swung open revealing numbered jersey, tennis racket and gym sneakers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동부 부실 철제 사물함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-tea-club-tatami-s",
+      "name": "다도부 화로·다구와 붉은 모센",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "다도부 화로·다구와 붉은 모센 (부활동 6대 부실·수영장·운동장·문화제 · j09_b04) — School tea ceremony club setup on bright crimson felt mosen runner with bronze furo brazier, iron kettle, green matcha bowl and bamboo whisk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "다도부 화로·다구와 붉은 모센"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-starting-blk",
+      "name": "수영장 스타트대 1·2번 블록",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수영장 스타트대 1·2번 블록 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Pair of white-and-blue angled fiberglass Japanese school swimming pool starting blocks numbered 1 and 2 bolted to wet concrete deck.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 스타트대 1·2번 블록"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-lane-divider",
+      "name": "수영장 부표 레인 로프",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "수영장 부표 레인 로프 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Walkable water-surface decal of a horizontal floating swimming pool lane rope strung with bright red, white and blue anti-wave plastic buoy discs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 부표 레인 로프"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j09-pool-metal-ladder",
+      "name": "수영장 스테인리스 입수 사다리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수영장 스테인리스 입수 사다리 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Gleaming curved chrome stainless-steel swimming pool handrail ladder descending vertically down the tiled poolside edge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 스테인리스 입수 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-shower-row",
+      "name": "수영장 야외 냉수 샤워대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "수영장 야외 냉수 샤워대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Iconic Japanese school poolside outdoor rinse shower gantry ('shower of hell') with galvanized overhead pipe, four misting showerheads and wet concrete drainage trough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 야외 냉수 샤워대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-lifeguard-ch",
+      "name": "수영장 안전요원 의자와 튜브",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수영장 안전요원 의자와 튜브 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Elevated white steel poolside lifeguard/coach lookout chair with ladder rungs and an orange-and-white life ring hanging from the side. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 안전요원 의자와 튜브"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-kickboard-rk",
+      "name": "수영장 킥판 보관 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수영장 킥판 보관 선반 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Open poolside plastic pipe storage bin stacked with bright yellow, pink and sky-blue foam swimming kickboards and pull-buoys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 킥판 보관 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-shade-tent",
+      "name": "수영장 옆 흰 천막 그늘막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "수영장 옆 흰 천막 그늘막 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Open-sided white peaked-roof school poolside canvas canopy tent shading two blue plastic chairs and a folded towel stack. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 옆 흰 천막 그늘막"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-footbath-dip",
+      "name": "수영장 소독 발씻기조",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수영장 소독 발씻기조 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Walkable ground decal of a sunken sky-blue tiled Japanese school pool disinfectant footbath trough filled with shimmering clear water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 소독 발씻기조"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j09-pool-clock-pace",
+      "name": "수영장 60초 페이스 시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수영장 60초 페이스 시계 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Square poolside wall-mounted swimming pace clock with bold red/black quadrant sweep hands and 15/30/45/60 markers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 60초 페이스 시계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-pool-fence-screen",
+      "name": "수영장 청록 가림막 펜스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "수영장 청록 가림막 펜스 (부활동 6대 부실·수영장·운동장·문화제 · j09_b05) — Tall Japanese school outdoor pool privacy fence with galvanized metal frame and vertical teal-green louvered aluminum slats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수영장 청록 가림막 펜스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-baseball-backstop",
+      "name": "야구부 철망 백네트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "야구부 철망 백네트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Tall green-framed Japanese school baseball diamond chain-link backstop net screen with dark-green angled top overhang.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "야구부 철망 백네트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-baseball-dugout",
+      "name": "야구부 벤치 덕아웃",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "야구부 벤치 덕아웃 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Covered corrugated-roof school baseball club dugout bench with wooden bat rack, black batting helmets and red water cooler jug. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "야구부 벤치 덕아웃"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-soccer-goal-net",
+      "name": "운동장 축구 골대와 그물망",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "운동장 축구 골대와 그물망 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Classic white steel Japanese schoolground soccer goal frame fitted with crisp diagonal white cord netting anchored to the dirt field.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동장 축구 골대와 그물망"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-tennis-court-net",
+      "name": "테니스부 코트 네트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "테니스부 코트 네트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — School clay-court dark mesh tennis net stretched tight between two green steel crank posts with crisp white top tape and center strap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "테니스부 코트 네트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-track-hurdles-set",
+      "name": "육상부 허들과 스타팅 블록",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "육상부 허들과 스타팅 블록 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Two red-and-white striped school track-and-field wooden hurdles placed staggered beside a steel sprinter starting block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "육상부 허들과 스타팅 블록"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-line-chalk-roller",
+      "name": "운동장 석회가루 라인카",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "운동장 석회가루 라인카 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Classic wheeled white-chalk Japanese schoolyard field line-marker hopper cart (line-car) parked beside an open bag of white chalk powder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동장 석회가루 라인카"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-field-roller-tonbo",
+      "name": "운동장 철제 롤러와 나무 톤보",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "운동장 철제 롤러와 나무 톤보 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Heavy rusty-blue cylindrical hand-pulled sports-ground steel roller paired with two T-shaped wooden Japanese dirt-leveling tonbo rakes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동장 철제 롤러와 나무 톤보"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-morning-assembly-p",
+      "name": "운동장 조회대와 마이크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "운동장 조회대와 마이크 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Raised outdoor steel-and-wood Japanese schoolyard morning assembly platform (choreidai) with two side steps and microphone lectern. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동장 조회대와 마이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-horizontal-bar-pe",
+      "name": "운동장 3단 철봉 테쓰보",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "운동장 3단 철봉 테쓰보 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Classic three-height stepped Japanese schoolyard playground steel horizontal chin-up/gymnastics bars (tetsubo) in primary blue, red and yellow posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동장 3단 철봉 테쓰보"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-sandpit-longjump",
+      "name": "멀리뛰기 모래구덩이와 구름판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "멀리뛰기 모래구덩이와 구름판 (부활동 6대 부실·수영장·운동장·문화제 · j09_b06) — Walkable ground decal of a rectangular school track-and-field soft beige long-jump sandpit framed with rubber edging and a white takeoff board.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "멀리뛰기 모래구덩이와 구름판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j09-sports-day-tent",
+      "name": "체육대회 본부 흰 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "체육대회 본부 흰 천막 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Japanese school Sports Day headquarters white peaked tent shading a long cloth-draped folding table with microphone, trophy and megaphone. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "체육대회 본부 흰 천막"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-tamaire-basket-rw",
+      "name": "운동회 공 넣기 타마이레 바구니",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "운동회 공 넣기 타마이레 바구니 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Twin tall red and white Sports Day tamaire ball-toss pole baskets standing side by side with scattered red and white beanbags around their bases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동회 공 넣기 타마이레 바구니"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-tug-of-war-rope",
+      "name": "줄다리기 굵은 밧줄",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "줄다리기 굵은 밧줄 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Walkable ground decal of a thick braided hemp Japanese Sports Day tug-of-war rope stretched horizontally with a bright red center ribbon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "줄다리기 굵은 밧줄"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j09-bunting-flags-sch",
+      "name": "운동장 만국기 깃발 줄",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "운동장 만국기 깃발 줄 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Festive Sports Day overhead string of colorful international paper bunting flags (bankokuki) suspended gracefully between twin white poles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동장 만국기 깃발 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-sports-scoreboard",
+      "name": "체육대회 홍팀·백팀 점수판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "체육대회 홍팀·백팀 점수판 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Tall freestanding wooden school Sports Day scoreboard showing Crimson Team vs White Team tallies on big reversible number plaques.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "체육대회 홍팀·백팀 점수판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-victory-podium-123",
+      "name": "1·2·3등 시상대 단상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "1·2·3등 시상대 단상 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Three-tier stepped white-and-navy school Sports Day winners' podium clearly displaying 1, 2, and 3 plaques on the front faces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "1·2·3등 시상대 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-cheering-taiko-flg",
+      "name": "응원단 대형 북과 붉은 깃발",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "응원단 대형 북과 붉은 깃발 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Japanese school oendan cheering squad massive wooden odaiko drum on tilted frame beside a billowing crimson team spirit flag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "응원단 대형 북과 붉은 깃발"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-water-jug-cooler-s",
+      "name": "운동부 대형 보온 물통 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "운동부 대형 보온 물통 테이블 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Folding sideline hydration table holding two big blue-and-red insulated sports water jugs, stacks of paper cups and lemon slices.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동부 대형 보온 물통 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-start-pistol-table",
+      "name": "출발 신호총·릴레이 바통 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "출발 신호총·릴레이 바통 테이블 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Small Sports Day referee folding table holding silver starter pistol, colored aluminum relay batons, whistle and clipboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "출발 신호총·릴레이 바통 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-tire-jump-row",
+      "name": "운동장 컬러 폐타이어 놀이 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "운동장 컬러 폐타이어 놀이 열 (부활동 6대 부실·수영장·운동장·문화제 · j09_b07) — Nostalgic row of five half-buried schoolyard rubber tires painted bright red, yellow, blue, green and white for vaulting play.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "운동장 컬러 폐타이어 놀이 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-entrance-arch",
+      "name": "문화제 교문 환영 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "문화제 교문 환영 아치 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Festive handmade Japanese high-school Bunkasai cultural festival wooden entrance archway adorned with colorful tissue-paper flowers and welcome banner. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 교문 환영 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-class-maid-cafe-bn",
+      "name": "반별 메이드카페 장식 창구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "반별 메이드카페 장식 창구 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Unmanned classroom Bunkasai maid-cafe entrance decorated with pastel pink-white ruffled cloth arch, handmade chalkboard menu, ribbon hearts and tea-set display. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "반별 메이드카페 장식 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-haunted-house-ent",
+      "name": "교실 유령의 집 입구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 유령의 집 입구 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Unmanned Bunkasai classroom haunted-house entrance covered in black plastic curtains, jagged cardboard 'Horror' sign, eerie blue lantern and fake paper ghosts. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "교실 유령의 집 입구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-crepe-booth",
+      "name": "문화제 크레페·타피오카 부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "문화제 크레페·타피오카 부스 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Unmanned courtyard Bunkasai student crepe & boba stall with striped pastel awning, crepe cone samples, drink cups and hand-drawn menu board. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 크레페·타피오카 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-yakisoba-grl",
+      "name": "문화제 중정 야키소바 철판 부스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "문화제 중정 야키소바 철판 부스 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Unmanned school festival folding counter with sizzling black steel teppan yakisoba griddle, spatulas, sauce bottles and foam takeout packs. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 중정 야키소바 철판 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-band-stage-lg",
+      "name": "문화제 야외 라이브 무대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "문화제 야외 라이브 무대 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Unmanned outdoor school courtyard Bunkasai live band stage truss with colorful spotlights, drum kit, guitar amps, vocal mic and festive banner. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 야외 라이브 무대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-poster-stand",
+      "name": "문화제 손그림 A형 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "문화제 손그림 A형 입간판 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Wooden A-frame Bunkasai corridor promotional signboard taped with colorful hand-drawn class cafe and haunted-house posters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 손그림 A형 입간판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-balloon-arch",
+      "name": "체육관 문화제 풍선 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "체육관 문화제 풍선 아치 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Cheerful rainbow cluster balloon archway standing over a school gymnasium cultural festival entrance. Open walkthrough center, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "체육관 문화제 풍선 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-campfire-stk",
+      "name": "문화제 후야제 캠프파이어",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "문화제 후야제 캠프파이어 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Tall log-cabin stacked Bunkasai after-party (koyasai) courtyard bonfire blazing with warm orange-gold flames and rising sparks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 후야제 캠프파이어"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-costume-rack",
+      "name": "연극부·문화제 의상 행거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연극부·문화제 의상 행거 (부활동 6대 부실·수영장·운동장·문화제 · j09_b08) — Rolling steel drama-club garment rack hung with colorful knight cape, frilly apron dress and kimono beside cardboard prop boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "연극부·문화제 의상 행거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-clubroom-old-sofa",
+      "name": "부실 낡은 천 소파와 쿠션",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부실 낡은 천 소파와 쿠션 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Worn cozy olive-brown fabric anime clubroom sofa with colorful mismatched throw pillows and folded plaid blanket. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "부실 낡은 천 소파와 쿠션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-clubroom-bookshelf",
+      "name": "부실 만화책·부활동 일지 책장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부실 만화책·부활동 일지 책장 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Cluttered wooden clubroom shelf crammed with manga volumes, club logbook binders, dusty trophy cup and cardboard archive boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "부실 만화책·부활동 일지 책장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-clubroom-mini-frg",
+      "name": "부실 소형 냉장고와 전기포트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부실 소형 냉장고와 전기포트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Sticker-covered white mini clubroom refrigerator topped with an electric hot-water kettle, cup ramen stack and colorful mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "부실 소형 냉장고와 전기포트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-clubroom-whitebd",
+      "name": "부실 전략·일정 화이트보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부실 전략·일정 화이트보드 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Wheeled/wall-mounted white dry-erase clubroom board sketched with red/blue tournament formation diagram, countdown calendar and colorful magnets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "부실 전략·일정 화이트보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-clubroom-door-sign",
+      "name": "동아리실 문패 달린 출입문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "동아리실 문패 달린 출입문 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Weathered club-building corridor door half-open with wooden hanging club-name plaque and taped recruitment flyer. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "동아리실 문패 달린 출입문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-clubroom-shoe-box",
+      "name": "부실 입구 운동화·가방 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부실 입구 운동화·가방 더미 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Small low wooden clubroom shoe rack crowded with athletic sneakers and bulky navy enameled sports duffel bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "부실 입구 운동화·가방 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-club-equipment-bx",
+      "name": "문화제 준비 골판지·물감 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "문화제 준비 골판지·물감 상자 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Cluster of open cardboard preparation boxes overflowing with paint cans, blue painter's tape rolls, scissors and painted posterboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 준비 골판지·물감 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-occult-club-table",
+      "name": "오컬트 연구부 원탁과 수정구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오컬트 연구부 원탁과 수정구 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Mysterious school occult research club table draped in deep purple cloth holding glowing crystal ball, spread tarot cards, brass candlesticks and mystery files. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "오컬트 연구부 원탁과 수정구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-film-club-camera",
+      "name": "영화연구부 캠코더·슬레이트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "영화연구부 캠코더·슬레이트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — Film club tripod-mounted dark video camera paired with a black-and-white clapperboard slate and studio work lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "영화연구부 캠코더·슬레이트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-newspaper-club-pr",
+      "name": "신문부 원고 편집 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "신문부 원고 편집 책상 (부활동 6대 부실·수영장·운동장·문화제 · j09_b09) — School newspaper club layout desk spread with printed school-gazette stacks, film SLR camera, layout grid and shears. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "신문부 원고 편집 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-baseball-glove-bat",
+      "name": "야구 글러브·배트·야구공",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "야구 글러브·배트·야구공 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Brown leather baseball catcher mitt, wooden/alloy bat and white red-stitched baseball.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "야구 글러브·배트·야구공"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-soccer-volley-ball",
+      "name": "축구공·배구공·농구공 트리오",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "축구공·배구공·농구공 트리오 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Cluster of classic black-white soccer ball, blue-yellow volleyball and orange basketball.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "축구공·배구공·농구공 트리오"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-tennis-racket-can",
+      "name": "테니스 라켓과 노란 공 캔",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "테니스 라켓과 노란 공 캔 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Two crossed club tennis rackets beside a clear tube of bright yellow-green tennis balls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "테니스 라켓과 노란 공 캔"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-paint-palette-brs",
+      "name": "물감 팔레트·붓통·스케치북",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "물감 팔레트·붓통·스케치북 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Colorful wooden artist palette dabbed with primary paints, jam-jar of brushes and spiral sketchbook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "물감 팔레트·붓통·스케치북"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-guitar-pick-sheet",
+      "name": "기타 이펙터·악보·카세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "기타 이펙터·악보·카세트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Yellow guitar overdrive pedal, coiled patch cable, folded band score and retro demo cassette tape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "기타 이펙터·악보·카세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-swim-goggles-cap",
+      "name": "수경·수영모·접힌 비치타월",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "수경·수영모·접힌 비치타월 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Poolside gear: blue-tinted swim goggles, white mesh swim cap and striped folded pool towel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "수경·수영모·접힌 비치타월"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-megaphone-baton",
+      "name": "빨간 메가폰·릴레이 바통·머리띠",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨간 메가폰·릴레이 바통·머리띠 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Sports Day cheering red cone megaphone, metallic relay baton and tied white-red hachimaki headband.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "빨간 메가폰·릴레이 바통·머리띠"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-fest-flyers-tck",
+      "name": "문화제 전단지·식권·종이별",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "문화제 전단지·식권·종이별 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Colorful Bunkasai class event flyers, perforated food ticket stubs and handmade paper garlands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "문화제 전단지·식권·종이별"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-flask-goggles-lab",
+      "name": "색 용액 비커·보안경·노트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "색 용액 비커·보안경·노트 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Glass beaker of glowing cyan solution, red flask, protective safety goggles and lab notebook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "색 용액 비커·보안경·노트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j09-sports-drink-twl",
+      "name": "스포츠음료·얼음주머니·수건",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "스포츠음료·얼음주머니·수건 (부활동 6대 부실·수영장·운동장·문화제 · j09_b10) — Blue-white Japanese sports drink squeeze bottle, blue pleated ice-pack and folded team sweat towel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j09_school_clubs_pool_fest",
+        "일본",
+        "부활동",
+        "수영장",
+        "운동장",
+        "문화제",
+        "스포츠음료·얼음주머니·수건"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

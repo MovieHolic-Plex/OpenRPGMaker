@@ -24,6 +24,7 @@ import { ANTIGRAVITY_PROVIDER_ID, CODEX_PROVIDER_ID } from "@/ai/oauth/credentia
 import { getKnownOpenAiCompatEndpoint } from "@/ai/openAiCompat";
 import { companionTokenHeaders } from "@/ai/companionToken";
 import { describeCompanionFailure, fetchCompanion } from "@/ai/companionConnection";
+import { expandOpenAiToolCalls } from "./parallelToolCallUnpack";
 
 // OpenAI 메시지 규약(우리가 쓰는 필드만).
 export interface ToolCall { id: string; type: "function"; function: { name: string; arguments: string } }
@@ -840,13 +841,14 @@ function uniqueToolCallId(raw: string, position: number, name: string, used: Set
 function assembleToolCalls(accum: Map<number, ToolCallAccum>): ToolCall[] | undefined {
   if (accum.size === 0) return undefined;
   const used = new Set<string>();
-  return [...accum.entries()]
+  const raw = [...accum.entries()]
     .sort((a, b) => a[0] - b[0])
     .map(([, tc], position) => ({
       id: uniqueToolCallId(tc.id, position, tc.name, used),
       type: "function" as const,
       function: { name: tc.name, arguments: tc.arguments },
     }));
+  return expandOpenAiToolCalls(raw);
 }
 
 /**
@@ -983,7 +985,7 @@ function parseNonStream(json: Record<string, unknown>, requestedModel?: string):
   const msg = (choice?.message ?? {}) as Record<string, unknown>;
   const rawToolCalls = msg.tool_calls as Array<Record<string, unknown>> | undefined;
   const usedIds = new Set<string>();
-  const tool_calls: ToolCall[] | undefined = rawToolCalls?.map((tc, position) => {
+  const rawParsed: ToolCall[] | undefined = rawToolCalls?.map((tc, position) => {
     const name = String((tc.function as Record<string, unknown> | undefined)?.name ?? "");
     return {
       // 숫자 id 를 주는 게이트웨이도 있다 — 문자열로 정규화만 하고 값은 버리지 않는다.
@@ -995,6 +997,7 @@ function parseNonStream(json: Record<string, unknown>, requestedModel?: string):
       },
     };
   });
+  const tool_calls: ToolCall[] | undefined = rawParsed ? expandOpenAiToolCalls(rawParsed) : undefined;
   const message: ChatMessage = {
     role: "assistant",
     content: typeof msg.content === "string" ? msg.content : null,

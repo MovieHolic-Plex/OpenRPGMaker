@@ -1,0 +1,2338 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "wasteland_ruins",
+  "category": "wl06_mutant_overgrowth_forest",
+  "animatedKits": 40,
+  "changingCells": 334,
+  "tailTilesNeeded": 1002,
+  "countsByArchetype": {
+    "breeze": 33,
+    "glow": 14,
+    "water": 4,
+    "micro_life": 1
+  },
+  "entries": {
+    "wl-w06-tree-car-banyan": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-car-banyan/f1.png",
+        "animations/wl-w06-tree-car-banyan/f2.png",
+        "animations/wl-w06-tree-car-banyan/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "3,2": 2.7
+      }
+    },
+    "wl-w06-tree-rad-deadwood": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-rad-deadwood/f1.png",
+        "animations/wl-w06-tree-rad-deadwood/f2.png",
+        "animations/wl-w06-tree-rad-deadwood/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8,
+        "1,0": 2.8,
+        "2,0": 2.8,
+        "0,1": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "0,2": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8,
+        "1,3": 2.8
+      }
+    },
+    "wl-w06-tree-mutant-willow": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-mutant-willow/f1.png",
+        "animations/wl-w06-tree-mutant-willow/f2.png",
+        "animations/wl-w06-tree-mutant-willow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "0,2": 3.2,
+        "1,2": 3.2,
+        "2,2": 3.2,
+        "3,2": 3.2,
+        "0,3": 3.9,
+        "1,3": 3.2,
+        "3,3": 3.2
+      }
+    },
+    "wl-w06-tree-rebar-oak": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-rebar-oak/f1.png",
+        "animations/wl-w06-tree-rebar-oak/f2.png",
+        "animations/wl-w06-tree-rebar-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1,
+        "0,2": 2.1
+      }
+    },
+    "wl-w06-tree-scorched-pine": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-scorched-pine/f1.png",
+        "animations/wl-w06-tree-scorched-pine/f2.png",
+        "animations/wl-w06-tree-scorched-pine/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "wl-w06-tree-spore-acacia": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-spore-acacia/f1.png",
+        "animations/wl-w06-tree-spore-acacia/f2.png",
+        "animations/wl-w06-tree-spore-acacia/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.2,
+        "2,1": 3.2,
+        "3,1": 3.9,
+        "1,2": 3.2,
+        "2,2": 3.2
+      }
+    },
+    "wl-w06-tree-barrel-fig": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-barrel-fig/f1.png",
+        "animations/wl-w06-tree-barrel-fig/f2.png",
+        "animations/wl-w06-tree-barrel-fig/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "wl-w06-tree-ash-birch": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-ash-birch/f1.png",
+        "animations/wl-w06-tree-ash-birch/f2.png",
+        "animations/wl-w06-tree-ash-birch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7
+      }
+    },
+    "wl-w06-tree-twisted-joshua": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-twisted-joshua/f1.png",
+        "animations/wl-w06-tree-twisted-joshua/f2.png",
+        "animations/wl-w06-tree-twisted-joshua/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "wl-w06-tree-scrub-olive": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-scrub-olive/f1.png",
+        "animations/wl-w06-tree-scrub-olive/f2.png",
+        "animations/wl-w06-tree-scrub-olive/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4
+      }
+    },
+    "wl-w06-tree-sapling-tire": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-sapling-tire/f1.png",
+        "animations/wl-w06-tree-sapling-tire/f2.png",
+        "animations/wl-w06-tree-sapling-tire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1
+      }
+    },
+    "wl-w06-grove-banyan-thicket": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-grove-banyan-thicket/f1.png",
+        "animations/wl-w06-grove-banyan-thicket/f2.png",
+        "animations/wl-w06-grove-banyan-thicket/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "4,0": 3.9,
+        "5,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "4,1": 3.9,
+        "5,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9,
+        "4,2": 3.9,
+        "5,2": 3.9
+      }
+    },
+    "wl-w06-arch-overpass-roots": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-arch-overpass-roots/f1.png",
+        "animations/wl-w06-arch-overpass-roots/f2.png",
+        "animations/wl-w06-arch-overpass-roots/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "4,0": 3.9,
+        "5,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "4,1": 3.9,
+        "5,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "4,2": 3.9,
+        "5,2": 3.9
+      }
+    },
+    "wl-w06-grove-van-jungle": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-grove-van-jungle/f1.png",
+        "animations/wl-w06-grove-van-jungle/f2.png",
+        "animations/wl-w06-grove-van-jungle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "4,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "4,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9,
+        "4,2": 3.9
+      }
+    },
+    "wl-w06-elder-crater-tree": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-elder-crater-tree/f1.png",
+        "animations/wl-w06-elder-crater-tree/f2.png",
+        "animations/wl-w06-elder-crater-tree/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "4,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "4,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5,
+        "4,2": 3.5
+      }
+    },
+    "wl-w06-grove-thorn-windbreak": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-grove-thorn-windbreak/f1.png",
+        "animations/wl-w06-grove-thorn-windbreak/f2.png",
+        "animations/wl-w06-grove-thorn-windbreak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "4,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "4,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5,
+        "4,2": 3.5
+      }
+    },
+    "wl-w06-grove-oasis-copse": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-grove-oasis-copse/f1.png",
+        "animations/wl-w06-grove-oasis-copse/f2.png",
+        "animations/wl-w06-grove-oasis-copse/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7,
+        "3,2": 2.7,
+        "1,3": 6.5,
+        "2,3": 6.5
+      }
+    },
+    "wl-w06-stump-mutant-sprout": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 3.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-stump-mutant-sprout/f1.png",
+        "animations/wl-w06-stump-mutant-sprout/f2.png",
+        "animations/wl-w06-stump-mutant-sprout/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.2,
+        "1,0": 3.2,
+        "0,1": 3.2
+      }
+    },
+    "wl-w06-bramble-razor-wire": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-bramble-razor-wire/f1.png",
+        "animations/wl-w06-bramble-razor-wire/f2.png",
+        "animations/wl-w06-bramble-razor-wire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5
+      }
+    },
+    "wl-w06-fern-mutant-giant": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-fern-mutant-giant/f1.png",
+        "animations/wl-w06-fern-mutant-giant/f2.png",
+        "animations/wl-w06-fern-mutant-giant/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 2.8,
+        "1,1": 2.8
+      }
+    },
+    "wl-w06-bush-rad-berry": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-bush-rad-berry/f1.png",
+        "animations/wl-w06-bush-rad-berry/f2.png",
+        "animations/wl-w06-bush-rad-berry/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "wl-w06-reeds-sludge-clump": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-reeds-sludge-clump/f1.png",
+        "animations/wl-w06-reeds-sludge-clump/f2.png",
+        "animations/wl-w06-reeds-sludge-clump/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 6.5,
+        "1,1": 3.9
+      }
+    },
+    "wl-w06-bush-tumble-thorn": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-bush-tumble-thorn/f1.png",
+        "animations/wl-w06-bush-tumble-thorn/f2.png",
+        "animations/wl-w06-bush-tumble-thorn/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1
+      }
+    },
+    "wl-w06-sprout-rad-weed": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-sprout-rad-weed/f1.png",
+        "animations/wl-w06-sprout-rad-weed/f2.png",
+        "animations/wl-w06-sprout-rad-weed/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8
+      }
+    },
+    "wl-w06-fungi-rad-ring": {
+      "modes": [
+        "glow"
+      ],
+      "fps": 2.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-fungi-rad-ring/f1.png",
+        "animations/wl-w06-fungi-rad-ring/f2.png",
+        "animations/wl-w06-fungi-rad-ring/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.8,
+        "1,0": 2.8,
+        "2,0": 2.8,
+        "0,1": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "0,2": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8
+      }
+    },
+    "wl-w06-water-rad-spring": {
+      "modes": [
+        "water",
+        "glow"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-water-rad-spring/f1.png",
+        "animations/wl-w06-water-rad-spring/f2.png",
+        "animations/wl-w06-water-rad-spring/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5,
+        "1,2": 6.5
+      }
+    },
+    "wl-w06-water-scrap-stones": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-water-scrap-stones/f1.png",
+        "animations/wl-w06-water-scrap-stones/f2.png",
+        "animations/wl-w06-water-scrap-stones/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    },
+    "wl-w06-fauna-mutant-hive": {
+      "modes": [
+        "glow",
+        "micro_life"
+      ],
+      "fps": 4.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-fauna-mutant-hive/f1.png",
+        "animations/wl-w06-fauna-mutant-hive/f2.png",
+        "animations/wl-w06-fauna-mutant-hive/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.8,
+        "2,0": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8
+      }
+    },
+    "wl-w06-tree-car-banyan-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-car-banyan-v2/f1.png",
+        "animations/wl-w06-tree-car-banyan-v2/f2.png",
+        "animations/wl-w06-tree-car-banyan-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1
+      }
+    },
+    "wl-w06-tree-car-banyan-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-car-banyan-v3/f1.png",
+        "animations/wl-w06-tree-car-banyan-v3/f2.png",
+        "animations/wl-w06-tree-car-banyan-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7
+      }
+    },
+    "wl-w06-tree-mutant-willow-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-mutant-willow-v2/f1.png",
+        "animations/wl-w06-tree-mutant-willow-v2/f2.png",
+        "animations/wl-w06-tree-mutant-willow-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "0,2": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8,
+        "3,2": 2.8,
+        "0,3": 2.4,
+        "1,3": 2.8,
+        "2,3": 2.8,
+        "3,3": 2.8
+      }
+    },
+    "wl-w06-tree-mutant-willow-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-mutant-willow-v3/f1.png",
+        "animations/wl-w06-tree-mutant-willow-v3/f2.png",
+        "animations/wl-w06-tree-mutant-willow-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "0,2": 2.8,
+        "1,2": 2.8,
+        "2,2": 2.8,
+        "3,2": 2.8,
+        "0,3": 2.4,
+        "1,3": 2.8,
+        "3,3": 2.8
+      }
+    },
+    "wl-w06-tree-rebar-oak-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-rebar-oak-v2/f1.png",
+        "animations/wl-w06-tree-rebar-oak-v2/f2.png",
+        "animations/wl-w06-tree-rebar-oak-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "2,2": 2.4
+      }
+    },
+    "wl-w06-tree-rebar-oak-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-rebar-oak-v3/f1.png",
+        "animations/wl-w06-tree-rebar-oak-v3/f2.png",
+        "animations/wl-w06-tree-rebar-oak-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "0,2": 3.1,
+        "2,2": 3.1
+      }
+    },
+    "wl-w06-tree-scorched-pine-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-scorched-pine-v2/f1.png",
+        "animations/wl-w06-tree-scorched-pine-v2/f2.png",
+        "animations/wl-w06-tree-scorched-pine-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1
+      }
+    },
+    "wl-w06-tree-scorched-pine-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-scorched-pine-v3/f1.png",
+        "animations/wl-w06-tree-scorched-pine-v3/f2.png",
+        "animations/wl-w06-tree-scorched-pine-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7
+      }
+    },
+    "wl-w06-tree-spore-acacia-v2": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-spore-acacia-v2/f1.png",
+        "animations/wl-w06-tree-spore-acacia-v2/f2.png",
+        "animations/wl-w06-tree-spore-acacia-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 2.8,
+        "1,1": 2.8,
+        "2,1": 2.8,
+        "3,1": 3.5,
+        "1,2": 2.8,
+        "2,2": 2.8
+      }
+    },
+    "wl-w06-tree-spore-acacia-v3": {
+      "modes": [
+        "glow",
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-spore-acacia-v3/f1.png",
+        "animations/wl-w06-tree-spore-acacia-v3/f2.png",
+        "animations/wl-w06-tree-spore-acacia-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "1,2": 2.4,
+        "2,2": 2.4
+      }
+    },
+    "wl-w06-tree-barrel-fig-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-barrel-fig-v2/f1.png",
+        "animations/wl-w06-tree-barrel-fig-v2/f2.png",
+        "animations/wl-w06-tree-barrel-fig-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    },
+    "wl-w06-tree-barrel-fig-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/wl-w06-tree-barrel-fig-v3/f1.png",
+        "animations/wl-w06-tree-barrel-fig-v3/f2.png",
+        "animations/wl-w06-tree-barrel-fig-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    }
+  }
+}

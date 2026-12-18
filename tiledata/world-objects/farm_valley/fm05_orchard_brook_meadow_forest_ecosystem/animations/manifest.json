@@ -1,0 +1,2415 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "farm_valley",
+  "category": "fm05_orchard_brook_meadow_forest_ecosystem",
+  "animatedKits": 41,
+  "changingCells": 347,
+  "tailTilesNeeded": 1041,
+  "countsByArchetype": {
+    "water": 8,
+    "breeze": 33,
+    "micro_life": 3,
+    "fire": 3,
+    "glow": 1
+  },
+  "entries": {
+    "fm-w05-elder-brook-oak": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-elder-brook-oak/f1.png",
+        "animations/fm-w05-elder-brook-oak/f2.png",
+        "animations/fm-w05-elder-brook-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "4,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "4,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1,
+        "3,2": 3.1,
+        "4,2": 3.1,
+        "0,3": 5.5,
+        "1,3": 5.5,
+        "2,3": 5.5,
+        "3,3": 5.5,
+        "0,4": 5.5,
+        "1,4": 5.5,
+        "2,4": 5.5,
+        "3,4": 5.5,
+        "4,4": 5.5
+      }
+    },
+    "fm-w05-elder-honey-apple": {
+      "modes": [
+        "micro_life",
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-elder-honey-apple/f1.png",
+        "animations/fm-w05-elder-honey-apple/f2.png",
+        "animations/fm-w05-elder-honey-apple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "3,0": 2.7,
+        "4,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "3,1": 2.7,
+        "4,1": 2.7,
+        "1,2": 4.2,
+        "2,2": 4.2,
+        "3,2": 4.2,
+        "4,2": 4.2
+      }
+    },
+    "fm-w05-grove-orchard-trio": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-grove-orchard-trio/f1.png",
+        "animations/fm-w05-grove-orchard-trio/f2.png",
+        "animations/fm-w05-grove-orchard-trio/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "4,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "4,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1,
+        "3,2": 3.1,
+        "4,2": 3.1
+      }
+    },
+    "fm-w05-arch-blossom-trellis": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-arch-blossom-trellis/f1.png",
+        "animations/fm-w05-arch-blossom-trellis/f2.png",
+        "animations/fm-w05-arch-blossom-trellis/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "4,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "3,1": 3.1,
+        "4,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "4,2": 3.1
+      }
+    },
+    "fm-w05-tree-red-apple": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-red-apple/f1.png",
+        "animations/fm-w05-tree-red-apple/f2.png",
+        "animations/fm-w05-tree-red-apple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "fm-w05-tree-peach-bloom": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-peach-bloom/f1.png",
+        "animations/fm-w05-tree-peach-bloom/f2.png",
+        "animations/fm-w05-tree-peach-bloom/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4
+      }
+    },
+    "fm-w05-tree-golden-orange": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-golden-orange/f1.png",
+        "animations/fm-w05-tree-golden-orange/f2.png",
+        "animations/fm-w05-tree-golden-orange/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "2,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7,
+        "2,1": 2.7,
+        "0,2": 2.7,
+        "1,2": 2.7,
+        "2,2": 2.7
+      }
+    },
+    "fm-w05-tree-honey-pear": {
+      "modes": [
+        "micro_life",
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-honey-pear/f1.png",
+        "animations/fm-w05-tree-honey-pear/f2.png",
+        "animations/fm-w05-tree-honey-pear/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "0,2": 4.8,
+        "1,2": 4.8,
+        "2,2": 4.8
+      }
+    },
+    "fm-w05-tree-meadow-oak": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-meadow-oak/f1.png",
+        "animations/fm-w05-tree-meadow-oak/f2.png",
+        "animations/fm-w05-tree-meadow-oak/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "fm-w05-tree-brook-willow": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-brook-willow/f1.png",
+        "animations/fm-w05-tree-brook-willow/f2.png",
+        "animations/fm-w05-tree-brook-willow/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5,
+        "0,2": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5,
+        "3,2": 5.5,
+        "2,3": 5.5
+      }
+    },
+    "fm-w05-tree-harvest-maple": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-harvest-maple/f1.png",
+        "animations/fm-w05-tree-harvest-maple/f2.png",
+        "animations/fm-w05-tree-harvest-maple/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "0,2": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4
+      }
+    },
+    "fm-w05-tree-butter-ginkgo": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-butter-ginkgo/f1.png",
+        "animations/fm-w05-tree-butter-ginkgo/f2.png",
+        "animations/fm-w05-tree-butter-ginkgo/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1,
+        "0,2": 3.1,
+        "1,2": 3.1,
+        "2,2": 3.1
+      }
+    },
+    "fm-w05-tree-white-birch": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-white-birch/f1.png",
+        "animations/fm-w05-tree-white-birch/f2.png",
+        "animations/fm-w05-tree-white-birch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "1,2": 2.4
+      }
+    },
+    "fm-w05-tree-orchard-sapling": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-orchard-sapling/f1.png",
+        "animations/fm-w05-tree-orchard-sapling/f2.png",
+        "animations/fm-w05-tree-orchard-sapling/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "fm-w05-bush-raspberry-ripe": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-raspberry-ripe/f1.png",
+        "animations/fm-w05-bush-raspberry-ripe/f2.png",
+        "animations/fm-w05-bush-raspberry-ripe/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "fm-w05-bush-blueberry-clump": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-blueberry-clump/f1.png",
+        "animations/fm-w05-bush-blueberry-clump/f2.png",
+        "animations/fm-w05-bush-blueberry-clump/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "fm-w05-bush-sunflower-patch": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-sunflower-patch/f1.png",
+        "animations/fm-w05-bush-sunflower-patch/f2.png",
+        "animations/fm-w05-bush-sunflower-patch/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1
+      }
+    },
+    "fm-w05-bush-hydrangea-farm": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-hydrangea-farm/f1.png",
+        "animations/fm-w05-bush-hydrangea-farm/f2.png",
+        "animations/fm-w05-bush-hydrangea-farm/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "fm-w05-bush-forsythia-hedge": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-forsythia-hedge/f1.png",
+        "animations/fm-w05-bush-forsythia-hedge/f2.png",
+        "animations/fm-w05-bush-forsythia-hedge/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "fm-w05-fern-pasture-bracken": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-fern-pasture-bracken/f1.png",
+        "animations/fm-w05-fern-pasture-bracken/f2.png",
+        "animations/fm-w05-fern-pasture-bracken/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "fm-w05-bush-wild-rose": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-wild-rose/f1.png",
+        "animations/fm-w05-bush-wild-rose/f2.png",
+        "animations/fm-w05-bush-wild-rose/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1,
+        "2,1": 2.1
+      }
+    },
+    "fm-w05-rock-brook-ledge": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-rock-brook-ledge/f1.png",
+        "animations/fm-w05-rock-brook-ledge/f2.png",
+        "animations/fm-w05-rock-brook-ledge/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 6.5
+      }
+    },
+    "fm-w05-water-stepping-brook": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-water-stepping-brook/f1.png",
+        "animations/fm-w05-water-stepping-brook/f2.png",
+        "animations/fm-w05-water-stepping-brook/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0,
+        "1,0": 6.0,
+        "2,0": 6.0,
+        "3,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0,
+        "2,1": 6.0,
+        "3,1": 6.0,
+        "0,2": 6.0,
+        "1,2": 6.0,
+        "2,2": 6.0,
+        "3,2": 6.0
+      }
+    },
+    "fm-w05-water-spring-trough": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-water-spring-trough/f1.png",
+        "animations/fm-w05-water-spring-trough/f2.png",
+        "animations/fm-w05-water-spring-trough/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5
+      }
+    },
+    "fm-w05-craft-log-apiary": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 4.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-craft-log-apiary/f1.png",
+        "animations/fm-w05-craft-log-apiary/f2.png",
+        "animations/fm-w05-craft-log-apiary/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 4.8,
+        "1,0": 4.8,
+        "0,1": 4.8
+      }
+    },
+    "fm-w05-craft-kettle-campfire": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-craft-kettle-campfire/f1.png",
+        "animations/fm-w05-craft-kettle-campfire/f2.png",
+        "animations/fm-w05-craft-kettle-campfire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "1,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "fm-w05-fauna-firefly-cattails": {
+      "modes": [
+        "fire",
+        "glow"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-fauna-firefly-cattails/f1.png",
+        "animations/fm-w05-fauna-firefly-cattails/f2.png",
+        "animations/fm-w05-fauna-firefly-cattails/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "1,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 3.2
+      }
+    },
+    "fm-w05-ruin-waystone-lantern": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-ruin-waystone-lantern/f1.png",
+        "animations/fm-w05-ruin-waystone-lantern/f2.png",
+        "animations/fm-w05-ruin-waystone-lantern/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,1": 6.8,
+        "1,2": 6.8
+      }
+    },
+    "fm-w05-water-brook-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-water-brook-puddle/f1.png",
+        "animations/fm-w05-water-brook-puddle/f2.png",
+        "animations/fm-w05-water-brook-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "1,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5
+      }
+    },
+    "fm-w05-tree-red-apple-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-red-apple-v2/f1.png",
+        "animations/fm-w05-tree-red-apple-v2/f2.png",
+        "animations/fm-w05-tree-red-apple-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "fm-w05-tree-red-apple-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-red-apple-v3/f1.png",
+        "animations/fm-w05-tree-red-apple-v3/f2.png",
+        "animations/fm-w05-tree-red-apple-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "fm-w05-tree-peach-bloom-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-peach-bloom-v2/f1.png",
+        "animations/fm-w05-tree-peach-bloom-v2/f2.png",
+        "animations/fm-w05-tree-peach-bloom-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "fm-w05-tree-peach-bloom-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-peach-bloom-v3/f1.png",
+        "animations/fm-w05-tree-peach-bloom-v3/f2.png",
+        "animations/fm-w05-tree-peach-bloom-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "3,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "3,1": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9,
+        "3,2": 3.9
+      }
+    },
+    "fm-w05-tree-golden-orange-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-golden-orange-v2/f1.png",
+        "animations/fm-w05-tree-golden-orange-v2/f2.png",
+        "animations/fm-w05-tree-golden-orange-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5
+      }
+    },
+    "fm-w05-tree-golden-orange-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-golden-orange-v3/f1.png",
+        "animations/fm-w05-tree-golden-orange-v3/f2.png",
+        "animations/fm-w05-tree-golden-orange-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "2,2": 3.9
+      }
+    },
+    "fm-w05-tree-meadow-oak-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-meadow-oak-v2/f1.png",
+        "animations/fm-w05-tree-meadow-oak-v2/f2.png",
+        "animations/fm-w05-tree-meadow-oak-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "3,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4,
+        "3,1": 2.4,
+        "1,2": 2.4,
+        "2,2": 2.4,
+        "3,2": 2.4
+      }
+    },
+    "fm-w05-tree-meadow-oak-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-meadow-oak-v3/f1.png",
+        "animations/fm-w05-tree-meadow-oak-v3/f2.png",
+        "animations/fm-w05-tree-meadow-oak-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "2,0": 3.5,
+        "3,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5,
+        "2,1": 3.5,
+        "3,1": 3.5,
+        "0,2": 3.5,
+        "1,2": 3.5,
+        "2,2": 3.5,
+        "3,2": 3.5
+      }
+    },
+    "fm-w05-tree-brook-willow-v2": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-brook-willow-v2/f1.png",
+        "animations/fm-w05-tree-brook-willow-v2/f2.png",
+        "animations/fm-w05-tree-brook-willow-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "3,0": 3.1,
+        "0,1": 5.5,
+        "1,1": 5.5,
+        "2,1": 5.5,
+        "3,1": 5.5,
+        "0,2": 5.5,
+        "1,2": 5.5,
+        "2,2": 5.5,
+        "3,2": 5.5,
+        "1,3": 5.5
+      }
+    },
+    "fm-w05-tree-brook-willow-v3": {
+      "modes": [
+        "water",
+        "breeze"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-tree-brook-willow-v3/f1.png",
+        "animations/fm-w05-tree-brook-willow-v3/f2.png",
+        "animations/fm-w05-tree-brook-willow-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "2,0": 2.1,
+        "3,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 5.5,
+        "2,1": 2.1,
+        "3,1": 5.5,
+        "0,2": 5.5,
+        "1,2": 5.5,
+        "2,2": 2.1,
+        "3,2": 5.5,
+        "1,3": 5.5,
+        "2,3": 5.5
+      }
+    },
+    "fm-w05-bush-sunflower-patch-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-sunflower-patch-v2/f1.png",
+        "animations/fm-w05-bush-sunflower-patch-v2/f2.png",
+        "animations/fm-w05-bush-sunflower-patch-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7,
+        "0,1": 2.7,
+        "1,1": 2.7
+      }
+    },
+    "fm-w05-bush-sunflower-patch-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-w05-bush-sunflower-patch-v3/f1.png",
+        "animations/fm-w05-bush-sunflower-patch-v3/f2.png",
+        "animations/fm-w05-bush-sunflower-patch-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    }
+  }
+}

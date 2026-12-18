@@ -1,0 +1,140 @@
+{
+  "style": "weathered_timber",
+  "title": "풍화 판자 · 항구 오두막",
+  "partsCount": 20,
+  "unique2LayerTilesFor4Houses": 95,
+  "estimatedCombinatorialSets": 1422,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "maxInteriorDark0Ratio": 0.0447,
+  "houses": [
+    {
+      "id": "house_01_fisher_cottage",
+      "name": "어부의 이끼지붕 오두막 (6w 1층)",
+      "archetype": "fisher_cottage",
+      "file": "house_01_fisher_cottage.png",
+      "widthTiles": 6,
+      "heightTiles": 6,
+      "buildingPixelSize": [
+        96,
+        96
+      ],
+      "scenePixelSize": [
+        128,
+        134
+      ],
+      "lowerOnlyCells": 10,
+      "upperOnlyCells": 14,
+      "dualLayerCells": 8,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_02_sailor_lodge",
+      "name": "선원들의 포치 하숙집 (10w 2층)",
+      "archetype": "sailor_lodge",
+      "file": "house_02_sailor_lodge.png",
+      "widthTiles": 10,
+      "heightTiles": 9,
+      "buildingPixelSize": [
+        160,
+        144
+      ],
+      "scenePixelSize": [
+        192,
+        182
+      ],
+      "lowerOnlyCells": 30,
+      "upperOnlyCells": 26,
+      "dualLayerCells": 28,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_03_dock_workshop",
+      "name": "부두 선박 공방·다락 크레인동 (12w 복합)",
+      "archetype": "dock_workshop",
+      "file": "house_03_dock_workshop.png",
+      "widthTiles": 12,
+      "heightTiles": 9,
+      "buildingPixelSize": [
+        192,
+        144
+      ],
+      "scenePixelSize": [
+        224,
+        182
+      ],
+      "lowerOnlyCells": 37,
+      "upperOnlyCells": 29,
+      "dualLayerCells": 24,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_04_derelict_shack",
+      "name": "풍화된 해안 폐가 판자집 (8w 1층)",
+      "archetype": "derelict_shack",
+      "file": "house_04_derelict_shack.png",
+      "widthTiles": 8,
+      "heightTiles": 6,
+      "buildingPixelSize": [
+        128,
+        96
+      ],
+      "scenePixelSize": [
+        160,
+        134
+      ],
+      "lowerOnlyCells": 14,
+      "upperOnlyCells": 16,
+      "dualLayerCells": 12,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 4,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_weathered_f0",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

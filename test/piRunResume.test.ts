@@ -108,4 +108,53 @@ describe("Pi 실행 이어 하기 기록(runResume)", () => {
     const unrelated = v2Run(first.env.ctx.project, { key: "run-c", from: "someone-else" });
     expect(unrelated.hooks.skipAppliedCall!(unrelated.env, "paint_rect", { x: 1 })).toBeUndefined();
   }, SLOW);
+
+  it("쓰기가 0건인 턴이나 readOnly 턴은 resume 키가 있어도 project.assistantTodo 를 더럽히지 않는다", async () => {
+    const base = createBlankProject();
+    // 앞 실행이 남긴 assistantTodo 가 이미 있는 상태에서도 무-쓰기/읽기 전용 턴은 그대로 보존해야 한다.
+    const withPrior = {
+      ...base,
+      assistantTodo: {
+        version: 1 as const,
+        task: "앞 작업",
+        at: 1,
+        items: [],
+        memory: { resume: { key: "prev-run", task: "앞 작업", applied: [{ k: "x", tool: "paint_rect", at: 1 }] } },
+      },
+    } as Project;
+
+    const noWrite = v2Run(withPrior, { key: "run-empty" }, "조난자 이벤트를 넣어 줘");
+    noWrite.hooks.tools(noWrite.env);
+    noWrite.hooks.afterMain && await noWrite.hooks.afterMain(noWrite.env, 1);
+    expect(noWrite.env.ctx.project.assistantTodo).toEqual(withPrior.assistantTodo);
+
+    // 앞 실행의 applied 를 이어 받은(from: "prev-run") 무-쓰기 턴도 새 체크포인트가 없으면 assistantTodo 를 건드리지 않아야 한다.
+    const resumedNoWrite = v2Run(withPrior, { key: "run-resumed-empty", from: "prev-run" }, "이어서 확인해 줘");
+    resumedNoWrite.hooks.tools(resumedNoWrite.env);
+    resumedNoWrite.hooks.afterMain && await resumedNoWrite.hooks.afterMain(resumedNoWrite.env, 1);
+    expect(resumedNoWrite.env.ctx.project.assistantTodo).toEqual(withPrior.assistantTodo);
+
+    const readOnlyRequest = {
+      task: "맵 상태를 점검해 줘",
+      provider: "local-cli:claude",
+      mapIds: [base.startMapId],
+      project: withPrior,
+      currentMapId: base.startMapId,
+      readOnly: true,
+      resume: { key: "run-readonly" },
+    } as never;
+    const roTurn = createV2Turn(readOnlyRequest, {}, { captureVqaShots: async () => ({ shots: [], failed: [] }) });
+    const roEnv = {
+      ctx: { project: withPrior, currentMapId: base.startMapId, assistantRun: true },
+      request: readOnlyRequest,
+      emit: () => {},
+      record: () => {},
+      checkpoint: async () => {},
+      sideChat: async () => "{}",
+    } as unknown as PiAssistantV2Env;
+    roTurn.hooks.tools(roEnv);
+    await roTurn.hooks.afterMain!(roEnv, 1);
+    roTurn.finishTurn({ type: "done", project: roEnv.ctx.project, changedKeys: [], stats: { ms: 1, turns: 1, toolCalls: 0, toolErrors: 0 } } as never);
+    expect(roEnv.ctx.project.assistantTodo).toEqual(withPrior.assistantTodo);
+  }, SLOW);
 });

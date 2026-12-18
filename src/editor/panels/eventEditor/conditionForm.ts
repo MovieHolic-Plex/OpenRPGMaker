@@ -295,6 +295,7 @@ function labeledVariable(
     });
   };
   op.addEventListener("change", apply);
+  value.addEventListener("input", apply);
   value.addEventListener("change", apply);
   value.addEventListener("blur", apply);
   box.append(field("대상 변수", variable), error, field("비교", op), field("비교 값", value));
@@ -385,6 +386,7 @@ function labeledGold(
     });
   };
   op.addEventListener("change", apply);
+  amount.addEventListener("input", apply);
   amount.addEventListener("change", apply);
   box.append(field("비교", op), field("금액", amount));
   return box;
@@ -422,7 +424,9 @@ function labeledFriendship(
       value: Math.max(0, Math.min(1000, parseInt(value.value, 10) || 0)),
     });
   };
+  npcKey.addEventListener("input", apply);
   npcKey.addEventListener("change", apply);
+  value.addEventListener("input", apply);
   value.addEventListener("change", apply);
   box.append(field("누구", npcKey), field("최소 호감도", value));
   const hint = friendshipAlwaysFalseHint(cond.npcKey, currentHostHasCharacterId());
@@ -788,6 +792,7 @@ export function renderVariableCondition(
     });
   };
   op.addEventListener("change", apply);
+  value.addEventListener("input", apply);
   value.addEventListener("change", apply);
   row.append(variable, op, value);
   return row;
@@ -977,6 +982,7 @@ export function renderGoldCondition(
     });
   };
   op.addEventListener("change", apply);
+  amount.addEventListener("input", apply);
   amount.addEventListener("change", apply);
   row.append(op, amount);
   return row;

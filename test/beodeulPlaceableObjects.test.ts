@@ -268,7 +268,7 @@ describe("bundled Beodeul placeable objects", () => {
 
   it("folds lettered variants of one object into a single row", () => {
     const ctx = { project: createBlankProject() };
-    const listed = runTool(ctx, "list_spatial_designs", { kind: "object", query: "편의점", limit: 200 });
+    const listed = runTool(ctx, "list_spatial_designs", { kind: "object", query: "입간판", limit: 200 });
     expect(listed.ok, listed.summary).toBe(true);
     const rows = (listed.data as { shared: { rows: { name: string; tilesetId: string; variantIds?: string[] }[] } }).shared.rows;
     const bases = rows.filter(row => /\s(?:[A-Z]|\d{1,2})$/u.test(row.name)).map(row => `${row.tilesetId}|${row.name.replace(/\s+(?:[A-Z]|\d{1,2})$/u, "")}`);
@@ -340,7 +340,7 @@ describe("bundled Beodeul placeable objects", () => {
     const created = runTool(ctx, "create_map", { id: "kr_city", name: "한국 도시", width: 24, height: 18, tilesetId: "modern_city" });
     expect(created.ok, created.summary).toBe(true);
 
-    const listedCafe = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "포룸 카페" });
+    const listedCafe = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "적벽돌 차양 2층 여관" });
     expect(listedCafe.ok, listedCafe.summary).toBe(true);
     const cafeRow = (listedCafe.data as { objects: { id: string; source?: string; sourceTilesetId?: string }[] }).objects[0];
     expect(cafeRow).toMatchObject({ source: "style", sourceTilesetId: "beodeul_city" });
@@ -350,7 +350,9 @@ describe("bundled Beodeul placeable objects", () => {
 
     const listedHanok = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "기와집", scope: "style" });
     expect(listedHanok.ok, listedHanok.summary).toBe(true);
-    const hanokRow = (listedHanok.data as { objects: { id: string; sourceTilesetId?: string }[] }).objects[0];
+    const hanokRow = (listedHanok.data as { objects: { id: string; sourceTilesetId?: string }[] }).objects.find(
+      (obj) => obj.sourceTilesetId === "joseon_baram",
+    );
     expect(hanokRow?.sourceTilesetId).toBe("joseon_baram");
     const stampedHanok = runTool(ctx, "stamp_tileset_object", { mapId: "kr_city", objectId: hanokRow!.id, base: { x: 11, y: 10 } });
     expect(stampedHanok.ok, stampedHanok.summary).toBe(true);

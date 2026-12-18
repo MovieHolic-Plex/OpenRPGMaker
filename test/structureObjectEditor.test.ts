@@ -42,6 +42,19 @@ const BREAD_RACK: SectionStructureKitDef = {
   learnedFrom: "db-authored",
 };
 
+const WOODEN_TABLE: SectionStructureKitDef = {
+  id: "kit_wooden_table",
+  kind: "section",
+  name: "원목 테이블",
+  width: 2,
+  height: 2,
+  rows: [
+    { tiles: [-1, -1], upperTiles: [421, 422] },
+    { tiles: [-1, -1], upperTiles: [431, 432] },
+  ],
+  learnedFrom: "db-authored",
+};
+
 let restoreDom: (() => void) | undefined;
 let mapId: MapId;
 let tilesetId: string;
@@ -68,7 +81,13 @@ beforeEach(() => {
   mapId = store.getCurrent().startMapId;
   tilesetId = store.getCurrent().maps[mapId]!.tilesetId;
   store.update((project) => {
-    project.tilesets[tilesetId]!.structureKits = [structuredClone(BREAD_RACK)];
+    const ts = project.tilesets[tilesetId]!;
+    ts.structureKits = [structuredClone(BREAD_RACK), structuredClone(WOODEN_TABLE)];
+    if (ts.tileMeta) {
+      for (const tid of [421, 422, 431, 432]) {
+        ts.tileMeta[tid] = { ...(ts.tileMeta[tid] ?? {}), role: "furniture", label: "원목 테이블" };
+      }
+    }
   });
   editorState.set({
     currentMapId: mapId,
@@ -184,7 +203,6 @@ describe("structurePlacementContextMenu & eventLayerContextMenu integration", ()
       "structure-duplicate",
       "structure-unpack",
       "structure-edit-kit",
-      "structure-ai-variant",
       "structure-event",
       "structure-erase",
       "structure-pick-tile",
@@ -227,13 +245,14 @@ describe("structureObjectEditorDialog", () => {
     expect(passageMarkForTile(tileset, 401)).toBe("star");
     expect(passageMarkForTile(tileset, 411)).toBe("x");
 
-    // 층 · 카운터 탭 → 카운터 켜기
+    // 층 · 카운터 탭 → 비-테이블 기물(빵집 진열 선반)은 너머 대화 토글이 비활성화되고 켜지지 않는다.
     (document.querySelector("[data-testid='structure-object-editor-tab-layer']") as unknown as FakeElement).click();
     (document.querySelector("[data-testid='structure-object-editor-cell-0-1']") as unknown as FakeElement).click();
-    const counterBox = document.querySelector("[data-testid='structure-object-editor-counter']") as unknown as FakeElement;
-    counterBox.checked = true;
-    counterBox.dispatchEvent({ type: "change" });
-    expect(isCounterTile(store.getCurrent().tilesets[tilesetId]!, 411)).toBe(true);
+    const rackCounterBox = document.querySelector("[data-testid='structure-object-editor-counter']") as unknown as FakeElement;
+    expect(rackCounterBox.getAttribute("disabled")).toBe("");
+    rackCounterBox.checked = true;
+    rackCounterBox.dispatchEvent({ type: "change" });
+    expect(isCounterTile(store.getCurrent().tilesets[tilesetId]!, 411)).toBe(false);
 
     // 기능 지점 탭 → 조사 지점 1클릭 토글
     (document.querySelector("[data-testid='structure-object-editor-tab-points']") as unknown as FakeElement).click();
@@ -249,6 +268,24 @@ describe("structureObjectEditorDialog", () => {
     // 닫기
     (document.querySelector("[data-testid='structure-object-editor-close']") as unknown as FakeElement).click();
     expect(document.querySelector("[data-testid='structure-object-editor']")).toBeNull();
+
+    // 테이블·탁자·책상 기물(원목 테이블)에서는 너머 대화 토글이 활성화되고 정상 반영된다.
+    const tablePlacement = stampKit(WOODEN_TABLE, 5, 2);
+    openStructureObjectEditor({
+      tilesetId,
+      kitId: WOODEN_TABLE.id,
+      mapId,
+      placementId: tablePlacement.id,
+      clickedCell: { x: 5, y: 2 },
+    });
+    (document.querySelector("[data-testid='structure-object-editor-tab-layer']") as unknown as FakeElement).click();
+    (document.querySelector("[data-testid='structure-object-editor-cell-0-1']") as unknown as FakeElement).click();
+    const tableCounterBox = document.querySelector("[data-testid='structure-object-editor-counter']") as unknown as FakeElement;
+    expect(tableCounterBox.getAttribute("disabled")).toBeNull();
+    tableCounterBox.checked = true;
+    tableCounterBox.dispatchEvent({ type: "change" });
+    expect(isCounterTile(store.getCurrent().tilesets[tilesetId]!, 431)).toBe(true);
+    (document.querySelector("[data-testid='structure-object-editor-close']") as unknown as FakeElement).click();
   });
 
   it("tracks map layer sync in undo history and restores pending sync button on undo", async () => {

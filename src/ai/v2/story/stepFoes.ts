@@ -108,11 +108,20 @@ export function themeBattleBackdropsIn(project: Project): { readonly notes: stri
  * 싸우는 상대가 맵에 서는 모습 — 그 무리 앞장선 적의 전투 도트 그림 그대로, 도트 그림이 아닌 적만 같은 종류의 걷기 칩.
  * 그런 그림이 없으면 undefined(사람 칩으로 선다) — 주민 칩으로 선 짐승을 막는다.
  */
+const HUMANOID_ENEMY_RE = /(?:bandit|pirate|rogue|thief|assassin|knight|soldier|guard|mage|witch|priest|cultist|ninja|samurai|ronin|merchant|noble|king|queen|captain|thug|punk|gang|hunter|해적|수염|재킷|두목|소매치기|도적|산적|기사|병사|경비|학생|회장|탐정|암살|괴도|선장|반란)/iu;
+
 export function foeGraphic(project: Project, troopId: string): Record<string, unknown> | undefined {
   const troop = project.database.troops.find((t) => t.id === troopId);
   const leadId = troop?.members?.length ? troop.members[0]!.enemyId : troop?.enemyIds?.[0];
-  const sprite = (project.database.enemies.find((e) => e.id === leadId) as { monsterResourceId?: string } | undefined)?.monsterResourceId;
+  const lead = project.database.enemies.find((e) => e.id === leadId);
+  const sprite = (lead as { monsterResourceId?: string } | undefined)?.monsterResourceId;
   if (!sprite) return undefined;
+  // 인간형 적·보스(해적 선장·소매치기 두목·산적 등)는 측면 전투 도트 2배 확대로 필드에 세우지 않는다(3칸 거인 측면 그림이 벽과 소품을 뚫었다 — 2026-12-07 R12 실측).
+  // 걷기 칩 매핑이 있으면 1배 걷기 칩, 없으면 undefined 를 돌려줘 사람 칩으로 자연스럽게 세운다.
+  if (HUMANOID_ENEMY_RE.test(`${sprite} ${lead?.name ?? ""} ${troop?.name ?? ""}`)) {
+    const cell = fieldGraphicForBattler(sprite);
+    return cell ? { sprite: { type: "bundled", id: cell.textureKey }, direction: "down", pattern: charsetFrameIndex({ characterIndex: cell.characterIndex, direction: "down", pattern: 1 }) } : undefined;
+  }
   // 전투 도트 그림이 있으면 그 그림 그대로 선다 — «같은 종류»의 걷기 칩은 다른 그림이다(황토빛 용이 붉은 용 칩으로 서 있었다).
   // 두 배로 세운다 — 길을 막아선 상대는 돌아다니는 적(2칸)보다 크고, 런타임이 그 배수만큼 덜 줄인 칩을 뽑아 전투 화면의 그 그림으로 읽힌다(player/fieldFoeSprite).
   if (isGeneratedMonsterSprite(sprite)) return { sprite: { type: "bundled", id: sprite }, direction: "down", pattern: 0, scale: 2, scaleMode: "manual" };

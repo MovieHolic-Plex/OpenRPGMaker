@@ -25,6 +25,7 @@ import {
 } from "@/project/eventCommands/cinematicStaging";
 import { mapTileSize } from "@/project/tileGeometry";
 import { store } from "@/project/store";
+import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { runtimeEventViewById, runtimeEventViewsForMap } from "@/project/runtimeEventState";
 import { fieldGuidesOn, objectiveTargetViews } from "@/player/objectiveTarget";
 import { objectiveArrowAim, objectiveRoute, type ObjectiveRoute } from "@/player/objectiveRoute";
@@ -670,7 +671,8 @@ function syncLetterboxInset(host: HTMLElement, percent: number): void {
 
 function syncLetterbox(scene: PlaySceneContext): void {
   const screen = scene.session.m2Runtime?.screen;
-  const percent = normalizeLetterboxPercent(screen?.letterbox);
+  // 전투가 열린 동안에는 필드 컷신 레터박스가 전투 창(.battle-stage) 위/아래를 자르지 않게 즉시 걷는다(jrpg1-02·03).
+  const percent = scene.battleAbortController ? 0 : normalizeLetterboxPercent(screen?.letterbox);
   const host = screenOverlayHost(scene);
   if (!host) return;
   syncLetterboxInset(host, percent);
@@ -1044,6 +1046,15 @@ export function syncExamineMarkers(scene: PlaySceneContext, now: number): void {
   const map = scene.map;
   if (!map || !scene.session || !scene.add) return;
   let state = examineMarkerStates.get(scene);
+  // GBA 에메랄드 몬스터 수집 스타일은 NPC·사물 머리 위에 모바일 RPG 식 노란 ▼ 표식을 띄우지 않는다.
+  if (isEmeraldMonsterStyle(store.getCurrent())) {
+    if (state) {
+      for (const m of state.markers.values()) m.destroy();
+      state.markers.clear();
+      state.want.clear();
+    }
+    return;
+  }
   if (!state || state.mapId !== map.id) {
     for (const m of state?.markers.values() ?? []) m.destroy();
     state = { mapId: map.id, markers: new Map(), nextCheck: 0, want: new Map() };

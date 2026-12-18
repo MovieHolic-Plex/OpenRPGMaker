@@ -32,9 +32,9 @@ function shapeOf(width: number, height: number, inner: (x: number, y: number) =>
   const face = (x: number, y: number) => isInner(x, y) && (!isInner(x, y - 1) || (isInner(x, y - 1) && !isInner(x, y - 2)));
   const isFloor = (x: number, y: number) => isInner(x, y) && !face(x, y);
   const openings: HandInteriorPoint[] = [];
-  for (let y = 1; y < height; y++) for (let x = 0; x < width; x++) {
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     if (!isInner(x, y)) continue;
-    if (y === height - 1 || x === 0 || x === width - 1) openings.push({ x, y });
+    if (y === 0 || y === height - 1 || x === 0 || x === width - 1) openings.push({ x, y });
   }
   const isOpening = new Set(openings.map((p) => p.y * width + p.x));
   let minX = width, minY = height, maxX = -1, maxY = -1, innerCells = 0;
@@ -44,9 +44,16 @@ function shapeOf(width: number, height: number, inner: (x: number, y: number) =>
     minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
   }
   const plainBox = innerCells > 0 && innerCells === (maxX - minX + 1) * (maxY - minY + 1);
+  const northInward = (x: number) => {
+    for (let ny = 1; ny <= 3 && ny < height; ny++) {
+      if (isFloor(x, ny) && !isOpening.has(ny * width + x)) return { x, y: ny, direction: "down" as const };
+    }
+    return null;
+  };
   const inwardOf = (p: HandInteriorPoint) => {
     const candidates = [
       p.y === height - 1 ? { x: p.x, y: p.y - 1, direction: "up" as const } : null,
+      p.y === 0 ? northInward(p.x) : null,
       p.x === 0 ? { x: p.x + 1, y: p.y, direction: "right" as const } : null,
       p.x === width - 1 ? { x: p.x - 1, y: p.y, direction: "left" as const } : null,
     ];
@@ -81,9 +88,10 @@ export function nearestOpening(shape: HandInteriorShape, from: HandInteriorPoint
   }
   if (!best) return null;
   // 같은 가장자리에 이어진 틈이 여러 칸이면 그 가운데로 — 4칸 홈의 맨 끝 칸에 문이 서면 나머지가 막다른 바닥으로 읽힌다.
-  const onEdge = (o: HandInteriorPoint) => best!.y === shape.height - 1 ? o.y === best!.y : o.x === best!.x;
+  const isHoriz = best.y === shape.height - 1 || best.y === 0;
+  const onEdge = (o: HandInteriorPoint) => isHoriz ? o.y === best!.y : o.x === best!.x;
   const run = shape.openings.filter(onEdge);
-  const key = (o: HandInteriorPoint) => best!.y === shape.height - 1 ? o.x : o.y;
+  const key = (o: HandInteriorPoint) => isHoriz ? o.x : o.y;
   const at = new Set(run.map(key));
   let lo = key(best), hi = key(best);
   while (at.has(lo - 1)) lo -= 1;

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "hg-f18-veh-armored-apc",
+    "name": "협회 전술 장갑차",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "apc",
+      "armored",
+      "tactical",
+      "association",
+      "turret"
+    ],
+    "description": "상부 회전 포탑 해치와 시안 전술 센서 바, 대구경 오프로드 6륜 타이어 및 경사 반응장갑 차체를 갖춘 헌터 협회 전술 장갑차"
+  },
+  {
+    "id": "hg-f18-veh-mana-ambulance",
+    "name": "이능력 응급 구급밴",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "ambulance",
+      "medical",
+      "trauma",
+      "emerald-cross",
+      "emergency"
+    ],
+    "description": "화이트·틸 하이루프 외상 처치 모듈에 에메랄드 그린 십자 엠블럼과 시안 경광등 바, 생체 파형 모니터 창을 갖춘 이능력 응급 구급밴"
+  },
+  {
+    "id": "hg-f18-veh-guild-supercar",
+    "name": "S급 길드마스터 스포츠카",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "supercar",
+      "coupe",
+      "guildmaster",
+      "obsidian",
+      "gold"
+    ],
+    "description": "낮게 깔린 옵시디언·골드 에어로 차체와 사선 파노라마 글래스 캐노피, 단조 골드 알로이 림 및 리어 윙을 갖춘 S급 길드마스터 스포츠카"
+  },
+  {
+    "id": "hg-f18-veh-raid-equipment-truck",
+    "name": "레이드 장비 수송 트럭",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "truck",
+      "flatbed",
+      "raid",
+      "mana-core",
+      "crane"
+    ],
+    "description": "봉인된 청색 마력 코어 컨테이너 2기와 유압 굴절 크레인 암을 적재한 네이비 슬레이트 장갑 평판 레이드 장비 수송 트럭"
+  },
+  {
+    "id": "hg-f18-veh-recon-moto-pair",
+    "name": "게이트 정찰 바이크 한 쌍",
+    "type": "vehicle",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "motorcycle",
+      "recon",
+      "tactical",
+      "bike-pair"
+    ],
+    "description": "매트 쿠로 스텔스 카울과 시안 마나 트림, 전술 새들백·안테나를 갖추고 나란히 주차된 게이트 정찰 바이크 한 쌍"
+  },
+  {
+    "id": "hg-f18-str-blast-wall-h",
+    "name": "마력 방폭 바리케이드 벽(가로)",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "structure",
+      "barricade",
+      "blast-wall",
+      "perimeter",
+      "mana-shield",
+      "horizontal"
+    ],
+    "description": "경사 강화 콘크리트·강철 리브 동체에 황흑 경고 사선과 상부 시안 마력 방벽 방출기 3기를 장착한 가로형 방폭 바리케이드 벽"
+  },
+  {
+    "id": "hg-f18-str-blast-wall-v",
+    "name": "마력 방폭 바리케이드 벽(세로)",
+    "type": "structure",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "structure",
+      "barricade",
+      "blast-wall",
+      "perimeter",
+      "mana-shield",
+      "vertical"
+    ],
+    "description": "3/4 상부 장갑 캡과 시안 마력 방출기 노드 3기, 남측 사다리꼴 방폭 단면이 드러나는 세로형 마력 방폭 바리케이드 벽"
+  },
+  {
+    "id": "hg-f18-prop-mana-radar-tripod",
+    "name": "마력 파장 측정 삼각대 안테나",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "radar",
+      "tripod",
+      "antenna",
+      "mana-sensor",
+      "perimeter"
+    ],
+    "description": "파라볼릭 수신 디쉬와 시안 파형 모니터 콘솔, 야전 배터리 케이스를 갖춘 장갑 삼각대 마력 파장 측정 안테나"
+  },
+  {
+    "id": "hg-f18-prop-diesel-mana-generator",
+    "name": "야전 마력 발전기 유닛",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "generator",
+      "mana-turbine",
+      "industrial",
+      "cable-reel",
+      "perimeter"
+    ],
+    "description": "롤케이지 보호 프레임 내부에 빛나는 청색 마력 터빈 코어와 수직 배기 연돌, 측면 고압 케이블 릴을 갖춘 야전 마력 발전기 유닛"
+  },
+  {
+    "id": "hg-f18-prop-decon-arch-shower",
+    "name": "차원 마기 제독 샤워 게이트",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "structure",
+      "decontamination",
+      "shower-arch",
+      "gate",
+      "perimeter",
+      "stainless"
+    ],
+    "description": "배수 그레이트 매트 위로 양측 중화제 탱크와 스테인리스 아치 프레임에서 정화 미스트를 분사하는 워크스루 차원 마기 제독 샤워 게이트"
+  }
+]

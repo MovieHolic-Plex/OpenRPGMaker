@@ -1,0 +1,20 @@
+{
+  "count_before": 24550,
+  "count_after": 24550,
+  "added_cells": 0,
+  "owned_cells": 94,
+  "sheet": [
+    768,
+    8192
+  ],
+  "free_slots_under_8192": 26,
+  "autotiles": [
+    "mc-at-dirt-on-grass",
+    "mc-at-pave-on-grass"
+  ],
+  "sources": {
+    "lawn": 10743,
+    "dirt": 22,
+    "pave": 20047
+  }
+}

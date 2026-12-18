@@ -50,7 +50,7 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .db-spatial-group-title,
 .database-modal-backdrop .database-modal-window .database-modal-body .db-life-group-title {
   color: var(--db-studio-text-3);
-  font: 700 10px/1.4 var(--font-ui);
+  font: 700 11px/1.4 var(--font-ui);
   letter-spacing: 0.06em;
   min-width: 0;
   overflow: hidden;
@@ -65,7 +65,7 @@
   border-radius: 999px;
   color: var(--db-studio-text-3);
   flex: 0 0 auto;
-  font: 600 10px/15px var(--font-ui);
+  font: 600 11px/16px var(--font-ui);
   padding: 0 6px;
 }
 
@@ -129,7 +129,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-spatial-footprint-caption {
   color: var(--db-studio-text-2);
-  font: 600 10.5px/1.4 var(--font-mono);
+  font: 600 11px/1.4 var(--font-mono);
   white-space: nowrap;
 }
 
@@ -246,7 +246,7 @@
 .database-modal-backdrop .database-modal-window .database-modal-body .db-spatial-sublabel,
 .database-modal-backdrop .database-modal-window .database-modal-body .db-life-sublabel {
   color: var(--db-studio-text-3);
-  font: 600 10.5px/1.4 var(--font-ui);
+  font: 600 11px/1.4 var(--font-ui);
   letter-spacing: 0.02em;
 }
 
@@ -313,7 +313,7 @@
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-life-rect-caption {
   color: var(--db-studio-text-2);
-  font: 600 10.5px/1.4 var(--font-mono);
+  font: 600 11px/1.4 var(--font-mono);
   white-space: nowrap;
 }
 

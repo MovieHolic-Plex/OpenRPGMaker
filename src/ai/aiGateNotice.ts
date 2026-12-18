@@ -75,7 +75,8 @@ export function turnErrorNotice(input: {
     input.message,
     ...(tools.length > 0 ? [`실행한 도구: ${tools.join(", ")}`] : []),
   ]);
-  const notFound = /찾을 수 없|not[- ]found/iu.test(input.message);
+  const msgLow = input.message.toLowerCase();
+  const notFound = input.message.includes("찾을 수 없") || msgLow.includes("not found") || msgLow.includes("not-found");
   return {
     kind: "turn-error",
     title: "AI 작업이 오류로 끝났습니다",

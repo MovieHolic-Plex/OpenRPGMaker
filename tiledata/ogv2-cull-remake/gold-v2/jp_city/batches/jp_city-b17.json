@@ -1,0 +1,242 @@
+{
+  "batchId": "jp_city-b17",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b17.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b17",
+  "items": [
+    {
+      "id": "jp-in-sh-scale-table",
+      "replacesKitId": "jp-in-sh-scale-table",
+      "replacesSpecId": "sh-scale-table",
+      "name": "저울 작업대",
+      "w": 2,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "채소가게",
+        "저울",
+        "다듬기",
+        "뒷방"
+      ],
+      "desc": "채소가게 뒷방 작업대 2칸. 접시저울과 눈금판이 놓인 나무 상판, 한쪽에 당근·무 다발.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-book-island",
+      "replacesKitId": "jp-in-sh-book-island",
+      "replacesSpecId": "sh-book-island",
+      "name": "양면 서가(서점)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "서점",
+        "섬",
+        "서가",
+        "책"
+      ],
+      "desc": "서점 가운데 섬 서가 2칸. 양면 책 선반에 위에 색 간판 띠. 벽 서가보다 낮다(1.4m).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-bucket-row",
+      "replacesKitId": "jp-in-sh-bucket-row",
+      "name": "꽃 양동이 줄",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "꽃집",
+        "양동이",
+        "꽃",
+        "뒷방"
+      ],
+      "desc": "꽃집 뒷방 바닥에 한 줄로 놓인 양동이 네 개. 줄기가 길게 솟고 꽃이 크게 핀 것과 봉오리가 섞였다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-drug-island",
+      "replacesKitId": "jp-in-sh-drug-island",
+      "replacesSpecId": "sh-drug-island",
+      "name": "약 섬 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "약국",
+        "섬",
+        "약"
+      ],
+      "desc": "약국 가운데 양면 섬 선반 2칸. 위에 초록 간판 띠, 약 상자가 3단.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-flower-buckets",
+      "replacesKitId": "jp-in-sh-flower-buckets",
+      "name": "꽃 양동이 계단",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "꽃집",
+        "꽃",
+        "양동이"
+      ],
+      "desc": "꽃집 앞 3단 계단 진열 2칸. 단마다 양철 양동이와 색색 꽃 덩이, 줄기가 보인다. 뒤가 높고 앞이 낮다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-veg-stand",
+      "replacesKitId": "jp-in-sh-veg-stand",
+      "name": "채소 경사 진열대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "채소가게",
+        "진열대",
+        "채소"
+      ],
+      "desc": "채소가게 3단 경사 진열대 2칸. 뒤 단이 높고 앞 단이 낮아 입구 쪽으로 쏟아져 나온다. 광주리마다 초록·빨강·주황 채소 덩이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-shower-faucet",
+      "replacesKitId": "jp-in-shower-faucet",
+      "replacesSpecId": "shower-faucet",
+      "name": "샤워·수전",
+      "w": 1,
+      "h": 1,
+      "kind": "hang",
+      "tags": [
+        "욕실"
+      ],
+      "desc": "벽 걸이 샤워 수전 — 수도꼭지 두 개와 샤워 헤드가 달린 봉. 욕실 벽면 윗줄(욕조 위).",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-sofa-e",
+      "replacesKitId": "jp-in-sofa-e",
+      "replacesSpecId": "sofa-e",
+      "name": "소파(동향)",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "거실"
+      ],
+      "desc": "2인 소파 옆모습(1×2). 동쪽을 보고 앉는다. 등받이 세로띠가 서쪽, 좌석 윗면이 길게 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sofa-w",
+      "replacesKitId": "jp-in-sofa-w",
+      "replacesSpecId": "sofa-w",
+      "name": "소파(서향)",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "거실"
+      ],
+      "desc": "2인 소파 옆모습(1×2). 서쪽을 보고 앉는다. 등받이 세로띠가 동쪽, 좌석 윗면이 길게 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sofa-n",
+      "replacesKitId": "jp-in-sofa-n",
+      "replacesSpecId": "sofa-n",
+      "name": "소파(북향)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "거실"
+      ],
+      "desc": "2인 소파. 북쪽(화면 위)을 보고 앉는다. 등받이 뒷면과 윗면이 보이고 좌석은 가려진다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

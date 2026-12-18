@@ -5,7 +5,7 @@ import { interiorObjectById, interiorObjectsForTheme } from "@/editor/interiorOb
 import { cellsFromMapRect, assembledKitCells, renderTileCellsToCanvas, type KitRenderInput } from "@/editor/harnessSuggestion/kitRender";
 import { tilesetAssetHash } from "@/editor/thumbCache/tilesetAssetHash";
 import { peekThumb, thumbContentHash } from "@/editor/thumbCache";
-import { INTERIOR_OBJECT_THUMB_BACKGROUND_TILE, interiorThemeCards, kitThumbBackgroundTile } from "@/editor/panels/structureKitDbSources";
+import { INTERIOR_OBJECT_THUMB_BACKGROUND_TILE, interiorThemeCards } from "@/editor/panels/structureKitDbSources";
 import { interiorObjectCanvas, interiorObjectRenderInput } from "@/editor/panels/structureKitInspector";
 import type { SpatialGalleryCard } from "@/editor/panels/spatialCatalog";
 import { tilesetImageUrl } from "@/editor/tilesetImage";
@@ -60,7 +60,8 @@ function sectionKitRecipe(tileset: TilesetDef, kit: SectionStructureKitDef): Kit
     heightTiles: Math.max(1, kit.height),
     cells: assembledKitCells(kit, kit.width),
     scale: OBJECT_THUMB_SCALE,
-    backgroundTile: kitThumbBackgroundTile(tileset),
+    backgroundTile: null,
+    transparentBackground: true,
   };
 }
 
@@ -126,6 +127,7 @@ export function objectThumbCacheKey(card: SpatialGalleryCard): SpatialThumbCache
 /** 재료의 thumbCache 키. 카드·조수 도구(show_spatial_design)가 같은 키를 써야 같은 그림을 두 번 굽지 않는다. */
 export function objectRecipeCacheKey(recipe: KitRenderInput): SpatialThumbCacheKey {
   const cells = JSON.stringify([recipe.widthTiles, recipe.heightTiles, recipe.backgroundTile ?? null,
+    recipe.transparentBackground ? 1 : 0,
     recipe.cells.map(cell => [cell.dx, cell.dy, cell.layer, cell.tile])]);
   return {
     key: `obj:${tilesetAssetHash(recipe.tileset)}:${thumbContentHash(cells)}`,

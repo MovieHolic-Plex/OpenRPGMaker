@@ -117,6 +117,9 @@ function collectCommandItemReferences(command: Command, ids: Set<string>): void 
       collectCommandItemReferenceIds(command.then, ids);
       collectCommandItemReferenceIds(command.else ?? [], ids);
       return;
+    case "chance":
+      for (const branch of command.branches) collectCommandItemReferenceIds(branch.then, ids);
+      return;
     case "loop":
       collectCommandItemReferenceIds(command.body, ids);
       return;
@@ -250,6 +253,12 @@ function validateCommandReferences(command: Command, context: ReferenceContext):
       validateMonsterSpeciesReferences(command.condition, context);
       validateCommands(command.then, context);
       validateCommands(command.else ?? [], context);
+      return;
+    case "chance":
+      if (command.resultVariableId?.trim()) {
+        assert(context.variableIds.has(command.resultVariableId.trim()), `chance: resultVariableId가 존재하지 않습니다: ${command.resultVariableId}`);
+      }
+      for (const branch of command.branches) validateCommands(branch.then, context);
       return;
     case "setSwitch":
       assert(context.switchIds.has(command.switchId), `setSwitch: switchId가 존재하지 않습니다: ${command.switchId}`);

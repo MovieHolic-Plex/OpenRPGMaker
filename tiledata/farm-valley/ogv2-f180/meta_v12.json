@@ -1,0 +1,200 @@
+[
+  {
+    "id": "fm-f18-prop-creek-fishing-pier",
+    "name": "시냇가 나무 낚시 잔교",
+    "type": "structure",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "pier",
+      "dock",
+      "fishing",
+      "creek",
+      "creel",
+      "lantern"
+    ],
+    "description": "이끼 낀 강돌 기단과 밧줄 감긴 통나무 말뚝 위에 낡은 삼나무 널빤지를 깔고 대나무 낚싯대·버들 어망 바구니·따뜻한 남포등을 놓은 3/4 시냇가 나무 낚시 잔교."
+  },
+  {
+    "id": "fm-f18-prop-irrigation-flume-h",
+    "name": "목재 수로 물길(가로)",
+    "type": "structure",
+    "w": 3,
+    "h": 1,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "flume",
+      "irrigation",
+      "aqueduct",
+      "water",
+      "cedar",
+      "farm"
+    ],
+    "description": "낮은 A자형 목재 받침 다리와 연철 조임쇠로 지탱된 삼나무 수로 홈통 위로 맑게 반짝이는 푸른 농업용수가 흐르는 가로형 목재 수로 물길."
+  },
+  {
+    "id": "fm-f18-prop-birdbath-sundial",
+    "name": "돌 새물통·해시계",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "garden",
+      "birdbath",
+      "sundial",
+      "sandstone",
+      "brass",
+      "flowers"
+    ],
+    "description": "맑은 물과 꽃잎이 담긴 조각 사암 정원 새물통 수반과 황동 영침(gnomon)이 달린 석조 해시계 기단, 야생화 수풀이 어우러진 정원 장식 소품."
+  },
+  {
+    "id": "fm-f18-prop-flowerpot-bench",
+    "name": "테라코타 화분 나무 벤치",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "gardening",
+      "potting-bench",
+      "terracotta",
+      "flowerpot",
+      "watering-can",
+      "geranium"
+    ],
+    "description": "상단 모종 선반과 하단 수납 살대를 갖춘 소박한 삼나무 분갈이 작업대 주변에 테라코타 화분 더미와 황동 물뿌리개, 만개한 붉은 제라늄이 놓인 정원 벤치."
+  },
+  {
+    "id": "fm-f18-prop-tool-rack-boots",
+    "name": "농기구 걸이·장화 받침",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "tools",
+      "pitchfork",
+      "hoe",
+      "rake",
+      "rainboots",
+      "straw-hat"
+    ],
+    "description": "쇠스랑·호미괭이·갈퀴가 나란히 거치된 목재 농기구 걸이 아래 살대 받침판 위에 노란 고무 장화 한 켤레와 밀짚모자가 놓인 농장 기물."
+  },
+  {
+    "id": "fm-f18-prop-grain-sack-stack",
+    "name": "밀가루·씨앗 마대 더미",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "grain",
+      "flour",
+      "sacks",
+      "burlap",
+      "pallet",
+      "harvest"
+    ],
+    "description": "목재 팔레트 위에 노끈으로 묶은 도톰한 삼베 곡물·밀가루 마대 네 자루를 쌓고 열린 마대 입구의 황금 곡식 속에 황동 스쿱을 꽂아 둔 마대 더미."
+  },
+  {
+    "id": "fm-f18-prop-farm-bell-post",
+    "name": "무쇠 농장 종 기둥",
+    "type": "prop",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "bell",
+      "dinner-bell",
+      "cast-iron",
+      "post",
+      "cedar",
+      "ranch"
+    ],
+    "description": "이끼 낀 돌 받침 위의 높은 삼나무 기둥 상단에 연철 당초문 브래킷으로 무쇠 농장 식사 종과 당김 밧줄을 매단 농장 종 기둥."
+  },
+  {
+    "id": "fm-f18-prop-picnic-umbrella-table",
+    "name": "시골 파라솔 피크닉 테이블",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "picnic-table",
+      "umbrella",
+      "parasol",
+      "picnic-basket",
+      "garden",
+      "yard"
+    ],
+    "description": "빨강·크림 줄무늬 8각 정원 파라솔 그늘 아래 버들 피크닉 바구니와 깅엄 체크 냅킨·사과가 놓인 A자형 통나무 피크닉 테이블."
+  },
+  {
+    "id": "fm-f18-prop-quilt-clothesline",
+    "name": "패치워크 이불 빨랫줄",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "clothesline",
+      "quilt",
+      "patchwork",
+      "laundry",
+      "basket",
+      "yard"
+    ],
+    "description": "두 개의 목재 T자 기둥 사이 빨랫줄에 나무 집게로 널어 봄바람에 나부끼는 알록달록한 시골 패치워크 퀼트 이불과 버들 빨래 바구니."
+  },
+  {
+    "id": "fm-f18-prop-autumn-scarecrow",
+    "name": "가을 마녀모자 허수아비",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "scarecrow",
+      "autumn",
+      "harvest",
+      "pumpkin",
+      "jack-o-lantern",
+      "field"
+    ],
+    "description": "삐딱한 십자 나무 기둥에 기운 자국이 있는 체크무늬 외투와 뾰족한 수확 마녀모자를 씌우고 발밑에 등불 호박(잭오랜턴)을 둔 가을 허수아비."
+  },
+  {
+    "id": "fm-f18-prop-mossy-wayshrine",
+    "name": "이끼 돌담 풍년 지장사당",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "wayshrine",
+      "shrine",
+      "mossy",
+      "stone",
+      "harvest",
+      "offerings"
+    ],
+    "description": "이끼 덮인 돌 박공지붕과 강돌 기단 감실 안에 따뜻한 촛불이 켜진 작은 수호 석상과 햇사과·밀이삭 공물이 놓인 시골 길가 풍년 사당."
+  }
+]

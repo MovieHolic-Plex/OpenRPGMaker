@@ -224,10 +224,10 @@ describe("aiV2PlayFixes5", () => {
       expect(edit.summary).not.toContain("re-laid only by variant");
       expect(session.placeOf(mapId)!.rounds).toBe(rounds0);
       expect(JSON.stringify(ctx.project.maps[mapId]!.upperTiles)).not.toBe(before);
-      // 칩셋에 없는 이름만 오면 예전처럼 draw_object 를 이른다.
+      // 칩셋에 없는 이름만 오면 find_pieces / store_search 를 이른다.
       const none = await call("edit_place", { patch: { mapId, addAnchors: [{ what: "zzqx 없는 물건", near: { x: 27, y: 1 } }] } });
       expect(none.ok).toBe(false);
-      expect(none.summary).toContain("draw_object");
+      expect(none.summary).toContain("find_pieces");
     }, 180_000);
   });
   // N7(r7a-harbour `003.1` ~ `003.5`): 없는 id 로 todo start 를 하면 목록 전문을 붙여 4,000자에서 끊었다 — 모델은 다른 id 를 다섯 번 넣어 보았다.
@@ -311,15 +311,16 @@ describe("aiV2PromptBudget", () => {
     "작은 마을 하나 만들어 줘": { scope: "place" },
   };
   for (const [task, turn] of Object.entries(DECLARED)) declareTurn(task, turn);
-  /** 작은 일 — [요청, 지시문 글자 상한]. 처음 싣는 도구는 모두 20개·40,000자 안. */
+  /** 작은 일 — [요청, 지시문 글자 상한]. 처음 싣는 도구는 모두 20개·40,000자 안.
+   * 2026-12-02: 에셋 카탈로그 직접 주입(NPC 캐릭세트 +3,735 · 무기/아이템 아이콘 1,057종 stem 압축 +8,906 · 전투 적/FX/배경 +4,230 · 상호작용 프롭 +2,611) 반영 — 관련 없는 턴은 0자 증가. */
   const SMALL_JOBS: readonly (readonly [string, number])[] = [
-    ["이 맵에 상점 주인 한 명 세워 줘.", 15_000],
+    ["이 맵에 상점 주인 한 명 세워 줘.", 18_000],
     ["이 NPC를 두 칸 왼쪽으로 옮겨 줘", 12_000],
     ["저 상자를 방 안쪽으로 옮겨 줘", 12_000],
     ["촌장 대사를 좀 더 무뚝뚝하게 바꿔 줘", 15_000],
-    ["여기 보물상자 하나 놓고 포션 3개 넣어 줘", 15_000],
-    ["촌장한테 말 걸면 열쇠를 받게 해 줘", 15_000],
-    ["슬라임 세 마리와 싸우는 전투 하나 넣어 줘", 15_000],
+    ["여기 보물상자 하나 놓고 포션 3개 넣어 줘", 25_000],
+    ["촌장한테 말 걸면 열쇠를 받게 해 줘", 22_500],
+    ["슬라임 세 마리와 싸우는 전투 하나 넣어 줘", 16_500],
     ["게임 제목을 '별의 노래'로 바꿔 줘", 15_000],
     // 게임 낱말이 없는 작은 일도 게임 카드의 늘 싣는 줄(2,617자)을 받는다 — 이벤트 찾기·옮기기 도구와 함께(12,292자).
     ["광장 빈 곳에 나무랑 벤치 좀 놓아 줘", 13_000],
@@ -443,14 +444,17 @@ describe("aiV2PromptBudget", () => {
       const fantasy = shoot("판타지 RPG 게임 하나 만들어 줘.", "blank");
       // 2026-11-30: +222 — 선언을 부르는 한 줄(DECLARE_TURN_LINE, §10 1번).
       // 2026-12-01: +276 — origin/main(#5683/#5688/#5692)에서 추가된 컷신·오프닝·물 팔레트 안내 줄 반영.
-      expect(fantasy.chars).toBeLessThanOrEqual(38_522);
+      // 2026-12-02: +22,507 — 전 에셋 직접 선택 카탈로그(NPC 칩·아이콘 1,057종·적 90종·전투 FX·전투/오프닝 배경·아군 전투시트) 주입 반영(61,029자).
+      // 2026-12-02: +903 — 맵 VQA·자동 템플릿 제외(#5735) 및 병렬 워커 배타 스냅샷 지시(core.ts +108자) 반영(61,932자).
+      expect(fantasy.chars).toBeLessThanOrEqual(62_500);
       // 뺀 말은 write_blueprint · build_blueprint_path 의 칸 설명이 한다 — 두 도구가 처음부터 실려야 한다.
       expect(fantasy.upFront).toContain("build_blueprint_path");
       expect(fantasy.text).toContain("[Fallen-Star-style jobs");
       expect(fantasy.upFront).toContain("write_blueprint");
       const escape = shoot("방탈출 게임 만들어 줘.", "blank");
-      // 2026-11-26 CI: 68,446 — 첫 판 MVP·장르 변주 카드(위 38,024 와 같은 증가)가 이 요청에도 실린다. 상한을 지금 값으로 다시 고정한다.
-      expect(escape.chars).toBeLessThanOrEqual(68_446);
+      // 2026-11-26 CI: 68,446 — 첫 판 MVP·장르 변주 카드(위 38,024 와 같은 증가)가 이 요청에도 실린다.
+      // 2026-12-02: 전 에셋 카탈로그 주입 반영(78,968자). 상한을 지금 값으로 다시 고정한다.
+      expect(escape.chars).toBeLessThanOrEqual(79_500);
       // 실내 목록은 «방탈출» 낱말로 지시문에 싣지 않는다(AUDIT 3번) — read_specs interior 가 주는 카드로 잰다.
       expect(escape.text).not.toContain("[Interior catalog —");
       const catalog = interiorCatalogCard(createBlankProject());
@@ -471,10 +475,10 @@ describe("aiV2PromptBudget", () => {
       expect(V2_CORE_PROMPT).not.toContain("pass only coordinates the critic gave you");
       expect(GAME_CARD).toContain("move_event{eventId, dx,dy | where}");
     });
-    it("a missing object is drawn first; the nearest existing object is the fallback, said in the report", () => {
+    it("a missing object checks store_search first; the nearest existing object is the fallback, said in the report", () => {
       expect(V2_CORE_PROMPT).toContain("Do not quietly swap in a similar object");
-      expect(GAME_CARD).toContain("draw_object first (core rule)");
-      expect(GAME_CARD).not.toContain("do not stop at a draw_object card");
+      expect(GAME_CARD).toContain("check store_search / list_spatial_designs first");
+      expect(GAME_CARD).not.toContain("draw_object");
     });
     it("new NPCs are stood with add_people, not the hidden place_npc", () => {
       expect(GAME_CARD).not.toContain("place_npc");

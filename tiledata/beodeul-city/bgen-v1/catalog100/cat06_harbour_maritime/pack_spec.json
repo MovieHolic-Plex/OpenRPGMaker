@@ -1,0 +1,2178 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat06_harbour_maritime",
+  "title": "항구·선착장·무역 10종",
+  "newPartsCount": 10,
+  "typesCount": 10,
+  "unique2LayerTiles": 467,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c06_fishermans_moss_hut",
+      "name": "어부 이끼지붕 오두막",
+      "enName": "Fisherman's Moss-Roof Hut",
+      "description": "이끼 낀 나무싱글 지붕과 둥근 황동 현창, 마당의 어망 건조대가 어우러진 바닷가 어부의 소박한 오두막.",
+      "cat": "harbour",
+      "interior": [
+        "house"
+      ],
+      "tags": [
+        "항구",
+        "부두",
+        "어부",
+        "오두막",
+        "민가",
+        "그물",
+        "현창",
+        "harbour",
+        "port",
+        "fisherman",
+        "hut",
+        "cottage",
+        "fishing-nets",
+        "coastal"
+      ],
+      "width": 7,
+      "height": 5,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "wt_roof_l",
+          "mids": [
+            "wt_roof_mB"
+          ],
+          "right": "wt_roof_r"
+        },
+        {
+          "part": "mc_chimney_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "wt_wall_cobble1f_l",
+          "mids": [
+            "wt_wall_cobble1f_mA",
+            "wt_wall_cobble1f_mB"
+          ],
+          "right": "wt_wall_cobble1f_r"
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c06_sign_fish_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c06_addon_fishing_nets_2x2",
+          "x": 5,
+          "y": 3
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 3,
+          "w": 1,
+          "h": 2,
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 4,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 5
+        }
+      ],
+      "dualCells": 6,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c06_fishermans_moss_hut.png"
+    },
+    {
+      "id": "c06_dockside_crane_workshop",
+      "name": "부두 선박 공방·크레인",
+      "enName": "Dockside Crane & Rigging Workshop",
+      "description": "풍화된 판자벽 선박 수리 공방 옆 석조 부두에 목재 하역 크레인과 쇠닻·밧줄 타래가 놓인 작업장.",
+      "cat": "harbour",
+      "interior": [
+        "smithy",
+        "warehouse"
+      ],
+      "tags": [
+        "항구",
+        "부두",
+        "선착장",
+        "공방",
+        "대장간",
+        "크레인",
+        "닻",
+        "수리소",
+        "harbour",
+        "port",
+        "dockside",
+        "crane",
+        "workshop",
+        "rigging",
+        "anchor",
+        "warehouse"
+      ],
+      "width": 8,
+      "height": 8,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "wt_roof_l",
+          "mids": [
+            "wt_roof_mB"
+          ],
+          "right": "wt_roof_r"
+        },
+        {
+          "part": "cg_chimney_blast_furnace",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "wt_wall_clap2f_l",
+          "mids": [
+            "wt_wall_clap2f_mA",
+            "wt_wall_clap2f_mB"
+          ],
+          "right": "wt_wall_clap2f_r"
+        },
+        {
+          "part": "wt_win_timber_lit_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "wt_band_l",
+          "mids": [
+            "wt_band_m"
+          ],
+          "right": "wt_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "wt_wall_cobble1f_l",
+          "mids": [
+            "wt_wall_cobble1f_mA",
+            "wt_wall_cobble1f_mB"
+          ],
+          "right": "wt_wall_cobble1f_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c06_sign_anchor_1x1",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "c06_addon_anchor_ropes_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tc_addon_harbour_crane",
+          "x": 5,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 8
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c06_dockside_crane_workshop.png"
+    },
+    {
+      "id": "c06_twin_skybridge_customs",
+      "name": "쌍둥이 해관·구름다리 창고",
+      "enName": "Twin Skybridge Harbour Customs & Bonded Depot",
+      "description": "수평 목조 구름다리(`tc_skybridge_level_4x6`)로 2층이 연결된 쌍둥이 해관 청사와 적벽돌 보세창고 복합단지.",
+      "cat": "harbour",
+      "interior": [
+        "warehouse",
+        "waiting_room"
+      ],
+      "tags": [
+        "항구",
+        "부두",
+        "해관",
+        "세관",
+        "창고",
+        "구름다리",
+        "쌍둥이",
+        "무역",
+        "harbour",
+        "port",
+        "customs",
+        "warehouse",
+        "skybridge",
+        "twin",
+        "trade"
+      ],
+      "width": 20,
+      "height": 15,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "part": "tc_crown_belfry_cupola",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_twin_post_lit_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "tc_win_twin_post_day_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "tc_win_casement_lit_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 9,
+          "w": 8,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 8,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_twin_post_day_2w",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "tc_win_twin_post_lit_2w",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 12,
+          "w": 8,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 13,
+          "w": 8,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 1,
+          "y": 13
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 2,
+          "y": 13
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 13
+        },
+        {
+          "part": "c06_sign_anchor_1x1",
+          "x": 5,
+          "y": 13
+        },
+        {
+          "part": "c06_addon_anchor_ropes_2x1",
+          "x": 5,
+          "y": 14
+        },
+        {
+          "macro": "ridge_span",
+          "x": 12,
+          "y": 1,
+          "w": 8,
+          "left": "bg_roof_l",
+          "mids": [
+            "bg_roof_mA",
+            "bg_roof_mB",
+            "bg_roof_mA"
+          ],
+          "right": "bg_roof_r"
+        },
+        {
+          "part": "bg_chimney_2x2",
+          "x": 17,
+          "y": 0
+        },
+        {
+          "part": "bg_stepped_gable_4w",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 4,
+          "w": 8,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 16,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 12,
+          "y": 6,
+          "w": 8,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 7,
+          "w": 8,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "bg_win_balcony_2w",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 18,
+          "y": 7
+        },
+        {
+          "macro": "band_span",
+          "x": 12,
+          "y": 9,
+          "w": 8,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 10,
+          "w": 8,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 16,
+          "y": 10
+        },
+        {
+          "macro": "band_span",
+          "x": 12,
+          "y": 12,
+          "w": 8,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 13,
+          "w": 8,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "tc_portal_customs_hoist",
+          "x": 13,
+          "y": 12
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 14,
+          "y": 13
+        },
+        {
+          "part": "c06_addon_fish_crates_2x1",
+          "x": 17,
+          "y": 14
+        },
+        {
+          "part": "tc_skybridge_level_4x6",
+          "x": 8,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 13,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        },
+        {
+          "x": 14,
+          "y": 13,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 14,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 14,
+          "dy": 14,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 15
+        },
+        {
+          "dx": 15,
+          "dy": 15
+        }
+      ],
+      "dualCells": 81,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c06_twin_skybridge_customs.png"
+    },
+    {
+      "id": "c06_brick_bonded_warehouse",
+      "name": "적벽돌 항구 보세창고",
+      "enName": "Red-Brick Harbour Bonded Warehouse",
+      "description": "계단식 적벽돌 박공과 세관 도르래 출입구, 부두 하역 크레인·화물 상자를 갖춘 대형 보세창고.",
+      "cat": "harbour",
+      "interior": [
+        "warehouse"
+      ],
+      "tags": [
+        "항구",
+        "부두",
+        "창고",
+        "보세창고",
+        "적벽돌",
+        "크레인",
+        "화물",
+        "무역",
+        "harbour",
+        "port",
+        "warehouse",
+        "bonded",
+        "brick",
+        "hoist",
+        "crane",
+        "cargo"
+      ],
+      "width": 13,
+      "height": 9,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "bg_roof_l",
+          "mids": [
+            "bg_roof_mA",
+            "bg_roof_mB",
+            "bg_roof_mA"
+          ],
+          "right": "bg_roof_r"
+        },
+        {
+          "part": "bg_chimney_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "bg_stepped_gable_4w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "win_shutter_closed",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "tc_portal_customs_hoist",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "win_shutter_closed",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "c06_addon_fish_crates_2x1",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c06_addon_anchor_ropes_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "tc_addon_harbour_crane",
+          "x": 10,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 9
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c06_brick_bonded_warehouse.png"
+    },
+    {
+      "id": "c06_coastal_stone_lighthouse",
+      "name": "해안 석조 등대",
+      "enName": "Coastal Striped Stone Lighthouse",
+      "description": "붉은 줄무늬 회벽 원통 탑신 위에 철제 난간 전망대와 황금빛 등명실·청동 구리 지붕이 빛나는 해안 등대.",
+      "cat": "harbour",
+      "interior": [
+        "waiting_room"
+      ],
+      "tags": [
+        "항구",
+        "해안",
+        "등대",
+        "망루",
+        "표지",
+        "선착장",
+        "바다",
+        "harbour",
+        "port",
+        "lighthouse",
+        "beacon",
+        "coastal",
+        "tower",
+        "maritime"
+      ],
+      "width": 6,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "sl_tower_base_cylinder_cavity_4x3",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c06_lighthouse_stripe_shaft_4x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c06_lighthouse_stripe_shaft_4x2",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c06_lighthouse_lantern_4x4",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "c06_sign_anchor_1x1",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "c06_addon_anchor_ropes_2x1",
+          "x": 4,
+          "y": 10
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 11
+        }
+      ],
+      "dualCells": 8,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c06_coastal_stone_lighthouse.png"
+    },
+    {
+      "id": "c06_shipwright_boathouse",
+      "name": "조선소·건조선박 공방",
+      "enName": "Shipwright's Slipway Boathouse",
+      "description": "넓은 쌍둥이 선대 아치문과 좌측 목재 가건물(lean-to), 우측 야외 건조 중인 목선 선체가 있는 조선소.",
+      "cat": "harbour",
+      "interior": [
+        "smithy",
+        "warehouse"
+      ],
+      "tags": [
+        "항구",
+        "부두",
+        "조선소",
+        "선박",
+        "보트하우스",
+        "공방",
+        "창고",
+        "harbour",
+        "port",
+        "shipyard",
+        "shipwright",
+        "boathouse",
+        "slipway",
+        "smithy",
+        "warehouse"
+      ],
+      "width": 16,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "lf_leanto_roof_l_2w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "lf_leanto_barrels_l_2w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 11,
+          "left": "wt_roof_l",
+          "mids": [
+            "wt_roof_mB",
+            "wt_roof_mA"
+          ],
+          "right": "wt_roof_r"
+        },
+        {
+          "part": "wt_chimney_stone_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "tc_gable_front_4w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "tc_gable_front_4w",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 11,
+          "left": "wt_wall_clap2f_l",
+          "mids": [
+            "wt_wall_clap2f_mA",
+            "wt_wall_clap2f_mB"
+          ],
+          "right": "wt_wall_clap2f_r"
+        },
+        {
+          "part": "wt_win_net_shutter_2w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "wt_win_timber_lit_2w",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 5,
+          "w": 11,
+          "left": "wt_band_l",
+          "mids": [
+            "wt_band_m"
+          ],
+          "right": "wt_band_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 6,
+          "w": 11,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 11,
+          "left": "wt_wall_cobble1f_l",
+          "mids": [
+            "wt_wall_cobble1f_mA",
+            "wt_wall_cobble1f_mB"
+          ],
+          "right": "wt_wall_cobble1f_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c06_sign_anchor_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "c06_addon_anchor_ropes_2x1",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "c06_addon_boat_hull_3x2",
+          "x": 13,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        },
+        {
+          "x": 8,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 8,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 9
+        },
+        {
+          "dx": 9,
+          "dy": 9
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c06_shipwright_boathouse.png"
+    },
+    {
+      "id": "c06_open_fish_market",
+      "name": "어시장 개방형 경매장",
+      "enName": "Open-Air Harbour Fish Market & Auction Hall",
+      "description": "파란 줄무늬 차양 아래 개방형 아케이드 매대와 얼음 채운 생선 상자, 물고기 간판이 늘어선 활기찬 어시장.",
+      "cat": "harbour",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "항구",
+        "부두",
+        "어시장",
+        "수산시장",
+        "경매장",
+        "상점",
+        "생선",
+        "시장",
+        "harbour",
+        "port",
+        "fish-market",
+        "market",
+        "shop",
+        "auction",
+        "arcade"
+      ],
+      "width": 13,
+      "height": 8,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "part": "ci_crown_weathervane_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "tc_gable_front_4w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "wt_wall_clap2f_l",
+          "mids": [
+            "wt_wall_clap2f_mA",
+            "wt_wall_clap2f_mB"
+          ],
+          "right": "wt_wall_clap2f_r"
+        },
+        {
+          "part": "wt_win_net_shutter_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "tc_win_twin_post_lit_2w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "wt_win_net_shutter_2w",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "wt_band_l",
+          "mids": [
+            "wt_band_m"
+          ],
+          "right": "wt_band_r"
+        },
+        {
+          "part": "c06_addon_market_awning_4x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c06_addon_market_awning_4x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "tc_arcade_market_bayA",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "c06_addon_fish_crates_2x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 5,
+          "left": "wt_wall_cobble1f_l",
+          "mids": [
+            "wt_wall_cobble1f_mA",
+            "wt_wall_cobble1f_mB"
+          ],
+          "right": "wt_wall_cobble1f_r"
+        },
+        {
+          "part": "wt_porch_roof_4w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c06_sign_fish_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "tc_arcade_market_bayB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "c06_addon_fish_crates_2x1",
+          "x": 11,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 8
+        }
+      ],
+      "dualCells": 28,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c06_open_fish_market.png"
+    },
+    {
+      "id": "c06_port_authority_office",
+      "name": "항만 관리소·세관",
+      "enName": "Port Authority & Harbourmaster Office",
+      "description": "시계 종탑 큐폴라가 솟은 청회색 슬레이트 지붕과 정교한 마름돌 벽, 닻 현판이 걸린 공식 항만 관리청.",
+      "cat": "harbour",
+      "interior": [
+        "waiting_room",
+        "great_hall"
+      ],
+      "tags": [
+        "항구",
+        "항만관리소",
+        "세관",
+        "관청",
+        "시계탑",
+        "선착장",
+        "해관",
+        "harbour",
+        "port",
+        "port-authority",
+        "customs",
+        "office",
+        "harbourmaster",
+        "civic"
+      ],
+      "width": 8,
+      "height": 8,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sl_roof_hip_l",
+          "mids": [
+            "sl_roof_hip_mA",
+            "sl_roof_hip_mB"
+          ],
+          "right": "sl_roof_hip_r"
+        },
+        {
+          "part": "tc_crown_belfry_cupola",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sl_wall_ashlar_l",
+          "mids": [
+            "sl_wall_ashlar_mA",
+            "sl_wall_ashlar_mB"
+          ],
+          "right": "sl_wall_ashlar_r"
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sl_win_ashlar_lit_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sl_wall_plinth_l",
+          "mids": [
+            "sl_wall_plinth_m"
+          ],
+          "right": "sl_wall_plinth_r"
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c06_sign_anchor_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 6,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 7,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 8
+        }
+      ],
+      "dualCells": 27,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c06_port_authority_office.png"
+    },
+    {
+      "id": "c06_lighthouse_keepers_house",
+      "name": "등대지기 사택·망루",
+      "enName": "Lighthouse Keeper's Cottage & Watchtower",
+      "description": "담쟁이 낀 아늑한 석조 사택이 해안 줄무늬 등대 망루와 한 몸으로 이어진 등대지기의 관사.",
+      "cat": "harbour",
+      "interior": [
+        "house",
+        "waiting_room"
+      ],
+      "tags": [
+        "항구",
+        "해안",
+        "등대",
+        "등대지기",
+        "사택",
+        "망루",
+        "집",
+        "harbour",
+        "port",
+        "lighthouse",
+        "keeper",
+        "cottage",
+        "watchtower",
+        "house"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "mc_roof_l",
+          "mids": [
+            "mc_roof_mB",
+            "mc_roof_mA"
+          ],
+          "right": "mc_roof_r"
+        },
+        {
+          "part": "mc_chimney_1x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "mc_band_l",
+          "mids": [
+            "mc_band_m"
+          ],
+          "right": "mc_band_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "mc_wall_field1f_l",
+          "mids": [
+            "mc_wall_field1f_mA",
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_mB"
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "c06_sign_anchor_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "mc_win_ivy_lit_2w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "ao_seam_left_1x6",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sl_base_cylinder_4w",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_cylinder_shutter_4w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "c06_lighthouse_stripe_shaft_4x2",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c06_lighthouse_lantern_4x4",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "c06_addon_fishing_nets_2x2",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 1,
+          "h": 2,
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 9,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 10
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c06_lighthouse_keepers_house.png"
+    },
+    {
+      "id": "c06_maritime_trading_co",
+      "name": "해상 무역상회 본관",
+      "enName": "Grand Maritime Trading Company Headquarters",
+      "description": "화려한 계단식 박공과 쌍둥이 상회 깃발, 종탑 큐폴라·하역 크레인을 거느린 대항해 무역상회 본관.",
+      "cat": "harbour",
+      "interior": [
+        "shop",
+        "great_hall"
+      ],
+      "tags": [
+        "항구",
+        "부두",
+        "무역상회",
+        "상단",
+        "길드",
+        "본관",
+        "상점",
+        "대청",
+        "harbour",
+        "port",
+        "trading-company",
+        "merchant",
+        "guild",
+        "headquarters",
+        "shop",
+        "great-hall"
+      ],
+      "width": 16,
+      "height": 11,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 13,
+          "left": "bg_roof_l",
+          "mids": [
+            "bg_roof_mA",
+            "bg_roof_mB",
+            "bg_roof_mA"
+          ],
+          "right": "bg_roof_r"
+        },
+        {
+          "part": "bg_chimney_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "bg_stepped_gable_4w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "tc_crown_belfry_cupola",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bg_win_balcony_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c06_win_porthole_1w",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "tc2_banner_crest_alt_1x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "bg_win_arch_lit_2w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 13,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "c06_sign_anchor_1x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "wt_porch_roof_4w",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "c06_addon_anchor_ropes_2x1",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "rd_cobble_deck_mC",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "part": "rd_cobble_deck_mD",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "rd_cobble_deck_mA",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "rd_cobble_deck_mB",
+          "x": 15,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 15,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 15,
+          "y": 10
+        },
+        {
+          "part": "tc_addon_harbour_crane",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "c06_addon_fish_crates_2x1",
+          "x": 13,
+          "y": 10
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 11
+        }
+      ],
+      "dualCells": 66,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c06_maritime_trading_co.png"
+    }
+  ]
+}

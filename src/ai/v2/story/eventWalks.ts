@@ -6,10 +6,8 @@ import { dist, edgeExitCells, keepsMapConnected, objectAt, shortestPathCells, tr
 import { roadCells } from "../place/surface";
 import { Cell, PLAYER, DIR_STEP, StageSim } from "./eventStage";
 
-export const ROAD = /^(길|도로|큰길|길가|길 ?위|마을 ?길|골목|거리|road|street|path|way)$/i;
-
-/** 「주인공 옆·앞·곁」 같은 자리 낱말 — 장면이 시작될 때 주인공이 선 칸 둘레. */
-export const HERO_NEAR = /^(주인공|플레이어|용사|player|hero)\s*(의\s*)?(옆|앞|곁|근처|가까이|주변|맞은편|정면|beside|next|near|front)/iu;
+export const isRoadTarget = (word: string): boolean => word.trim().toLowerCase() === "road";
+export const isNearHeroTarget = (word: string): boolean => word.trim().toLowerCase() === "near_hero";
 
 export const MIN_WALK = 3;
 

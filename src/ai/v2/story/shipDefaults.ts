@@ -3,11 +3,13 @@ import { blueprintPlaceName } from "@/project/blueprintAssembly";
 import { endingClosing } from "@/project/gameBlueprint";
 import type { Project } from "@/project/types";
 import { editorDefaultsLeft, endingClosureProblems, endingConditionsUnset, emptySparkles, selfLoopTransfers, silentLockedExits, writtenStateIds } from "../judge/shipChecks";
-import { defaultPlaceLeaks } from "../judge/shipArtChecks";
+import { uiLookFacts } from "@/project/uiLook";
 import { strayStepCopies } from "./blueprint";
 import { offArtEntrances } from "../judge/discoverability";
 import { lateStartObjective, repeatingStartObjectives } from "../judge/objectivePlan";
 import { normalizeGameOverSettings } from "@/project/cinematicSettings";
+import { isUntouchedDefaultOpening } from "@/project/defaults/defaultOpeningSequence";
+import { isPassable } from "@/project/collision";
 import { fieldMenu, storyFieldMenu } from "@/project/fieldMenu";
 import { syncMenuFeatures, syncMenuUiStyle } from "@/project/menuSystem";
 import { FACTORY_HERO_ARMS } from "../genreDefaults";
@@ -16,15 +18,19 @@ import { fitRequiredBattlesToStarters } from "./monsterRequiredBattles";
 import { equipMonsterCampaign } from "./monsterCampaignGifts";
 import { beginFitBudget, enterFastFit, FitBudgetExceeded, rememberFitCache, restoreFitState, snapshotFitState } from "./monsterFitBudget";
 import { redressHeroTwins } from "./heroTwins";
+import { dedupeBossSpritesIn } from "./currentFoes";
+import { applyThemeBackdrop } from "../place/placeTheme";
 import { fillBattleSeCues } from "./shipBattleSe";
-import { Obj, reconcileFieldHud, premiseOf, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer } from "./shipLookDefaults";
+import { Obj, reconcileFieldHud, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer, pruneUnusedFactoryDummies, reconcilePartyClassesAndExp } from "./shipLookDefaults";
 import { moveEntrancesOntoArt, fillStaleObjectives, moveRepeatingStartObjective, pullBackStartObjective, fillGymArrivalObjectives, hasFinal, quietFieldGuides } from "./shipObjectiveDefaults";
 import { endsAtMvp, MVP_REACHED_SWITCH } from "../judge/blueprintScale";
 
 /** 출하 기본값을 채운다. 바꾼 항목 설명을 돌려준다(없으면 빈 배열). task 는 실행 지시문(앞선 요청 메모 포함). */
-export function applyShipDefaults(project: Project, task = project.gameBlueprint?.request ?? "", lookSeed = ""): string[] {
-  const applied = applyLookDefaults(project, "", lookSeed);
+export function applyShipDefaults(project: Project, _task = project.gameBlueprint?.request ?? "", lookSeed = ""): string[] {
+  const applied = applyLookDefaults(project, _task, lookSeed);
   if (offArtEntrances(project).length) applied.push(...moveEntrancesOntoArt(project));
+  applied.push(...promoteBlockedTransfers(project));
+  applied.push(...unblockDefeatedBossEvents(project));
   if (repeatingStartObjectives(project).length) applied.push(...moveRepeatingStartObjective(project));
   if (lateStartObjective(project)) applied.push(...pullBackStartObjective(project));
   applied.push(...fillStaleObjectives(project));
@@ -71,7 +77,8 @@ export function applyShipDefaults(project: Project, task = project.gameBlueprint
   if (emptySparkles(project).length) applied.push(...dropEmptySparkles(project));
   if (strayStepCopies(project).length) applied.push(...dropStrayStepCopies(project));
   if (silentLockedExits(project).length) applied.push(...explainLockedExits(project));
-  applied.push(...(endsAtMvp(project) ? endMvpAtLastStep(project) : attachEndingToLastStep(project)));
+  applied.push(...(endsAtMvp(project, _task) ? endMvpAtLastStep(project) : attachEndingToLastStep(project)));
+  applied.push(...wireRomanceDefaults(project, _task));
   // 목표 줄이 있는데 필드 HUD 가 「현재 목표」 줄을 숨기면 켠다(출하 검사 objective-missing — 2026-10-29 vm4 argon 탈출, 목표 글은 다 있었다).
   {
     const hud = project.system.fieldHud as { objective?: boolean } | undefined;
@@ -79,8 +86,6 @@ export function applyShipDefaults(project: Project, task = project.gameBlueprint
   }
   applied.push(...forkStackedEndingCalls(project));
   if (endingClosureProblems(project).length) applied.push(...fillEndingClosure(project));
-  // 기본 지명 걷어내기는 엔딩 글을 채운 뒤에 — 채운 글(청사진 느낌 칸)에도 그 지명이 들 수 있다.
-  applied.push(...removeDefaultPlaceWords(project, task));
   // 다음 끝맺음(체크포인트로 바뀜 새 프로젝트 객체)이 내용이 같으면 이 모의전 결과를 이어 쓴다 — 열쇠는 이 끝맺음을 마친 내용이다.
   rememberFitCache(project);
   return applied;
@@ -94,6 +99,8 @@ export function applyShipDefaults(project: Project, task = project.gameBlueprint
 export function applyLookDefaults(project: Project, story = "", lookSeed = ""): string[] {
   // 청사진 없는 v1 게임은 요청 글(story)을 이야기로 읽는다 — 제목만으로는 성별·장르를 못 고른다.
   const applied: string[] = [];
+  // 커스텀 파티·적이 이미 저작됐다면 미사용 공장 더미(actor_hero·enemy_slime)를 먼저 정리해 후속 기본값 채우기가 더미에 낭비되지 않게 한다.
+  applied.push(...pruneUnusedFactoryDummies(project));
   const left = new Set(editorDefaultsLeft(project).map((b) => b.id));
   if (left.has("battle-bgm")) applied.push(...fillBattleBgm(project, story));
   applied.push(...fillBattleSeCues(project));
@@ -103,8 +110,19 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
     if (!filled.length) break;
     applied.push(...filled);
   }
+  // 탑다운 맵 폴백(battle-scenery-field)으로 남아 있지만 세계 테마에 전용 측면 전투 배경이 있는 맵은 승격한다(04 조선·06 사이버 등).
+  for (const map of Object.values(project.maps)) {
+    if (map.battleBackground === "battle-scenery-field") {
+      const upgraded = applyThemeBackdrop(project, map.id);
+      if (upgraded.note) applied.push(upgraded.note);
+    }
+  }
+  // 보스가 잡몹과 동일한 전투 시트를 중복 사용하지 않도록 고유 보스 5×4 시트를 우선 배정한다(JRPG R4).
+  applied.push(...dedupeBossSpritesIn(project));
   applied.push(...fillEnemyHpLook(project));
   if (left.has("hero-look") || left.has("party-faces")) applied.push(...fillPartyLooks(project, story));
+  // 파티원 경험치 곡선 불균형(34배 차이)과 비-판타지·마법 동료의 기본 '전사'(class_hero) 오할당을 보정한다(JRPG R6 P1).
+  applied.push(...reconcilePartyClassesAndExp(project));
   // 주인공의 모습이 정해진 뒤에야 알 수 있다 — 먼저 선 사람이 주인공과 같은 사람으로 보이면 그 사람을 다시 입힌다.
   applied.push(...redressHeroTwins(project));
   // 이름은 모습 뒤(고른 칩의 성별로 이름을 고른다), 엔딩 맺음 앞(맺음 글이 새 이름을 쓴다).
@@ -115,7 +133,38 @@ export function applyLookDefaults(project: Project, story = "", lookSeed = ""): 
   applied.push(...reconcileFieldHud(project));
   // UI 모습 한 벌은 HUD 구성 뒤에 — HUD 의 글꼴·판(껍질)을 그 구성 위에 입힌다. 열쇠는 게임 열쇠(조수 실행의 projectKey), 없으면 제목.
   applied.push(...fillUiLook(project, lookSeed || project.gameBlueprint?.title || project.meta.title || ""));
-  applied.push(...fillDialogueContainer(project));
+  applied.push(...fillDialogueContainer(project, story));
+  // 모델이 인맵 오프닝 컷신을 넣었거나 청사진 없이 맵을 지었는데 공장 출하 중세 왕국 오프닝이 그대로 남아 있으면 꺼서 현대/호러/SF 게임에 왕국 스틸이 새지 않게 한다.
+  const opening = project.system.opening;
+  if (opening?.enabled !== false && (isUntouchedDefaultOpening(opening, project.meta.title) || isUntouchedDefaultOpening(opening, "새 프로젝트"))) {
+    const hasAuthoredIntro = Object.values(project.maps).some((m) =>
+      (m.events ?? []).some((e) => (e.pages ?? []).some((p) => (p.trigger as { kind?: string } | undefined)?.kind === "auto" && (p.commands ?? []).length > 0)),
+    );
+    if (hasAuthoredIntro && !project.gameBlueprint) {
+      project.system.opening = { ...opening, enabled: false, skippable: opening?.skippable ?? true, scenes: [] };
+      applied.push("미교체 기본 왕국 오프닝을 끔(인맵 자동 컷신과 충돌·장르 누출 방지)");
+    }
+  }
+  // 타이틀·오프닝 BGM이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001 / cc0-bgm-rtp-flt-022) 그대로면 시작 맵의 맞춤 BGM으로 동기화한다.
+  {
+    const startMapBgm = project.maps[project.startMapId]?.bgm;
+    const fallbackMapBgm = Object.values(project.maps).map((m) => m.bgm).find((b) => b?.mode === "custom" && !!b.resourceId && b.resourceId !== "cc0-bgm-rtp-ttl-001" && b.resourceId !== "cc0-bgm-rtp-flt-022");
+    const chosenId = (startMapBgm?.mode === "custom" && startMapBgm.resourceId && startMapBgm.resourceId !== "cc0-bgm-rtp-ttl-001" && startMapBgm.resourceId !== "cc0-bgm-rtp-flt-022")
+      ? startMapBgm.resourceId
+      : fallbackMapBgm?.resourceId;
+    if (chosenId) {
+      const isFactory = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001" || id === "cc0-bgm-rtp-flt-022";
+      if (project.system.titleScreen && isFactory(project.system.titleScreen.musicResourceId)) {
+        project.system.titleScreen.musicResourceId = chosenId;
+        applied.push(`타이틀 BGM → 시작 맵 맞춤 곡(${chosenId})으로 동기화`);
+      }
+      if (project.system.opening && isFactory(project.system.opening.musicResourceId)) {
+        project.system.opening.musicResourceId = chosenId;
+        applied.push(`오프닝 BGM → 시작 맵 맞춤 곡(${chosenId})으로 동기화`);
+      }
+    }
+  }
+  // 오너 결정(2026-11-04 · 2026-12-07): 작은 방도 1× 자연 배율로 가운데 배치한다 — 자동 cameraZoom=2 과대 확대 금지.
   // 제목 그림·엔딩 그림은 함수가 번들 스틸로 대신 깔지 않는다 — 출하 검사(title-image·ending-bg·ending-screen)가 막고 모델이 그림 단계에서 고르거나 만든다.
   return applied;
 }
@@ -171,6 +220,7 @@ function attachEndingToLastStep(project: Project): string[] {
     if (Array.isArray(node)) { node.forEach(scan); return; }
     const o = node as Obj;
     if (o.kind === "triggerEnding" || o.kind === "ending") { calls = true; return; }
+    if (o.kind === "script" && typeof o.source === "string" && /\btriggerEnding\s*\(/u.test(o.source)) { calls = true; return; }
     Object.values(o).forEach(scan);
   };
   for (const map of Object.values(project.maps)) scan(map.events ?? []);
@@ -186,7 +236,8 @@ function placeOnLastStep(project: Project, call: Obj, label: string): string[] {
   if (!steps.length) return [];
   const last = steps.at(-1)!;
   const place = Object.values(project.maps).find((m) => m.id === last.place || m.name === last.place);
-  const maps = place ? [place, ...Object.values(project.maps).filter((m) => m !== place)] : Object.values(project.maps);
+  // 마지막 단계가 가리키는 장소 맵이 실제로 있으면 그 맵 안에서만 찾는다 — 맵 1의 같은 이름 NPC에 엔딩을 덮어씌우는 사고 방지(rom3-11).
+  const maps = place ? [place] : Object.values(project.maps);
   let hit: { map: (typeof maps)[number]; event: NonNullable<(typeof maps)[number]["events"]>[number] } | undefined;
   for (const map of maps) {
     const event = (map.events ?? []).find((e) => e.id === last.event || e.name === last.event);
@@ -287,10 +338,10 @@ function clearCombatLeftovers(project: Project): string[] {
 /**
  * 죽거나 질 수 있는데 게임 오버 화면이 기본이다 — 공포는 공포 연출(잡혔다), 그 밖은 고전(쓰러졌다). 글은 주인공 이름으로 짧게, 다시 하기·타이틀 단추는 기본.
  */
-function fillGameOver(project: Project, story: string): string[] {
-  const premise = premiseOf(project, story);
+function fillGameOver(project: Project, _story: string): string[] {
+  const facts = uiLookFacts(project);
   const hero = project.database.actors.find((a) => a.id === project.system.startActorIds?.[0])?.name?.trim() ?? "";
-  const horror = /공포|호러|귀신|유령|괴담|좀비|horror/iu.test(premise);
+  const horror = facts.era === "gothic" || (facts.tones ?? []).some((t) => t === "horror" || t === "gothic");
   const settings = horror
     ? { presentation: "horror" as const, title: "붙잡혔다", message: hero ? `${topic(hero)} 어둠 속에서 더는 도망칠 곳이 없었다.` : "어둠 속에서 더는 도망칠 곳이 없었다." }
     : { presentation: "classic" as const, title: "쓰러졌다", message: hero ? `${topic(hero)} 힘이 다해 쓰러지고 말았다. 다시 일어나 도전하자.` : "힘이 다해 쓰러지고 말았다. 다시 일어나 도전하자." };
@@ -330,10 +381,7 @@ function dropDeadEndingConditions(project: Project): string[] {
   return out;
 }
 const topic = (word: string): string => `${word}${hasFinal(word) ? "은" : "는"}`;
-const subject = (word: string): string => `${word}${hasFinal(word) ? "이" : "가"}`;
 const sentence = (text: string): string => { const t = text.trim().replace(/[.。!?]+$/u, ""); return t ? `${t}.` : ""; };
-/** 「…다」로 끝나는 말(문장)인가 — 아니면 명사구(「평화가 찾아온 마을의 안도감」). */
-const isClause = (text: string): boolean => /다[.!?]?$/u.test(text.trim());
 
 /**
  * 장면으로 맺지 않는 엔딩(endingClosureProblems)에 청사진의 맺음 글(ending.closing)·feeling 과 주인공 이름으로 짧은 맺음 글을 덧붙이고,
@@ -364,57 +412,14 @@ function fillEndingClosure(project: Project): string[] {
     if (needLines) for (const line of endingClosing(blueprint)) add(sentence(line));
     if ((needLines || needPerson) && heroName) add(`${topic(heroName)} ${place ? `${place}에서 시작한 ` : ""}이 여정을 끝까지 걸어냈다.`);
     const feeling = blueprint.ending.feeling.trim();
-    if (feeling && !enough()) add(isClause(feeling) ? sentence(feeling) : `${subject(feeling)} 오래도록 남았다.`);
+    // 청사진 feeling 칸에 «해방 또는 여운» 같은 짧은 설계 키워드/메타 메모가 들어 있으면 플레이어 엔딩 대사로 그대로 찍지 않는다(rom3-11).
+    const looksLikeMetaToken = /(?:또는|분기|엔딩|루트|선택지)/u.test(feeling)
+      || (feeling.length < 14 && !/(?:다|요|네|지|군|구나|을까|었다|았다|였다)[.!?]?$/u.test(feeling));
+    if (feeling && !looksLikeMetaToken && !enough()) add(sentence(feeling));
     if (!enough() && heroName) add(`${heroName}의 이야기는 여기서 한 매듭을 짓는다.`);
     (ending as unknown as Obj).epilogue = beats;
     const added = said().length - before;
     if (added) out.push(`엔딩 「${ending.name}」 맺음 글 ${added}줄`);
-  }
-  return out;
-}
-
-// ── 기본 지명 걷어내기 ───────────────────────────────────────────────────
-
-const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-const GENERIC_PLACE = /^(마을|도시|항구|동굴|이곳|곳)$/u;
-
-/**
- * 제목·엔딩이 기본 시작 칩셋 지명(「버들항」)을 게임 주제로 삼았다(defaultPlaceLeaks) — 그 지명을 이야기 장소의 보통 이름으로 바꾼다:
- * 「버들항 마을」 → 「마을」, 「버들항의 평화」 → 「마을의 평화」. 보통 이름은 청사진 첫 장소에서 지명을 뺀 말(없으면 「마을」).
- * 제목이 보통 이름 하나만 남으면 고친 엔딩 이름(그것도 없으면 장르)을 제목으로 쓴다. 맵 이름은 건드리지 않는다(검사 대상이 아니다).
- */
-function removeDefaultPlaceWords(project: Project, task: string): string[] {
-  const out: string[] = [];
-  for (const leak of defaultPlaceLeaks(project, task)) {
-    const word = leak.evidence.split(":")[0]!.trim();
-    if (!word) continue;
-    const firstPlace = project.gameBlueprint ? blueprintPlaceName(project, project.gameBlueprint) : "";
-    const noun = firstPlace.replace(new RegExp(escapeRe(word), "gu"), "").replace(/^[\s의]+|\s+$/gu, "").trim() || "마을";
-    const strip = (text: string): string => text
-      .replace(new RegExp(`${escapeRe(word)}\\s*${escapeRe(noun)}`, "gu"), noun)
-      .replace(new RegExp(escapeRe(word), "gu"), noun)
-      .replace(new RegExp(`${escapeRe(noun)}\\s+${escapeRe(noun)}`, "gu"), noun);
-    const touched: string[] = [];
-    for (const ending of project.endings ?? []) {
-      const name = strip(ending.name);
-      if (name !== ending.name) { touched.push(`엔딩 「${ending.name}」→「${name}」`); ending.name = name; }
-      const pres = ending.presentation as Obj | undefined;
-      if (pres && typeof pres.finalTitle === "string") pres.finalTitle = strip(pres.finalTitle);
-      for (const beat of ((ending.epilogue ?? []) as unknown as Obj[])) {
-        if (typeof beat.text === "string") beat.text = strip(beat.text);
-        if (Array.isArray(beat.lines)) beat.lines = (beat.lines as unknown[]).map((l) => typeof l === "string" ? strip(l) : l);
-      }
-    }
-    const title = project.system.titleScreen;
-    const retitle = (current: string): string => {
-      const next = strip(current);
-      if (next === current) return current;
-      if (!GENERIC_PLACE.test(next.trim())) return next;
-      return (project.endings ?? []).map((e) => e.name).find((n) => n && !n.includes(word)) ?? project.gameBlueprint?.genre ?? next;
-    };
-    if (title?.title?.includes(word)) { const next = retitle(title.title); touched.push(`타이틀 「${title.title}」→「${next}」`); title.title = next; }
-    if (String(project.meta.title ?? "").includes(word)) project.meta = { ...project.meta, title: retitle(project.meta.title) };
-    if (touched.length) out.push(`기본 지명 「${word}」 걷어냄: ${touched.slice(0, 4).join(" · ")}`);
   }
   return out;
 }
@@ -458,13 +463,20 @@ function dropEmptySparkles(project: Project): string[] {
   return notes;
 }
 
-/** 다른 맵에 남은 단계 이벤트 사본(싸움·엔딩)을 지운다 — 청사진 장소의 정본만 남긴다(strayStepCopies). */
+/** 다른 맵에 남은 단계 이벤트 사본(싸움·엔딩)을 지운다 — 청사진 장소의 정본만 남긴다(strayStepCopies).
+ * 단, 여러 맵에 같은 이름 인물(예: 맵 1과 맵 2 모두에 등장하는 연애 공략 캐릭터)이 각 청사진 단계로 명시된 경우는 절대 지우지 않는다(rom3-11). */
 function dropStrayStepCopies(project: Project): string[] {
   const notes: string[] = [];
+  const steps = project.gameBlueprint?.steps ?? [];
   for (const hit of strayStepCopies(project)) {
     const map = project.maps[hit.mapId];
     if (!map) continue;
     const ev = map.events.find((e) => e.id === hit.eventId);
+    const targetedHere = steps.some((st) =>
+      (st.place === map.id || (!!map.name?.trim() && st.place.trim() === map.name.trim()))
+      && (st.event === ev?.id || (!!ev?.name?.trim() && st.event.trim() === ev.name.trim())),
+    );
+    if (targetedHere) continue;
     map.events = map.events.filter((e) => e.id !== hit.eventId);
     notes.push(`단계 사본 지움: ${map.name ?? map.id} 「${ev?.name ?? hit.eventId}」(${hit.x},${hit.y}) — 정본은 ${project.maps[hit.canonicalMapId]?.name ?? hit.canonicalMapId}`);
   }
@@ -485,9 +497,16 @@ function explainLockedExits(project: Project): string[] {
     if (r.kind === "setSwitch" && r.switchId === switchId && r.value !== false) return true;
     return Object.values(r).some((v) => sets(v, switchId));
   };
+  const hasTransfer = (value: unknown): boolean => {
+    if (Array.isArray(value)) return value.some(hasTransfer);
+    if (!value || typeof value !== "object") return false;
+    const r = value as Record<string, unknown>;
+    if (r.kind === "transfer") return true;
+    return Object.values(r).some(hasTransfer);
+  };
   const setterName = (switchId: string): string | undefined => {
     for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
-      if (ev.name && !/^ev_objective/u.test(ev.id) && sets(ev.pages ?? [], switchId)) return ev.name;
+      if (ev.name && !ev.id.startsWith("ev_objective") && sets(ev.pages ?? [], switchId)) return ev.name;
     }
     return undefined;
   };
@@ -496,7 +515,7 @@ function explainLockedExits(project: Project): string[] {
     const ev = map?.events.find((e) => e.id === hit.eventId);
     if (!map || !ev) continue;
     const pages = ev.pages as unknown as Record<string, unknown>[];
-    const lockedPage = pages.find((p) => JSON.stringify(p.commands ?? []).includes('"kind":"transfer"'))!;
+    const lockedPage = pages.find((p) => hasTransfer(p.commands ?? []))!;
     const cond = ((lockedPage.conditions as Record<string, unknown>[] | undefined) ?? [])[0] ?? {};
     let line = "아직 이쪽으로는 갈 수 없다.";
     if (cond.kind === "item" && typeof cond.itemId === "string") {
@@ -511,4 +530,185 @@ function explainLockedExits(project: Project): string[] {
     notes.push(`조건부 출구에 막힘 안내: ${map.name ?? map.id} (${ev.x},${ev.y}) 「${line}」`);
   }
   return notes;
+}
+
+/**
+ * 연애 게임에서 호감 연결이 빠져 있거나 호감 변수가 특정 인물과 매핑되지 않았을 때 안전하게 보정한다.
+ * 주의: 명명된 triggerEnding({endingId}) 이나 변수 기반 분기를 덮어써 autoplay 가 막히는 사고(rom5-08·rom5-14)를 절대 내지 않는다.
+ */
+function wireRomanceDefaults(project: Project, task: string): string[] {
+  const ROMANCE_HINT = /연애|로맨스|호감|고백|romance|dating/iu;
+  const isRomance = project.gameDesignBrief?.interview?.genre === "romance"
+    || project.system?.genreLock?.preset === "romance"
+    || project.system?.fieldHud?.theme === "hearts"
+    || ROMANCE_HINT.test(`${project.gameBlueprint?.genre ?? ""} ${task}`);
+  if (!isRomance) return [];
+  const out: string[] = [];
+  const maps = Object.values(project.maps ?? {});
+  const heroName = project.database?.actors?.find((a) => a.id === project.system?.startActorIds?.[0])?.name?.trim() ?? "";
+  const PROP_NAME = /표지판|게시판|안내판|푯말|우편함|시계탑|나무|상자|벤치|분수대|자판기|포인트|안내데스크|다이어리|수첩|커피머신|간식|코너|출구|입구|문|계단|포털/u;
+  const AFF_VAR = /호감|friendship|affection|favou?r/iu;
+
+  let hasChangeFriendship = false;
+  let hasTalkFriendship = false;
+  let hasFriendshipFork = false;
+  let hasBareTriggerEnding = false;
+  const namedTriggeredEndings = new Set<string>();
+  const walkCommands = (node: unknown, depth = 0): void => {
+    if (depth > 20 || !node || typeof node !== "object") return;
+    if (Array.isArray(node)) { for (const item of node) walkCommands(item, depth + 1); return; }
+    const o = node as Obj;
+    if (o.kind === "changeFriendship" || o.kind === "talkFriendship") hasChangeFriendship = true;
+    if (o.kind === "friendshipAtLeast") hasFriendshipFork = true;
+    if (o.kind === "triggerEnding") {
+      if (typeof o.endingId === "string" && o.endingId.trim()) namedTriggeredEndings.add(o.endingId.trim());
+      else hasBareTriggerEnding = true;
+    }
+    for (const v of Object.values(o)) if (v && typeof v === "object") walkCommands(v, depth + 1);
+  };
+  const candidatePeople: Array<{ ev: (typeof maps)[number]["events"][number]; name: string; lines: number }> = [];
+  const seenNames = new Set<string>();
+  for (const map of maps) {
+    for (const ev of map.events ?? []) {
+      if (ev.characterId?.trim() && (ev.talkFriendship === true || (ev.talkFriendship && typeof ev.talkFriendship === "object"))) {
+        hasTalkFriendship = true;
+      }
+      walkCommands(ev.pages ?? []);
+      const name = (ev.name ?? "").trim();
+      if (!name || name === heroName || PROP_NAME.test(name) || seenNames.has(name)) continue;
+      const visible = (ev.pages ?? []).some((p) => {
+        const g = p.graphic as { transparent?: boolean; sprite?: unknown; appearanceId?: string; characterResourceId?: string } | undefined;
+        return g && g.transparent !== true && Boolean(g.sprite || g.appearanceId || g.characterResourceId);
+      });
+      if (!visible) continue;
+      let lines = 0;
+      const countLines = (n: unknown, d = 0): void => {
+        if (d > 14 || !n || typeof n !== "object") return;
+        if (Array.isArray(n)) { for (const x of n) countLines(x, d + 1); return; }
+        const r = n as Obj;
+        if (r.kind === "text") lines += 1;
+        for (const val of Object.values(r)) if (val && typeof val === "object") countLines(val, d + 1);
+      };
+      countLines(ev.pages ?? []);
+      if (lines >= 1) {
+        seenNames.add(name);
+        candidatePeople.push({ ev, name, lines });
+      }
+    }
+  }
+  walkCommands(project.commonEvents ?? []);
+  candidatePeople.sort((a, b) => b.lines - a.lines);
+
+  // 1) 미매핑 호감 변수(예: «호감도», «호감도 / 10» 처럼 인물 이름이 없는 변수)에 주 공략 인물 이름을 붙여
+  // 런타임 호감 동기화(affectionVariableOwners)·ESC 관계 화면·HUD 에 자동 반영되게 한다(rom5-03·rom5-26).
+  const primaryPerson = candidatePeople[0];
+  if (primaryPerson) {
+    const primaryShortName = primaryPerson.name.split(/\s+/u)[0] ?? primaryPerson.name;
+    for (const variable of project.variables ?? []) {
+      const vname = (variable.name ?? "").trim();
+      if (!vname || !AFF_VAR.test(vname)) continue;
+      const alreadyNamed = candidatePeople.some((p) => vname.includes(p.name) || vname.includes(p.name.split(/\s+/u)[0] ?? p.name));
+      if (!alreadyNamed) {
+        if (!primaryPerson.ev.characterId?.trim()) {
+          primaryPerson.ev.characterId = `char_${primaryPerson.ev.id.replace(/[^a-zA-Z0-9_-]/gu, "")}`;
+        }
+        variable.name = `${primaryShortName} 호감도`;
+        out.push(`호감 변수 인물 매핑: ${variable.id}(«${vname}» → «${variable.name}»)`);
+      }
+    }
+  }
+
+  // 2) 호감 수단이 전혀 없으면 대사가 있는 주요 인물 1~2명에게 talkFriendship 을 켠다.
+  const hasAffectionVar = (project.variables ?? []).some((v) => AFF_VAR.test(v.name ?? ""));
+  if (!hasChangeFriendship && !hasTalkFriendship && !hasAffectionVar) {
+    for (const { ev } of candidatePeople.slice(0, 2)) {
+      if (!ev.characterId?.trim()) ev.characterId = `char_${ev.id.replace(/[^a-zA-Z0-9_-]/gu, "")}`;
+      ev.talkFriendship = true;
+      hasTalkFriendship = true;
+      out.push(`연애 호감 자동 연결: 「${ev.name}」(${ev.characterId}) talkFriendship 켬`);
+    }
+  }
+
+  // 3) 이름 없는 triggerEnding() 으로 조건 분기하는 게임에 한해(그리고 실제 호감 수단이 있을 때만) 도달 가능한 낮은 문턱(15/5)을 부여한다.
+  // 명명된 triggerEnding({endingId}) 으로 fork 분기하는 엔딩은 절대 덮어쓰지 않는다.
+  const endings = project.endings ?? [];
+  const hasAnyFriendshipEnding = hasFriendshipFork || endings.some((e) => (e.conditions ?? []).some((c) => c.kind === "friendshipAtLeast"));
+  const unconditionedBare = endings.filter((e) => (e.conditions ?? []).length === 0 && !namedTriggeredEndings.has(e.id));
+  if (hasBareTriggerEnding && (hasChangeFriendship || hasTalkFriendship) && !hasAnyFriendshipEnding && unconditionedBare.length >= 2) {
+    const HAPPY_RE = /해피|진|고백|연인|함께|약속|키스|사랑|영원|true|happy|love/iu;
+    const SOLO_RE = /혼자|이별|아쉬|배드|홀로|쓸쓸|bad|solo|alone/iu;
+    const happy = unconditionedBare.find((e) => HAPPY_RE.test(e.name ?? ""));
+    const solo = unconditionedBare.find((e) => e !== happy && SOLO_RE.test(e.name ?? "")) ?? unconditionedBare[unconditionedBare.length - 1]!;
+    const gated = unconditionedBare.filter((e) => e !== solo);
+    const ordered = happy && gated.includes(happy) ? [happy, ...gated.filter((e) => e !== happy)] : gated;
+    ordered.forEach((ending, idx) => {
+      const threshold = idx === 0 ? 15 : 5;
+      const priority = idx === 0 ? 30 : 20 - idx;
+      ending.conditions = [{ kind: "friendshipAtLeast", npcKey: "*", value: threshold }];
+      ending.priority = Math.max(ending.priority ?? 0, priority);
+      out.push(`연애 엔딩 분기 보정: 「${ending.name}」 → 호감 ≥ ${threshold} (priority ${ending.priority})`);
+    });
+    if ((solo.priority ?? 0) >= 20) solo.priority = 0;
+  }
+  return out;
+}
+
+/**
+ * 막힌 칸(!isPassable) 위에 놓인 playerTouch/touch 이동 이벤트는 priority:"below" 면 밟을 수 없어 이동이 막힌다.
+ * 부딪힘 문(priority:"same", overlapForbidden:true)으로 승격해 막힌 외벽 문에서도 정상 진입되게 한다.
+ */
+function promoteBlockedTransfers(project: Project): string[] {
+  const out: string[] = [];
+  for (const map of Object.values(project.maps)) {
+    for (const ev of map.events ?? []) {
+      if (ev.x < 0 || ev.y < 0 || ev.x >= map.width || ev.y >= map.height) continue;
+      if (isPassable(project, map, ev.x, ev.y)) continue;
+      let promoted = false;
+      for (const page of ev.pages ?? []) {
+        const tk = (page.trigger as { kind?: string } | undefined)?.kind;
+        if (tk !== "playerTouch" && tk !== "touch") continue;
+        if (!JSON.stringify(page.commands ?? []).includes('"kind":"transfer"')) continue;
+        if (page.priority !== "same" || page.overlapForbidden !== true) {
+          page.priority = "same";
+          page.overlapForbidden = true;
+          promoted = true;
+        }
+      }
+      if (promoted) out.push(`막힌 칸 출구 「${ev.name || ev.id}」(${map.name || map.id} ${ev.x},${ev.y}) → 부딪혀 열림 보정`);
+    }
+  }
+  return out;
+}
+
+/**
+ * 보스·적 이벤트가 전투 승리 후 전환되는 뒷페이지에서 priority:"same" 를 유지하면
+ * 1칸 통로·콘솔 앞을 영구히 막아 진행 불능(softlock)을 일으킨다(jrpg1-05 sp_kronos_event).
+ * 앞 페이지에 battleProcessing 이 있고, 뒤의 조건부 비전투 페이지가 투명하거나 상호작용 명령이 없으면 priority:"below" 로 내려 통로를 연다.
+ */
+function unblockDefeatedBossEvents(project: Project): string[] {
+  const out: string[] = [];
+  for (const map of Object.values(project.maps)) {
+    for (const ev of map.events ?? []) {
+      const pages = ev.pages ?? [];
+      if (pages.length < 2) continue;
+      let sawBattle = false;
+      let fixed = false;
+      for (const page of pages) {
+        const hasBattle = JSON.stringify(page.commands ?? []).includes('"kind":"battleProcessing"');
+        if (hasBattle) { sawBattle = true; continue; }
+        if (!sawBattle) continue;
+        const hasCondition = (page.conditions?.length ?? 0) > 0;
+        if (!hasCondition || page.priority !== "same") continue;
+        const graphic = page.graphic as { transparent?: boolean; sprite?: unknown; appearanceId?: string; characterResourceId?: string } | undefined;
+        const isInvisible = !graphic || graphic.transparent === true || (!graphic.sprite && !graphic.appearanceId && !graphic.characterResourceId);
+        const isEmpty = (page.commands?.length ?? 0) === 0;
+        if (isInvisible || isEmpty) {
+          page.priority = "below";
+          fixed = true;
+        }
+      }
+      if (fixed) out.push(`처치 후 통로 막힘 해제: 「${ev.name || ev.id}」(${map.name || map.id} ${ev.x},${ev.y}) → priority:below`);
+    }
+  }
+  return out;
 }

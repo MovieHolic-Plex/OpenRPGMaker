@@ -1,0 +1,45 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "modern_campus",
+  "totalPacks": 3,
+  "totalSprites": 280,
+  "totalTiles": 1670,
+  "packs": [
+    {
+      "category": "mc01_academic_labs_studios",
+      "packId": "world-obj-modern-campus-mc01",
+      "nameKo": "현대 캠퍼스 강의실·과학실·미술실·음악실·방송실·보건실·도서관",
+      "sprites": 100,
+      "tiles": 532,
+      "sheetSize": [
+        384,
+        368
+      ],
+      "distDir": "tiledata/world-objects/modern_campus/mc01_academic_labs_studios/dist-pack"
+    },
+    {
+      "category": "mc02_dorm_cafeteria_gym_club",
+      "packId": "world-obj-modern-campus-mc02",
+      "nameKo": "현대 캠퍼스 기숙사·학생식당·매점·체육관·동아리방·옥상",
+      "sprites": 100,
+      "tiles": 581,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "distDir": "tiledata/world-objects/modern_campus/mc02_dorm_cafeteria_gym_club/dist-pack"
+    },
+    {
+      "category": "mc03_quad_plaza_transit_fest",
+      "packId": "world-obj-modern-campus-mc03",
+      "nameKo": "현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스",
+      "sprites": 80,
+      "tiles": 557,
+      "sheetSize": [
+        384,
+        384
+      ],
+      "distDir": "tiledata/world-objects/modern_campus/mc03_quad_plaza_transit_fest/dist-pack"
+    }
+  ]
+}

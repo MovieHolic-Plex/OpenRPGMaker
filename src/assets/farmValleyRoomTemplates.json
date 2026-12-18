@@ -1,0 +1,522 @@
+{
+  "version": 1,
+  "source": "scripts/content/ogv2-gold-wave3/bake_wave3_all.py — 농장·목장 계곡 Carbon 골드 방 견본",
+  "templates": {
+    "farm_valley": [
+      {
+        "id": "fv-farmhouse:farm_kitchen_parlor#0",
+        "map": "fv-farmhouse",
+        "building": "fv_farmhouse",
+        "kind": "farm_kitchen_parlor",
+        "w": 13,
+        "h": 9,
+        "floor": "fm-ter-pine-floor",
+        "wall": "fm-in-wall-cottage",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-in-hearth-kitchen",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-in-brick-fireplace",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-pie-pantry-hutch",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-in-harvest-dining-table",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-floral-settee-sofa",
+            "x": 8,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-in-rocking-chair-yarn",
+            "x": 10,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "fv-farmhouse:cottage_bedroom#0",
+        "map": "fv-farmhouse",
+        "building": "fv_farmhouse",
+        "kind": "cottage_bedroom",
+        "w": 11,
+        "h": 8,
+        "floor": "fm-f18-ter-oak-plank-floor",
+        "wall": "fm-in-wall-cottage",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-canopy-patchwork-bed",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-pine-wardrobe",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-almanac-bookshelf",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-sunburst-oval-rug",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-washstand-pitcher",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-in-farm-ledger-desk",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-general-store:seed_general_hall#0",
+        "map": "fv-general-store",
+        "building": "fv_general_store",
+        "kind": "seed_general_hall",
+        "w": 12,
+        "h": 8,
+        "floor": "fm-f18-ter-oak-plank-floor",
+        "wall": "fm-f18-in-wall-store",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-seed-packet-rack",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-in-seed-apron-cupboard",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-farm-tool-wall",
+            "x": 8,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-bulk-grain-bins",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-general-cash-counter",
+            "x": 6,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-general-store:grange_backroom#0",
+        "map": "fv-general-store",
+        "building": "fv_general_store",
+        "kind": "grange_backroom",
+        "w": 10,
+        "h": 8,
+        "floor": "fm-ter-pine-floor",
+        "wall": "fm-f18-in-wall-store",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-harvest-trophy-case",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-grange-rostrum-desk",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-bonsai-orchid-table",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-seedling-heat-lamp",
+            "x": 6,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-winery-cellar:oak_cask_cellar#0",
+        "map": "fv-winery-cellar",
+        "building": "fv_winery",
+        "kind": "oak_cask_cellar",
+        "w": 13,
+        "h": 8,
+        "floor": "fm-f18-ter-cellar-brick-floor",
+        "wall": "fm-f18-in-wall-winery",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-giant-oak-cask",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-wine-bottle-wall",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-copper-alembic-still",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-grape-crusher-vat",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-cellar-crate-stack",
+            "x": 9,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-winery-cellar:tasting_parlor#0",
+        "map": "fv-winery-cellar",
+        "building": "fv_winery",
+        "kind": "tasting_parlor",
+        "w": 11,
+        "h": 8,
+        "floor": "fm-f18-ter-oak-plank-floor",
+        "wall": "fm-f18-in-wall-tavern",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-tasting-bar-counter",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-upright-country-piano",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-woven-runner-rug",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-checkered-tea-table",
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-cider-tavern:cider_taproom#0",
+        "map": "fv-cider-tavern",
+        "building": "fv_cider_tavern",
+        "kind": "cider_taproom",
+        "w": 13,
+        "h": 9,
+        "floor": "fm-f18-ter-oak-plank-floor",
+        "wall": "fm-f18-in-wall-tavern",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-tavern-tap-bar",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-hearth-stew-cauldron",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-country-booth-table",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-community-banquet-row",
+            "x": 6,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-cider-tavern:hearth_bakery#0",
+        "map": "fv-cider-tavern",
+        "building": "fv_cider_tavern",
+        "kind": "hearth_bakery",
+        "w": 11,
+        "h": 8,
+        "floor": "fm-f18-ter-cellar-brick-floor",
+        "wall": "fm-in-wall-cottage",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-cast-iron-cookstove",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-bread-cooling-rack",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-farmhouse-sink-pump",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-bakery-glass-case",
+            "x": 2,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-dairy-barn:dairy_creamery#0",
+        "map": "fv-dairy-barn",
+        "building": "fv_dairy_barn",
+        "kind": "dairy_creamery",
+        "w": 12,
+        "h": 8,
+        "floor": "fm-f18-ter-flagstone-patio",
+        "wall": "fm-f18-in-wall-creamery",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-cheese-aging-shelf",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-stainless-milk-vat",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-incubator-brooder",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-butter-packing-table",
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-dairy-barn:tack_vet_barn#0",
+        "map": "fv-dairy-barn",
+        "building": "fv_dairy_barn",
+        "kind": "tack_vet_barn",
+        "w": 11,
+        "h": 8,
+        "floor": "fm-ter-pine-floor",
+        "wall": "fm-in-wall-barn",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-in-barn-stall-partition",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-saddle-tack-rack",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-vet-exam-table",
+            "x": 5,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-country-smithy:plowshare_forge#0",
+        "map": "fv-country-smithy",
+        "building": "fv_country_smithy",
+        "kind": "plowshare_forge",
+        "w": 12,
+        "h": 8,
+        "floor": "fm-ter-cobble-yard",
+        "wall": "fm-f18-in-wall-smithy",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-coal-bellows-forge",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-horseshoe-wall-board",
+            "x": 5,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-plowshare-rack",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-anvil-stump-quench",
+            "x": 3,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-iron-ingot-crate",
+            "x": 8,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "fv-country-smithy:carpentry_shop#0",
+        "map": "fv-country-smithy",
+        "building": "fv_country_smithy",
+        "kind": "carpentry_shop",
+        "w": 10,
+        "h": 8,
+        "floor": "fm-ter-pine-floor",
+        "wall": "fm-in-wall-barn",
+        "items": [
+          {
+            "t": "o",
+            "id": "fm-f18-in-carpentry-sawbench",
+            "x": 2,
+            "y": 3
+          },
+          {
+            "t": "o",
+            "id": "fm-f18-in-counter-divider",
+            "x": 5,
+            "y": 5
+          }
+        ]
+      }
+    ]
+  },
+  "programs": {
+    "farm_valley": {
+      "fv_farmhouse": [
+        {
+          "map": "fv-farmhouse",
+          "kinds": [
+            "farm_kitchen_parlor",
+            "cottage_bedroom"
+          ]
+        }
+      ],
+      "fv_general_store": [
+        {
+          "map": "fv-general-store",
+          "kinds": [
+            "seed_general_hall",
+            "grange_backroom"
+          ]
+        }
+      ],
+      "fv_winery": [
+        {
+          "map": "fv-winery-cellar",
+          "kinds": [
+            "oak_cask_cellar",
+            "tasting_parlor"
+          ]
+        }
+      ],
+      "fv_cider_tavern": [
+        {
+          "map": "fv-cider-tavern",
+          "kinds": [
+            "cider_taproom",
+            "hearth_bakery"
+          ]
+        }
+      ],
+      "fv_dairy_barn": [
+        {
+          "map": "fv-dairy-barn",
+          "kinds": [
+            "dairy_creamery",
+            "tack_vet_barn"
+          ]
+        }
+      ],
+      "fv_country_smithy": [
+        {
+          "map": "fv-country-smithy",
+          "kinds": [
+            "plowshare_forge",
+            "carpentry_shop"
+          ]
+        }
+      ]
+    }
+  }
+}

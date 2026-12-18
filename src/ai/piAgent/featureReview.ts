@@ -14,7 +14,11 @@ export const FEATURE_REVIEW_MAX_REBUILDS = 3;
 export const FEATURE_REVIEW_SOFT_BUDGET_MS = 12 * 60_000;
 const MAX_ITEMS = 8;
 export const FEATURE_REVIEW_MAX_CROPS = 4;
-const MEASURED_BY_RUNNER = /맨\s*바닥|빈\s*바닥|bare\s*floor|empty\s*floor/iu;
+const MEASURED_BY_RUNNER_TOKENS = ["맨바닥", "빈바닥", "barefloor", "emptyfloor"] as const;
+const isMeasuredByRunner = (text: string): boolean => {
+  const compact = text.toLowerCase().replaceAll(" ", "").replaceAll("\t", "");
+  return MEASURED_BY_RUNNER_TOKENS.some((tok) => compact.includes(tok));
+};
 
 export interface FeatureArea { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 export interface FeatureItem {
@@ -115,7 +119,7 @@ export class PiFeatureChecklist {
       if (!text && !existing) { notes.push(`${id}: 문장이 없어 뺐다`); return; }
       // 빈 바닥·통행은 실행기가 숫자로 잰다(bareFloor·도달 검사) — 그림 판정 항목으로 두면 판정자 눈과 자가 갈려 고치기 바퀴를 태운다
       // (2026-10-22 여관: 잰 빈 바닥은 통과인데 「맨바닥 ≤15%」 판정 항목이 세 바퀴 내내 실패해 방을 18×16 → 14×14 로 줄였다).
-      if (!existing && MEASURED_BY_RUNNER.test(text)) { notes.push(`${id}: 빈 바닥은 실행기가 따로 잰다 — 항목에서 뺐다`); return; }
+      if (!existing && (e.kind === "measure" || isMeasuredByRunner(text))) { notes.push(`${id}: 빈 바닥은 실행기가 따로 잰다 — 항목에서 뺐다`); return; }
       const mapId = typeof e.mapId === "string" && e.mapId ? e.mapId : existing?.mapId;
       const size = mapId ? mapExists(mapId) : undefined;
       if (mapId && !size) notes.push(`${id}: 맵 ${mapId} 이 아직 없다 — 지은 뒤 다시 채운다`);

@@ -128,8 +128,7 @@ export function renderBestiaryTab(host: HTMLElement, rerender: () => void): void
   const project = store.getCurrent();
   const config = normalizeBestiary(project.system.bestiary);
   const entries = config?.entries ?? [];
-  const add = el("button", { class: "db-bestiary-add", text: "새 괴물", attrs: { type: "button" }, dataset: { testid: "db-bestiary-add" } });
-  add.addEventListener("click", () => {
+  const createEntry = (): void => {
     writeBestiary((current) => {
       const id = nextId("bst_", current.entries.map((entry) => entry.id));
       const enemyId = project.database.enemies.find((enemy) => !current.entries.some((entry) => entry.enemyIds.includes(enemy.id)))?.id;
@@ -143,14 +142,22 @@ export function renderBestiaryTab(host: HTMLElement, rerender: () => void): void
       };
     });
     rerender();
-  });
+  };
+  const add = el("button", { class: "db-bestiary-add", text: "+ 새 괴물", attrs: { type: "button" }, dataset: { testid: "db-bestiary-add" } });
+  add.addEventListener("click", createEntry);
   const header = el("div", {
     class: "db-bestiary-head",
     children: [
-      el("p", {
-        class: "db-bestiary-intro",
-        text: "플레이어가 ESC 메뉴 「도감」에서 읽는 괴물 기록입니다. 칸마다 여는 방법을 고르세요 — 처음 만나면 · 처음 쓰러뜨리면 · 약점을 알아내면 · 조건(단서 스위치 등)이 참이면. "
-          + "잠긴 칸은 「???」로 보이고, 새 칸이 열리면 화면 구석에 「도감에 적었다」 한 줄이 뜹니다.",
+      el("div", {
+        class: "db-bestiary-heading",
+        children: [
+          el("h2", { class: "db-bestiary-title", text: "괴물 도감" }),
+          el("p", {
+            class: "db-bestiary-intro",
+            text: "플레이어가 ESC 메뉴 「도감」에서 읽는 괴물 기록입니다. 칸마다 여는 방법을 고르세요 — 처음 만나면 · 처음 쓰러뜨리면 · 약점을 알아내면 · 조건(단서 스위치 등)이 참이면. "
+              + "잠긴 칸은 「???」로 보이고, 새 칸이 열리면 화면 구석에 「도감에 적었다」 한 줄이 뜹니다.",
+          }),
+        ],
       }),
       add,
     ],
@@ -165,15 +172,27 @@ export function renderBestiaryTab(host: HTMLElement, rerender: () => void): void
       textField("메뉴 이름(12자)", "db-bestiary-title", config?.title ?? "", (value) => writeBestiary((current) => ({ ...current, title: value.trim().slice(0, 12) || undefined }))),
     ],
   });
+  const emptyCta = el("button", { class: "db-bestiary-add", text: "+ 새 괴물 만들기", attrs: { type: "button" } });
+  emptyCta.addEventListener("click", createEntry);
+  const emptyCard = el("div", {
+    class: "db-bestiary-empty",
+    dataset: { testid: "db-bestiary-empty" },
+    children: [
+      el("h3", { class: "db-bestiary-empty-title", text: "아직 등록된 괴물이 없습니다" }),
+      el("p", {
+        class: "db-bestiary-empty-copy",
+        text: "전투에서 만난 적의 외형·습성·약점을 도감 항목으로 묶어 플레이어에게 수집 재미를 줄 수 있습니다.",
+      }),
+      emptyCta,
+    ],
+  });
   host.append(el("div", {
     class: "db-bestiary-view",
     dataset: { testid: "db-bestiary-view", count: String(entries.length) },
     children: [
       header,
       settings,
-      ...(entries.length
-        ? entries.map((entry) => entryCard(project, entry, rerender))
-        : [el("p", { class: "db-ws-empty", text: "아직 괴물이 없습니다. 「새 괴물」로 첫 항목을 만드세요.", dataset: { testid: "db-bestiary-empty" } })]),
+      ...(entries.length ? entries.map((entry) => entryCard(project, entry, rerender)) : [emptyCard]),
     ],
   }));
 }

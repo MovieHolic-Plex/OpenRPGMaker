@@ -33,15 +33,27 @@
 //  - scene-route-through-actor     장면 경로가 그 자리에 서 있는(움직이지 않는) 다른 인물의 칸을 지나간다 — 엔진이 그 걸음을 건너뛰어 엉뚱한 칸에서 멈춘다
 //  - scene-actor-under-furniture   보이는 인물을 «위층(upper)» 가구 칸(의자 등받이·탁자처럼 인물보다 앞에 그려지는 막힌 칸)에 세운다 — 가구가 얼굴을 덮는다(위를 보고 앉힌 인물은 예외)
 //  - scene-route-interrupted       기다리지 않는 긴 경로(퇴장 등)가 도는 인물에게 같은 장면이 다시 이동·돌기를 시킨다 — 뒤 명령이 앞 경로를 갈아 끼워 인물이 길 한가운데 멈춘다
+//  - scene-vnlook-overrides-dialogue-style  system.dialogueStyle 이 명시됐는데 meta.oprnVnLook 이 다른 프리셋으로 덮어쓰고 있다
+//  - scene-changeface-shadowed-resource     changeFace 에 appearanceId 와 비표정 resourceId 가 함께 있어 appearanceId 가 resourceId 를 가린다
+//  - scene-river-diagonal-seam              물(강·호수) 타일이 직교 연결 없이 대각선으로만 맞닿아 계단 이음새가 생긴다
+//  - scene-ending-duplicate-epilogue        맵 이벤트가 이미 showPicture+대사로 에필로그를 연출하고 triggerEnding 을 부르는데 endings[].epilogue 도 비어 있지 않아 이중 재생된다
+//  - scene-event-name-dev-note              조사(action) 이벤트의 event.name 에 개발 메모(—·TODO·긴 id)가 남아 하단 «Z 조사 · …» 안내가 잘리거나 그대로 노출된다
+//  - scene-portrait-mode-mixed              흉상(bust)·전신(full) 게임에 48×48 네모 얼굴(face)이 섞였거나, 필드에서 흉상이 있는 화자가 전투 이벤트(battleEventPages)에서 무초상으로 말한다
 
 import { nestedCommandLists } from "../authoredCommandIndex";
 import type { Command, Dir, EventPage, GameEvent, GameMap, MoveCommand, Project, TilesetDef } from "../types";
 import { canMove, isPassable } from "../collision";
+import { starSortsWithRowOnMap } from "../starPropDepth";
 import { resolveMapCameraZoom } from "../cameraZoom";
 import { passageMarkForTile } from "../tilesetPassage";
 import { createTransitSim, transitPose, transitRectCells } from "../mapTransit";
 import handInteriorSpec from "@/assets/handInteriorSpec.json" with { type: "json" };
 import { sharedPortraitNativeGaze } from "@/assets/sharedPortraitAssets";
+import { DEFAULT_DIALOGUE_STYLE_ID } from "../dialogueStyles";
+import { isAppearanceExpressionResource } from "../characterAppearances";
+import { isCombinedTownCompatibleTileset } from "../tilesetHarness/combinedTown";
+import { isWaterChipsetTile } from "../defaults/chipsetMapping";
+import { isLakeAutotileTile } from "../defaults/lakeAutotile";
 import type { LintIssue } from "./projectLint";
 import { listGallerySlots } from "../vnExtras";
 import { usesRelationshipMenu } from "../relationshipMenu";
@@ -1288,7 +1300,8 @@ function checkActorHeadUnderUpper(project: Project, issues: LintIssue[]): void {
     if (!tileset || !upper) continue;
     const covered = (c: Cell): boolean => {
       if (c.y <= 0) return false;
-      // 막힌(×) 위층 가구는 인물과 y 정렬되어 아래 줄 인물이 앞에 그려진다. 덮는 것은 「항상 위」(★) 위층 타일뿐이다(characterDepth).
+      // 막힌(×) 위층 가구·벽면·밑동 없는 실내 ★ 소품은 제 줄로 y 정렬되어 아래 줄 인물이 앞에 그려진다(starSortsWithRowOnMap).
+      if (starSortsWithRowOnMap(map, tileset, c.x, c.y - 1)) return false;
       const at = (c.y - 1) * map.width + c.x;
       const overlay = (map as { upperOverlayTiles?: readonly number[] }).upperOverlayTiles;
       return [upper[at], overlay?.[at]].some((tile) => {
@@ -1305,10 +1318,14 @@ function checkActorHeadUnderUpper(project: Project, issues: LintIssue[]): void {
       seen.add(key);
       issues.push({
         severity: "warning", code: "scene-actor-head-under-upper", mapId: map.id, eventId: host, x: at.x, y: at.y,
-        message: `인물 ${id} 가 (${at.x},${at.y}) 에 서는데 바로 위 칸에 인물보다 항상 위에 그려지는 위층 소품(★, 계산대 위 물건 등)이 있다 — 소품이 머리를 덮는다. 위 칸이 비었거나 막힌 가구(y 정렬)인 칸에 세운다.`,
+        message: `인물 ${id} 가 (${at.x},${at.y}) 에 서는데 바로 위 칸에 인물보다 항상 위에 그려지는 위층 소품(★, 처마·수관 등)이 있다 — 소품이 머리를 덮는다. 위 칸이 비었거나 막힌 가구(y 정렬)인 칸에 세운다.`,
       });
     };
     for (const host of map.events ?? []) {
+      const hasTransfer = pagesOf(host).some((p) => [...walk(p.commands)].some((cmd) => cmd.kind === "transfer"));
+      if (!hasTransfer && pagesOf(host).some((p) => visibleGraphic(p)) && isPassable(project, map, host.x, host.y) && covered(host)) {
+        report(host.id, { x: host.x, y: host.y }, host.id);
+      }
       for (const page of pagesOf(host)) {
         const pos = new Map<string, Cell>();
         for (const command of walk(page.commands)) {
@@ -1540,7 +1557,10 @@ function checkBustFacing(project: Project, issues: LintIssue[]): void {
       for (const page of pagesOf(host)) {
         for (const command of walk(page.commands)) {
           if (command.kind !== "changeFace" || !command.flipHorizontally) continue;
-          if (!sharedPortraitNativeGaze(command.resourceId)) continue;
+          const nativeGaze = sharedPortraitNativeGaze(command.resourceId)
+            ?? project.assets?.uploaded?.[command.resourceId]?.meta?.nativeGaze
+            ?? null;
+          if (!nativeGaze) continue;
           if (seen.has(command.resourceId)) continue;
           seen.add(command.resourceId);
           issues.push({
@@ -1550,6 +1570,131 @@ function checkBustFacing(project: Project, issues: LintIssue[]): void {
         }
       }
     }
+  }
+}
+
+/**
+ * system.dialogueStyle 을 명시했는데 meta.oprnVnLook 이 다른 프리셋으로 남아 있으면 CSS 특이도상 vnLook 이 이겨서
+ * 대사창 스타일 교체가 화면에 전혀 반영되지 않는다(프리렌 1화 실측 2026-12-04).
+ */
+function checkVnLookDialogueStyleConflict(project: Project, issues: LintIssue[]): void {
+  const style = project.system?.dialogueStyle;
+  const vnLook = project.meta?.oprnVnLook;
+  if (!style || style === DEFAULT_DIALOGUE_STYLE_ID || !vnLook) return;
+  if (vnLook.preset === style) return;
+  issues.push({
+    severity: "warning",
+    code: "scene-vnlook-overrides-dialogue-style",
+    message: `system.dialogueStyle("${style}")가 설정됐지만 meta.oprnVnLook("${vnLook.preset}")이 대사창 CSS를 덮어쓰고 있어 화면에 반영되지 않는다 — set_project_settings(dialogue.style) 또는 set_vn_look(preset:"default")로 vnLook을 해제한다.`,
+  });
+}
+
+/**
+ * changeFace 에 appearanceId 와 비표정 resourceId 가 동시에 있으면 런타임은 appearanceId 기본 슬롯을 우선한다
+ * (프리렌 1화 실측 2026-12-04). 표정 교체는 resourceId 단독 또는 appearanceId + expression 으로 지정한다.
+ */
+function checkChangeFaceShadowedResource(project: Project, issues: LintIssue[]): void {
+  for (const map of Object.values(project.maps)) {
+    for (const host of map.events ?? []) {
+      let reported = false;
+      for (const page of pagesOf(host)) {
+        if (reported) break;
+        for (const command of walk(page.commands)) {
+          if (command.kind !== "changeFace") continue;
+          if (!command.appearanceId || !command.resourceId?.trim() || command.expression) continue;
+          if (isAppearanceExpressionResource(project, command.appearanceId, command.resourceId)) continue;
+          reported = true;
+          issues.push({
+            severity: "warning",
+            code: "scene-changeface-shadowed-resource",
+            mapId: map.id,
+            eventId: host.id,
+            x: host.x,
+            y: host.y,
+            message: `이벤트 ${host.id} 의 changeFace 에 appearanceId("${command.appearanceId}")와 resourceId("${command.resourceId}")가 함께 있어 기본 외형이 명시 그림을 가린다 — 표정 교체는 resourceId 단독 또는 appearanceId + expression 으로 지정한다.`,
+          });
+          break;
+        }
+      }
+    }
+  }
+}
+
+const WATER_TILE_LABEL = /(?:물|강|호수|바다|연못|하천|수면|\bwater\b|\briver\b|\blake\b|\bsea\b|\bocean\b)/iu;
+const WATER_TILE_EXCLUDE = /다리|교량|부두|선착장|배|보트|데크|폭포|bridge|dock|pier|boat|deck|waterfall/iu;
+
+function waterTileSet(tileset: TilesetDef | undefined): Set<number> {
+  const out = new Set<number>();
+  if (!tileset) return out;
+  const combined = isCombinedTownCompatibleTileset(tileset);
+  const metaMap = (tileset as { tileMeta?: Record<number, (TileMetaLike & { category?: string }) | undefined> }).tileMeta;
+  if (metaMap) {
+    for (const [k, m] of Object.entries(metaMap)) {
+      if (!m) continue;
+      const id = Number(k);
+      if (!Number.isFinite(id)) continue;
+      const text = `${m.label ?? ""} ${(m.tags ?? []).join(" ")} ${m.category ?? ""}`;
+      if (WATER_TILE_EXCLUDE.test(text)) continue;
+      if (m.category === "water" || WATER_TILE_LABEL.test(text)) out.add(id);
+    }
+  }
+  for (const group of tileset.autotileGroups ?? []) {
+    const label = `${group.id ?? ""} ${group.name ?? ""}`;
+    if (WATER_TILE_EXCLUDE.test(label)) continue;
+    if (WATER_TILE_LABEL.test(label)) {
+      for (const id of group.memberTileIds ?? []) out.add(id);
+    }
+  }
+  if (combined) {
+    // 합본 마을 시트의 물·호수 오토타일 id
+    for (let id = 0; id < 960; id += 1) {
+      if (isWaterChipsetTile(id) || isLakeAutotileTile(id, tileset)) out.add(id);
+    }
+  }
+  return out;
+}
+
+/**
+ * 물 타일이 직교 연결 없이 2×2 체커보드(대각선)로만 닿으면 1칸 계단 이음새가 드러난다(프리렌 1화 맵 4·5 강 실측 2026-12-04).
+ * 의도된 작은 웅덩이 1곳은 넘어가고, 같은 맵에 대각 계단 이음새가 2곳 이상이면 경고한다.
+ */
+function checkRiverDiagonalSeam(project: Project, issues: LintIssue[]): void {
+  for (const map of Object.values(project.maps)) {
+    const tileset = project.tilesets[map.tilesetId];
+    const waters = waterTileSet(tileset);
+    if (waters.size === 0) continue;
+    const W = map.width, H = map.height;
+    const lower = map.lowerTiles;
+    const upper = map.upperTiles;
+    if (!lower || W < 2 || H < 2) continue;
+    const isWater = (x: number, y: number): boolean => {
+      const i = y * W + x;
+      if ((upper?.[i] ?? -1) >= 0) return false;
+      return waters.has(lower[i] ?? -1);
+    };
+    let count = 0;
+    let fx = -1, fy = -1;
+    for (let y = 0; y < H - 1; y += 1) {
+      for (let x = 0; x < W - 1; x += 1) {
+        const a = isWater(x, y);
+        const b = isWater(x + 1, y);
+        const c = isWater(x, y + 1);
+        const d = isWater(x + 1, y + 1);
+        if ((a && d && !b && !c) || (!a && !d && b && c)) {
+          if (fx < 0) { fx = x; fy = y; }
+          count += 1;
+        }
+      }
+    }
+    if (count < 2) continue;
+    issues.push({
+      severity: "warning",
+      code: "scene-river-diagonal-seam",
+      mapId: map.id,
+      x: fx,
+      y: fy,
+      message: `맵 ${map.name || map.id} 에 물 타일 대각선 계단 이음새가 ${count}곳 있다(첫 위치 ${fx},${fy}) — 직교(상하좌우)로 폭 2칸 이상 이어지게 강·해안선을 곧게 다듬는다.`,
+    });
   }
 }
 
@@ -1592,14 +1737,12 @@ function checkMapSmallerThanScreen(project: Project, issues: LintIssue[]): void 
     const zoom = resolveMapCameraZoom(project.system, map);
     const covered = Math.min(1, (box.w * ts * zoom) / sw) * Math.min(1, (box.h * ts * zoom) / sh);
     const voidShare = 1 - covered;
+    // 오너 결정(2026-11-04 · 2026-12-07): 14×10 이상 일반 실내 방은 1× 자연 배율로 가운데 배치한다 — zoom:2 과대 확대를 유도하지 않는다.
+    if (box.w >= 14 && box.h >= 10) continue;
     if (voidShare <= MAX_VOID_SHARE) continue;
-    const canZoomTwo = zoom < 2 && Math.floor(Math.min(sw / (ts * 12), sh / (ts * 8))) >= 2;
-    const zoomHint = canZoomTwo
-      ? "거나, 방 맵에만 정수 배율 2배(set_map_properties의 zoom:2 — 소수·3배 이상·playResolution 변경 금지)를 건다."
-      : "다(이 해상도에서는 2배 확대 시 시야가 너무 좁아지므로 zoom·playResolution을 바꾸지 않는다).";
     issues.push({
       severity: "warning", code: "scene-map-smaller-than-screen", mapId: map.id,
-      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / ts)}×${Math.ceil(sh / ts)}칸) 보다 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — 바깥 풍경·벽 줄을 덧대 화면 크기까지 넓히${zoomHint}`,
+      message: `맵 ${map.id}(그려진 칸 ${box.w}×${box.h}, 기본 배율 ${zoom}배) 이 화면 ${sw}×${sh}(${Math.ceil(sw / (ts * zoom))}×${Math.ceil(sh / (ts * zoom))}칸) 보다 지나치게 작아 화면의 ${Math.round(voidShare * 100)}% 가 검은 둘레다 — zoom을 억지로 키우지 말고 바깥 풍경·벽·방 공간을 16×12 이상으로 넓힌다.`,
     });
   }
 }
@@ -1746,14 +1889,94 @@ function checkEndingUnderFade(project: Project, issues: LintIssue[]): void {
           }
           if (command.kind !== "triggerEnding" || !covered) continue;
           const ending = endings.get((command as { endingId?: string }).endingId ?? "");
-          const hasPicture = (ending?.epilogue ?? []).some((beat) => (beat as { kind?: string }).kind === "picture");
+          const hasPicture = (ending?.epilogue ?? []).some((beat) => (beat as { kind?: string }).kind === "picture")
+            || Boolean((ending as { presentation?: { backgroundResourceId?: string } } | undefined)?.presentation?.backgroundResourceId);
           if (!hasPicture) continue;
           issues.push({
             severity: "warning", code: "scene-ending-under-fade", mapId: map.id, eventId: host.id, x: host.x, y: host.y,
-            message: `이벤트 ${host.id} 가 화면을 검게 덮은(fadeOut) 채 엔딩 ${ending?.id} 를 부른다 — 에필로그 그림이 검은 덮개 아래에 그려져 글만 검은 화면에 뜬다. 같은 그림(같은 pictureId)을 먼저 띄우고 fadeIn 한 뒤 엔딩을 부른다.`,
+            message: `이벤트 ${host.id} 가 화면을 검게 덮은(fadeOut) 채 엔딩 ${ending?.id} 를 부른다 — 에필로그 그림이나 엔딩 카드가 검은 덮개 아래에 그려져 화면이 암전된다. 그림을 띄운 채 fadeIn 뒤 엔딩을 부른다.`,
           });
         }
       }
+    }
+  }
+}
+
+/**
+ * 맵 이벤트가 이미 showPicture + 대사로 에필로그를 연출한 뒤 그림을 지우지 않고 triggerEnding 을 부르는데
+ * endings[].epilogue 에도 비트가 남아 있으면 에필로그가 두 번 재생되고 2회차 뒤로 맵이 노출된다(프리렌 1화 실측 2026-12-05).
+ */
+function checkEndingDuplicateEpilogue(project: Project, issues: LintIssue[]): void {
+  const endings = new Map((project.endings ?? []).map((e) => [e.id, e] as const));
+  for (const map of Object.values(project.maps)) {
+    for (const host of map.events ?? []) {
+      for (const page of pagesOf(host)) {
+        const shownPictures = new Set<number>();
+        let textAfterPicture = false;
+        for (const command of walk(page.commands)) {
+          if (command.kind === "showPicture") {
+            const pid = Number((command as { pictureId?: unknown }).pictureId ?? 1);
+            shownPictures.add(Number.isFinite(pid) ? pid : 1);
+            continue;
+          }
+          if (command.kind === "erasePicture") {
+            const pid = Number((command as { pictureId?: unknown }).pictureId ?? 1);
+            shownPictures.delete(Number.isFinite(pid) ? pid : 1);
+            if (shownPictures.size === 0) textAfterPicture = false;
+            continue;
+          }
+          if (command.kind === "text" && shownPictures.size > 0) {
+            textAfterPicture = true;
+            continue;
+          }
+          if (command.kind !== "triggerEnding") continue;
+          if (shownPictures.size === 0 || !textAfterPicture) continue;
+          const ending = endings.get((command as { endingId?: string }).endingId ?? "");
+          const epilogueLen = ending?.epilogue?.length ?? 0;
+          if (!ending || epilogueLen === 0) continue;
+          issues.push({
+            severity: "warning",
+            code: "scene-ending-duplicate-epilogue",
+            mapId: map.id,
+            eventId: host.id,
+            x: host.x,
+            y: host.y,
+            message: `이벤트 ${host.id} 가 이미 showPicture·대사로 에필로그를 연출한 뒤 triggerEnding(${ending.id}) 을 부르는데 endings[].epilogue 에도 ${epilogueLen}개 비트가 남아 있다 — 에필로그가 두 번 재생된다. 이벤트에서 직접 연출했다면 endings[].epilogue 를 [] 로 비운다.`,
+          });
+        }
+      }
+    }
+  }
+}
+
+const DEV_NOTE_NAME_RE = /(?:\s[—–]\s|\s--\s|\b(?:TODO|FIXME|DEBUG)\b|\[dev\]|^(?:ev|evt|npc|prop|obj)_[a-z0-9_]+\s+\S)/iu;
+
+/**
+ * 플레이어가 조사(action)하는 이벤트의 event.name 은 하단 상호작용 알약(«Z 조사 · <이름>»)에 그대로 노출된다.
+ * 개발 메모(—·TODO·긴 내부 ID)나 24자 초과 설명을 넣으면 UI 에 잘려 노출된다(프리렌 1화 실측 2026-12-05).
+ */
+function checkInteractiveEventDevName(project: Project, issues: LintIssue[]): void {
+  for (const map of Object.values(project.maps)) {
+    for (const host of map.events ?? []) {
+      const name = (host.name ?? "").trim();
+      if (!name) continue;
+      if (!DEV_NOTE_NAME_RE.test(name) && name.length <= 24) continue;
+      const pages = pagesOf(host);
+      const isPlayerInteractive = pages.some((pg) => {
+        const trigger = pg.trigger?.kind ?? host.trigger?.kind ?? "action";
+        if (trigger !== "action") return false;
+        return (pg.commands ?? []).some((cmd) => cmd.kind === "text" || cmd.kind === "choices");
+      });
+      if (!isPlayerInteractive) continue;
+      issues.push({
+        severity: "warning",
+        code: "scene-event-name-dev-note",
+        mapId: map.id,
+        eventId: host.id,
+        x: host.x,
+        y: host.y,
+        message: `조사 이벤트 ${host.id} 의 이름("${name}")에 개발 메모나 과도한 길이(${name.length}자)가 들어 있다 — 하단 «Z 조사 · …» 안내에 그대로 노출돼 잘린다. 2~10자 한국어 명칭으로 바꾼다.`,
+      });
     }
   }
 }
@@ -1840,6 +2063,100 @@ function checkPuzzleSingleState(project: Project, issues: LintIssue[]): void {
   }
 }
 
+function classifyPortraitResourceMode(project: Project, appearanceId: string | undefined, resourceId: string): "bust" | "full" | "face" | null {
+  const rid = resourceId.trim();
+  if (!rid || isAppearanceExpressionResource(project, appearanceId, rid)) return null;
+  if (/(?:^appearance-full|-full(?:-|$))/iu.test(rid)) return "full";
+  if (/(?:^appearance-bust|-bust(?:-|$))/iu.test(rid)) return "bust";
+  return "face";
+}
+
+function checkPortraitModeMixed(project: Project, issues: LintIssue[]): void {
+  const modes = new Map<"bust" | "full" | "face", { count: number; where: string; mapId?: string; eventId?: string }>();
+  const speakerHasPortrait = new Set<string>();
+  const recordMode = (mode: "bust" | "full" | "face", where: string, mapId?: string, eventId?: string): void => {
+    const cur = modes.get(mode);
+    if (cur) cur.count += 1;
+    else modes.set(mode, { count: 1, where, mapId, eventId });
+  };
+  const inspectSequential = (commands: readonly Command[] | undefined, where: string, mapId?: string, eventId?: string): void => {
+    let activeFace = "";
+    let activeAppearance: string | undefined;
+    for (const cmd of commands ?? []) {
+      if (!cmd || typeof cmd !== "object") continue;
+      if (cmd.kind === "changeFace") {
+        activeFace = typeof cmd.resourceId === "string" ? cmd.resourceId.trim() : "";
+        activeAppearance = typeof (cmd as { appearanceId?: unknown }).appearanceId === "string" ? (cmd as { appearanceId: string }).appearanceId : undefined;
+        const mode = classifyPortraitResourceMode(project, activeAppearance, activeFace);
+        if (mode) recordMode(mode, where, mapId, eventId);
+      } else if (cmd.kind === "text") {
+        const spk = typeof cmd.speaker === "string" ? cmd.speaker.trim() : "";
+        if (spk && activeFace && classifyPortraitResourceMode(project, activeAppearance, activeFace)) {
+          speakerHasPortrait.add(spk);
+        }
+      }
+      for (const branch of nestedCommandLists(cmd)) inspectSequential(branch, where, mapId, eventId);
+    }
+  };
+  for (const map of Object.values(project.maps)) {
+    for (const event of map.events ?? []) {
+      for (const page of pagesOf(event)) {
+        inspectSequential(page.commands, `${map.id} ${event.id}`, map.id, event.id);
+      }
+    }
+  }
+  for (const ce of project.commonEvents ?? []) {
+    inspectSequential(ce.commands, `공통 이벤트 ${ce.id}`);
+  }
+  for (const troop of project.database?.troops ?? []) {
+    for (const page of troop.battleEventPages ?? []) {
+      inspectSequential(page.commands, `부대 ${troop.id} ${page.id}`);
+    }
+  }
+
+  const bustOrFull = (modes.get("bust")?.count ?? 0) + (modes.get("full")?.count ?? 0);
+  const faceEntry = modes.get("face");
+  if (bustOrFull > 0 && faceEntry && faceEntry.count > 0) {
+    issues.push({
+      severity: "warning",
+      code: "scene-portrait-mode-mixed",
+      mapId: faceEntry.mapId,
+      eventId: faceEntry.eventId,
+      message: `대화 초상 규격이 섞였다: 흉상·전신 ${bustOrFull}곳 vs 48×48 네모 얼굴 ${faceEntry.count}곳(예: ${faceEntry.where}) — 한 게임 안에서 대화창 위 흉상과 상자 안 네모 얼굴이 번갈아 뜨면 버그로 읽힌다(Fallen Star 니나·오사). 모든 인물을 -bust-base(또는 전신/48px 한 가지 규격)와 1:1 걷기 칩 짝으로 통일한다.`,
+    });
+  }
+
+  // 필드/공통 이벤트에서 초상이 있는 화자가 전투 이벤트(battleEventPages)에서 changeFace 없이 말하면 전투 중에만 무초상이 된다.
+  for (const troop of project.database?.troops ?? []) {
+    for (const page of troop.battleEventPages ?? []) {
+      let activeFace = "";
+      let reportedPage = false;
+      const scanBattle = (commands: readonly Command[] | undefined): void => {
+        for (const cmd of commands ?? []) {
+          if (reportedPage || !cmd || typeof cmd !== "object") continue;
+          if (cmd.kind === "changeFace") {
+            activeFace = typeof cmd.resourceId === "string" ? cmd.resourceId.trim() : Boolean((cmd as { appearanceId?: string }).appearanceId) ? "appearance" : "";
+          } else if (cmd.kind === "text") {
+            const spk = typeof cmd.speaker === "string" ? cmd.speaker.trim() : "";
+            if (spk && speakerHasPortrait.has(spk) && !activeFace) {
+              reportedPage = true;
+              issues.push({
+                severity: "warning",
+                code: "scene-portrait-mode-mixed",
+                eventId: `${troop.id}:${page.id}`,
+                message: `전투 이벤트 ${troop.id}(${page.name || page.id}) 에서 화자 「${spk}」 가 초상(changeFace) 없이 말한다 — 필드 대화에서는 초상이 뜨는데 전투 중 대사에서만 얼굴이 사라진다. battleEventPages 의 화자 대사 앞에도 같은 흉상을 건다.`,
+              });
+              return;
+            }
+          }
+          for (const branch of nestedCommandLists(cmd)) scanBattle(branch);
+        }
+      };
+      scanBattle(page.commands);
+    }
+  }
+}
+
 export function lintScenePolish(project: Project): LintIssue[] {
   const issues: LintIssue[] = [];
   let gates: Gate[] = [];
@@ -1850,6 +2167,7 @@ export function lintScenePolish(project: Project): LintIssue[] {
   guard(checkTransfers);
   guard(checkNpcVanish);
   guard(checkDialogue);
+  guard(checkPortraitModeMixed);
   guard(checkDialoguePositionJump);
   guard(checkMapBgm);
   guard(checkVehicles);
@@ -1860,6 +2178,9 @@ export function lintScenePolish(project: Project): LintIssue[] {
   guard(checkSpeakerFacing);
   guard(checkRouteInterrupted);
   guard(checkBustFacing);
+  guard(checkVnLookDialogueStyleConflict);
+  guard(checkChangeFaceShadowedResource);
+  guard(checkRiverDiagonalSeam);
   guard(checkSeatedCannotStand);
   guard(checkTintClearsFade);
   guard(checkActorUnderFurniture);
@@ -1873,7 +2194,9 @@ export function lintScenePolish(project: Project): LintIssue[] {
   guard(checkRomanceFewCgScenes);
   guard(checkCommandsAfterTransfer);
   guard(checkEndingUnderFade);
+  guard(checkEndingDuplicateEpilogue);
   guard(checkEndingCardsDistinct);
+  guard(checkInteractiveEventDevName);
   guard(checkBossFootprintScale);
   guard(checkPuzzleSingleState);
   guard((p, out) => checkSceneStaging(p, out)); // 인물 연출: 화자 부재·먼 대화·서로 안 봄(sceneStagingLint.ts)

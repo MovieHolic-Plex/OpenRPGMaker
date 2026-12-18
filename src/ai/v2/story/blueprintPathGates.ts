@@ -3,7 +3,7 @@ import type { GameMap, Project } from "@/project/types";
 import type { BuildRun } from "../shared/types";
 import { eventGives } from "./blueprint";
 import { bearingWord, landmarkWord } from "../judge/objectiveWhere";
-import { norm, sameName, mapFor, isItem, josa, towardJosa, RawPage } from "./blueprintPathNames";
+import { norm, sameName, mapFor, josa, towardJosa, RawPage } from "./blueprintPathNames";
 
 /** 이벤트 페이지들이 옮겨 가는 맵 id. */
 function transfersTo(value: unknown, out: Set<string>): Set<string> {
@@ -15,9 +15,7 @@ function transfersTo(value: unknown, out: Set<string>): Set<string> {
   return out;
 }
 
-const KEY_WORD = /열쇠|키\b|key/iu;
-
-/** 청사진 needs 의 열쇠로 앞 맵 → 그 단계 맵 문을 잠근다(잠긴 페이지 + 열쇠가 있을 때의 원래 페이지). 이미 잠갔으면 그대로. */
+/** 청사진 needs 가 실제 아이템을 가리키면 앞 맵 → 그 단계 맵 문을 그 아이템으로 잠근다(잠긴 페이지 + 아이템이 있을 때의 원래 페이지). 이미 잠갔으면 그대로. */
 export function gateKeyedEntrances(run: BuildRun): string[] {
   const project = run.ctx.project;
   const bp = project.gameBlueprint;
@@ -26,11 +24,11 @@ export function gateKeyedEntrances(run: BuildRun): string[] {
   bp.steps.forEach((step, k) => {
     if (k === 0) return;
     const need = step.needs?.trim();
-    if (!need || /^(시작|없음|none|start)$/iu.test(need) || !isItem(need) || !KEY_WORD.test(need)) return;
+    if (!need) return;
     const here = mapFor(run.ctx.project, step.place);
     const prev = mapFor(run.ctx.project, bp.steps[k - 1]!.place);
     if (!here || !prev || here.id === prev.id) return;
-    const item = run.ctx.project.database.items.find((i) => sameName(i.name ?? "", need));
+    const item = run.ctx.project.database.items.find((i) => i.id === need || sameName(i.name ?? "", need));
     if (!item) return;
     for (const gate of prev.events ?? []) {
       const pages = gate.pages ?? [];
@@ -56,18 +54,7 @@ function transferArrival(value: unknown, mapId: string): { x: number; y: number 
   return undefined;
 }
 
-/** 「문을 열고 <다음 장소>로 들어간다」 — 다음 장소에 들어가는 것이 이 단계의 일인 말. */
-const ENTRY_WORD = /들어가|들어간|들어서|진입|입장|안으로/u;
-
-/**
- * 「<다음 장소>로 들어간다」 단계(열쇠 관문 gateKeyedEntrances 와 같은 틀, 2026-10-29 vm1 argon jrpg): 청사진 s2 「마왕의 문 열기」(동굴)
- * 가 「열쇠로 굳게 닫힌 문을 열고 마왕의 방으로 들어간다」 인데 그 이벤트는 스위치만 켜고 아무 데로도 옮기지 않았고, 마왕의 방은 마을 문
- * (24,0)으로 잠금 없이 들어가졌다 — 동굴의 문은 장식이 됐고 목표는 「마을로 돌아가 마왕의 방으로」를 가리켰다.
- * 단계 글(action·gives)이 다음 단계 장소 이름과 들어가는 말을 함께 담고, 다음 단계가 다른 맵이면:
- *  - 그 단계 이벤트가 켜는 스위치(다음 단계 이벤트가 조건으로 읽는 것 우선)로 다음 맵으로 들어가는 다른 문들을 잠그고,
- *  - 이 맵에 다음 맵으로 가는 문이 없으면 그 이벤트가 스위치를 켠 페이지 끝에서 다음 맵의 들어오는 자리로 옮긴다.
- * 결정적·되풀이 안전(이미 잠긴 문·이미 옮기는 페이지는 건드리지 않는다).
- */
+/** 다음 맵으로 이어지는 퍼즐·관문 단계가 켜는 스위치로 다른 입구 문을 잠근다. 결정적·되풀이 안전. */
 export function gateEntrySteps(run: BuildRun): string[] {
   const bp = run.ctx.project.gameBlueprint;
   if (!bp) return [];
@@ -85,13 +72,11 @@ export function gateEntrySteps(run: BuildRun): string[] {
   };
   bp.steps.forEach((step, k) => {
     const nextStep = bp.steps[k + 1];
-    if (!nextStep) return;
+    if (!nextStep || step.kind !== "puzzle") return;
     const cur = findEvent(step.event);
     const nxt = findEvent(nextStep.event);
     if (!cur || !nxt || cur.map.id === nxt.map.id) return;
     const target = nxt.map;
-    const words = `${step.action ?? ""} ${step.gives ?? ""}`;
-    if (!ENTRY_WORD.test(words) || !norm(words).includes(norm(String(target.name ?? nextStep.place)))) return;
     const pages = (cur.ev.pages ?? []) as unknown as RawPage[];
     const setsOf = (page: RawPage): string[] => {
       const out: string[] = [];
@@ -105,7 +90,15 @@ export function gateEntrySteps(run: BuildRun): string[] {
       walk(page.commands ?? []);
       return out;
     };
-    const readByNext = new Set([...JSON.stringify(nxt.ev.pages ?? []).matchAll(/"switchId":"([^"]+)"/gu)].map((m) => m[1]!));
+    const readByNext = new Set<string>();
+    const collectSwitches = (value: unknown): void => {
+      if (Array.isArray(value)) { value.forEach(collectSwitches); return; }
+      if (!value || typeof value !== "object") return;
+      const r = value as Record<string, unknown>;
+      if (typeof r.switchId === "string") readByNext.add(r.switchId);
+      for (const child of Object.values(r)) if (child && typeof child === "object") collectSwitches(child);
+    };
+    collectSwitches(nxt.ev.pages ?? []);
     const milestone = pages.find((page) => setsOf(page).some((id) => readByNext.has(id))) ?? pages.find((page) => setsOf(page).length > 0);
     if (!milestone) return;
     const sw = setsOf(milestone).find((id) => readByNext.has(id)) ?? setsOf(milestone)[0]!;
@@ -173,8 +166,16 @@ export function pointLockedPagesIn(project: Project): string[] {
   const TEXT_ONLY = new Set(["text", "changeFace", "wait", "playSe", "showBalloon"]);
   const named = (ev: Ev) => String((ev as { name?: string }).name ?? "").trim();
   const stepIds = new Set((project.gameBlueprint?.steps ?? []).flatMap((step) => all.filter((r) => r.ev.id === step.event || norm(named(r.ev)) === norm(step.event)).map((r) => r.ev.id)));
-  // 사물 칩(문·상자·철창 — Object 시트)은 사람이 아니다 — 「봉인된 동굴 문에게 말을 걸어 보자」가 되지 않게(2026-10-29 vm5 deepseek jrpg).
-  const person = (ev: Ev) => (ev.pages ?? []).some((p) => { const g = (p.graphic ?? {}) as { sprite?: { id?: unknown }; appearanceId?: unknown; transparent?: boolean }; return g.transparent !== true && (Boolean(g.appearanceId) || (Boolean(g.sprite) && !/charset_object|_object\d|objects?$/iu.test(String(g.sprite?.id ?? "")))); });
+  const PROGRESS_KINDS = new Set(["transfer", "setSwitch", "changeItem", "battleProcessing", "triggerEnding"]);
+  const hasProgressCmd = (list: unknown): boolean => {
+    if (Array.isArray(list)) return list.some(hasProgressCmd);
+    if (!list || typeof list !== "object") return false;
+    const rec = list as Record<string, unknown>;
+    if (typeof rec.kind === "string" && PROGRESS_KINDS.has(rec.kind)) return true;
+    return Object.values(rec).some((v) => v && typeof v === "object" && hasProgressCmd(v));
+  };
+  // 사물 칩(문·상자·철창 — Object 시트)은 사람이 아니다.
+  const person = (ev: Ev) => (ev.pages ?? []).some((p) => { const g = (p.graphic ?? {}) as { sprite?: { id?: unknown }; appearanceId?: unknown; transparent?: boolean }; const sid = String(g.sprite?.id ?? "").toLowerCase(); return g.transparent !== true && (Boolean(g.appearanceId) || (Boolean(g.sprite) && !sid.includes("object"))); });
   for (const { map, ev } of all) {
     const pages = (ev.pages ?? []) as unknown as RawPage[];
     if (pages.length < 2) continue;
@@ -185,38 +186,28 @@ export function pointLockedPagesIn(project: Project): string[] {
       .flatMap((c): { kind: "switch" | "item"; id: string }[] => c.kind === "switch" && c.switchId && c.value !== false ? [{ kind: "switch", id: c.switchId }] : c.kind === "item" && c.itemId && c.present !== false ? [{ kind: "item", id: c.itemId }] : []);
     if (need.length !== 1) continue;
     // 열림 페이지가 실제로 길을 여는 것(옮기기·켜기·주기·싸움·엔딩)만 — 인물의 진행별 잡담(대사만 바뀌는 페이지)에는 덧붙이지 않는다.
-    // 단계 순서 잠금(lockStepOrderDoorsIn)이 열림 페이지 앞에 같은 조건의 「닫힘」 대사 페이지를 끼우므로 뒤 페이지들까지 본다.
-    if (!/"kind":"(?:transfer|setSwitch|changeItem|battleProcessing|triggerEnding)"/u.test(JSON.stringify(pages.slice(lockedAt + 1).map((p) => p.commands ?? [])))) continue;
+    if (!hasProgressCmd(pages.slice(lockedAt + 1).map((p) => p.commands ?? []))) continue;
     if (person(ev) && !stepIds.has(ev.id)) continue;
     const by = setters(need[0]!.kind, need[0]!.id).filter((r) => r.ev.id !== ev.id);
     if (by.length !== 1) continue;
     const src = by[0]!;
-    // 싸워서 얻는 것이면 그 상대를 가리키지 않는다 — 아직 못 본 보스의 이름과 방을 길목이 미리 알리지 않는다(어디로 갈지는 목표 줄이 말한다).
-    // 왜(2026-11-15 은행): 순서 잠금(lockStepOrderDoorsIn)이 싸움 단계의 문에서 뺀 «먼저 잠든 왕의 묘실의 「미라 수호자」에게 말을 걸어 보자» 를 이 단계가 둘째 줄로 다시 붙였다.
     if (cmdsOf(src.ev).some((c) => c.kind === "battleProcessing")) continue;
     const name = named(src.ev);
-    if (!name || /^ev_/u.test(name)) continue;
+    if (!name || name.startsWith("ev_")) continue;
     const texts = ((pages[lockedAt]!.commands ?? []) as Cmd[]).filter((c) => c.kind === "text");
-    // 말하는 사람의 대사(용의자 첫 탐문·「여관 주인: …」)는 잠김 안내가 아니다 — 대사 뒤에 「먼저 …」를 붙이지 않는다(vm5 argon 추리 상인 오언).
-    if (texts.some((c) => typeof (c as { speaker?: unknown }).speaker === "string" && String((c as { speaker?: unknown }).speaker).trim() || /^[^:：\s]{1,8}\s?[:：]\s/u.test(String(c.body ?? ""))) || / · 탐문$/u.test(String(pages[lockedAt]!.name ?? ""))) continue;
-    const flat = (s: string) => s.replace(/[\s「」『』]/gu, "");
+    // 말하는 사람의 대사(용의자 첫 탐문 등)는 잠김 안내가 아니다 — 명시적 speaker 필드로 판별.
+    if (texts.some((c) => typeof (c as { speaker?: unknown }).speaker === "string" && String((c as { speaker?: unknown }).speaker).trim()) || String(pages[lockedAt]!.name ?? "").endsWith(" · 탐문")) continue;
     // 인물은 말하는 이름으로(이벤트 이름이 「촌장의 부탁」 같은 일 제목이면 「촌장 보른」).
     const speakers = cmdsOf(src.ev).flatMap((c) => typeof (c as { speaker?: unknown }).speaker === "string" && (c as { speaker: string }).speaker.trim() ? [(c as { speaker: string }).speaker.trim()] : []);
     const speaker = speakers.sort((a, b) => speakers.filter((x) => x === b).length - speakers.filter((x) => x === a).length)[0];
-    const mentioned = texts.some((c) => flat(String(c.body ?? "")).includes(flat(name)) || (speaker && flat(String(c.body ?? "")).includes(flat(speaker))));
-    // 이미 이름을 대는데(「동굴 열쇠가 있어야 한다」 — 주는 것이 그 물건 자체) 어디인지 없으면 자리만 붙인다(2026-10-29 vm8 flash jrpg).
-    // 「먼저」는 자리가 아니다 — 「먼저 동굴의 흔적을 살피자.」만 말하던 잠김 대사가 이 검사에 걸려 자리를 못 받았다
-    // (2026-10-31 jb3b terra jrpg: 흔적은 잠긴 「새벽의 귀환」 바로 서쪽 칸이었고 판정자는 30분 동안 동굴을 돌았다).
-    const located = texts.some((c) => /에 있다|근처|옆|쪽/u.test(String(c.body ?? "")));
-    if (mentioned && (located || person(src.ev))) continue;
+    const mentioned = texts.some((c) => norm(String(c.body ?? "")).includes(norm(name)) || (speaker && norm(String(c.body ?? "")).includes(norm(speaker))));
+    if (mentioned) continue;
     // 물건은 눈에 띄는 것에 기대어(「회복의 샘 서쪽」), 사람은 방위로.
     const spot = landmarkWord(project, src.map, src.ev.x, src.ev.y, [src.ev.id, ev.id]);
     const where = (src.map.id === map.id
       ? (person(src.ev) ? `${bearingWord({ x: ev.x, y: ev.y }, { x: src.ev.x, y: src.ev.y })}의 ` : `${spot}의 `)
       : `${src.map.name ?? src.map.id}${person(src.ev) ? "" : ` ${spot}`}의 `);
-    const line = mentioned
-      ? `「${name}」${josa(name, "은", "는")} ${where.replace(/의 $/u, "")}에 있다.`
-      : person(src.ev) ? `먼저 ${where}「${speaker ?? name}」에게 말을 걸어 보자.` : `먼저 ${where}「${name}」${josa(name, "을", "를")} 살펴보자.`;
+    const line = person(src.ev) ? `먼저 ${where}「${speaker ?? name}」에게 말을 걸어 보자.` : `먼저 ${where}「${name}」${josa(name, "을", "를")} 살펴보자.`;
     const next = structuredClone(pages);
     (next[lockedAt]!.commands as Cmd[]).push({ kind: "text", body: line });
     map.events = map.events.map((e) => e.id === ev.id ? { ...e, pages: next as unknown as typeof e.pages } : e);
@@ -238,8 +229,8 @@ export function dropWrongPrerequisiteLinesIn(project: Project): string[] {
   if (!steps.length) return notes;
   const all: { map: GameMap; ev: Ev }[] = Object.values(project.maps).flatMap((map) => (map.events ?? []).map((ev) => ({ map, ev })));
   const named = (ev: Ev) => String((ev as { name?: string }).name ?? "").trim();
-  const flat = (text: string) => text.replace(/[\s「」『』()（）.,!?]/gu, "");
-  const head = (name: string) => flat(name.trim().split(/\s+/u).at(-1) ?? "");
+  const flat = (text: string) => norm(text);
+  const head = (name: string) => flat(name.trim().split(" ").filter(Boolean).at(-1) ?? "");
   const sets = (ev: Ev, cond: Cmd): boolean => JSON.stringify(ev.pages ?? []).includes(cond.switchId ? `"kind":"setSwitch","switchId":"${cond.switchId}","value":true` : `"itemId":"${String(cond.itemId)}"`);
   for (const { map, ev } of all) {
     const pages = (ev.pages ?? []) as unknown as RawPage[];
@@ -252,7 +243,7 @@ export function dropWrongPrerequisiteLinesIn(project: Project): string[] {
     const setter = head(named(setters[0]!.ev));
     const others = steps.map((st) => head(st.who?.trim() || st.event)).filter((h) => h.length >= 2 && h !== setter && !flat(named(setters[0]!.ev)).includes(h) && !flat(named(ev)).includes(h));
     const commands = (pages[lockedAt]!.commands ?? []) as Cmd[];
-    const wrong = (c: Cmd) => { const body = flat(String(c.body ?? "")); return c.kind === "text" && !/^먼저「?/u.test(String(c.body ?? "").trim()) && others.some((h) => body.includes(h)) && !(setter.length >= 2 && body.includes(setter)); };
+    const wrong = (c: Cmd) => { const raw = String(c.body ?? "").trim(); const body = flat(raw); return c.kind === "text" && !raw.startsWith("먼저") && others.some((h) => body.includes(h)) && !(setter.length >= 2 && body.includes(setter)); };
     if (!commands.some(wrong)) continue;
     const kept = commands.filter((c) => !wrong(c));
     // 남는 줄이 없으면 그 조건에서 지은 한 줄을 둔다(빈 잠김 페이지는 «눌러도 아무 일 없음» 이다).

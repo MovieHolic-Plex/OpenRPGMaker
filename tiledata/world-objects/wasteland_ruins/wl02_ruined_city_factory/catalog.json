@@ -1,0 +1,869 @@
+{
+  "code": "WL02",
+  "slug": "wl02_ruined_city_factory",
+  "nameKo": "폐허 도시·제철소·발전소·지하철·군기지",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "batches": {
+    "wl02_b01": {
+      "title": "붕괴된 마천루·폐오피스 잔해 (10)",
+      "items": [
+        {
+          "id": "wl-w02-ofc-dsk",
+          "nameKo": "뒤집힌 사무용 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Overturned steel office desk with spilled drawers and broken monitor."
+        },
+        {
+          "id": "wl-w02-ofc-fil",
+          "nameKo": "녹슨 철제 파일 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dented four-drawer steel filing cabinet spilling yellowed folders."
+        },
+        {
+          "id": "wl-w02-ofc-wtr",
+          "nameKo": "고장난 사무실 정수기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked plastic water cooler with dusty half-empty blue jug."
+        },
+        {
+          "id": "wl-w02-ofc-cub",
+          "nameKo": "덩굴 덮인 파티션 칸막이",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Collapsed fabric office cubicle wall tangled with dry creepers."
+        },
+        {
+          "id": "wl-w02-ofc-srv",
+          "nameKo": "타버린 서버 랙 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open charred server tower rack with dangling ribbon cables."
+        },
+        {
+          "id": "wl-w02-ofc-tbl",
+          "nameKo": "부서진 회의실 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Split laminated conference table covered in ceiling plaster dust."
+        },
+        {
+          "id": "wl-w02-ofc-bm",
+          "nameKo": "추락한 철골 H빔 잔해",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Twisted rusted steel I-beam resting across concrete rubble."
+        },
+        {
+          "id": "wl-w02-ofc-cop",
+          "nameKo": "고장난 대형 복사기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dust-coated office photocopier with popped-open paper tray."
+        },
+        {
+          "id": "wl-w02-ofc-saf",
+          "nameKo": "강제 개방된 철제 금고",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy steel office safe with torch-cut door hanging open."
+        },
+        {
+          "id": "wl-w02-ofc-gls",
+          "nameKo": "깨진 유리 파편 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat shattered window glass and office paper debris decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b02": {
+      "title": "버려진 제철소·중공업 공장 (10)",
+      "items": [
+        {
+          "id": "wl-w02-fac-frn",
+          "nameKo": "폐기된 용광로 셸",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Rusted industrial blast furnace casing with heavy riveted pipes."
+        },
+        {
+          "id": "wl-w02-fac-ldl",
+          "nameKo": "슬래그 주물 국자 통",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive cast-iron foundry pouring ladle coated in cooled slag."
+        },
+        {
+          "id": "wl-w02-fac-cnv",
+          "nameKo": "멈춘 컨베이어 벨트",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted steel roller conveyor belt draped with torn rubber."
+        },
+        {
+          "id": "wl-w02-fac-prs",
+          "nameKo": "유압 프레스 기계 프레임",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy industrial stamping press with weathered hazard stripes."
+        },
+        {
+          "id": "wl-w02-fac-col",
+          "nameKo": "녹슨 철강 코일 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolled heavy sheet-metal coils rusting on wooden skids."
+        },
+        {
+          "id": "wl-w02-fac-con",
+          "nameKo": "죽은 공장 제어 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slanted industrial button console with cracked analog gauges."
+        },
+        {
+          "id": "wl-w02-fac-blr",
+          "nameKo": "녹슨 대형 보일러 탱크",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Horizontal riveted iron boiler tank with broken pressure pipes."
+        },
+        {
+          "id": "wl-w02-fac-hop",
+          "nameKo": "고철 호퍼 투입구",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Funnel-shaped steel ore hopper perched on bolted I-beam legs."
+        },
+        {
+          "id": "wl-w02-fac-crn",
+          "nameKo": "추락한 크레인 갈고리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Oversized yellow-and-rust crane pulley block and steel hook."
+        },
+        {
+          "id": "wl-w02-fac-plt",
+          "nameKo": "기름 낀 공장 철판",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Oily riveted steel factory floor plate decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b03": {
+      "title": "방사능 발전소·원자로 제어실 (10)",
+      "items": [
+        {
+          "id": "wl-w02-rad-con",
+          "nameKo": "원자로 제어봉 콘솔",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide nuclear control desk with blinking amber warning lights and dials."
+        },
+        {
+          "id": "wl-w02-rad-pyl",
+          "nameKo": "방사능 경고 표지 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow-and-black radiation hazard pylon with rusted beacon light."
+        },
+        {
+          "id": "wl-w02-rad-csk",
+          "nameKo": "납 차폐 연료봉 수송통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Finned heavy lead-lined nuclear waste cask on steel cradle."
+        },
+        {
+          "id": "wl-w02-rad-gei",
+          "nameKo": "가이거 계수기 측정대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel lab bench with analog Geiger counter, sample jars, and clipboard."
+        },
+        {
+          "id": "wl-w02-rad-lck",
+          "nameKo": "황색 방호복 보관 캐비닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall yellow hazmat locker displaying folded radiation suit and hood."
+        },
+        {
+          "id": "wl-w02-rad-trb",
+          "nameKo": "파손된 터빈 로터 축",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Exposed steel turbine rotor assembly with corroded blades."
+        },
+        {
+          "id": "wl-w02-rad-trf",
+          "nameKo": "고압 변압기 박스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial high-voltage transformer with ceramic insulators and cables."
+        },
+        {
+          "id": "wl-w02-rad-pip",
+          "nameKo": "냉각탑 대구경 배관",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Thick insulated cooling-water pipe elbow with flange bolts."
+        },
+        {
+          "id": "wl-w02-rad-drm",
+          "nameKo": "누출 방사능 폐기물 드럼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Corroded yellow drum leaking bright toxic green sludge."
+        },
+        {
+          "id": "wl-w02-rad-slg",
+          "nameKo": "발광 방사능 슬러지 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat bubbling toxic green glowing sludge puddle decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b04": {
+      "title": "폐쇄된 지하철·철도 차량기지 (10)",
+      "items": [
+        {
+          "id": "wl-w02-sub-car",
+          "nameKo": "탈선한 지하철 전동차 선두",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted rusted subway car nose with cracked windshield and graffiti."
+        },
+        {
+          "id": "wl-w02-sub-trn",
+          "nameKo": "고장난 지하철 개찰구 열",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of corroded metal turnstiles with jammed barrier arms."
+        },
+        {
+          "id": "wl-w02-sub-bnc",
+          "nameKo": "부서진 승강장 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked fiberglass-and-steel station bench coated in grime."
+        },
+        {
+          "id": "wl-w02-sub-map",
+          "nameKo": "빛바랜 노선도 안내판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Backlit-dead transit route map stand with cracked acrylic cover."
+        },
+        {
+          "id": "wl-w02-sub-swt",
+          "nameKo": "수동 선로 전환 레버",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cast-iron railway switch stand with rusted red target vane."
+        },
+        {
+          "id": "wl-w02-sub-tik",
+          "nameKo": "파손된 승차권 발매기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Battered ticket kiosk with smashed screen and pried coin box."
+        },
+        {
+          "id": "wl-w02-sub-spl",
+          "nameKo": "대형 전력 케이블 드럼",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Oversized wooden spool wound with thick black tunnel power cable."
+        },
+        {
+          "id": "wl-w02-sub-fan",
+          "nameKo": "터널 대형 환기 팬",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Circular steel ventilation fan housing with stalled rusted blades."
+        },
+        {
+          "id": "wl-w02-sub-hnd",
+          "nameKo": "철로 점검 수동 궤도차",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted hand-pump railway trolley cart with wooden deck."
+        },
+        {
+          "id": "wl-w02-sub-trk",
+          "nameKo": "녹슨 폐철로 선로 조각",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat weathered steel rail tracks and cracked wooden sleepers decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b05": {
+      "title": "버려진 쇼핑몰·슈퍼마켓 잔해 (10)",
+      "items": [
+        {
+          "id": "wl-w02-mal-crt",
+          "nameKo": "녹슨 쇼핑 카트 무리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Nested pair of bent rusty wire shopping carts."
+        },
+        {
+          "id": "wl-w02-mal-shf",
+          "nameKo": "무너진 마트 진열대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Leaning supermarket gondola shelf with sparse dented cans."
+        },
+        {
+          "id": "wl-w02-mal-chk",
+          "nameKo": "부서진 계산대 컨베이어",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Looted checkout lane counter with dead register and scanner."
+        },
+        {
+          "id": "wl-w02-mal-frz",
+          "nameKo": "열려있는 냉동 진열고",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted supermarket chest freezer with cracked sliding glass."
+        },
+        {
+          "id": "wl-w02-mal-mnq",
+          "nameKo": "쓰러진 마네킹 옷걸이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted clothing rack with cracked dusty store mannequin."
+        },
+        {
+          "id": "wl-w02-mal-esc",
+          "nameKo": "멈춘 에스컬레이터 계단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stalled metal escalator segment with shattered glass balustrade."
+        },
+        {
+          "id": "wl-w02-mal-fnt",
+          "nameKo": "말라붙은 쇼핑몰 분수대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dry cracked stone mall fountain basin filled with rubble."
+        },
+        {
+          "id": "wl-w02-mal-ksk",
+          "nameKo": "파손된 안내 키오스크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Smashed hexagonal mall information booth with tattered awning."
+        },
+        {
+          "id": "wl-w02-mal-bnn",
+          "nameKo": "찢어진 세일 현수막 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Toppled promotional banner frame with faded red sale cloth."
+        },
+        {
+          "id": "wl-w02-mal-til",
+          "nameKo": "깨진 대리석 몰 타일",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Cracked checkerboard shopping mall floor tile decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b06": {
+      "title": "폐항구·좌초 화물선·컨테이너 (10)",
+      "items": [
+        {
+          "id": "wl-w02-prt-cnt",
+          "nameKo": "기울어진 녹슨 화물 컨테이너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated rusted red shipping container with open steel doors."
+        },
+        {
+          "id": "wl-w02-prt-bol",
+          "nameKo": "부식된 부두 계선주",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Thick rusted iron dock bollard wrapped in frayed mooring rope."
+        },
+        {
+          "id": "wl-w02-prt-wnc",
+          "nameKo": "고장난 항구 윈치 기계",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy steel dockside cable winch drum covered in orange rust."
+        },
+        {
+          "id": "wl-w02-prt-bot",
+          "nameKo": "좌초된 목조 어선 선체",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Beached cracked fishing hull tilting on dry harbor silt."
+        },
+        {
+          "id": "wl-w02-prt-buy",
+          "nameKo": "녹슨 항로 표지 부표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Battered red-and-rust steel sea buoy resting crookedly on land."
+        },
+        {
+          "id": "wl-w02-prt-rft",
+          "nameKo": "드럼통 고철 뗏목",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Makeshift raft lashed from blue plastic drums and timber planks."
+        },
+        {
+          "id": "wl-w02-prt-anc",
+          "nameKo": "거대 녹슨 선박 닻·체인",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy rusted iron ship anchor tangled in thick chain links."
+        },
+        {
+          "id": "wl-w02-prt-pil",
+          "nameKo": "부러진 부두 목재 말뚝",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of barnacle-encrusted broken timber pier pilings."
+        },
+        {
+          "id": "wl-w02-prt-net",
+          "nameKo": "화물 그물·나무 상자 묶음",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Weathered shipping crates wrapped in tattered cargo netting."
+        },
+        {
+          "id": "wl-w02-prt-pdl",
+          "nameKo": "따개비 낀 부두 물웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Brackish dock puddle decal with scattered rust flakes.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b07": {
+      "title": "황폐화된 군사 기지·미사일 사일로 (10)",
+      "items": [
+        {
+          "id": "wl-w02-mil-apc",
+          "nameKo": "파괴된 장갑차 잔해",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scorched olive-drab armored personnel carrier hulk with blown hatch."
+        },
+        {
+          "id": "wl-w02-mil-rad",
+          "nameKo": "군용 이동식 레이더 트레일러",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wheeled military radar trailer with angled slotted dish."
+        },
+        {
+          "id": "wl-w02-mil-snd",
+          "nameKo": "모래주머니 기관총 진지",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved wall of weathered sandbags reinforcing a firing trench."
+        },
+        {
+          "id": "wl-w02-mil-hdg",
+          "nameKo": "대전차 장애물(체코 고슴도치)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Crossed welded steel I-beam anti-tank hedgehog barrier."
+        },
+        {
+          "id": "wl-w02-mil-msl",
+          "nameKo": "녹슨 미사일 발사 레일",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Abandoned angled missile launcher frame with empty tube cradle."
+        },
+        {
+          "id": "wl-w02-mil-tnt",
+          "nameKo": "찢어진 군용 지휘 텐트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sagging olive canvas command tent with bent aluminum poles."
+        },
+        {
+          "id": "wl-w02-mil-ful",
+          "nameKo": "군용 제리캔 연료 집적소",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked olive and red metal jerrycans on a wooden pallet."
+        },
+        {
+          "id": "wl-w02-mil-wir",
+          "nameKo": "윤형 철조망 방어선",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Coiled concertina razor-wire obstacle pegged into dirt."
+        },
+        {
+          "id": "wl-w02-mil-box",
+          "nameKo": "군용 통신 장비 케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Reinforced green tactical field case with antenna whip."
+        },
+        {
+          "id": "wl-w02-mil-trd",
+          "nameKo": "무한궤도 탱크 자국",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dusty armored tank tread impressions decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b08": {
+      "title": "폐하수도·지하 배수 터널 (10)",
+      "items": [
+        {
+          "id": "wl-w02-sew-pip",
+          "nameKo": "거대 콘크리트 배수관",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive cracked culvert pipe mouth dripping dark green slime."
+        },
+        {
+          "id": "wl-w02-sew-gat",
+          "nameKo": "녹슨 하수 수문 격자",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy iron barred sluice gate partially raised on chain."
+        },
+        {
+          "id": "wl-w02-sew-cat",
+          "nameKo": "부식된 철제 캣워크 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Narrow rusted steel walkway grating with bent side handrails."
+        },
+        {
+          "id": "wl-w02-sew-tox",
+          "nameKo": "독성 폐수 드럼 묶음",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tipped rusted drums oozing chemical green foam."
+        },
+        {
+          "id": "wl-w02-sew-pmp",
+          "nameKo": "지하 배수 펌프 장치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corroded electric sewage pump connected to mossy iron pipes."
+        },
+        {
+          "id": "wl-w02-sew-lad",
+          "nameKo": "하수도 철제 사다리 통로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted vertical ladder frame anchored to cracked brick shaft."
+        },
+        {
+          "id": "wl-w02-sew-fng",
+          "nameKo": "돌연변이 발광 버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cluster of oversized pale-green glowing sewer fungi."
+        },
+        {
+          "id": "wl-w02-sew-whl",
+          "nameKo": "수문 개폐 대형 밸브 휠",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pedestal-mounted red rusted gate-valve wheel."
+        },
+        {
+          "id": "wl-w02-sew-deb",
+          "nameKo": "하수구 부유 쓰레기 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tangled driftwood, rusted cans, and grating debris."
+        },
+        {
+          "id": "wl-w02-sew-pdl",
+          "nameKo": "탁한 하수 웅덩이 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Murky green-brown standing sewer water puddle decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b09": {
+      "title": "붕괴된 교량·터널 입구 잔해 (10)",
+      "items": [
+        {
+          "id": "wl-w02-brg-grd",
+          "nameKo": "꺾인 교량 트러스 철골",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Collapsed rusted bridge truss girder jutting from concrete."
+        },
+        {
+          "id": "wl-w02-brg-slb",
+          "nameKo": "추락한 콘크리트 상판",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tilted thick roadway concrete slab with jutting rebar rods."
+        },
+        {
+          "id": "wl-w02-brg-tol",
+          "nameKo": "파손된 톨게이트 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered toll booth kiosk with bent striped barrier arm."
+        },
+        {
+          "id": "wl-w02-brg-trk",
+          "nameKo": "전복된 배송 트럭 잔해",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Overturned rusted box-truck cab and dented cargo container."
+        },
+        {
+          "id": "wl-w02-brg-chv",
+          "nameKo": "공사 경고 쉐브론 바리케이드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered yellow-and-black striped sawhorse roadblock."
+        },
+        {
+          "id": "wl-w02-brg-cal",
+          "nameKo": "터널 비상 호출 전화함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted orange roadside SOS call box post with dead beacon."
+        },
+        {
+          "id": "wl-w02-brg-lmp",
+          "nameKo": "쓰러진 가로등 기둥",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Snapped curved steel streetlight pole lying across debris."
+        },
+        {
+          "id": "wl-w02-brg-rbl",
+          "nameKo": "콘크리트 잔해 바위 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Jagged mound of broken concrete chunks, bricks, and dust."
+        },
+        {
+          "id": "wl-w02-brg-sgn",
+          "nameKo": "삼각 경고 표지판 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Bent metallic road-closed warning tripod sign."
+        },
+        {
+          "id": "wl-w02-brg-grv",
+          "nameKo": "부서진 자갈·파편 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat scattered concrete gravel and rebar dust decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl02_b10": {
+      "title": "폐기된 놀이공원·유원지 잔해 (10)",
+      "items": [
+        {
+          "id": "wl-w02-prk-hrs",
+          "nameKo": "녹슨 회전목마 목마 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chipped painted carousel horse skewered on a bent brass pole."
+        },
+        {
+          "id": "wl-w02-prk-tik",
+          "nameKo": "기울어진 매표소 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Faded striped amusement park ticket booth with cracked window."
+        },
+        {
+          "id": "wl-w02-prk-bmp",
+          "nameKo": "방치된 범퍼카 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted bumper car with cracked rubber rim and bent trolley mast."
+        },
+        {
+          "id": "wl-w02-prk-crt",
+          "nameKo": "부서진 팝콘·솜사탕 수레",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered wheeled snack cart with shattered glass canopy."
+        },
+        {
+          "id": "wl-w02-prk-cln",
+          "nameKo": "빛바랜 광대 안내 표지판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Peeling painted wooden carnival directional sign post."
+        },
+        {
+          "id": "wl-w02-prk-rll",
+          "nameKo": "끊어진 롤러코스터 레일",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twisted rusted tubular steel roller-coaster track section."
+        },
+        {
+          "id": "wl-w02-prk-arc",
+          "nameKo": "고장난 오락실 게임기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Smashed retro arcade cabinet with dangling joystick and dust."
+        },
+        {
+          "id": "wl-w02-prk-bnc",
+          "nameKo": "잡초 자란 공원 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warped wooden slat park bench with rusted iron armrests."
+        },
+        {
+          "id": "wl-w02-prk-trh",
+          "nameKo": "찌그러진 공원 쓰레기통",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Overturned metal dome park trash can spilling rusty tins."
+        },
+        {
+          "id": "wl-w02-prk-til",
+          "nameKo": "빛바랜 광장 보도블록",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Faded cracked amusement plaza paving tile decal.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

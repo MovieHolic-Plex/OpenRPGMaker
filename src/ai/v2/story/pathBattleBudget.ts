@@ -162,7 +162,7 @@ function dropLingeringStates(project: Project, copyId: string): string[] {
   const copyOf = (skillId: string): string => {
     const skill = project.database.skills.find((k) => k.id === skillId);
     if (!skill || !(skill.stateEffects ?? []).some((effect) => effect.operation === "add" && linger.has(effect.stateId))) return skillId;
-    const id = skillId.startsWith(PATH_SKILL_PREFIX) ? skillId : `${prefix}${skillId.replace(/^skill_/u, "")}`;
+    const id = skillId.startsWith(PATH_SKILL_PREFIX) ? skillId : `${prefix}${skillId.startsWith("skill_") ? skillId.slice(6) : skillId}`;
     if (!project.database.skills.some((k) => k.id === id)) project.database.skills.push({ ...structuredClone(skill), id } as SkillRecord);
     const copy = project.database.skills.find((k) => k.id === id)!;
     copy.stateEffects = (copy.stateEffects ?? []).filter((effect) => !(effect.operation === "add" && linger.has(effect.stateId)));
@@ -216,12 +216,14 @@ export function repairPathTroop(project: Project, troop: Project["database"]["tr
   remapEnemyRefs(troop.afterBattle, made);
 }
 
+const stripIdPrefix = (id: string, prefix: string): string => (id.startsWith(prefix) ? id.slice(prefix.length) : id);
+
 /** 무리를 길 사본으로(이미 사본이면 그대로). 사본 적은 무리마다 따로 — 같은 적이 다른 몫의 무리에 있어도 서로 안 건드린다. */
 export function pathCopy(project: Project, troopId: string): string | undefined {
   if (troopId.startsWith(PATH_TROOP_PREFIX)) return troopId;
   const source = project.database.troops.find((t) => t.id === troopId);
   if (!source) return undefined;
-  const id = `${PATH_TROOP_PREFIX}${troopId.replace(/^troop_/u, "")}`;
+  const id = `${PATH_TROOP_PREFIX}${stripIdPrefix(troopId, "troop_")}`;
   if (project.database.troops.some((t) => t.id === id)) return id;
   const memberIds = (source.members?.length ? source.members.map((m) => m.enemyId) : source.enemyIds) ?? [];
   if (!memberIds.length) return undefined;
@@ -229,7 +231,7 @@ export function pathCopy(project: Project, troopId: string): string | undefined 
   for (const enemyId of new Set(memberIds)) {
     const enemy = project.database.enemies.find((e) => e.id === enemyId);
     if (!enemy) return undefined;
-    const copyId = `enemy_path_${id.slice(PATH_TROOP_PREFIX.length)}_${enemyId.replace(/^enemy_/u, "")}`;
+    const copyId = `enemy_path_${id.slice(PATH_TROOP_PREFIX.length)}_${stripIdPrefix(enemyId, "enemy_")}`;
     if (!project.database.enemies.some((e) => e.id === copyId)) project.database.enemies.push({ ...structuredClone(enemy), id: copyId } as EnemyRecord);
     copies.set(enemyId, copyId);
   }
@@ -255,7 +257,7 @@ function pathSkillCopies(project: Project, copyId: string): string {
     // 기본 공격(skill_attack)은 사본을 만들지 않는다 — 런타임은 그 id 일 때만 위력을 공격력에서 꺼낸다(사본은 고정 위력 10 이 되어 평타가 거의 0 이 됐다).
     // 평타의 세기는 적 사본의 공격력으로 맞춘다.
     if (!skill || skillId === DEFAULT_SKILL_ID || skill.effect.kind !== "damage" || !(skill.power > 0) || skillId.startsWith(PATH_SKILL_PREFIX)) return skillId;
-    const id = `${prefix}${skillId.replace(/^skill_/u, "")}`;
+    const id = `${prefix}${stripIdPrefix(skillId, "skill_")}`;
     if (!project.database.skills.some((k) => k.id === id)) project.database.skills.push({ ...structuredClone(skill), id } as SkillRecord);
     return id;
   };
@@ -554,7 +556,22 @@ export function fitFirstLevelUp(project: Project, troopId: string, party: { ids:
   const curve = normalizeActorRecord(lead).expCurve;
   const step = (c: ActorExperienceCurve) => totalExpForLevel(c, party.level + 1) - totalExpForLevel(c, party.level);
   const need = step(curve);
-  if (need <= exp) return [];
+  const syncStaleCompanionsToLead = (): string[] => {
+    let synced = 0;
+    for (const actor of project.database.actors) {
+      if (!party.ids.includes(actor.id) || actor.id === lead.id) continue;
+      const otherCurve = normalizeActorRecord(actor).expCurve;
+      const otherNeed = step(otherCurve);
+      if (otherCurve.extra >= 600 && otherNeed > Math.max(exp, need) * 3) {
+        actor.expCurve = { ...curve };
+        synced += 1;
+      }
+    }
+    return synced > 0
+      ? [`파티 동료 ${synced}명의 미조정 기본 경험치 곡선(extra≥600)을 주인공 곡선(extra ${curve.extra})에 동기화`]
+      : [];
+  };
+  if (need <= exp) return syncStaleCompanionsToLead();
   const span = totalExpForLevel(curve, Math.min(ACTOR_LEVEL_MAX, party.level + MAX_PATH_LEVELS)) - totalExpForLevel(curve, party.level);
   // 길 위 경험치를 모르는 호출은 그 전투 하나를 길로 본다 — 한 번 이기면 한 레벨.
   const floor = span > 0 ? Math.min(1, Math.max(pathExp, exp) / span) : 1;
@@ -566,10 +583,13 @@ export function fitFirstLevelUp(project: Project, troopId: string, party: { ids:
     factor = Math.max(floor, factor * 0.95);
   }
   const same = (c: ActorExperienceCurve) => c.base === curve.base && c.extra === curve.extra && c.acceleration === curve.acceleration;
-  if (same(next)) return [];
+  if (same(next)) return syncStaleCompanionsToLead();
+  const needNext = step(next);
   let changed = 0;
   for (const actor of project.database.actors) {
-    if (!party.ids.includes(actor.id) || !same(normalizeActorRecord(actor).expCurve)) continue;
+    if (!party.ids.includes(actor.id)) continue;
+    const actorCurve = normalizeActorRecord(actor).expCurve;
+    if (!same(actorCurve) && step(actorCurve) <= Math.max(exp, needNext)) continue;
     actor.expCurve = { ...next };
     changed += 1;
   }

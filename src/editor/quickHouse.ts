@@ -4,7 +4,7 @@ import { tilesetHasHouseParts } from "@/project/defaults/forestHarmonyHouseParts
 import { layerTileAt } from "@/project/mapLayers";
 import { standGroundCoverTile } from "@/assets/tilesetStands";
 import { terrainHeight, terrainSightObstacle } from "@/project/terrainGameplay";
-import { appendStructurePlacement, captureStructureTiles, structurePlacementsOf, structurePlacementAt, structurePlacementIsOverpainted, restoreStructurePlacementTiles, removeStructurePlacement, cellsOwnedByLaterPlacements } from "@/project/structurePlacements";
+import { appendAssembledStructurePlacement, appendStructurePlacement, captureStructureTiles, structurePlacementsOf, structurePlacementAt, structurePlacementIsOverpainted, restoreStructurePlacementTiles, removeStructurePlacement, cellsOwnedByLaterPlacements } from "@/project/structurePlacements";
 import { HOUSE_KITS, houseKitForTileset, mixableHouseKitIds, rectHouseHeight, stampRectHouseKit, type HouseKitId } from "./houseKit";
 import { structureKitFromMapRegion } from "./harnessSuggestion/structureKitModel";
 import { terrainEditable, type TerrainDesignPlan } from "./terrainDesignPlans";
@@ -139,7 +139,12 @@ export function planQuickHouse(map: GameMap, tileset: TilesetDef, anchor: Terrai
       if (lower !== TILE.EMPTY) draft.lowerTiles[i] = lower;
       if (upper !== TILE.EMPTY) draft.upperTiles[i] = upper;
     }
-    appendStructurePlacement(draft, { kitId: out.kit!.id, rect, before });
+    const registered = tileset.structureKits?.some(k => k.id === out.kit!.id) ?? false;
+    if (registered) {
+      appendStructurePlacement(draft, { kitId: out.kit!.id, rect, before });
+    } else {
+      appendAssembledStructurePlacement(draft, { kitId: out.kit!.id, label: out.kit!.name ?? out.kit!.id, rect, before });
+    }
   };
   return out;
 }

@@ -1,0 +1,2058 @@
+{
+  "packId": "world-obj-prehistoric-ph04",
+  "title": "선사 시대 PH04 — 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단 (40종)",
+  "summary": "Carbon Medium 1-pass 3/4 선사 시대 RPG objects (태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단, 40 sprites)",
+  "description": "선사 시대 PH04 (태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단), 40 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "prehistoric",
+    "선사 시대",
+    "ph04",
+    "3/4",
+    "object-gen-v2",
+    "태고",
+    "거석",
+    "유적",
+    "빙하기",
+    "매머드",
+    "뼈막",
+    "천문"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "ph-w04-meg-tri",
+      "name": "태고 삼석탑 거석 관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "태고 삼석탑 거석 관문 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Monumental prehistoric trilithon archway of two weathered upright megaliths and heavy lintel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "태고 삼석탑 거석 관문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-dlm",
+      "name": "이끼 덮인 대형 고인돌 제단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 덮인 대형 고인돌 제단 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Massive overhanging capstone boulder balanced on three mossy supporting orthostats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "이끼 덮인 대형 고인돌 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-sun",
+      "name": "동지 태양 관측 구멍 선돌",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "동지 태양 관측 구멍 선돌 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Tall carved megalith pierced with a central circular solar alignment oculus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "동지 태양 관측 구멍 선돌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-pet",
+      "name": "고래·사냥 암각화 거석 비석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고래·사냥 암각화 거석 비석 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Broad dark granite boulder incised with pale prehistoric hunting and whale petroglyphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "고래·사냥 암각화 거석 비석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-cir",
+      "name": "태고 천문 방위석 원반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "태고 천문 방위석 원반 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Flat carved circular stone sundial inlaid with radial cardinal grooves and central gnomon.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "태고 천문 방위석 원반"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w04-meg-run",
+      "name": "나선 문양 새긴 선돌 3인조",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "나선 문양 새긴 선돌 3인조 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Trio of staggered mossy standing stones engraved with concentric Neolithic spirals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "나선 문양 새긴 선돌 3인조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-alt",
+      "name": "제물 바치는 붉은 암석 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "제물 바치는 붉은 암석 제단 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Flat-topped carved megalith altar flanked by shallow fire bowls and ochre handprints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "제물 바치는 붉은 암석 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-tmb",
+      "name": "거석 봉분 석실 입구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거석 봉분 석실 입구 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Grass-and-moss mounded passage-tomb entrance framed by massive leaning stone slabs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "거석 봉분 석실 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-id1",
+      "name": "태고 풍요의 거석 여신상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "태고 풍요의 거석 여신상 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Rounded hand-pecked limestone prehistoric idol statue draped with dried wildflowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "태고 풍요의 거석 여신상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-meg-way",
+      "name": "거석 유적 경계 돌기둥쌍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거석 유적 경계 돌기둥쌍 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Matched low weathered stone portal pillars marking an ancient sacred path.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "거석 유적 경계 돌기둥쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-hut",
+      "name": "매머드 뼈대·가죽 원시 돔막",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "매머드 뼈대·가죽 원시 돔막 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Paleolithic dome dwelling ribbed with curved mammoth jaws and covered in stitched furs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "매머드 뼈대·가죽 원시 돔막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-tnt",
+      "name": "빙하기 순록 가죽 삼각 천막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빙하기 순록 가죽 삼각 천막 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Conical hide shelter weighted around its base with river cobbles and topped by protruding poles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "빙하기 순록 가죽 삼각 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-sld",
+      "name": "뼈 날 달린 원시 가죽 썰매",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뼈 날 달린 원시 가죽 썰매 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Low Paleolithic sled built from curved bone runners and lashed timber slats carrying fur packs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "뼈 날 달린 원시 가죽 썰매"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-cac",
+      "name": "돌무덤 영구동토 식량 저장고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "돌무덤 영구동토 식량 저장고 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Frost-dusted dome of heavy stacked boulders protecting frozen meat caches from predators.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "돌무덤 영구동토 식량 저장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-fir",
+      "name": "매머드 뼈 연료 빙하기 화덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "매머드 뼈 연료 빙하기 화덕 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Stone-lined winter hearth burning glowing charred mammoth bones inside a windbreak ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "매머드 뼈 연료 빙하기 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-shw",
+      "name": "설피·얼음 작살 거치 말뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "설피·얼음 작살 거치 말뚝 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Crossed birch stakes holding woven rawhide snowshoes and ivory-tipped ice harpoons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "설피·얼음 작살 거치 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-rck",
+      "name": "얼어붙은 생선·모피 보관대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "얼어붙은 생선·모피 보관대 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Tall stilt-legged wooden food cache platform keeping dried meat out of wolves' reach.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "얼어붙은 생선·모피 보관대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-glc",
+      "name": "매머드 얼어붙은 빙하 얼음벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "매머드 얼어붙은 빙하 얼음벽 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Translucent cyan-blue glacial ice block preserving dark silhouette of a frozen tusk inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "매머드 얼어붙은 빙하 얼음벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-car",
+      "name": "빙하기 상아 조각 작업돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빙하기 상아 조각 작업돌 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Flat hide-covered boulder with half-carved ivory mammoth figurine and flint burins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "빙하기 상아 조각 작업돌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-ice-wnd",
+      "name": "뼈·가죽 설원 방풍 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "뼈·가죽 설원 방풍 울타리 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Curved shelter screen of lashed antler frames and thick shaggy hides blocking wind.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "뼈·가죽 설원 방풍 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-rft",
+      "name": "거대 통나무·덩굴 원시 뗏목",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 통나무·덩굴 원시 뗏목 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Broad buoyant raft of lashed cedar logs fitted with a steering pole and reed supply pack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "거대 통나무·덩굴 원시 뗏목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-can",
+      "name": "불로 파낸 원시 통나무 카누",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "불로 파낸 원시 통나무 카누 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Sleek fire-hollowed dark cedar dugout canoe holding wooden paddles and wicker creel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "불로 파낸 원시 통나무 카누"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-trv",
+      "name": "짐 실은 가죽 트라보아 끌개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "짐 실은 가죽 트라보아 끌개 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — A-frame twin drag-poles laced with rawhide netting laden with fur bundles and clay jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "짐 실은 가죽 트라보아 끌개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-rol",
+      "name": "거석 운반 통나무 굴림대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "거석 운반 통나무 굴림대 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Heavy chiseled megalith slab strapped atop parallel debarked cedar log rollers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "거석 운반 통나무 굴림대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-brg",
+      "name": "원시 덩굴·널빤지 흔들다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "원시 덩굴·널빤지 흔들다리 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Horizontal span of lashed rough planks suspended between vine rope handrails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "원시 덩굴·널빤지 흔들다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-crn",
+      "name": "삼각 통나무 거석 인양 기중기",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "삼각 통나무 거석 인양 기중기 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Sturdy lashed A-frame timber hoist with braided vine sling lifting a carved stone block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "삼각 통나무 거석 인양 기중기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-wgn",
+      "name": "통바퀴 원시 나무 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "통바퀴 원시 나무 수레 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Early heavy solid-disk wooden wheel cart packed with stone slabs and firewood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "통바퀴 원시 나무 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-cor",
+      "name": "가죽 씌운 원형 바구니배",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 씌운 원형 바구니배 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Round willow-framed coracle boat waterproofed with dark pitch-coated animal hide.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "가죽 씌운 원형 바구니배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-lad",
+      "name": "덩굴 묶은 절벽 통나무 사다리",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "덩굴 묶은 절벽 통나무 사다리 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Tall lashed sapling cliff ladder with irregular vine-bound wooden rungs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "덩굴 묶은 절벽 통나무 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-veh-sig",
+      "name": "산마루 밧줄 도르래 운반대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "산마루 밧줄 도르래 운반대 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Driven timber anchor post with wooden rope wheel and hanging woven basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "산마루 밧줄 도르래 운반대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-met",
+      "name": "빛나는 태고 철운석 크레이터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "빛나는 태고 철운석 크레이터 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Scorched basalt impact pit cradling a dark pitted meteoric iron core glowing softly teal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "빛나는 태고 철운석 크레이터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-spr",
+      "name": "태고 숲 정령의 이끼 거석",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "태고 숲 정령의 이끼 거석 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Ancient moss-draped monolith carved with a serene glowing emerald spirit visage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "태고 숲 정령의 이끼 거석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-fnt",
+      "name": "별빛 비치는 태고 성수 웅덩이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "별빛 비치는 태고 성수 웅덩이 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Ringed pale-stone sacred basin holding shimmering luminous cyan spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "별빛 비치는 태고 성수 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-tre",
+      "name": "깃털·뼈 매단 신목 고대나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "깃털·뼈 매단 신목 고대나무 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Sacred gnarled ancient tree with clustered emerald foliage hung with red leather charms and totems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "깃털·뼈 매단 신목 고대나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-bnf",
+      "name": "부족 대축제 거대 화톳불",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부족 대축제 거대 화톳불 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Towering stacked-log festival bonfire roaring with warm orange-gold flames and sparks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "부족 대축제 거대 화톳불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-fod",
+      "name": "축제용 통돼지·과일 돌연회상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "축제용 통돼지·과일 돌연회상 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Long flat banquet boulder heaped with roasted haunches, giant gourds, and berry bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "축제용 통돼지·과일 돌연회상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-arc",
+      "name": "꽃·덩굴 장식 수확제 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "꽃·덩굴 장식 수확제 아치 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Festive lashed sapling archway wound with emerald ferns, crimson flowers, and hanging gourds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "꽃·덩굴 장식 수확제 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-drm",
+      "name": "축제용 3연속 부족 타악기대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제용 3연속 부족 타악기대 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Row of three graduated hide-topped hollow log drums painted with white spiral dots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "축제용 3연속 부족 타악기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-egg",
+      "name": "전설의 황금 거대 공룡알 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전설의 황금 거대 공룡알 제단 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Mossy stone pedestal cradling a monumental shimmering golden-amber speckled egg.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "전설의 황금 거대 공룡알 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w04-mys-prt",
+      "name": "태고 시간의 이끼 고리 관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "태고 시간의 이끼 고리 관문 (선사 시대 · 태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단) — Circular ancient carved stone ring overgrown with ferns and shimmering faintly cyan inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph04_megalith_ice_age_camp",
+        "태고",
+        "거석",
+        "유적",
+        "빙하기",
+        "매머드",
+        "뼈막",
+        "천문",
+        "열석",
+        "원시",
+        "이동수단",
+        "태고 시간의 이끼 고리 관문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-wizarding-world-topoff-w04-2026-12-11 (100 Carbon Medium 1-pass wizarding_world sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-tel.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-tel"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-orr.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-orr"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-glb.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-glb"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-dsk.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-chr.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-chr"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-map.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-map"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-clk.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-clk"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-lnt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-shf.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-shf"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b01/pieces/wz-w04-ast-flr.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-ast-flr"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-dmy.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-dmy"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-pod.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-pod"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-rck.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-trp.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-trp"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-bnr.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-shd.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-shd"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-blc.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-blc"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-brz.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-brz"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-crst.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-crst"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b02/pieces/wz-w04-dul-rng.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-dul-rng"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-dsk.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-dor.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-dor"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-crt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-pil.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-pil"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-saf.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-saf"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-scl.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-scl"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-chd.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-chd"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-bnc.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-key.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-key"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b03/pieces/wz-w04-bnk-mos.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-bnk-mos"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-fpl.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-fpl"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-sof.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-sof"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-chs.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-chs"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-chr.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-chr"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-tbl.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-prt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-prt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-trp.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-trp"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-bnt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-bnt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-owl.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-owl"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b04/pieces/wz-w04-com-rug.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-com-rug"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-stl.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-stl"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cld.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cld"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cab.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cab"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-tbl.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cry.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cry"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-frn.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-frn"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-rck.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-crt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-bks.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-bks"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b05/pieces/wz-w04-alc-cir.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-alc-cir"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-hop.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-hop"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-rck.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-rck"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-chs.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-chs"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-scb.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-scb"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-tnt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-bnr.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-wrp.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-wrp"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-hrn.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-bnc.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b06/pieces/wz-w04-brm-mrk.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-brm-mrk"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-nst.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-nst"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-owl.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-owl"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-cag.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-cag"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-tgh.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-tgh"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-trk.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-trk"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-fnc.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-fnc"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-bth.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-bth"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-crt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-sgn.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b07/pieces/wz-w04-cre-fpt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-cre-fpt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-crt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-crt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-clk.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-clk"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-tkt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-tkt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-lmp.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-bnc.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-sgn.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-cnd.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-lug.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lug"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-bar.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-bar"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b08/pieces/wz-w04-trn-lin.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-trn-lin"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-arm.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-arm"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-gar.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-gar"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-mir.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-mir"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-shf.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-shf"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-pen.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-pen"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-cnd.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-tap.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-tap"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-gat.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-gat"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-trp.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-trp"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b09/pieces/wz-w04-sec-crk.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-sec-crk"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-tre.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-tre"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-fnt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-pot.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-pot"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-gze.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-gze"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-shb.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-shb"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-lnt.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-bnc.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-sun.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-sun"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-msh.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-msh"
+    },
+    {
+      "png": "tiledata/world-objects/wizarding_world/w04_arcane_observatory_duel_vault/w04_b10/pieces/wz-w04-grd-stp.png",
+      "kind": "other",
+      "chipset": "wizarding_world",
+      "label": "wizarding_world/world_objects/w04_arcane_observatory_duel_vault/wz-w04-grd-stp"
+    }
+  ]
+}

@@ -107,6 +107,7 @@
    각 규칙 앞 주석은 원본 파일:줄 이다. */
 /* database/tabs-b-resource-manager.css:108-112 — [레이어 보존] 범용 .btn.small(0,2,0) — 오늘 이기던 button.btn/.event-editor-modal-window button(0,1,1) 과 같은 레이어여야 특이도로 계속 이긴다(샷 DOM 실측) */
 .btn.small {
+  color: var(--text-1);
   font-size: 10px;
   padding: 3px 6px;
   flex: 1;
@@ -636,6 +637,18 @@ body.event-editor-modal-open {
   --cmdcat-system: var(--text-3);
   --cmdcat-battle: var(--cmdcat-system);
   --cmdcat-modern: var(--cmdcat-system);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cmdcat-screen: color-mix(in hsl, var(--accent) 52%, var(--danger));
+    --cmdcat-map: color-mix(in hsl, var(--accent) 50%, var(--success));
+  }
+}
+
+:root[data-theme="dark"] {
+  --cmdcat-screen: color-mix(in hsl, var(--accent) 52%, var(--danger));
+  --cmdcat-map: color-mix(in hsl, var(--accent) 50%, var(--success));
 }
 
 /* 승인된 목업(v1/v2)에 맞춘 이벤트 에디터 셸.

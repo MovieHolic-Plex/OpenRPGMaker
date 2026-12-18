@@ -1,0 +1,3896 @@
+{
+  "packId": "world-obj-snow-north-sn01",
+  "title": "북방 설원 SN01 — 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 북방 설원 RPG objects (노르드 롱하우스·연회장·대장간·모피 공방·설원 마을, 100 sprites)",
+  "description": "북방 설원 SN01 (노르드 롱하우스·연회장·대장간·모피 공방·설원 마을), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "snow_north",
+    "북방 설원",
+    "sn01",
+    "3/4",
+    "object-gen-v2",
+    "노르드",
+    "롱하우스",
+    "연회장",
+    "대장간",
+    "모피",
+    "공방",
+    "설원"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/snow-north.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sn-w01-hll-thr",
+      "name": "용머리 조각 노르드 족장 옥좌",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "용머리 조각 노르드 족장 옥좌 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — High-backed dark cedar jarl throne with carved Nordic dragon-head finials and thick wolf-fur drape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "용머리 조각 노르드 족장 옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hll-tbl",
+      "name": "롱하우스 대형 연회 장탁",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "롱하우스 대형 연회 장탁 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Long heavy spruce banquet table laid with pewter platters, roast meats, and carved drinking horns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "롱하우스 대형 연회 장탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hll-bnc",
+      "name": "모피 덮은 노르드 연회 긴의자",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "모피 덮은 노르드 연회 긴의자 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Sturdy hewn-timber feast bench lined with folded silver-grey sheepskin pelts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "모피 덮은 노르드 연회 긴의자"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hll-chr",
+      "name": "룬 조각 팔걸이 족장 의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "룬 조각 팔걸이 족장 의자 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy knotwork-carved wooden armchair padded with red wool and pale fur.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "룬 조각 팔걸이 족장 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hll-tap",
+      "name": "노르드 붉은 용 태피스트리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "노르드 붉은 용 태피스트리 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Woven crimson-and-gold Nordic wall tapestry depicting a sea serpent and rune border.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "노르드 붉은 용 태피스트리"
+      ],
+      "block": []
+    },
+    {
+      "id": "sn-w01-hll-shd",
+      "name": "벽걸이 원형 바이킹 방패쌍",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 원형 바이킹 방패쌍 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Pair of painted red-and-blue wooden round shields crossed behind iron axes on wall.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "벽걸이 원형 바이킹 방패쌍"
+      ],
+      "block": []
+    },
+    {
+      "id": "sn-w01-hll-hrn",
+      "name": "거대 뿔장식 연회 술잔 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 뿔장식 연회 술잔 거치대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Carved wooden stand displaying ornate brass-rimmed curved mead drinking horns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "거대 뿔장식 연회 술잔 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hll-brz",
+      "name": "롱하우스 중앙 쇠사슬 화로",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "롱하우스 중앙 쇠사슬 화로 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Low wrought-iron hall fire trough glowing with warm birch embers and golden flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "롱하우스 중앙 쇠사슬 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hll-pil",
+      "name": "용비늘 조각 롱하우스 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "용비늘 조각 롱하우스 기둥 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Thick structural spruce hall pillar carved with intertwined Norse knotwork and iron bands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "용비늘 조각 롱하우스 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hll-rug",
+      "name": "곰가죽 노르드 연회장 깔개",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "곰가죽 노르드 연회장 깔개 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Sprawling shaggy dark-brown bear pelt laid flat before the hearth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "곰가죽 노르드 연회장 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w01-hom-fpl",
+      "name": "눈송이 무늬 돌 벽난로",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈송이 무늬 돌 벽난로 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Stout stacked-granite Nordic hearth fireplace with blazing pine logs and warm stone mantle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈송이 무늬 돌 벽난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-cld",
+      "name": "철제 삼각대 스튜 가마솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철제 삼각대 스튜 가마솥 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Blackened iron cauldron hung from wrought tripod simmering creamy stew over orange coals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "철제 삼각대 스튜 가마솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-bed",
+      "name": "두꺼운 모피 이불 침상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "두꺼운 모피 이불 침상 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Box-framed Nordic spruce bed piled high with quilted red wool blankets and white furs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "두꺼운 모피 이불 침상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-chs",
+      "name": "철띠 보강 바이킹 보물궤",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철띠 보강 바이킹 보물궤 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Arched-lid dark oak sea chest bound in heavy riveted iron straps and ring handles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "철띠 보강 바이킹 보물궤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-wdr",
+      "name": "룬 문양 겨울 외투 옷장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "룬 문양 겨울 외투 옷장 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Tall carved cedar wardrobe with iron hinges holding thick winter cloaks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "룬 문양 겨울 외투 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-log",
+      "name": "실내 자작나무 장작 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "실내 자작나무 장작 거치대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wrought-iron log cradle neatly stacked with pale-barked split birch firewood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "실내 자작나무 장작 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-crb",
+      "name": "양모 모피 아기 흔들요람",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "양모 모피 아기 흔들요람 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Carved wooden Nordic rocking cradle lined with warm cream fleece.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "양모 모피 아기 흔들요람"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-shf",
+      "name": "주석 식기·꿀단지 벽선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주석 식기·꿀단지 벽선반 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Timber kitchen shelf lined with pewter mugs, stoneware honey crocks, and dried herbs.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "주석 식기·꿀단지 벽선반"
+      ],
+      "block": []
+    },
+    {
+      "id": "sn-w01-hom-lmp",
+      "name": "고래기름 철제 촛대 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "고래기름 철제 촛대 스탠드 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Tall forged-iron floor candelabrum holding four glowing beeswax tallow candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "고래기름 철제 촛대 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-hom-mat",
+      "name": "노르드 기하학 양모 러그",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노르드 기하학 양모 러그 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Flat woven indigo-and-crimson Scandinavian snowflake wool rug.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "노르드 기하학 양모 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w01-frg-hrt",
+      "name": "북방 돌벽 풀무 대장간 화로",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "북방 돌벽 풀무 대장간 화로 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy stone blacksmith forge glowing white-orange with twin leather bellows attached.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "북방 돌벽 풀무 대장간 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-anv",
+      "name": "거대 노르드 모루와 통나무받침",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 노르드 모루와 통나무받침 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Massive horned iron anvil spiked onto an iron-banded spruce stump beside forge hammer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "거대 노르드 모루와 통나무받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-qnc",
+      "name": "김 오르는 담금질 얼음물통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "김 오르는 담금질 얼음물통 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Iron-hooped oak quenching barrel venting pale steam with red-hot tongs resting on rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "김 오르는 담금질 얼음물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-wep",
+      "name": "전투도끼·바이킹검 무기 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전투도끼·바이킹검 무기 진열대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy timber rack showcasing bearded axes, broadswords, and iron-rimmed spears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "전투도끼·바이킹검 무기 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-shd",
+      "name": "원형 방패 철테 조립 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원형 방패 철테 조립 작업대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Sturdy plank workbench with half-painted round shield, steel boss dome, and rivets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "원형 방패 철테 조립 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-grn",
+      "name": "페달식 대장간 회전 숫돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "페달식 대장간 회전 숫돌 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Circular wet sandstone grinding wheel mounted in wooden trough frame with hand crank.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "페달식 대장간 회전 숫돌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-ing",
+      "name": "강철·미스릴 주괴 적재 팔레트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강철·미스릴 주괴 적재 팔레트 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Low timber skid stacked neatly with dark forged-iron and pale frosty steel ingots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "강철·미스릴 주괴 적재 팔레트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-arm",
+      "name": "사슬갑옷·뿔투구 갑주 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사슬갑옷·뿔투구 갑주 거치대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wooden T-stand fitted with riveted iron mail hauberk, fur mantle, and spectacle helm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "사슬갑옷·뿔투구 갑주 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-col",
+      "name": "목탄·철광석 눈덮인 야적함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목탄·철광석 눈덮인 야적함 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Timber bunker bin brimming with black forge charcoal dusted lightly with fresh snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "목탄·철광석 눈덮인 야적함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frg-tlr",
+      "name": "대장장이 집게·망치 벽걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대장장이 집게·망치 벽걸이 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Timber tool board displaying forged tongs, sledges, chisels, and horseshoe pairs.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "대장장이 집게·망치 벽걸이"
+      ],
+      "block": []
+    },
+    {
+      "id": "sn-w01-fur-frm",
+      "name": "순록·늑대 가죽 대형 건조틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "순록·늑대 가죽 대형 건조틀 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Snow-dusted cedar frame stretching a silver-grey wolf hide taut with leather cord.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "순록·늑대 가죽 대형 건조틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-lom",
+      "name": "북방 양모 태피스트리 수직 베틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "북방 양모 태피스트리 수직 베틀 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Upright Nordic warp-weighted loom weaving crimson-and-cream winter geometric wool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "북방 양모 태피스트리 수직 베틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-spn",
+      "name": "목제 양모 실잣기 물레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목제 양모 실잣기 물레 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Carved wooden spinning wheel with fluffy cream wool roving and wound yarn spindle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "목제 양모 실잣기 물레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-dye",
+      "name": "남색·진홍 양모 염색 솥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "남색·진홍 양모 염색 솥 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Twin steaming copper-and-iron dye vats tinted deep Nordic blue and berry red.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "남색·진홍 양모 염색 솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-rck",
+      "name": "겨울 털외투·망토 걸이대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "겨울 털외투·망토 걸이대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Stout timber rack hung with thick fur-trimmed winter parkas and hooded wool cloaks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "겨울 털외투·망토 걸이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-bot",
+      "name": "털부츠·장갑 재봉 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "털부츠·장갑 재봉 작업대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Tailor bench littered with fur-lined winter boots, thick mittens, shears, and thread spools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "털부츠·장갑 재봉 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-pil",
+      "name": "접어 쌓은 고급 모피 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "접어 쌓은 고급 모피 더미 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wooden crate piled high with silver-fox, white-hare, and brown-bear pelts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "접어 쌓은 고급 모피 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-bsk",
+      "name": "양털 뭉치·실타래 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "양털 뭉치·실타래 바구니 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Woven birch-bark baskets overflowing with carded cream fleece and dyed yarn skeins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "양털 뭉치·실타래 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-vat",
+      "name": "가죽 기름 먹임 오크통 구유",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가죽 기름 먹임 오크통 구유 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Plank soaking trough holding seal-oil softening bath and draped rawhide strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "가죽 기름 먹임 오크통 구유"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-fur-man",
+      "name": "방한 가죽갑옷 재단 마네킹",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방한 가죽갑옷 재단 마네킹 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Timber dressmaker stand dressed in stitched reindeer-hide tunic with fur collar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "방한 가죽갑옷 재단 마네킹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-bar",
+      "name": "노르드 꿀술 선술집 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "노르드 꿀술 선술집 카운터 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Thick timber tavern counter lined with brass taps, pewter tankards, and dripping candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "노르드 꿀술 선술집 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-keg",
+      "name": "대형 꿀술(미드) 오크통 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 꿀술(미드) 오크통 거치대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Stacked pair of massive iron-banded mead barrels resting on notched timber cradles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "대형 꿀술(미드) 오크통 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-tbl",
+      "name": "술잔·양고기 놓인 선술집 원탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "술잔·양고기 놓인 선술집 원탁 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Sturdy round oak table set with foaming tankards, bread loaf, and bone-in ham.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "술잔·양고기 놓인 선술집 원탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-hrp",
+      "name": "스칼드 음유시인 북방 하프대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스칼드 음유시인 북방 하프대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Low wooden bard platform holding a carved Nordic lyre, hand drum, and lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "스칼드 음유시인 북방 하프대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-shf",
+      "name": "선술집 병·오크통 뒤쪽 진열장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "선술집 병·오크통 뒤쪽 진열장 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Tall timber backbar cabinet packed with wax-sealed mead jugs and horn goblets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "선술집 병·오크통 뒤쪽 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-sgn",
+      "name": "눈 쌓인 뿔잔 선술집 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 뿔잔 선술집 입간판 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wrought-iron snow-capped hanging tavern post featuring a painted golden drinking horn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 쌓인 뿔잔 선술집 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-stl",
+      "name": "선술집 둥근 통나무 바 스툴",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "선술집 둥근 통나무 바 스툴 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Chunky three-legged spruce tavern barstool with worn seat.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "선술집 둥근 통나무 바 스툴"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w01-tav-brz",
+      "name": "선술집 야외 온기 숯불 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선술집 야외 온기 숯불 화로 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Cast-iron outdoor warming brazier glowing red-orange beneath falling snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "선술집 야외 온기 숯불 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-crg",
+      "name": "꿀술 병·주전자 배달 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "꿀술 병·주전자 배달 상자 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Slatted pine crate compartmentalized with six stoneware winter ale bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "꿀술 병·주전자 배달 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-tav-trp",
+      "name": "벽걸이 거대 순록 박제 장식",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 거대 순록 박제 장식 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Mounted dark-wood plaque showcasing a proud stag head with wide snow-white antlers.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "벽걸이 거대 순록 박제 장식"
+      ],
+      "block": []
+    },
+    {
+      "id": "sn-w01-mkt-ice",
+      "name": "톱밥 덮인 얼음 블록 저장고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "톱밥 덮인 얼음 블록 저장고 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy timber icebox packed with translucent blue glacier blocks and insulating straw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "톱밥 덮인 얼음 블록 저장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-slm",
+      "name": "훈제 연어·대구 건조 걸이틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "훈제 연어·대구 건조 걸이틀 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Snow-topped Nordic wooden A-frame rack hung with rows of split stockfish and orange salmon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "훈제 연어·대구 건조 걸이틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-stl",
+      "name": "청록 줄무늬 겨울 식료품 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 줄무늬 겨울 식료품 노점 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Snow-laden striped-canvas stall displaying root vegetables, salted pork, and cheese wheels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "청록 줄무늬 겨울 식료품 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-fur",
+      "name": "진홍 천막 모피·방한구 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "진홍 천막 모피·방한구 노점 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Market stall draped with red wool canopy selling fur cloaks, mittens, and antler crafts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "진홍 천막 모피·방한구 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-brw",
+      "name": "따뜻한 꿀차·스튜 노천 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "따뜻한 꿀차·스튜 노천 가판대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Steaming outdoor wooden counter with copper kettle, ladles, and stacked clay mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "따뜻한 꿀차·스튜 노천 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-brl",
+      "name": "소금 절임 청어 오크통 3종",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "소금 절임 청어 오크통 3종 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Cluster of three snow-dusted wooden brine barrels with one open showing silver fish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "소금 절임 청어 오크통 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-crt",
+      "name": "겨울 감자·순무 저장 나무상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 감자·순무 저장 나무상자 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Sturdy plank produce crate brimming with pale winter turnips, onions, and frost-dusted cabbage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "겨울 감자·순무 저장 나무상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-scl",
+      "name": "청동 추 노르드 시장 저울대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청동 추 노르드 시장 저울대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wooden counter stand supporting a forged brass hanging balance scale and iron weights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "청동 추 노르드 시장 저울대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-wgn",
+      "name": "눈 쌓인 상인 천막 화물 썰매",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 상인 천막 화물 썰매 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wide runner-mounted merchant sled loaded with banded chests and fur-wrapped bales.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 쌓인 상인 천막 화물 썰매"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-mkt-brz",
+      "name": "장터 중앙 대형 모닥불 난로",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "장터 중앙 대형 모닥불 난로 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy stone-ringed market fire pit keeping winter merchants warm with bright orange embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "장터 중앙 대형 모닥불 난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-saw",
+      "name": "가문비 통나무 톱질 거치대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "가문비 통나무 톱질 거치대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Twin X-frame sawbucks holding a thick snow-flecked spruce trunk with two-man crosscut saw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "가문비 통나무 톱질 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-sld",
+      "name": "조립 중인 썰매 날 제작대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "조립 중인 썰매 날 제작대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Carpenter workbench cradling steam-bent birch sled runners, wooden clamps, and shavings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "조립 중인 썰매 날 제작대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-stk",
+      "name": "눈 지붕 씌운 제재 판재 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 지붕 씌운 제재 판재 더미 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Cross-stacked freshly milled spruce planks sheltered beneath a snow-laden timber lean-to.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 지붕 씌운 제재 판재 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-shv",
+      "name": "나무 눈삽·얼음곡괭이 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 눈삽·얼음곡괭이 거치대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Outdoor rack holding broad wooden snow shovels, ice chisels, and birch brooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "나무 눈삽·얼음곡괭이 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-crv",
+      "name": "용머리 뱃머리 조각 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "용머리 뱃머리 조각 작업대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy timber bench holding a half-carved Norse dragon figurehead with mallets and gouges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "용머리 뱃머리 조각 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-bkt",
+      "name": "나무통 제작 箍(테) 조립틀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "나무통 제작 箍(테) 조립틀 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Half-assembled oak stave barrel encircled by iron hoops and cooper's adze.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "나무통 제작 箍(테) 조립틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-tar",
+      "name": "방수 송진·타르 가열 솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "방수 송진·타르 가열 솥 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Iron pitch kettle simmering dark pine tar for waterproofing longship planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "방수 송진·타르 가열 솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-log",
+      "name": "눈 쌓인 거대 벌목 통나무더미",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 거대 벌목 통나무더미 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Pyramid of freshly felled dark-bark spruce trunks capped with thick white snowdrifts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 쌓인 거대 벌목 통나무더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-chp",
+      "name": "장작 패는 도끼·통나무 블록",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장작 패는 도끼·통나무 블록 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wide snowy chopping stump with splitting maul buried in wood beside stacked billets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "장작 패는 도끼·통나무 블록"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-crp-box",
+      "name": "목수 연장과 대패 나무궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목수 연장과 대패 나무궤짝 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Open pine toolbox displaying hand saws, wooden planes, iron nails, and rope coils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "목수 연장과 대패 나무궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-fen",
+      "name": "눈 쌓인 통나무 목장 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 통나무 목장 울타리 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Rustic split-rail Nordic timber paddock fence crowned with soft snow pillows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 쌓인 통나무 목장 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-gat",
+      "name": "순록 목장 나무 출입문",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "순록 목장 나무 출입문 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Sturdy latched timber corral gate flanked by snow-capped cedar posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "순록 목장 나무 출입문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-hay",
+      "name": "눈 모자 쓴 원뿔 건초 더미",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 모자 쓴 원뿔 건초 더미 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Tall stacked golden-straw winter haystack capped with a thick blanket of white snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 모자 쓴 원뿔 건초 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-fed",
+      "name": "지붕 달린 순록 겨울 먹이통",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지붕 달린 순록 겨울 먹이통 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Timber A-frame covered hay manger stuffed with dry lichen and golden fodder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "지붕 달린 순록 겨울 먹이통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-wat",
+      "name": "얼음 살짝 낀 온수 돌 여물통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 살짝 낀 온수 돌 여물통 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Hollowed granite livestock trough steaming gently with floating ice shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "얼음 살짝 낀 온수 돌 여물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-shd",
+      "name": "눈 덮인 소형 순록 축사 쉼터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 덮인 소형 순록 축사 쉼터 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Open-front timber lean-to animal shelter with snow-heavy roof and straw floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 덮인 소형 순록 축사 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-mil",
+      "name": "순록 젖 짜는 양동이·걸상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "순록 젖 짜는 양동이·걸상 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Wooden milk pail, three-legged milking stool, and coiled braided leather lasso.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "순록 젖 짜는 양동이·걸상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-hrn",
+      "name": "순록 마구·방울 걸이 말뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "순록 마구·방울 걸이 말뚝 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Timber hitching post draped with red-tasseled reindeer harness and brass sleigh bells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "순록 마구·방울 걸이 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-slt",
+      "name": "가축용 빙설 암염 덩어리대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가축용 빙설 암염 덩어리대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Short snow-dusted wooden stand holding a large pale crystalline livestock salt lick.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "가축용 빙설 암염 덩어리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-rnc-dog",
+      "name": "설원 썰매개 보온 통나무집",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 썰매개 보온 통나무집 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Cozy snow-roofed husky kennel padded with straw and heavy fur entry flap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "설원 썰매개 보온 통나무집"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-bcn",
+      "name": "설원 산정 대형 철제 봉화대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "설원 산정 대형 철제 봉화대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Stone-and-timber signal watch tower basket roaring with bright orange-gold warning fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "설원 산정 대형 철제 봉화대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-cat",
+      "name": "눈 쌓인 북방 통나무 투석기",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 북방 통나무 투석기 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy spruce torsion catapult loaded with frosted boulders and iron-bound throwing arm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 쌓인 북방 통나무 투석기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-bal",
+      "name": "빙하 방어 대형 노르드 쇠뇌",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빙하 방어 대형 노르드 쇠뇌 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Swivel-mounted fortified iron-and-timber ballista armed with a thick steel bolt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "빙하 방어 대형 노르드 쇠뇌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-spk",
+      "name": "얼음·말뚝 방어 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음·말뚝 방어 바리케이드 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Crossed sharpened spruce stakes bound with iron chains and encrusted with icicles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "얼음·말뚝 방어 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-bnr",
+      "name": "까마귀 문양 북방 군기대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "까마귀 문양 북방 군기대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Tall snow-dusted ash spear pole flying a crimson-and-navy Nordic raven war banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "까마귀 문양 북방 군기대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-qvr",
+      "name": "불화살·창 거치 경비대 통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "불화살·창 거치 경비대 통 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Iron-bound pine barrel bristling with pitch-tipped fire arrows and iron spears.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "불화살·창 거치 경비대 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-hrn",
+      "name": "성벽 거대 경보 뿔나팔 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "성벽 거대 경보 뿔나팔 거치대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Timber parapet mount cradling an enormous iron-banded war horn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "성벽 거대 경보 뿔나팔 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-box",
+      "name": "초병용 눈막이 보초 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "초병용 눈막이 보초 부스 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Narrow steep-roofed Nordic timber sentry box dusted with snow and lit by a hanging lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "초병용 눈막이 보초 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-brz",
+      "name": "성문 철제 용머리 화로 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성문 철제 용머리 화로 기둥 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Carved granite pillar topped with wrought-iron dragon fire bowl ablaze against the frost.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "성문 철제 용머리 화로 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-frt-chd",
+      "name": "성벽 도르래 기름·돌 투하통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성벽 도르래 기름·돌 투하통 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Heavy wooden parapet rack holding stacked drop-stones and iron pitch cauldron.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "성벽 도르래 기름·돌 투하통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-lmp",
+      "name": "눈 쌓인 철제 북방 가로등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 철제 북방 가로등 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Curved wrought-iron street lamppost topped with snow cap and warm amber lantern glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 쌓인 철제 북방 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-snm",
+      "name": "빨간 목도리 북방 눈사람",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 목도리 북방 눈사람 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Cheerful three-tier snowman wearing knitted red scarf, coal eyes, and pine-twig arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "빨간 목도리 북방 눈사람"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-bnc",
+      "name": "눈 소복이 쌓인 통나무 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 소복이 쌓인 통나무 벤치 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Hefty hewn-cedar village bench with crisp white snow pillow along backrest and seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈 소복이 쌓인 통나무 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-brd",
+      "name": "지붕 달린 설원 마을 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지붕 달린 설원 마을 게시판 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Snow-capped steep-eaved timber noticeboard pinned with parchment quests and fur seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "지붕 달린 설원 마을 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-chr",
+      "name": "겨울 축제 리본·소나무 화환대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "겨울 축제 리본·소나무 화환대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Festive Nordic Yule pole wrapped in evergreen boughs, red ribbons, and glowing lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "겨울 축제 리본·소나무 화환대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-bel",
+      "name": "눈보라 경보 마을 청동종대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈보라 경보 마을 청동종대 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Steep-roofed timber belfry frame housing a frost-rimmed bronze blizzard warning bell.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈보라 경보 마을 청동종대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-fnt",
+      "name": "고드름 맺힌 얼어붙은 돌분수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고드름 맺힌 얼어붙은 돌분수 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Tiered granite village fountain frozen into sparkling cyan icicle curtains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "고드름 맺힌 얼어붙은 돌분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-box",
+      "name": "겨울 우편·배급 나무 보관함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 우편·배급 나무 보관함 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Snow-topped red-painted Nordic timber parcel box mounted on a cedar post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "겨울 우편·배급 나무 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-lan",
+      "name": "눈길 안내 석조 등불 말뚝",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "눈길 안내 석조 등불 말뚝 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Carved low granite trail bollard housing a sheltered warm orange oil flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "눈길 안내 석조 등불 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w01-vil-wre",
+      "name": "문 앞 장식 솔방울 겨울 화환",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "문 앞 장식 솔방울 겨울 화환 (북방 설원 · 노르드 롱하우스·연회장·대장간·모피 공방·설원 마을) — Evergreen spruce wall wreath accented with crimson berries and gold ribbon.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn01_nordic_meadhall_village",
+        "노르드",
+        "롱하우스",
+        "연회장",
+        "대장간",
+        "모피",
+        "공방",
+        "설원",
+        "마을",
+        "문 앞 장식 솔방울 겨울 화환"
+      ],
+      "block": []
+    }
+  ]
+}

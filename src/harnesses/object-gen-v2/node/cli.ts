@@ -1,10 +1,76 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "../../../..");
 const SUBREPO = join(ROOT, "harness/object-gen-v2");
 const DEFAULT_PALETTE = join(SUBREPO, "palettes/fable-city.json");
+
+const GENRE_PALETTES = [
+  "hunter-gate",
+  "gothic-manor",
+  "occult-zombie",
+  "murim-wuxia",
+  "farm-valley",
+  "wasteland-ruins",
+  "sky-island",
+  "prehistoric",
+  "snow-north",
+  "sengoku-edo",
+  "pirate-isles",
+] as const;
+
+const VALUE_FLAGS = new Set([
+  "--palette",
+  "--chipset",
+  "--out",
+  "--out-dir",
+  "--out-root",
+  "--pack",
+  "--kind",
+  "--topology",
+  "--charset",
+  "--scale",
+  "--urban-class",
+  "--max-oklab-dl",
+  "--max-adj-dl",
+  "--vqa-dir",
+  "--phase",
+  "--title",
+  "--refs-dir",
+  "--hero",
+]);
+
+function extractStageTarget(args: string[]): string | undefined {
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i]!;
+    if (VALUE_FLAGS.has(a)) {
+      i++;
+      continue;
+    }
+    if (a.startsWith("-")) continue;
+    return a;
+  }
+  return undefined;
+}
+
+function resolveGenrePalette(args: string[]): string {
+  const target = extractStageTarget(args);
+  if (!target) return DEFAULT_PALETTE;
+  const absTarget = isAbsolute(target) ? resolve(target) : resolve(ROOT, target);
+  const relTarget = relative(ROOT, absTarget).replaceAll("\\", "/");
+  if (relTarget.startsWith("..")) return DEFAULT_PALETTE;
+  const segments = relTarget.split("/").filter(Boolean);
+  for (const seg of segments) {
+    for (const g of GENRE_PALETTES) {
+      if (seg === g || seg === g.replace("-", "_") || seg.startsWith(`${g}-`)) {
+        const candidate = join(SUBREPO, "palettes", `${g}.json`);
+        if (existsSync(candidate)) return candidate;
+      }
+    }
+  }
+  return DEFAULT_PALETTE;
+}
 
 function runPy(args: string[]): number {
   const res = spawnSync("python3", ["-m", "objectgen_v2.cli", ...args], {
@@ -29,9 +95,15 @@ export async function run(argv: string[]): Promise<number> {
       references: Array<{ id: string; category: string; w: number; h: number }>;
     };
     const palettes = readdirSync(join(SUBREPO, "palettes")).filter((f) => f.endsWith(".json") || f.endsWith(".pal"));
-    console.log(`[object-gen-v2] subrepo=${SUBREPO}`);
+    const chipsetsRoot = join(SUBREPO, "chipsets");
+    const chipsets = existsSync(chipsetsRoot)
+      ? readdirSync(chipsetsRoot).filter((d) => existsSync(join(chipsetsRoot, d, "style-sheet.png")))
+      : [];
+    console.log(`[object-gen-v2 / v5] subrepo=${SUBREPO}`);
     console.log(`  권장 모델: gemini-4-carbon (thought_level: medium) — 다른 모델에서는 평면 fillRect 퇴행 위험`);
-    console.log(`  잠금 팔레트(${palettes.length}): ${palettes.join(", ")}`);
+    console.log(`  글로벌 화풍 가이드: references/guides/house-craft-sheet.png + harness-data/object-gate/view34-pairs.png (비건물 전용)`);
+    console.log(`  칩셋 스타일시트(${chipsets.length}): ${chipsets.length > 0 ? chipsets.join(", ") : "(없음)"}`);
+    console.log(`  장르 팔레트(${palettes.length}): ${palettes.join(", ")}`);
     console.log(`  골드 레퍼런스(${refsIdx.references.length}): ${refsIdx.references.map((r) => `${r.id}(${r.category})`).join(", ")}`);
     const syncRes = spawnSync("node", [join(ROOT, "scripts/object-gen-v2-sync.mjs"), "status"], {
       cwd: ROOT,
@@ -45,18 +117,33 @@ export async function run(argv: string[]): Promise<number> {
 
   if (stage === "init-batch") {
     const hasPal = hasPaletteArg(rest);
-    return runPy(["init-batch", ...(hasPal ? rest : [...rest, "--palette", DEFAULT_PALETTE])]);
+    return runPy(["init-batch", ...(hasPal ? rest : [...rest, "--palette", resolveGenrePalette(rest)])]);
   }
 
   if (stage === "verify") {
     const hasPal = hasPaletteArg(rest);
+    const hasFreeOrChipset = rest.some(
+      (a) => a === "--free-palette" || a === "--chipset" || a.startsWith("--chipset="),
+    );
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",
       ...rest,
-      ...(hasPal ? [] : ["--palette", DEFAULT_PALETTE]),
+      ...(hasPal || hasFreeOrChipset ? [] : ["--palette", resolveGenrePalette(rest)]),
       ...(hasNoBlack ? [] : ["--no-pure-black"]),
     ]);
+  }
+
+  if (stage === "build-craft-sheet") {
+    return runPy(["build-craft-sheet", ...rest]);
+  }
+
+  if (stage === "chipset-sheet") {
+    return runPy(["chipset-sheet", ...rest]);
+  }
+
+  if (stage === "init-task") {
+    return runPy(["init-task", ...rest]);
   }
 
   if (stage === "verify-terrain") {
@@ -64,7 +151,19 @@ export async function run(argv: string[]): Promise<number> {
     return runPy([
       "verify-terrain",
       ...rest,
-      ...(hasPal ? [] : ["--palette", DEFAULT_PALETTE]),
+      ...(hasPal ? [] : ["--palette", resolveGenrePalette(rest)]),
+    ]);
+  }
+
+  if (stage === "terrain") {
+    const sub = rest[0] ?? "list";
+    const subArgs = rest.slice(1);
+    const needsPal = (sub === "verify" || sub === "build") && !hasPaletteArg(subArgs);
+    return runPy([
+      "terrain",
+      sub,
+      ...subArgs,
+      ...(needsPal ? ["--palette", resolveGenrePalette(subArgs)] : []),
     ]);
   }
 
@@ -245,6 +344,8 @@ print(f"[object-gen-v2] wrote ledger: {len(batches_out)} batches, {total_items} 
     return res.status ?? 1;
   }
 
-  console.error(`알 수 없는 단계: ${stage} (허용: status | init-batch | verify | sheet | pack | ledger | test | sync)`);
+  console.error(
+    `알 수 없는 단계: ${stage} (허용: status | init-batch | init-task | build-craft-sheet | chipset-sheet | verify | verify-terrain | terrain | sheet | pack | ledger | test | sync)`,
+  );
   return 2;
 }

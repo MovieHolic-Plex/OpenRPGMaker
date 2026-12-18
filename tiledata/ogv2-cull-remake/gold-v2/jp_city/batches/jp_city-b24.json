@@ -1,0 +1,310 @@
+{
+  "batchId": "jp_city-b24",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b24.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b24",
+  "items": [
+    {
+      "id": "jp-inaka-single-car-train",
+      "replacesKitId": "jp-inaka-single-car-train",
+      "name": "단량 디젤 동차(キハ40 국철색) - AU75 냉방기·물탱크·배기구 지붕 윗면·크림+주홍 투톤 차체·폴딩 도어·전조등·대차(8×3)",
+      "w": 8,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "열차",
+        "기차",
+        "디젤동차",
+        "キハ",
+        "철도"
+      ],
+      "desc": "단량 디젤 동차(キハ40 국철색) - AU75 냉방기·물탱크·배기구 지붕 윗면·크림+주홍 투톤 차체·폴딩 도어·전조등·대차(8×3) — 폭 8칸×높이 3칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일 팔레",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-inaka-unmanned-veg-stand",
+      "replacesKitId": "jp-inaka-unmanned-veg-stand",
+      "name": "무인 채소 판매대(無人販売所) - 깊게 기운 片流れ 널판 차양 윗면·진열대 상판 위 바구니 채소·요금 통(2×3)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "무인판매",
+        "野菜",
+        "채소",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "무인 채소 판매대(無人販売所) - 깊게 기운 片流れ 널판 차양 윗면·진열대 상판 위 바구니 채소·요금 통(2×3) — 폭 2칸×높이 3칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일 팔레트 계약 색, 빛 ",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-inaka-wooden-pole-transformer",
+      "replacesKitId": "jp-inaka-wooden-pole-transformer",
+      "name": "나무 전봇대와 변압기 - 위쪽 3/4: 완목 윗면(넓게)·애자·기둥 머리 둥근 윗면·변압기 통 뚜껑 타원 윗면·원통 몸(1×3)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "전봇대",
+        "電柱",
+        "변압기",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "나무 전봇대와 변압기 - 위쪽 3/4: 완목 윗면(넓게)·애자·기둥 머리 둥근 윗면·변압기 통 뚜껑 타원 윗면·원통 몸(1×3) — 폭 1칸×높이 3칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일 팔레트 ",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-prop-cat-wood",
+      "replacesKitId": "jp-prop-cat-wood",
+      "name": "처마 위 목각 고양이 · wood",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "jp-city",
+        "prop",
+        "처마 위 목각 고양이 · wood",
+        "cat.wood"
+      ],
+      "desc": "처마 위 목각 고양이 · wood 1×1칸 키트. 아래층 칸(걸어 지나감·사람 밑). 앉은 고양이·식빵 자세 고양이·처마 위 목각 고양이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-prop-catenary-pole",
+      "replacesKitId": "jp-prop-catenary-pole",
+      "name": "철도 가선 H형 기둥",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "jp-city",
+        "prop",
+        "철도 가선 H형 기둥",
+        "catenary_pole"
+      ],
+      "desc": "철도 가선 H형 기둥 1×3칸 키트. 막힌 칸(밑동·몸체), ★ 칸(걸어 지나감·사람 위에 그려짐). 선로 위 열차, 고가 정면, 가선 기둥. 열차는 걸어 지나갈 수 있는 장식 그림이다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-prop-chozuya",
+      "replacesKitId": "jp-prop-chozuya",
+      "name": "오미즈야",
+      "w": 6,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "tags": [
+        "jp-city",
+        "prop",
+        "오미즈야",
+        "chozuya"
+      ],
+      "desc": "오미즈야 6×4칸 키트. 막힌 칸(밑동·몸체), ★ 칸(걸어 지나감·사람 위에 그려짐), 아래층 칸(걸어 지나감·사람 밑). 신사·절 경내 건물과 참배길 시설.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-prop-post-box",
+      "replacesKitId": "jp-prop-post-box",
+      "name": "우체통",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "jp-city",
+        "prop",
+        "우체통",
+        "post_box"
+      ],
+      "desc": "우체통 1×2칸 키트. 막힌 칸(밑동·몸체), ★ 칸(걸어 지나감·사람 위에 그려짐). 자판기·신호기·표지·전봇대·벤치·볼라드·자전거 등 거리 소품.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-prop-smoking-area",
+      "replacesKitId": "jp-prop-smoking-area",
+      "name": "흡연소",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "jp-city",
+        "prop",
+        "흡연소",
+        "smoking_area"
+      ],
+      "desc": "흡연소 2×2칸 키트. 막힌 칸(밑동·몸체), ★ 칸(걸어 지나감·사람 위에 그려짐). 자판기·신호기·표지·전봇대·벤치·볼라드·자전거 등 거리 소품.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-prop-vend-pair",
+      "replacesKitId": "jp-prop-vend-pair",
+      "name": "자판기 2대+재활용함",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "jp-city",
+        "prop",
+        "자판기 2대+재활용함",
+        "vend_pair"
+      ],
+      "desc": "자판기 2대+재활용함 4×2칸 키트. 막힌 칸(밑동·몸체), ★ 칸(걸어 지나감·사람 위에 그려짐), 아래층 칸(걸어 지나감·사람 밑). 자판기·신호기·표지·전봇대·벤치·볼라드·자전거 등 거리 소품.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-prop-vend-trio",
+      "replacesKitId": "jp-prop-vend-trio",
+      "name": "자판기 3대+재활용함",
+      "w": 5,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "tags": [
+        "jp-city",
+        "prop",
+        "자판기 3대+재활용함",
+        "vend_trio"
+      ],
+      "desc": "자판기 3대+재활용함 5×2칸 키트. 막힌 칸(밑동·몸체), ★ 칸(걸어 지나감·사람 위에 그려짐), 아래층 칸(걸어 지나감·사람 밑). 자판기·신호기·표지·전봇대·벤치·볼라드·자전거 등 거리 소품.",
+      "source": "today-cull"
+    }
+  ]
+}

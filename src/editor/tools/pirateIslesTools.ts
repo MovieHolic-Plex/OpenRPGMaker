@@ -14,7 +14,7 @@ function isUntouched(map: GameMap): boolean {
 }
 
 const KIND_KO: Readonly<Record<PirateMapKind, string>> = {
-  harbor: "해적 항구 마을", beach: "열대 섬 해변 마을", fort: "해안 요새", wreck: "난파선·보물 동굴 섬", ship: "배 안", tavern: "해적 술집 안", hut: "섬 오두막 안", cave: "보물 동굴 안", field: "해안 들판",
+  harbor: "해적 항구 마을", beach: "열대 섬 해변 마을", fort: "해안 요새", wreck: "난파선·보물 동굴 섬", ship: "배 안", tavern: "해적 술집 안", hut: "섬 오두막 안", cave: "보물 동굴 안", field: "해안 들판", deck: "해적선 갑판",
 };
 const sizes = (rec: typeof PIRATE_MIN_SIZE) => PIRATE_MAP_KINDS.map((k) => `${k} ${rec[k].w}×${rec[k].h}`).join(", ");
 
@@ -25,7 +25,8 @@ export const COMPOSE_PIRATE_ISLES_MAP_TOOL: ToolDefinition = {
   fillsCurrentMapId: true,
   description: "해적 군도 칩셋(pirate_isles) 맵 한 장을 종류째 짠다 — 견본이 아니라 씨앗마다 다른 배치가 나온다(계획 → 섬·해안 → 건물(문 앞 길) → 소품, 놓을 때마다 통행 검사). "
     + "kind: harbor(해적 항구 마을: 바다·돌 방파제·판자 부두·정박한 배·해적 범선·술집·창고·시장 광장) | beach(열대 섬 해변 마을: 섬·모래 둘레·오두막·광장 모닥불·토템·물 위 수상 가옥·쪽배) | "
-    + "fort(해안 요새: 성벽·포대 탑·남벽 문루·바다 겨눈 대포·안뜰 병영·망루 — 문루 문 앞 접근칸과 안뜰 안쪽 칸을 이동 이벤트로 잇는다) | wreck(난파선과 보물 동굴 섬) | ship(배 안: 선장실·선원 선실·주방·선창) | tavern(해적 술집 안) | hut(섬 오두막 안) | cave(보물 동굴 안) | field(해안 들판: 풀밭을 동서로 가로지르는 모랫길·외딴 오두막과 텃밭·길가 쉼터·나무 덩이·꽃 무더기, 남쪽 끝에 해변 — 마을 옆 들판·초원). "
+    + "deck(해적선 갑판 야외: 망망대해 위 티크 갑판·뱃전 난간·남측 포문 외벽 선체·뱃머리 활대·고물 선장실 목조 선루·검은 돛대 주마스트·조타륜·화물 해치·함포) | "
+    + "fort(해안 요새: 성벽·포대 탑·남벽 문루·바다 겨눈 대포·안뜰 병영·망루 — 문루 문 앞 접근칸과 안뜰 안쪽 칸을 이동 이벤트로 잇는다) | wreck(난파선과 보물 동굴 섬) | ship(배 안 실내: 선장실·선원 선실·주방·선창) | tavern(해적 술집 안) | hut(섬 오두막 안) | cave(보물 동굴 안) | field(해안 들판: 풀밭을 동서로 가로지르는 모랫길·외딴 오두막과 텃밭·길가 쉼터·나무 덩이·꽃 무더기, 남쪽 끝에 해변 — 마을 옆 들판·초원). "
     + "exits 로 다른 맵으로 나가는 변을 주면 길에서 그 가장자리까지 길을 낸다(harbor·field 는 큰길이 동서 가장자리에 닿아 있다 · 섬인 beach·wreck 과 바다 쪽 변은 길을 못 내고 결과에 적는다). "
     + `맵 크기 하한: ${sizes(PIRATE_MIN_SIZE)} (권장 ${sizes(PIRATE_DEFAULT_SIZE)}). `
     + "손댄 맵은 replace:true 여야 다시 짠다(땅·기물을 지우고 이벤트는 남긴다). 결과의 건물·구역 이름표(list_map_locations)에 문 앞 접근칸 좌표가 있다 — 거기에 이동 이벤트를 단다.",

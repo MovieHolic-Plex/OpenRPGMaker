@@ -1,0 +1,342 @@
+[
+  {
+    "id": "ph-ogv2-mammoth-tusk-arch-gate",
+    "name": "매머드 상아 교차 부족 관문",
+    "desc": "거대한 매머드 상아 한 쌍을 밧줄과 붉은 깃털로 교차해 세운 부족 관문",
+    "w": 3,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "arch",
+    "gate_kind": "structure",
+    "tags": [
+      "선사",
+      "매머드",
+      "상아",
+      "부족관문",
+      "아치문"
+    ]
+  },
+  {
+    "id": "ph-ogv2-triceratops-skull-pedestal",
+    "name": "트리케라톱스 두개골 화석 석대",
+    "desc": "현무암 돌단 위에 세 뿔 달린 트리케라톱스 두개골 화석을 올린 전리품 석대",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "선사",
+      "트리케라톱스",
+      "두개골",
+      "화석",
+      "현무암석대"
+    ]
+  },
+  {
+    "id": "ph-ogv2-obsidian-flint-knapping-bench",
+    "name": "흑요석 돌도끼 석기 제작 작업대",
+    "desc": "통나무 작업대 위에 검은 흑요석 원석과 돌도끼 창촉 사슴뿔 망치를 둔 석기 제작대",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "선사",
+      "흑요석",
+      "석기제작",
+      "작업대",
+      "돌도끼"
+    ]
+  },
+  {
+    "id": "ph-ogv2-dino-spotted-egg-nest",
+    "name": "양치식물 얼룩 공룡알 부화 둥지",
+    "desc": "양치식물과 마른 풀 둥지 속에 얼룩무늬 거대 공룡알 세 개가 담긴 부화 둥지",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "선사",
+      "공룡알",
+      "부화둥지",
+      "양치식물",
+      "원시생태"
+    ]
+  },
+  {
+    "id": "ph-ogv2-shaman-totem-spirit-pole",
+    "name": "독수리와 동굴곰 조각 주술 토템 기둥",
+    "desc": "독수리와 동굴곰 얼굴을 조각하고 붉은 황토 물감으로 채색한 주술 토템 기둥",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "선사",
+      "주술토템",
+      "나무기둥",
+      "황토채색",
+      "원시신앙"
+    ]
+  },
+  {
+    "id": "ph-ogv2-mammoth-hide-stretching-rack",
+    "name": "통나무 틀 매머드 가죽 건조대",
+    "desc": "통나무 사각 틀에 무두질한 얼룩 가죽을 밧줄로 팽팽히 당겨 말리는 건조대",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "선사",
+      "가죽건조대",
+      "무두질",
+      "통나무틀",
+      "수렵생활"
+    ]
+  },
+  {
+    "id": "ph-ogv2-volcanic-lava-brazier-bowl",
+    "name": "현무암 절구 용암 숯불 원시 화로",
+    "desc": "검은 현무암 절구 화로 속에서 주홍빛 용암 숯불이 이글거리는 원시 화로",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "선사",
+      "원시화로",
+      "현무암",
+      "용암숯불",
+      "부족불씨"
+    ]
+  },
+  {
+    "id": "ph-ogv2-amber-resin-totem-boulder",
+    "name": "고대 곤충 갇힌 호박 결정 정글 바위",
+    "desc": "고대 곤충이 갇힌 황금빛 호박 결정 덩어리가 박힌 이끼 낀 정글 바위",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "선사",
+      "호박결정",
+      "정글바위",
+      "고대곤충",
+      "화석광물"
+    ]
+  },
+  {
+    "id": "ph-ogv2-giant-ribcage-meat-smoker",
+    "name": "거대 갈비뼈 걸이 훈제 고기 구이틀",
+    "desc": "돌 화덕 위 거대 짐승 갈비뼈 걸이에 훈제 고깃덩이를 매단 원시 구이틀",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "선사",
+      "훈제구이틀",
+      "갈비뼈",
+      "돌화덕",
+      "부족요리"
+    ]
+  },
+  {
+    "id": "ph-ogv2-megalith-dolmen-trilithon",
+    "name": "이끼 낀 거대 덮개돌 선사 고인돌",
+    "desc": "이끼 낀 두 기둥 바위 위에 거대한 넓적 덮개돌을 얹은 선사 고인돌 거석",
+    "w": 3,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "선사",
+      "고인돌",
+      "거석유적",
+      "덮개돌",
+      "원시성소"
+    ]
+  },
+  {
+    "id": "ph-ogv2-hollow-log-war-drum-pair",
+    "name": "통나무 가죽 전투 북과 뼈 북채",
+    "desc": "속을 파낸 굵은 통나무에 두꺼운 짐승 가죽을 씌우고 뼈 북채를 둔 전투 북",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "선사",
+      "전투북",
+      "통나무북",
+      "가죽악기",
+      "부족의식"
+    ]
+  },
+  {
+    "id": "ph-ogv2-cycad-giant-fern-clump",
+    "name": "솔방울 열매 소철과 거대 양치식물 수풀",
+    "desc": "둥근 솔방울 열매가 맺힌 소철과 넓은 양치식물 잎이 우거진 원시 수풀",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "선사",
+      "소철",
+      "양치식물",
+      "원시수풀",
+      "밀림식생"
+    ]
+  },
+  {
+    "id": "ph-ogv2-bone-spear-shield-rack",
+    "name": "흑요석 창과 거북 등껍질 방패 무구대",
+    "desc": "통나무 가로대에 흑요석 창과 거북 등껍질 방패 돌도끼를 세운 원시 무구대",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "선사",
+      "무구대",
+      "흑요석창",
+      "거북방패",
+      "돌도끼"
+    ]
+  },
+  {
+    "id": "ph-ogv2-ochre-pigment-mortar-stones",
+    "name": "황토와 광물 물감 분쇄 채색 작업석",
+    "desc": "넓적한 분쇄석 위에 붉은 황토와 푸른 광물 물감 절구통을 늘어놓은 채색 작업석",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "선사",
+      "황토물감",
+      "절구통",
+      "분쇄석",
+      "동굴벽화"
+    ]
+  },
+  {
+    "id": "ph-ogv2-sabertooth-fang-trophy-post",
+    "name": "검치호 두개골과 깃털 사냥 기념주",
+    "desc": "통나무 말뚝 위에 검치호 두개골과 깃털 뼈 장식을 매단 사냥 기념주",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "선사",
+      "검치호",
+      "사냥기념주",
+      "두개골",
+      "깃털장식"
+    ]
+  },
+  {
+    "id": "ph-ogv2-tar-pit-bubbling-bone-pool",
+    "name": "화석 뼈 잠긴 검은 역청 타르 웅덩이",
+    "desc": "검은 역청 거품이 보글거리고 하얀 늑골 화석이 반쯤 잠긴 타르 웅덩이",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "선사",
+      "타르웅덩이",
+      "역청",
+      "화석뼈",
+      "원시늪지"
+    ]
+  },
+  {
+    "id": "ph-ogv2-woven-reed-grain-baskets",
+    "name": "칡넝쿨 갈대 열매 원시 바구니 묶음",
+    "desc": "칡넝쿨과 갈대로 촘촘히 엮어 붉은 열매와 견과류를 채운 원시 바구니 묶음",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "tags": [
+      "선사",
+      "갈대바구니",
+      "채집열매",
+      "견과류",
+      "보관용기"
+    ]
+  },
+  {
+    "id": "ph-ogv2-dugout-log-canoe-paddles",
+    "name": "통나무 카누 배와 나무 노 거치대",
+    "desc": "통나무 속을 불로 태워 파낸 카누 배와 나무 노 두 자루를 얹은 강변 거치대",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "선사",
+      "통나무카누",
+      "나무노",
+      "강변거치대",
+      "원시수상"
+    ]
+  },
+  {
+    "id": "ph-ogv2-chieftain-fur-throne-stump",
+    "name": "호랑이 가죽과 엄니 장식 족장 좌석",
+    "desc": "거대 고목 그루터기 위에 호랑이 가죽과 매머드 엄니 팔걸이를 꾸민 족장 좌석",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "선사",
+      "족장좌석",
+      "고목그루터기",
+      "호랑이가죽",
+      "엄니장식"
+    ]
+  },
+  {
+    "id": "ph-ogv2-raw-hide-bone-storage-chest",
+    "name": "무두질 가죽과 짐승 뼈 원시 보관함",
+    "desc": "무두질한 두꺼운 가죽과 짐승 뼈 테두리로 엮은 원시 부족 보관함",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "tags": [
+      "선사",
+      "보관함",
+      "가죽상자",
+      "뼈테두리",
+      "부족살림"
+    ]
+  }
+]

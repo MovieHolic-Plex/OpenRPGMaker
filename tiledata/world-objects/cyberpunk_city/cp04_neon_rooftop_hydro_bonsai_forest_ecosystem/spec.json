@@ -1,0 +1,1657 @@
+{
+  "packId": "world-obj-cyberpunk-city-cp04",
+  "title": "사이버펑크 CP04 — 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 사이버펑크 RPG objects (사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계, 48 sprites)",
+  "description": "사이버펑크 CP04 (사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "cyberpunk_city",
+    "사이버펑크",
+    "cp04",
+    "3/4",
+    "object-gen-v2",
+    "네온",
+    "옥상",
+    "수경정원",
+    "홀로그램",
+    "분재",
+    "생태계"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "cp-cp04-elder-holo-sakura",
+      "name": "홀로그램 뿌리 네온 왕벚 거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "홀로그램 뿌리 네온 왕벚 거목 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Colossal 3/4 cyber-sakura hologram mother tree with glowing cyan-magenta neon root cables, terraced dark-steel plinth, and lush pink blossom shelves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "홀로그램 뿌리 네온 왕벚 거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-elder-cyber-banyan",
+      "name": "크롬배관 데이터 반얀 대목",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "크롬배관 데이터 반얀 대목 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Monumental 3/4 chrome-pipe banyan data-tree with ribbed steel aerial root columns cradling a glowing cyan data core under sculpted teal-emerald foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "크롬배관 데이터 반얀 대목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-arch-neon-bamboo-gate",
+      "name": "네온 대나무 스카이 토리이 아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "네온 대나무 스카이 토리이 아치 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Walkable 3/4 rooftop neon bamboo torii sky-arch combining jointed emerald bamboo culm pillars, glowing pink-cyan crossbeam, and hanging fiber vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 대나무 스카이 토리이 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-grove-rooftop-sakura-bamboo",
+      "name": "옥상 네온벚꽃·수경대나무 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 네온벚꽃·수경대나무 군상 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Overlapping 3/4 cyberpunk rooftop hydro-grove uniting a magenta sakura tree, tall teal bamboo culms, and an LED nutrient conduit planter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "옥상 네온벚꽃·수경대나무 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-neon-sakura-planter",
+      "name": "네온 마젠타 벚꽃 플랜터 수목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "네온 마젠타 벚꽃 플랜터 수목 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Sculpted 3/4 neon magenta-pink sakura tree in a beveled dark-steel LED rooftop planter box with fallen petal clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 마젠타 벚꽃 플랜터 수목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-fiber-optic-willow",
+      "name": "시안 광섬유 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시안 광섬유 수양버들 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Drooping 3/4 cyan-and-teal fiber-optic weeping willow boughs cascading around a chrome-ribbed dark trunk with glowing root ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "시안 광섬유 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-hydro-bamboo-stand",
+      "name": "옥상 수경 청죽 대나무군",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 수경 청죽 대나무군 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Clustered 3/4 rooftop hydroponic bamboo stand with segmented emerald-teal culms, layered leaf plumes, and cyan nutrient trough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "옥상 수경 청죽 대나무군"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-golden-ginkgo-grate",
+      "name": "황금 은행나무 거리 그레이트 가로수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 은행나무 거리 그레이트 가로수 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Crisp 3/4 golden-yellow fan-leaf ginkgo tree anchored in a dark steel street-grate frame with glowing cyan corner LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "황금 은행나무 거리 그레이트 가로수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-holo-bonsai-pine",
+      "name": "홀로그램 좌대 흑송 분재목",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 좌대 흑송 분재목 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Sculpted 3/4 wind-swept cyber bonsai pine mounted on a hexagonal brushed-steel holo-pedestal with glowing cyan projection ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "홀로그램 좌대 흑송 분재목"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-twin-neon-palm",
+      "name": "네온 트윈 야자 플랜터",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "네온 트윈 야자 플랜터 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Twin 3/4 leaning rooftop cyber-palms with teal-emerald frond crowns in a dark concrete planter edged with magenta neon trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 트윈 야자 플랜터"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-chrome-maple-pod",
+      "name": "크롬 수경 단풍나무 포드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "크롬 수경 단풍나무 포드 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Vibrant 3/4 scarlet-and-orange cyber maple tree rooted in a circular chrome hydro-ring with amber status beacons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "크롬 수경 단풍나무 포드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-cyber-juniper-cascade",
+      "name": "옥상 현애 향나무 홀로분재",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 현애 향나무 홀로분재 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Cascading 3/4 emerald juniper bonsai spilling over a stepped dark-slate and cyan-lit cyber plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "옥상 현애 향나무 홀로분재"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-grove-hydro-bonsai-terrace",
+      "name": "계단식 수경 분재 테라스군",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "계단식 수경 분재 테라스군 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Stepped 3/4 rooftop bonsai display rack holding dwarf emerald pine, pink blossom bonsai, and glowing cyan nutrient tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "계단식 수경 분재 테라스군"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-holo-plum-blossom",
+      "name": "홀로그램 홍매화 옥상 정원수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 홍매화 옥상 정원수 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Gnarled 3/4 dark kuro plum tree blooming with vivid pink-and-cream blossom tufts over a cyan-ringed slate basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "홀로그램 홍매화 옥상 정원수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-bush-glow-hydro-herb-pod",
+      "name": "LED 유리 수경 허브 재배포드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "LED 유리 수경 허브 재배포드 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Framed 3/4 glass-and-steel LED hydroponic herb pod filled with lush emerald-mint foliage and glowing cyan grow-bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "LED 유리 수경 허브 재배포드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-fern-glow-cyber-planter",
+      "name": "생체발광 사이버 양치 플랜터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생체발광 사이버 양치 플랜터 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Rosette of chunky 3/4 bioluminescent teal-and-green cyber-fern fronds in an angled dark-metal rooftop planter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "생체발광 사이버 양치 플랜터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-bush-neon-azalea-trough",
+      "name": "네온 철쭉 옥상 경계수풀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 철쭉 옥상 경계수풀 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Low 3/4 concrete-and-steel rooftop border planter mounded with magenta-pink cyber azalea clusters and cyan LED strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 철쭉 옥상 경계수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-bush-fiber-reed-planter",
+      "name": "광섬유 갈대 수경 플랜터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "광섬유 갈대 수경 플랜터 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Chunky 3/4 vertical teal fiber-optic reed blades with glowing cyan-white tips in a ribbed dark-steel hydro box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "광섬유 갈대 수경 플랜터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-bush-bonsai-moss-mound",
+      "name": "이끼 분재 정원석 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 분재 정원석 수풀 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Sculpted 3/4 velvet emerald moss dome and dwarf bamboo sprigs hugging a dark basalt boulder with cyan cable trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "이끼 분재 정원석 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-fungi-glow-synth-shroom",
+      "name": "바이오 네온 합성버섯 배양기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바이오 네온 합성버섯 배양기 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Tiered 3/4 glowing pink-and-cyan synthetic bio-mushrooms sprouting from a vented dark-steel culture pod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "바이오 네온 합성버섯 배양기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-water-neon-koi-pond",
+      "name": "냉각탑 네온 비단잉어 수조연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "냉각탑 네온 비단잉어 수조연못 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — 3/4 rooftop cooling-tower neon koi pond with beveled steel rim, rippling cyan-blue water, orange-gold cyber koi, and coolant pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "냉각탑 네온 비단잉어 수조연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-water-cyber-lotus-basin",
+      "name": "빗물 고인 사이버 연꽃 수반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빗물 고인 사이버 연꽃 수반 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — 3/4 rain-slicked octagonal slate-and-chrome lotus basin with glowing pink cyber-lotus blooms, teal pads, and azure water ripples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "빗물 고인 사이버 연꽃 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-water-bamboo-coolant-spout",
+      "name": "냉각수 대나무 시시오도시 수반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "냉각수 대나무 시시오도시 수반 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — 3/4 chrome-and-bamboo shishiodoshi spout pouring glowing cyan water into a mossy dark-stone rooftop basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "냉각수 대나무 시시오도시 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-rock-neon-zen-monolith",
+      "name": "네온 회로 이끼 수석 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 회로 이끼 수석 바위 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Faceted 3/4 dark-slate rooftop zen boulder draped with emerald moss pads and recessed glowing cyan circuit seams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 회로 이끼 수석 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-ruin-mist-shrine-node",
+      "name": "옥상 안개환기구 사이버 사당노드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 안개환기구 사이버 사당노드 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — 3/4 rooftop mist ventilator shrine combining a dark-steel exhaust housing, miniature kawara roof, creeping moss, and cyan holo-core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "옥상 안개환기구 사이버 사당노드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-craft-holo-garden-lantern",
+      "name": "신스차 정원 홀로석등·좌석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신스차 정원 홀로석등·좌석 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — 3/4 synth-tea rooftop garden stone-and-chrome lantern post beside a compact cedar slat bench with warm amber-orange flame core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "신스차 정원 홀로석등·좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-craft-hydro-nutrient-tower",
+      "name": "수직 수경 배양액 유리타워",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수직 수경 배양액 유리타워 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Vertical 3/4 cylindrical glass-and-steel hydroponic tower glowing with emerald-teal bio-algae rings and top gauge cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "수직 수경 배양액 유리타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-craft-pollinator-bee-hive",
+      "name": "나노 수분드론 옥상 하이브독",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "나노 수분드론 옥상 하이브독 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Hexagonal 3/4 dark-steel and gold cyber pollinator hive dock with glowing amber honeycomb ports and orbiting micro-bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "나노 수분드론 옥상 하이브독"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-water-glow-sakura-puddle",
+      "name": "네온 벚꽃잎 빗물 웅덩이 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 벚꽃잎 빗물 웅덩이 데칼 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Walkable 3/4 rain-slicked neon cyan-blue rooftop puddle decal reflecting floating magenta-pink sakura petal clusters.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 벚꽃잎 빗물 웅덩이 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-cp04-flora-grate-moss-cable",
+      "name": "철제 그레이트 이끼·케이블 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철제 그레이트 이끼·케이블 데칼 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Walkable 3/4 rooftop steel deck grate decal overgrown with velvet green moss tufts and routed cyan/amber cables.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "철제 그레이트 이끼·케이블 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-cp04-flora-holo-zen-raked-sand",
+      "name": "홀로그램 카레산스이 모래무늬 데칼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로그램 카레산스이 모래무늬 데칼 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Walkable 3/4 raked silver-grey rooftop dry-garden gravel decal accented with mossy zen stones and faint cyan grid lines.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "홀로그램 카레산스이 모래무늬 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-cp04-flora-fallen-ginkgo-neon-mat",
+      "name": "황금 은행잎·네온바닥 낙엽매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 은행잎·네온바닥 낙엽매트 (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Walkable 3/4 drift of golden-yellow ginkgo fan leaves over damp dark rooftop tarmac.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "황금 은행잎·네온바닥 낙엽매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-cp04-tree-neon-sakura-planter-v2",
+      "name": "네온 마젠타 벚꽃 플랜터 수목 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "네온 마젠타 벚꽃 플랜터 수목 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-neon-sakura-planter (Sculpted 3/4 neon magenta-pink sakura tree in a beveled dark-steel LED rooftop planter box with fallen petal clusters.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 마젠타 벚꽃 플랜터 수목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-neon-sakura-planter-v3",
+      "name": "네온 마젠타 벚꽃 플랜터 수목 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "네온 마젠타 벚꽃 플랜터 수목 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-neon-sakura-planter (Sculpted 3/4 neon magenta-pink sakura tree in a beveled dark-steel LED rooftop planter box with fallen petal clusters.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 마젠타 벚꽃 플랜터 수목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-fiber-optic-willow-v2",
+      "name": "시안 광섬유 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시안 광섬유 수양버들 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-fiber-optic-willow (Drooping 3/4 cyan-and-teal fiber-optic weeping willow boughs cascading around a chrome-ribbed dark trunk with glowing root ring.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "시안 광섬유 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-fiber-optic-willow-v3",
+      "name": "시안 광섬유 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "시안 광섬유 수양버들 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-fiber-optic-willow (Drooping 3/4 cyan-and-teal fiber-optic weeping willow boughs cascading around a chrome-ribbed dark trunk with glowing root ring.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "시안 광섬유 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-hydro-bamboo-stand-v2",
+      "name": "옥상 수경 청죽 대나무군 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 수경 청죽 대나무군 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-hydro-bamboo-stand (Clustered 3/4 rooftop hydroponic bamboo stand with segmented emerald-teal culms, layered leaf plumes, and cyan nutrient trough.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "옥상 수경 청죽 대나무군 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-hydro-bamboo-stand-v3",
+      "name": "옥상 수경 청죽 대나무군 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 수경 청죽 대나무군 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-hydro-bamboo-stand (Clustered 3/4 rooftop hydroponic bamboo stand with segmented emerald-teal culms, layered leaf plumes, and cyan nutrient trough.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "옥상 수경 청죽 대나무군 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-golden-ginkgo-grate-v2",
+      "name": "황금 은행나무 거리 그레이트 가로수 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 은행나무 거리 그레이트 가로수 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-golden-ginkgo-grate (Crisp 3/4 golden-yellow fan-leaf ginkgo tree anchored in a dark steel street-grate frame with glowing cyan corner LEDs.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "황금 은행나무 거리 그레이트 가로수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-golden-ginkgo-grate-v3",
+      "name": "황금 은행나무 거리 그레이트 가로수 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 은행나무 거리 그레이트 가로수 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-golden-ginkgo-grate (Crisp 3/4 golden-yellow fan-leaf ginkgo tree anchored in a dark steel street-grate frame with glowing cyan corner LEDs.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "황금 은행나무 거리 그레이트 가로수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-holo-bonsai-pine-v2",
+      "name": "홀로그램 좌대 흑송 분재목 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 좌대 흑송 분재목 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-tree-holo-bonsai-pine (Sculpted 3/4 wind-swept cyber bonsai pine mounted on a hexagonal brushed-steel holo-pedestal with glowing cyan projection ring.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "홀로그램 좌대 흑송 분재목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-tree-holo-bonsai-pine-v3",
+      "name": "홀로그램 좌대 흑송 분재목 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 좌대 흑송 분재목 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-tree-holo-bonsai-pine (Sculpted 3/4 wind-swept cyber bonsai pine mounted on a hexagonal brushed-steel holo-pedestal with glowing cyan projection ring.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "홀로그램 좌대 흑송 분재목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-bush-glow-hydro-herb-pod-v2",
+      "name": "LED 유리 수경 허브 재배포드 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "LED 유리 수경 허브 재배포드 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-bush-glow-hydro-herb-pod (Framed 3/4 glass-and-steel LED hydroponic herb pod filled with lush emerald-mint foliage and glowing cyan grow-bars.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "LED 유리 수경 허브 재배포드 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-bush-glow-hydro-herb-pod-v3",
+      "name": "LED 유리 수경 허브 재배포드 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "LED 유리 수경 허브 재배포드 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-bush-glow-hydro-herb-pod (Framed 3/4 glass-and-steel LED hydroponic herb pod filled with lush emerald-mint foliage and glowing cyan grow-bars.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "LED 유리 수경 허브 재배포드 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-fern-glow-cyber-planter-v2",
+      "name": "생체발광 사이버 양치 플랜터 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생체발광 사이버 양치 플랜터 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-fern-glow-cyber-planter (Rosette of chunky 3/4 bioluminescent teal-and-green cyber-fern fronds in an angled dark-metal rooftop planter.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "생체발광 사이버 양치 플랜터 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-fern-glow-cyber-planter-v3",
+      "name": "생체발광 사이버 양치 플랜터 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생체발광 사이버 양치 플랜터 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-fern-glow-cyber-planter (Rosette of chunky 3/4 bioluminescent teal-and-green cyber-fern fronds in an angled dark-metal rooftop planter.) preserving exact occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "생체발광 사이버 양치 플랜터 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-cp04-water-glow-sakura-puddle-v2",
+      "name": "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 B) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v2 of cp-cp04-water-glow-sakura-puddle (Walkable 3/4 rain-slicked neon cyan-blue rooftop puddle decal reflecting floating magenta-pink sakura petal clusters.) preserving exact occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-cp04-water-glow-sakura-puddle-v3",
+      "name": "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 C) (사이버펑크 · 사이버펑크 네온 옥상 수경정원·홀로그램 분재 생태계) — Distinct non-mirrored sibling variant -v3 of cp-cp04-water-glow-sakura-puddle (Walkable 3/4 rain-slicked neon cyan-blue rooftop puddle decal reflecting floating magenta-pink sakura petal clusters.) preserving exact occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "neon-rooftop-hydro-bonsai-forest-ecosystem",
+        "네온",
+        "옥상",
+        "수경정원",
+        "홀로그램",
+        "분재",
+        "생태계",
+        "네온 벚꽃잎 빗물 웅덩이 데칼 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

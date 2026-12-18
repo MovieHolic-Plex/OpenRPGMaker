@@ -1,0 +1,117 @@
+[
+  {
+    "id": "mu-f18-in-canopy-luohan-bed",
+    "name": "명문 침전 조각 자단목 월문 발보상·모란 자수 금침",
+    "type": "furniture",
+    "w": 4,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "furniture",
+      "chamber",
+      "bed",
+      "canopy-bed",
+      "moongate",
+      "peony-quilt",
+      "celadon"
+    ],
+    "description": "정교한 뇌문 금장 처마와 둥근 월문 격자 창살을 조각한 자단목 발보상(拔步床)에 비취색 드리개와 진홍 비단 휘장·금술을 걸고, 내부에 청화백자 경침과 화사한 모란 자수 금침·전면 답상을 갖춘 명문 침전 침대."
+  },
+  {
+    "id": "mu-f18-in-secret-manual-bookcase",
+    "name": "장서각 다단 자단목 박고책장·무공비급 서가",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "furniture",
+      "bookcase",
+      "bogujia",
+      "secret-manual",
+      "celadon-vase",
+      "jade-seal"
+    ],
+    "description": "비대칭 계단식으로 짠 자단목 박고가(博古架) 다단 서가 위로 남색 선장본 무공비급 서책, 비급 두루마리 화통, 홍매화 가지를 꽂은 용천 청자 매병, 비취 장문인 옥새와 하단 면엽 잠금장 수납장을 갖춘 장서각 서가."
+  },
+  {
+    "id": "mu-f18-in-indoor-sword-display-stand",
+    "name": "무기고 삼단 자단목 금룡 보검·보도 진열가",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "furniture",
+      "armory",
+      "sword-rack",
+      "jian",
+      "dao",
+      "gold-dragon"
+    ],
+    "description": "야명주를 마주 본 쌍룡 황금 조각 상단 가로대와 진홍 융단 좌대를 갖춘 자단목 삼단 검가 위로 청옥 자루 정파 보검, 구환보도(九環寶刀), 흑칠 금장 검집 보검과 진홍 검수 3자루를 거치한 실내 보검 진열대."
+  },
+  {
+    "id": "mu-f18-in-poison-alchemy-workbench",
+    "name": "당문·약왕곡 적동 비취 호리병 연단·제독 작업대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "furniture",
+      "alchemy",
+      "apothecary",
+      "tang-clan",
+      "elixir",
+      "distiller"
+    ],
+    "description": "내열 청석판과 자단목 상판을 결합한 연단 작업대 위로 숯불 화로 위 적동·비취 이중 증류 호리병, 약절구, 벽록 독약병과 진홍 영단 약병 거치대, 영지·인삼 약초 채반 및 하단 6칸 약재 서랍·봉인 독항아리를 갖춘 제독대."
+  },
+  {
+    "id": "mu-f18-in-meditation-taiji-cushion",
+    "name": "청백옥 연화 좌대 태극 운기조식 포단·학향로",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "furniture",
+      "meditation",
+      "cultivation",
+      "taiji",
+      "jade-dais",
+      "incense-crane"
+    ],
+    "description": "연꽃잎을 조각한 팔각 청백옥 좌대 중앙에 태극 문양을 수놓은 왕골 운기조식 포단을 올리고, 좌우로 향연이 피어오르는 단정학 금동 학향로와 은은한 영기를 뿜는 비취 야명주 좌대를 배치한 수련실 좌선단."
+  },
+  {
+    "id": "mu-f18-in-money-house-abacus-counter",
+    "name": "강호 전장·표국 철창살 자단목 주판·은원보 계산대",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "murim-wuxia",
+      "indoor",
+      "furniture",
+      "money-house",
+      "pawnshop",
+      "counter",
+      "abacus",
+      "sycee"
+    ],
+    "description": "단조 철창살 방범 격자와 아치형 출납 창구를 세운 높은 자단목 전장 계산대 상판 위로 황금알 주판, 은원보 더미와 엽전, 황동 천평 은저울, 남색 선장본 회계 장부·벼루를 갖추고 전면에 엽전 문양 주칠 패널을 장식한 계산대."
+  }
+]

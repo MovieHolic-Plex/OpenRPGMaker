@@ -1,0 +1,2346 @@
+{
+  "packId": "world-obj-murim-wuxia-mu05",
+  "title": "무림 강호 MU05 — 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계 (60종)",
+  "summary": "Carbon Medium 1-pass 3/4 무림 강호 RPG objects (무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계, 60 sprites)",
+  "description": "무림 강호 MU05 (무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계), 60 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "murim_wuxia",
+    "무림 강호",
+    "mu05",
+    "3/4",
+    "object-gen-v2",
+    "무림",
+    "강호",
+    "비취",
+    "청죽림",
+    "홍매화",
+    "도화림",
+    "절벽"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mu-w05-elder-waterfall-pine",
+      "name": "운해 폭포 절벽 천년기송",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "운해 폭포 절벽 천년기송 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Grand 3/4 Wuxia cliffside ancient twisted pine overhanging a mossy granite ledge with cascading azure mountain waterfall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "운해 폭포 절벽 천년기송"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-elder-crimson-plum",
+      "name": "천년 홍매화 검성 신목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "천년 홍매화 검성 신목 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Massive 3/4 gnarled darkwood ancient plum blossom tree with crimson-pink canopy shelves, stone sword stele, and fallen petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "천년 홍매화 검성 신목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-grove-jade-bamboo",
+      "name": "강남 비취 대숲 장막 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "강남 비취 대숲 장막 군상 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Dense 3/4 emerald-jade bamboo forest stand of 9 jointed culms with layered feathery leaf shelves and mossy taihu stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 비취 대숲 장막 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-arch-bamboo-plum",
+      "name": "청죽·도화 협곡 생목 아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "청죽·도화 협곡 생목 아치 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Walkable 3/4 living canyon archway of arching jade bamboo culms and blooming pink peach boughs with open 2-tile center path.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "청죽·도화 협곡 생목 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-jade-bamboo",
+      "name": "강남 비취 청죽 묶음",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "강남 비취 청죽 묶음 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Crisp 3/4 cluster of 4 jointed jade-green bamboo stalks with stepped leaf tufts and young bamboo shoots at base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 비취 청죽 묶음"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-black-bamboo",
+      "name": "묵검 오죽(烏竹) 대나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "묵검 오죽(烏竹) 대나무 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 dark-charcoal ink-bamboo culms with vivid emerald-teal upper leaf clusters and pale stone base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "묵검 오죽(烏竹) 대나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-red-plum",
+      "name": "강호 홍매화 고목",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "강호 홍매화 고목 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Asymmetric 3/4 crooked dark trunk crowned with stepped crimson-and-pink plum blossom tuft shelves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강호 홍매화 고목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-peach-blossom",
+      "name": "도화원 만개 복숭아나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "도화원 만개 복숭아나무 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Luminous 3/4 soft-pink and cream peach blossom canopy with warm cedar bark and petal drift at roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "도화원 만개 복숭아나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-cliff-pine",
+      "name": "절벽 기암 영송(迎客松)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "절벽 기암 영송(迎客松) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Iconic 3/4 sweeping horizontal-bough mountain pine gripping a sculpted blue-grey cliff rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "절벽 기암 영송(迎客松)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-jiangnan-willow",
+      "name": "강남 연못 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "강남 연못 수양버들 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Graceful 3/4 drooping jade-green willow curtains swaying over gnarly darkwood root buttresses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 연못 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-golden-ginkgo",
+      "name": "고찰 황금 은행나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "고찰 황금 은행나무 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 tiered golden-yellow fan-leaf ginkgo tree with furrowed warm bark and golden fallen leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "고찰 황금 은행나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-autumn-maple",
+      "name": "풍악 주홍 단풍수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "풍악 주홍 단풍수 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 multi-lobed scarlet-and-orange autumn maple crown over darkwood trunk and mossy root rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "풍악 주홍 단풍수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-scholar-pagoda",
+      "name": "문파 고목 회화나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "문파 고목 회화나무 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Broad 3/4 deep-emerald tiered scholar tree with exposed gnarly roots and hanging red silk ribbon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "문파 고목 회화나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-lightning-snag",
+      "name": "뇌검 맞은 절벽 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "뇌검 맞은 절벽 고사목 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Split 3/4 weathered pale-grey deadwood tree with scorched cleft and one surviving jade pine bough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "뇌검 맞은 절벽 고사목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-sapling-bamboo",
+      "name": "어린 청죽·죽순 수풀",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "어린 청죽·죽순 수풀 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Compact 3/4 young 2-stalk bamboo sapling with chunky brown-sheathed bamboo shoots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "어린 청죽·죽순 수풀"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-bush-bamboo-shoots",
+      "name": "우후죽순(竹筍) 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "우후죽순(竹筍) 군락 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 cluster of chunky stepped brown-and-cream bamboo shoots emerging from mossy forest earth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "우후죽순(竹筍) 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-bush-peony-crimson",
+      "name": "무림 모란꽃 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "무림 모란꽃 관목 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 lush dark-green shrub studded with big 3-4px crimson and pink peony blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "무림 모란꽃 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-bush-wild-azalea",
+      "name": "산협 진달래 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산협 진달래 수풀 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 rounded mountain shrub covered in bright pink azalea flower clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "산협 진달래 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-bush-tea-terrace",
+      "name": "운무 산차(茶) 관목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "운무 산차(茶) 관목 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Low 3/4 sculpted terraced green tea bush hedge with sunlit lime-green top leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "운무 산차(茶) 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-fern-mist-fronds",
+      "name": "운해 산고사리 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "운해 산고사리 군락 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Radiating 3/4 emerald fern fronds with curled fiddlehead tips over damp moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "운해 산고사리 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-bush-lotus-reeds",
+      "name": "강남 부들·갈대 물가수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "강남 부들·갈대 물가수풀 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 waterside reed blades with brown cattail spikes and pale mist dew.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 부들·갈대 물가수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-bush-thorny-bramble",
+      "name": "협곡 흑가시 덩굴덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "협곡 흑가시 덩굴덤불 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 tangled darkwood bramble arch with jade leaves and red medicinal berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "협곡 흑가시 덩굴덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-bush-orchid-rock",
+      "name": "기암 난초(蘭) 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기암 난초(蘭) 수풀 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 arching graceful wild orchid blades with cream blossoms hugging a small grey rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "기암 난초(蘭) 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-rock-taihu-moss",
+      "name": "이끼 태호석(太湖石) 기암",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 태호석(太湖石) 기암 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Sculpted 3/4 perforated pale-slate Taihu garden boulder with hollow window and emerald moss cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "이끼 태호석(太湖石) 기암"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-rock-meditation-slab",
+      "name": "내공 좌선 평바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "내공 좌선 평바위 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Flat-topped 3/4 blue-grey granite meditation boulder with mossy base and fallen plum petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "내공 좌선 평바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-rock-sword-mound",
+      "name": "고수 검총(劍塚) 바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고수 검총(劍塚) 바위 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 mossy boulder pierced by two rusted ancient iron longswords with faded red tassel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "고수 검총(劍塚) 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-log-mossy-bamboo",
+      "name": "쓰러진 대나무·이끼 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 대나무·이끼 통나무 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Fallen 3/4 hollow timber log crossed by broken green bamboo culms and shelf fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "쓰러진 대나무·이끼 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-stump-sword-cut",
+      "name": "일검양단 천년 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일검양단 천년 그루터기 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 wide tree stump cleanly sliced diagonally by a sword strike, revealing bright heartwood rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "일검양단 천년 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-stump-lingzhi",
+      "name": "영지버섯 고목 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "영지버섯 고목 그루터기 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 rotting darkwood stump sprouting glossy crimson-and-gold Lingzhi immortality mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "영지버섯 고목 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-water-spring-bamboo",
+      "name": "대나무 물받이 산간 약수터",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 물받이 산간 약수터 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 mossy rock basin fed by a tilted green bamboo water spout spilling sparkling blue spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "대나무 물받이 산간 약수터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-water-lotus-pond",
+      "name": "비취 백련(白蓮) 연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "비취 백련(白蓮) 연못 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 natural stone-rimmed forest pool with rippling azure water, round lotus pads, and pink-white lotus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "비취 백련(白蓮) 연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-ruin-stone-lantern",
+      "name": "고찰 이끼 석등(石燈)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고찰 이끼 석등(石燈) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 carved granite Jianghu trail lantern with warm flickering amber flame inside lattice window.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "고찰 이끼 석등(石燈)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-ruin-martial-stele",
+      "name": "무림 비급 이끼 석비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "무림 비급 이끼 석비 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 weathered upright stone tablet engraved with vermilion seal strokes and draped in moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "무림 비급 이끼 석비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-craft-incense-brazier",
+      "name": "산문 청동 향로 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산문 청동 향로 화로 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 tripod dark-iron ritual brazier with glowing orange embers on a stone plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "산문 청동 향로 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-fungi-glow-elixir",
+      "name": "야광 영초·영지 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야광 영초·영지 군락 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — 3/4 glowing cyan-and-teal spirit mushrooms growing beside mossy slate pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "야광 영초·영지 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-flora-plum-petal-mat",
+      "name": "홍매화 낙화 꽃잎 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "홍매화 낙화 꽃잎 카펫 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Walkable 3/4 ground decal drift of crimson and pale-pink plum petals on forest grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "홍매화 낙화 꽃잎 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-flora-bamboo-leaf-mat",
+      "name": "대나무 댓잎 낙엽 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 댓잎 낙엽 매트 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Walkable 3/4 scattered dry ochre and jade bamboo leaf carpet decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "대나무 댓잎 낙엽 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-water-petal-puddle",
+      "name": "도화 꽃잎 고인 산길 웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도화 꽃잎 고인 산길 웅덩이 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Walkable 3/4 shallow blue rain puddle decal with floating pink peach petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "도화 꽃잎 고인 산길 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-flora-moss-stepstones",
+      "name": "이끼 청석 디딤돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 청석 디딤돌 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Walkable 3/4 flat blue-grey stone stepping slabs rimmed with lush moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "이끼 청석 디딤돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-flora-ginkgo-gold-mat",
+      "name": "고찰 황금 은행잎 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고찰 황금 은행잎 카펫 (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Walkable 3/4 bright yellow ginkgo fan-leaf drift ground decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "고찰 황금 은행잎 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-tree-jade-bamboo-v2",
+      "name": "강남 비취 청죽 묶음 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "강남 비취 청죽 묶음 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-tree-jade-bamboo (Crisp 3/4 cluster of 4 jointed jade-green bamboo stalks with stepped leaf tufts and young bamboo shoots at base.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 비취 청죽 묶음 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-jade-bamboo-v3",
+      "name": "강남 비취 청죽 묶음 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "강남 비취 청죽 묶음 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-tree-jade-bamboo (Crisp 3/4 cluster of 4 jointed jade-green bamboo stalks with stepped leaf tufts and young bamboo shoots at base.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 비취 청죽 묶음 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-black-bamboo-v2",
+      "name": "묵검 오죽(烏竹) 대나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "묵검 오죽(烏竹) 대나무 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-tree-black-bamboo (3/4 dark-charcoal ink-bamboo culms with vivid emerald-teal upper leaf clusters and pale stone base.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "묵검 오죽(烏竹) 대나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-black-bamboo-v3",
+      "name": "묵검 오죽(烏竹) 대나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "묵검 오죽(烏竹) 대나무 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-tree-black-bamboo (3/4 dark-charcoal ink-bamboo culms with vivid emerald-teal upper leaf clusters and pale stone base.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "묵검 오죽(烏竹) 대나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-red-plum-v2",
+      "name": "강호 홍매화 고목 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "강호 홍매화 고목 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-tree-red-plum (Asymmetric 3/4 crooked dark trunk crowned with stepped crimson-and-pink plum blossom tuft shelves.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강호 홍매화 고목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-red-plum-v3",
+      "name": "강호 홍매화 고목 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "강호 홍매화 고목 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-tree-red-plum (Asymmetric 3/4 crooked dark trunk crowned with stepped crimson-and-pink plum blossom tuft shelves.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강호 홍매화 고목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-peach-blossom-v2",
+      "name": "도화원 만개 복숭아나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "도화원 만개 복숭아나무 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-tree-peach-blossom (Luminous 3/4 soft-pink and cream peach blossom canopy with warm cedar bark and petal drift at roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "도화원 만개 복숭아나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-peach-blossom-v3",
+      "name": "도화원 만개 복숭아나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "도화원 만개 복숭아나무 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-tree-peach-blossom (Luminous 3/4 soft-pink and cream peach blossom canopy with warm cedar bark and petal drift at roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "도화원 만개 복숭아나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-cliff-pine-v2",
+      "name": "절벽 기암 영송(迎客松) (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "절벽 기암 영송(迎客松) (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-tree-cliff-pine (Iconic 3/4 sweeping horizontal-bough mountain pine gripping a sculpted blue-grey cliff rock.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "절벽 기암 영송(迎客松) (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-cliff-pine-v3",
+      "name": "절벽 기암 영송(迎客松) (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "절벽 기암 영송(迎客松) (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-tree-cliff-pine (Iconic 3/4 sweeping horizontal-bough mountain pine gripping a sculpted blue-grey cliff rock.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "절벽 기암 영송(迎客松) (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-jiangnan-willow-v2",
+      "name": "강남 연못 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "강남 연못 수양버들 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-tree-jiangnan-willow (Graceful 3/4 drooping jade-green willow curtains swaying over gnarly darkwood root buttresses.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 연못 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-tree-jiangnan-willow-v3",
+      "name": "강남 연못 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "강남 연못 수양버들 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-tree-jiangnan-willow (Graceful 3/4 drooping jade-green willow curtains swaying over gnarly darkwood root buttresses.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "강남 연못 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-rock-taihu-moss-v2",
+      "name": "이끼 태호석(太湖石) 기암 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 태호석(太湖石) 기암 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-rock-taihu-moss (Sculpted 3/4 perforated pale-slate Taihu garden boulder with hollow window and emerald moss cap.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "이끼 태호석(太湖石) 기암 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-rock-taihu-moss-v3",
+      "name": "이끼 태호석(太湖石) 기암 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 태호석(太湖石) 기암 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-rock-taihu-moss (Sculpted 3/4 perforated pale-slate Taihu garden boulder with hollow window and emerald moss cap.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "이끼 태호석(太湖石) 기암 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-stump-lingzhi-v2",
+      "name": "영지버섯 고목 그루터기 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "영지버섯 고목 그루터기 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-stump-lingzhi (3/4 rotting darkwood stump sprouting glossy crimson-and-gold Lingzhi immortality mushrooms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "영지버섯 고목 그루터기 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-stump-lingzhi-v3",
+      "name": "영지버섯 고목 그루터기 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "영지버섯 고목 그루터기 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-stump-lingzhi (3/4 rotting darkwood stump sprouting glossy crimson-and-gold Lingzhi immortality mushrooms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "영지버섯 고목 그루터기 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w05-flora-plum-petal-mat-v2",
+      "name": "홍매화 낙화 꽃잎 카펫 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "홍매화 낙화 꽃잎 카펫 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-flora-plum-petal-mat (Walkable 3/4 ground decal drift of crimson and pale-pink plum petals on forest grass.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "홍매화 낙화 꽃잎 카펫 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-flora-plum-petal-mat-v3",
+      "name": "홍매화 낙화 꽃잎 카펫 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "홍매화 낙화 꽃잎 카펫 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-flora-plum-petal-mat (Walkable 3/4 ground decal drift of crimson and pale-pink plum petals on forest grass.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "홍매화 낙화 꽃잎 카펫 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-water-petal-puddle-v2",
+      "name": "도화 꽃잎 고인 산길 웅덩이 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도화 꽃잎 고인 산길 웅덩이 (개체변형 B) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v2 of mu-w05-water-petal-puddle (Walkable 3/4 shallow blue rain puddle decal with floating pink peach petals.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "도화 꽃잎 고인 산길 웅덩이 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w05-water-petal-puddle-v3",
+      "name": "도화 꽃잎 고인 산길 웅덩이 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도화 꽃잎 고인 산길 웅덩이 (개체변형 C) (무림 강호 · 무림 강호 비취 청죽림·홍매화 도화림·절벽 기송·운해 폭포 수림생태계) — Distinct non-mirrored sibling variant -v3 of mu-w05-water-petal-puddle (Walkable 3/4 shallow blue rain puddle decal with floating pink peach petals.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu05_jianghu_bamboo_plum_forest_ecosystem",
+        "무림",
+        "강호",
+        "비취",
+        "청죽림",
+        "홍매화",
+        "도화림",
+        "절벽",
+        "기송",
+        "운해",
+        "폭포",
+        "수림생태계",
+        "도화 꽃잎 고인 산길 웅덩이 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

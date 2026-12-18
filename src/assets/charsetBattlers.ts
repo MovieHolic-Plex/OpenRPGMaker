@@ -128,6 +128,17 @@ export function retroFallbackPartyBattler(index: number): string {
   return RETRO_FALLBACK_PARTY_BATTLERS[Math.abs(index) % RETRO_FALLBACK_PARTY_BATTLERS.length]!;
 }
 
+/**
+ * 다인 걷기 칩 시트(288×256, 8명×12프레임) id·텍스처 키인가 — 전투 시트 칸(battleCharacterResourceId)에 들어가면
+ * 단일 캐릭터 대신 96스프라이트 전체 시트가 통째로 렌더링되는 P0 결함(JRPG R6 04·06)을 막기 위한 판별자.
+ */
+export function isWalkCharsetSheetId(resourceId: string | undefined): boolean {
+  if (!resourceId) return false;
+  const trimmed = resourceId.trim();
+  if (!trimmed || charsetBattler(trimmed)) return false;
+  return /^(?:charset:|(?:tex[-_])?(?:oprn|easyrpg|scarloxy)[-_]charset[-_])/iu.test(trimmed);
+}
+
 /** 측면 표시·내보내기가 같은 선택 계약을 쓴다. 저작 시트는 자동 대응보다 우선한다. */
 export function resolvePartyBattleCharset(actor: {
   readonly battleCharacterResourceId?: string;
@@ -135,11 +146,11 @@ export function resolvePartyBattleCharset(actor: {
   readonly characterIndex?: number;
 }, retro = false): string | undefined {
   // 걷기 칩 시트(288×256, 8명)를 전투 시트로 적어 둔 경우는 저작 시트가 아니다 — 그대로 그리면 시트 전체가 작은 칸 수백 개로 깔린다
-  // (jrpg-loop-1 ct2: 조수가 battleCharacterResourceId 에 characterResourceId 와 같은 oprn-charset-heroes1 을 넣어 전투 화면 오른쪽이 군중이 됐다).
-  // 전투 전용 칩(charset-battler-*)은 그대로 통과한다. 걷기 칩 대응이 없으면 호출자의 기본 도트로 물러난다.
+  // (jrpg-loop-1 ct2 · JRPG R6 04·06: battleCharacterResourceId 에 oprn-charset-* / tex_oprn_charset_* 가 들어가 96칸 시트가 통째 출력됨).
+  // 전투 전용 칩(charset-battler-*)은 그대로 통과한다. 걷기 칩 대응이 없으면 호출자의 걷기 칩 한 칸(partyWalkChipBattler)으로 물러난다.
   const rawAuthored = actor.battleCharacterResourceId;
   const walkSheetAsBattle = rawAuthored !== undefined && !charsetBattler(rawAuthored)
-    && (rawAuthored === actor.characterResourceId || /^(?:oprn|easyrpg)-charset-/u.test(rawAuthored));
+    && (rawAuthored === actor.characterResourceId || isWalkCharsetSheetId(rawAuthored));
   const authored = walkSheetAsBattle ? undefined : rawAuthored;
   const generatedHero = authored === "hero" || authored?.startsWith("generated-actor-hero-");
   if (authored && !generatedHero) return authored;

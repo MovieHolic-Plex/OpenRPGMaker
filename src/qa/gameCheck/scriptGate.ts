@@ -20,7 +20,7 @@ export interface ScriptGate {
   readonly dynamic: boolean;
 }
 
-const MAX_DEPTH = 5;
+const MAX_DEPTH = 12;
 const WALK_FAILURE = /걸어갈 길이 없|길이 막/u;
 
 function keyOf(kind: Key["kind"], id: string): string {
@@ -83,9 +83,28 @@ function scriptWritesKey(usage: ProjectScriptUsage, key: Key): boolean {
  * (문·철창 이벤트의 페이지가 통행을 정한다). 실패한 이벤트 자체가 스크립트를 돌려 진행을 정해도(스크립트 안 분기) 보류다.
  */
 export function scriptGatedFailure(project: Project, where: CommandWhere | undefined, detail: string, usage: ProjectScriptUsage = projectScriptUsage(project)): ScriptGate | undefined {
-  if (!usage.scriptCount || !where?.mapId) return undefined;
+  if (!where?.mapId) return undefined;
   const pages = allPages(project);
+  const mapPages = pages.filter((p) => Boolean(p.map && p.event));
+  const commonPages = pages.filter((p) => !p.map);
+  const hasAnyOpaque = usage.scriptCount > 0 || commonPages.length > 0;
+  if (!hasAnyOpaque) return undefined;
+  const doorsIntoMap = (targetMapId: string): PageRef[] =>
+    mapPages.filter((page) => page.map!.id !== targetMapId && JSON.stringify(page.commands).includes(`"mapId":"${targetMapId}"`));
   const seeds = pages.filter((page) => page.map?.id === where.mapId && (WALK_FAILURE.test(detail) || page.event?.id === where.eventId));
+  const visitedMaps = new Set<string>([where.mapId]);
+  const mapQueue = [where.mapId];
+  while (mapQueue.length > 0 && visitedMaps.size < 16) {
+    const cur = mapQueue.shift()!;
+    for (const doorPage of doorsIntoMap(cur)) {
+      seeds.push(doorPage);
+      const fromMap = doorPage.map!.id;
+      if (!visitedMaps.has(fromMap)) {
+        visitedMaps.add(fromMap);
+        mapQueue.push(fromMap);
+      }
+    }
+  }
   const hits = new Map<string, Key>();
   let dynamic = false;
   let failedEventScript = false;
@@ -102,12 +121,17 @@ export function scriptGatedFailure(project: Project, where: CommandWhere | undef
       const k = keyOf(key.kind, key.id);
       if (seen.has(k)) continue;
       seen.add(k);
-      if (scriptWritesKey(usage, key)) {
+      if (usage.scriptCount > 0 && scriptWritesKey(usage, key)) {
         hits.set(k, key);
         if (!usage.ids("write", key.kind).has(key.id)) dynamic = true;
         continue;
       }
-      for (const page of writerPages(pages, key)) next.push(...pageReads(page).keys);
+      const mapWriters = writerPages(mapPages, key);
+      if (mapWriters.length === 0 && writerPages(commonPages, key).length > 0) {
+        hits.set(k, key);
+        continue;
+      }
+      for (const page of mapWriters) next.push(...pageReads(page).keys);
     }
     frontier = next;
   }

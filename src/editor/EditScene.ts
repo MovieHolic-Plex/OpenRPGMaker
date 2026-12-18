@@ -7,17 +7,24 @@ import { ensureUploadedTilesetTextures } from "@/assets/uploadedTilesets";
 import type Phaser from "phaser";
 import { prepareReliefRead, reliefGroundFromImage, reliefTilesetImage } from "./reliefGroundSurface";
 import { hasRelief } from "@/project/relief/walk";
+import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import { readCanvasSurroundColor, watchCanvasSurroundColor } from "@/editor/canvasSurround";
 import {
   BAKED_TILE_TEXTURES_REMOVED_EVENT,
   ensureBundledProjectTextures,
+  ensureInteractivePropTexture,
+  ensureTransitVehicleTexture,
   ensureUploadedCharsetTextures,
   loadBundledAssets,
   unloadedGraftSourcesForMap,
   registerBundledFrames,
   TILE_SIZE,
 } from "@/assets/bundled";
+import { interactivePropFromSpriteId } from "@/project/interactiveProps";
+import { transitVehicleFromSpriteId } from "@/project/transitVehicleSprites";
+import { ensureTilesetKitTexture } from "@/assets/tilesetKitTextures";
+import { resolveTilesetKitSprite, resolveTilesetTileSprite } from "@/project/tilesetEventSprites";
 import { subscribeAgentFocusHighlight, type AgentFocusTarget } from "@/editor/agentFocus";
 import { noteUserViewMove } from "@/editor/aiFollowCamera";
 import {
@@ -208,6 +215,9 @@ import { cellLift, reliefCellLiftPx, reliefLiftField, reliefPickCell, reliefRead
 import type { ReliefData } from "@/project/relief/types";
 import { ReliefLiveStrips } from "@/editor/reliefLiveStrips";
 import { SunlightLayer } from "@/player/sunlightLayer";
+import { renderGroundDecalsIntoContainer, type GroundDecalSceneLike } from "@/player/groundDecalRenderer";
+import { renderGroundPatchesIntoContainer, type GroundPatchSceneLike } from "@/player/groundPatchRenderer";
+import { renderGroundTintZonesIntoContainer, type GroundTintSceneLike } from "@/player/groundTintRenderer";
 import { ensureTilesetTexture, tilesetTextureKey } from "@/editor/tilesetImage";
 import { isUserInteracting } from "@/util/yieldToTask";
 
@@ -302,6 +312,12 @@ const handledStructureKeyEvents = new WeakSet<KeyboardEvent>();
 
 export class EditScene extends PhaserRuntime.Scene {
   private tileLayer: Phaser.GameObjects.Container | null = null;
+  /** Track B 유기적 자유-픽셀 지면 길·패치 — 하층(tileLayer) 바로 위, groundTintLayer 아래. */
+  private groundPatchLayer: Phaser.GameObjects.Container | null = null;
+  /** Track A 매크로 지면 명암·색조 존 — 하층(tileLayer) 바로 위, groundDecalLayer 아래. */
+  private groundTintLayer: Phaser.GameObjects.Container | null = null;
+  /** 하이브리드(B안) 자유 픽셀 바닥 데칼 — 하층(tileLayer) 위, reliefLayer·upperTileLayer 아래. */
+  private groundDecalLayer: Phaser.GameObjects.Container | null = null;
   /** 상위(덧그림) 타일 컨테이너 — tileLayer 뒤에 와서 upper가 항상 lower 위에 그려진다. */
   private upperTileLayer: Phaser.GameObjects.Container | null = null;
   /** 높이(relief) 절벽 그림 — 하층 타일 위, 상층 타일 아래. 맵에 relief 가 없으면 비어 있다. */
@@ -615,6 +631,9 @@ export class EditScene extends PhaserRuntime.Scene {
     this.cameras.main.roundPixels = false;
 
     this.tileLayer = this.add.container(0, 0);
+    this.groundPatchLayer = this.add.container(0, 0);
+    this.groundTintLayer = this.add.container(0, 0);
+    this.groundDecalLayer = this.add.container(0, 0);
     this.reliefLayer = this.add.container(0, 0);
     this.reliefStrips = new ReliefLiveStrips({
       scene: this,
@@ -738,6 +757,7 @@ export class EditScene extends PhaserRuntime.Scene {
     window.addEventListener(REGION_TASK_MODAL_EVENT, this.handleRegionTaskModalToggle);
     window.addEventListener(AI_REGION_HANDOFF_EVENT, this.handleSelectionChipsDismiss);
     window.addEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, this.handleSelectionChipsDismiss);
+    window.addEventListener("oprn:locale-changed", this.requestTextureRedraw);
     this.unsubInlineApproval = subscribeInlineProposalActions(() => this.refreshAgentGhostDomMarkers());
     if (typeof window !== "undefined") {
       // e2e/진단 스펙용 후킹 — 카메라 수학을 스펙에 복제하지 않도록 엔진의 실제 값을 노출한다.
@@ -881,6 +901,7 @@ export class EditScene extends PhaserRuntime.Scene {
     window.removeEventListener(REGION_TASK_MODAL_EVENT, this.handleRegionTaskModalToggle);
     window.removeEventListener(AI_REGION_HANDOFF_EVENT, this.handleSelectionChipsDismiss);
     window.removeEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, this.handleSelectionChipsDismiss);
+    window.removeEventListener("oprn:locale-changed", this.requestTextureRedraw);
     this.unsubInlineApproval?.();
     this.unsubInlineApproval = null;
     if (typeof window !== "undefined") {
@@ -1359,6 +1380,7 @@ export class EditScene extends PhaserRuntime.Scene {
     this.graftSourceCheckQueued = true;
     requestAnimationFrame(() => {
       this.graftSourceCheckQueued = false;
+      if (!this.textures) return;
       const project = store.getCurrent();
       const mapId = this.mapId();
       const map = mapId ? project.maps[mapId] : undefined;
@@ -1372,7 +1394,16 @@ export class EditScene extends PhaserRuntime.Scene {
         });
       if (missing.length === 0) return;
       for (const key of missing) this.graftSourcesRequestedAt.set(key, now);
-      ensureBundledProjectTextures(this, project, this.requestTextureRedraw);
+      const bakedKey = tilesetTextureKey(tileset);
+      const hadBaked = this.textures.exists(bakedKey);
+      ensureBundledProjectTextures(this, project, () => {
+        // 제자리 띠 패치가 끝났으면 기존 타일 스프라이트가 같은 텍스처·프레임을 그대로 가리키므로 전체 재렌더 없이 프레임만 한 번 다시 그린다.
+        if (hadBaked && this.textures?.exists(bakedKey)) {
+          requestEditRenderFrame(this.game);
+        } else {
+          this.requestTextureRedraw();
+        }
+      }, { onlyChipsetKeys: missing });
     });
   }
 
@@ -1389,14 +1420,71 @@ export class EditScene extends PhaserRuntime.Scene {
     //     아직 씬에 없는 경우 — 건너뛰면 캔버스 전체가 빠진 텍스처(__MISSING)로 그려진다.
     const currentProject = store.getCurrent();
     const targetMapId = (change.scope === "map" ? change.mapId : undefined) ?? this.mapId();
-    const addsEventGraphic = change.scope === "map" && Boolean(change.eventId) && !change.cells?.length;
+    let handledInteractivePropTexture = false;
+    const hasEventCellChange = change.scope === "map"
+      && (Boolean(change.eventId) || Boolean(change.cells?.some((cell) => cell.layer === "event")));
+    const eventOnlyNeedsTexture = hasEventCellChange && Boolean(change.cells?.length) && (() => {
+      const targetMap = targetMapId ? currentProject.maps[targetMapId] : undefined;
+      if (!targetMap) return false;
+      const candidates = change.eventId
+        ? targetMap.events.filter((e) => e.id === change.eventId)
+        : targetMap.events;
+      let needsFullReload = false;
+      for (const ev of candidates) {
+        const spriteIds: string[] = [];
+        if (ev.sprite?.id) spriteIds.push(ev.sprite.id);
+        for (const page of ev.pages ?? []) {
+          if (page.graphic?.sprite?.id) spriteIds.push(page.graphic.sprite.id);
+          if (page.graphic?.appearanceId) {
+            const appearance = currentProject.database.characterAppearances?.find((a) => a.id === page.graphic?.appearanceId);
+            if (appearance?.charset?.resourceId) spriteIds.push(appearance.charset.resourceId);
+          }
+        }
+        for (const spriteId of spriteIds) {
+          if (!spriteId || this.textures?.exists(spriteId)) continue;
+          const prop = interactivePropFromSpriteId(spriteId, currentProject);
+          if (prop) {
+            ensureInteractivePropTexture(this, prop, currentProject, this.requestTextureRedraw);
+            handledInteractivePropTexture = true;
+            continue;
+          }
+          const vehicle = transitVehicleFromSpriteId(spriteId);
+          if (vehicle) {
+            ensureTransitVehicleTexture(this, vehicle, this.requestTextureRedraw);
+            handledInteractivePropTexture = true;
+            continue;
+          }
+          if (resolveTilesetKitSprite(currentProject, spriteId)) {
+            if (ensureTilesetKitTexture(this, currentProject, spriteId)) {
+              handledInteractivePropTexture = true;
+            } else {
+              needsFullReload = true;
+            }
+            continue;
+          }
+          const tileEvent = resolveTilesetTileSprite(currentProject, spriteId);
+          if (tileEvent) {
+            const tsKey = tilesetTextureKey(tileEvent.tileset);
+            if (this.textures?.exists(tsKey)) {
+              handledInteractivePropTexture = true;
+            } else {
+              needsFullReload = true;
+            }
+          } else {
+            needsFullReload = true;
+          }
+        }
+      }
+      return needsFullReload;
+    })();
+    const addsEventGraphic = (change.scope === "map" && Boolean(change.eventId) && !change.cells?.length) || eventOnlyNeedsTexture;
     const needsTilesetTexture = change.scope === "map" && this.mapNeedsTilesetTexture(currentProject, targetMapId);
     if (change.scope !== "map" || addsEventGraphic || needsTilesetTexture) {
       ensureUploadedCharsetTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedEventSpriteTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
       ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
-    } else {
+    } else if (!handledInteractivePropTexture) {
       this.queueGraftSourceCheck();
     }
     const mapId = this.mapId();
@@ -2036,6 +2124,22 @@ export class EditScene extends PhaserRuntime.Scene {
     this.syncStructureObjectOverlay();
   }
 
+  /** 기물 구성 칸(바닥·상위)을 현재 맵 범위(0 <= x < width, 0 <= y < height) 안으로만 잘라 반환한다. */
+  private clippedStructureComposition(
+    map: GameMap,
+    tileset: Project["tilesets"][string] | undefined,
+    placement: NonNullable<ReturnType<typeof selectedStructurePlacement>>,
+    kit: ReturnType<typeof findStructureKit>,
+  ) {
+    const raw = structureObjectComposition(tileset, placement, kit);
+    const inBounds = (cell: { readonly x: number; readonly y: number }): boolean =>
+      cell.x >= 0 && cell.y >= 0 && cell.x < map.width && cell.y < map.height;
+    return {
+      lower: raw.lower.filter(inBounds),
+      upper: raw.upper.filter(inBounds),
+    };
+  }
+
   /** 기물 단위 편집: 고른 기물의 테두리·막힌 칸을 그린다. 기물 모드가 아니거나 고른 것이 없으면 비운다. */
   private syncStructureObjectOverlay(): void {
     const layer = this.structureObjectLayer;
@@ -2054,7 +2158,7 @@ export class EditScene extends PhaserRuntime.Scene {
     drawStructureObjectSelection(this, layer, {
       placement,
       blocked: structureObjectBlockedCells(project, map, placement, kit),
-      composition: structureObjectComposition(project.tilesets[map.tilesetId], placement, kit),
+      composition: this.clippedStructureComposition(map, project.tilesets[map.tilesetId], placement, kit),
       tileSize: this.activeTileSize(),
       ...(this.structureDragOffset ? { offset: this.structureDragOffset } : {}),
     });
@@ -2083,7 +2187,7 @@ export class EditScene extends PhaserRuntime.Scene {
       { worldView: { x: camera.worldView.x, y: camera.worldView.y }, zoom: camera.zoom },
       this.activeTileSize(),
     );
-    const composition = structureObjectComposition(project.tilesets[map.tilesetId], placement, kit);
+    const composition = this.clippedStructureComposition(map, project.tilesets[map.tilesetId], placement, kit);
     const toScreen = (entry: { x: number; y: number; w: number; h: number }) => {
       const r = tileRectToScreenRect(
         { x: entry.x, y: entry.y, width: entry.w, height: entry.h },
@@ -2092,21 +2196,52 @@ export class EditScene extends PhaserRuntime.Scene {
       );
       return { left: geometry.canvasLeft + r.x, top: geometry.canvasTop + r.y, width: r.width, height: r.height };
     };
+    const canvasRect = { left: geometry.canvasLeft, top: geometry.canvasTop, width: geometry.canvasWidth, height: geometry.canvasHeight };
     this.structureObjectBar.sync(
       host,
       {
         placementId: placement.id,
-        label: kit?.name ?? placement.kitId,
-        hasKit: kit !== undefined,
+        label: placement.label ?? kit?.name ?? placement.kitId,
+        hasKit: kit !== undefined || placement.tiles !== undefined,
         groundCells: composition.lower.length,
         upperCells: composition.upper.length,
         canFront: structureReorderPlan(placements, placement.id, "front") !== null,
         canBack: structureReorderPlan(placements, placement.id, "back") !== null,
       },
       { left: geometry.canvasLeft + rect.x, top: geometry.canvasTop + rect.y, width: rect.width, height: rect.height },
-      { left: geometry.canvasLeft, top: geometry.canvasTop, width: geometry.canvasWidth, height: geometry.canvasHeight },
+      canvasRect,
       placements.filter((entry) => entry.id !== placement.id).map(toScreen),
+      this.floatingCanvasHudRects(canvasRect),
     );
+  }
+
+  /** 기물 동작 바가 절대 덮어선 안 되는 캔버스 위 플로팅 HUD(줌 컨트롤·AI 입력창·미니맵)의 화면 사각형. */
+  private floatingCanvasHudRects(
+    canvas: { readonly left: number; readonly top: number; readonly width: number; readonly height: number },
+  ): readonly { readonly left: number; readonly top: number; readonly width: number; readonly height: number }[] {
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return [];
+    const selectors = '.canvas-zoom-pill, .canvas-command-bar, [data-testid="canvas-command-bar"], [data-testid="ai-command-bar"], [data-testid="ai-chat-body"], .floating-minimap, [data-testid="floating-minimap"]';
+    const margin = 6;
+    const out: { left: number; top: number; width: number; height: number }[] = [];
+    for (const node of document.querySelectorAll<HTMLElement>(selectors)) {
+      if (typeof node.getBoundingClientRect !== "function") continue;
+      const style = typeof window !== "undefined" && typeof window.getComputedStyle === "function"
+        ? window.getComputedStyle(node)
+        : null;
+      if (style && (style.display === "none" || style.visibility === "hidden" || style.opacity === "0")) continue;
+      if (style && parseFloat(style.maxHeight) === 0) continue;
+      const r = node.getBoundingClientRect();
+      if (!(r.width > 0) || !(r.height > 0)) continue;
+      if (r.right <= canvas.left || r.left >= canvas.left + canvas.width) continue;
+      if (r.bottom <= canvas.top || r.top >= canvas.top + canvas.height) continue;
+      out.push({
+        left: r.left - margin,
+        top: r.top - margin,
+        width: r.width + margin * 2,
+        height: r.height + margin * 2,
+      });
+    }
+    return out;
   }
 
   private runStructureObjectAction(action: StructureObjectAction, placementId: string): void {
@@ -2143,14 +2278,35 @@ export class EditScene extends PhaserRuntime.Scene {
     if (result.message) toast(result.message, "ok");
   }
 
-  /** 기물 모드의 키: Delete·Backspace 지우기, Ctrl/⌘+D 복제, Esc 고르기 해제. 처리했으면 true. */
+  /** 기물 모드의 키: Delete·Backspace 지우기, Ctrl/⌘+D 복제, Esc 도장 해제/고르기 해제. 처리했으면 true. */
   private handleStructureObjectKey(event: KeyboardEvent): boolean {
     // 같은 키 이벤트가 두 번 들어와도(편집 씬이 둘 살아 있는 순간 등) 한 번만 — Ctrl+D 한 번에 복제가 둘 생겼다(실측).
     if (handledStructureKeyEvents.has(event)) return true;
     const state = editorState.get();
-    if (!isObjectEditMode(state) || !state.selectedStructureId) return false;
+    if (!isObjectEditMode(state)) return false;
     const key = keyboardEventKey(event);
     const mod = event.ctrlKey || event.metaKey;
+    if (!state.selectedStructureId) {
+      if (
+        !mod
+        && key === "Escape"
+        && (state.activePaletteStamp !== null || state.activeInteractivePropId !== null)
+        && !isRegionTaskModalOpen()
+        && !hasOpenModalLayer()
+        && !escapeOwnedByTransientSurface()
+      ) {
+        event.preventDefault();
+        handledStructureKeyEvents.add(event);
+        editorState.set({
+          activePaletteStamp: null,
+          activeInteractivePropId: null,
+          ...(state.tool === "pan" ? { tool: "paint" } : {}),
+        });
+        this.clearHoverPreviewLayer();
+        return true;
+      }
+      return false;
+    }
     if (!mod && (key === "Delete" || key === "Backspace")) {
       event.preventDefault();
       handledStructureKeyEvents.add(event);
@@ -2165,6 +2321,8 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     if (!mod && key === "Escape") {
       // 끄는 중이면 그 이동도 취소한다 — 손을 떼도 옮기지 않는다.
+      event.preventDefault();
+      handledStructureKeyEvents.add(event);
       this.dragOperationHandler?.clear();
       editorState.set({ selectedStructureId: null });
       return true;
@@ -2868,7 +3026,7 @@ export class EditScene extends PhaserRuntime.Scene {
   private tilesetForMap(mapId: MapId) {
     const project = store.getCurrent();
     const map = project.maps[mapId];
-    return map ? project.tilesets[map.tilesetId] : undefined;
+    return effectiveTilesetForMap(project, map);
   }
 
   private getTilePaintEngine(): TilePaintEngine {
@@ -2992,6 +3150,9 @@ export class EditScene extends PhaserRuntime.Scene {
     this.renderEventLayerClickFeedback();
     // 배경 미리보기는 타일 렌더와 별개다 — 토글·맵·그림이 바뀔 때만 스프라이트를 다시 만든다.
     this.renderMapBackgroundPreview();
+    this.renderGroundPatches(renderedMap);
+    this.renderGroundTintZones(renderedMap);
+    this.renderGroundDecals(renderedMap);
     if (!mapChanged && isAiBackgroundActivityActive()) {
       this.scheduleReliefRender();
     } else {
@@ -3014,6 +3175,44 @@ export class EditScene extends PhaserRuntime.Scene {
     if (this.lastRenderedMapId !== mapId) return false;
     if (!this.tileLayer || !this.upperTileLayer || !this.overlayLayer || !this.gridGraphics) return false;
     return this.lastRenderStateKey === this.renderStateKey(mapId);
+  }
+
+  private renderGroundPatches(map?: GameMap): void {
+    const mid = this.mapId();
+    const target = map ?? (mid ? store.getCurrent().maps[mid] : undefined);
+    renderGroundPatchesIntoContainer(
+      this as unknown as GroundPatchSceneLike,
+      this.groundPatchLayer,
+      target,
+      () => {
+        this.renderGroundPatches();
+        this.requestRenderFrame();
+      },
+    );
+  }
+
+  private renderGroundTintZones(map?: GameMap): void {
+    const mid = this.mapId();
+    const target = map ?? (mid ? store.getCurrent().maps[mid] : undefined);
+    renderGroundTintZonesIntoContainer(
+      this as unknown as GroundTintSceneLike,
+      this.groundTintLayer,
+      target,
+    );
+  }
+
+  private renderGroundDecals(map?: GameMap): void {
+    const mid = this.mapId();
+    const target = map ?? (mid ? store.getCurrent().maps[mid] : undefined);
+    renderGroundDecalsIntoContainer(
+      this as unknown as GroundDecalSceneLike,
+      this.groundDecalLayer,
+      target,
+      () => {
+        this.renderGroundDecals();
+        this.requestRenderFrame();
+      },
+    );
   }
 
 
@@ -3191,7 +3390,7 @@ export class EditScene extends PhaserRuntime.Scene {
     const state = editorState.get();
     const active = isObjectEditMode(state) ? "objects" : state.layer;
     const ground = this.reliefGroundShown;
-    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? 0xc8d9bf : null);
+    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, null);
   }
 
   private renderReliefLayer(forceFull = false): void {

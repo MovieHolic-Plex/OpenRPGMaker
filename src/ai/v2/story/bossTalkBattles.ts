@@ -24,10 +24,9 @@ import { mapRoute } from "@/player/objectiveTarget";
 
 type Obj = Record<string, unknown>;
 const nameOf = (ev: GameEvent) => String((ev as { name?: string }).name ?? "").trim();
-const flat = (s: string) => s.replace(/[\s「」『』.,!?·]/gu, "");
+const FLAT_SKIP = new Set([..." 「」『』.,!?·\t\n\r"]);
+const flat = (s: string) => [...s].filter((ch) => !FLAT_SKIP.has(ch)).join("");
 const shownPerson = (ev: GameEvent) => (ev.pages ?? []).some((p) => { const g = (p.graphic ?? {}) as { transparent?: boolean; sprite?: unknown; appearanceId?: unknown }; return g.transparent !== true && Boolean(g.sprite || g.appearanceId); });
-/** 싸움을 거는 말. */
-const CHALLENGE = /결판|검을\s*받|덤벼|각오|승부|싸우자|싸워라|맞서|물러서지|쓰러뜨려\s*주마|목숨을|베어\s*주마|상대해\s*주마|도전/u;
 
 function findBattles(node: unknown, out: Obj[]): void {
   if (Array.isArray(node)) { for (const n of node) findBattles(n, out); return; }
@@ -87,15 +86,8 @@ export function talkBossBattles(run: BuildRun, mapId: string): string[] {
     if (own.length) continue;
     const talkPages = (p.pages ?? []).filter((pg) => ((pg.trigger as { kind?: string } | undefined)?.kind ?? (p.trigger as { kind?: string } | undefined)?.kind) === "action");
     if (!talkPages.length) continue;
-    let src = sources.find((s) => s.ev.id !== p.id && s.names.has(flat(who)));
-    if (!src) {
-      const said: { body: string; speaker: string }[] = [];
-      texts(p.pages ?? [], said);
-      if (!said.some((t) => CHALLENGE.test(t.body))) continue;
-      const troop = (project.database.troops ?? []).find((t) => { const n = troopEnemyNames(project, t.id); return n.length === 1 && flat(n[0]!) === flat(who); });
-      if (!troop) continue;
-      src = { ev: p, cmd: { kind: "battleProcessing", troopId: troop.id, canEscape: false, canLose: false, branchOnResult: true, victoryBranch: [], defeatBranch: [], escapeBranch: [] }, names: new Set() };
-    }
+    const src = sources.find((s) => s.ev.id !== p.id && s.names.has(flat(who)));
+    if (!src) continue;
     const sw = `sw_${p.id}_beaten`;
     const win = { kind: "setSwitch", switchId: sw, value: true };
     const battle = structuredClone(src.cmd) as Obj;
@@ -197,8 +189,8 @@ function wakeMessage(project: Project, base: string | undefined, place: string, 
   const kept = lines.filter((line) => !others.some((name) => line.includes(name)));
   if (base && kept.length === lines.length && base.includes(place)) return base;
   const said = kept.join(" ");
-  // 이름이 이미 «입구» 로 끝나는 맵에는 «입구» 를 덧붙이지 않는다(«「수로 동굴 입구」 입구다» — 2026-11-15 확인 빌드 r5).
-  return said.includes(place) ? said : `${said}${said ? "\n" : ""}정신을 차리니 「${place}」${atDoor && !/입구$/u.test(place) ? " 입구" : ""}다.`;
+  // 이름이 이미 «입구» 로 끝나는 맵에는 «입구» 를 덧붙이지 않는다.
+  return said.includes(place) ? said : `${said}${said ? "\n" : ""}정신을 차리니 「${place}」${atDoor && !place.endsWith("입구") ? " 입구" : ""}다.`;
 }
 
 /**
@@ -295,18 +287,19 @@ export function bossDefeatReturns(run: BuildRun): string[] {
 }
 
 /**
- * 출하 검사 「보스 대사 뒤 전투 없음」: 사람 그림의 말 거는 이벤트가 싸움을 거는 말(「결판을 내자」…)을 하는데 어느 페이지에도 전투가 없고,
- * 그 이름이 적 이름(부대의 적)과 같다 — 말만 되풀이되고 싸움이 열리지 않는다(2026-10-30 씬 벤치 terra boss-room).
+ * 출하 검사 「보스 대사 뒤 전투 없음」: 청사진의 명시적 battle 단계 대상이면서 사람 그림으로 서 있는데 어느 페이지에도 전투가 없는 이벤트.
  */
 export function bossTalkWithoutBattle(project: Project): { mapId: string; eventId: string; name: string; x: number; y: number }[] {
+  const bp = project.gameBlueprint;
+  if (!bp) return [];
+  const battleTargets = new Set(bp.steps.filter((s) => s.kind === "battle").flatMap((s) => [s.who, s.event]).filter((v): v is string => !!v?.trim()).map((v) => flat(v)));
+  if (!battleTargets.size) return [];
   const enemyNames = new Set((project.database.enemies ?? []).map((e) => flat(String(e.name ?? ""))).filter((n) => n.length >= 2));
   const out: { mapId: string; eventId: string; name: string; x: number; y: number }[] = [];
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
     const who = nameOf(ev);
-    if (!who || !enemyNames.has(flat(who)) || !shownPerson(ev)) continue;
-    const said: { body: string; speaker: string }[] = [];
-    texts(ev.pages ?? [], said);
-    if (!said.some((t) => CHALLENGE.test(t.body))) continue;
+    const key = flat(who);
+    if (!who || !battleTargets.has(key) || !enemyNames.has(key) || !shownPerson(ev)) continue;
     const battles: Obj[] = [];
     findBattles(ev.pages ?? [], battles);
     if (battles.length) continue;

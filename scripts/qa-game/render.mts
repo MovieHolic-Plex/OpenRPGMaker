@@ -28,6 +28,7 @@ import { uploadedAssetUrl } from "../../src/project/persistence/assetAccessors.t
 import { isColorKeyedChipsetTextureKey, resolveTransparentColorKeys } from "../../src/assets/chipsetTransparency.ts";
 import { applyTransparentColorKey, applyTransparentColorKeys } from "../../src/assets/transparentColorKey.ts";
 import { activeTileGrafts, graftSourceGeometry, tileCountWithGrafts, uploadedGraftGeometryIn } from "../../src/assets/tileGrafts.ts";
+import { effectiveTilesetForMap } from "../../src/project/tilesetLook.ts";
 import { store } from "../../src/project/store.ts";
 import { whereText, type GameCheckReport } from "../../src/qa/gameCheck/index.ts";
 import type { GameMap, Project, TilesetDef } from "../../src/project/types.ts";
@@ -223,7 +224,7 @@ function outline(target: Raster, x: number, y: number, size: number, rgb: readon
 }
 
 export function renderMapPng(project: Project, map: GameMap, scale = 1, sunSource?: { map: GameMap; x: number; y: number }): { png: Buffer; note?: string } {
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = effectiveTilesetForMap(project, map);
   const size = (tileset?.tileSize ?? 16) * scale;
   const image = tileset ? loadTilesetRaster(project, tileset) : null;
   const relief = reliefMapView(map, size, image && tileset ? createReliefGroundSurface(map, tileset, image) : undefined);

@@ -1,0 +1,3509 @@
+{
+  "packId": "jp-j13-ramen-izakaya-sushi",
+  "title": "일본 오브젝트 J13 — 라멘·이자카야·스시·야키토리·오코노미야키 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (라멘·이자카야·스시·야키토리·오코노미야키, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J13 (라멘·이자카야·스시·야키토리·오코노미야키), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j13",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "라멘",
+    "이자카야",
+    "스시",
+    "야키토리",
+    "오코노미"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j13-ramen-ticket-mch",
+      "name": "라멘집 버튼식 식권 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "라멘집 버튼식 식권 자판기 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Classic cream-and-red Japanese ramen shop entrance meal-ticket vending machine (shokkenki) with rows of illuminated colorful dish buttons and coin slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "라멘집 버튼식 식권 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-counter-rd",
+      "name": "빨간 L자 라멘 카운터와 스툴",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 L자 라멘 카운터와 스툴 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Unmanned classic crimson-topped Japanese ramen shop wooden counter with three round stools, steaming ramen bowls, water pitcher and chopstick box. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "빨간 L자 라멘 카운터와 스툴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-noodle-vat",
+      "name": "라멘 면 삶기 솥과 테보 체",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "라멘 면 삶기 솥과 테보 체 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Stainless-steel ramen kitchen boiling noodle boiler steaming with five hooked mesh tebo noodle strainers and hanging ceramic bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "라멘 면 삶기 솥과 테보 체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-broth-pots",
+      "name": "돈코츠 육수 대형 들통 2개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "돈코츠 육수 대형 들통 2개 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Pair of towering simmering stainless-steel tonkotsu pork-bone soup stockpots bubbling over heavy gas burners with long metal ladle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "돈코츠 육수 대형 들통 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-noren-red",
+      "name": "라멘집 빨간 노렌 출입구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "라멘집 빨간 노렌 출입구 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Vibrant crimson Japanese ramen shop doorway cloth noren curtain with crisp white brush calligraphy hanging beneath timber eaves. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "라멘집 빨간 노렌 출입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-wall-menu",
+      "name": "나무 패 라멘 메뉴판 벽면",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 패 라멘 메뉴판 벽면 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Warm weathered cedar ramen-shop wall lined with vertical wooden menu plaques (shoyu, miso, tonkotsu, gyoza) and price tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "나무 패 라멘 메뉴판 벽면"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-gyoza-grl",
+      "name": "교자(군만두) 철판 찜기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교자(군만두) 철판 찜기 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Compact stainless-steel Japanese ramen-shop gyoza griddle sizzling with crisp golden pan-fried dumplings, metal lid and soy/chili oil bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "교자(군만두) 철판 찜기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-topping-bar",
+      "name": "차슈·맛계란·파 토핑 쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "차슈·맛계란·파 토핑 쇼케이스 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Countertop chilled glass prep showcase holding stainless trays of sliced chashu pork, marinated soft-boiled eggs, bamboo menma and green scallions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "차슈·맛계란·파 토핑 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-lantern-rd",
+      "name": "라멘집 입구 빨간 대형 초롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "라멘집 입구 빨간 대형 초롱 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Glowing tall red oval Japanese ramen-shop outdoor akachochin lantern hanging beside a timber corner post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "라멘집 입구 빨간 대형 초롱"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-ramen-water-self",
+      "name": "셀프 얼음물 정수기와 컵 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "셀프 얼음물 정수기와 컵 선반 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b01) — Compact Japanese ramen-shop self-service chilled water dispenser station with stacked blue/clear plastic tumblers and tissue box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "셀프 얼음물 정수기와 컵 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-hinoki-cnt",
+      "name": "히노키 스시 카운터와 네타 쇼케이스",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "히노키 스시 카운터와 네타 쇼케이스 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Unmanned pale hinoki cypress traditional Edomae sushi bar counter with glass refrigerated neta case displaying red tuna, salmon, shrimp and wooden stools. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "히노키 스시 카운터와 네타 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-conveyor-ln",
+      "name": "회전초밥 벨트 레인과 컬러 접시",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "회전초밥 벨트 레인과 컬러 접시 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Japanese kaiten-zushi conveyor-belt sushi counter carrying colorful red, blue and gold plates of nigiri sushi and maki rolls along a chrome track. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "회전초밥 벨트 레인과 컬러 접시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-conveyor-tb",
+      "name": "회전초밥 박스석·태블릿·녹차 탭",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "회전초밥 박스석·태블릿·녹차 탭 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Modern conveyor-sushi booth table with touch ordering tablet, hot-water matcha tap, green tea tin, pickled ginger jar and cushioned benches. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "회전초밥 박스석·태블릿·녹차 탭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-fish-wall",
+      "name": "스시집 한자 생선 이름 나무패 벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스시집 한자 생선 이름 나무패 벽 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Traditional Japanese sushi-shop wall decorated with vertical cypress fish-name kanji plaques and a framed blue ukiyo-e sea-bream print.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "스시집 한자 생선 이름 나무패 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-hangiri-tb",
+      "name": "스시밥 나무 통(한기리) 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스시밥 나무 통(한기리) 작업대 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Sushi chef wooden prep station holding a wide copper-banded cedar hangiri rice tub, bamboo uchiwa fan, gleaming yanagiba knife and bamboo rolling mat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "스시밥 나무 통(한기리) 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-aquarium-lv",
+      "name": "스시집 활어·도미·전복 수조",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "스시집 활어·도미·전복 수조 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Illuminated cyan-blue glass Japanese sushi-restaurant live seafood aquarium tank housing swimming sea bream, flounder and bubbling air stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "스시집 활어·도미·전복 수조"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-noren-navy",
+      "name": "스시집 남색 'すし' 노렌 출입구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스시집 남색 'すし' 노렌 출입구 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Crisp deep-indigo Japanese sushi-bar split fabric noren curtain printed with clean white crest and sushi calligraphy. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "스시집 남색 'すし' 노렌 출입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-sign-lantern",
+      "name": "스시집 입구 나무 입간판과 백등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스시집 입구 나무 입간판과 백등 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Traditional Japanese sushi restaurant illuminated rectangular white standing box-lantern sign framed in dark cedar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "스시집 입구 나무 입간판과 백등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-plate-stack",
+      "name": "회전초밥 색깔별 접시 탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "회전초밥 색깔별 접시 탑 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Neat tabletop stacks of colorful price-coded kaiten-zushi plates (red, blue, silver, gold) beside a capsule-prize return slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "회전초밥 색깔별 접시 탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-private-rm",
+      "name": "고급 스시집 좌탁과 초밥 배(후나모리)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "고급 스시집 좌탁과 초밥 배(후나모리) (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b02) — Lacquered low Japanese tatami dining table centered with an extravagant wooden boat platter (funamori) piled with sashimi and nigiri, flanked by zabuton cushions. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "고급 스시집 좌탁과 초밥 배(후나모리)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-counter-w",
+      "name": "원목 이자카야 카운터와 생맥주",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 이자카야 카운터와 생맥주 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Unmanned warm aged-cedar Japanese izakaya bar counter with glowing wood stools, frothy golden draft beer mugs, edamame bowl and small plates. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "원목 이자카야 카운터와 생맥주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-sake-wall",
+      "name": "일본주·소주 일승병 진열벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본주·소주 일승병 진열벽 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Dark-wood backlit Japanese izakaya liquor shelving crammed with 1.8L green and amber glass nihonshu sake and shochu bottles with white brush labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "일본주·소주 일승병 진열벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-beer-tap",
+      "name": "생맥주 2구 탭 서버와 조끼 잔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생맥주 2구 탭 서버와 조끼 잔 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Gleaming chrome Japanese izakaya twin-spout draft beer dispenser tower resting on a steel counter beside chilled glass beer mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "생맥주 2구 탭 서버와 조끼 잔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-horigotat",
+      "name": "이자카야 호리고타츠 좌식 회식 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "이자카야 호리고타츠 좌식 회식 테이블 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Cozy sunken-floor Japanese izakaya group dining table spread with sashimi plate, karaage chicken, beer pitchers and warm cushions. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "이자카야 호리고타츠 좌식 회식 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-oden-pot",
+      "name": "이자카야 사각 황동 오뎅 솥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이자카야 사각 황동 오뎅 솥 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Warm steaming rectangular divided brass Japanese oden simmering pot filled with daikon radish, konnyaku triangles, boiled eggs and chikuwa fishcakes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "이자카야 사각 황동 오뎅 솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-menu-wall",
+      "name": "벽면 가득한 붓글씨 단자쿠 메뉴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽면 가득한 붓글씨 단자쿠 메뉴 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Aged plaster-and-wood izakaya interior wall covered in dozens of handwritten vertical cream and yellow paper tanzaku dish strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "벽면 가득한 붓글씨 단자쿠 메뉴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-bottle-kp",
+      "name": "단골 이름표 붙은 보틀킵 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "단골 이름표 붙은 보틀킵 선반 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Neighborhood Japanese izakaya wooden bottle-keep cubby rack packed with half-full shochu bottles wearing white paper regular-customer neck tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "단골 이름표 붙은 보틀킵 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-crate-st",
+      "name": "맥주 궤짝 야외 간이 테이블과 의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "맥주 궤짝 야외 간이 테이블과 의자 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Authentic Japanese alley tavern outdoor makeshift table made from stacked yellow and red plastic beer crates topped with plywood and mugs. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "맥주 궤짝 야외 간이 테이블과 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-taru-sake",
+      "name": "이자카야 입구 대형 사케 술통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이자카야 입구 대형 사케 술통 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Decorative straw-wrapped traditional Japanese komodaru ceremonial sake barrels stacked two-high with bold red-white crest labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "이자카야 입구 대형 사케 술통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-noren-ent",
+      "name": "이자카야 붉은 초롱과 노렌 입구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이자카야 붉은 초롱과 노렌 입구 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b03) — Inviting Japanese tavern entrance framed with dark indigo rope/cloth noren curtain and a glowing crimson paper akachochin lantern. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "이자카야 붉은 초롱과 노렌 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yakitori-grill-lg",
+      "name": "숯불 야키토리 꼬치 화로와 후드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "숯불 야키토리 꼬치 화로와 후드 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Long rectangular Japanese yakitori charcoal grill glowing with orange binchotan embers, neatly lined skewered chicken negima and overhead steel smoke hood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "숯불 야키토리 꼬치 화로와 후드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yakitori-skewer-c",
+      "name": "꼬치 냉장 쇼케이스와 타레 항아리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꼬치 냉장 쇼케이스와 타레 항아리 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Yakitori counter glass chilled skewer display filled with raw chicken/leek skewers beside a glossy dark-glazed tare dipping sauce crock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "꼬치 냉장 쇼케이스와 타레 항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yakitori-stand-tb",
+      "name": "타치노미(서서 마시는) 원형 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "타치노미(서서 마시는) 원형 탁자 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Compact tall Japanese standing-bar (tachinomi) round barrel-wood table topped with highball glasses, yakitori plate and bamboo skewer cup. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "타치노미(서서 마시는) 원형 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-robata-hearth-cnt",
+      "name": "로바타야키 화로와 긴 나무 주걱",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "로바타야키 화로와 긴 나무 주걱 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Traditional Japanese robatayaki sunken sand charcoal hearth surrounded by skewered grilled fish, fresh vegetables on ice and a long wooden serving paddle. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "로바타야키 화로와 긴 나무 주걱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-charcoal-bincho",
+      "name": "비장탄 숯 상자와 집게·부채",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비장탄 숯 상자와 집게·부채 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Sturdy cardboard and wooden binchotan white-charcoal box beside long iron tongs and a soot-smudged bamboo fanning uchiwa.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "비장탄 숯 상자와 집게·부채"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yakiniku-table-gr",
+      "name": "야키니쿠 숯불 매립 테이블과 덕트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "야키니쿠 숯불 매립 테이블과 덕트 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Japanese yakiniku BBQ dining booth with recessed glowing round tabletop roaster grill, hanging silver exhaust duct pipe, meat platters and tongs. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "야키니쿠 숯불 매립 테이블과 덕트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yakiniku-meat-cs",
+      "name": "야키니쿠 마블링 소고기 유리장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야키니쿠 마블링 소고기 유리장 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Chilled glass butcher/yakiniku showcase displaying marbled red-and-pink wagyu beef slices, short ribs and wooden grade plaques.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "야키니쿠 마블링 소고기 유리장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yakitori-smoke-fn",
+      "name": "꼬치 골목 낡은 환풍기와 배기관",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "꼬치 골목 낡은 환풍기와 배기관 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Weathered back-alley yakitori tavern wall fitted with a greasy galvanized metal exhaust duct, whirring box fan and faint wisps of savory smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "꼬치 골목 낡은 환풍기와 배기관"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-izakaya-sign-lamp",
+      "name": "'やきとり' 빨간 초롱 스탠드와 칠판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "'やきとり' 빨간 초롱 스탠드와 칠판 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Yakitori alley entrance stand combining a glowing red cylindrical lantern and handwritten daily skewer special chalkboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "'やきとり' 빨간 초롱 스탠드와 칠판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-motsunabe-table",
+      "name": "모츠나베·전골 버너 세팅 좌탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모츠나베·전골 버너 세팅 좌탁 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b04) — Low Japanese izakaya table with a portable gas stove simmering a brimming steel hotpot of cabbage, chives and tofu with ladles and bowls. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "모츠나베·전골 버너 세팅 좌탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-okonomi-teppan-tb",
+      "name": "오코노미야키 철판 내장 부스 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "오코노미야키 철판 내장 부스 테이블 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Japanese okonomiyaki restaurant wooden booth table inlaid with a sizzling central dark steel griddle cooking two sauce-drizzled savory pancakes with spatulas. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "오코노미야키 철판 내장 부스 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-okonomi-counter-g",
+      "name": "오사카풍 긴 철판구이 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "오사카풍 긴 철판구이 카운터 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Unmanned long gleaming black-steel Osaka teppanyaki counter sizzling with okonomiyaki and yakisoba, metal hera spatulas and squeeze mayo bottles. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "오사카풍 긴 철판구이 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-takoyaki-shop-win",
+      "name": "오사카 타코야키 전문점 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오사카 타코야키 전문점 창구 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Unmanned cheerful red-and-yellow Osaka street takoyaki storefront window with dimpled iron ball-griddle, steaming octopus balls and bold shop banner. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "오사카 타코야키 전문점 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-monja-teppan-set",
+      "name": "쓰키시마 몬자야키 철판과 미니 주걱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰키시마 몬자야키 철판과 미니 주걱 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Tokyo Tsukishima monjayaki steel griddle table showing a cabbage-ring dote batter wall, tiny metal monja-bera eating spatulas and sauce pitcher.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "쓰키시마 몬자야키 철판과 미니 주걱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-kushikatsu-fryer",
+      "name": "오사카 쿠시카츠 튀김 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "오사카 쿠시카츠 튀김 카운터 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Unmanned Shinsekai-style kushikatsu counter with golden deep-fried skewers on wire tray, stainless dipping-sauce tub ('No double dipping!') and fresh cabbage bowl. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "오사카 쿠시카츠 튀김 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-teppan-condiment",
+      "name": "오코노미 소스·마요·가쓰오부시 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오코노미 소스·마요·가쓰오부시 선반 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Compact wooden teppan condiment station holding dark okonomi sauce jar with brush, red-cap mayo bottle, green aonori shaker and bonito flake tin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "오코노미 소스·마요·가쓰오부시 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-octopus-neon-sgn",
+      "name": "입체 빨간 문어 타코야키 간판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "입체 빨간 문어 타코야키 간판 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Vibrant Osaka Dotonbori-style playful 3D bright-red cartoon octopus wall signboard mounted over a glowing yellow takoyaki plaque.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "입체 빨간 문어 타코야키 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-taiyaki-iron-st",
+      "name": "붕어빵(타이야키) 주물 틀 가판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붕어빵(타이야키) 주물 틀 가판대 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Warm nostalgic Japanese taiyaki street-shop counter with hinged black cast-iron fish-shaped waffle molds and golden red-bean taiyaki lined on a cooling rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "붕어빵(타이야키) 주물 틀 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-okonomi-noren-ent",
+      "name": "오코노미야키 노렌과 주걱 출입구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오코노미야키 노렌과 주걱 출입구 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Festive warm orange-and-brown okonomiyaki diner entrance noren curtain paired with a decorative giant wooden spatula plaque. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "오코노미야키 노렌과 주걱 출입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-grease-floor-mat",
+      "name": "주방·철판 앞 미끄럼방지 고무 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주방·철판 앞 미끄럼방지 고무 매트 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b05) — Walkable ground decal of a dark perforated rubber commercial kitchen anti-fatigue drainage floor mat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "주방·철판 앞 미끄럼방지 고무 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j13-gyudon-u-counter",
+      "name": "규동 체인점 카운터와 생강 통",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "규동 체인점 카운터와 생강 통 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Unmanned bright orange-and-wood Japanese gyudon beef-bowl fast-food counter with round stools, red pickled ginger jars, shichimi spice and beef bowls. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "규동 체인점 카운터와 생강 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-soba-noodle-stone",
+      "name": "전통 소바집 맷돌과 나무 반죽판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 소바집 맷돌과 나무 반죽판 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Artisan Japanese soba noodle-making showcase table featuring a turning grey stone buckwheat mill, flour-dusted wooden kneading board and long rolling pin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "전통 소바집 맷돌과 나무 반죽판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-udon-self-line",
+      "name": "사누키 셀프 우동 레일과 튀김대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "사누키 셀프 우동 레일과 튀김대 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Unmanned self-serve Sanuki udon cafeteria stainless tray slide lined with golden shrimp/vegetable tempura baskets, tongs and green onion bowl. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "사누키 셀프 우동 레일과 튀김대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-curry-shop-countr",
+      "name": "일본 카레 전문점 은그릇 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 카레 전문점 은그릇 카운터 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Unmanned cozy Japanese katsu-curry bar counter displaying silver gravy boats, steaming curry rice plates, red fukujinzuke pickles and brass water pitchers. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "일본 카레 전문점 은그릇 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-teishoku-deli-cs",
+      "name": "대중식당(쇼쿠도) 반찬 유리 진열장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대중식당(쇼쿠도) 반찬 유리 진열장 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Retro Showa taishu-shokudo diner glass self-pick side-dish cabinet holding small ceramic plates of grilled mackerel, potato salad, rolled omelet and spinach.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "대중식당(쇼쿠도) 반찬 유리 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-tonkatsu-fry-cnt",
+      "name": "돈까스 전문점 구리 튀김솥 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "돈까스 전문점 구리 튀김솥 카운터 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Unmanned warm cypress tonkatsu shop counter featuring a gleaming copper tempura/katsu frying vat, golden crispy pork cutlets and shredded cabbage bowls. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "돈까스 전문점 구리 튀김솥 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-shokudo-table-4p",
+      "name": "쇼쿠도 4인 원목 테이블과 정식 쟁반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼쿠도 4인 원목 테이블과 정식 쟁반 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Clean homey Japanese neighborhood diner wooden table set with two lacquer teishoku trays (rice, miso soup, grilled fish, pickles) and chairs. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "쇼쿠도 4인 원목 테이블과 정식 쟁반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-soba-noren-indigo",
+      "name": "소바·우동집 쪽빛 노렌과 대나무 발",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "소바·우동집 쪽빛 노렌과 대나무 발 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Refined traditional Japanese soba shop entrance with deep indigo cloth noren and rolled reed sudare sunblind. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "소바·우동집 쪽빛 노렌과 대나무 발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-unagi-grill-win",
+      "name": "장어덮밥(우나주) 숯불 굽기 창구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "장어덮밥(우나주) 숯불 굽기 창구 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Traditional Japanese unagi eel restaurant street-facing glass grill window showing lacquered amber grilled eel skewers over glowing charcoal and rising steam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "장어덮밥(우나주) 숯불 굽기 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-food-sample-shkd",
+      "name": "대중식당 정식·돈까스 밀랍 모형장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대중식당 정식·돈까스 밀랍 모형장 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b06) — Illuminated Japanese diner entrance glass display cabinet displaying appetizing plastic food replicas of katsudon, curry rice, omurice and ramen with price tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "대중식당 정식·돈까스 밀랍 모형장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-famires-booth-rd",
+      "name": "패밀리레스토랑 빨간 가죽 부스석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "패밀리레스토랑 빨간 가죽 부스석 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Classic Japanese family-restaurant (famires) bright red-vinyl diner booth facing a light-wood table with hamburg steak plates, water glasses and push-button call bell. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "패밀리레스토랑 빨간 가죽 부스석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-famires-drink-bar",
+      "name": "패밀리레스토랑 드링크·커피바",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "패밀리레스토랑 드링크·커피바 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Self-serve Japanese famires unlimited drink-bar station with soda fountain, espresso machine, colorful tea-bag boxes, ice bin and mug racks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "패밀리레스토랑 드링크·커피바"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-famires-salad-bar",
+      "name": "패밀리레스토랑 얼음 샐러드바",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "패밀리레스토랑 얼음 샐러드바 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Chilled stainless-steel Japanese family-restaurant salad & dessert bar filled with fresh lettuce, cherry tomatoes, corn, pasta salad and fruit jelly bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "패밀리레스토랑 얼음 샐러드바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-famires-register",
+      "name": "패밀리레스토랑 계산대와 장난감 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "패밀리레스토랑 계산대와 장난감 매대 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Unmanned Japanese family restaurant front checkout counter with POS terminal, breath mints and colorful hanging kids' toy rack beside it. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "패밀리레스토랑 계산대와 장난감 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-matcha-cafe-cnt",
+      "name": "교토풍 말차 파르페·다과 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "교토풍 말차 파르페·다과 카운터 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Unmanned refined Kyoto-style dark-wood & bamboo matcha dessert cafe counter showcasing vibrant green matcha parfaits, warabi-mochi and ceramic whisks. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "교토풍 말차 파르페·다과 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-pancake-cafe-tbl",
+      "name": "수플레 팬케이크·과일산도 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수플레 팬케이크·과일산도 테이블 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Bright modern Tokyo cafe round wooden table set with tall fluffy golden souffle pancakes, strawberry cream fruit-sando and iced lattes. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "수플레 팬케이크·과일산도 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-bento-shop-window",
+      "name": "동네 도시락가게(벤토야) 픽업 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 도시락가게(벤토야) 픽업 창구 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Unmanned cheerful neighborhood Japanese takeout bento shop storefront window with colorful photo menu board, warm pickup shelf and stacked bento boxes. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "동네 도시락가게(벤토야) 픽업 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-onigiri-showcase",
+      "name": "수제 오니기리 삼각김밥 유리 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수제 오니기리 삼각김밥 유리 진열대 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Warm cedar Japanese specialty onigiri shop glass display lined with plump nori-wrapped rice balls topped with salmon, tuna-mayo and umeboshi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "수제 오니기리 삼각김밥 유리 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-melonpan-truck-s",
+      "name": "갓구운 멜론빵·크레페 푸드 카운터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "갓구운 멜론빵·크레페 푸드 카운터 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Unmanned cute cream-and-yellow Japanese street food-cart kiosk window displaying golden crusty melonpan buns, mini oven and pastel awning. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "갓구운 멜론빵·크레페 푸드 카운터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-wait-list-stand",
+      "name": "맛집 입구 대기자 명부 스탠드와 의자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "맛집 입구 대기자 명부 스탠드와 의자 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b07) — Japanese restaurant entrance wooden podium holding a clipboard waiting-list sheet and pen beside a neat folding waiting stool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "맛집 입구 대기자 명부 스탠드와 의자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-gas-range-6",
+      "name": "업소용 6구 대형 가스레인지와 웍",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 6구 대형 가스레인지와 웍 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Heavy stainless-steel Japanese restaurant commercial 6-burner gas stove holding a seasoned black iron wok, soup pot and glowing blue gas flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 6구 대형 가스레인지와 웍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-exhaust-hood",
+      "name": "업소용 스테인리스 대형 배기 후드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 스테인리스 대형 배기 후드 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Brushed metallic commercial Japanese kitchen wall-mounted exhaust canopy hood with angled grease baffle filters and bright underside work lights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 스테인리스 대형 배기 후드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-double-sink",
+      "name": "업소용 2조식 스테인리스 개수대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 2조식 스테인리스 개수대 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Commercial restaurant stainless-steel double-basin scullery sink with high gooseneck faucet, green scrub sponge and wire dish drying rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 2조식 스테인리스 개수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-fridge-tall",
+      "name": "업소용 4도어 스테인리스 냉장고",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "업소용 4도어 스테인리스 냉장고 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Tall gleaming industrial 4-door stainless-steel Japanese commercial kitchen upright refrigerator-freezer with digital temperature readout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 4도어 스테인리스 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-prep-table",
+      "name": "업소용 스테인리스 조리대와 식칼 랙",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 스테인리스 조리대와 식칼 랙 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Commercial stainless kitchen worktable topped with white cutting board, chef knives, metal mixing bowls and stacked prep trays underneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 스테인리스 조리대와 식칼 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-rice-warmer",
+      "name": "업소용 대형 가스 밥솥과 보온통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 대형 가스 밥솥과 보온통 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Japanese diner stainless counter holding a huge commercial gas rice cooker beside a wood-grain electric rice warmer jar and wooden shamoji paddle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 대형 가스 밥솥과 보온통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-dish-rack",
+      "name": "식당 주방 라멘그릇·접시 철제 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "식당 주방 라멘그릇·접시 철제 선반 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Open stainless wire kitchen storage shelving stacked neatly with red-trimmed ramen bowls, ceramic donburi, lacquer trays and sake carafes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "식당 주방 라멘그릇·접시 철제 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-oil-soy-tins",
+      "name": "업소용 18L 식용유·간장 깡통과 미소",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "업소용 18L 식용유·간장 깡통과 미소 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Restaurant pantry cluster of shiny square 18-liter Japanese ittokan tin cans of cooking oil and soy sauce beside a white plastic miso tub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 18L 식용유·간장 깡통과 미소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-comm-noodle-crate",
+      "name": "제면소 나무 면 상자(멘바코) 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "제면소 나무 면 상자(멘바코) 더미 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Authentic stacked shallow cedar Japanese noodle-factory delivery trays (menbako) stamped with crimson shop ink outside a ramen kitchen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "제면소 나무 면 상자(멘바코) 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-kitchen-drain-gr",
+      "name": "업소용 주방 바닥 트렌치 배수로",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "업소용 주방 바닥 트렌치 배수로 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b08) — Walkable ground decal of a horizontal stainless-steel slatted commercial Japanese kitchen floor drainage trench grate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "업소용 주방 바닥 트렌치 배수로"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j13-hakata-ramen-yti",
+      "name": "후쿠오카 하카타 야타이 라멘 포장마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "후쿠오카 하카타 야타이 라멘 포장마차 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Unmanned iconic Fukuoka Hakata riverside wooden mobile ramen yatai stall with glowing warm bulbs, billowing red noren, steaming pot and wooden bench. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "후쿠오카 하카타 야타이 라멘 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yokocho-arch-sign",
+      "name": "먹자골목(요코초) 복고 조명 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "먹자골목(요코초) 복고 조명 아치 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Nostalgic warm-lit Japanese drinking-alley (yokocho) wooden-and-metal entrance arch topped with glowing red-and-amber signboard and hanging lanterns. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "먹자골목(요코초) 복고 조명 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-delivery-cub-box",
+      "name": "라멘·소바 배달 오카모치 스쿠터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "라멘·소바 배달 오카모치 스쿠터 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Classic green-and-cream Japanese Super-Cub delivery moped fitted with a rear chrome spring-suspended aluminum okamochi noodle delivery box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "라멘·소바 배달 오카모치 스쿠터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-okamochi-stack",
+      "name": "알루미늄 배달통(오카모치)과 그릇",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "알루미늄 배달통(오카모치)과 그릇 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Silver brushed-aluminum Japanese noodle delivery box (okamochi) resting beside neatly stacked empty ceramic ramen bowls wrapped for pickup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "알루미늄 배달통(오카모치)과 그릇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-chalkboard-lunch",
+      "name": "점심 특선 메뉴 A형 칠판 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "점심 특선 메뉴 A형 칠판 입간판 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Wooden A-frame Japanese cafe/bistro sidewalk chalkboard signboard decorated with colorful chalk illustrations of lunch specials and prices.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "점심 특선 메뉴 A형 칠판 입간판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-restaurant-flag-n",
+      "name": "'영업중·라멘·생맥주' 노보리 깃발",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "'영업중·라멘·생맥주' 노보리 깃발 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Pair of crisp vertical Japanese restaurant street nobori banner flags (one crimson, one amber-white) standing on weighted plastic water bases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "'영업중·라멘·생맥주' 노보리 깃발"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-umbrella-stand-r",
+      "name": "식당 입구 우산꽂이와 비닐우산",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 입구 우산꽂이와 비닐우산 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Compact stainless-steel Japanese diner entrance umbrella rack holding four clear vinyl umbrellas and one red folded umbrella.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "식당 입구 우산꽂이와 비닐우산"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-salt-mound-ent",
+      "name": "식당 현관 액막이 소금(모리지오)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 현관 액막이 소금(모리지오) (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Traditional Japanese restaurant doorway purification white salt cone (morijio) on a tiny white saucer beside a neat welcome coir doormat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "식당 현관 액막이 소금(모리지오)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-grease-trap-back",
+      "name": "식당 뒷문 LPG 가스통 2개와 계량기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 뒷문 LPG 가스통 2개와 계량기 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Pair of chained grey-white Japanese commercial LP propane gas cylinders standing against a concrete service wall with copper pressure regulator.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "식당 뒷문 LPG 가스통 2개와 계량기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-menu-ticket-wall",
+      "name": "유명인 사인 색지(시키시) 벽면",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유명인 사인 색지(시키시) 벽면 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b09) — Beloved local Japanese ramen/izakaya wood wall proudly displaying a grid of gold-edged white celebrity autograph shikishi boards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "유명인 사인 색지(시키시) 벽면"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-tonkotsu-gyoza",
+      "name": "돈코츠 라멘 그릇·교자·젓가락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "돈코츠 라멘 그릇·교자·젓가락 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Steaming red-rimmed bowl of tonkotsu ramen with egg and naruto swirl beside a plate of crispy gyoza dumplings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "돈코츠 라멘 그릇·교자·젓가락"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sushi-geta-set",
+      "name": "나무 초밥판 모둠초밥·녹차",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "나무 초밥판 모둠초밥·녹차 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Wooden geta sushi board topped with vibrant tuna, salmon, shrimp and tamago nigiri beside soy dish and green teacup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "나무 초밥판 모둠초밥·녹차"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-yakitori-beer-mg",
+      "name": "야키토리 꼬치·생맥주·에다마메",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "야키토리 꼬치·생맥주·에다마메 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Plate of glazed chicken yakitori skewers beside a frothy golden glass beer mug and green edamame bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "야키토리 꼬치·생맥주·에다마메"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-katsudon-miso-tr",
+      "name": "가츠동 덮밥·미소시루·단무지",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "가츠동 덮밥·미소시루·단무지 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Lacquer tray holding a hearty golden pork katsudon bowl, black-red miso soup bowl and yellow takuan pickles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "가츠동 덮밥·미소시루·단무지"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-okonomi-tako-pl",
+      "name": "오코노미야키·타코야키 배접시",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "오코노미야키·타코야키 배접시 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Sauced-and-mayo okonomiyaki pancake beside a wooden boat tray of six hot takoyaki octopus balls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "오코노미야키·타코야키 배접시"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-sake-tokkuri-cup",
+      "name": "사케 도쿠리·오초코·오뎅 꼬치",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "사케 도쿠리·오초코·오뎅 꼬치 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Ceramic white-blue sake tokkuri flask, tiny ochoko cup and a steaming skewered oden plate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "사케 도쿠리·오초코·오뎅 꼬치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-bento-box-tea",
+      "name": "마쿠노우치 도시락·녹차 페트병",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "마쿠노우치 도시락·녹차 페트병 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Open compartmentalized Japanese makunouchi bento lunchbox with rice, salmon and veggies beside a green bottled tea.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "마쿠노우치 도시락·녹차 페트병"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-onigiri-karaage",
+      "name": "삼각김밥 오니기리·가라아게·계란말이",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "삼각김밥 오니기리·가라아게·계란말이 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Two crisp nori-wrapped triangular onigiri rice balls beside golden fried karaage chicken and yellow tamagoyaki.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "삼각김밥 오니기리·가라아게·계란말이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-matcha-parfait-d",
+      "name": "교토 말차 파르페·당고·호지차",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "교토 말차 파르페·당고·호지차 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Tall layered green Kyoto matcha parfait glass beside a skewer of three-color hanami dango and warm roasted tea.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "교토 말차 파르페·당고·호지차"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j13-condiment-tray-j",
+      "name": "간장·라유·식초·시치미 양념통",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "간장·라유·식초·시치미 양념통 (라멘·이자카야·스시·야키토리·오코노미야키 · j13_b10) — Japanese ramen-counter wooden caddy holding red-cap soy sauce, chili oil bottle, shichimi shaker and toothpick jar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j13_ramen_izakaya_sushi",
+        "일본",
+        "라멘",
+        "이자카야",
+        "스시",
+        "야키토리",
+        "오코노미",
+        "간장·라유·식초·시치미 양념통"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

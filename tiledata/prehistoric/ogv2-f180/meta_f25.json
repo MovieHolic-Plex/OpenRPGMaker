@@ -1,0 +1,109 @@
+[
+  {
+    "id": "pr-f18-prop-dino-feeding-trough",
+    "name": "공룡 목장 소철잎·대형 붉은열매 통나무 여물통",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "ranch",
+      "dino",
+      "trough",
+      "feeder",
+      "cycad",
+      "berries",
+      "bone-ring"
+    ],
+    "description": "현무암 안장 받침 위에 얹힌 속을 파낸 거목 통나무 여물통 위로 푸른 소철 잎사귀와 대형 붉은 열매가 수북이 쌓이고 전면 탈색 뼈 계류 고리가 달린 공룡 목장 사료통."
+  },
+  {
+    "id": "pr-f18-prop-obsidian-waymarker",
+    "name": "적토 태양나선 흑요석 선돌 이정표",
+    "type": "prop",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "ritual",
+      "waymarker",
+      "waystone",
+      "obsidian",
+      "monolith",
+      "sun-spiral",
+      "feathers"
+    ],
+    "description": "이끼 낀 현무암 돌무지 받침 위로 솟은 칠흑빛 흑요석 선돌 전면에 붉은 황토 태양 나선 문양이 새겨지고 양옆에 깃털·뼈 주물 다발이 결속된 원시 이정표."
+  },
+  {
+    "id": "pr-f18-prop-tar-bucket-winch",
+    "name": "현무암 역청 구덩이 삼각대 두레박 윈치",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "ranch",
+      "craft",
+      "tar-pit",
+      "pitch",
+      "winch",
+      "tripod",
+      "basalt"
+    ],
+    "description": "기포가 일렁이는 현무암 테두리 천연 역청 구덩이 위로 통나무 삼각대와 뿔 크랭크 윈치가 끈적한 흑역청이 뚝뚝 떨어지는 토기 단지를 들어 올리는 채취 시설."
+  },
+  {
+    "id": "pr-f18-prop-bee-log-apiary",
+    "name": "야생 밀림 속 빈 그루터기 토종벌꿀 통·훈연기",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "ranch",
+      "apiary",
+      "beehive",
+      "honeycomb",
+      "smoker",
+      "honey-jar"
+    ],
+    "description": "초가·야자잎 빗물 지붕을 씌운 속 빈 고목 그루터기 벌통에서 황금빛 벌집과 꿀이 흘러내리고 엮은 풀 훈연기와 토기 꿀단지가 놓인 야생 양봉장."
+  },
+  {
+    "id": "pr-f18-prop-bone-chime-arch",
+    "name": "거대 뿔·유목 탈색 뼈 풍경 입구 아치문",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "ritual",
+      "ranch",
+      "archway",
+      "antler",
+      "driftwood",
+      "bone-chime",
+      "portal"
+    ],
+    "description": "거대한 고대 사슴 뿔과 유목 들보가 맞물린 두 기둥 아치 아래 탈색 뼈 풍경과 소라껍데기, 색색의 밀림 깃털이 매달려 바람에 흔들리는 부족·목장 입구 아치문."
+  },
+  {
+    "id": "pr-f18-prop-petroglyph-boulder",
+    "name": "매머드 사냥 적토 암각화 이끼 사암 절벽바위",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "ritual",
+      "petroglyph",
+      "mural",
+      "cave-art",
+      "sandstone",
+      "mammoth",
+      "boulder"
+    ],
+    "description": "이끼와 양치식물이 덮인 붉은 사암 바위 그늘진 앞면에 적토·백토·목탄 안료로 매머드 사냥 벽화가 생생하게 그려지고 발치에 안료 절구가 놓인 암각화 바위."
+  }
+]

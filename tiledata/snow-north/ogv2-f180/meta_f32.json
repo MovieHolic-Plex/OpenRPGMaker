@@ -1,0 +1,94 @@
+[
+  {
+    "id": "sn-f18-bld-jarl-mead-great-hall",
+    "name": "바이킹 야를 용머리 대회당",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "snow-north",
+      "building",
+      "viking",
+      "jarl",
+      "mead-hall",
+      "stave",
+      "dragon-gable"
+    ],
+    "description": "순백의 눈더미가 덮인 어두운 가문비나무 비늘 지붕과 조각된 용머리 박공 장식, 처마 원형 방패 열, 따뜻한 화덕 불빛 창문과 황금 뿔잔·쌍도끼 픽토그램 현판을 갖춘 바이킹 야를 대회당"
+  },
+  {
+    "id": "sn-f18-bld-frost-rune-cathedral",
+    "name": "북방 빙하 룬 목탑 대성당",
+    "type": "building",
+    "w": 7,
+    "h": 8,
+    "signSlot": {
+      "dx": 2,
+      "dy": 5,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "snow-north",
+      "building",
+      "cathedral",
+      "sanctuary",
+      "stave-church",
+      "aurora",
+      "frost-rune"
+    ],
+    "description": "눈 덮인 다층 다크 가문비 목탑 첨탑과 피오르 화강암 벽체, 오로라 청록빛 스테인드글라스 첨두창과 눈꽃별·태양십자 픽토그램 석판 및 철제 징 박힌 아치 쌍문을 갖춘 북방 성소"
+  },
+  {
+    "id": "sn-f18-bld-dwarven-snow-forge",
+    "name": "설산 서리강철 드워프 대장간",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "snow-north",
+      "building",
+      "smithy",
+      "forge",
+      "dwarven",
+      "frost-iron",
+      "granite"
+    ],
+    "description": "중후한 피오르 화강암 벽체와 불타는 석조 용광로 굴뚝 열기로 눈이 녹아내린 슬레이트 지붕, 야외 담금질 물통과 서리강철 주괴 더미 및 모루·전투망치 방패 픽토그램 현판이 달린 설산 대장간"
+  },
+  {
+    "id": "sn-f18-bld-arctic-hunter-guild",
+    "name": "설원 사냥꾼·덫사냥 길드 산장",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "snow-north",
+      "building",
+      "hunter",
+      "guild",
+      "trapper",
+      "log-cabin",
+      "antler"
+    ],
+    "description": "두터운 설원 눈더미와 고드름이 드리운 귀틀 통나무 박공지붕과 현관 위 대형 수사슴 뿔 장식, 설피·은빛 모피 건조대와 사슴뿔·만곡궁 화살 픽토그램 현판을 갖춘 북극 사냥꾼 길드 산장"
+  }
+]

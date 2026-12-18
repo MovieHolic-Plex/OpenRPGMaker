@@ -33,6 +33,7 @@ function conds(page: Obj): Obj[] {
   visit(page.conditions);
   return out;
 }
+const WALK_BRANCH_KEYS = new Set(["then", "else", "branch", "commands", "body", "loop", "beats"]);
 function walk(commands: unknown, visit: (cmd: Obj) => void): void {
   if (!Array.isArray(commands)) return;
   for (const raw of commands) {
@@ -40,7 +41,7 @@ function walk(commands: unknown, visit: (cmd: Obj) => void): void {
     if (!cmd) continue;
     visit(cmd);
     // 전투 victoryBranch·상점 transactionBranch 같은 「…Branch」 갈래도 걷는다(blueprint.ts walk 와 같은 규칙).
-    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && (/^(then|else|branch|commands|body|loop|beats)$/u.test(key) || /Branch$/u.test(key))) walk(value, visit);
+    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && (WALK_BRANCH_KEYS.has(key) || key.endsWith("Branch"))) walk(value, visit);
     if (Array.isArray(cmd.options)) for (const o of cmd.options) walk(obj(o)?.branch, visit);
     if (Array.isArray(cmd.branches)) for (const b of cmd.branches) walk(obj(b)?.commands, visit);
   }
@@ -180,7 +181,7 @@ export function selfRevealingLocks(project: Project, changedIds?: ReadonlySet<st
       const answers: string[] = [];
       let input = false;
       walk(page.commands, (cmd) => {
-        if (/^input/u.test(String(cmd.kind))) input = true;
+        if (String(cmd.kind).startsWith("input")) input = true;
         const c = obj(cmd.condition);
         if (cmd.kind === "fork" && c?.kind === "variable" && (c.op === "==" || c.op === undefined) && c.value !== undefined && String(c.value).length >= 3) answers.push(String(c.value));
       });
@@ -211,8 +212,19 @@ export function placeholderTexts(project: Project, changedIds?: ReadonlySet<stri
   }
   if (includeSystem) {
     const opening = obj(project.system.opening);
-    const lines = JSON.stringify(opening ?? {}).match(/"(?:narration|text|caption|title|subtitle)":"((?:[^"\\]|\\.)*)"/gu) ?? [];
-    const hit = lines.find((l) => /@(?:player|this)\b|\{\{|\{(?:name|player|hero|이름)\}|\\\\n|TODO/u.test(l));
+    const TEXT_KEYS = new Set(["narration", "text", "caption", "title", "subtitle"]);
+    const lines: string[] = [];
+    const collectOpening = (node: unknown): void => {
+      if (Array.isArray(node)) { node.forEach(collectOpening); return; }
+      const o = obj(node);
+      if (!o) return;
+      for (const [k, v] of Object.entries(o)) {
+        if (TEXT_KEYS.has(k) && typeof v === "string") lines.push(v);
+        else if (v && typeof v === "object") collectOpening(v);
+      }
+    };
+    collectOpening(opening);
+    const hit = lines.find((l) => BAD.test(l));
     if (hit) out.push(`오프닝: ${hit.slice(0, 60)}`);
     for (const ending of project.endings ?? []) {
       const pres = obj((ending as unknown as Obj).presentation);
@@ -223,21 +235,9 @@ export function placeholderTexts(project: Project, changedIds?: ReadonlySet<stri
   return out;
 }
 
-/** 동료로 따라오는데 파티에 없다(J14): 배우 없이 그림만 따라오는 addFollower 인데 이야기는 「합류」라고 한다. */
-export function unjoinedFollowers(project: Project, changedIds: ReadonlySet<string>, task: string): string[] {
-  const JOIN = /합류|동료|파티에|함께\s*(가|간|싸우|다니|나가)|데려(가|간)|같이\s*(가|다니|나가)|따라(와|오|가)|손을\s*잡|join/iu;
-  const out: string[] = [];
-  for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
-    if (!changedIds.has(ev.id)) continue;
-    let follower: Obj | undefined, joinsParty = false, says = false;
-    for (const page of (ev.pages ?? []) as unknown as Obj[]) walk(page.commands, (cmd) => {
-      if (cmd.kind === "addFollower" && !cmd.actorId) follower ??= cmd;
-      if (cmd.kind === "changeParty" && cmd.action === "add") joinsParty = true;
-      if (cmd.kind === "text" && JOIN.test(String(cmd.body ?? ""))) says = true;
-    });
-    if (follower && !joinsParty && (says || JOIN.test(task))) out.push(`「${ev.name || ev.id}」(${ev.id}) 의 ${String(follower.name ?? "동료")}`);
-  }
-  return out;
+/** 자연어 대사·요청 키워드로 파티 합류 의도를 추측하는 휴리스틱을 제거했다. */
+export function unjoinedFollowers(_project: Project, _changedIds: ReadonlySet<string>, _task: string): string[] {
+  return [];
 }
 
 /**
@@ -306,7 +306,7 @@ export function weakPuzzleLocks(project: Project, changedIds?: ReadonlySet<strin
       let input = false;
       walk(page.commands, (cmd) => {
         if (found) return;
-        if (/^input/u.test(String(cmd.kind))) input = true;
+        if (String(cmd.kind).startsWith("input")) input = true;
         const c = obj(cmd.condition);
         if (input && cmd.kind === "fork" && c?.kind === "variable" && (c.op === "==" || c.op === undefined) && trivialCode(String(c.value ?? ""))) found = `번호 자물쇠 답 ${String(c.value)} 은 누구나 먼저 쳐 보는 번호다`;
         if (cmd.kind === "choices" && Array.isArray(cmd.options) && cmd.options.length >= 3) {
@@ -361,7 +361,7 @@ export function unreachableCriticalEvents(project: Project): string[] {
         walk(page.commands, (cmd) => {
           if (cmd.kind === "triggerEnding") why.push("엔딩");
           else if (cmd.kind === "changeItem" && Number(cmd.amount ?? cmd.value ?? 1) > 0) why.push("아이템");
-          else if (/^input/u.test(String(cmd.kind))) why.push("숫자 입력");
+          else if (String(cmd.kind).startsWith("input")) why.push("숫자 입력");
           else if (cmd.kind === "setSwitch" && cmd.value !== false && usedSwitches.has(String(cmd.switchId))) why.push("단서 스위치");
         });
       }

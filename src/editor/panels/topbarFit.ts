@@ -16,15 +16,26 @@ export function installTopbarFit(bar: HTMLElement): () => void {
   if (typeof ResizeObserver === "undefined" || typeof requestAnimationFrame === "undefined") return () => {};
   const boxes = [bar, bar.querySelector(".studio-bar-lead"), bar.querySelector(".studio-bar-center"), bar.querySelector(".editor-topbar-trailing")]
     .filter((node): node is HTMLElement => node instanceof HTMLElement);
-  const overflows = (): boolean => boxes.some((box) => box.scrollWidth > box.clientWidth + 1);
+  const overflows = (): boolean => {
+    if (boxes.some((box) => box.scrollWidth > box.clientWidth + 1)) return true;
+    // 저장 상태 글자가 flex 축소로 "Not ..." / "未..." 수준까지 찌그러지면 넘침으로 간주한다.
+    const saveLabel = bar.querySelector<HTMLElement>(".studio-save-label");
+    if (saveLabel && saveLabel.clientWidth > 0 && saveLabel.scrollWidth > saveLabel.clientWidth + 1 && saveLabel.clientWidth < 52) {
+      return true;
+    }
+    return false;
+  };
 
   let frame = 0;
   // 매번 접지 않은 상태에서 다시 잰다 — 넓어졌을 때 펼치는 경로도 같은 계산이다.
   const fit = (): void => {
     frame = 0;
     if (!bar.isConnected) return;
+    const prev = bar.dataset.fitLevel;
+    // 이미 fitLevel=0 상태에서 넘치지 않으면 DOM 속성을 다시 써서 스타일 무효화를 유발하지 않는다.
+    if (prev === "0" && !overflows()) return;
     let level = 0;
-    bar.dataset.fitLevel = "0";
+    if (prev !== "0") bar.dataset.fitLevel = "0";
     while (level < MAX_FIT_LEVEL && overflows()) {
       level += 1;
       bar.dataset.fitLevel = String(level);

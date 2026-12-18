@@ -1,0 +1,340 @@
+{
+  "id": "02_terrace_courtyard",
+  "name": "2층 옥상 테라스 · U자 배너 길드관",
+  "partsDir": "parts",
+  "parts": [
+    {
+      "id": "tc2_roof_main_l",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "file": "tc2_roof_main_l.png"
+    },
+    {
+      "id": "tc2_roof_main_mA",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "tc2_roof_main_mA.png"
+    },
+    {
+      "id": "tc2_roof_main_mB",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "tc2_roof_main_mB.png"
+    },
+    {
+      "id": "tc2_roof_main_r",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "file": "tc2_roof_main_r.png"
+    },
+    {
+      "id": "tc2_chimney_stone_2x2",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "tc2_chimney_stone_2x2.png"
+    },
+    {
+      "id": "tc2_roof_hatch_2w",
+      "role": "crown",
+      "w": 2,
+      "h": 2,
+      "file": "tc2_roof_hatch_2w.png"
+    },
+    {
+      "id": "tc2_roof_fern_2w",
+      "role": "crown",
+      "w": 2,
+      "h": 2,
+      "file": "tc2_roof_fern_2w.png"
+    },
+    {
+      "id": "tc2_frieze_plaster_l",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_plaster_l.png"
+    },
+    {
+      "id": "tc2_frieze_plaster_mA",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_plaster_mA.png"
+    },
+    {
+      "id": "tc2_frieze_plaster_mB",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_plaster_mB.png"
+    },
+    {
+      "id": "tc2_frieze_plaster_r",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_plaster_r.png"
+    },
+    {
+      "id": "tc2_wall_plaster2f_l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_wall_plaster2f_l.png"
+    },
+    {
+      "id": "tc2_wall_plaster2f_mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_wall_plaster2f_mA.png"
+    },
+    {
+      "id": "tc2_wall_plaster2f_mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_wall_plaster2f_mB.png"
+    },
+    {
+      "id": "tc2_wall_plaster2f_r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_wall_plaster2f_r.png"
+    },
+    {
+      "id": "tc2_deck_floor_l",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_deck_floor_l.png"
+    },
+    {
+      "id": "tc2_deck_floor_m",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_deck_floor_m.png"
+    },
+    {
+      "id": "tc2_deck_floor_r",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_deck_floor_r.png"
+    },
+    {
+      "id": "tc2_terrace_rail_3x2",
+      "role": "crown",
+      "w": 3,
+      "h": 2,
+      "file": "tc2_terrace_rail_3x2.png"
+    },
+    {
+      "id": "tc2_wing_outer_l",
+      "role": "roof_left",
+      "w": 1,
+      "h": 5,
+      "file": "tc2_wing_outer_l.png"
+    },
+    {
+      "id": "tc2_wing_outer_r",
+      "role": "roof_right",
+      "w": 1,
+      "h": 5,
+      "file": "tc2_wing_outer_r.png"
+    },
+    {
+      "id": "tc2_portico_roof_l",
+      "role": "porch_left",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_portico_roof_l.png"
+    },
+    {
+      "id": "tc2_portico_roof_mA",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_portico_roof_mA.png"
+    },
+    {
+      "id": "tc2_portico_roof_mB",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_portico_roof_mB.png"
+    },
+    {
+      "id": "tc2_valley_hip_l",
+      "role": "porch_left",
+      "w": 1,
+      "h": 3,
+      "file": "tc2_valley_hip_l.png"
+    },
+    {
+      "id": "tc2_valley_hip_r",
+      "role": "porch_right",
+      "w": 1,
+      "h": 3,
+      "file": "tc2_valley_hip_r.png"
+    },
+    {
+      "id": "tc2_wing_eave_m",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_wing_eave_m.png"
+    },
+    {
+      "id": "tc2_wing_eave_dormer",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_wing_eave_dormer.png"
+    },
+    {
+      "id": "tc2_frieze_brick_l",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_brick_l.png"
+    },
+    {
+      "id": "tc2_frieze_brick_mA",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_brick_mA.png"
+    },
+    {
+      "id": "tc2_frieze_brick_mB",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_brick_mB.png"
+    },
+    {
+      "id": "tc2_frieze_brick_r",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_frieze_brick_r.png"
+    },
+    {
+      "id": "tc2_wall_brick1f_l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "tc2_wall_brick1f_l.png"
+    },
+    {
+      "id": "tc2_wall_brick1f_mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "tc2_wall_brick1f_mA.png"
+    },
+    {
+      "id": "tc2_wall_brick1f_mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "tc2_wall_brick1f_mB.png"
+    },
+    {
+      "id": "tc2_wall_brick1f_r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "tc2_wall_brick1f_r.png"
+    },
+    {
+      "id": "tc2_portico_pier_1x2",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_portico_pier_1x2.png"
+    },
+    {
+      "id": "tc2_courtyard_floor_mA",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_courtyard_floor_mA.png"
+    },
+    {
+      "id": "tc2_courtyard_floor_mB",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "file": "tc2_courtyard_floor_mB.png"
+    },
+    {
+      "id": "tc2_courtyard_fence_1x2",
+      "role": "crown",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_courtyard_fence_1x2.png"
+    },
+    {
+      "id": "tc2_banner_guild_1x2",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_banner_guild_1x2.png"
+    },
+    {
+      "id": "tc2_banner_crest_alt_1x2",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_banner_crest_alt_1x2.png"
+    },
+    {
+      "id": "tc2_win_guild_arch_1w",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_win_guild_arch_1w.png"
+    },
+    {
+      "id": "tc2_win_guild_arch_2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "tc2_win_guild_arch_2w.png"
+    },
+    {
+      "id": "tc2_win_guild_flower_2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "tc2_win_guild_flower_2w.png"
+    },
+    {
+      "id": "tc2_vine_climb_2x2",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "file": "tc2_vine_climb_2x2.png"
+    },
+    {
+      "id": "tc2_vine_climb_1x2",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "file": "tc2_vine_climb_1x2.png"
+    }
+  ]
+}

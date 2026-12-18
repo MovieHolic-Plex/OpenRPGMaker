@@ -1,0 +1,1707 @@
+{
+  "packId": "beodeul-town-life-60",
+  "title": "버들항 중세 마을·항구 생활소품 & 모션 팩 (60종)",
+  "summary": "OPRN v5 3/4 Beodeul Medieval Harbor & Town-Life Sibling Variants & Ambient Motion Pack (60 sprites)",
+  "description": "버들항 중세 마을·항구 살아있는 생활소품 & 환경모션 팩 (60종 — 본체 36종 + 개체 변형 24종 + 4프레임 모션)",
+  "tags": [
+    "beodeul_city",
+    "버들항",
+    "town-life",
+    "harbor",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/building-gen/palettes/beodeul-city.json",
+  "piecesDir": "btl_bXX..btl_vXX/pieces (batched)",
+  "items": [
+    {
+      "id": "bd-life-forge-hearth-coal",
+      "name": "버들 대장간 풀무 석조화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 대장간 풀무 석조화로 (버들항 마을·항구 생활기물) — 3/4 ashlar blacksmith forge hearth with side leather-and-oak bellows, iron tongs, and glowing red-gold coal fire.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "forge",
+        "버들 대장간 풀무 석조화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-laundry-breeze-line",
+      "name": "버들 뒷골목 바람 빨랫줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 뒷골목 바람 빨랫줄 (버들항 마을·항구 생활기물) — 3/4 back-alley timber clothes-posts strung with fluttering linen sheets, tunics, and wash basket below.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "laundry",
+        "버들 뒷골목 바람 빨랫줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-brazier-iron-fire",
+      "name": "버들 성문 무쇠 화톳불화로",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 성문 무쇠 화톳불화로 (버들항 마을·항구 생활기물) — 3/4 wrought-iron gate & plaza fire brazier on stone plinth cradling roaring golden flames and rising sparks.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "brazier",
+        "버들 성문 무쇠 화톳불화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-beacon-post",
+      "name": "버들 부두 석조 등불기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 부두 석조 등불기둥 (버들항 마을·항구 생활기물) — 3/4 harbor limestone & timber pier beacon pillar suspending a warm glowing brass lantern.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "beacon",
+        "버들 부두 석조 등불기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-mooring-buoy",
+      "name": "버들 항구 물결 계류부표",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 항구 물결 계류부표 (버들항 마을·항구 생활기물) — 3/4 harbor mooring buoy bobbing gently inside concentric teal-and-foam water ripples.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "buoy",
+        "버들 항구 물결 계류부표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-guild-banner-pole",
+      "name": "버들 왕도 길드 문장깃대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 왕도 길드 문장깃대 (버들항 마을·항구 생활기물) — 3/4 brass-finial guild banner pole on carved stone plinth flying an embroidered swallowtail pennant.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "guild",
+        "banner",
+        "버들 왕도 길드 문장깃대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-planter-flowerbox",
+      "name": "버들 석조 거리 꽃화단상자",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "버들 석조 거리 꽃화단상자 (버들항 마을·항구 생활기물) — 3/4 street planter flowerbox bursting with layered blossoms and a fluttering golden-cream butterfly.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "planter",
+        "버들 석조 거리 꽃화단상자"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-cargo-crate-cluster",
+      "name": "버들 상단 낙인 화물상자묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 상단 낙인 화물상자묶음 (버들항 마을·항구 생활기물) — 3/4 harbor merchant cargo cluster of iron-cornered wooden crates with wax guild brands, tied burlap sacks, and rope.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "cargo",
+        "crate",
+        "버들 상단 낙인 화물상자묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-oak-barrel-trio",
+      "name": "버들 양조장 참나무 오크통묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 양조장 참나무 오크통묶음 (버들항 마을·항구 생활기물) — 3/4 tavern & brewery grouping of iron-hooped oak casks and wax-sealed glazed wine amphora.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "barrel",
+        "버들 양조장 참나무 오크통묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-stall-market-produce",
+      "name": "버들 줄무늬차양 청과장터좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 줄무늬차양 청과장터좌판 (버들항 마을·항구 생활기물) — 3/4 open market produce & bakery counter under a striped sunshade with breezy scalloped valance fringe.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "stall",
+        "market",
+        "버들 줄무늬차양 청과장터좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-stall-harbor-fish",
+      "name": "버들 어시장 생선얼음좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 어시장 생선얼음좌판 (버들항 마을·항구 생활기물) — 3/4 harbor fishmonger counter with fresh catch on glinting crushed ice, salt barrel, and striped sunshade.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "stall",
+        "버들 어시장 생선얼음좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-fence-garden-post",
+      "name": "버들 덩굴꽃 마을목책돌담",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "버들 덩굴꽃 마을목책돌담 (버들항 마을·항구 생활기물) — 3/4 flowering ivy-draped village timber rail & carved limestone boundary post.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "fence",
+        "버들 덩굴꽃 마을목책돌담"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-bakery-brick-oven",
+      "name": "버들 빵집 벽돌화덕굴뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 빵집 벽돌화덕굴뚝 (버들항 마을·항구 생활기물) — 3/4 domed terracotta-brick outdoor baker's oven with smoking chimney, glowing firebox, and wooden bread peel.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "bakery",
+        "버들 빵집 벽돌화덕굴뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-mill-waterwheel",
+      "name": "버들 방앗간 목조물레방아",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 방앗간 목조물레방아 (버들항 마을·항구 생활기물) — 3/4 turning oak mill waterwheel in a carved stone flume with upper aqueduct stream and churning splash foam.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "mill",
+        "waterwheel",
+        "버들 방앗간 목조물레방아"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-skiff-bob",
+      "name": "버들 항구 계류나룻배",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 항구 계류나룻배 (버들항 마을·항구 생활기물) — 3/4 moored clinker-planked oak rowing skiff with stowed oars and bow lantern gently rocking in harbor ripples.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "skiff",
+        "버들 항구 계류나룻배"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-plaza-lion-fountain",
+      "name": "버들 광장 사자상석조분수",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 광장 사자상석조분수 (버들항 마을·항구 생활기물) — 3/4 tiered limestone town plaza fountain with central lion-head spout, arcing water jets, and shimmering basin.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "fountain",
+        "버들 광장 사자상석조분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-town-wash-trough",
+      "name": "버들 마을 석조샘물빨래터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 마을 석조샘물빨래터 (버들항 마을·항구 생활기물) — 3/4 carved limestone spring wash-trough fed by a bronze spout with rippling water and wooden washboard.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "trough",
+        "버들 마을 석조샘물빨래터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-sign-tavern-ale",
+      "name": "버들 여관 맥주잔철제간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 여관 맥주잔철제간판 (버들항 마을·항구 생활기물) — 3/4 wrought-iron & oak signpost suspending a swaying frothy golden ale-mug tavern plaque.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "sign",
+        "버들 여관 맥주잔철제간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-sign-potion-alch",
+      "name": "버들 연금술 물약병철제간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 연금술 물약병철제간판 (버들항 마을·항구 생활기물) — 3/4 wrought-iron signpost suspending a swaying, softly glowing cyan potion-flask apothecary emblem.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "sign",
+        "버들 연금술 물약병철제간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-sign-smithy-anvil",
+      "name": "버들 대장간 모루검철제간판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 대장간 모루검철제간판 (버들항 마을·항구 생활기물) — 3/4 iron-banded timber signpost suspending a swaying crossed-sword & horn-anvil smithy emblem.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "sign",
+        "버들 대장간 모루검철제간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-apothecary-herb-rack",
+      "name": "버들 약초방 라벤더건조대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 약초방 라벤더건조대 (버들항 마을·항구 생활기물) — 3/4 oak drying frame hung with gently swaying bundles of lavender, sage, and golden chamomile.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "apothecary",
+        "버들 약초방 라벤더건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-fisherman-net-rack",
+      "name": "버들 어부 그물건조걸이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 어부 그물건조걸이 (버들항 마을·항구 생활기물) — 3/4 harbor timber drying rack draped with swaying knotted hemp fishing nets, cork floats, and rope coils.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "fisherman",
+        "버들 어부 그물건조걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-potter-kiln-smoke",
+      "name": "버들 도공 테라코타가마",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 도공 테라코타가마 (버들항 마을·항구 생활기물) — 3/4 domed terracotta pottery kiln with glowing lower firebox vent, rising flue smoke wisps, and clay amphorae.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "potter",
+        "kiln",
+        "버들 도공 테라코타가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-apiary-bee-skep",
+      "name": "버들 밀짚 양봉벌집선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 밀짚 양봉벌집선반 (버들항 마을·항구 생활기물) — 3/4 coiled golden-straw beehive skeps on an oak stand with orbiting honeybees.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "apiary",
+        "버들 밀짚 양봉벌집선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-pigeon-crumb-flock",
+      "name": "버들 광장 모이쪼는비둘기떼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 광장 모이쪼는비둘기떼 (버들항 마을·항구 생활기물) — Walkable 3/4 plaza cobble decal with scattered bread crumbs and three plump town pigeons bobbing to peck.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "pigeon",
+        "버들 광장 모이쪼는비둘기떼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "bd-life-cobble-rain-puddle",
+      "name": "버들 포석길 빗물웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 포석길 빗물웅덩이 (버들항 마을·항구 생활기물) — Walkable 3/4 shallow rainwater puddle nestled among damp town cobbles with subtle sky-teal ripple shimmer.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "puddle",
+        "버들 포석길 빗물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "bd-life-petal-wind-drift",
+      "name": "버들 돌길 바람꽃잎무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 돌길 바람꽃잎무더기 (버들항 마을·항구 생활기물) — Walkable 3/4 town flagstone decal of pink-and-cream blossom petals drifting in a gentle breeze.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "petal",
+        "버들 돌길 바람꽃잎무더기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "bd-life-campfire-traveler-pot",
+      "name": "버들 행상인 모닥불스튜솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 행상인 모닥불스튜솥 (버들항 마을·항구 생활기물) — 3/4 iron tripod suspending a bubbling cast-iron stew cauldron over a crackling stone-ring campfire.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "campfire",
+        "버들 행상인 모닥불스튜솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-windmill-sail-post",
+      "name": "버들 농가 소형풍차기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 농가 소형풍차기둥 (버들항 마을·항구 생활기물) — 3/4 compact farmstead timber-and-stone grain wind-pump post with four rotating canvas lattice sails.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "windmill",
+        "버들 농가 소형풍차기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-crane-pulley",
+      "name": "버들 부두 목조하역기중기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 부두 목조하역기중기 (버들항 마을·항구 생활기물) — 3/4 dockside heavy oak cargo hoist crane on masonry pier plinth with winch drum and swaying iron hook.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "crane",
+        "버들 부두 목조하역기중기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-bell-chapel-frame",
+      "name": "버들 마을 목조종루틀",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 마을 목조종루틀 (버들항 마을·항구 생활기물) — 3/4 pitched-hood oak village bell-frame on stepped limestone plinth with glinting cast-bronze bell and pull-rope.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "bell",
+        "버들 마을 목조종루틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-alchemist-alembic-table",
+      "name": "버들 중정 구리증류실험대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 중정 구리증류실험대 (버들항 마을·항구 생활기물) — 3/4 courtyard oak workbench topped with a copper gooseneck alembic retort bubbling cyan and gold.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "alchemist",
+        "버들 중정 구리증류실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-horse-water-hitch",
+      "name": "버들 마구간 말매기물구유",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 마구간 말매기물구유 (버들항 마을·항구 생활기물) — 3/4 mortised oak horse hitching rail with swaying lead rope paired with a rippling stone water trough.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "horse",
+        "버들 마구간 말매기물구유"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-street-musician-stand",
+      "name": "버들 거리악사 류트보면대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 거리악사 류트보면대 (버들항 마을·항구 생활기물) — 3/4 wooden sheet-music stand with fluttering crimson ribbon, resting pear-bodied lute on stool, and coin hat.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "musician",
+        "버들 거리악사 류트보면대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-cart-flower-vendor",
+      "name": "버들 꽃장수 목조손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 꽃장수 목조손수레 (버들항 마을·항구 생활기물) — 3/4 two-wheeled spoked wooden handcart overflowing with colorful flower bouquets and swaying vendor ribbon.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "cart",
+        "버들 꽃장수 목조손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-lobster-pots",
+      "name": "버들 항구 가재통발밧줄더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 항구 가재통발밧줄더미 (버들항 마을·항구 생활기물) — 3/4 dockside stack of woven wicker crab & lobster traps with funnel mouths, painted cork float, and coiled hawser.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "lobster",
+        "버들 항구 가재통발밧줄더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-forge-hearth-coal-v2",
+      "name": "버들 대장간 풀무 석조화로 (변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 대장간 풀무 석조화로 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-forge-hearth-coal` (버들 대장간 풀무 석조화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-forge-hearth-coal`. Base ref: 3/4 ashlar blacksmith forge hearth with side leather-and-oak bellows, iron tongs, and glowing red-gold coal fire.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "forge",
+        "버들 대장간 풀무 석조화로 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-forge-hearth-coal-v3",
+      "name": "버들 대장간 풀무 석조화로 (변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 대장간 풀무 석조화로 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-forge-hearth-coal` (버들 대장간 풀무 석조화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-forge-hearth-coal`. Base ref: 3/4 ashlar blacksmith forge hearth with side leather-and-oak bellows, iron tongs, and glowing red-gold coal fire.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "forge",
+        "버들 대장간 풀무 석조화로 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-laundry-breeze-line-v2",
+      "name": "버들 뒷골목 바람 빨랫줄 (변형 B)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 뒷골목 바람 빨랫줄 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-laundry-breeze-line` (버들 뒷골목 바람 빨랫줄): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-laundry-breeze-line`. Base ref: 3/4 back-alley timber clothes-posts strung with fluttering linen sheets, tunics, and wash basket below.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "laundry",
+        "버들 뒷골목 바람 빨랫줄 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-laundry-breeze-line-v3",
+      "name": "버들 뒷골목 바람 빨랫줄 (변형 C)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 뒷골목 바람 빨랫줄 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-laundry-breeze-line` (버들 뒷골목 바람 빨랫줄): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-laundry-breeze-line`. Base ref: 3/4 back-alley timber clothes-posts strung with fluttering linen sheets, tunics, and wash basket below.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "laundry",
+        "버들 뒷골목 바람 빨랫줄 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-brazier-iron-fire-v2",
+      "name": "버들 성문 무쇠 화톳불화로 (변형 B)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 성문 무쇠 화톳불화로 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-brazier-iron-fire` (버들 성문 무쇠 화톳불화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-brazier-iron-fire`. Base ref: 3/4 wrought-iron gate & plaza fire brazier on stone plinth cradling roaring golden flames and rising sparks.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "brazier",
+        "버들 성문 무쇠 화톳불화로 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-brazier-iron-fire-v3",
+      "name": "버들 성문 무쇠 화톳불화로 (변형 C)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 성문 무쇠 화톳불화로 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-brazier-iron-fire` (버들 성문 무쇠 화톳불화로): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-brazier-iron-fire`. Base ref: 3/4 wrought-iron gate & plaza fire brazier on stone plinth cradling roaring golden flames and rising sparks.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "brazier",
+        "버들 성문 무쇠 화톳불화로 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-beacon-post-v2",
+      "name": "버들 부두 석조 등불기둥 (변형 B)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 부두 석조 등불기둥 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-harbor-beacon-post` (버들 부두 석조 등불기둥): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-beacon-post`. Base ref: 3/4 harbor limestone & timber pier beacon pillar suspending a warm glowing brass lantern.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "beacon",
+        "버들 부두 석조 등불기둥 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-beacon-post-v3",
+      "name": "버들 부두 석조 등불기둥 (변형 C)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 부두 석조 등불기둥 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-harbor-beacon-post` (버들 부두 석조 등불기둥): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-beacon-post`. Base ref: 3/4 harbor limestone & timber pier beacon pillar suspending a warm glowing brass lantern.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "beacon",
+        "버들 부두 석조 등불기둥 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-mooring-buoy-v2",
+      "name": "버들 항구 물결 계류부표 (변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 항구 물결 계류부표 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-harbor-mooring-buoy` (버들 항구 물결 계류부표): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-mooring-buoy`. Base ref: 3/4 harbor mooring buoy bobbing gently inside concentric teal-and-foam water ripples.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "buoy",
+        "버들 항구 물결 계류부표 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-harbor-mooring-buoy-v3",
+      "name": "버들 항구 물결 계류부표 (변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 항구 물결 계류부표 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-harbor-mooring-buoy` (버들 항구 물결 계류부표): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-harbor-mooring-buoy`. Base ref: 3/4 harbor mooring buoy bobbing gently inside concentric teal-and-foam water ripples.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "buoy",
+        "버들 항구 물결 계류부표 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-guild-banner-pole-v2",
+      "name": "버들 왕도 길드 문장깃대 (변형 B)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 왕도 길드 문장깃대 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-guild-banner-pole` (버들 왕도 길드 문장깃대): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-guild-banner-pole`. Base ref: 3/4 brass-finial guild banner pole on carved stone plinth flying an embroidered swallowtail pennant.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "guild",
+        "banner",
+        "버들 왕도 길드 문장깃대 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-guild-banner-pole-v3",
+      "name": "버들 왕도 길드 문장깃대 (변형 C)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "버들 왕도 길드 문장깃대 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-guild-banner-pole` (버들 왕도 길드 문장깃대): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-guild-banner-pole`. Base ref: 3/4 brass-finial guild banner pole on carved stone plinth flying an embroidered swallowtail pennant.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "guild",
+        "banner",
+        "버들 왕도 길드 문장깃대 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-planter-flowerbox-v2",
+      "name": "버들 석조 거리 꽃화단상자 (변형 B)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "버들 석조 거리 꽃화단상자 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-planter-flowerbox` (버들 석조 거리 꽃화단상자): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-planter-flowerbox`. Base ref: 3/4 street planter flowerbox bursting with layered blossoms and a fluttering golden-cream butterfly.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "planter",
+        "버들 석조 거리 꽃화단상자 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-planter-flowerbox-v3",
+      "name": "버들 석조 거리 꽃화단상자 (변형 C)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "버들 석조 거리 꽃화단상자 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-planter-flowerbox` (버들 석조 거리 꽃화단상자): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-planter-flowerbox`. Base ref: 3/4 street planter flowerbox bursting with layered blossoms and a fluttering golden-cream butterfly.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "planter",
+        "버들 석조 거리 꽃화단상자 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-cargo-crate-cluster-v2",
+      "name": "버들 상단 낙인 화물상자묶음 (변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 상단 낙인 화물상자묶음 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-cargo-crate-cluster` (버들 상단 낙인 화물상자묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-cargo-crate-cluster`. Base ref: 3/4 harbor merchant cargo cluster of iron-cornered wooden crates with wax guild brands, tied burlap sacks, and rope.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "cargo",
+        "crate",
+        "버들 상단 낙인 화물상자묶음 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-cargo-crate-cluster-v3",
+      "name": "버들 상단 낙인 화물상자묶음 (변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 상단 낙인 화물상자묶음 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-cargo-crate-cluster` (버들 상단 낙인 화물상자묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-cargo-crate-cluster`. Base ref: 3/4 harbor merchant cargo cluster of iron-cornered wooden crates with wax guild brands, tied burlap sacks, and rope.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "cargo",
+        "crate",
+        "버들 상단 낙인 화물상자묶음 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-oak-barrel-trio-v2",
+      "name": "버들 양조장 참나무 오크통묶음 (변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 양조장 참나무 오크통묶음 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-oak-barrel-trio` (버들 양조장 참나무 오크통묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-oak-barrel-trio`. Base ref: 3/4 tavern & brewery grouping of iron-hooped oak casks and wax-sealed glazed wine amphora.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "barrel",
+        "버들 양조장 참나무 오크통묶음 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-oak-barrel-trio-v3",
+      "name": "버들 양조장 참나무 오크통묶음 (변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 양조장 참나무 오크통묶음 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-oak-barrel-trio` (버들 양조장 참나무 오크통묶음): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-oak-barrel-trio`. Base ref: 3/4 tavern & brewery grouping of iron-hooped oak casks and wax-sealed glazed wine amphora.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "barrel",
+        "버들 양조장 참나무 오크통묶음 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-stall-market-produce-v2",
+      "name": "버들 줄무늬차양 청과장터좌판 (변형 B)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 줄무늬차양 청과장터좌판 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-stall-market-produce` (버들 줄무늬차양 청과장터좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-market-produce`. Base ref: 3/4 open market produce & bakery counter under a striped sunshade with breezy scalloped valance fringe.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "stall",
+        "market",
+        "버들 줄무늬차양 청과장터좌판 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-stall-market-produce-v3",
+      "name": "버들 줄무늬차양 청과장터좌판 (변형 C)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 줄무늬차양 청과장터좌판 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-stall-market-produce` (버들 줄무늬차양 청과장터좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-market-produce`. Base ref: 3/4 open market produce & bakery counter under a striped sunshade with breezy scalloped valance fringe.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "stall",
+        "market",
+        "버들 줄무늬차양 청과장터좌판 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-stall-harbor-fish-v2",
+      "name": "버들 어시장 생선얼음좌판 (변형 B)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 어시장 생선얼음좌판 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-stall-harbor-fish` (버들 어시장 생선얼음좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-harbor-fish`. Base ref: 3/4 harbor fishmonger counter with fresh catch on glinting crushed ice, salt barrel, and striped sunshade.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "stall",
+        "버들 어시장 생선얼음좌판 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-stall-harbor-fish-v3",
+      "name": "버들 어시장 생선얼음좌판 (변형 C)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버들 어시장 생선얼음좌판 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-stall-harbor-fish` (버들 어시장 생선얼음좌판): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-stall-harbor-fish`. Base ref: 3/4 harbor fishmonger counter with fresh catch on glinting crushed ice, salt barrel, and striped sunshade.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "harbor",
+        "stall",
+        "버들 어시장 생선얼음좌판 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-fence-garden-post-v2",
+      "name": "버들 덩굴꽃 마을목책돌담 (변형 B)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "버들 덩굴꽃 마을목책돌담 (변형 B) (버들항 마을·항구 생활기물) — Sibling individual variant B of `bd-life-fence-garden-post` (버들 덩굴꽃 마을목책돌담): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-fence-garden-post`. Base ref: 3/4 flowering ivy-draped village timber rail & carved limestone boundary post.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "fence",
+        "버들 덩굴꽃 마을목책돌담 (변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bd-life-fence-garden-post-v3",
+      "name": "버들 덩굴꽃 마을목책돌담 (변형 C)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "버들 덩굴꽃 마을목책돌담 (변형 C) (버들항 마을·항구 생활기물) — Sibling individual variant C of `bd-life-fence-garden-post` (버들 덩굴꽃 마을목책돌담): DISTINCT town/harbor craft arrangement while preserving exact 3/4 scale, Beodeul material ramps, and occupied 16x16 cell mask of `bd-life-fence-garden-post`. Base ref: 3/4 flowering ivy-draped village timber rail & carved limestone boundary post.",
+      "rule": "키트 단위로 마을·항구 위층에 배치(상단 통과, 하단 몸통 막힘).",
+      "tags": [
+        "beodeul_city",
+        "버들항",
+        "town-life",
+        "마을생활기물",
+        "fence",
+        "버들 덩굴꽃 마을목책돌담 (변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

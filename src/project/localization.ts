@@ -182,6 +182,11 @@ function walkCommandsExtract(
         if (command.then?.length) walkCommandsExtract(command.then, `${path}.then`, defaultCategory, out);
         if (command.else?.length) walkCommandsExtract(command.else, `${path}.else`, defaultCategory, out);
         break;
+      case "chance":
+        for (const [index, branch] of (command.branches ?? []).entries()) {
+          if (branch.then?.length) walkCommandsExtract(branch.then, `${path}.branches${index}`, defaultCategory, out);
+        }
+        break;
       case "loop":
         if (command.body?.length) walkCommandsExtract(command.body, `${path}.loop`, defaultCategory, out);
         break;
@@ -604,6 +609,11 @@ function applyCommandsTranslation(
       case "fork":
         if (command.then?.length) applyCommandsTranslation(command.then, `${path}.then`, table);
         if (command.else?.length) applyCommandsTranslation(command.else, `${path}.else`, table);
+        break;
+      case "chance":
+        for (const [index, branch] of (command.branches ?? []).entries()) {
+          if (branch.then?.length) applyCommandsTranslation(branch.then, `${path}.branches${index}`, table);
+        }
         break;
       case "loop":
         if (command.body?.length) applyCommandsTranslation(command.body, `${path}.loop`, table);

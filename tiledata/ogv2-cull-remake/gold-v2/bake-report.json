@@ -1,0 +1,202 @@
+{
+  "dry": false,
+  "waiver_batch_id": "owner-ogv2-cull-remake-2026-12-10",
+  "total_kits_baked": 1060,
+  "total_cells_appended": 4165,
+  "total_upstream_superseded_skipped": 39,
+  "roomspec_synced": {
+    "handInteriorSpec.json": 3,
+    "jpInteriorSpec.json": 223,
+    "modernCityRoomSpec.json": 235,
+    "modernCampusRoomSpec.json": 54,
+    "gothicManorRoomSpec.json": 0,
+    "sengokuEdoRoomSpec.json": 7,
+    "steampunkRoomSpec.json": 0
+  },
+  "retired_replacedBy_linked_baked": 1060,
+  "retired_replacedBy_linked_upstream": 35,
+  "reports": [
+    {
+      "tileset": "atlas_biome_interior",
+      "kits_baked": 3,
+      "legacy_kits_pointer_synced": 3,
+      "cells_appended": 10,
+      "count_before": 9304,
+      "count_after": 9314,
+      "sheet_size": [
+        768,
+        3120
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "desert_east",
+      "kits_baked": 20,
+      "legacy_kits_pointer_synced": 20,
+      "cells_appended": 67,
+      "count_before": 2925,
+      "count_after": 2992,
+      "sheet_size": [
+        768,
+        1008
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "gothic_manor",
+      "kits_baked": 51,
+      "legacy_kits_pointer_synced": 51,
+      "cells_appended": 164,
+      "count_before": 3192,
+      "count_after": 3356,
+      "sheet_size": [
+        768,
+        1120
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "jp_city",
+      "kits_baked": 261,
+      "legacy_kits_pointer_synced": 260,
+      "cells_appended": 877,
+      "count_before": 52643,
+      "count_after": 53520,
+      "sheet_size": [
+        1536,
+        8928
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "modern_campus",
+      "kits_baked": 63,
+      "legacy_kits_pointer_synced": 63,
+      "cells_appended": 195,
+      "count_before": 3573,
+      "count_after": 3768,
+      "sheet_size": [
+        768,
+        1264
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "modern_city",
+      "kits_baked": 253,
+      "legacy_kits_pointer_synced": 253,
+      "cells_appended": 1466,
+      "count_before": 45393,
+      "count_after": 46859,
+      "sheet_size": [
+        768,
+        15632
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "pirate_isles",
+      "kits_baked": 107,
+      "legacy_kits_pointer_synced": 107,
+      "cells_appended": 259,
+      "count_before": 3327,
+      "count_after": 3586,
+      "sheet_size": [
+        768,
+        1200
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "prehistoric",
+      "kits_baked": 60,
+      "legacy_kits_pointer_synced": 60,
+      "cells_appended": 254,
+      "count_before": 2760,
+      "count_after": 3014,
+      "sheet_size": [
+        768,
+        1008
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "sengoku_edo",
+      "kits_baked": 24,
+      "legacy_kits_pointer_synced": 24,
+      "cells_appended": 154,
+      "count_before": 3462,
+      "count_after": 3616,
+      "sheet_size": [
+        768,
+        1216
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "sf_station",
+      "kits_baked": 61,
+      "legacy_kits_pointer_synced": 61,
+      "cells_appended": 225,
+      "count_before": 4097,
+      "count_after": 4322,
+      "sheet_size": [
+        768,
+        1456
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "sky_island",
+      "kits_baked": 65,
+      "legacy_kits_pointer_synced": 65,
+      "cells_appended": 160,
+      "count_before": 3447,
+      "count_after": 3607,
+      "sheet_size": [
+        768,
+        1216
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "snow_north",
+      "kits_baked": 63,
+      "legacy_kits_pointer_synced": 63,
+      "cells_appended": 202,
+      "count_before": 3077,
+      "count_after": 3279,
+      "sheet_size": [
+        768,
+        1104
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "steampunk_city",
+      "kits_baked": 11,
+      "legacy_kits_pointer_synced": 11,
+      "cells_appended": 61,
+      "count_before": 11842,
+      "count_after": 11903,
+      "sheet_size": [
+        768,
+        3968
+      ],
+      "prior_tiles_changed": 0
+    },
+    {
+      "tileset": "wasteland_ruins",
+      "kits_baked": 18,
+      "legacy_kits_pointer_synced": 18,
+      "cells_appended": 71,
+      "count_before": 5253,
+      "count_after": 5324,
+      "sheet_size": [
+        768,
+        1776
+      ],
+      "prior_tiles_changed": 0
+    }
+  ]
+}

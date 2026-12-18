@@ -1,0 +1,3315 @@
+{
+  "packId": "world-obj-wizarding-world-w02",
+  "title": "마법 학교 W02 — 마법사가·호그스미드 상점·마법거리 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 마법 학교 RPG objects (마법사가·호그스미드 상점·마법거리, 100 sprites)",
+  "description": "마법 학교 W02 (마법사가·호그스미드 상점·마법거리), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wizarding_world",
+    "마법 학교",
+    "w02",
+    "3/4",
+    "object-gen-v2",
+    "마법사가",
+    "호그스미드",
+    "상점",
+    "마법거리"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wz-w02-wnd-box-wall",
+      "name": "지팡이 상점 천장형 좁은 상자 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지팡이 상점 천장형 좁은 상자 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Narrow tall dark-wood shop shelving crammed with dozens of long colorful wand boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지팡이 상점 천장형 좁은 상자 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-craft-bn",
+      "name": "지팡이 장인 목공 선반 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지팡이 장인 목공 선반 작업대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Woodworker bench with hand-carving lathe, wood shavings, chisels, and unfinished holly wands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지팡이 장인 목공 선반 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-cushion",
+      "name": "지팡이 시연 벨벳 쿠션 진열 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지팡이 시연 벨벳 쿠션 진열 매대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Glass-topped mahogany counter displaying three ornate carved wands on crimson velvet cushions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지팡이 시연 벨벳 쿠션 진열 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-core-rack",
+      "name": "불사조깃털·용심줄 코어 병 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "불사조깃털·용심줄 코어 병 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Small illuminated apothecary shelf holding glowing bottles of phoenix feather and unicorn hair.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "불사조깃털·용심줄 코어 병 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-wood-bin",
+      "name": "호랑가시·참나무 지팡이 원목 통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호랑가시·참나무 지팡이 원목 통 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Wooden barrel stand packed upright with seasoned ash, willow, and elder wood billets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "호랑가시·참나무 지팡이 원목 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-measure",
+      "name": "마법 자동 줄자·치수 기록대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 자동 줄자·치수 기록대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Quaint wooden shop desk with coiled brass tape measure, caliper, and customer ledger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 자동 줄자·치수 기록대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-sign-hang",
+      "name": "지팡이 장인 금박 목재 돌출 간판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지팡이 장인 금박 목재 돌출 간판 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Wrought-iron hanging shop bracket holding a carved gold-wand wooden signboard.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지팡이 장인 금박 목재 돌출 간판"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w02-wnd-display-w",
+      "name": "지팡이 상점 쇼윈도 벨벳 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지팡이 상점 쇼윈도 벨벳 진열대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Stepped dark-velvet storefront display stand spotlighting an antique boxed wand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지팡이 상점 쇼윈도 벨벳 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-spark-urn",
+      "name": "지팡이 시험용 마법 불꽃 화분",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지팡이 시험용 마법 불꽃 화분 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Brass-rimmed testing urn emitting safe golden and emerald test sparks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지팡이 시험용 마법 불꽃 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-wnd-shaving-dc",
+      "name": "공방 바닥 대팻밥·나무조각(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "공방 바닥 대팻밥·나무조각(바닥) (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Walkable workshop floor decal of curled pale wood shavings and sawdust.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "공방 바닥 대팻밥·나무조각(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w02-sw-candy-jar",
+      "name": "마법 과자점 형형색색 유리 사탕 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 과자점 형형색색 유리 사탕 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Mint-painted wooden sweetshop shelves packed with big glass jars of colorful magical beans and drops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 과자점 형형색색 유리 사탕 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-cake-case",
+      "name": "과자점 유리 돔 케이크·파이 진열장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "과자점 유리 돔 케이크·파이 진열장 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Pastel mint and brass glass pastry showcase filled with cauldron cakes and frosted cupcakes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "과자점 유리 돔 케이크·파이 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-choco-frog",
+      "name": "초콜릿 개구리 오각 상자 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "초콜릿 개구리 오각 상자 진열대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Stepped wooden retail stand stacked with royal-blue and gold pentagonal chocolate frog boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "초콜릿 개구리 오각 상자 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-lollipop",
+      "name": "대형 회오리 막대사탕 나무 통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 회오리 막대사탕 나무 통 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Striped wooden display tub bristling with giant red-and-white swirled lollipops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "대형 회오리 막대사탕 나무 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-fudge-cnt",
+      "name": "수제 퍼지·카라멜 계산 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수제 퍼지·카라멜 계산 카운터 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Cream-and-mint sweetshop checkout counter with brass register, candy scale, and paper bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "수제 퍼지·카라멜 계산 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-taffy-pull",
+      "name": "마법 태피 반죽 황동 제과 기계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 태피 반죽 황동 제과 기계 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Whimsical brass and copper candy-pulling machine stretching pink sugar ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 태피 반죽 황동 제과 기계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-soda-fnt",
+      "name": "버터맥주·호박주스 탄산 디스펜서",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버터맥주·호박주스 탄산 디스펜서 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Polished brass soda fountain bar tap with frosted glass mugs and orange pumpkin bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "버터맥주·호박주스 탄산 디스펜서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-cafe-tbl",
+      "name": "과자점 야외 분홍 파라솔 원탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "과자점 야외 분홍 파라솔 원탁 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Cute wrought-iron bistro table with pastel pink striped tablecloth and pastry plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "과자점 야외 분홍 파라솔 원탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-cart-sweet",
+      "name": "마법 사탕·간식 이동식 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 사탕·간식 이동식 손수레 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Striped-awning wooden sweets cart loaded with licorice wands, candy jars, and caramel apples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 사탕·간식 이동식 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-sw-sugar-dc",
+      "name": "과자점 바닥 알록달록 젤리콩(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "과자점 바닥 알록달록 젤리콩(바닥) (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Walkable decal of scattered colorful every-flavor jelly beans and pastel wrappers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "과자점 바닥 알록달록 젤리콩(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w02-cl-robe-rack",
+      "name": "마법사 교복 로브 원목 행거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법사 교복 로브 원목 행거 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Sturdy oak garment rail hung with black school robes trimmed in house colors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법사 교복 로브 원목 행거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-mannequin",
+      "name": "호화 자수 마법사 망토 마네킹",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호화 자수 마법사 망토 마네킹 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tailor wooden mannequin dressed in midnight-blue velvet star-embroidered cloak.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "호화 자수 마법사 망토 마네킹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-hat-tree",
+      "name": "뾰족 마법 모자 원목 진열 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "뾰족 마법 모자 원목 진열 스탠드 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Multi-arm brass and wood hat tree displaying pointed wizard hats with buckles and feathers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "뾰족 마법 모자 원목 진열 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-fabric-sh",
+      "name": "벨벳·비단 원단 두루마리 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "벨벳·비단 원단 두루마리 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tall tailor shelving stacked with rolled bolts of crimson, emerald, indigo, and gold cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "벨벳·비단 원단 두루마리 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-sewing-tb",
+      "name": "마법 자동 바늘 재봉 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 자동 바늘 재봉 작업대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tailor cutting table with vintage iron sewing machine, pincushion, shears, and draped fabric.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 자동 바늘 재봉 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-fit-stool",
+      "name": "재단실 3면 거울 가봉 발판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "재단실 3면 거울 가봉 발판대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Round carpeted fitting podium backed by a hinged tri-fold gilded wooden dressing mirror.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "재단실 3면 거울 가봉 발판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-scarf-bin",
+      "name": "기숙사 줄무늬 목도리 바구니 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기숙사 줄무늬 목도리 바구니 진열대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Woven wicker retail stand overflowing with knitted red-gold and green-silver house scarves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "기숙사 줄무늬 목도리 바구니 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-boot-rack",
+      "name": "용가죽 장화·장갑 진열 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "용가죽 장화·장갑 진열 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Oak shoe-shop rack lined with buckled dragon-hide boots and protective herbology gloves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "용가죽 장화·장갑 진열 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-iron-board",
+      "name": "마법 다리미·스팀 의상 정리대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 다리미·스팀 의상 정리대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Padded tailor pressing board with brass coal iron and neatly folded wizard capes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 다리미·스팀 의상 정리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-cl-button-box",
+      "name": "단추·금실·리본 소품 서랍장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "단추·금실·리본 소품 서랍장 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Compact wooden haberdashery cabinet with glass-front drawers of brass buttons and spools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "단추·금실·리본 소품 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-book-cart",
+      "name": "마법 서점 야외 할인 고서적 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 서점 야외 할인 고서적 수레 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Wheeled wooden sidewalk bookstall overflowing with colorful secondhand spellbooks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 서점 야외 할인 고서적 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-cage-book",
+      "name": "물어뜯는 괴물 마도서 철제 우리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물어뜯는 괴물 마도서 철제 우리 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Iron-barred display cage containing furry snapping monster spellbooks belted shut.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "물어뜯는 괴물 마도서 철제 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-quill-std",
+      "name": "독수리·공작 깃펜·잉크병 진열대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "독수리·공작 깃펜·잉크병 진열대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Stepped oak stationery counter filled with colorful feather quills and faceted inkpots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "독수리·공작 깃펜·잉크병 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-parch-bin",
+      "name": "양피지 두루마리 원목 보관통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "양피지 두루마리 원목 보관통 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Divided wooden bin standing upright with rolled cream parchment sheets and wax sticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "양피지 두루마리 원목 보관통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-checkout",
+      "name": "마법 서점 계산대·포장 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 서점 계산대·포장 카운터 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Cluttered oak bookshop counter with brass bell, twine spool, brown wrapping paper, and book stack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 서점 계산대·포장 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-owl-desk",
+      "name": "부엉이 우편국 소포 접수 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부엉이 우편국 소포 접수 카운터 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Postal service wooden counter with brass parcel scale, wax stamps, and tied brown packages.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "부엉이 우편국 소포 접수 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-mail-sort",
+      "name": "부엉이 우편물 지역별 분류함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부엉이 우편물 지역별 분류함 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tall wooden pigeonhole mail sorting cabinet stuffed with wax-sealed envelopes and parcels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "부엉이 우편물 지역별 분류함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-parcel-pl",
+      "name": "발송 대기 마법 소포·노끈 상자 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발송 대기 마법 소포·노끈 상자 더미 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Stacked brown-paper parcels tied with twine, address tags, and red wax seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "발송 대기 마법 소포·노끈 상자 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-owl-post",
+      "name": "거리 붉은 주철 부엉이 우체통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 붉은 주철 부엉이 우체통 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Ornate crimson cast-iron postal pillar box topped with a small wooden owl perch roof.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "거리 붉은 주철 부엉이 우체통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bk-press-mch",
+      "name": "마법 신문 수동 활판 인쇄기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 신문 수동 활판 인쇄기 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Vintage cast-iron printing press stacked with freshly printed magical broadsheet newspapers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 신문 수동 활판 인쇄기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-firework",
+      "name": "마법 폭죽·로켓 불꽃 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 폭죽·로켓 불꽃 진열대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Bright purple-and-orange shop shelving bursting with red and gold wizard firework rockets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 폭죽·로켓 불꽃 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-jack-box",
+      "name": "깜짝 광대 마술 상자 진열 매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깜짝 광대 마술 상자 진열 매대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Colorful checkered counter displaying spring-loaded wizard gag boxes and novelty wands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "깜짝 광대 마술 상자 진열 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-balloon",
+      "name": "부유 마법 풍선·비눗방울 수레",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유 마법 풍선·비눗방울 수레 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Festive wooden street stand with tethered glowing pastel balloons floating overhead.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "부유 마법 풍선·비눗방울 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-puppet-th",
+      "name": "미니 자동 인형극 장난감 무대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "미니 자동 인형극 장난감 무대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Velvet-curtained miniature wooden puppet theater with painted dragon and knight marionettes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "미니 자동 인형극 장난감 무대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-mask-rack",
+      "name": "장난감 변장 가면·마술모자 걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장난감 변장 가면·마술모자 걸이 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Spinning shop stand hung with whimsical masks, fake spectacles, and trick top hats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "장난감 변장 가면·마술모자 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-dung-bin",
+      "name": "장난감 폭탄·방귀쿠션 할인 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장난감 폭탄·방귀쿠션 할인 바구니 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Bright painted crate overflowing with round trick smoke pellets and striped gag packets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "장난감 폭탄·방귀쿠션 할인 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-music-box",
+      "name": "태엽 오르골·마술 카드 진열장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태엽 오르골·마술 카드 진열장 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Glass-front novelty display case holding gilded music boxes, dice, and floating cards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "태엽 오르골·마술 카드 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-jester-st",
+      "name": "장난감 가게 입구 광대 마법사 조각",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "장난감 가게 입구 광대 마법사 조각 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Whimsical painted wooden jester statue juggling glowing spheres outside a joke shop.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "장난감 가게 입구 광대 마법사 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-jk-bunting",
+      "name": "상점가 알록달록 삼각 깃발 줄",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "상점가 알록달록 삼각 깃발 줄 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Festive overhead string of purple, orange, and gold triangular cloth pennants.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "상점가 알록달록 삼각 깃발 줄"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w02-jk-confetti",
+      "name": "장난감 가게 바닥 색종이·불꽃가루(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "장난감 가게 바닥 색종이·불꽃가루(바닥) (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Walkable decal of bright scattered party confetti and magical sparkle dust.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "장난감 가게 바닥 색종이·불꽃가루(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w02-pub-bar-cnt",
+      "name": "마법 주점 원목 바 카운터·맥주탭",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 주점 원목 바 카운터·맥주탭 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Warm dark-oak tavern bar counter fitted with brass butterbeer taps and frosted mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 주점 원목 바 카운터·맥주탭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pub-back-bar",
+      "name": "주점 술병·오크통 대형 벽 선반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "주점 술병·오크통 대형 벽 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tall carved tavern back-bar shelving lined with glowing bottles, pewter tankards, and mirror.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "주점 술병·오크통 대형 벽 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pub-keg-rack",
+      "name": "버터맥주 숙성 오크통 2단 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버터맥주 숙성 오크통 2단 거치대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Heavy timber cradle holding stacked iron-hooped oak butterbeer barrels with brass spigots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "버터맥주 숙성 오크통 2단 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pub-booth",
+      "name": "주점 아늑한 원목 부스 식탁 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주점 아늑한 원목 부스 식탁 세트 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — High-backed oak tavern booth table set with foamy mugs, candle, and hearty stew bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "주점 아늑한 원목 부스 식탁 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pub-round-tb",
+      "name": "주점 둥근 술통 테이블·스툴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주점 둥근 술통 테이블·스툴 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Barrel-base round pub table surrounded by two wooden stools with spilled foam and cards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "주점 둥근 술통 테이블·스툴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pub-hearth",
+      "name": "주점 돌벽난로·매달린 스튜 가마솥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "주점 돌벽난로·매달린 스튜 가마솥 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Rustic cobblestone tavern hearth with blazing fire and iron pot simmering on a crane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "주점 돌벽난로·매달린 스튜 가마솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pub-dartboard",
+      "name": "주점 벽면 과녁판·메뉴 칠판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주점 벽면 과녁판·메뉴 칠판 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tavern wall dartboard paired with a chalk daily-specials menu board.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "주점 벽면 과녁판·메뉴 칠판"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w02-pub-inn-desk",
+      "name": "마법 여관 숙박부·열쇠 접수대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 여관 숙박부·열쇠 접수대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Cozy innkeeper check-in desk with guestbook, brass key rack, and warm oil lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 여관 숙박부·열쇠 접수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pub-signpost",
+      "name": "주점 연철 돌출 빗자루 간판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주점 연철 돌출 빗자루 간판 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Wrought-iron exterior tavern bracket hanging a painted wooden three-brooms signboard.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "주점 연철 돌출 빗자루 간판"
+      ],
+      "block": []
+    },
+    {
+      "id": "wz-w02-pub-crate-bt",
+      "name": "주점 뒤뜰 빈 병·나무 맥주 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주점 뒤뜰 빈 병·나무 맥주 궤짝 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Weathered wooden delivery crates packed with empty green glass butterbeer bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "주점 뒤뜰 빈 병·나무 맥주 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-counter",
+      "name": "마법 은행 대리석·황동 창구 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 은행 대리석·황동 창구 카운터 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Polished white marble bank teller desk topped with ornate brass security bars and green lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 은행 대리석·황동 창구 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-scale",
+      "name": "황금 갈레온 검수 정밀 저울대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 갈레온 검수 정밀 저울대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Carved desk topped with an intricate brass coin balance scale, loupe, and gold stacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "황금 갈레온 검수 정밀 저울대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-vault-dr",
+      "name": "지하 금고 거대 원형 강철 금고문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하 금고 거대 원형 강철 금고문 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Heavy riveted steel and brass circular subterranean bank vault door with spoke wheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지하 금고 거대 원형 강철 금고문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-minecart",
+      "name": "지하 금고 레일 광산 수레 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 금고 레일 광산 수레 카트 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Iron-plated underground vault rail cart with cushioned bench and front brass headlamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지하 금고 레일 광산 수레 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-gold-pile",
+      "name": "금고 내부 황금 동전·보석 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금고 내부 황금 동전·보석 더미 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Glittering mound of stacked gold galleons, jeweled chalices, and silver bullion bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "금고 내부 황금 동전·보석 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-treasure",
+      "name": "황동 자물쇠 보물 궤짝 (열림)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 자물쇠 보물 궤짝 (열림) (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Iron-banded oak vault chest propped open revealing sparkling coins and ruby gems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "황동 자물쇠 보물 궤짝 (열림)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-pillar",
+      "name": "마법 은행 백대리석 코린트 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 은행 백대리석 코린트 기둥 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tall gleaming white marble bank hall column with gilded capital and dark base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 은행 백대리석 코린트 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-rope-post",
+      "name": "은행 대기열 황동 기둥·벨벳 로프",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "은행 대기열 황동 기둥·벨벳 로프 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Pair of polished brass stanchion posts linked by a draped crimson velvet queue rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "은행 대기열 황동 기둥·벨벳 로프"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-ledger",
+      "name": "은행 대형 회계 장부·금고 열쇠함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은행 대형 회계 장부·금고 열쇠함 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — High clerk podium supporting a thick leather vault ledger and numbered brass keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "은행 대형 회계 장부·금고 열쇠함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-bnk-rail-dc",
+      "name": "지하 금고 철제 레일 선로(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "지하 금고 철제 레일 선로(바닥) (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Walkable horizontal subterranean iron rail tracks laid on stone sleepers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "지하 금고 철제 레일 선로(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w02-qd-broom-dsp",
+      "name": "최신 경주용 비행 빗자루 유리 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "최신 경주용 비행 빗자루 유리 진열대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Spotlighted velvet podium showcasing a sleek varnished racing broomstick with brass footrests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "최신 경주용 비행 빗자루 유리 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-broom-rk",
+      "name": "빗자루 상점 벽면 다단 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빗자루 상점 벽면 다단 거치대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Timber wall rack holding five assorted broomsticks with polished ash and oak handles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "빗자루 상점 벽면 다단 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-ball-chest",
+      "name": "퀴디치 시합 공 3종 가죽 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "퀴디치 시합 공 3종 가죽 궤짝 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Strapped brown leather trunk open to show red quaffle, iron bludgers, and winged gold snitch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "퀴디치 시합 공 3종 가죽 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-gear-rack",
+      "name": "퀴디치 보호대·방망이 장비 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "퀴디치 보호대·방망이 장비 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Sports shop wooden rack stacked with leather beater bats, shin guards, and flight goggles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "퀴디치 보호대·방망이 장비 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-polish-tb",
+      "name": "빗자루 손질 왁스·가위 관리대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빗자루 손질 왁스·가위 관리대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Workbench with broom tail clippers, tin of handle polish, brass compass, and handbook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "빗자루 손질 왁스·가위 관리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-jersey-mn",
+      "name": "퀴디치 선수 유니폼 마네킹",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "퀴디치 선수 유니폼 마네킹 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Shop mannequin wearing crimson-and-gold quilted Quidditch robe with padded leather gloves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "퀴디치 선수 유니폼 마네킹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-trophy-pd",
+      "name": "황금 퀴디치 우승컵 대리석 좌대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 퀴디치 우승컵 대리석 좌대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Polished stone display pedestal holding a gleaming twin-handled silver championship cup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "황금 퀴디치 우승컵 대리석 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-hoop-mini",
+      "name": "상점 장식용 미니 황금 퀴디치 골대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "상점 장식용 미니 황금 퀴디치 골대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Decorative miniature triple brass goal-hoop model standing on a carved oak base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "상점 장식용 미니 황금 퀴디치 골대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-flag-rack",
+      "name": "팀 응원 깃발·스카프 판매 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "팀 응원 깃발·스카프 판매 거치대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Retail wooden stand bristling with colorful house team pennants and megaphones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "팀 응원 깃발·스카프 판매 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-qd-snitch-cs",
+      "name": "황금 스니치 유리 구체 진열 받침",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 스니치 유리 구체 진열 받침 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Bell-jar glass case on velvet plinth displaying a fluttering golden winged snitch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "황금 스니치 유리 구체 진열 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-owl-perch",
+      "name": "신비동물 상점 다단 올빼미 횃대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "신비동물 상점 다단 올빼미 횃대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Multi-branch indoor timber aviary perch with three colorful owls and water dishes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "신비동물 상점 다단 올빼미 횃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-cat-tower",
+      "name": "마법 고양이 원목 캣타워·바구니",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 고양이 원목 캣타워·바구니 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Cozy wooden tiered cat perch with woven wicker bed and dangling yarn ball.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 고양이 원목 캣타워·바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-toad-tank",
+      "name": "마법 두꺼비·도롱뇽 유리 수조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 두꺼비·도롱뇽 유리 수조대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Timber stand supporting mossy glass terrariums with lily pads and glowing salamanders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 두꺼비·도롱뇽 유리 수조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-feed-sacks",
+      "name": "부엉이 먹이·약초 마대자루 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부엉이 먹이·약초 마대자루 더미 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tied burlap sacks labeled with owl feed, dried beetles, and botanical seeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "부엉이 먹이·약초 마대자루 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-cage-wall",
+      "name": "황동 새장·이동장 상점 진열 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 새장·이동장 상점 진열 선반 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Wooden pet-shop rack stocked with domed brass cages, wicker carriers, and leather harnesses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "황동 새장·이동장 상점 진열 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-apoth-bin",
+      "name": "약재상 서랍형 목재 생약 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약재상 서랍형 목재 생약 진열대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Slanted wooden apothecary bin filled with dried star anise, roots, crystals, and beetle eyes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "약재상 서랍형 목재 생약 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-scale-cnt",
+      "name": "약재상 황동 저울·약봉투 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약재상 황동 저울·약봉투 카운터 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Dark oak apothecary shop counter with hanging balance scale, glass jars, and mortar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "약재상 황동 저울·약봉투 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-dragon-egg",
+      "name": "보온 숯불 신비동물 알 부화 둥지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보온 숯불 신비동물 알 부화 둥지 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Stone hearth bowl lined with warm glowing embers cradling a speckled scaly egg.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "보온 숯불 신비동물 알 부화 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-herb-cart",
+      "name": "거리 약초상 목재 이동 진열 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거리 약초상 목재 이동 진열 수레 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Rustic wooden flower-and-herb cart overflowing with glowing bluebell and silver-leaf bunches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "거리 약초상 목재 이동 진열 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-pt-feather-dc",
+      "name": "동물상점 바닥 깃털·짚 부스러기(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "동물상점 바닥 깃털·짚 부스러기(바닥) (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Walkable shop floor decal of scattered white owl feathers and straw bits.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "동물상점 바닥 깃털·짚 부스러기(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w02-st-gas-lamp",
+      "name": "마법사가 연철 고딕 가스 가로등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "마법사가 연철 고딕 가스 가로등 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Ornate black wrought-iron victorian street lamp glowing with warm amber lantern glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법사가 연철 고딕 가스 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-carriage",
+      "name": "마법학교 검은 지붕 사륜 마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마법학교 검은 지붕 사륜 마차 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Classic enclosed black-and-brass wooden four-wheeled stagecoach with glowing side lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법학교 검은 지붕 사륜 마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-chestnut",
+      "name": "호그스미드 군밤·구운호박 노점 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호그스미드 군밤·구운호박 노점 수레 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Snow-dusted timber street vendor cart with smoking iron roaster and warm paper cones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "호그스미드 군밤·구운호박 노점 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-kiosk",
+      "name": "마법 신문·전단지 팔각 거리 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 신문·전단지 팔각 거리 가판대 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Green-painted Victorian octagonal street newsstand displaying magical broadsheets and posters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법 신문·전단지 팔각 거리 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-signpost",
+      "name": "호그스미드 4방향 목재 마을 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호그스미드 4방향 목재 마을 이정표 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Weathered timber signpost with crooked painted arrows pointing to pub, station, and castle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "호그스미드 4방향 목재 마을 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-snow-bench",
+      "name": "눈 쌓인 연철 마법거리 공원 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 연철 마법거리 공원 벤치 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Curved wrought-iron and oak street bench dusted with crisp white winter snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "눈 쌓인 연철 마법거리 공원 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-bollard",
+      "name": "조약돌 거리 주철 볼라드·쇠사슬",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "조약돌 거리 주철 볼라드·쇠사슬 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Row of ornate black cast-iron street bollards linked by draped iron curb chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "조약돌 거리 주철 볼라드·쇠사슬"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-snowman",
+      "name": "뾰족모자·목도리 쓴 마법 눈사람",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "뾰족모자·목도리 쓴 마법 눈사람 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Cheerful plump snowman wearing a crooked wizard hat, striped house scarf, and twig broom.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "뾰족모자·목도리 쓴 마법 눈사람"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-clock-post",
+      "name": "광장 주철 사면 거리 시계 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "광장 주철 사면 거리 시계 기둥 (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Tall cast-iron Victorian street pillar topped with an illuminated gold-rimmed clock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "광장 주철 사면 거리 시계 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w02-st-cobble-dc",
+      "name": "마법거리 눈 녹은 조약돌 물웅덩이(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법거리 눈 녹은 조약돌 물웅덩이(바닥) (마법 학교 · 마법사가·호그스미드 상점·마법거리) — Walkable cobblestone street decal with slushy puddle and fallen snow flecks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w02_diagon_hogsmeade_shops",
+        "마법사가",
+        "호그스미드",
+        "상점",
+        "마법거리",
+        "마법거리 눈 녹은 조약돌 물웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

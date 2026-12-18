@@ -41,7 +41,7 @@
 
 .database-modal-body .oprn-record-actors .actor-build-preview-eyebrow {
   color: var(--db-modern-accent, #8b6426);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.13em;
 }
@@ -90,7 +90,7 @@
 
 .database-modal-body .oprn-record-actors .actor-build-growth-source span {
   color: var(--db-modern-muted, #756a5b);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -187,7 +187,7 @@
   border-radius: 8px;
   color: #8b4b2d;
   cursor: not-allowed;
-  font-size: 10px;
+  font-size: 11px;
   overflow-wrap: anywhere;
   padding: 6px 8px;
 }

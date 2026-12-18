@@ -1,0 +1,187 @@
+[
+  {
+    "id": "oz-f18-in-subway-route-wallmap",
+    "name": "지하철 노선도·비상대피 안내판",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "subway",
+      "wallmap"
+    ],
+    "description": "백라이트가 켜진 지하철 환승 노선도와 적색 격리 표시 벽걸이 안내판"
+  },
+  {
+    "id": "oz-f18-in-ticket-booth-shutter",
+    "name": "셔터 내린 역무실 매표 창구",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "subway",
+      "booth"
+    ],
+    "description": "철제 방범 셔터가 반쯤 내려진 지하철 역무실 매표 창구"
+  },
+  {
+    "id": "oz-f18-in-camp-stove-pot-set",
+    "name": "휴대용 부탄버너·양은냄비",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shelter",
+      "stove"
+    ],
+    "description": "플라스틱 상자 위에서 김이 모락모락 피어오르는 부탄가스 버너와 양은냄비"
+  },
+  {
+    "id": "oz-f18-in-boarded-window-wall",
+    "name": "판자 못박힌 빌라 거실 창문",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "villa",
+      "window"
+    ],
+    "description": "나무 판자를 덧대 못 박고 부적을 붙인 생존자 은신처 빌라 창문"
+  },
+  {
+    "id": "oz-f18-in-kimchi-fridge-pair",
+    "name": "빌라 주방 냉장고·김치냉장고",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "villa",
+      "fridge"
+    ],
+    "description": "식량 배급 메모가 붙은 양문형 냉장고와 자주색 김치냉장고 세트"
+  },
+  {
+    "id": "oz-f18-in-survivor-sleeping-mats",
+    "name": "생존자 침낭·은박 매트 자리",
+    "type": "ground_deco",
+    "w": 3,
+    "h": 2,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shelter",
+      "sleeping-bag"
+    ],
+    "description": "은박 단열 매트 위에 나란히 편 침낭 2채와 손전등"
+  },
+  {
+    "id": "oz-f18-in-craft-weapon-workbench",
+    "name": "생존자 개조 무기 제작대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "workbench",
+      "weapon"
+    ],
+    "description": "테이프 감은 야구방망이·쇠지레·랜턴이 놓인 생존자 무기 개조 작업대"
+  },
+  {
+    "id": "oz-f18-in-subway-bench-trio",
+    "name": "지하철 승강장 스테인리스 의자",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 1,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "subway",
+      "bench"
+    ],
+    "description": "주황색 배낭이 놓인 3인용 지하철 스테인리스 대기 의자"
+  },
+  {
+    "id": "oz-f18-in-emergency-mask-cabinet",
+    "name": "지하철 방독면·비상구호함",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "subway",
+      "cabinet"
+    ],
+    "description": "화재·생화학 방독면과 비상 손전등이 진열된 지하철 안전 보관함"
+  },
+  {
+    "id": "oz-f18-in-portable-water-purifier",
+    "name": "중력식 간이 정수 물통대",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shelter",
+      "water"
+    ],
+    "description": "숯·모래 여과 통으로 식수를 거르는 생존자 간이 정수기"
+  },
+  {
+    "id": "oz-f18-in-villa-shoe-cabinet",
+    "name": "현관 신발장·우산꽂이",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "villa",
+      "cabinet"
+    ],
+    "description": "우산꽂이와 비상용 빠루가 세워진 한국식 다세대 빌라 현관 신발장"
+  },
+  {
+    "id": "oz-f18-in-ondol-low-table",
+    "name": "빌라 접이식 밥상·비상라디오",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "villa",
+      "table"
+    ],
+    "description": "비상 주파수 라디오·통조림·촛불이 놓인 한국식 접이식 교자상"
+  },
+  {
+    "id": "oz-f18-in-apartment-iron-door",
+    "name": "쇠사슬 잠긴 방화 철문",
+    "type": "structure",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "door",
+      "chained"
+    ],
+    "description": "무거운 쇠사슬·자물쇠·부적으로 이중 봉쇄한 아파트 방화 철문"
+  }
+]

@@ -10,11 +10,14 @@
 // 맵 여백까지 같이 흔들린다(assistant-composer.css 주석의 실측 근거).
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { renderAiChatPanel, teardownAiChatPanel } from "@/editor/panels/aiChatPanel";
+import { createComposerElements } from "@/editor/panels/aiComposer";
+import { renderPreferenceMemorySettings } from "@/editor/panels/aiPreferenceMemorySettings";
 import { renderAiSettingsForm } from "@/editor/panels/aiSettingsModal";
 import { editorState } from "@/editor/editorState";
 import { savePreferenceFacts, type PreferenceFact } from "@/ai/preferenceMemory";
 import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
+import { el } from "@/util/dom";
 import { findByTestId, installFakeDom, renderWithFakeDom, type FakeElement } from "./fakeDom";
 
 let restoreDom: (() => void) | null = null;
@@ -77,124 +80,159 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("성향 진입점은 컴포저의 ⌾ 버튼", () => {
-  it("레일에 토글이 있고, 닫힌 팝오버가 같은 레일의 자식으로 함께 있다", () => {
-    const panel = renderPanel();
-    const toggle = findByTestId(panel, "ai-preference-toggle");
-    const popover = findByTestId(panel, "ai-preference-popover");
+function renderComposerWithPreference(): { root: FakeElement; dispose: () => void } {
+  const pref = renderPreferenceMemorySettings({ projectScopeKey: () => "test-scope" });
+  let container: HTMLElement | null = null;
+  const shell = createComposerElements({
+    input: el("textarea") as HTMLTextAreaElement,
+    collapseButton: el("button") as HTMLButtonElement,
+    sendButton: el("button") as HTMLButtonElement,
+    abortButton: el("button") as HTMLButtonElement,
+    undoAppliedButton: el("button") as HTMLButtonElement,
+    contextChips: el("div"),
+    composerChips: el("div"),
+    nextSteps: el("div"),
+    queueIndicator: el("div"),
+    statusGroup: el("div"),
+    onNewChat: () => {},
+    preferenceContent: pref.element,
+    onPreferenceOpen: () => pref.refresh(),
+    isInside: (target) => (container ?? shell.commandBar).contains(target),
+  });
+  const root = el("div", {
+    children: [
+      shell.menuToggle,
+      shell.commandMenu,
+      ...(shell.preferenceToggle ? [shell.preferenceToggle] : []),
+      shell.preferencePopover,
+      shell.commandBar,
+    ],
+  });
+  container = root;
+  return { root: root as unknown as FakeElement, dispose: () => shell.dispose() };
+}
 
-    expect(toggle).not.toBeNull();
-    expect(popover).not.toBeNull();
-    expect(popover?.hidden).toBe(true);
-    expect(toggle?.getAttribute("aria-expanded")).toBe("false");
-    // 데크(2026-09-03): 상시 노출 상태 레일 안에 있어야 한다 — 걷힌 헤더나 inert 툴바에 있으면 손이 닿지 않는다.
-    // 팝오버도 토글 곁(레일)에 붙는다 — 컴포저 위로 띄우면 레일을 덮어 토글 자신이 가려졌다.
-    const rail = findByTestId(panel, "ai-deck-rail");
-    expect(rail?.contains(toggle!)).toBe(true);
-    expect(rail?.contains(popover!)).toBe(true);
-    expect(findByTestId(panel, "ai-composer-actions")?.contains(toggle!)).toBe(false);
+describe("성향 팝오버와 간소화된 ⋯ 메뉴", () => {
+  it("조수 패널 ⋯ 메뉴는 성향 버튼을 노출하지 않는다", () => {
+    const panel = renderPanel();
+    const menu = findByTestId(panel, "ai-command-menu");
+    expect(menu).not.toBeNull();
+    expect(findByTestId(menu!, "ai-preference-toggle")).toBeNull();
   });
 
-  it("스크린리더에 목적을 말한다 — ⌾ 글리프만으로는 읽히지 않는다", () => {
-    const panel = renderPanel();
-    const toggle = findByTestId(panel, "ai-preference-toggle");
-
-    expect(toggle?.getAttribute("aria-label")).toBe("AI 가 기억한 내 성향");
-    expect(toggle?.getAttribute("aria-haspopup")).toBe("dialog");
-    expect(toggle?.getAttribute("title")).toContain("성향");
+  it("컴포저 셸은 성향 토글과 닫힌 팝오버를 제공한다", () => {
+    const { root, dispose } = renderComposerWithPreference();
+    try {
+      const toggle = findByTestId(root, "ai-preference-toggle");
+      const popover = findByTestId(root, "ai-preference-popover");
+      expect(toggle).not.toBeNull();
+      expect(popover).not.toBeNull();
+      expect(popover?.hidden).toBe(true);
+      expect(toggle?.getAttribute("aria-expanded")).toBe("false");
+      expect(toggle?.getAttribute("aria-label")).toBe("AI 가 기억한 내 성향");
+      expect(toggle?.getAttribute("aria-haspopup")).toBe("dialog");
+      expect(toggle?.getAttribute("title")).toContain("성향");
+    } finally {
+      dispose();
+    }
   });
 
   it("누르면 열리고 aria-expanded 가 따라오며, 다시 누르면 닫힌다", () => {
-    const panel = renderPanel();
-    const toggle = findByTestId(panel, "ai-preference-toggle")!;
-    const popover = findByTestId(panel, "ai-preference-popover")!;
+    const { root, dispose } = renderComposerWithPreference();
+    try {
+      const toggle = findByTestId(root, "ai-preference-toggle")!;
+      const popover = findByTestId(root, "ai-preference-popover")!;
 
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(popover.hidden).toBe(false);
-    expect(toggle.getAttribute("aria-expanded")).toBe("true");
-    expect(toggle.className).toContain("is-active");
+      toggle.dispatchEvent(new Event("click", { bubbles: true }));
+      expect(popover.hidden).toBe(false);
+      expect(toggle.getAttribute("aria-expanded")).toBe("true");
+      expect(toggle.className).toContain("is-active");
 
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(popover.hidden).toBe(true);
-    expect(toggle.getAttribute("aria-expanded")).toBe("false");
-    expect(toggle.className).not.toContain("is-active");
+      toggle.dispatchEvent(new Event("click", { bubbles: true }));
+      expect(popover.hidden).toBe(true);
+      expect(toggle.getAttribute("aria-expanded")).toBe("false");
+      expect(toggle.className).not.toContain("is-active");
+    } finally {
+      dispose();
+    }
   });
 
-  it("성향 목록을 실제로 담는다 — 껍데기만 열리면 안 된다", () => {
+  it("성향 목록을 실제로 담고 열 때마다 다시 읽는다", () => {
     savePreferenceFacts([fact("p1", "마을은 집 4채 이하로 작게 유지한다")]);
-    const panel = renderPanel();
-    const toggle = findByTestId(panel, "ai-preference-toggle")!;
+    const { root, dispose } = renderComposerWithPreference();
+    try {
+      const toggle = findByTestId(root, "ai-preference-toggle")!;
+      const popover = findByTestId(root, "ai-preference-popover")!;
 
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
-    const popover = findByTestId(panel, "ai-preference-popover")!;
-    expect(findByTestId(popover, "ai-preference-settings")).not.toBeNull();
-    expect(popover.querySelectorAll("[data-testid='ai-preference-row']")).toHaveLength(1);
-  });
+      toggle.dispatchEvent(new Event("click", { bubbles: true }));
+      expect(findByTestId(popover, "ai-preference-settings")).not.toBeNull();
+      expect(popover.querySelectorAll("[data-testid='ai-preference-row']")).toHaveLength(1);
+      toggle.dispatchEvent(new Event("click", { bubbles: true }));
 
-  it("열 때마다 목록을 다시 읽는다 — 대화 중 증류가 저장한 성향이 보여야 한다", () => {
-    const panel = renderPanel();
-    const toggle = findByTestId(panel, "ai-preference-toggle")!;
-    const popover = findByTestId(panel, "ai-preference-popover")!;
-
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(popover.querySelectorAll("[data-testid='ai-preference-row']")).toHaveLength(0);
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
-
-    // 턴이 돌면서 증류가 저장한 상황.
-    savePreferenceFacts([fact("p2", "적은 항상 3마리 이하로 배치해 줘")]);
-
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(popover.querySelectorAll("[data-testid='ai-preference-row']")).toHaveLength(1);
+      savePreferenceFacts([fact("p1", "마을은 집 4채 이하로 작게 유지한다"), fact("p2", "적은 항상 3마리 이하로 배치해 줘")]);
+      toggle.dispatchEvent(new Event("click", { bubbles: true }));
+      expect(popover.querySelectorAll("[data-testid='ai-preference-row']")).toHaveLength(2);
+    } finally {
+      dispose();
+    }
   });
 });
 
 describe("팝오버 3종은 서로 배타적", () => {
   it("☰ 메뉴가 열려 있으면 ⌾ 를 누를 때 ☰ 가 닫힌다", () => {
-    const panel = renderPanel();
-    const menuToggle = findByTestId(panel, "ai-command-menu-toggle")!;
-    const menu = findByTestId(panel, "ai-command-menu")!;
-    const prefToggle = findByTestId(panel, "ai-preference-toggle")!;
-    const prefPopover = findByTestId(panel, "ai-preference-popover")!;
+    const { root, dispose } = renderComposerWithPreference();
+    try {
+      const menuToggle = findByTestId(root, "ai-command-menu-toggle")!;
+      const menu = findByTestId(root, "ai-command-menu")!;
+      const prefToggle = findByTestId(root, "ai-preference-toggle")!;
+      const prefPopover = findByTestId(root, "ai-preference-popover")!;
 
-    menuToggle.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(menu.hidden).toBe(false);
+      menuToggle.dispatchEvent(new Event("click", { bubbles: true }));
+      expect(menu.hidden).toBe(false);
 
-    prefToggle.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(prefPopover.hidden).toBe(false);
-    expect(menu.hidden).toBe(true);
-    expect(menuToggle.getAttribute("aria-expanded")).toBe("false");
+      prefToggle.dispatchEvent(new Event("click", { bubbles: true }));
+      expect(prefPopover.hidden).toBe(false);
+      expect(menu.hidden).toBe(true);
+      expect(menuToggle.getAttribute("aria-expanded")).toBe("false");
+    } finally {
+      dispose();
+    }
   });
 
   it("Escape 로 닫힌다", () => {
-    const panel = renderPanel();
-    const toggle = findByTestId(panel, "ai-preference-toggle")!;
-    const popover = findByTestId(panel, "ai-preference-popover")!;
+    const { root, dispose } = renderComposerWithPreference();
+    try {
+      const toggle = findByTestId(root, "ai-preference-toggle")!;
+      const popover = findByTestId(root, "ai-preference-popover")!;
 
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
-    expect(popover.hidden).toBe(false);
+      toggle.dispatchEvent(new Event("click", { bubbles: true }));
+      expect(popover.hidden).toBe(false);
 
-    document.dispatchEvent(keydown("Escape"));
-    expect(popover.hidden).toBe(true);
+      document.dispatchEvent(keydown("Escape"));
+      expect(popover.hidden).toBe(true);
+    } finally {
+      dispose();
+    }
   });
 
   it("바깥 클릭으로 닫히고, 안쪽 클릭으로는 닫히지 않는다", () => {
     savePreferenceFacts([fact("p1", "어둡고 음침한 분위기를 선호한다")]);
-    const panel = renderPanel();
-    const toggle = findByTestId(panel, "ai-preference-toggle")!;
-    const popover = findByTestId(panel, "ai-preference-popover")!;
+    const { root, dispose } = renderComposerWithPreference();
+    try {
+      const toggle = findByTestId(root, "ai-preference-toggle")!;
+      const popover = findByTestId(root, "ai-preference-popover")!;
 
-    toggle.dispatchEvent(new Event("click", { bubbles: true }));
+      toggle.dispatchEvent(new Event("click", { bubbles: true }));
 
-    // 안쪽(고정 버튼)을 눌러도 열려 있어야 한다 — 한 항목 고정하고 다음 항목을 보려면
-    // 팝오버가 살아 있어야 한다.
-    findByTestId(popover, "ai-preference-pin")?.dispatchEvent(new Event("pointerdown", { bubbles: true }));
-    expect(popover.hidden).toBe(false);
+      findByTestId(popover, "ai-preference-pin")?.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+      expect(popover.hidden).toBe(false);
 
-    // 부모 없는 요소는 fakeDom 에서 곧바로 document 로 버블한다(FakeNode.dispatchEvent).
-    // 컴포저 바 밖이라는 사실만 필요하므로 붙일 자리는 중요하지 않다.
-    const outside = document.createElement("div");
-    outside.dispatchEvent(new Event("pointerdown", { bubbles: true }));
-    expect(popover.hidden).toBe(true);
+      const outside = document.createElement("div");
+      outside.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+      expect(popover.hidden).toBe(true);
+    } finally {
+      dispose();
+    }
   });
 });
 

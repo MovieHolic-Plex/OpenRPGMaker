@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "prehistoric",
+  "totalPacks": 4,
+  "totalSprites": 340,
+  "totalTiles": 2444,
+  "packs": [
+    {
+      "category": "ph01_tribal_village_craft",
+      "packId": "world-obj-prehistoric-ph01",
+      "nameKo": "원시 부족 마을·가죽 공방·석기·화덕·토템",
+      "sprites": 100,
+      "tiles": 590,
+      "sheetSize": [
+        384,
+        400
+      ],
+      "distDir": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/dist-pack"
+    },
+    {
+      "category": "ph02_jurassic_flora_jungle",
+      "packId": "world-obj-prehistoric-ph02",
+      "nameKo": "쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지",
+      "sprites": 100,
+      "tiles": 805,
+      "sheetSize": [
+        384,
+        544
+      ],
+      "distDir": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/dist-pack"
+    },
+    {
+      "category": "ph03_volcanic_fossil_tar",
+      "packId": "world-obj-prehistoric-ph03",
+      "nameKo": "화산 지대·현무암 주상절리·타르 웅덩이·거대 화석·동굴",
+      "sprites": 100,
+      "tiles": 683,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "distDir": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/dist-pack"
+    },
+    {
+      "category": "ph04_megalith_ice_age_camp",
+      "packId": "world-obj-prehistoric-ph04",
+      "nameKo": "태고 거석 유적·빙하기 매머드 뼈막·천문 열석·원시 이동수단",
+      "sprites": 40,
+      "tiles": 366,
+      "sheetSize": [
+        384,
+        256
+      ],
+      "distDir": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/dist-pack"
+    }
+  ]
+}

@@ -33,6 +33,8 @@
      유리 묶음은 연출 단계에 1열을 0 으로 접지만 이 스킨은 두 창을 늘 띄운다(접으면 빈 남색 판이 남았다). */
   grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
   font-family: var(--battle-look-font, var(--runtime-pixel-font));
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
   color: #fff;
   text-shadow: var(--retro-pixel) var(--retro-pixel) 0 var(--retro-shade);
   transition: none;

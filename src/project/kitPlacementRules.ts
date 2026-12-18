@@ -80,6 +80,11 @@ export const KIT_PLACEMENT_RULES: Readonly<Record<string, KitPlacementRule>> = {
     why: "지하 호수 나룻배 계류장은 맨 아래 줄에 물 칸이 하나 이상 닿게 물가에 놓는다.",
   },
   "bd-v7-kit-drowned-ship-figurehead": WATER_ALL,
+  "bd-fable-harbor-boat": WATER_ALL,
+  "bd-fable-harbor-pier": {
+    rules: [{ cells: "bottom", on: "water" }],
+    why: "목조 잔교의 말뚝 줄(맨 아래 줄)은 물 위에 놓는다.",
+  },
 };
 
 /** 입구가 있는 건물은 물 위에 짓지 않는다(규칙 표에 따로 적힌 키트는 그 규칙만). 기둥 위 오두막처럼 물에 서는 집은 예외. */

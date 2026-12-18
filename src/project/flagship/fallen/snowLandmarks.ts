@@ -338,7 +338,7 @@ function frostRoad(project: Project, mapId: string, start: Cell, gaps: readonly 
     const cx = x + 1.5, cy = y + 1;
     return Math.abs(cx - clearing.center.x) + Math.abs(cy - clearing.center.y) * 1.5;
   });
-  if (!wagon || !p.stamp("bd-pick-walled-market-wagon", wagon.x, wagon.y)) throw new Error("[fallen-star snow] 서리 가도 짐수레 자리가 없다");
+  if (!wagon || !p.stamp("bd-veh-market-wagon-a", wagon.x, wagon.y)) throw new Error("[fallen-star snow] 서리 가도 짐수레 자리가 없다");
   // 수레 둘레 — 쓰러진 짐(곡식 자루·상자·장작·눈더미). 덮인 듯 수레 동쪽·서쪽 한 칸에 눈 둔덕.
   const around: [string, number, number][] = [
     ["bd-pick-snowfield-mound", -1, 1], ["bd-pick-snowfield-mound", 4, 2], ["bd-pick-snowfield-mound", 0, -1],

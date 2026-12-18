@@ -129,7 +129,7 @@ export function composeGothicPlace(input: GothicPlaceInput, tileset: TilesetDef)
   if (w12Style && dens === "normal") {
     const minW12 = GOTHIC_MANOR_MIN_SIZE[w12Style];
     const pal = gothicManorPaletteFromTileset(tileset);
-    const requiredKit = w12Style === "manor_estate" ? "gm-w12-manor-main-wing" : "gm-w12-crimson-chapel";
+    const requiredKit = w12Style === "manor_estate" ? "gm-bgen-vampire-rose-manor" : "gm-w12-crimson-chapel";
     if (W >= minW12.w && H >= minW12.h && pal.terrain4x4("dead-lawn", 0, 0) >= 0 && pal.kit(requiredKit)) {
       const r = composeGothicManor(pal, { width: W, height: H, style: w12Style, seed });
       const n = W * H;

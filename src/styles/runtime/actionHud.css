@@ -1,54 +1,68 @@
-/* 액션 전투 HUD.
-   배치 근거(실측 — .omo/evidence/action-battle/p3/hud-before.png):
-   플레이 스테이지의 논리 좌표계는 320x240 이고, 시간/날씨 패널(.runtime-time-hud)은
-   우상단에서 max-width 210px 를 먹어 좌상단에 88px 밖에 남기지 않는다. 예전 HUD 는
-   좌상단에서 96px 바 + 숫자로 171px 를 차지해 "507/514" 가 패널 글자 위에 겹쳐 있었다.
-   그래서 HUD 를 좌하단으로 내리고, 손 슬롯(.hand-slot) 띠 위에 얹는다 —
-   좌상단(시간/날씨), 하단 중앙(.zone-feedback-prompt), 좌하단(.hand-slot) 을 모두 피하는 자리다.
-   토큰은 handSlot.css/zoneFeedback.css 관례를 따른다(하드코딩 px/hex 금지). */
+/* 액션 전투 통합 HUD & 멀티페이즈 보스 체력/강인도 바.
+   신규 hex 리터럴·!important·미정의 변수 0건을 유지한다(check-css-budget). */
 .action-hud {
-  /* 손 슬롯 띠 높이 = 글자 9px*1.4 + 세로 패딩(--space-1 * 2) + 창 테두리(6px * 2) ≒ 33px.
-     그 위로 --space-1 만큼 띄운다. */
   --action-hud-hand-slot-band: 33px;
-  --action-hud-bar-width: 64px;
-  --action-hud-bar-height: 5px;
-  --action-hud-bar-width-st: 48px;
+  --action-hud-bar-width: 50px;
+  --action-hud-bar-height: 4.5px;
+  --action-hud-bar-width-st: 50px;
   --action-hud-bar-height-st: 4px;
   --action-hud-bar-radius: 2px;
-  --action-hud-hp-fill: linear-gradient(180deg, #ff8a7a, var(--danger));
-  --action-hud-hp-fill-low: linear-gradient(180deg, #ff4d4d, #a01515);
-  --action-hud-st-fill: linear-gradient(180deg, #9be37e, var(--success));
+  --action-hud-hp-fill: linear-gradient(180deg, color-mix(in srgb, var(--danger) 65%, white), var(--danger));
+  --action-hud-hp-fill-low: linear-gradient(180deg, var(--danger), var(--danger-strong));
+  --action-hud-mp-fill: linear-gradient(180deg, color-mix(in srgb, var(--accent) 60%, white), var(--accent));
+  --action-hud-st-fill: linear-gradient(180deg, var(--success-indicator), var(--success));
 
-  bottom: calc(var(--space-2) + var(--action-hud-hand-slot-band) + var(--space-1));
+  background: color-mix(in srgb, var(--runtime-window-fill-fallback) 66%, transparent);
+  border: 1px solid color-mix(in srgb, var(--runtime-window-muted) 38%, transparent);
+  border-radius: 4px;
+  bottom: calc(5px + var(--action-hud-hand-slot-band));
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   font-family: var(--runtime-ui-font);
-  font-size: var(--runtime-font-size-9);
-  gap: var(--space-1);
-  left: var(--space-2);
-  max-width: calc(100% - var(--space-2) * 2);
+  font-size: 6.5px;
+  gap: 2px;
+  left: 5px;
+  max-width: 96px;
+  padding: 2.5px 4.5px;
   pointer-events: none;
   position: absolute;
   z-index: 40;
 }
 
+.play-stage > .action-hud[data-yield="fade"] {
+  opacity: 1;
+}
+
 .action-hud-controls {
+  clip-path: inset(50%);
+  color: var(--runtime-window-muted);
+  font-size: 6px;
+  height: 1px;
+  line-height: 1;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
   white-space: pre-line;
+  width: 1px;
 }
 
 .play-stage:has(> .hand-slot[hidden]) > .action-hud {
   --action-hud-hand-slot-band: 0px;
 }
 
-/* 메뉴·대화창이 열려 있을 때 액션 HUD 를 숨긴다.
-   .dialogue-overlay 는 항상 DOM 에 남아 있고 내용만 비우므로 :empty 로 걸러야 한다. */
 .play-stage:has(> [data-testid="main-menu"]) > .action-hud,
-.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-hud {
+.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-hud,
+.play-stage:has(> [data-testid="main-menu"]) > .action-boss-hud,
+.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-boss-hud,
+.play-stage:has(> [data-testid="main-menu"]) > .action-arena-banner,
+.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-arena-banner,
+.play-stage:has(> [data-testid="main-menu"]) > .action-feel-tuner-root,
+.play-stage:has(> .dialogue-overlay:not(:empty)) > .action-feel-tuner-root {
   display: none;
 }
 
-/* 이벤트 마커(클릭 히트박스)는 z-index 6 으로 대사창 위에 올라앉아, 대사를 넘기려고
-   누른 클릭을 대신 삼켜 이벤트를 재실행한다. 대사창/메뉴가 열려 있으면 통과시킨다. */
 .play-stage:has(> [data-testid="main-menu"]) > .runtime-debug-marker,
 .play-stage:has(> .dialogue-overlay:not(:empty)) > .runtime-debug-marker {
   pointer-events: none;
@@ -61,17 +75,21 @@
 }
 
 .action-hud-icon {
-  background: var(--runtime-window-fill-fallback);
-  border: 1px solid var(--danger);
-  border-radius: var(--action-hud-bar-radius);
-  color: var(--runtime-window-text);
-  line-height: 1.3;
-  padding: 0 var(--space-1);
+  color: var(--runtime-window-muted);
+  font-size: 5.8px;
+  font-weight: 800;
+  line-height: 1.1;
+  min-width: 11px;
+  padding: 0;
   text-shadow: 1px 1px 0 var(--runtime-window-shadow);
 }
 
+.action-hud-icon-mp {
+  color: color-mix(in srgb, var(--accent) 55%, white);
+}
+
 .action-hud-icon-st {
-  border-color: var(--success);
+  color: color-mix(in srgb, var(--success-indicator) 55%, white);
 }
 
 .action-hud-bar {
@@ -100,6 +118,10 @@
   width: var(--action-hud-bar-width-st);
 }
 
+.action-hud-bar-fill-mp {
+  background: var(--action-hud-mp-fill);
+}
+
 .action-hud-bar-fill-st {
   background: var(--action-hud-st-fill);
 }
@@ -110,18 +132,29 @@
   text-shadow: 1px 1px 0 var(--runtime-window-shadow);
 }
 
-/* 스킬 슬롯 배지. R 로 순환하며 활성 슬롯만 밝게 표시한다. */
 .action-hud-slot {
+  --slot-cd: 0%;
   background: var(--runtime-window-fill-fallback);
   border: 1px solid var(--runtime-window-muted);
   border-radius: var(--action-hud-bar-radius);
   color: var(--runtime-window-muted);
-  line-height: 1.3;
-  max-width: 56px;
+  font-size: 6.5px;
+  line-height: 1.25;
+  max-width: 52px;
   overflow: hidden;
-  padding: 0 var(--space-1);
+  padding: 0 3px;
+  position: relative;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.action-hud-slot.is-cooling {
+  background: linear-gradient(
+    90deg,
+    var(--runtime-window-shadow) var(--slot-cd),
+    var(--runtime-window-fill-fallback) var(--slot-cd)
+  );
+  opacity: 0.78;
 }
 
 .action-hud-slot.is-active {
@@ -130,9 +163,123 @@
   text-shadow: 1px 1px 0 var(--runtime-window-shadow);
 }
 
-/* 가드 유지 중엔 스태미나 바가 생션다 — 지금 진짜에서 타는 새드를 뒤짐다. */
 .action-hud-stamina.is-guarding .action-hud-bar-fill-st {
   filter: brightness(1.5) saturate(0.6);
+}
+
+/* 상단 중앙 보스 체력 & 강인도(Break) 바 — 좌상단 하트 줄(y=8..19)과 우상단 토스트 아래(top: 23px)에 배치 */
+.action-boss-hud {
+  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), black;
+  border: 1px solid var(--danger);
+  border-radius: var(--space-1);
+  display: flex;
+  flex-direction: column;
+  font-family: var(--runtime-ui-font);
+  font-size: 8px;
+  gap: 2px;
+  left: 50%;
+  padding: 3px 6px;
+  pointer-events: none;
+  position: absolute;
+  top: 23px;
+  transform: translateX(-50%);
+  width: min(204px, calc(100% - 24px));
+  z-index: 41;
+}
+
+.action-boss-hud.is-broken {
+  border-color: var(--accent);
+}
+
+.action-boss-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.action-boss-name {
+  color: var(--runtime-window-text);
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 0 var(--runtime-window-shadow);
+  white-space: nowrap;
+}
+
+.action-boss-meta {
+  color: var(--runtime-window-muted);
+  flex-shrink: 0;
+  text-shadow: 1px 1px 0 var(--runtime-window-shadow);
+}
+
+.action-boss-hud.is-broken .action-boss-meta {
+  color: var(--runtime-window-text);
+  font-weight: 700;
+}
+
+.action-boss-hp-track {
+  background: var(--runtime-window-shadow);
+  border: 1px solid var(--runtime-window-muted);
+  border-radius: 2px;
+  height: 6px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.action-boss-hp-fill {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--danger) 62%, white), var(--danger));
+  height: 100%;
+  transition: width var(--transition-fast);
+}
+
+.action-boss-notches {
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.action-boss-notch {
+  background: var(--runtime-window-text);
+  bottom: 0;
+  opacity: 0.75;
+  position: absolute;
+  top: 0;
+  width: 1px;
+}
+
+.action-boss-poise-track {
+  background: var(--runtime-window-shadow);
+  border-radius: 2px;
+  height: 3px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.action-boss-poise-fill {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--warning) 55%, white), color-mix(in srgb, var(--warning) 80%, white));
+  height: 100%;
+  transition: width var(--transition-fast);
+}
+
+.action-arena-banner {
+  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), black;
+  border: 1px solid var(--success-indicator);
+  border-radius: var(--space-1);
+  color: var(--runtime-window-text);
+  font-family: var(--runtime-ui-font);
+  font-size: var(--runtime-font-size-9);
+  font-weight: 700;
+  left: 50%;
+  padding: 3px var(--space-2);
+  pointer-events: none;
+  position: absolute;
+  text-shadow: 1px 1px 0 var(--runtime-window-shadow);
+  top: 68px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 42;
 }
 
 @keyframes action-hud-low-pulse {
@@ -142,8 +289,172 @@
 
 @media (prefers-reduced-motion: reduce) {
   .action-hud-bar-fill,
-  .action-hud-bar-fill.is-low {
+  .action-hud-bar-fill.is-low,
+  .action-boss-hp-fill,
+  .action-boss-poise-fill {
     animation: none;
     transition: none;
   }
+}
+
+/* 실시간 액션 손맛(Game Feel) 튜너 오버레이 (qaInstrumentation === true 전용 · 320×240 스테이지 무충돌 배치)
+   평소 토글 알약은 비어 있는 우하단(bottom:4px; right:4px)에 두어 우상단 조작 토스트·보스 HUD와 겹치지 않고,
+   열렸을 때(is-open)만 우상단(width:182px)에 펼쳐져 좌하단 .action-hud(max-width:126px)와도 0px² 겹침을 보장한다. */
+.action-feel-tuner-root {
+  align-items: flex-end;
+  bottom: 4px;
+  display: flex;
+  flex-direction: column-reverse;
+  font-family: var(--runtime-ui-font);
+  font-size: 7.5px;
+  gap: 3px;
+  pointer-events: none;
+  position: absolute;
+  right: 4px;
+  z-index: 46;
+}
+
+.action-feel-tuner-root.is-open {
+  bottom: auto;
+  flex-direction: column;
+  top: 4px;
+}
+
+.action-feel-tuner-toggle,
+.action-feel-tuner-close,
+.action-feel-preset-btn,
+.action-feel-action-btn,
+.action-feel-save-btn {
+  background: color-mix(in srgb, var(--runtime-window-shadow) 88%, var(--runtime-window-fill-fallback));
+  border: 1px solid var(--runtime-window-muted);
+  border-radius: 3px;
+  color: var(--runtime-window-text);
+  cursor: pointer;
+  font-family: var(--runtime-ui-font);
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 2px 5px;
+  pointer-events: auto;
+  text-shadow: 1px 1px 0 var(--runtime-window-shadow);
+}
+
+.action-feel-tuner-toggle.is-open,
+.action-feel-preset-btn.is-active,
+.action-feel-action-btn.is-active {
+  border-color: var(--accent);
+  color: color-mix(in srgb, var(--accent) 45%, white);
+}
+
+.action-feel-tuner-panel {
+  background: linear-gradient(var(--runtime-window-fill-fallback), var(--runtime-window-fill-fallback)), black;
+  border: 1px solid var(--runtime-window-muted);
+  border-radius: 3px;
+  box-sizing: border-box;
+  color: var(--runtime-window-text);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 214px;
+  overflow-y: auto;
+  padding: 4px 5px;
+  pointer-events: auto;
+  width: 174px;
+}
+
+.action-feel-tuner-panel[hidden] {
+  display: none;
+}
+
+.action-feel-tuner-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.action-feel-tuner-presets,
+.action-feel-tuner-actions {
+  display: grid;
+  gap: 2px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.action-feel-preset-btn,
+.action-feel-action-btn {
+  padding: 2px 1px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.action-feel-tuner-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.action-feel-slider-row {
+  align-items: center;
+  display: grid;
+  gap: 3px;
+  grid-template-columns: 52px 1fr 34px;
+  line-height: 1.15;
+  min-height: 12px;
+}
+
+.action-feel-slider-label {
+  color: var(--runtime-window-text);
+  white-space: nowrap;
+}
+
+.action-feel-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--runtime-window-shadow);
+  border: 1px solid var(--runtime-window-muted);
+  border-radius: 2px;
+  cursor: pointer;
+  height: 4px;
+  margin: 0;
+  width: 100%;
+}
+
+.action-feel-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--accent);
+  border: 1px solid var(--runtime-window-text);
+  border-radius: 50%;
+  cursor: pointer;
+  height: 8px;
+  width: 8px;
+}
+
+.action-feel-slider-input::-moz-range-thumb {
+  background: var(--accent);
+  border: 1px solid var(--runtime-window-text);
+  border-radius: 50%;
+  cursor: pointer;
+  height: 8px;
+  width: 8px;
+}
+
+.action-feel-slider-val {
+  color: var(--runtime-window-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.action-feel-save-btn {
+  border-color: var(--success-indicator);
+  color: var(--success-indicator);
+  padding: 2px 4px;
+  text-align: center;
+  width: 100%;
+}
+
+.action-feel-tuner-status {
+  color: var(--runtime-window-text);
+  font-size: 7px;
+  line-height: 1.2;
+  min-height: 9px;
 }

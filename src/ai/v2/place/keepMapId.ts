@@ -75,4 +75,6 @@ export async function keepRelaidMapId(env: PiAssistantV2Env, session: object, ve
 }
 
 /** 마을 빌더가 새 id 로 다시 지었을 때 붙이는 알림(place/builders/village.ts) — 옛 id 로 되돌린 뒤에는 뺀다. */
-export const RELAID_NOTE = /^완성된 집 보호로 「/u;
+export const RELAID_NOTE = {
+  test: (warning: string): boolean => warning.startsWith("완성된 집 보호로 「"),
+};

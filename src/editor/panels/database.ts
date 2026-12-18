@@ -19,7 +19,8 @@ import { renderFarmSpatialTab } from "@/editor/panels/databaseFarmSpatialView";
 import { renderFactionsTab } from "@/editor/panels/databaseFactionView";
 import { renderLifeCollectionsTab } from "@/editor/panels/databaseLifeCollectionsView";
 import { renderInventoryCatalog } from "@/editor/panels/databaseInventoryCatalog";
-import { inventoryCatalogSession, setSearchQueryForCollection } from "@/editor/panels/databaseRecordViewSession";
+import { inventoryCatalogSession, selectedRecordIdForSession, setSearchQueryForCollection } from "@/editor/panels/databaseRecordViewSession";
+import { buildSvgIcon, type SvgNodeSpec } from "@/editor/panels/tileToolbarIcons";
 import { renderRecordTab } from "@/editor/panels/databaseRecordViews";
 import { disposeDatabasePreviewsIn, retainDatabasePreviewsIn } from "./databasePreviewLifecycle";
 import {
@@ -28,12 +29,14 @@ import {
 } from "@/editor/panels/databaseSkillAnimationStage";
 import { renderSystemTab, requestSystemSection } from "@/editor/panels/databaseSystemView";
 import {
+  combatModeFoldedTabs,
   genreFoldedTabs,
   matchSearchDestinations,
   recentDatabaseTabs,
   recordRecentDatabaseTab,
   type DatabaseSearchDestination,
 } from "@/editor/panels/databaseWayfinding";
+import { battleMethodOf } from "@/project/battleMethod";
 import {
   disposeDatabaseCinematicsIn,
   renderDatabaseCinematicTab,
@@ -459,10 +462,19 @@ function isEmptyListTab(id: DatabaseTab): boolean {
   return !NEVER_FOLDED_TABS[id] && databaseTabCount(id) === 0;
 }
 
+function activeProfileFoldedTabs(): readonly DatabaseTab[] {
+  const project = store.getCurrent();
+  const byGenre = genreFoldedTabs(project.gameDesignBrief?.interview?.genre);
+  const byCombat = combatModeFoldedTabs(battleMethodOf(project));
+  if (byCombat.length === 0) return byGenre;
+  if (byGenre.length === 0) return byCombat;
+  return [...new Set([...byGenre, ...byCombat])];
+}
+
 function foldedEmptyTabs(group: DatabaseTabGroup): DatabaseTab[] {
   if (revealedEmptyGroupSlugs().has(group.slug)) return [];
   const active = primaryTab(activeTab);
-  const profileFolded = genreFoldedTabs(store.getCurrent().gameDesignBrief?.interview?.genre);
+  const profileFolded = activeProfileFoldedTabs();
   return group.tabs.filter((id) => id !== active && !lifeTabClosed(id) && (isEmptyListTab(id) || profileFolded.includes(id)));
 }
 
@@ -472,7 +484,7 @@ function foldedEmptyTabs(group: DatabaseTabGroup): DatabaseTab[] {
 function applyEmptyTabFold(header: HTMLElement): void {
   let group: DatabaseTabGroup | undefined;
   let folded = new Set<DatabaseTab>();
-  const profileFolded = genreFoldedTabs(store.getCurrent().gameDesignBrief?.interview?.genre);
+  const profileFolded = activeProfileFoldedTabs();
   for (const child of railChildren(header)) {
     const classes = child.classList;
     if (!classes) continue;
@@ -699,6 +711,55 @@ export function renderDatabasePanel(container: HTMLElement): void {
         },
       },
     }));
+    if (group.slug === "battle") {
+      const swordSvg = buildSvgIcon([
+        { tag: "path", attrs: { d: "M13.5 16.5L3 6V3h3l10.5 10.5" } },
+        { tag: "path", attrs: { d: "M12 18l6-6M15 15l3.5 3.5M17.5 19.5l2-2" } },
+        { tag: "path", attrs: { d: "M13.5 5.5L16 3h3v3l-2.5 2.5" } },
+        { tag: "path", attrs: { d: "M5 13l4 4M6.5 15.5l-3 3M2.5 17.5l2 2" } },
+      ] satisfies readonly SvgNodeSpec[]);
+      swordSvg.setAttribute("class", "db-cs-db-rail-shortcut-icon");
+      header.append(el("button", {
+        class: "db-cs-db-rail-shortcut",
+        attrs: {
+          type: "button",
+          title: "전투 스튜디오 열기 — 전투 엔진 · 손맛 · 보스 · RTS (Alt+B)",
+          ...(groupClosed ? { hidden: "" } : {}),
+        },
+        dataset: { testid: "db-rail-open-combat-studio", groupSlug: "battle" },
+        children: [
+          swordSvg,
+          el("span", { class: "db-cs-db-rail-shortcut-label", text: "전투 스튜디오 열기" }),
+          el("span", { class: "db-cs-db-rail-shortcut-arrow", text: "↗", attrs: { "aria-hidden": "true" } }),
+        ],
+        on: {
+          click: () => {
+            void import("./combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => {
+              const curTab = getDatabaseActiveTab();
+              if (curTab === "items") {
+                openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "weapons", weaponId: selectedRecordIdForSession("equipment") });
+              } else if (curTab === "skills") {
+                openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "skills", skillId: selectedRecordIdForSession("skills") });
+              } else if (curTab === "enemies") {
+                openCombatStudioModalLazy({ section: "enemies", enemyId: selectedRecordIdForSession("enemies") });
+              } else if (curTab === "factions") {
+                openCombatStudioModalLazy({ section: "rts" });
+              } else if (curTab === "troops") {
+                openCombatStudioModalLazy({ section: "troops" });
+              } else if (curTab === "battleCommands") {
+                openCombatStudioModalLazy({ section: "battleCommands" });
+              } else if (curTab === "elements") {
+                openCombatStudioModalLazy({ section: "rules", rulesMode: "elements" });
+              } else if (curTab === "states") {
+                openCombatStudioModalLazy({ section: "rules", rulesMode: "states" });
+              } else {
+                openCombatStudioModalLazy({ section: "arch" });
+              }
+            });
+          },
+        },
+      }));
+    }
     for (const id of group.tabs) {
       if (lifeTabClosed(id)) continue;
       const subhead = group.subheadings?.[id];
@@ -755,6 +816,8 @@ export function renderDatabasePanel(container: HTMLElement): void {
 
 // 이미 마운트된 패널을 부분 갱신한다(본문만 다시 그림). undo/redo 재렌더 경로용.
 export function refreshDatabasePanel(container: HTMLElement): void {
+  const header = container.querySelector(".db-tabs");
+  if (header instanceof HTMLElement) applyEmptyTabFold(header);
   const body = container.querySelector(".db-body");
   if (body instanceof HTMLElement) {
     renderActiveTab(body, container, { forceFresh: true });
@@ -762,6 +825,13 @@ export function refreshDatabasePanel(container: HTMLElement): void {
     return;
   }
   renderDatabasePanel(container);
+}
+
+/** 본문 안의 컨트롤(예: 전투 화면 탭의 전투 방식 전환)에서 좌측 탭 레일 접힘만 즉시 갱신한다. */
+export function refreshDatabaseRailFold(fromNode: HTMLElement): void {
+  const root = fromNode.closest(".database-modal-body") ?? fromNode.parentElement?.parentElement ?? null;
+  const header = root?.querySelector(".db-tabs");
+  if (header instanceof HTMLElement) applyEmptyTabFold(header);
 }
 
 // 사이드바 탭의 레코드 카운트 — 컬렉션이 아닌 탭(개요/시스템/용어 등)은 null.
@@ -1144,6 +1214,7 @@ function applyTabFilter(header: HTMLElement, rawQuery: string): void {
       || child.classList.contains("db-tab-subhead")
       || child.classList.contains("db-tab-fold")
       || child.classList.contains("db-recent-tabs")
+      || child.classList.contains("db-cs-db-rail-shortcut")
     ) {
       child.hidden = true;
       continue;

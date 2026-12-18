@@ -1,5 +1,5 @@
 import { findCharsetAsset } from "@/assets/charsetCatalog";
-import { findSharedPortrait, sharedExpressionSetIdOf } from "@/assets/sharedPortraitAssets";
+import { findSharedPortrait, sharedExpressionSetIdOf, sharedPortraitId } from "@/assets/sharedPortraitAssets";
 import reviewedCatalog from "@/assets/sharedCharacterGraphics.json" with { type: "json" };
 
 /**
@@ -89,9 +89,18 @@ export function reconcileFaceWithCharset(
   if (!row || !isReviewedBundledFaceId(faceResourceId)) return { faceResourceId };
   if (row.status === "mapped") {
     if (isSameBundledFaceCharacter(faceResourceId, row.faceResourceId)) return { faceResourceId };
+    const reqPortrait = findSharedPortrait(faceResourceId);
+    const pairSet = reqPortrait ? sharedExpressionSetIdOf(row.faceResourceId) : undefined;
+    const promoted = reqPortrait && pairSet
+      ? (
+        (findSharedPortrait(sharedPortraitId(pairSet, reqPortrait.mode, reqPortrait.expression)) ? sharedPortraitId(pairSet, reqPortrait.mode, reqPortrait.expression) : undefined)
+        ?? (findSharedPortrait(sharedPortraitId(pairSet, reqPortrait.mode, "base")) ? sharedPortraitId(pairSet, reqPortrait.mode, "base") : undefined)
+      )
+      : undefined;
+    const nextFaceId = promoted ?? row.faceResourceId;
     return {
-      faceResourceId: row.faceResourceId,
-      warning: `얼굴 ${faceResourceId} 는 걷기 그림 ${canonicalCharsetTextureKey(idOrTextureKey)}#${characterIndex} 와 다른 인물이라 짝 얼굴 ${row.faceResourceId} 로 바꿨습니다. 얼굴을 생략하면 짝이 자동으로 붙습니다.`,
+      faceResourceId: nextFaceId,
+      warning: `얼굴 ${faceResourceId} 는 걷기 그림 ${canonicalCharsetTextureKey(idOrTextureKey)}#${characterIndex} 와 다른 인물이라 짝 얼굴 ${nextFaceId} 로 바꿨습니다. 얼굴을 생략하면 짝이 자동으로 붙습니다.`,
     };
   }
   return {

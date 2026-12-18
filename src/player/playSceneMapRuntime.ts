@@ -27,6 +27,7 @@ import {
 } from "@/editor/tilesetImage";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import { passageMarkForTile } from "@/project/tilesetPassage";
+import { effectiveTilesetForMap } from "@/project/tilesetLook";
 import {
   MAP_BACKGROUND_LAYER_DEPTH,
   OVERLAY_LAYER_DEPTH_OFFSET,
@@ -56,26 +57,29 @@ import { drainPendingLocationTransitions } from "@/player/playSceneLocationTrans
 import { applyStoredCameraState } from "@/player/playSceneCamera";
 import {
   CUTSCENE_HUD_HIDDEN_CLASS,
+  endCutsceneControl,
   isCutsceneHudHidden,
+  isCutsceneInputLocked,
 } from "@/player/cutsceneControl";
 import { runCommands } from "@/player/playSceneInterpreter";
 import { abortHop, clearAllHopScales, PLAYER_SHADOW_KEY } from "@/player/characterHopRuntime";
 import { destroyCharacterShadow, destroyAllCharacterShadows } from "@/player/characterShadow";
 import { startMapBgm, startMapBgs } from "@/player/mapBgm";
 import { eventSpriteFrameForDirection, eventSpriteScale, resolveEventSpriteTexture, withDerivedFieldFoe } from "@/player/eventSpriteResources";
+import { ensureTilesetKitTexture } from "@/assets/tilesetKitTextures";
 import {
   characterDepth,
   characterSpriteY,
   footprintSpriteX,
   isAlwaysAboveCharacterUpperTile,
   mapUpperTileDepth,
-  starRestsOnSolidFurniture,
+  starSortsWithRowOnMap,
   placeCharacterSprite,
 } from "@/player/characterDepth";
 // ★ 수관은 upperTileLayer(고정 250k). 솔리드 가구(×)는 root display list + y-sort.
 import type { AutonomousMover, PlaySceneContext } from "@/player/playSceneTypes";
 import { applySeatedPose } from "@/player/seatedPoseRender";
-import { isSeatedGraphic } from "@/project/seatedPose";
+import { cellHasChair, isSeatedGraphic } from "@/project/seatedPose";
 import { keptEventOpacity } from "@/player/eventOpacityOverrides";
 import { syncScreenEffects } from "@/player/playSceneScreenEffects";
 import { runtimeMoverSnapshots } from "@/player/runtimeMoverSnapshots";
@@ -88,6 +92,9 @@ import { applyMapDefaultLighting } from "@/project/lightingRules";
 import { initializeFieldSpawnsForScene } from "@/player/playSceneFieldSpawns";
 import { renderFarmOverlays } from "@/player/playSceneFarming";
 import { renderPlaceableOverlays, syncForageWarnings } from "@/player/playScenePlaceables";
+import { renderPlaySceneSignboards } from "@/player/playSceneSignboards";
+import { runtimeUiLocale } from "@/player/runtimeUiStrings";
+import type { SupportedLocale } from "@/i18n/locale";
 import { eventMayMatchTrigger, initialRuntimeEventPositions,
 runtimeEventViewsForMap,
 type RuntimeEventView, } from "@/project/runtimeEventState"
@@ -106,6 +113,12 @@ import {
 } from "@/player/playSceneRelief";
 import { reliefFieldOf, type ReliefTextureManager } from "@/player/reliefStrips";
 import { reliefPaintsCell, reliefSignature } from "@/project/relief/screen";
+import { groundDecalsSignature } from "@/project/groundDecals";
+import { groundPatchesSignature } from "@/project/groundPatches";
+import { groundTintZonesSignature } from "@/project/groundTintZones";
+import { renderGroundDecalsIntoContainer, type GroundDecalSceneLike } from "@/player/groundDecalRenderer";
+import { renderGroundPatchesIntoContainer, type GroundPatchSceneLike } from "@/player/groundPatchRenderer";
+import { renderGroundTintZonesIntoContainer, type GroundTintSceneLike } from "@/player/groundTintRenderer";
 import { reliefGroundFromImage, reliefTilesetImage } from "@/editor/reliefGroundSurface";
 import { nameEntryShowcaseHero } from "@/player/nameEntry/nameEntryShowcase";
 
@@ -156,8 +169,12 @@ interface TileLayerSignature {
   readonly textureKey: string;
   readonly tilesHash: number;
   readonly relief: number;
+  readonly groundPatches: string;
+  readonly groundTintZones: string;
+  readonly groundDecals: string;
   readonly overlays: string;
   readonly crops: unknown;
+  readonly signLocale: SupportedLocale;
 }
 
 const tileLayerSignatures = new WeakMap<object, TileLayerSignature>();
@@ -206,6 +223,24 @@ interface RenderTilesSceneContext<
    * 없으면 tileLayer 로 폴백(레거시 테스트).
    */
   readonly upperTileLayer?: {
+    readonly list?: unknown[];
+    removeAll(removeChildren?: boolean): void;
+    add(image: TImage | TSprite | unknown): unknown;
+  };
+  /** Track B 유기적 자유-픽셀 지면 길·패치 전용 컨테이너(선택). */
+  readonly groundPatchLayer?: {
+    readonly list?: unknown[];
+    removeAll(removeChildren?: boolean): void;
+    add(image: TImage | TSprite | unknown): unknown;
+  };
+  /** Track A 매크로 지면 명암·색조 존 전용 컨테이너(선택). */
+  readonly groundTintLayer?: {
+    readonly list?: unknown[];
+    removeAll(removeChildren?: boolean): void;
+    add(image: TImage | TSprite | unknown): unknown;
+  };
+  /** 하이브리드(B안) 자유 픽셀 바닥 데칼 전용 컨테이너(선택). */
+  readonly groundDecalLayer?: {
     readonly list?: unknown[];
     removeAll(removeChildren?: boolean): void;
     add(image: TImage | TSprite | unknown): unknown;
@@ -266,6 +301,15 @@ export function loadMap(scene: PlaySceneContext, mapId: MapId, options: { readon
   }
   scene.map = mapWithCommittedEvents(map);
   scene.session.currentMapId = mapId;
+  // 앞선 맵에서 끊긴 컷신이 남긴 잠금·레터박스가 새 맵에서 ESC 메뉴를 막지 않도록 비실행 중 잔여 상태를 정리한다(jrpg4-03).
+  if (!scene.running && isCutsceneInputLocked(scene.session)) {
+    endCutsceneControl(scene.session);
+    if (scene.session.m2Runtime?.screen?.letterbox) {
+      delete scene.session.m2Runtime.screen.letterbox;
+      scene.session.m2Runtime.screen.letterboxDurationMs = 0;
+    }
+    scene.clearRuntimeOverlay("cutscene-skip-hint");
+  }
   if (options.applyDefaultLighting !== false) applyMapDefaultLighting(scene.session, scene.map);
   // 세이브 복원 경로는 저장된 BGM 을 resumeAudioState 가 되살리므로 맵 기본값으로 덮지 않는다.
   if (options.applyMapBgm !== false) { startMapBgm(project, scene.session, mapId); startMapBgs(project, scene.session, mapId); }
@@ -325,12 +369,15 @@ export function renderTiles<
   invalidateSunlight(scene);
   bumpPerfCounter(scene, "tileRebuilds");
   scene.tileLayer.removeAll(true);
+  scene.groundPatchLayer?.removeAll(true);
+  scene.groundTintLayer?.removeAll(true);
+  scene.groundDecalLayer?.removeAll(true);
   scene.upperTileLayer?.removeAll(true);
   clearRootYSortTiles(scene);
   tileWindows.delete(host);
   resetCullableTiles(host);
   const map = scene.map;
-  const tileset = store.getCurrent().tilesets[map.tilesetId];
+  const tileset = effectiveTilesetForMap(store.getCurrent(), map);
   if (!tileset) {
     clearEventSprites(scene);
     return;
@@ -447,6 +494,33 @@ export function renderTiles<
   }
   renderFarmOverlays(scene, store.getCurrent().database.crops ?? []);
   renderPlaceableOverlays(scene);
+  renderGroundPatchesIntoContainer(
+    scene as unknown as GroundPatchSceneLike,
+    scene.groundPatchLayer,
+    map,
+    () => {
+      invalidateTileLayer(scene);
+      renderTiles(scene);
+    },
+  );
+  renderGroundTintZonesIntoContainer(
+    scene as unknown as GroundTintSceneLike,
+    scene.groundTintLayer,
+    map,
+  );
+  renderGroundDecalsIntoContainer(
+    scene as unknown as GroundDecalSceneLike,
+    scene.groundDecalLayer,
+    map,
+    () => {
+      invalidateTileLayer(scene);
+      renderTiles(scene);
+    },
+  );
+  renderPlaySceneSignboards(scene, tileset, pass.textureKey, (image) => {
+    bumpPerfCounter(scene, "tileObjectsCreated");
+    trackRootYSortTile(scene, image);
+  });
   renderEvents(scene);
 }
 
@@ -518,7 +592,7 @@ function tileLayerSignature<TImage extends RenderedTileImage, TSprite extends Re
 ): TileLayerSignature {
   const project = store.getCurrent();
   const map = scene.map;
-  const tileset = project.tilesets[map.tilesetId];
+  const tileset = effectiveTilesetForMap(project, map);
   const session = scene.session;
   return {
     map,
@@ -534,8 +608,12 @@ function tileLayerSignature<TImage extends RenderedTileImage, TSprite extends Re
       map.shadowBits ?? [],
     ),
     relief: reliefSignature(map.relief),
+    groundPatches: groundPatchesSignature(map.groundPatches),
+    groundTintZones: groundTintZonesSignature(map.groundTintZones),
+    groundDecals: groundDecalsSignature(map.groundDecals),
     overlays: mapOverlaysSignature(map.id, session),
     crops: project.database.crops,
+    signLocale: runtimeUiLocale(project),
   };
 }
 
@@ -572,8 +650,12 @@ function sameTileLayerSignature(left: TileLayerSignature, right: TileLayerSignat
     && left.textureKey === right.textureKey
     && left.tilesHash === right.tilesHash
     && left.relief === right.relief
+    && left.groundPatches === right.groundPatches
+    && left.groundTintZones === right.groundTintZones
+    && left.groundDecals === right.groundDecals
     && left.overlays === right.overlays
     && left.crops === right.crops
+    && left.signLocale === right.signLocale
   );
 }
 
@@ -723,18 +805,6 @@ function trackRootYSortTile<TImage extends RenderedTileImage, TSprite extends Re
   rootYSortTiles.set(host, tiles);
 }
 
-/** 칸 (x,y) 의 하층이 막혔고(×) 바로 아래 칸의 하층은 밟을 수 있는가 — 벽면에 박힌 기물의 맨 아래 줄. */
-function isWallFaceCell(map: PlaySceneContext["map"], tileset: TilesetDef, x: number, y: number): boolean {
-  if (y + 1 >= map.height) return false;
-  const lowerAt = (cy: number): number => {
-    const index = cy * map.width + x;
-    return topTileInStack(map, "lower", index) ?? map.lowerTiles[index] ?? -1;
-  };
-  const here = lowerAt(y), below = lowerAt(y + 1);
-  if (here < 0 || below < 0) return false;
-  return passageMarkForTile(tileset, here) === "x" && passageMarkForTile(tileset, below) !== "x";
-}
-
 function placeMapTileImage<TImage extends RenderedTileImage, TSprite extends RenderedEventSprite>(
   scene: RenderTilesSceneContext<TImage, TSprite>,
   image: TImage,
@@ -748,11 +818,9 @@ function placeMapTileImage<TImage extends RenderedTileImage, TSprite extends Ren
   upperSlot?: string,
 ): void {
   const aboveTile = layer === "upper" && cachedTileValue(pass.above, tile, () => isAlwaysAboveCharacterUpperTile(tileset, tile));
-  // 벽면 기물(엘리베이터 문·벽에 박힌 문틀): ★ 이어도 막힌 칸에 얹혀 있고 바로 아래가 밟는 칸(문턱)이면 그 앞에 선 사람의
-  // 머리가 그 칸에 걸친다 — 늘 위에 그리면 문턱에 선 사람이 문틀 밑에 짓눌려 보였다(첫사랑 r2 사무실 승강기, #3231 리뷰).
-  // 그런 칸은 제 줄로 캐릭터와 y 정렬한다(같은 줄은 타일이 이긴다 — 문 안쪽 칸에 들어간 사람은 계속 가려진다).
-  // 막힌 가구 위 ★(계산대 위 단말 등)도 같은 규칙 — 그 칸은 아무도 밟지 못하니 늘 위에 둘 까닭이 없고, 남쪽 칸 사람 머리를 덮는다.
-  const wallFace = aboveTile && (isWallFaceCell(scene.map, tileset, x, y) || starRestsOnSolidFurniture(scene.map, tileset, x, y));
+  // 벽면 기물·막힌 가구 위 ★·바로 남쪽 칸에 이어지는 본체가 없는 실내 ★ 소품은 고정 상층(250k)에 두면
+  // 남쪽 칸에 선 32px 캐릭터의 머리를 덮으므로 제 줄로 캐릭터와 y 정렬한다(starSortsWithRowOnMap).
+  const wallFace = aboveTile && starSortsWithRowOnMap(scene.map, tileset, x, y);
   const alwaysAbove = aboveTile && !wallFace;
   if (layer === "upper" && upperSlot) upperTileRenderKey.set(image, `${y * scene.map.width + x}:${upperSlot}:${tile}`);
   bumpPerfCounter(scene, "tileObjectsCreated");
@@ -1032,6 +1100,9 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     const pattern = overrideFrame ?? authoredPattern;
     const spriteTexture = withDerivedFieldFoe(scene, resolveEventSpriteTexture(store.getCurrent(), sprite.id, pattern), view.page?.graphic);
     if (!spriteTexture) scene.missingResources.add(sprite.id);
+    if (spriteTexture?.texture.startsWith("kit:")) {
+      ensureTilesetKitTexture(scene as unknown as Phaser.Scene, project, spriteTexture.texture);
+    }
     // Static art has one frame. Charset overrides already encode direction/walk.
     const activePropFrame = activeInteractivePropFrameForEvent(
       scene as unknown as PlaySceneContext,
@@ -1042,7 +1113,7 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     const frame =
       activePropFrame !== undefined
         ? activePropFrame
-        : spriteTexture?.fitSize || spriteTexture?.propTileScale
+        : spriteTexture?.fitSize || (spriteTexture?.propTileScale && !spriteTexture?.transitVehicle)
           ? spriteTexture.frame
           : overrideFrame !== undefined
             ? overrideFrame
@@ -1087,7 +1158,10 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     setCharacterBaseOrigin(marker, spriteTexture?.origin);
     placeCharacterSprite(marker, view.priority);
     marker.setScale(eventSpriteScale(spriteTexture, marker, view.page?.graphic.scale, mapTileSize(scene.map), view.page?.graphic.scaleMode, projectReferenceTileSize(store.getCurrent()), mapCharacterSizeFactor(scene.map)));
-    if (isSeatedGraphic(view.page?.graphic) && marker.scaleY !== undefined) applySeatedPose(marker as Parameters<typeof applySeatedPose>[0], size);
+    const currentProject = store.getCurrent();
+    if (isSeatedGraphic(view.page?.graphic) && marker.scaleY !== undefined && (!currentProject || cellHasChair(currentProject, scene.map, view.x, view.y))) {
+      applySeatedPose(marker as Parameters<typeof applySeatedPose>[0], size);
+    }
     scene.eventSprites.set(event.id, marker);
     orderedSprites.push([event.id, marker]);
   }
@@ -1447,6 +1521,6 @@ function commonEventHasContent(commands: readonly Command[]): boolean {
 export function applyMapOverrides(scene: PlaySceneContext): void {
   if (!scene.session.mapOverrides[scene.getMapId()]) return;
   invalidateTilePassabilityComponents(scene.map);
-  applyRuntimeMapOverrides(scene.map, scene.session, standGroundCoverTile(store.getCurrent().tilesets[scene.map.tilesetId]));
+  applyRuntimeMapOverrides(scene.map, scene.session, standGroundCoverTile(effectiveTilesetForMap(store.getCurrent(), scene.map)));
   bumpMapTileContentRevision(scene);
 }

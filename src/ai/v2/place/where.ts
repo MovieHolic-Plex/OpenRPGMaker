@@ -2,6 +2,7 @@
 import type { Dir, GameMap, Project } from "@/project/types";
 import { activeToolLockRegion, type ToolLockRegion } from "@/editor/tools/types";
 import { isPassable } from "@/project/collision";
+import { counterApproachCells } from "@/project/counterTiles";
 import { terrainReachability } from "@/project/terrainReachability";
 import { counterSide, exitThroats, isCounterArt, isShopkeeperName, laneCells } from "./placementRules";
 import { labelHasWord } from "@/project/labelWords";
@@ -10,7 +11,7 @@ import { behindBuildingStrip, declaredDoorCells, placeMarks } from "./entrances"
 import { roadCells } from "./surface";
 import { standableYard } from "@/editor/tools/beodeulSettlementRank";
 import { personSpotContext, personSpotCost } from "./personSpot";
-import { coveredCell } from "./underRoof";
+import { headOrBodyCoveredCell } from "./underRoof";
 import { villageSceneByWord } from "@/project/villageKindPlan";
 
 export interface WhereResolution {
@@ -52,44 +53,24 @@ interface WhereIntent {
   readonly building?: string;
 }
 
-/** 방 낱말 → 손 도트 실내 방 이름(layout kind). */
-const ROOM_WORDS: ReadonlyArray<readonly [RegExp, readonly string[]]> = [
-  [/홀|주점|선술집|술집|본관|로비|접객|손님방 ?말고|hall|tavern|lobby|main ?room|bar ?room/i, ["tavern", "hall", "inn_hall", "lobby", "main", "dining", "shop", "pub"]],
-  [/부엌|주방|조리실|kitchen/i, ["kitchen"]],
-  [/침실|객실|손님방|bedroom|guest ?room/i, ["bedroom", "inn_room", "guest"]],
-  [/서재|도서|study|library/i, ["study", "library"]],
-  [/창고|저장고|storage|cellar|warehouse/i, ["storage", "cellar", "warehouse"]],
-  [/천문|관측|observatory/i, ["observatory"]],
-  [/가게|상점|매장|shop|store/i, ["shop", "store"]],
-];
-
-/** 물건 낱말 → 타일 이름표에서 찾을 말. */
-const OBJECT_ALIASES: ReadonlyArray<readonly [RegExp, readonly string[]]> = [
-  [/^바$|바 ?카운터|^bar$|bar counter/i, ["카운터", "counter"]],
-  [/카운터|계산대|counter/i, ["카운터", "계산대", "counter"]],
-  [/벽난로|난로|fireplace|hearth/i, ["벽난로", "난로", "fireplace"]],
-  [/화덕|레인지|오븐|stove|oven/i, ["화덕", "레인지", "오븐", "stove"]],
-  [/침대|bed/i, ["침대", "bed"]],
-  [/책장|서가|bookshelf|bookcase/i, ["책장", "서가", "bookshelf"]],
-  [/우물|well/i, ["우물", "well"]],
-  [/분수|fountain/i, ["분수", "fountain"]],
-  [/게시판|알림판|notice/i, ["게시판", "알림판", "notice"]],
-  [/표지판|팻말|이정표|안내판|sign ?post|^sign$/i, ["표지판", "팻말", "이정표", "안내판", "signpost", "sign"]],
-  [/비석|묘비|gravestone|tombstone/i, ["비석", "묘비", "gravestone", "tombstone"]],
-  [/계단|stair/i, ["계단", "stair"]],
-  [/탁자|테이블|식탁|table/i, ["탁자", "식탁", "테이블", "table"]],
-  [/술통|barrel|keg/i, ["술통", "barrel", "keg"]],
-  [/창문|창$|window/i, ["창문", "창", "window"]],
-];
-
-/**
- * 물건 낱말 → 칩셋이 적어 둔 칸(길 = 표면 계약 · 문 = 건물 입구와 방 키트 문 · 계단 = 계단 기물과 표면 계약).
- * 이름표에서는 겹낱말(흙길·성문·돌계단)이라 낱말로 안 잡히고, 글자로 잡으면 「신문」이 문이다. 꾸미는 말이 앞에 붙어도(「동굴로 가는 길」) 끝 낱말로 읽는다.
- */
-const DECLARED_WORDS: ReadonlyArray<readonly [RegExp, "road" | "door" | "stairs"]> = [
-  [/(^|\s)(길|도로|골목|road|street|path)$/i, "road"], [/(^|\s)(문|대문|door)$/i, "door"], [/(^|\s)(계단|stairs?)$/i, "stairs"],
-];
-const declaredKind = (word: string): "road" | "door" | "stairs" | undefined => DECLARED_WORDS.find(([re]) => re.test(word.trim()))?.[1];
+const DECLARED_EXACT: Readonly<Record<string, "road" | "door" | "stairs">> = {
+  road: "road",
+  street: "road",
+  path: "road",
+  길: "road",
+  도로: "road",
+  door: "door",
+  문: "door",
+  stair: "stairs",
+  stairs: "stairs",
+  계단: "stairs",
+};
+const declaredKind = (word: string): "road" | "door" | "stairs" | undefined => {
+  const k = word.trim().toLowerCase();
+  if (DECLARED_EXACT[k]) return DECLARED_EXACT[k];
+  if (/(?:^|\s)길$/u.test(k)) return "road";
+  return undefined;
+};
 
 function roomsOf(map: GameMap): RoomRect[] {
   const locs = (map.locations ?? []) as unknown as { name?: string; x?: number; y?: number; w?: number; h?: number; tags?: string[] }[];
@@ -98,93 +79,121 @@ function roomsOf(map: GameMap): RoomRect[] {
     .map((l) => ({ name: String(l.name ?? ""), x: l.x!, y: l.y!, w: l.w!, h: l.h! }));
 }
 
-/** 맵의 장소 기록에서 이 이름의 건물 문 칸 — 기록의 이름이 그 낱말로 시작하고(「편의점 건물」) 메모에 「문 (x,y)」 가 있는 것. */
+function parseDoorNoteCoord(note: string | undefined): Cell | undefined {
+  if (!note) return undefined;
+  const idx = note.indexOf("문 (");
+  if (idx < 0) return undefined;
+  const end = note.indexOf(")", idx + 3);
+  if (end < 0) return undefined;
+  const parts = note.slice(idx + 3, end).split(",");
+  if (parts.length !== 2) return undefined;
+  const x = Number(parts[0]!.trim());
+  const y = Number(parts[1]!.trim());
+  return Number.isInteger(x) && Number.isInteger(y) ? { x, y } : undefined;
+}
+
+const compactLower = (s: string): string => s.replace(/\s+/gu, "").toLowerCase();
+
+/** 맵의 장소 기록에서 이 이름의 건물 문 칸 — 기록의 이름이 정확히 일치하거나 접두 일치하고 메모에 「문 (x,y)」 가 있는 것. */
 function namedBuildingDoor(map: GameMap, word: string): Cell | undefined {
-  const want = word.replace(/\s+/gu, "").toLowerCase();
+  const want = compactLower(word);
   if (!want) return undefined;
   const locs = (map.locations ?? []) as unknown as { name?: string; note?: string; x?: number; y?: number; w?: number; h?: number }[];
   for (const l of locs) {
-    const name = String(l.name ?? "").replace(/\s+/gu, "").toLowerCase();
-    if (!name || !(name === want || name.startsWith(want) || want.startsWith(name.replace(/건물$/u, "")))) continue;
-    const m = /문 \((\d+),(\d+)\)/u.exec(String(l.note ?? ""));
-    if (m) return { x: Number(m[1]), y: Number(m[2]) };
+    const name = compactLower(String(l.name ?? ""));
+    const base = name.endsWith("건물") ? name.slice(0, -2) : name;
+    if (!name || !(name === want || name.startsWith(want) || (base.length > 0 && want === base))) continue;
+    const coord = parseDoorNoteCoord(l.note);
+    if (coord) return coord;
   }
   return undefined;
 }
 
 function buildingDoorsOf(map: GameMap): Cell[] {
   const locs = (map.locations ?? []) as unknown as { note?: string }[];
-  return locs.flatMap((l) => { const m = /문 \((\d+),(\d+)\)/u.exec(String(l.note ?? "")); return m ? [{ x: Number(m[1]), y: Number(m[2]) }] : []; });
+  return locs.flatMap((l) => {
+    const coord = parseDoorNoteCoord(l.note);
+    return coord ? [coord] : [];
+  });
 }
 
 function inRoom(room: RoomRect, c: Cell, pad = 0): boolean {
   return c.x >= room.x - pad && c.y >= room.y - pad && c.x < room.x + room.w + pad && c.y < room.y + room.h + pad;
 }
 
+const COORD_RE = /^\s*\(?\s*(\d+)\s*,\s*(\d+)\s*\)?\s*$/u;
+
+const EXPLICIT_WALLS: Readonly<Record<string, Side>> = {
+  north: "north",
+  south: "south",
+  east: "east",
+  west: "west",
+  "north wall": "north",
+  "south wall": "south",
+  "east wall": "east",
+  "west wall": "west",
+  "북쪽 벽": "north",
+  "남쪽 벽": "south",
+  "동쪽 벽": "east",
+  "서쪽 벽": "west",
+  북벽: "north",
+  남벽: "south",
+  동벽: "east",
+  서벽: "west",
+};
+
+const DOOR_SUFFIXES = [" 문 앞", " 문앞", "문 앞", "문앞", " door front", " front door", " door", " 입구"] as const;
+const NEAR_SUFFIXES: readonly (readonly [string, "side" | "front" | "back" | "near"])[] = [
+  [" 옆", "side"],
+  [" 앞", "front"],
+  [" 뒤", "back"],
+  [" 근처", "near"],
+  [" 곁", "near"],
+  [" beside", "side"],
+  [" next to", "side"],
+];
+
 function parseWhere(map: GameMap, word: string | undefined): WhereIntent {
-  const w = (word ?? "").trim().toLowerCase();
+  const raw = (word ?? "").trim();
+  const w = raw.toLowerCase();
   if (!w) return { kind: "default" };
+  if (w === "entrance" || w === "gate" || w === "입구" || w === "성문") return { kind: "entrance" };
+  if (w === "plaza" || w === "광장") return { kind: "plaza" };
+  if (w === "door" || w === "문 앞" || w === "문앞") return { kind: "door" };
+  if (w === "side" || w === "한쪽" || w === "벽 쪽" || w === "벽쪽") return { kind: "side" };
+  if (w === "corner" || w === "구석") return { kind: "corner" };
+  if (w === "window" || w === "창가" || w === "창문 앞" || w === "창 옆") return { kind: "window" };
+  if (w === "center" || w === "centre" || w === "middle" || w === "가운데" || w === "중앙") return { kind: "center" };
+  const wall = EXPLICIT_WALLS[w];
+  if (wall) return { kind: "wall", wall };
+  for (const suf of DOOR_SUFFIXES) {
+    if (w.endsWith(suf)) {
+      const prefix = raw.slice(0, raw.length - suf.length).trim();
+      return prefix ? { kind: "door", building: prefix } : { kind: "door" };
+    }
+  }
+  for (const [suf, relation] of NEAR_SUFFIXES) {
+    if (w.endsWith(suf) && raw.length > suf.length) {
+      const obj = raw.slice(0, raw.length - suf.length).trim();
+      if (obj) return { kind: "near", object: obj.toLowerCase(), relation };
+    }
+  }
   const rooms = roomsOf(map);
-  let room: RoomRect | undefined;
-  let roomWord: string | undefined;
-  for (const [re, names] of ROOM_WORDS) {
-    const m = re.exec(w);
-    if (!m) continue;
-    roomWord = m[0];
-    room = rooms.find((r) => names.some((n) => r.name.toLowerCase().includes(n)));
-    // «홀» 은 이름이 달라도 가장 큰 방(손님을 받는 방)이다.
-    if (!room && names.includes("tavern") && rooms.length) room = [...rooms].sort((a, b) => b.w * b.h - a.w * a.h)[0];
-    break;
-  }
-  const base = { ...(room ? { room } : {}), ...(roomWord ? { roomWord } : {}) };
-  if (/문 ?앞|문앞|현관|doorway|front door/.test(w)) {
-    const building = /^(.*?)\s*(?:의\s*)?(?:문 ?앞|문앞|현관|doorway|front door)/u.exec(w)?.[1]?.trim().replace(/^(그|저|이)\s+/u, "");
-    return { kind: "door", ...base, ...(building ? { building } : {}) };
-  }
-  const rel = /^(.*?)\s*(?:의\s*)?(옆|곁|근처|가까이|주변|앞|뒤|beside|next to|near|in front of|behind)/u.exec(w);
-  if (rel) {
-    let obj = rel[1]!.trim();
-    if (roomWord) obj = obj.replace(roomWord, "").trim();
-    obj = obj.replace(/^(그|저|이)\s+/u, "").split(/\s+/u).filter(Boolean).slice(-2).join(" ");
-    const relation = /앞|in front/.test(rel[2]!) ? "front" : /뒤|behind/.test(rel[2]!) ? "back" : /옆|곁|beside|next/.test(rel[2]!) ? "side" : "near";
-    if (obj && /^(입구|출입구|정문|entrance|gate)$/.test(obj)) return { kind: "entrance", ...base };
-    if (obj && /^(창|창문|창가|window)$/.test(obj)) return { kind: "window", ...base };
-    if (obj && !/^(벽|wall)$/.test(obj)) return { kind: "near", object: obj, relation, ...base };
-  }
-  if (/입구|성문|정문|출입구|마을 ?어귀|어귀|entrance|gate|entry/.test(w)) return { kind: "entrance", ...base };
-  const wall = /(북|남|동|서)\s*쪽?\s*벽|(north|south|east|west)(?:ern)?\s+wall/u.exec(w);
-  if (wall) {
-    const d = wall[1] ?? wall[2]!;
-    const side: Side = /북|north/.test(d) ? "north" : /남|south/.test(d) ? "south" : /동|east/.test(d) ? "east" : "west";
-    return { kind: "wall", wall: side, ...base };
-  }
-  if (/구석|모퉁이|corner/.test(w)) return { kind: "corner", ...base };
-  if (/창가|창문|window/.test(w)) return { kind: "window", ...base };
-  // 바깥 맵의 「광장 한쪽」 은 광장이다 — 「한쪽」 이 먼저 잡히면 맵 테두리(벽 없음)에 붙는다(2026-10-31 jb1a terra: 촌장이 (0,20) 서쪽 끝 한 칸에 서서 판정자가 한참 찾았다).
-  if (!room && /광장|plaza|square/.test(w)) return { kind: "plaza", ...base };
-  if (/한\s*쪽|한\s*켠|가장자리|벽\s*쪽|벽가|벽\s*앞|벽\s*옆|\bside\b|edge|along the wall/.test(w)) return { kind: "side", ...base };
-  if (/가운데|중앙|한가운데|center|centre|middle/.test(w)) return room ? { kind: "center", ...base } : { kind: "plaza", ...base };
-  if (/광장|plaza|square/.test(w)) return { kind: "plaza", ...base };
-  if (room) return { kind: "center", ...base };
-  return { kind: "default" };
+  const exactRoom = rooms.find((r) => r.name.trim().toLowerCase() === w);
+  if (exactRoom) return { kind: "center", room: exactRoom, roomWord: exactRoom.name };
+  if (namedBuildingDoor(map, w)) return { kind: "door", building: raw };
+  return { kind: "near", object: w, relation: "near" };
 }
 
-function objectAliases(word: string): string[] {
-  const out: string[] = [];
-  for (const [re, names] of OBJECT_ALIASES) if (re.test(word)) out.push(...names);
-  return out.length ? out : [word];
-}
-
-/** 이름표가 그 물건을 온전한 낱말로 부르는 칸들의 덩이(가장 그럴듯한 하나) — 글자 포함으로 찾으면 「나무 옆」이 「회칠 벽(나무 격자 창)」, 「문 옆」이 「성문」이었다. */
+/** 이름표가 그 물건 ID/이름을 직접 가리키는 칸들의 덩이. */
 function findObjectBox(project: Project, map: GameMap, word: string, room: RoomRect | undefined, near: Cell, declared?: Uint8Array): { x0: number; y0: number; x1: number; y1: number; label: string } | undefined {
-  const aliases = objectAliases(word).map((a) => a.toLowerCase());
+  const want = word.trim().toLowerCase();
   const ts = project.tilesets[map.tilesetId];
   let best: { x0: number; y0: number; x1: number; y1: number; label: string; score: number } | undefined;
-  // 1) structurePlacements 에 기록된 다중 타일 킷(표지판·집·기물)이면 전체 발자국을 그대로 쓴다.
-  for (const p of map.structurePlacements ?? []) {
+  if (!declared) for (const p of map.structurePlacements ?? []) {
     const kit = ts?.structureKits?.find((k) => k.id === p.kitId);
     const label = kit?.name ?? p.kitId;
-    if (!aliases.some((a) => labelHasWord(label, a) || labelHasWord(p.kitId, a))) continue;
+    if (!(p.kitId.toLowerCase() === want || labelHasWord(label, want) || labelHasWord(p.kitId, want))) continue;
     const x0 = p.x, y0 = p.y, x1 = p.x + p.w - 1, y1 = p.y + p.h - 1;
     if (room && !inRoom(room, { x: Math.floor((x0 + x1) / 2), y: Math.floor((y0 + y1) / 2) }, 1)) continue;
     const score = p.w * p.h * 2 + 4 - dist({ x: (x0 + x1) / 2, y: (y0 + y1) / 2 }, near) * 0.3;
@@ -198,7 +207,11 @@ function findObjectBox(project: Project, map: GameMap, word: string, room: RoomR
     if (typeof t !== "number" || t < 0) return undefined;
     const label = tileLabel(project, map, t);
     let ok = labelCache.get(t);
-    if (ok === undefined) { ok = !!label && aliases.some((a) => labelHasWord(label, a)) && !/바닥|floor/i.test(label); labelCache.set(t, ok); }
+    if (ok === undefined) {
+      const low = label.toLowerCase();
+      ok = !!label && (low === want || labelHasWord(label, want)) && !low.includes("floor") && !label.includes("바닥");
+      labelCache.set(t, ok);
+    }
     return ok ? label : undefined;
   };
   const hasUpperArt = (idx: number): boolean => ((upperOverlay?.[idx] ?? -1) >= 0) || ((upper?.[idx] ?? -1) >= 0);
@@ -226,7 +239,7 @@ function findObjectBox(project: Project, map: GameMap, word: string, room: RoomR
         if (hit[n] && !seen[n]) { seen[n] = 1; q.push(n); }
       }
     }
-    if (q.some((idx) => hasUpperArt(idx))) {
+    if (!declared && q.some((idx) => hasUpperArt(idx))) {
       const expSeen = new Set<number>(q);
       const eq = [...q];
       let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
@@ -375,9 +388,8 @@ export function resolveWhere(
   // 실내 사람은 문 곁·가구의 하나뿐인 접근 칸·다른 사람 바로 위아래·양탄자 가운데를 피한다(personSpotCost).
   const spotCtx = !fp && indoor ? personSpotContext(project, map, opts.exceptId) : undefined;
   const spotCost = (c: Cell): number => (spotCtx ? personSpotCost(project, map, c, spotCtx) : 0);
-  // 바깥 맵의 사람은 지붕·나무 머리·기둥 머리 그림 밑(걸을 수 있지만 윗층 그림이 덮는 칸)에 서지 않는다 — 가려져 안 보이고, 끝맺음이 한 칸 옮기면
-  // 출구 마감 지문이 낡아 다시 돌 횟수를 쓴다(2026-11-13 은행 jrpg-w2: 광장 한가운데 기념 기둥 머리 밑에 선 주민 → 늦게 지은 오프닝이 마감을 못 받음).
-  const coverCost = (c: Cell): number => (!fp && !indoor && coveredCell(project, map, c.x, c.y) ? 8 : 0);
+  // 실내·실외 모두 사람은 제 칸(y)이나 머리 칸(y-1)을 덮는 ★ 상층 그림(지붕·수관·승강기 상단·2행 가구 윗칸) 밑에 서지 않는다.
+  const coverCost = (c: Cell): number => (!fp && headOrBodyCoveredCell(project, map, c.x, c.y) ? 10 : 0);
   const pick = (score: (c: Cell) => number): Cell | undefined => {
     const ranked = cells.map((c) => ({ c, s: score(c) + roadCost(c) + spotCost(c) + coverCost(c) })).filter((r) => Number.isFinite(r.s)).sort((a, b) => a.s - b.s);
     let tries = 0;
@@ -391,7 +403,9 @@ export function resolveWhere(
 
   // 칸을 직접 줬으면 가장 가까운 쓸 수 있는 칸. 자리 낱말과 함께 온 (0,0) 은 정한 칸이 아니라 선택 칸을 기본값으로 채운 것이다
   // (GPT 계열 — 「벽난로 앞」 과 at:{0,0} 이 같이 와 낱말을 버리고 맵 모서리 근처에 섰다). 모서리를 가리키려면 낱말 없이 at 만 준다.
-  const givenAt = opts.at && !(opts.at.x === 0 && opts.at.y === 0 && word?.trim()) ? opts.at : undefined;
+  const coordHit = !opts.at && word ? COORD_RE.exec(word) : null;
+  const parsedCoord: Cell | undefined = coordHit ? { x: Number(coordHit[1]), y: Number(coordHit[2]) } : undefined;
+  const givenAt = opts.at && !(opts.at.x === 0 && opts.at.y === 0 && word?.trim()) ? opts.at : parsedCoord;
   if (givenAt) {
     const at = givenAt;
     const c = pick((q) => dist(q, at));
@@ -465,11 +479,20 @@ export function resolveWhere(
   }
   const sideName: Record<Side, string> = { north: "북쪽 벽", south: "남쪽 벽", east: "동쪽 벽", west: "서쪽 벽" };
 
-  // 가게 주인은 카운터 뒤(북쪽)에 선다 — 「카운터 앞」이라 써도 손님 자리(남쪽)에 세우지 않는다(2026-10-25 J6: 무기점 주인이 빈 바닥 너머로 말했다).
+  // 가게 주인은 플레이어가 말을 걸 수 있는 자리에 한해 카운터·탁자 뒤(북쪽)에 선다.
+  // 일반 카운터는 너머 대화가 안 되므로(테이블·탁자·책상만 허용) 옆칸 직접 도달 또는 탁자 너머 도달이 가능한 칸만 고른다.
+  const canPlayerTalkTo = (c: Cell): boolean =>
+    DIRS.some(([dx, dy]) => {
+      const n = { x: c.x + dx, y: c.y + dy };
+      return inside(n) && !!reach[n.y * w + n.x] && !blockers.has(n.y * w + n.x);
+    })
+    || counterApproachCells(project.tilesets[map.tilesetId], map, c).some(
+      (a) => inside(a) && !!reach[a.y * w + a.x] && !blockers.has(a.y * w + a.x),
+    );
   const keeper = !fp && isShopkeeperName(`${opts.role ?? ""}`);
   if (keeper && intent.kind !== "near" && intent.kind !== "entrance" && intent.kind !== "door" && indoor) {
-    const behind = cells.filter((c) => counterSide(project, map, c) === "behind" && (!room || inRoom(room, c)));
-    const c = behind.length ? pick((q) => (counterSide(project, map, q) === "behind" && (!room || inRoom(room, q)) ? dist(q, start) * 0.05 : Infinity)) : undefined;
+    const behind = cells.filter((c) => counterSide(project, map, c) === "behind" && canPlayerTalkTo(c) && (!room || inRoom(room, c)));
+    const c = behind.length ? pick((q) => (counterSide(project, map, q) === "behind" && canPlayerTalkTo(q) && (!room || inRoom(room, q)) ? dist(q, start) * 0.05 : Infinity)) : undefined;
     if (c) return done(c, { how: "카운터 뒤(주인 쪽)", face: "down" });
   }
   if (intent.kind === "near" && intent.object) {

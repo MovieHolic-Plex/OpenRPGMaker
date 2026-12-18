@@ -23,5 +23,5 @@ export function mapMusicVarietyProblems(project: Project): Finding[] {
   }
   const [track] = tracks;
   const playback = track === undefined ? "모두 무음이다" : `모두 같은 곡(${track})을 튼다`;
-  return [tagged("game", "음악 다양성", `이야기 맵 ${maps.length}장이 ${playback}. recommend_bgm{scene:'town'|'field'|'dungeon', query} 로 곡을 고르고 set_game_audio{role:'maps', mapIds:[…], resourceId} 로 맵 종류마다 다른 곡을 건다(보스전은 role:'boss').`)];
+  return [tagged("game", "음악 다양성", `이야기 맵 ${maps.length}장이 ${playback}. store_find_music{scene:'town'|'field'|'dungeon', query, mood} → store_install(스토어 미연결 시 recommend_bgm)로 곡을 고르고 set_game_audio{role:'maps', mapIds:[…], resourceId} 로 맵 종류마다 다른 곡을 건다(보스전은 role:'boss').`)];
 }

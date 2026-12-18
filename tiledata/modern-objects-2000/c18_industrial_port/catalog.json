@@ -1,0 +1,857 @@
+{
+  "category": "c18_industrial_port",
+  "nameKo": "공장·창고·항만·공사장",
+  "total": 100,
+  "batches": {
+    "c18_b01": {
+      "title": "물류창고 파렛트랙·지게차·택배 분류 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-pallet-rack-3t",
+          "nameKo": "물류창고 3단 대형 오렌지·블루 파렛트랙",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy industrial warehouse blue-upright and orange-beam 3-tier steel pallet rack stacked with shrink-wrapped cardboard pallets"
+        },
+        {
+          "id": "mo2k-c18-forklift-yellow",
+          "nameKo": "창고 노란색 전동 지게차(포크리프트)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact bright-yellow industrial electric warehouse forklift with roll cage, flashing amber beacon, and steel lifting forks"
+        },
+        {
+          "id": "mo2k-c18-pallet-jack-hand",
+          "nameKo": "수동 핸드파렛트 트럭(자키) & 목재파렛트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Bright-orange hydraulic manual pallet jack lifting a timber shipping pallet stacked with taped brown delivery boxes"
+        },
+        {
+          "id": "mo2k-c18-parcel-conveyor",
+          "nameKo": "택배 물류센터 자동 바코드 분류 컨베이어",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long steel warehouse roller conveyor belt with overhead red-laser barcode scanner arch sorting taped courier parcels"
+        },
+        {
+          "id": "mo2k-c18-roll-cage-cart",
+          "nameKo": "물류 롤테이너 철망 카트 & 택배박스",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall galvanized wire-mesh rolling warehouse rolltainer cage cart packed neatly with labeled shipping cartons"
+        },
+        {
+          "id": "mo2k-c18-loading-dock-b",
+          "nameKo": "물류센터 도크 레벨러 & 고무 범퍼 도어",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial warehouse truck-loading dock bay with ribbed grey shutter door, yellow/black hazard bumpers, and dock signal light"
+        },
+        {
+          "id": "mo2k-c18-packing-bench-w",
+          "nameKo": "창고 포장 작업대 & 테이프·에어캡 롤",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Fulfillment packing workstation with overhead kraft-paper & bubble-wrap roll dispensers, shipping scale, and label printer"
+        },
+        {
+          "id": "mo2k-c18-pallet-stack-wd",
+          "nameKo": "창고 목재 파렛트 적재 더미 & 랩핑기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neatly stacked pile of weathered pine warehouse Euro-pallets beside a stretch-film pallet-wrapping turntable stand"
+        },
+        {
+          "id": "mo2k-c18-warehouse-scale",
+          "nameKo": "물류창고 대형 화물 바닥 전자저울",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy diamond-plate steel industrial platform cargo floor scale linked to a tall pole LED digital weight readout"
+        },
+        {
+          "id": "mo2k-c18-hand-truck-dolly",
+          "nameKo": "물류 구루마(핸드카트) & 종이박스 적재",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Blue folding flatbed platform push-trolley loaded with a tall stack of taped brown moving boxes and cargo straps"
+        }
+      ]
+    },
+    "c18_b02": {
+      "title": "스마트팩토리 CNC·로봇암·생산라인·제어반 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-robot-arm-orange",
+          "nameKo": "스마트공장 오렌지 산업용 6축 로봇암",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "KUKA-style vivid safety-orange articulated 6-axis industrial welding robot arm bolted to a yellow-striped safety pedestal"
+        },
+        {
+          "id": "mo2k-c18-cnc-mill-machine",
+          "nameKo": "정밀 가공공장 대형 CNC 머시닝센터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Enclosed white-and-navy industrial CNC vertical machining center with illuminated sliding window, coolant nozzles, and side control panel"
+        },
+        {
+          "id": "mo2k-c18-plc-control-cab",
+          "nameKo": "공장 자동화 PLC 전기제어반 & 경광등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Light-grey industrial steel electrical PLC control cabinet crowned with a red/amber/green tower stack-light and analog gauges"
+        },
+        {
+          "id": "mo2k-c18-assembly-belt-ln",
+          "nameKo": "전자공장 자동 조립 컨베이어 & 검사기",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean factory automated green-belt electronics assembly conveyor carrying green PCB circuit boards under an inspection camera hood"
+        },
+        {
+          "id": "mo2k-c18-hydraulic-press",
+          "nameKo": "금속 프레스 공장 대형 유압 프레스기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy industrial teal-blue steel C-frame hydraulic stamping press machine with twin safety light curtains and red stop buttons"
+        },
+        {
+          "id": "mo2k-c18-welding-booth-sp",
+          "nameKo": "철공소 용접 작업대 & 그린 차광 커튼",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial steel welding table cluttered with clamps, MIG welder unit, welding helmet, and translucent green safety curtain screen"
+        },
+        {
+          "id": "mo2k-c18-air-compressor-i",
+          "nameKo": "공장 대형 블루 산업용 에어콤프레셔 탱크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Horizontal royal-blue industrial pressurized air-compressor tank topped with twin cast-iron piston pumps, pressure dial, and coiled hose"
+        },
+        {
+          "id": "mo2k-c18-factory-kpi-brd",
+          "nameKo": "공장 현장 무재해 현황판 & 생산목표 전광판",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Industrial green-and-white factory safety board displaying glowing LED 'SAFE DAYS: 365' and production target counters"
+        },
+        {
+          "id": "mo2k-c18-agv-factory-bot",
+          "nameKo": "스마트팩토리 자율주행 물류로봇(AGV)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low-profile yellow-and-charcoal autonomous factory AGV mobile transport robot with cyan LIDAR bumper carrying a blue parts tote"
+        },
+        {
+          "id": "mo2k-c18-lathe-metalwork",
+          "nameKo": "기계공장 정밀 범용 선반(메탈 레이스)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic industrial slate-green metalworking precision lathe machine with chuck, carriage handwheels, work lamp, and curled steel shavings"
+        }
+      ]
+    },
+    "c18_b03": {
+      "title": "공구함·철물·드럼통·산업안전·배관 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-tool-chest-red",
+          "nameKo": "정비·공장 대형 레드 이동식 서랍 공구함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Gleaming crimson Snap-on style rolling steel mechanic's multi-drawer tool chest topped with wrenches and a socket case"
+        },
+        {
+          "id": "mo2k-c18-tool-pegboard-wk",
+          "nameKo": "작업실 공구 벽면 페그보드 & 바이스 작업대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy steel-and-oak workshop bench with blue bench vise below a dense pegboard neatly hung with hammers, saws, and wrenches"
+        },
+        {
+          "id": "mo2k-c18-oil-drums-trio",
+          "nameKo": "공장 위험물 드럼통 3종(레드·블루·옐로)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of three ribbed 55-gallon industrial steel oil & chemical drums in crimson, royal blue, and hazard yellow on a spill pallet"
+        },
+        {
+          "id": "mo2k-c18-ibc-chemical-tk",
+          "nameKo": "공장 철망 케이지 IBC 대형 액체탱크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Translucent white plastic 1000L industrial IBC chemical tote tank encased in a galvanized tubular steel grid cage on a pallet"
+        },
+        {
+          "id": "mo2k-c18-gas-cylinder-rk",
+          "nameKo": "용접용 산소·아르곤 고압가스통 보관랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Chained steel industrial safety cage upright-holding green oxygen, maroon acetylene, and grey argon high-pressure gas cylinders"
+        },
+        {
+          "id": "mo2k-c18-hazard-cabinet",
+          "nameKo": "공장 노란색 인화성 위험물 방화 보관함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright safety-yellow double-door OSHA flammable liquid steel storage cabinet labeled with red flame hazard diamond placards"
+        },
+        {
+          "id": "mo2k-c18-eye-wash-safety",
+          "nameKo": "공장 비상 세안·안전샤워 스테이션",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "High-visibility safety-green and yellow industrial emergency eyewash bowl and overhead drench shower pole with green cross sign"
+        },
+        {
+          "id": "mo2k-c18-hardhat-vest-rk",
+          "nameKo": "현장 입구 안전모·안전조끼·보호구 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Jobsite safety rack neatly hanging white & yellow construction hardhats, neon reflective safety vests, and work gloves"
+        },
+        {
+          "id": "mo2k-c18-industrial-pipe",
+          "nameKo": "공장 대형 밸브 매니폴드 & 압력계 배관",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy industrial steel steam-and-water pipe manifold fitted with crimson wheel shutoff valves, brass pressure gauges, and flange bolts"
+        },
+        {
+          "id": "mo2k-c18-parts-bin-rack",
+          "nameKo": "공장 볼트·너트 컬러 부품함 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Workshop steel louvered shelving rack packed with rows of neatly sorted blue, red, and yellow stackable plastic hardware parts bins"
+        }
+      ]
+    },
+    "c18_b04": {
+      "title": "항만 컨테이너·부두·선박 화물·크레인 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-container-red",
+          "nameKo": "항만 20ft 레드 코러게이트 해상 컨테이너",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic corrugated crimson-red 20-foot steel intermodal shipping container with heavy steel locking bars, white serial stencil, and corner castings"
+        },
+        {
+          "id": "mo2k-c18-container-blue",
+          "nameKo": "항만 20ft 네이비 블루 해상 컨테이너(개방)",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated royal-blue shipping container with weathered ribs, cargo seal markings, and visible wooden crate stacks inside a cracked door"
+        },
+        {
+          "id": "mo2k-c18-container-reefer",
+          "nameKo": "항만 화이트 냉동·냉장 리퍼 컨테이너",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crisp white insulated maritime refrigerated reefer container fitted with an integrated front cooling fan grille and digital temp unit"
+        },
+        {
+          "id": "mo2k-c18-port-bollard-hd",
+          "nameKo": "부두 대형 주철 선박 계류 볼라드 & 굵은 밧줄",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Massive weathered yellow-painted cast-iron harbor mooring bollard wrapped tightly in thick coiled marine hawser rope"
+        },
+        {
+          "id": "mo2k-c18-cargo-crate-wood",
+          "nameKo": "항만 수출용 대형 목재 화물 크레이트 2종",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy diagonally-braced pine export shipping crates stamped with fragile glass & up-arrow stencils beside steel banding straps"
+        },
+        {
+          "id": "mo2k-c18-fishing-nets-b",
+          "nameKo": "어항 부두 그물망·주황 부표·어획물 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Authentic harbor pier vignette of piled emerald fishing nets, glossy orange glass/plastic floats, and blue iced seafood baskets"
+        },
+        {
+          "id": "mo2k-c18-port-gate-check",
+          "nameKo": "부두 항만 보안 검문 초소 & 차단바",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Harbor terminal white-and-navy security checkpoint guard cabin with striped cargo barrier arm and glowing 'PORT GATE' sign"
+        },
+        {
+          "id": "mo2k-c18-anchor-chain-dk",
+          "nameKo": "선착장 대형 철제 닻(앵커) & 녹슨 사슬",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Monumental dark-iron ship's anchor resting on timber dunnage beside a coiled heap of heavy rust-patinated maritime chain links"
+        },
+        {
+          "id": "mo2k-c18-dock-crane-base",
+          "nameKo": "부두 소형 화물 지브 크레인(호이스트)",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Bright-yellow pedestal harbor pier slewing jib crane with taut steel hoist cable, yellow-striped hook block, and counterweights"
+        },
+        {
+          "id": "mo2k-c18-dock-buoy-bell",
+          "nameKo": "항만 정비장 붉은 해상 등부표(부이)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall crimson maritime navigation channel lattice buoy sitting on the dockyard for maintenance with solar beacon lantern on top"
+        }
+      ]
+    },
+    "c18_b05": {
+      "title": "건설현장 비계·믹서·발전기·자재·펜스 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-scaffold-frame",
+          "nameKo": "공사장 강관 비계(아시바) 2단 발판",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Two-tier galvanized steel construction scaffolding frame with cross braces, perforated metal catwalk planks, and climbing ladder"
+        },
+        {
+          "id": "mo2k-c18-cement-mixer-or",
+          "nameKo": "공사장 오렌지 전동 시멘트 믹서기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wheeled bright-orange tilted-drum portable construction concrete mixer splattered with wet grey mortar beside cement bags"
+        },
+        {
+          "id": "mo2k-c18-diesel-generator",
+          "nameKo": "건설현장 대형 방음 디젤 발전기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial bright-yellow soundproofed portable construction diesel generator box with exhaust stack, louvers, and heavy power cables"
+        },
+        {
+          "id": "mo2k-c18-site-office-box",
+          "nameKo": "공사현장 조립식 컨테이너 현장사무실",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-blue prefabricated construction-site office cabin with aluminum window, air-conditioner unit, entrance step, and 'SITE OFFICE' plaque"
+        },
+        {
+          "id": "mo2k-c18-portable-toilet",
+          "nameKo": "공사현장 이동식 간이화장실(블루)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic royal-blue molded-plastic construction jobsite portable toilet cabin with white roof vent pipe and occupancy lock"
+        },
+        {
+          "id": "mo2k-c18-brick-pallet-st",
+          "nameKo": "공사장 적벽돌·시멘트포대 자재 파렛트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Jobsite material staging pallet stacked neatly with terracotta red bricks, grey Portland cement sacks, and a metal mortar trough"
+        },
+        {
+          "id": "mo2k-c18-rebar-ibeam-stk",
+          "nameKo": "공사장 H빔 철골·철근 묶음 적재",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy construction-yard stack of primer-red structural steel H-beams and bundled ribbed rebar rods resting on timber cribbing"
+        },
+        {
+          "id": "mo2k-c18-site-fence-rpp",
+          "nameKo": "공사현장 가설 방음벽(RPP) & 안전수칙",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall light-grey ribbed construction perimeter noise-barrier wall panel striped with yellow/black base and 'SAFETY FIRST' green banner"
+        },
+        {
+          "id": "mo2k-c18-light-tower-job",
+          "nameKo": "야간 공사현장 이동식 투광 조명탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Wheeled yellow construction-site telescoping floodlight trailer mast beaming bright white halogen work lamps downward"
+        },
+        {
+          "id": "mo2k-c18-cable-spool-big",
+          "nameKo": "공사장 대형 목재 전력 케이블 드럼릴",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Giant weathered wooden industrial cable drum spool wound thickly with heavy black high-voltage underground power cable"
+        }
+      ]
+    },
+    "c18_b06": {
+      "title": "에너지·발전소·변전소·신재생·수처리 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-substation-tr",
+          "nameKo": "변전소 대형 고압 변압기 & 애자 부싱",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial grey high-voltage electrical substation power transformer with cooling fin banks and tall ceramic porcelain insulator bushings"
+        },
+        {
+          "id": "mo2k-c18-battery-ess-cab",
+          "nameKo": "신재생 에너지 대용량 ESS 배터리 컨테이너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek white-and-emerald grid-scale Energy Storage System (ESS) battery bank cabinet with glowing cyan charge bar and cooling louvers"
+        },
+        {
+          "id": "mo2k-c18-solar-tracker-g",
+          "nameKo": "태양광 발전소 대형 추적식 솔라패널",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Industrial ground-mounted dual-axis pedestal solar power array angled crisply with deep-blue crystalline photovoltaic cells"
+        },
+        {
+          "id": "mo2k-c18-hydrogen-tank-h",
+          "nameKo": "수소충전소 고압 수소 저장 탱크 뱅크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean futuristic white-and-cyan horizontally stacked high-pressure hydrogen storage cylinders labeled 'H2' inside a steel frame"
+        },
+        {
+          "id": "mo2k-c18-boiler-furnace",
+          "nameKo": "공장·기계실 대형 산업용 증기 보일러",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy matte-blue horizontal industrial steam boiler furnace with bright red burner head, pressure dial, and insulated flue pipe"
+        },
+        {
+          "id": "mo2k-c18-water-pump-skid",
+          "nameKo": "정수장·기계실 대형 원심 펌프 스키드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial steel-skid mounted twin blue electric centrifugal water pumps connected to flanged pipes and red check valves"
+        },
+        {
+          "id": "mo2k-c18-silo-grain-mini",
+          "nameKo": "공장 원료 저장 원통형 스텐 사일로 호퍼",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall gleaming silver cylindrical factory raw-material storage silo tank tapering to a bottom discharge hopper on steel legs"
+        },
+        {
+          "id": "mo2k-c18-cooling-tower-i",
+          "nameKo": "공장 옥외 원형 냉각수 쿨링타워",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial fiberglass light-blue circular water cooling tower with top fan shroud, side maintenance ladder, and misty vapor top"
+        },
+        {
+          "id": "mo2k-c18-telecom-tower-b",
+          "nameKo": "산업단지 5G·마이크로웨이브 통신 철탑 기지국",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Galvanized lattice steel industrial communications mast fitted with white 5G sector antennas, drum relay dish, and red beacon"
+        },
+        {
+          "id": "mo2k-c18-scada-control-r",
+          "nameKo": "발전소 중앙제어실(SCADA) 대형 감시 콘솔",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "High-tech power-plant SCADA operations console desk with triple glowing schematic grid displays, mimic dials, and red emergency stop"
+        }
+      ]
+    },
+    "c18_b07": {
+      "title": "철도차량기지·화물역·광산·채석장 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-rail-buffer-stp",
+          "nameKo": "철도 종점 선로 차막이(버퍼 스톱)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy weathered steel railway track end buffer-stop painted with bright red-and-white warning stripes and twin round bumpers"
+        },
+        {
+          "id": "mo2k-c18-rail-signal-mast",
+          "nameKo": "철도 화물선 3색 갠트리 신호기 기둥",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Slender railway steel mast mounting a black hooded 3-aspect red/amber/green signal head, ladder rungs, and relay cabinet"
+        },
+        {
+          "id": "mo2k-c18-rail-switch-lev",
+          "nameKo": "차량기지 수동 선로전환기(포인트 레버)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic yellow-and-black weighted cast-iron railway yard manual track switch throw-lever beside steel rail sleepers"
+        },
+        {
+          "id": "mo2k-c18-mine-ore-cart",
+          "nameKo": "광산·터널 공사 레일 광차(트럭카트)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rugged rusted-steel narrow-gauge tunnel excavation rail tipper cart brimming with crushed grey granite boulders and gravel"
+        },
+        {
+          "id": "mo2k-c18-hopper-chute-gr",
+          "nameKo": "채석장 골재·자갈 배출 호퍼 슈트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated weathered steel quarry gravel-loading funnel hopper on braced H-beam legs pouring a neat pyramid of pale crushed stone"
+        },
+        {
+          "id": "mo2k-c18-conveyor-bulk",
+          "nameKo": "골재장 경사 벌크 자갈 컨베이어 벨트",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Inclined steel truss industrial bulk-aggregate conveyor belt carrying dark gravel upward over rubber idler rollers"
+        },
+        {
+          "id": "mo2k-c18-train-wheelset",
+          "nameKo": "철도 차량기지 예비 철도차륜 대차(보기)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy industrial machined-steel locomotive wheelset axle assembly resting on yellow safety chocks in a rail maintenance depot"
+        },
+        {
+          "id": "mo2k-c18-tunnel-fan-jet",
+          "nameKo": "터널·지하공사 대형 제트 환기 송풍기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cylindrical safety-yellow industrial tunnel axial ventilation jet-fan turbine with protective front mesh grille and exhaust duct"
+        },
+        {
+          "id": "mo2k-c18-weighbridge-cab",
+          "nameKo": "덤프트럭 계근대(트럭 스케일) 검수 초소",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Quarry/freight-yard compact steel weighbridge scale-house booth with glowing red LED tonnage sign reading '24.8t'"
+        },
+        {
+          "id": "mo2k-c18-sand-gravel-pile",
+          "nameKo": "공사장·골재장 모래·자갈 야적 더미 & 삽",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Mounded golden construction sand & grey crushed-stone stockpile edged with concrete retention blocks and a leaning steel shovel"
+        }
+      ]
+    },
+    "c18_b08": {
+      "title": "식품공장·양조장·정미소·재활용센터 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-brewery-tank-ss",
+          "nameKo": "수제맥주 양조장 스텐 발효 브라이트탱크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gleaming mirror-polished conical stainless-steel craft-brewery fermentation tank with pressure gauge, sight glass, and sanitary pipes"
+        },
+        {
+          "id": "mo2k-c18-bottling-line-f",
+          "nameKo": "음료·맥주공장 자동 병입·라벨링 라인",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean stainless-steel beverage bottling conveyor line marching neat rows of emerald glass bottles beneath a filler capping head"
+        },
+        {
+          "id": "mo2k-c18-keg-stack-metal",
+          "nameKo": "양조장 스텐 생맥주 케그통 4개 파렛트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Four brushed-stainless beer kegs strapped neatly onto a blue plastic brewery pallet ready for bar dispatch"
+        },
+        {
+          "id": "mo2k-c18-cold-storage-dr",
+          "nameKo": "식품창고 대형 스텐 냉동창고 슬라이딩도어",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Thick insulated stainless walk-in cold-storage freezer sliding door with heavy lever latch, '-18°C' LED display, and plastic strip curtain"
+        },
+        {
+          "id": "mo2k-c18-scrap-baler-pr",
+          "nameKo": "재활용센터 폐지·캔 압축 베일러 기계",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial forest-green hydraulic cardboard & aluminum-can recycling baler machine beside a tightly wired cube of crushed boxes"
+        },
+        {
+          "id": "mo2k-c18-scrap-metal-bin",
+          "nameKo": "고물상·재활용장 대형 철제 고철 스킵 컨테이너",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered blue-grey open-top industrial roll-off scrap-metal skip bin overflowing with twisted pipes, gears, and sheet steel"
+        },
+        {
+          "id": "mo2k-c18-grain-sacks-pal",
+          "nameKo": "식자재창고 밀가루·쌀 20kg 포대 파렛트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crisply stacked warehouse timber pallet piled high with plump beige woven burlap & kraft flour/rice sacks"
+        },
+        {
+          "id": "mo2k-c18-cleanroom-airsh",
+          "nameKo": "반도체·식품공장 클린룸 에어샤워 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sterile white-and-glass high-tech factory cleanroom air-shower entry booth glowing soft cyan with stainless air-jet nozzles"
+        },
+        {
+          "id": "mo2k-c18-coffee-roast-xl",
+          "nameKo": "대형 로스터리 공장 산업용 원두 로스터",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy matte-black and brass industrial 30kg coffee bean roasting drum connected to a circular cooling tray & chaff cyclone tower"
+        },
+        {
+          "id": "mo2k-c18-milk-pasteurize",
+          "nameKo": "유가공 공장 스텐 살균 탱크 & 배관 패널",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sanitary stainless-steel dairy-plant pasteurizer tank cluster with curved milk transfer tubes and glowing digital temp monitor"
+        }
+      ]
+    },
+    "c18_b09": {
+      "title": "중장비 어태치먼트·소형장비·공사 도구 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-mini-excavator",
+          "nameKo": "공사장 노란색 미니 굴착기(포크레인)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Compact bright-yellow rubber-tracked mini hydraulic construction excavator with glass cab, articulated boom arm, and toothed steel bucket"
+        },
+        {
+          "id": "mo2k-c18-scissor-lift-yl",
+          "nameKo": "창고·현장 전동 시저리프트 고소작업대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Safety-orange and steel mobile electric scissor-lift aerial work platform with criss-cross hydraulic struts and top guardrail deck"
+        },
+        {
+          "id": "mo2k-c18-road-roller-sm",
+          "nameKo": "아스팔트 공사 소형 진동 롤러 장비",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact yellow-and-black walk-behind/ride-on asphalt compaction road roller with heavy steel cylindrical drum"
+        },
+        {
+          "id": "mo2k-c18-plate-compactor",
+          "nameKo": "보도블록 공사 콤팩터 다짐기 & 컷팅기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Construction sidewalk paving equipment pair: yellow vibrating plate compactor beside a wheeled red concrete floor saw"
+        },
+        {
+          "id": "mo2k-c18-jackhammer-cart",
+          "nameKo": "도로 굴착 착암기(브레이커) & 에어호스",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy pneumatic street-breaking jackhammer leaning on a yellow wheel cart trailing a thick coiled air-compressor hose"
+        },
+        {
+          "id": "mo2k-c18-survey-total-st",
+          "nameKo": "토목 측량 삼각대 토탈스테이션(광파기)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Bright-yellow surveyor's aluminum tripod mounting a precision orange-and-black optical total-station laser transit instrument"
+        },
+        {
+          "id": "mo2k-c18-site-wheelbarrow",
+          "nameKo": "공사장 철제 손수레(리야카) & 모래·삽",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Weathered blue steel construction wheelbarrow heaped with grey mortar mix, brick trowel, and rubber boots beside it"
+        },
+        {
+          "id": "mo2k-c18-step-ladder-al",
+          "nameKo": "현장 대형 알루미늄 A형 사다리 & 페인트통",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall silver folding aluminum construction A-frame stepladder perched with a yellow paint bucket, roller, and warning cone"
+        },
+        {
+          "id": "mo2k-c18-flood-pump-hose",
+          "nameKo": "현장 배수 엔진 양수기 & 대형 배수호스",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Red tubular-frame portable gasoline dewatering pump connected to a flat-rolled blue heavy-duty discharge hose"
+        },
+        {
+          "id": "mo2k-c18-site-blueprint-t",
+          "nameKo": "공사현장 설계도면 테이블 & 안전모",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plywood sawhorse jobsite supervisor table spread with unrolled architectural blue-line drawings, yellow hardhat, radio, and coffee thermos"
+        }
+      ]
+    },
+    "c18_b10": {
+      "title": "공장·창고·현장 바닥 소품 & 안전 디테일 10종",
+      "items": [
+        {
+          "id": "mo2k-c18-fire-ext-cart",
+          "nameKo": "공장 대형 바퀴식 소화기 카트 & 모래함",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Bright-crimson industrial wheeled large-capacity fire-extinguisher cylinder beside a red metal fire-sand bucket"
+        },
+        {
+          "id": "mo2k-c18-cable-reel-orange",
+          "nameKo": "현장 오렌지 산업용 공업 리드선 릴",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy-duty safety-orange industrial extension-cord steel reel wound with thick black jobsite power cable"
+        },
+        {
+          "id": "mo2k-c18-jerrycans-fuel",
+          "nameKo": "현장 경유·휘발유 금속 제리캔 3개 세트",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Row of rugged stamped-steel military/industrial fuel jerrycans in crimson gasoline red, diesel yellow, and olive drab"
+        },
+        {
+          "id": "mo2k-c18-work-light-tripod",
+          "nameKo": "현장 2구 LED 삼각대 작업등",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Yellow telescoping construction tripod work light beaming twin dazzling white LED floodlamp panels"
+        },
+        {
+          "id": "mo2k-c18-cardboard-bale-p",
+          "nameKo": "창고 접힌 택배박스 번들 & 랩롤 소품",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tidy warehouse staging bundle of flattened corrugated shipping cartons tied with twine beside clear stretch-wrap rolls"
+        },
+        {
+          "id": "mo2k-c18-shop-vac-drum",
+          "nameKo": "공장 업소용 대형 스텐 습식 진공청소기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy wheeled stainless-steel and yellow industrial wet/dry shop-vac drum cleaner with corrugated black suction hose"
+        },
+        {
+          "id": "mo2k-c18-spill-kit-drum",
+          "nameKo": "공장 노란색 화학물질 누출방제 키트통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright hazard-yellow industrial spill-response wheeled overpack drum stamped 'SPILL KIT' with white absorbent pads peeking out"
+        },
+        {
+          "id": "mo2k-c18-toolbox-drill-st",
+          "nameKo": "현장 전동드릴·임팩드라이버 & 공구박스",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact jobsite tradesman vignette: teal/yellow cordless power drill, spare battery charger, tape measure, and black tool case"
+        },
+        {
+          "id": "mo2k-c18-pallet-totes-blu",
+          "nameKo": "공장 파란색 플라스틱 부품 상자(단프라) 4단",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crisply interlocking stack of four royal-blue ribbed industrial plastic parts-tote crates with white barcode label cards"
+        },
+        {
+          "id": "mo2k-c18-safety-mirror-wh",
+          "nameKo": "물류창고 천장·벽면 돔형 안전 반사경 & 표지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warehouse aisle safety wall cluster featuring a gleaming domed convex forklift-warning mirror above a yellow 'FORKLIFT ZONE' sign"
+        }
+      ]
+    }
+  }
+}

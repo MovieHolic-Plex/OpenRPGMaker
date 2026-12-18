@@ -1,0 +1,1625 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-pirate-isles-pi01-pi03-2026-12-11 (270 Carbon Medium 1-pass pirate_isles sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-crn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-crn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-anc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-anc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-cap.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-cap"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-bol.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-bol"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-crt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-crt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-lnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-skf.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-skf"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-scl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-scl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-bel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-bel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b01/pieces/pi-w01-dck-net.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-dck-net"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-bar.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-bar"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-keg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-keg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-tbl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-bnc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-chd.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-chd"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-drt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-drt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-sgn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-pno.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-pno"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-fpl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-fpl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b02/pieces/pi-w01-tav-spl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-tav-spl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-map.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-map"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-glb.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-glb"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-bed.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-bed"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-dsk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-chs.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-chs"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-whl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-whl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-cab.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-cab"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-prt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-prt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-chr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-chr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b03/pieces/pi-w01-cap-rug.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-cap-rug"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-hul.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-hul"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-saw.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-saw"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-tar.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-tar"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-sal.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-sal"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-lum.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-lum"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-bch.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-bch"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-fig.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-fig"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-rop.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-rop"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-lad.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-lad"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b04/pieces/pi-w01-shy-shv.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shy-shv"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-can.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-can"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-blt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-blt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-pwd.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-pwd"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-swd.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-swd"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-gun.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-gun"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-frg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-frg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-anv.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-anv"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-mor.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-mor"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-trp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-trp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b05/pieces/pi-w01-arm-trgt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-arm-trgt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-spc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-spc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-jwl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-jwl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-slk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-slk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-fsh.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-fsh"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-frt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-frt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-map.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-map"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-rum.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-rum"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-pot.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-pot"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-cge.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-cge"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b06/pieces/pi-w01-mkt-tnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-mkt-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-mst.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-mst"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-htc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-htc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-bin.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-bin"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-hmk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-hmk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-gal.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-gal"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-lnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-bel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-bel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-flg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-flg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-crw.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-crw"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b07/pieces/pi-w01-shd-cln.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-shd-cln"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-dsk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-bnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-bnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-cge.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-cge"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-stk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-stk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-flg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-flg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-cel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-cel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-saf.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-saf"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-clk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-clk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-arm.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-arm"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b08/pieces/pi-w01-gov-crl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-gov-crl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-rck.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-rck"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-trp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-trp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-tub.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-tub"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-smk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-smk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-buo.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-buo"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-oar.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-oar"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-slt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-slt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-shl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-shl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-bnc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b09/pieces/pi-w01-fsh-pdl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-fsh-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-wel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-wel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-sgn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-fnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-brz.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-brz"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-wag.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-wag"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-fne.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-fne"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-brg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-brg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-tnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-lmp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi01_port_royale_tavern_dock/pi01_b10/pieces/pi-w01-prt-cob.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi01_port_royale_tavern_dock/pi-w01-prt-cob"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-plm.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-plm"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-pl2.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-pl2"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-ban.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-ban"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-mng.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-mng"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-bny.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-bny"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-frn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-frn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-hib.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-hib"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-bmb.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-bmb"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-mns.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-mns"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b01/pieces/pi-w02-flr-frd.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-flr-frd"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-crl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-crl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-rck.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-rck"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-arc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-arc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-clm.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-clm"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-drf.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-drf"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-tid.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-tid"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-tlt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-tlt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-str.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-str"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-snd.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-snd"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b02/pieces/pi-w02-bch-fpt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-bch-fpt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-bow.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-bow"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-rib.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-rib"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-mst.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-mst"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-whl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-whl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-can.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-can"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-box.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-box"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-anc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-anc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-fig.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-fig"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-row.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-row"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b03/pieces/pi-w02-wrk-plk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-wrk-plk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-tnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-fir.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-fir"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-hmk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-hmk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-log.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-log"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-dig.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-dig"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-wat.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-wat"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-tbl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-trc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-trc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-sig.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-sig"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b04/pieces/pi-w02-cmp-rug.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cmp-rug"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-tot.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-tot"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-st.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-st"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-alt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-alt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-brz.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-brz"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-arc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-arc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-drm.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-drm"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-msk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-msk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-plt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-plt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-idl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-idl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b05/pieces/pi-w02-tki-glp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-tki-glp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-hord.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-hord"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-skl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-skl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-stl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-stl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-chs.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-chs"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-crt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-crt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-cry.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-cry"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-lan.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-lan"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-bar.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-bar"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-bon.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-bon"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b06/pieces/pi-w02-cav-pdl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-cav-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-org.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-org"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-thr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-thr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-lnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-can.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-can"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-tbl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-flg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-flg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-bel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-bel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-mir.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-mir"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-hrg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-hrg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b07/pieces/pi-w02-ghs-mst.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-ghs-mst"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-vnt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-vnt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-obs.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-obs"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-gey.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-gey"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-brg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-brg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-crn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-crn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-chr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-chr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-fms.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-fms"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-cag.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-cag"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-crk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-crk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b08/pieces/pi-w02-vol-ash.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-vol-ash"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-brg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-brg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-twr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-twr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-trp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-trp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-pnd.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-pnd"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-vin.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-vin"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-cch.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-cch"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-sgn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-fng.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-fng"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-log.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-log"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b09/pieces/pi-w02-jng-stp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-jng-stp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-tel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-tel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-orr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-orr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-dsk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-rck.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-rck"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-frn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-frn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-clk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-clk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-bar.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-bar"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-mdl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-mdl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-ast.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-ast"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi02_tropical_lagoon_wreck_jungle/pi02_b10/pieces/pi-w02-nav-bks.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi02_tropical_lagoon_wreck_jungle/pi-w02-nav-bks"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-bat.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-bat"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-tow.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-tow"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-bar.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-bar"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-bcn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-amm.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-amm"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-gat.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-gat"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-bth.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-bth"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-chn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-chn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-drg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-drg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b01/pieces/pi-w03-frt-crst.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-frt-crst"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-pil.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-pil"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-alt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-alt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-thr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-thr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-st.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-st"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-arc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-arc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-hrp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-hrp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-amp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-amp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-orb.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-orb"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-kel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-kel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b02/pieces/pi-w03-sea-mos.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-mos"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-stg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-stg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-arc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-arc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-tbl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-bar.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-bar"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-whe.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-whe"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-fwr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-fwr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-msk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-msk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-keg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-keg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-mus.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-mus"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b03/pieces/pi-w03-fst-pet.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-fst-pet"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-bed.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-bed"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-bnk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-tub.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-tub"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-dsk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-med.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-med"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-cab.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-cab"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-wdr.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-wdr"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-wsh.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-wsh"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-chk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-chk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b04/pieces/pi-w03-inn-rug.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-inn-rug"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-stl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-stl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-prs.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-prs"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-bnk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-bln.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-bln"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-cst.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-cst"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-bll.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-bll"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-crt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-crt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-shf.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-shf"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-sgn.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b05/pieces/pi-w03-trd-cne.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-trd-cne"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-krk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-krk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-jaw.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-jaw"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-trl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-trl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-shk.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-shk"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-pel.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-pel"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-crb.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-crb"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-tut.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-tut"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-srl.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-srl"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-skp.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-skp"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b06/pieces/pi-w03-sea-wve.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-sea-wve"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-lng.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-lng"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-dav.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-dav"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-pum.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-pum"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-cap.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-cap"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-flc.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-flc"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-bkt.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-bkt"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-cag.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-cag"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-blg.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-blg"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-rng.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-rng"
+    },
+    {
+      "png": "tiledata/world-objects/pirate_isles/pi03_sea_fortress_undersea_fest/pi03_b07/pieces/pi-w03-shp-grd.png",
+      "kind": "other",
+      "chipset": "pirate_isles",
+      "label": "pirate_isles/world_objects/pi03_sea_fortress_undersea_fest/pi-w03-shp-grd"
+    }
+  ]
+}

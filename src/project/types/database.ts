@@ -372,6 +372,8 @@ export interface SkillRecord {
   movePriority?: number;
   /** 실시간 액션 전투에서 캐스트 가능한 액션 스킬. 생략 시 턴제 전용. */
   actionSkill?: ActionSkillProfile;
+  /** 현장 커맨드 전투(fieldCommand) 전용 공간 도형·이동·넉백·엄폐 규격. 생략 시 scope/area 로부터 자동 추론. */
+  fieldSkill?: FieldSkillProfile;
   /** 연계기(듀얼·트리플·4인 테크): 함께 쓰는 배우 2~4명(시전자 포함, COMBO_MAX_ACTORS). 모두 준비돼야 쓸 수 있고 각자 MP·턴을 소비한다. */
   comboActorIds?: ActorId[];
   /**
@@ -558,13 +560,154 @@ export interface ActionChargeTier {
   multiplier: number;
 }
 
+export type ActionWeaponArchetypeId = "sword" | "spear" | "dagger" | "heavy" | "ranged";
+
 export interface ActionWeaponProfile {
-  /** 스윙 부채꼴 reach. 생략 시 시스템 기본(1). */
+  /** 무기 전투 아키타입. 생략 시 무기 ID·이름에서 자동 추론(검/창/단검/중무기/원거리). */
+  archetype?: ActionWeaponArchetypeId;
+  /** 스윙 부채꼴/찌르기 reach. 생략 시 아키타입 기본(창 2, 그 외 1). */
   swingRange?: number;
   /** 스윙 쿨다운. 생략 시 시스템 기본. */
   swingCooldownMs?: number;
   /** 스윙 데미지 가산. 생략 시 0. */
   swingDamageBonus?: number;
+  /** 콤보 막타(피니셔) 피해 배율 오버라이드(1.0~3.5). 생략 시 아키타입 기본. */
+  finisherMultiplier?: number;
+  /** 무기별 넉백 강도 배율(0~2.5). 0 이면 밀지 않음, 생략 시 1.0. */
+  knockbackScale?: number;
+  /** 보스 체간(Poise) 1타 감쇄량 오버라이드(1~200). 생략 시 아키타입 기본. */
+  poiseDamage?: number;
+  /** 분리형 무기 피벗(비-Actor1) 시각 크기 배율(0.5~2.0). 생략 시 1.0. */
+  visualScale?: number;
+  /** 소울라이크 3단 커밋먼트 선딜(ms). 생략 시 아키타입 기본. */
+  startupMs?: number;
+  /** 소울라이크 3단 커밋먼트 유효 판정(ms). 생략 시 아키타입 기본. */
+  activeMs?: number;
+  /** 소울라이크 3단 커밋먼트 발묶임 후딜(ms). 생략 시 아키타입 기본. */
+  recoveryMs?: number;
+  /** 방패 장비 전용 가드 안정도(0~85). 높을수록 피격 스태미나 차감이 줄어든다. */
+  shieldStability?: number;
+}
+
+export type FieldCommandPreset = "classic" | "tacticalMove" | "terrainPhysics";
+export type FieldCommandMapMode = FieldCommandPreset | "off";
+export type FieldCommandHudSkin =
+  | "splitSlot"
+  | "classicDock"
+  | "actorRing"
+  | "topArcade"
+  | "portraitCards"
+  | "grimoireLedger"
+  | "minimalStrip"
+  | "cinemaBare";
+export type FieldCommandHudWindow =
+  | "auto"
+  | "darkSteel"
+  | "slate"
+  | "royalBlue"
+  | "goldBevel"
+  | "parchment"
+  | "obsidian"
+  | "popSlash"
+  | "bare";
+export type FieldCommandPartyLayout =
+  | "splitTube"
+  | "bottomTable"
+  | "portraitCards"
+  | "topBoxes"
+  | "compactPills"
+  | "angledStrip";
+export type FieldCommandCommandLayout =
+  | "slotPopup"
+  | "classic3Line"
+  | "classic2Col"
+  | "actorKeys"
+  | "bottomIcons"
+  | "slashFan";
+export type FieldCommandEnemyHudMode = "bottomList" | "bossOnly" | "always" | "minimal";
+export type FieldCommandFieldGuides = "purePixel" | "aimOnly" | "fullTactical";
+export type FieldCommandDamageStyle = "pixelBounce" | "modernPop";
+export type FieldSkillShape = "single" | "selfCircle" | "targetCircle" | "ray" | "cone";
+export type FieldSkillMoveUser = "none" | "leapAdjacent" | "dashThrough";
+export type FieldSkillDisplace = "none" | "pullCenter" | "knockback";
+export type FieldSkillLineOfSight = "wallBlocks" | "ignoreWalls";
+export type FieldSkillComboZone = "none" | "cross" | "betweenLine" | "triangle";
+export type FieldSkillElement = "physical" | "fire" | "ice" | "lightning" | "arcane";
+export type FieldBossBreakEffect = "atkDown" | "breathNarrow" | "groggyShock" | "stopRepair" | "shatterShield";
+
+export interface EnemyFieldBossPart {
+  partId: string;
+  label: string;
+  offsetX: number;
+  offsetY: number;
+  /** 보스 최대 HP 대비 부위 내구도 %(5~100). isCore=true 면 파괴 불가 약점 코어. */
+  hpPercent?: number;
+  isCore?: boolean;
+  breakEffect: FieldBossBreakEffect;
+}
+
+export interface EnemyFieldBossProfile {
+  widthTiles: number;
+  heightTiles: number;
+  chargeTitle?: string;
+  chargeKind?: "cone" | "slam";
+  chargeLocks?: FieldSkillElement[];
+  magmaCrystals?: number;
+  /** 크로노식 반격 태세(마사&무네·니즈벨): 지정 시 보스가 물리 반격 태세에 들어가며, 이 속성(또는 합체기)으로 타격해야 반격 태세가 깨지고 경직된다. */
+  counterBreakerElement?: FieldSkillElement;
+  parts?: EnemyFieldBossPart[];
+}
+
+export interface FieldSkillProfile {
+  shape: FieldSkillShape;
+  /** 사거리(타일). 기본 5. */
+  rangeTiles: number;
+  /** 직선 폭(ray) 또는 원형 반경(circle/cone). 기본 1.8. */
+  radiusTiles: number;
+  /** 시전자 위치 이동(도약 강타 · 관통 돌진). */
+  moveUser?: FieldSkillMoveUser;
+  /** 적 위치 강제 변위(인력 몰이 · 넉백). */
+  displace?: FieldSkillDisplace;
+  displaceTiles?: number;
+  /** 옵션 ③에서 기둥·벽 시야 차폐 여부. */
+  lineOfSight?: FieldSkillLineOfSight;
+  /** 합체기 실좌표 도형(X교차 · 사이직선 · 3인 삼각결계). */
+  comboZone?: FieldSkillComboZone;
+  /** 지형 연쇄 반응 속성(lightning = 수면 감전 연쇄, ice = 차징 브레이크 등). */
+  element?: FieldSkillElement;
+  /** 보스 차징(브레스·대지강타) 캔슬 가능 여부. */
+  breaksCharge?: boolean;
+}
+
+export interface SystemFieldCommandCombat {
+  enabled: boolean;
+  preset?: FieldCommandPreset;
+  moveRadiusTiles?: number;
+  terrainPhysics?: boolean;
+  wallSlamBonusPercent?: number;
+  waterChainLightning?: boolean;
+  lavaHazardPercent?: number;
+  enemyRoamRadius?: number;
+  /** 현장 커맨드 전투 HUD 프리셋(8종). 생략 = "splitSlot"(다크스틸 2창 · 슬롯 팝업). */
+  hudSkin?: FieldCommandHudSkin;
+  /** 파티 스테이터스 배치 축 오버라이드. 생략 = 프리셋 기본. */
+  hudPartyLayout?: FieldCommandPartyLayout;
+  /** 커맨드 창 배치 축 오버라이드. 생략 = 프리셋 기본. */
+  hudCommandLayout?: FieldCommandCommandLayout;
+  /** 현장 커맨드 전투 창 질감 오버라이드. 생략 = "auto"(프리셋 기본 창). */
+  hudWindow?: FieldCommandHudWindow;
+  /** 적 이름·체력 노출 방식 오버라이드. 생략 = 프리셋 기본("bottomList" 등). */
+  hudEnemyPlate?: FieldCommandEnemyHudMode;
+  /** 전장 바닥 전술 가이드 밀도("purePixel" | "aimOnly" | "fullTactical"). 생략 = 프리셋 기본. */
+  hudFieldGuides?: FieldCommandFieldGuides;
+  /** 상단 실시간 행동 순서(Turn Order) 타임라인 바 표시 오버라이드. */
+  hudTurnOrder?: boolean;
+  /** 타격 데미지 숫자 연출("pixelBounce" | "modernPop") 오버라이드. */
+  hudDamageStyle?: FieldCommandDamageStyle;
+  /** 타격·피격 수축 원형 링(저스트 히트/패링 QTE) 활성 오버라이드. */
+  hudQteRing?: boolean;
+  /** 전투 중 우상단 전술 규칙·HUD 빠른 전환 기어(⚙) 노출 여부. 생략 = false. */
+  hudPresetGear?: boolean;
 }
 
 export interface ActionSkillProfile {
@@ -856,6 +999,8 @@ export interface EnemyRecord {
   actions: EnemyActionPattern[];
   /** 실시간 액션 전투용 필드 프로필. 생략 시 턴제 전용 적. */
   actionProfile?: EnemyActionProfile;
+  /** 현장 커맨드 전투용 거대 보스 다부위·차징 락·발판 규격. 생략 시 맵 이벤트 크기 기준 기본값 사용. */
+  fieldBoss?: EnemyFieldBossProfile;
   /** 소속 진영 id(project.factions.defs). 생략 시 예약 진영 enemy — 기존 프로젝트와 동일하게 플레이어만 적대한다. */
   factionId?: string;
   stateRates: Record<string, ActorRateGrade>;
@@ -910,6 +1055,16 @@ export interface EnemyActionAttack {
   cooldownMs?: number;
   /** 투사체 속도(타일/초). 기본 6. */
   projectileSpeedTilesPerSec?: number;
+  /** 공격 직후 대상이 근접 사거리 내에 남았을 때 즉시 연계할 다음 패턴 번호(0=기본 공격, 1..3=추가 공격). */
+  comboNextIndex?: number;
+  /** 선딜 중 플레이어 이동 방향으로 고개를 따라 돌리는 비율(0..0.85). 소울라이크 기본 0.55. */
+  turnTrackingRatio?: number;
+  /** 타격 순간 전방으로 파고드는 도약 거리(칸, 0..4). */
+  lungeTiles?: number;
+  /** true 면 플레이어가 에스트(회복약)를 마시는 틈을 포착해 최우선 발동한다. */
+  healPunish?: boolean;
+  /** true 면 선딜 말미에 엇박 정지 연출을 넣어 이른 패닉 구르기를 롤캐치한다. */
+  delayFeint?: boolean;
 }
 
 export interface EnemyActionProfile {
@@ -925,6 +1080,14 @@ export interface EnemyActionProfile {
   attack?: EnemyActionAttack;
   /** attack 에 더해 번갈아 쓰는 추가 공격(최대 3개). 쓸 수 있는 공격이 여럿이면 직전 공격 다음 것부터 돈다. */
   extraAttacks?: EnemyActionAttack[];
+  /** 보스 개체 여부(상단 전용 보스 체력·강인도 바 및 멀티페이즈 연출 활성). */
+  boss?: boolean;
+  /** 상단 보스 바에 함께 표시할 칭호/부제. */
+  bossTitle?: string;
+  /** 최대 강인도(10..9999). 0이 될 때까지 일반 경직을 버티고, 0 도달 시 BREAK 그로기에 빠진다. */
+  maxPoise?: number;
+  /** 페이즈 전환 체력 비율(%, 내림차순 예: [65, 30]). */
+  phaseThresholds?: number[];
 }
 
 export interface EnemyStats {
@@ -2208,8 +2371,18 @@ export interface SystemRecords {
    * 이벤트의 `EventPage.footprint` 와 같은 규약이다(2차 스펙 §9).
    */
   playerFootprint?: CharacterFootprint;
+  /**
+   * 오브젝트(나무 수관·지붕 등 ★ 상층) 뒤로 캐릭터가 지나갈 때 반투명 실루엣 표시 정책.
+   * 생략("auto") = 호러·추격은 끔(은폐), 그 외 일반 RPG/탐험/수집/액션은 켬.
+   */
+  occlusionSilhouette?: import("@/project/occlusionSilhouette").OcclusionSilhouetteMode;
   /** 맵을 클릭(탭)하면 주인공이 경로를 찾아 걸어간다(명작 공백 #32). 생략 = 꺼짐. */
   pointerMovement?: boolean;
+  /**
+   * 프로젝트 전역 기본 이동 물리("grid"=고전 1칸 스텝 기본, "pixel"=서브타일 자유 이동).
+   * 생략하면 고전 JRPG/수집/농장 맵은 "grid" 를 유지하고, 실시간 액션 전투 맵만 서브타일 이동을 기본 활성화한다.
+   */
+  movementMode?: import("./base").MovementMode;
   /**
    * 휴대폰·태블릿 조작(터치 UI): 맵 탭 걷기·조이스틱 방식·진동·달리기 단추. 생략 = 기본(모두 켬, 조이스틱 auto).
    * 데스크톱 플레이는 읽지 않는다. project/touchControls.ts.
@@ -2378,6 +2551,10 @@ export interface SystemRecords {
   monsterBoxNames?: string[];
   // 전투를 몬스터 파티로 진행(옵션 A). monsterCollection(포획 게이트)과 별개 축이다.
   monsterBattleParty?: boolean;
+  /** 맵 전환 시 좌상단 지역명 표지판을 자동 표시(포켓몬 에메랄드/파이어레드식). 생략 시 몬스터 수집 프로젝트는 자동 켜짐. */
+  autoLocationBanner?: boolean;
+  /** 조우 지형(풀숲)을 밟을 때 발밑 잎사귀 바스락 이펙트를 표시. 생략 시 몬스터 수집 프로젝트는 자동 켜짐. */
+  tallGrassRustle?: boolean;
   giftSystem?: boolean;
   /** 관계·연애 하루 루프(옵트인): 호감 대화가 시간대 칸을 쓰고 사람별 하루 호감 상한이 있다. project/socialLoop.ts. 생략 = 기존 동작 그대로. */
   socialLoop?: import("@/project/socialLoop").SocialLoopConfig;
@@ -2403,6 +2580,8 @@ export interface SystemRecords {
   timeSystem?: TimeSystemConfig;
   /** Opt-in 실시간 액션 전투 패키지. 생략 시 필드 스폰 접촉은 기존 턴제 전투로 라우팅된다. */
   actionCombat?: SystemActionCombat;
+  /** Opt-in 현장 커맨드 전투(무전환 맵 ATB/턴제 · 프리셋 ①/②/③) 패키지. */
+  fieldCommand?: SystemFieldCommandCombat;
   /** Opt-in tool→world rules. Empty/absent → legacy farm hoe/can only. */
   toolActions?: import("@/project/toolActions").ToolActionRule[];
   /** Opt-in craft recipes. */
@@ -2551,8 +2730,16 @@ export interface ActionCombatHudConfig {
   enemyHpBars?: "always" | "damaged" | "never";
 }
 
+export type ActionFeelPresetId = "arcade" | "standard" | "heavy" | "custom";
+export type ActionCombatRuleset = "arcade" | "soulslike";
+export type ActionTelegraphStyle = "floor" | "spriteTell";
+
 export interface SystemActionCombat {
   enabled: boolean;
+  /** 액션 전투 규칙 아키텍처("arcade"=경쾌 젤다풍 기본, "soulslike"=3단 선후딜·롤캐치·가드붕괴·에스트·화톳불 하드코어). */
+  ruleset?: ActionCombatRuleset;
+  /** 원클릭 손맛 프리셋("arcade"=경쾌, "standard"=표준, "heavy"=묵직, "custom"=세부 조정). */
+  feelPreset?: ActionFeelPresetId;
   /** true 면 따라오는 파티 동료가 가까운 적을 스스로 때리고, V 키로 조작 캐릭터(선두)를 바꾼다. 없으면 꺼짐. */
   allies?: boolean;
   /** 플레이어 피격 무적시간. 기본 800ms. */
@@ -2563,14 +2750,53 @@ export interface SystemActionCombat {
   swingDamageBonus?: number;
   /** true면 액션 전투 맵에서 대각 이동을 끄고 4방향 그리드 이동만 허용(클식 서바이벌 호러 감각). */
   fourWayMovement?: boolean;
+  /**
+   * 액션 전투 맵에서 서브타일("pixel") 자유 이동·모서리 슬라이딩·8방향 벡터 구르기를 쓸지 여부.
+   * 생략 시 fourWayMovement 가 꺼져 있으면 기본 true. false 로 명시하면 액션 맵도 고전 1칸 그리드 스텝으로 돈다.
+   */
+  subtileMovement?: boolean;
   /** 회피(대시) 1회 스태미나 비용. 기본 25. 0이면 공짜 회피. */
   dodgeStaminaCost?: number;
-  /** 회피 성공 시 열리는 무적 창. 기본 300ms. */
+  /** 회피 성공 시 열리는 무적 창. 기본 300ms(소울라이크 기본 220ms). */
   dodgeIframesMs?: number;
+  /** 구르기 무적 종료 직후 다음 회피 전까지 열리는 피격 가능 후딜(롤캐치 창, ms). 아케이드 0, 소울라이크 기본 190ms. */
+  dodgeRecoveryMs?: number;
+  /** 스태미나 소비 후 자연 회복이 재개될 때까지의 정지 지연(ms). 아케이드 0, 소울라이크 기본 850ms. */
+  staminaRegenDelayMs?: number;
+  /** 기본 방패 안정도(0~85). 가드 피격 시 스태미나 충격 차감을 줄이며 0 도달 시 GUARD BREAK 가 터진다. */
+  guardStability?: number;
+  /** 실시간 에스트 플라스크(H 키) 최대 충전 횟수(0~15). 아케이드 0, 소울라이크 기본 4. */
+  estusMaxCharges?: number;
+  /** 에스트 1회 음용 시 최대 HP 대비 회복 비율(%, 10~100). 기본 45%. */
+  estusHealPercent?: number;
+  /** 에스트 제자리 음용 발묶임 시간(ms, 200~2500). 기본 780ms. */
+  estusDrinkMs?: number;
+  /** true 면 적과 교전 중 ESC 메뉴를 열어도 실시간 전투가 멈추지 않는다(포션 시간정지 치즈 차단). */
+  noCombatPause?: boolean;
+  /** 적 공격 예고 방식("floor"=MMO 바닥 장판, "spriteTell"=도트 예비동작·안광 섬광). */
+  telegraphStyle?: ActionTelegraphStyle;
+  /** true 면 사망 시 타이틀 Game Over 대신 마지막 화톳불 리스폰 + 에스트 충전 + 사망 지점 혈흔 드랍 루프를 탄다. */
+  bonfireRespawn?: boolean;
   /** 홀드 가드 중 피해 감소율(%). 기본 50, 최대 90 — 완전 방어는 없다. */
   guardDamageReductionPercent?: number;
   /** 가드 유지 초당 스태미나 소모. 기본 20. 0이면 공짜 가드. */
   guardStaminaDrainPerSec?: number;
+  /** 적 타격 히트스톱(ms). 기본 70ms, 0이면 역경직 없음. */
+  hitstopMs?: number;
+  /** 플레이어 피격 히트스톱(ms). 기본 110ms. */
+  hurtHitstopMs?: number;
+  /** 카메라 흔들림 강도 배율(%). 기본 100%, 0이면 흔들림 끔. */
+  cameraShakePercent?: number;
+  /** 저스트 가드(패링) 입력 허용 창(ms). 기본 145ms. */
+  parryWindowMs?: number;
+  /** 패링·극한 회피 성공 직후 다음 평타 카운터 피해 배율. 기본 1.35. */
+  counterMultiplier?: number;
+  /** 전역 넉백 강도 배율(0~2.5). 기본 1.0, 0이면 넉백 비활성. */
+  knockbackScale?: number;
+  /** 초당 스태미나 자연 회복량(1~100). 기본 20. */
+  staminaRegenPerSec?: number;
+  /** 평타 스윙 1회 스태미나 소모량(0~50). 기본 10. */
+  swingStaminaCost?: number;
   hud?: ActionCombatHudConfig;
 }
 

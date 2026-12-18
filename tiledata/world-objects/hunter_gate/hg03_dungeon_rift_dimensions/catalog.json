@@ -1,0 +1,869 @@
+{
+  "code": "HG03",
+  "slug": "hg03_dungeon_rift_dimensions",
+  "nameKo": "블루/레드/이중/악마성/개미굴/그림자 던전·보스방",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "hg03_b01": {
+      "title": "블루 게이트·마정석 수정 동굴 (10)",
+      "items": [
+        {
+          "id": "hg-w03-blu-cry",
+          "nameKo": "거대 발광 청색 마정석 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering faceted glowing cyan-blue mana crystal cluster erupting from dark stone."
+        },
+        {
+          "id": "hg-w03-blu-stg",
+          "nameKo": "수정 석순 군락 바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Jagged cave stalagmite formation studded with glowing blue mana veins."
+        },
+        {
+          "id": "hg-w03-blu-ven",
+          "nameKo": "마광석 맥이 박힌 암석",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Dark slate cavern boulder striped with luminous blue crystal ore."
+        },
+        {
+          "id": "hg-w03-blu-shd",
+          "nameKo": "부유하는 차원 균열 파편",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Hovering jagged cyan dimensional shard pulsing above a rocky base."
+        },
+        {
+          "id": "hg-w03-blu-brg",
+          "nameKo": "수정 다리 석판 통로",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Natural flat blue-veined cavern stone bridge slab."
+        },
+        {
+          "id": "hg-w03-blu-crt",
+          "nameKo": "버려진 채굴단 장비 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cracked modern guild supply crate dusted with cave grit."
+        },
+        {
+          "id": "hg-w03-blu-lnt",
+          "nameKo": "동굴 탐사 마력 랜턴 말뚝",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Driven metal stake hanging a bright cyan portable raid lamp."
+        },
+        {
+          "id": "hg-w03-blu-geo",
+          "nameKo": "쪼개진 거대 마정석 정동",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Split rocky geode revealing an intense glowing cyan crystal interior."
+        },
+        {
+          "id": "hg-w03-blu-bon",
+          "nameKo": "수정 결정에 갇힌 유골",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Weathered armor and bones half-encrusted in glowing blue crystal."
+        },
+        {
+          "id": "hg-w03-blu-dst",
+          "nameKo": "빛나는 마력 수정 바닥 가루",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat shimmering cyan crystal shards and dust patch decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b02": {
+      "title": "레드 게이트·설원 빙하 던전 (10)",
+      "items": [
+        {
+          "id": "hg-w03-ice-pil",
+          "nameKo": "거대 빙하 수정 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sharp translucent pale-blue glacier ice spire jutting from snow."
+        },
+        {
+          "id": "hg-w03-ice-tnt",
+          "nameKo": "눈 덮인 헌터 조난 텐트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Frost-crusted orange expedition dome tent half-buried in snowdrift."
+        },
+        {
+          "id": "hg-w03-ice-tre",
+          "nameKo": "설원 침엽수(눈 덮인 소나무)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Snow-laden evergreen pine with irregular multi-lobed dark-teal and snow foliage clusters."
+        },
+        {
+          "id": "hg-w03-ice-obl",
+          "nameKo": "서리 낀 룬 오벨리스크",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ancient dark stone obelisk frosted with ice and glowing cyan runes."
+        },
+        {
+          "id": "hg-w03-ice-sta",
+          "nameKo": "얼음에 봉인된 마수 석상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ferocious beast silhouette frozen solid inside a jagged ice block."
+        },
+        {
+          "id": "hg-w03-ice-fir",
+          "nameKo": "꺼져가는 설원 야영 모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Ring of frosted stones cradling glowing orange embers in snow."
+        },
+        {
+          "id": "hg-w03-ice-rck",
+          "nameKo": "눈 쌓인 빙하 암벽 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Dark jagged glacial rock crowned with crisp white snow caps."
+        },
+        {
+          "id": "hg-w03-ice-arc",
+          "nameKo": "고드름 매달린 얼음 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Natural curving blue-ice cavern arch hung with sharp icicles."
+        },
+        {
+          "id": "hg-w03-ice-chs",
+          "nameKo": "서리 봉인 던전 보물상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iron-bound ancient chest glazed in glittering blue frost."
+        },
+        {
+          "id": "hg-w03-ice-crk",
+          "nameKo": "갈라진 푸른 빙판 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat cracked translucent blue glacier ice decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b03": {
+      "title": "이중 던전·거대 석상 신전 (10)",
+      "items": [
+        {
+          "id": "hg-w03-tmp-alt",
+          "nameKo": "신전 중앙 의식 제단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand stepped dark-stone temple altar glowing with faint blue runes."
+        },
+        {
+          "id": "hg-w03-tmp-sta",
+          "nameKo": "거대 신전 수호 석상 좌대",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Imposing carved stone knight-sentinel statue standing on a tall plinth."
+        },
+        {
+          "id": "hg-w03-tmp-brz",
+          "nameKo": "신전 청동 푸른 불꽃 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate stone-and-bronze pedestal brazier burning spectral blue fire."
+        },
+        {
+          "id": "hg-w03-tmp-tab",
+          "nameKo": "신전 계율 거대 석판",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering ancient carved stone tablet glowing with pale blue script."
+        },
+        {
+          "id": "hg-w03-tmp-pil",
+          "nameKo": "금이 간 대리석 신전 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall fluted ancient temple column with weathered cracks and gold band."
+        },
+        {
+          "id": "hg-w03-tmp-swd",
+          "nameKo": "의식용 대검 석조 받침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved stone altar stand holding a colossal ritual greatsword upright."
+        },
+        {
+          "id": "hg-w03-tmp-bwl",
+          "nameKo": "신전 제물 석조 수반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide shallow carved marble offering basin on clawed feet."
+        },
+        {
+          "id": "hg-w03-tmp-arc",
+          "nameKo": "무너진 신전 석조 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Monumental ancient temple doorway frame with crumbling lintel."
+        },
+        {
+          "id": "hg-w03-tmp-cnd",
+          "nameKo": "신전 다단 촛대 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wrought-iron temple candelabra flickering with pale blue flames."
+        },
+        {
+          "id": "hg-w03-tmp-mos",
+          "nameKo": "신전 바닥 룬 모자이크",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat inlaid marble-and-slate ancient temple mosaic floor decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b04": {
+      "title": "악마성·화염 마계 던전 (10)",
+      "items": [
+        {
+          "id": "hg-w03-dem-brz",
+          "nameKo": "흑요석 화염 지옥 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Jagged obsidian iron brazier roaring with bright crimson-orange fire."
+        },
+        {
+          "id": "hg-w03-dem-pil",
+          "nameKo": "악마 룬 소환 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Spiked dark basalt obelisk pulsing with fiery red-orange runes."
+        },
+        {
+          "id": "hg-w03-dem-lav",
+          "nameKo": "용암 분출 균열 암석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Charred volcanic rock vent glowing bright molten orange inside."
+        },
+        {
+          "id": "hg-w03-dem-chn",
+          "nameKo": "사슬 걸린 흑철 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spiked blackened iron post wrapped in glowing heated chains."
+        },
+        {
+          "id": "hg-w03-dem-cry",
+          "nameKo": "진홍 혈정석 군락",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of razor-sharp glowing crimson demon crystals."
+        },
+        {
+          "id": "hg-w03-dem-thr",
+          "nameKo": "흑요석 마왕의 옥좌",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "High-backed jagged obsidian throne adorned with glowing ember trim."
+        },
+        {
+          "id": "hg-w03-dem-bnn",
+          "nameKo": "찢어진 악마성 붉은 군기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iron-pike war banner flying scorched dark-crimson tattered cloth."
+        },
+        {
+          "id": "hg-w03-dem-gat",
+          "nameKo": "흑철 성채 거대 철문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive spiked black-iron demon castle gate glowing at the seam."
+        },
+        {
+          "id": "hg-w03-dem-rck",
+          "nameKo": "현무암 화산 암석 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Angular dark basalt boulders dusted with glowing orange embers."
+        },
+        {
+          "id": "hg-w03-dem-mag",
+          "nameKo": "용암 균열 화산 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat cracked obsidian ground glowing bright molten orange decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b05": {
+      "title": "개미굴·거대 곤충 군락 던전 (10)",
+      "items": [
+        {
+          "id": "hg-w03-ant-mnd",
+          "nameKo": "거대 키틴 개미탑 둥지",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Towering organic mud-and-chitin insect hive spire with tunnel holes."
+        },
+        {
+          "id": "hg-w03-ant-egg",
+          "nameKo": "반투명 발광 마수 알주머니",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cluster of pulsing pale-teal translucent giant insect egg sacs."
+        },
+        {
+          "id": "hg-w03-ant-web",
+          "nameKo": "끈적한 수지 격벽 막",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Organic webbed chitin barrier stretched across a cavern opening."
+        },
+        {
+          "id": "hg-w03-ant-arc",
+          "nameKo": "곤충 군락 유기체 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ribbed resin-and-earth hive tunnel arch dripping amber sap."
+        },
+        {
+          "id": "hg-w03-ant-shl",
+          "nameKo": "거대 갑각 파편 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pile of dark-violet iridescent giant ant carapace plates."
+        },
+        {
+          "id": "hg-w03-ant-pod",
+          "nameKo": "산성 점액 분비 포자 주머니",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bulbous organic hive pod oozing bright green acidic fluid."
+        },
+        {
+          "id": "hg-w03-ant-ger",
+          "nameKo": "버려진 헌터 장비·해골 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tangled broken hunter armor and backpack half-stuck in hive resin."
+        },
+        {
+          "id": "hg-w03-ant-fng",
+          "nameKo": "지하 굴 발광 균류 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cluster of bioluminescent cyan-green cavern hive mushrooms."
+        },
+        {
+          "id": "hg-w03-ant-pil",
+          "nameKo": "유기체 수지 지지 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twisted organic resin pillar linking cave floor to ceiling."
+        },
+        {
+          "id": "hg-w03-ant-slm",
+          "nameKo": "끈적한 군락 점액 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat glossy dark resin and slime trail decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b06": {
+      "title": "오크 성채·하이오크 야영 던전 (10)",
+      "items": [
+        {
+          "id": "hg-w03-orc-pal",
+          "nameKo": "가시 목책 오크 방벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sharpened heavy timber palisade wall bound with iron straps and hide."
+        },
+        {
+          "id": "hg-w03-orc-tnt",
+          "nameKo": "오크 주술사·군주 군막",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spiked crimson-hide war tent framed with curved tusks and banners."
+        },
+        {
+          "id": "hg-w03-orc-pot",
+          "nameKo": "대형 무쇠 전쟁 솥 화덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Oversized blackened iron stew cauldron bubbling over bright embers."
+        },
+        {
+          "id": "hg-w03-orc-twr",
+          "nameKo": "거친 목재 오크 감시탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Rough-hewn timber watchtower platform lashed with rope and iron spikes."
+        },
+        {
+          "id": "hg-w03-orc-wpn",
+          "nameKo": "오크 대검·도끼 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crude timber weapon rack holding massive notched cleavers and axes."
+        },
+        {
+          "id": "hg-w03-orc-drm",
+          "nameKo": "거대 가죽 전쟁 북",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Huge stretched-hide war drum mounted on crossed timber frame."
+        },
+        {
+          "id": "hg-w03-orc-cag",
+          "nameKo": "철창 포로 감옥 우리",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crude bolted iron-bar cage holding tattered cloth and chains."
+        },
+        {
+          "id": "hg-w03-orc-tot",
+          "nameKo": "붉은 오크 부족 토템 폴",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall wooden war totem topped with iron spikes and crimson cloth."
+        },
+        {
+          "id": "hg-w03-orc-lut",
+          "nameKo": "약탈품 현대 보급품 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Piled dented crates, packs, and shields taken from raided parties."
+        },
+        {
+          "id": "hg-w03-orc-mud",
+          "nameKo": "짓밟힌 진흙·족적 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat trampled mud and heavy boot-print patch decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b07": {
+      "title": "고대 유적·골렘 수호자 회랑 (10)",
+      "items": [
+        {
+          "id": "hg-w03-run-obl",
+          "nameKo": "고대 사암 룬 오벨리스크",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered carved stone obelisk glowing with subtle amber-blue glyphs."
+        },
+        {
+          "id": "hg-w03-run-gol",
+          "nameKo": "휴면 중인 고대 석조 골렘",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive moss-flecked stone golem torso half-embedded in rubble."
+        },
+        {
+          "id": "hg-w03-run-ger",
+          "nameKo": "회전 마력 톱니 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Interlocking stone-and-bronze arcane gear mechanism on low dais."
+        },
+        {
+          "id": "hg-w03-run-pil",
+          "nameKo": "이끼 낀 고대 회랑 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Broken carved ruin pillar draped with dark mossy vines."
+        },
+        {
+          "id": "hg-w03-run-sar",
+          "nameKo": "봉인된 고대 석관",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy carved limestone sarcophagus sealed with glowing blue straps."
+        },
+        {
+          "id": "hg-w03-run-cnd",
+          "nameKo": "지맥 마력 도관 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ancient stone relay conduit channeling a vertical beam of cyan light."
+        },
+        {
+          "id": "hg-w03-run-plt",
+          "nameKo": "고대 함정 압력 발판",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slightly raised carved square stone trigger plate with rune border."
+        },
+        {
+          "id": "hg-w03-run-arc",
+          "nameKo": "무너진 유적 석조 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered ancient stone arch half-swallowed by creeping moss."
+        },
+        {
+          "id": "hg-w03-run-bnc",
+          "nameKo": "이끼 낀 석조 유적 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked carved stone corridor bench resting on lion-paw blocks."
+        },
+        {
+          "id": "hg-w03-run-flg",
+          "nameKo": "금이 간 고대 석판 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat cracked mossy ancient ruin flagstones decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b08": {
+      "title": "그림자 군주·네크로맨서 영지 (10)",
+      "items": [
+        {
+          "id": "hg-w03-shd-brz",
+          "nameKo": "보랏빛 그림자 화로 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Black-iron Gothic brazier burning ethereal violet-blue shadow flames."
+        },
+        {
+          "id": "hg-w03-shd-obl",
+          "nameKo": "부유하는 암흑 마력 오벨리스크",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Hovering split black obsidian obelisk glowing bright purple inside."
+        },
+        {
+          "id": "hg-w03-shd-thr",
+          "nameKo": "그림자 군주의 암흑 옥좌",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall jagged midnight-steel throne radiating violet-blue arcane mist."
+        },
+        {
+          "id": "hg-w03-shd-lnt",
+          "nameKo": "영혼 등불 흑철 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twisted dark-iron lamp post hanging a glowing violet soul lantern."
+        },
+        {
+          "id": "hg-w03-shd-pil",
+          "nameKo": "사슬 감긴 암흑 룬 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dark stone crypt pillar bound in iron chains with glowing purple runes."
+        },
+        {
+          "id": "hg-w03-shd-sar",
+          "nameKo": "군주의 석관·무덤 제단",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate dark-slate royal crypt sarcophagus edged in silver and violet."
+        },
+        {
+          "id": "hg-w03-shd-alt",
+          "nameKo": "암흑 수정 소환 제단",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stepped black stone pedestal holding a levitating violet soul crystal."
+        },
+        {
+          "id": "hg-w03-shd-bnn",
+          "nameKo": "그림자 군단 흑자색 군기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark steel banner pole hanging a frayed midnight-and-violet standard."
+        },
+        {
+          "id": "hg-w03-shd-gat",
+          "nameKo": "암흑 성채 주철 대문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall Gothic black-iron fortress gate glowing with violet rune seals."
+        },
+        {
+          "id": "hg-w03-shd-cir",
+          "nameKo": "그림자 소환 마법진 바닥",
+          "w": 4,
+          "h": 3,
+          "formClass": "D",
+          "brief": "Flat luminous violet-blue necromantic summoning circle decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b09": {
+      "title": "원시 밀림·독성 마수 던전 (10)",
+      "items": [
+        {
+          "id": "hg-w03-jng-msh",
+          "nameKo": "거대 발광 포자 버섯",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Oversized bioluminescent teal-and-violet dungeon mushroom cap cluster."
+        },
+        {
+          "id": "hg-w03-jng-tre",
+          "nameKo": "거대 밀림 마수림 나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Gnarled primeval jungle tree with lush irregular multi-lobed dark-emerald foliage clusters."
+        },
+        {
+          "id": "hg-w03-jng-flw",
+          "nameKo": "거대 식충 마수 꽃",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open toothed crimson-and-violet giant carnivorous flower pod."
+        },
+        {
+          "id": "hg-w03-jng-rck",
+          "nameKo": "덩굴 감긴 이끼 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Large damp jungle boulder wrapped in thick gnarled roots and moss."
+        },
+        {
+          "id": "hg-w03-jng-bog",
+          "nameKo": "독성 늪지 기포 분출구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mucky rocky pool bubbling with luminous toxic green-violet gas."
+        },
+        {
+          "id": "hg-w03-jng-idl",
+          "nameKo": "덩굴 덮인 밀림 석상 우상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered mossy jungle totem idol with faint glowing blue eyes."
+        },
+        {
+          "id": "hg-w03-jng-log",
+          "nameKo": "속 빈 거목 통나무 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive mossy fallen hollow tree trunk serving as a jungle path."
+        },
+        {
+          "id": "hg-w03-jng-pod",
+          "nameKo": "발광 꽃봉오리 등불 줄기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Arching jungle stalk suspending a bright glowing cyan spore pod."
+        },
+        {
+          "id": "hg-w03-jng-brb",
+          "nameKo": "가시 덩굴 자연 방벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dense tangled wall of dark thorny jungle brambles and blossoms."
+        },
+        {
+          "id": "hg-w03-jng-mos",
+          "nameKo": "발광 포자 이끼 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat damp moss decal speckled with glowing teal spores.",
+          "decal": true
+        }
+      ]
+    },
+    "hg03_b10": {
+      "title": "보스방 입구·보상 상자·귀환석 (10)",
+      "items": [
+        {
+          "id": "hg-w03-bos-ret",
+          "nameKo": "푸른 던전 귀환 포털석",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Floating glowing cyan return-stone monolith hovering over a rune plinth."
+        },
+        {
+          "id": "hg-w03-bos-chs",
+          "nameKo": "S급 보스 황금 보상 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate dark-steel and gold boss treasure chest radiating cyan light."
+        },
+        {
+          "id": "hg-w03-bos-gat",
+          "nameKo": "거대 룬 봉인 보스방 대문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental carved dark-stone boss chamber gate sealed with glowing blue runes."
+        },
+        {
+          "id": "hg-w03-bos-key",
+          "nameKo": "보스 열쇠 부유 제단",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved marble pedestal holding a hovering glowing crystal boss key."
+        },
+        {
+          "id": "hg-w03-bos-pil",
+          "nameKo": "보스방 수호 쌍화염 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall carved guardian pillar topped with blazing blue-gold mana flame."
+        },
+        {
+          "id": "hg-w03-bos-wel",
+          "nameKo": "마력 회복 신비 샘물",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate stone dungeon fountain brimming with radiant luminous cyan water."
+        },
+        {
+          "id": "hg-w03-bos-swd",
+          "nameKo": "바위에 꽂힌 전설 유물검",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glowing ornate greatsword embedded deep in a rune-carved boulder."
+        },
+        {
+          "id": "hg-w03-bos-brk",
+          "nameKo": "부서진 보스 아레나 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shattered colossal marble arena pillar surrounded by rubble chunks."
+        },
+        {
+          "id": "hg-w03-bos-drp",
+          "nameKo": "전리품 발광 보급 큐브",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact metallic boss-drop loot cube pulsing with violet-blue seams."
+        },
+        {
+          "id": "hg-w03-bos-cir",
+          "nameKo": "보스방 대형 결계 마법진",
+          "w": 4,
+          "h": 3,
+          "formClass": "D",
+          "brief": "Flat intricate glowing cyan-and-gold boss arena magic circle decal.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

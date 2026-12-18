@@ -1,0 +1,261 @@
+{
+  "batchId": "modern_city-b20",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b20.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b20",
+  "items": [
+    {
+      "id": "mc-in-r11-jp-tea-hearth",
+      "replacesKitId": "mc-in-r11-jp-tea-hearth",
+      "replacesSpecId": "jp-tea-hearth",
+      "name": "다실 화로(2×2)",
+      "w": 2,
+      "h": 2,
+      "kind": "flat",
+      "tags": [
+        "다도실",
+        "화로"
+      ],
+      "desc": "다다미에 판 화로, 철 주전자와 찻사발·차선.",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "mc-in-r11-kinder-cubby",
+      "replacesKitId": "mc-in-r11-kinder-cubby",
+      "name": "유치원 사물함 칸",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "유치원",
+        "사물함"
+      ],
+      "desc": "칸마다 가방이나 인형이 든 나무 사물함.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-school-piano",
+      "replacesKitId": "mc-in-r11-school-piano",
+      "name": "업라이트 피아노",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학교",
+        "음악",
+        "피아노"
+      ],
+      "desc": "악보대와 건반·페달이 보이는 검은 피아노.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-shop-drug-gondola",
+      "replacesKitId": "mc-in-r11-shop-drug-gondola",
+      "name": "드럭스토어 곤돌라",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "드럭스토어",
+        "곤돌라"
+      ],
+      "desc": "분홍·초록 화장품 상자와 병, 프로모 띠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-shop-used-shelf",
+      "replacesKitId": "mc-in-r11-shop-used-shelf",
+      "name": "중고 선반",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "중고상점",
+        "선반"
+      ],
+      "desc": "장난감·램프·라디오·카세트에 손글씨 가격표.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-svc-salon-basin",
+      "replacesKitId": "mc-in-r11-svc-salon-basin",
+      "name": "샴푸대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "미용·세탁·부동산",
+        "미용실",
+        "샴푸"
+      ],
+      "desc": "리클라이닝 의자와 도기 세면대, 수전.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-clinic-pet-kennels",
+      "replacesKitId": "mc-in-r11-clinic-pet-kennels",
+      "name": "입원 케이지 벽",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "동물병원",
+        "케이지"
+      ],
+      "desc": "철망 케이지 두 단 - 졸린 개와 고양이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-food-grill-table",
+      "replacesKitId": "mc-in-r11-food-grill-table",
+      "name": "야키니쿠 불판 식탁(2×2)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "야키니쿠",
+        "식탁"
+      ],
+      "desc": "둥근 숯불판, 고기 접시, 집게와 천장에서 내려온 덕트.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-fire-locker",
+      "replacesKitId": "mc-in-r11-pub-fire-locker",
+      "name": "방화복 사물함",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "소방서",
+        "사물함"
+      ],
+      "desc": "주황 방화복·헬멧·장화가 걸린 회색 사물함.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-vault-door",
+      "replacesKitId": "mc-in-r11-pub-vault-door",
+      "name": "금고문",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "은행",
+        "금고"
+      ],
+      "desc": "바퀴 손잡이와 볼트, 타임록 다이얼이 달린 둥근 강철문.",
+      "source": "today-cull"
+    }
+  ]
+}

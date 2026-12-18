@@ -25,7 +25,13 @@ import { FARMING_RESOURCE_IDS } from "@/assets/farmingSprites";
 import { OPRN_MONSTER_CHARSET_RESOURCE_IDS } from "@/assets/oprnMonsterCharsets";
 import { HEROES_CHARSET_RESOURCE_IDS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_RESOURCE_IDS } from "@/assets/fantasyPeopleCharsets";
+import { ASTRA_MASTER_CHARSET_RESOURCE_IDS } from "@/assets/astraMasterCharsets";
 import { MODERN_CHARSET_RESOURCE_IDS } from "@/assets/modernCharsets";
+import { MODERN_SCHOOL_CHARSET_RESOURCE_IDS } from "@/assets/modernSchoolCharsets";
+import { MODERN_CITY_CHARSET_RESOURCE_IDS } from "@/assets/modernCityCharsets";
+import { FANTASY_CROWD_CHARSET_RESOURCE_IDS } from "@/assets/fantasyCrowdCharsets";
+import { FANTASY_REALMS_CHARSET_RESOURCE_IDS } from "@/assets/fantasyRealmsCharsets";
+import { THEME_CROWD_CHARSET_RESOURCE_IDS } from "@/assets/themeCrowdCharsets";
 import { UNDEAD_CHARSET_RESOURCE_IDS } from "@/assets/undeadCharsets";
 import { GIANT_BOSS_CHARSET_RESOURCE_IDS } from "@/assets/giantBossCharsets";
 import { GIANT_AIRSHIP_CHARSET_RESOURCE_IDS } from "@/assets/giantAirshipCharsets";
@@ -33,6 +39,7 @@ import { FALLEN_MIRROR_CHARSET_RESOURCE_IDS } from "@/assets/fallenMirrorCharset
 import { ACTOR_POSES_CHARSET_RESOURCE_IDS } from "@/assets/actorPosesCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_RESOURCE_IDS } from "@/assets/scarloxyPeopleCharsets";
 import { WIZARDING_CHARSET_RESOURCE_IDS } from "@/assets/wizardingCharsets";
+import { JOSEON_CHARSET_RESOURCE_IDS } from "@/assets/joseonCharsets";
 import { GENERATED_EFFECT_RESOURCE_IDS } from "@/assets/generatedEffectSheets";
 import { GENERATED_ASSET_PLAN } from "@/assets/oprnGeneratedAssetPlan";
 import { SCARLOXY_RESOURCE_IDS } from "@/assets/scarloxyPack";
@@ -47,7 +54,9 @@ import { isRetiredResourceId } from "@/assets/retiredAssets";
 import { openingMapViewResourceIds } from "@/project/openingMapView";
 import { openingStillBaseId, openingStillResourceIds } from "@/project/openingStill";
 import { interactivePropSpriteIds } from "@/project/interactiveProps";
-import { readTileset } from "@/project/lazyTilesetRead";
+import { isLazyOriginalTileset, readTileset } from "@/project/lazyTilesetRead";
+import { pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
+import { BUNDLED_REFERENCE_CHIPSET_ASSETS } from "@/assets/bundled";
 
 let cachedStaticBuiltinResourceIds: ReadonlySet<string> | null = null;
 
@@ -66,6 +75,7 @@ function staticBuiltinResourceIds(): ReadonlySet<string> {
     ids.add(asset.id);
     if ("textureKey" in asset) ids.add(asset.textureKey);
   }
+  for (const asset of BUNDLED_REFERENCE_CHIPSET_ASSETS) ids.add(asset.textureKey);
   for (const asset of CC0_ICON_ASSETS) ids.add(asset.id);
   // 얼굴 낱장 112장. 얼굴 그림은 이제 이 id 로만 지정된다 — 목록에서 빠지면 얼굴을 고른
   // 프로젝트가 그림만 비는 게 아니라 **역직렬화 자체에 실패**한다(validateOptionalResource 가 assert 로 던진다).
@@ -96,9 +106,16 @@ function staticBuiltinResourceIds(): ReadonlySet<string> {
   for (const id of GIANT_BOSS_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of GIANT_AIRSHIP_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of WIZARDING_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of JOSEON_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of HEROES_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of FANTASY_PEOPLE_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of ASTRA_MASTER_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of MODERN_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of MODERN_SCHOOL_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of MODERN_CITY_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of FANTASY_CROWD_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of FANTASY_REALMS_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of THEME_CROWD_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of FALLEN_MIRROR_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of ACTOR_POSES_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of SCARLOXY_PEOPLE_CHARSET_RESOURCE_IDS) ids.add(id);
@@ -114,6 +131,7 @@ export function collectResourceIds(project: Project): Set<string> {
   for (const id of Object.keys(project.assets.uploaded)) ids.add(id);
   for (const profile of project.resourceProfiles) if (profile.assetId) ids.add(profile.assetId);
   for (const id of Object.keys(project.tilesets)) {
+    if (pendingDefaultTilesetBuilder(project.tilesets, id) || isLazyOriginalTileset(project.tilesets, id)) continue;
     const tileset = readTileset(project.tilesets, id);
     if (tileset) ids.add(tileset.image.id);
   }

@@ -121,7 +121,7 @@ function normalizeCatchRules(value: unknown): FishingCatchRule[] {
     const minSkillLevel = optionalInteger(raw.minSkillLevel, 1, 99);
     const seasons = uniqueEnums(raw.seasons, isSeason, SEASONS);
     const timePhases = uniqueEnums(raw.timePhases, isTimePhase, TIME_PHASES);
-    const weatherKinds = uniqueEnums(raw.weatherKinds, isWeatherKind, ["none", "rain", "storm", "snow", "fog"] as const);
+    const weatherKinds = uniqueEnums(raw.weatherKinds, isWeatherKind, ["none", "rain", "storm", "snow", "fog", "meteor", "petals"] as const);
     return [{ fishId, weight,
       ...(raw.seasons !== undefined ? { seasons } : {}),
       ...(raw.timePhases !== undefined ? { timePhases } : {}),
@@ -145,7 +145,7 @@ function normalizeMonsterCatchRules(value: unknown): FishingMonsterCatchRule[] {
     const levelMax = optionalInteger(raw.levelMax, 1, 99);
     const seasons = uniqueEnums(raw.seasons, isSeason, SEASONS);
     const timePhases = uniqueEnums(raw.timePhases, isTimePhase, TIME_PHASES);
-    const weatherKinds = uniqueEnums(raw.weatherKinds, isWeatherKind, ["none", "rain", "storm", "snow", "fog"] as const);
+    const weatherKinds = uniqueEnums(raw.weatherKinds, isWeatherKind, ["none", "rain", "storm", "snow", "fog", "meteor", "petals"] as const);
     return [{ speciesId, weight,
       ...(levelMin !== undefined ? { levelMin } : {}),
       ...(levelMax !== undefined ? { levelMax } : {}),

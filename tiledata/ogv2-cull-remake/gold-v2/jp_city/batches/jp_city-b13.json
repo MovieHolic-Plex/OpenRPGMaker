@@ -1,0 +1,277 @@
+{
+  "batchId": "jp_city-b13",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b13.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b13",
+  "items": [
+    {
+      "id": "jp-in-of-coat-rack",
+      "replacesKitId": "jp-in-of-coat-rack",
+      "replacesSpecId": "of-coat-rack",
+      "name": "옷걸이 스탠드",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "옷걸이"
+      ],
+      "desc": "검은 철제 옷걸이 스탠드 — 둥근 받침, 기둥, 위 갈고리에 남색 코트 한 벌과 회색 목도리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-of-plant-big",
+      "replacesKitId": "jp-in-of-plant-big",
+      "name": "큰 관엽 화분",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "로비",
+        "화분"
+      ],
+      "desc": "키 1.6m 의 큰 관엽 식물(드라세나) — 흰 원통 화분 위로 가는 줄기 셋과 길쭉한 잎 덩이가 솟는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-of-vending",
+      "replacesKitId": "jp-in-of-vending",
+      "replacesSpecId": "of-vending",
+      "name": "음료 자판기",
+      "w": 1,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "휴게",
+        "자판기"
+      ],
+      "desc": "빨간 음료 자판기(높이 1.8m) — 진열창에 색색 캔이 3단, 단마다 작은 버튼 점, 동전 투입구와 아래 꺼내는 칸. 글자·상표 없음.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-of-lobby-sofa-n",
+      "replacesKitId": "jp-in-of-lobby-sofa-n",
+      "replacesSpecId": "of-lobby-sofa-n",
+      "name": "로비 소파 2인(북향)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "로비",
+        "대기"
+      ],
+      "desc": "짙은 남흑색 가죽 2인 소파 — 등받이 두 쪽, 양 팔걸이, 크롬 다리. 로비 손님 대기용.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ox-bar-stool",
+      "replacesKitId": "jp-in-ox-bar-stool",
+      "name": "높은 둥근 의자(스툴)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "자유석",
+        "스툴"
+      ],
+      "desc": "높은 둥근 스툴 — 남색 천 타원 좌판을 위에서 보고(속 단추 주름), 검은 기둥 가운데에 은색 발 고리, 아래 둥근 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ox-trash-column",
+      "replacesKitId": "jp-in-ox-trash-column",
+      "name": "로비 원통 쓰레기통",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "로비",
+        "쓰레기통"
+      ],
+      "desc": "로비의 스테인리스 원통 쓰레기통 — 위에서 보이는 둥근 쇠 뚜껑(가운데 둥근 투입구), 왼쪽이 밝고 오른쪽이 그늘진 몸통에 세로 결, 아래 검은 띠.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ox-coffee-counter",
+      "replacesKitId": "jp-in-ox-coffee-counter",
+      "replacesSpecId": "ox-coffee-counter",
+      "name": "급탕실 커피 카운터",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "급탕실",
+        "給湯室"
+      ],
+      "desc": "급탕실 커피 카운터 — 밝은 나무 윗면에 검은 커피 머신(초록 등), 엎어 쌓은 흰 컵 두 줄, 은색 포트와 설탕 통. 앞은 흰 수납문 둘과 은색 손잡이.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ox-lounge-sofa",
+      "replacesKitId": "jp-in-ox-lounge-sofa",
+      "replacesSpecId": "ox-lounge-sofa",
+      "name": "라운지 소파(2인·남향)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "라운지",
+        "자유석"
+      ],
+      "desc": "라운지의 회색 천 2인 소파 — 뒤로 솟은 등받이 윗면, 두툼한 양 팔걸이, 좌판 쿠션 두 장, 등받이에 기댄 겨자색·연녹색 쿠션, 짧은 나무 다리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ox-planter-box",
+      "replacesKitId": "jp-in-ox-planter-box",
+      "replacesSpecId": "ox-planter-box",
+      "name": "칸막이 화분 상자",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "자유석",
+        "화분"
+      ],
+      "desc": "자유석 사이를 나누는 긴 나무 화분 상자 — 위에서 상자 속 흙이 보이고 그 위로 잎 덩이가 셋 솟는다. 앞면은 가로 나무 판 결.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ox-bench-desk",
+      "replacesKitId": "jp-in-ox-bench-desk",
+      "replacesSpecId": "ox-bench-desk",
+      "name": "자유석 긴 벤치 책상(3인)",
+      "w": 3,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "자유석",
+        "フリーアドレス"
+      ],
+      "desc": "여럿이 마주 앉는 자유석 긴 나무 책상 — 밝은 나무 윗면 가운데로 은색 전선 덮개 줄이 지나고, 남쪽 자리에 노트북 둘과 머그, 북쪽 자리에 서류. 앞 모서리 두께와 짧은 쇠 다리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    }
+  ]
+}

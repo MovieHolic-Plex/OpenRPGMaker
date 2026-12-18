@@ -47,22 +47,24 @@ export interface VillageKit { readonly id: string; readonly kind: VillageKitKind
 const VILLAGE_PROP_FAMILY = /^bd-(prop-|farm-|pick-wizard-tower-bed-|out-(woodpile|signpost)|pick-(riverside-mill|fishing-port|walled-market|wheat-roman-road|vineyard|deep-forest-path)-|pick-(coast-cliff-road|swamp-stilt)-rowboat)/;
 const ORIGINAL_HOUSE = /^bd-house-(h1\d\d_\d|inn|cafe|smithy_town|ware0|mill1)$|^bd-farm-/;
 const ENG = (k: StructureKitDef) => {
-  const tags = (k.ai?.tags ?? []).filter((t) => /^[a-z][a-z ]*$/i.test(t) && !/^(house|home|prop|tree|v\d)$/i.test(t));
+  const tags = (k.ai?.tags ?? []).filter((t) => /^[a-z][a-z -]*$/i.test(t) && !/^(bd|building|building-gen|modular-100|layered-2l|house|home|prop|tree|v\d|small|medium|large|xlarge|landmark)$/i.test(t));
   const par = /\(([a-z][a-z ,'-]{2,40})\)/i.exec(String(k.ai?.description ?? ""))?.[1];
-  const slug = k.id.replace(/^bd-(house-mk-|house-|prop-|out-|pick-[a-z]+-[a-z]+-|tree-|mpart-|farm-)/, "").replace(/[-_]/g, " ");
-  return [...new Set([par, ...tags, /^[0-9a-f]{6}$/.test(slug.replace(/ /g, "")) || /^h\d/.test(slug) ? "" : slug].filter(Boolean))].join(", ") || slug;
+  const slug = k.id.replace(/^bd-(bgen-m100-|house-mk-|house-|prop-|out-|pick-[a-z]+-[a-z]+-|tree-|mpart-|farm-)/, "").replace(/[-_]/g, " ");
+  return [...new Set([par, ...tags.slice(0, 5), /^[0-9a-f]{6}$/.test(slug.replace(/ /g, "")) || /^h\d/.test(slug) ? "" : slug].filter(Boolean))].slice(0, 6).join(", ") || slug;
 };
 const vcache = new WeakMap<TilesetDef, VillageKit[]>();
 export function bboxVillageCatalog(ts: TilesetDef): VillageKit[] {
   const hit = vcache.get(ts); if (hit) return hit;
   const out: VillageKit[] = [];
   for (const k of (ts.structureKits ?? []) as StructureKitDef[]) {
+    if ((k.ai as { supersededBy?: string } | undefined)?.supersededBy) continue;
     const role = String(k.ai?.role ?? "");
+    const tags = (k.ai?.tags ?? []) as string[];
     const isDungeon = (k.ai?.themes ?? []).some((t) => t === "dungeon" || t === "던전");
-    if (role === "building" && (((k.ai?.tags ?? []) as string[]).includes("검수 통과") || ORIGINAL_HOUSE.test(k.id))) {
+    if (role === "building" && (tags.includes("검수 통과") || tags.includes("modular-100") || ORIGINAL_HOUSE.test(k.id))) {
       const dr = ((k as unknown as { parts?: { kind: string; dx: number; dy: number; h?: number }[] }).parts ?? []).find((q) => q.kind === "entrance");
       if (!dr) continue;
-      const dy = k.id.startsWith("bd-house-mk-") ? dr.dy + Math.max(1, dr.h ?? 1) - 1 : dr.dy;
+      const dy = k.id.includes("-bgen-") ? k.height - 1 : k.id.startsWith("bd-house-mk-") ? dr.dy + Math.max(1, dr.h ?? 1) - 1 : dr.dy;
       if (dy !== k.height - 1) continue;
       out.push({ id: k.id, kind: "building", w: k.width, h: k.height, en: `${ENG(k)}${k.id.startsWith("bd-house-mk-") ? " (medieval)" : k.id.startsWith("bd-house-h") ? " (red tile roof)" : ""}`, door: { dx: dr.dx, dy } });
     } else if (role === "prop" && !isDungeon && /^bd-tree-/.test(k.id)) out.push({ id: k.id, kind: "tree", w: k.width, h: k.height, en: `${k.width >= 4 ? "big " : k.width <= 2 ? "small " : ""}tree` });

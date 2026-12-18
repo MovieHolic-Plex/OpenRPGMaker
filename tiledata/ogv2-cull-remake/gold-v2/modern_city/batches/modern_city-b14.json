@@ -1,0 +1,274 @@
+{
+  "batchId": "modern_city-b14",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b14.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b14",
+  "items": [
+    {
+      "id": "mc-in-r10-dept-rack-pastel",
+      "replacesKitId": "mc-in-r10-dept-rack-pastel",
+      "name": "원형 행거(파스텔)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "원형 행거에 분홍·민트·라벤더 원피스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-rack-warm",
+      "replacesKitId": "mc-in-r10-dept-rack-warm",
+      "name": "원형 행거(빨강·주황)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "행거"
+      ],
+      "desc": "둥근 받침 원형 행거에 따뜻한 색 옷이 둘러 걸렸다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-tie-case",
+      "replacesKitId": "mc-in-r10-dept-tie-case",
+      "replacesSpecId": "dept-tie-case",
+      "name": "넥타이·커프스 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "백화점",
+        "남성",
+        "잡화"
+      ],
+      "desc": "유리 윗면 속 말아 둔 넥타이 격자.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-dept-watch-case",
+      "replacesKitId": "mc-in-r10-dept-watch-case",
+      "replacesSpecId": "dept-watch-case",
+      "name": "시계 쇼케이스",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "백화점",
+        "명품",
+        "시계"
+      ],
+      "desc": "검은 옻칠 진열대 유리 윗면에 쿠션 위 시계 줄, 황동 테.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-r10-home-dining-set",
+      "replacesKitId": "mc-in-r10-home-dining-set",
+      "name": "차려진 식탁(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "부엌",
+        "식탁"
+      ],
+      "desc": "밥공기 넷·된장국·가운데 구이 접시·간장병을 차린 가족 식탁.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-drying-rack",
+      "replacesKitId": "mc-in-r10-home-drying-rack",
+      "name": "실내 빨래 건조대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "세탁"
+      ],
+      "desc": "수건·티셔츠·양말을 집게로 넌 크롬 건조대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-kotatsu",
+      "replacesKitId": "mc-in-r10-home-kotatsu",
+      "name": "코타츠(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실"
+      ],
+      "desc": "체크 이불 위 네모 나무 상판, 귤 그릇과 리모컨.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-laptop-desk",
+      "replacesKitId": "mc-in-r10-home-laptop-desk",
+      "name": "노트북 책상",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "공부",
+        "책상"
+      ],
+      "desc": "벽을 보는 나무 책상에 펼친 노트북·머그·스탠드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-low-shelf",
+      "replacesKitId": "mc-in-r10-home-low-shelf",
+      "name": "거실 낮은 장식장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실"
+      ],
+      "desc": "만화책 줄·가족 사진 액자·작은 스피커를 둔 낮은 장(서가 아님).",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-ofuro",
+      "replacesKitId": "mc-in-r10-home-ofuro",
+      "name": "욕조(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "목욕탕·온천",
+        "집",
+        "욕실"
+      ],
+      "desc": "김 오르는 물을 채운 깊은 흰 욕조, 끝에 말아 둔 덮개와 급탕 리모컨.",
+      "source": "today-cull"
+    }
+  ]
+}

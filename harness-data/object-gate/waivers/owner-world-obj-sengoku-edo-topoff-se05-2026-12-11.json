@@ -1,0 +1,1085 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-sengoku-edo-topoff-se05-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off sengoku_edo SE05 20종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "420634892acefa4587cd6086e7e2eda6eafbe20774aed899c11637c2d0da7b3f",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-kab-cur",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "24e31c33c1716e9d",
+     "26f9a6cef05facd8",
+     "2f0fc0d6bef7762a",
+     "41c39c1e7596bfb6",
+     "434e8514c89e6b42",
+     "4aeb970f142b6ca2",
+     "4e88adc9c8fdc77b",
+     "68d4bc37d0617b7f",
+     "a7dea225677f6294",
+     "b900fd9b593931d9",
+     "e210a1bada977e65",
+     "f9dd9f0531e115bb"
+    ],
+    "24": [
+     "01881c45e9fae970",
+     "343c49dde789140e",
+     "3daa7f9829fa5c94",
+     "416aea0be4161540",
+     "475c8cf06f276454",
+     "50342abd6f1fa0ff",
+     "55c8e4cc063c02cc",
+     "5febb10e317f1eaf",
+     "658d49b88a82e940",
+     "881862ba089e96a9",
+     "88a13c61de466f75",
+     "89440c4beefe29cd",
+     "9135c411a868bff6",
+     "984b010960a3a01a",
+     "af87a660d9cb9b1f",
+     "c80095798048e5c9",
+     "d6f22fa323edd9c2",
+     "fd213d6de00dd493"
+    ],
+    "32": [
+     "13bc984a62d466e9",
+     "14a9c9223854c506",
+     "372b02b0fe9f5c49",
+     "391a329ed2261086",
+     "43740006f681c622",
+     "50d33a3df3d52447",
+     "776c34bcc51ff234",
+     "cce04c4be2ad78c7"
+    ],
+    "48": [
+     "6ccbaa4939f99ee5",
+     "7774b8bb1430b0eb",
+     "9b21c1f50d7f943d",
+     "ae278d0fc06f5e44",
+     "b40765319761a224",
+     "e7e9a754d3881ee9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3f37e2a507425a62fe512800f2d861736f80d2daea712d6a60ae6cfab913e201",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-kab-lnt",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "04229dd3b5e2ad85",
+     "440a52a196f7db85",
+     "7e5e7ed98c6957d5",
+     "871d1b54c3e65c66",
+     "9d864405a48c0392",
+     "b8def7f68228b645",
+     "cb69479b207a085a",
+     "ee7750c3df36382c",
+     "f5f463f3ec8eeaaa"
+    ],
+    "24": [
+     "598d7132ab7b79d2",
+     "92f75e9060165d15",
+     "a81534f97282b7d9",
+     "df683a74f5c80cc3"
+    ],
+    "32": [
+     "08884248e5c821b8",
+     "0f315b3b20ce866c",
+     "15df34c460063bbb",
+     "2bede04524288c0f",
+     "3437de2edc0ef3f1",
+     "3489975fcc5282e4",
+     "3acc847bacde156d",
+     "44e7e8ab455383d6",
+     "45b9648df5c0acb2",
+     "496bd8af53420176",
+     "704f03b0ef8644e4",
+     "7a4adf2fa5df5edd",
+     "7f052c14d8abd58a",
+     "819d43f773f6c4a4",
+     "91542d9e3210c91c",
+     "9c5254f1dd045adf",
+     "9cce22a89972b71d",
+     "a052614994d2bd1d",
+     "c9fc0bd1e3d3e8f6",
+     "cbc1090a0b727cb9",
+     "ec363f0c56fe073e",
+     "ecb991af4ebbe498",
+     "ed3fc5a2604707e8",
+     "ee39a4a69d32556c"
+    ],
+    "48": [
+     "a98b6262542df2f4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "96738112c6142feed275a3c1dcffa1304a014a649c0e8f70cedd36fd6d1f5688",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-kab-drm",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2546e934eb280602",
+     "5a2f8f314bc223e1",
+     "6a213a8d7324d771",
+     "ceb058fd3a37d97a"
+    ],
+    "24": [
+     "075eb149ebba3b86",
+     "33d6393b5ca41b0c",
+     "3799f5a8cec135f7",
+     "47cbff104317f58a",
+     "552e2c9e756be072",
+     "5ffb537f56345dfe",
+     "8493afffe9f22e47",
+     "8c1243eeef6e6255",
+     "9652703815fc0c2b",
+     "97811b31f1389c98",
+     "9fbc09b42ae311be",
+     "a1a25c7581fb90a9",
+     "b4853211e1441452",
+     "c0eb705b144b72fe",
+     "c351e76f53c1688b",
+     "c41937d7bd67c265",
+     "ca000495fd86ef7e",
+     "ca0af6b3f203b31d",
+     "cab5232bad9e514f",
+     "cc33049780ed217f",
+     "f06141dc3d3f2c4e",
+     "f92826599f0cd8b4",
+     "ff261fe34d3838eb"
+    ],
+    "32": [
+     "c9445a8bd8d29250"
+    ],
+    "48": [
+     "16dda9856eb936b7",
+     "52148c834a53d2e5",
+     "8dd9b9899fc170c3",
+     "c3e4d0287540b79e",
+     "d4ebd2035720268c",
+     "ffb0a980219bcb8f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1692eafbbf63a27d191717edbebf8de668ed6b037390ae3b1fd9187e5803e3fb",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-tub",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "409480b58c698407",
+     "4a4e9776b376cef7",
+     "5fb20ffc94c72743",
+     "666fdfc99981f8de",
+     "6c79037eae4c27b7",
+     "7363ced8e5824109",
+     "b014e6c01018e1e4",
+     "c8fa7b8ca86c3d3a",
+     "d3ce8f62ed9c8c86",
+     "d7ef77df4d63d181",
+     "f29dd74c3772505e",
+     "f9ec82d6b0bdb96d"
+    ],
+    "24": [
+     "05084a85ec655a9f",
+     "085fefbd4144af85",
+     "34161dd74034e8f2",
+     "351071520bd28e5a",
+     "35c1ef55628435d8",
+     "4110a71e14b2f36a",
+     "56479b67ad5f84b2",
+     "87db5d09e0e44259",
+     "9477cf8d1f13ac6f",
+     "a38da2d24c66f113",
+     "b8078677e0b6c6b1",
+     "bbe303168d64cd09",
+     "c656f6c1cd129eed",
+     "d003773a1b332dc6",
+     "e33ff1084ef586e7",
+     "ec59bea90b8137b4",
+     "ed49334962b61ab4",
+     "fa8a66040895140d"
+    ],
+    "32": [
+     "0d89a9cfb9052be6",
+     "33587a17254e2ff6",
+     "7507dc9a7238ecc4",
+     "7d19330f9a924d58",
+     "7feb0e1cefee6ee4",
+     "aab384cd84baec92",
+     "e5da9d4a08be7544",
+     "eec123be5a08e732"
+    ],
+    "48": [
+     "0b2fa98ca3fccaa8",
+     "1e73daa722873547",
+     "b7f0ff4a07978876",
+     "da7faf0ca47c228b",
+     "ec409bbf28660d82",
+     "fb20d2e9e7eb1925"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d73728794b3d50b71bcff881588adf4ba37781f4e8a86412b17e67cadf55ba08",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-bmb",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "103a8e2c5292da7b",
+     "1808597e53ff1bf6",
+     "a9043e49fca6d5ae",
+     "cffba7fe45116d80"
+    ],
+    "24": [
+     "00fa0cfd4fa56003",
+     "038795e398eecef1",
+     "0dfd19683a4cc789",
+     "17c2627a37bd1bed",
+     "24d7892b2d894f86",
+     "2d193d9d2822ec77",
+     "2d9420fcfaea3f24",
+     "3ca03f26b00b36fe",
+     "40cd0e102c00e0d8",
+     "4d6fb572592c2b25",
+     "54cf1dbac83b77fd",
+     "6f5765a7060d08b2",
+     "7aae2861f732582d",
+     "7fabefc493abaad9",
+     "860546a498c8dfe6",
+     "8fc3e8bd5c57cab6",
+     "aaa4c6244b38a543",
+     "b3ab0ffb0de8fbe2",
+     "c947ddcb7599d9cc",
+     "e25cc0c74b190959",
+     "ef960176800be88f",
+     "f09ad4206077d394"
+    ],
+    "32": [
+     "019ff50de3c2631f"
+    ],
+    "48": [
+     "1ceb0f476f0a411c",
+     "4e6a8e537a8fa5fe",
+     "6348e07cb84d2560",
+     "71a06b598061d5de",
+     "a4d84e55fe13f5f0",
+     "f50b179254db1b01"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ba3fc934f0becd095aaeb665c86ce63881be399f7f09f2de9dc2b2a7565af984",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-scr",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "17ed42344cea8ff8",
+     "1b044ef41e34079a",
+     "2aa00a25a92cd2e0",
+     "4ca838f24fb58277",
+     "5c94fc5a5d0b7689",
+     "995e77c42e0c00d4",
+     "acb76a2f84ce8e12",
+     "b3ec542500519b7d",
+     "c12826abc1c96c1e",
+     "d8368f5c7a547b42",
+     "f4d49a9ffc074947",
+     "facbe5c96919ce1a"
+    ],
+    "24": [
+     "072947df4803bdd5",
+     "0c5f2331d61bfb5d",
+     "299c55ad4e80cdd4",
+     "3f1715df8b46e5d2",
+     "5a98685f01bfac10",
+     "5e827d4227f4f464",
+     "6890b5350c86c39f",
+     "72dc425bb4d2f073",
+     "755d3f99882eccc5",
+     "75c6e705a1e659d2",
+     "96c0055f9eabaf3c",
+     "9aaa569f91964942",
+     "bd2d28497c4c4ce5",
+     "bdbb087dd178a669",
+     "c82bafc462df5053",
+     "d27a806b1e5446c2",
+     "df29f11e198c654f",
+     "e77549723c240bf4"
+    ],
+    "32": [
+     "1da571bcef248125",
+     "5984567147ed168f",
+     "78f1de9658513c68",
+     "945aaa9003bbc911",
+     "a9f7a59b3c0e4eef",
+     "e0281217c800e04d",
+     "f1327a42513ebef3",
+     "fd0872a3acc5b6dc"
+    ],
+    "48": [
+     "66f320b642de180d",
+     "682f08d5705d1b6d",
+     "6d72287bdbde9179",
+     "8836f318ef0e52a2",
+     "a174a91a7cfb77bc",
+     "dc5a173fb07bd74a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "145da1259d72479668bf894726af84600503725fdeb710a770aea3901dbe8fec",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-fut",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0552b99ea0cd17ee",
+     "093b4ded0052f8aa",
+     "b692bbcf2a2c4942",
+     "be975efdf3720644",
+     "d65256643a4ae00a",
+     "d71920be2d41bd67"
+    ],
+    "24": [
+     "1f83bb9a0d4953d0",
+     "278ad81a98c52c19",
+     "690dde57ef963b92",
+     "85c6fda17f1e6900",
+     "aaedf9a92feac3da",
+     "b53555aff65f88f0",
+     "c09048e81b5e2ee5",
+     "c56af04483ceab69",
+     "c5fcb7ce054322b6",
+     "cb8c1fb654418b2e",
+     "d8b360f6e40d47a1",
+     "e28c887d52069c10"
+    ],
+    "32": [
+     "4779a758aee45ac6",
+     "7af2af6de1035bdc",
+     "c29f1b3d8db79f8f",
+     "dae8925c7013374d"
+    ],
+    "48": [
+     "028d5c4861a7300d",
+     "4ac1b90321b73b57",
+     "5fe649c6cd020a31"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "566ebc69fb7e4447e424babda142f5ad189519f2299772d0270b6ac90f52b99c",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-dng",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "175c409eb7d1c9b4",
+     "1953390a286237a1",
+     "46da671ad44e5798",
+     "512cf2d5b3e82f8e",
+     "56d747e65b3b0740",
+     "619d1ed614e3bad2",
+     "843a685861e0012a",
+     "b81e631efb2155ea",
+     "ba24705b74b424a7"
+    ],
+    "24": [
+     "3409a4565532ecfc",
+     "3938cc96e5ddcfe8",
+     "46925976b0899f51",
+     "c2ee15cc5547cdac"
+    ],
+    "32": [
+     "0c824191f00bf2ad",
+     "1392f16dc32f003f",
+     "167df4b7692be2e6",
+     "18b2949979d27598",
+     "1e5503e0566fe05c",
+     "20656183f1ec9258",
+     "2399ebbcb69cca27",
+     "2b438a31f66d31da",
+     "3c0460ff3d8cf5f5",
+     "551f86018ebadab2",
+     "56e21a8321a3684f",
+     "5ac8d5c8e331eadb",
+     "7531604423f35c08",
+     "7ba5ef4d6971ae13",
+     "7cf068c2d9991708",
+     "8e3535c4b7c98fec",
+     "905da6deae3fe0d7",
+     "9618c5c9555d9438",
+     "9a8042508bcd9761",
+     "ab86fa70ec366dbe",
+     "b1314b7a1fad5558",
+     "ce826f9ae17442ef",
+     "d9fc7f53c423cdc4",
+     "e716fd415c83dea2"
+    ],
+    "48": [
+     "2bd0516d36d9d479"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "33fa0199e9a8155e45da5ffbf464dfd6e2833a4640961176634ddba2906a69fd",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-nor",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3f1804b7c330119f",
+     "44d00873e92ed333",
+     "741c1380fe674fb6",
+     "828dae75ac2688c9",
+     "e9aacacb51ceeaab",
+     "f3223952629a7e48"
+    ],
+    "24": [
+     "2a1beff7283335d1",
+     "3b9e5e2505f93de5",
+     "6712579e7bdd53b9",
+     "7936597fb0cba24b",
+     "89860737af6b120c",
+     "8b382bbc8c21d67d",
+     "e70ffe09cff3f1fb",
+     "fa5c4db1788c747e"
+    ],
+    "32": [
+     "23d5de383453f4e8",
+     "2dc161b9cb709781",
+     "a4c31b90bf30d90e",
+     "b8d815e4c6a777f6",
+     "ce8f2ff70817effb",
+     "e2e0e6826962ddea"
+    ],
+    "48": [
+     "354d86a15eea6780",
+     "85d728478b830c86"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d370c76d717f7580b40914a0a0d17475a6b7dd4baf934ce6f7dc5388b1c23667",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-bkt",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "2df82bb700fbefb4",
+     "80cd4ddb3751a2ec"
+    ],
+    "24": [
+     "0f6521a0a8d65c25",
+     "2344d2c7a45fdd24",
+     "390bfb2833e1ad43",
+     "421a55a855347761",
+     "695cd7b7dc9cdd1c",
+     "6b3e28cc42743f1e",
+     "84fc3ac139534c02",
+     "976e23111f3306a8",
+     "b76dcade416e3433",
+     "c377b3135bba2b88",
+     "c4c7a19489864877",
+     "df622be2308d1283"
+    ],
+    "32": [
+     "791547c5bb4cc017",
+     "fc7707b77808b12f"
+    ],
+    "48": [
+     "05616ad0a5cf9189",
+     "12508006ff9be69a",
+     "19e5d074f67f2d94",
+     "500ae305fbf21810",
+     "e11ad2ee716fff16",
+     "ebc96d01745d7486"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5247e46029ca141d24be9e1edfe1f4648fbf58a023f048a7f3bd077090b20cfa",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-frg",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "062ece6d83555e9a",
+     "4b428f7989729f30",
+     "830adfb0db36db1e",
+     "975b13bf6e1425a2",
+     "b69174d21da12f51",
+     "d987913c0dcf571b",
+     "dadeda77ebb4309d",
+     "fcc4c3e1540fd790",
+     "ffc54402f1c77d4b"
+    ],
+    "24": [
+     "2584989adc5be40e",
+     "3f931464e657cd4b",
+     "512297a510b768a1",
+     "bfd0ef11e8bf76a9"
+    ],
+    "32": [
+     "17c4927bdb462fcb",
+     "1eb110d0d02ac971",
+     "2907960af973d40f",
+     "299e7733a63ff0f5",
+     "3c99bb33fd79b831",
+     "4f65b74eb2c0f1a4",
+     "56308ab7dc255a89",
+     "674be6c279e00790",
+     "67bbf5bc56ec46f6",
+     "69612e3293904fd9",
+     "6e01beed85260494",
+     "72e05b13a02f58a4",
+     "7fbc6e09a1cf7f3b",
+     "96d3e706b03ca897",
+     "98dfeb109ce203e2",
+     "a37f8ebd56b14ece",
+     "a6bc6eeb322907f7",
+     "a73d72123eea217b",
+     "a96838fdfd972aa8",
+     "ccb35acd94b03ee7",
+     "e049740d6363f607",
+     "eb4f9d99deb6442a",
+     "f114e01f8a5033ac",
+     "f32d5830fac73208"
+    ],
+    "48": [
+     "a033513c19b4d9f7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d75d71260832971a05de79b8a27a2d694029f05930268cd43593ce8a4c3f4f1b",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-kat",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3e37bbf0fe3b8096",
+     "49c880419acfda92",
+     "53aaf6aa1bb21c68",
+     "a657c25847eff1c9"
+    ],
+    "24": [
+     "00796b401f2c29c2",
+     "05a00640e28b6500",
+     "11be81d545ea3887",
+     "29b77b2ef8bb4f0b",
+     "30336d755ead135e",
+     "3a8670f13a075ae9",
+     "47530695b942b879",
+     "541e9ad239f921a4",
+     "61705e9175cee9bf",
+     "664021572dba0db5",
+     "6c51630968d7f668",
+     "74001daa96ff59aa",
+     "745d999389928d24",
+     "75f7b46766de2920",
+     "84043532e965281e",
+     "872d941a1c16dcdb",
+     "8e4da968a16e3604",
+     "95403ed6d591c76f",
+     "a9053c25bccae5fc",
+     "b2efcce991644863",
+     "b58ca606b442e9b6",
+     "c27c617cf6496c43",
+     "efdb9bec659f92bd",
+     "f7501e9f1cc62649"
+    ],
+    "32": [
+     "f8c3d5b20bda9f2e"
+    ],
+    "48": [
+     "104c0716dca5cf52",
+     "59f3658a80a42b67",
+     "a02f2f09f3dccc78",
+     "ab497c5b9ae46c2c",
+     "f133b39c021968fb",
+     "fc9a2dbdb2a90dd7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b47b5fec6c8eac3ca334771be009ca5062f1fdc2a8ca76e55570cdf1c0da0152",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-kil",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "042bab4b9df9f60c",
+     "0afe5295c11c088a",
+     "1adca6c2a5aea85b",
+     "4369e9200439cf94",
+     "608e31256ce4e732",
+     "c6d506e1482d8d9e",
+     "cd1ed85ca2a07cba",
+     "e39dd88650dea255"
+    ],
+    "24": [
+     "8408090c3f91e74a",
+     "84995f0524cba313",
+     "8b02b20461362b6f",
+     "c7a63995640f67be"
+    ],
+    "32": [
+     "1952f73114bb14be",
+     "269dc44c3941a9b3",
+     "3868a8a4e62d63a0",
+     "3a8b4a130a4384ba",
+     "4415e93bbcb706b0",
+     "4b97329ac18c2824",
+     "54088a5ccf5c8c7a",
+     "625299befe09616a",
+     "678fbc36453b93ce",
+     "72ceb8996a805161",
+     "735e396f0a969458",
+     "82b4f818688e1074",
+     "871992c968993ed8",
+     "933e1157c20802a7",
+     "a0c9b8ce701dcddb",
+     "b12d49ddd1185d70",
+     "b2fd3eae802eaa9c",
+     "bfb582ae9844674d",
+     "c49741049a219763",
+     "da173c38ba2afd27",
+     "dfe33a68f0f572d2",
+     "f7ece0f0890fbf52",
+     "fe35a6d2329d5d86"
+    ],
+    "48": [
+     "f4dfc4dc22579b75"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b10b32c1cddb0e231382b6cf1b1e58460ea6cd11efa865f2411dacbf4d51d353",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-bon",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "08593d28a78b3d04",
+     "14065a4fcfb12ea3",
+     "4de4dde39be10ed7",
+     "9be65e81da84c54d"
+    ],
+    "24": [
+     "1c422d685674b09e",
+     "265e09276dd99e8c",
+     "3038cea6f1aa4ed5",
+     "340cc27806649548",
+     "45ce1ec52465c8b7",
+     "48c0ae1846a6644b",
+     "63b8316e6dc41d23",
+     "665f4e89bbea3a47",
+     "6f9fcdb6bda3335f",
+     "7328d3a5edd3f3ed",
+     "738275c2e685f5c4",
+     "77192d60c8bb8416",
+     "815a35b099d2694c",
+     "8b3099f3a146a635",
+     "9383dcbdee5a4951",
+     "a36caefab9621f65",
+     "b0ad14a191262222",
+     "c3d719922c7025a2",
+     "c4a1f201a786960b",
+     "c5a2bb18943d133d",
+     "dec4e3a9bc14a952",
+     "e6fee854b650608a",
+     "f198853a2236a48a",
+     "fdfe3e8969b5c564"
+    ],
+    "32": [
+     "ba6158ffae0f5da0"
+    ],
+    "48": [
+     "1a3cf096e02f20a3",
+     "3095de31280ba663",
+     "5ddd4f2a6fc4bf4e",
+     "872bdf07e8866206",
+     "8af13b4ae8af0ddc",
+     "b77276d198b90942"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4f10be9f53efada27d49377aded9fe96335e5acf5597383af167051cd03eee14",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-shs",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0eaed128e0e35d30",
+     "708fde5ab9db6557",
+     "9ff767f669531978",
+     "ea11019b7892ca60"
+    ],
+    "24": [
+     "02643070cf5f2476",
+     "121c2ca69495c8fe",
+     "133418da7bec2916",
+     "15a41078b2f0b7da",
+     "36ba80a4d34bebb3",
+     "43b7d8f88bf45857",
+     "4b3ae4258846ca6d",
+     "6856c95894608cac",
+     "6add24150d981a3e",
+     "702993c94ac7173f",
+     "7250e741470f991d",
+     "934504d6eb99415a",
+     "a60531d7bea95de6",
+     "ab6d768787543cc9",
+     "b0460b766b564d42",
+     "b4897957751b26c1",
+     "b5f8a6aa09443bd6",
+     "bc24cdd2771a3345",
+     "d0f9ccfb0300d485",
+     "d158378201ca2a00",
+     "d5a43d2d272ee6f2",
+     "e0cb86f9c5718f7e"
+    ],
+    "32": [
+     "18f004933634b970"
+    ],
+    "48": [
+     "49058e5503ef6a0f",
+     "593b711c690b147d",
+     "5eef2c4e7a1d2308",
+     "9f69f330572aeab6",
+     "b9b9d72ebc8c8e8d",
+     "efdf38c2191cf243"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8969af410b99dc63dc9e54cf55d182f88b9c90cc3115c97bd4c1f114c9d00451",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-koi",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "01af3e124494e1e4",
+     "412e57e75c56e9bd",
+     "494b410d909e3308",
+     "6037d7eae4e418ab",
+     "61946402ae53acb3",
+     "8fba288eb1505a00",
+     "9544e459f708938b",
+     "abeeed181b6d5b92",
+     "b89b41ae997887cf",
+     "ba6f6e7406a46ed4",
+     "d602c80caf70d3d5",
+     "dba94b4bddb59e14"
+    ],
+    "24": [
+     "00f71d2e6f408fbd",
+     "2d3e64769f44ce43",
+     "439705978cc83dbe",
+     "5b9e12d6af6a24c8",
+     "6462a0e7b8ba960f",
+     "65b5c328ae2256df",
+     "662211765391dedc",
+     "6b158788c21957f5",
+     "787798c103c1b99d",
+     "8b7565a7d18298e8",
+     "8d8434ec4cb250e3",
+     "933899dfaf067c25",
+     "a71a27aa23608353",
+     "b5fdba8e5e077686",
+     "c0379b694e20e2c4",
+     "c55b56ce0c2618a7",
+     "daf3835994139727",
+     "f8a95b6ed36d3018"
+    ],
+    "32": [
+     "0a30700fe27a5743",
+     "23958f539036bc8a",
+     "9a11da36877d33df",
+     "a8bdb646bf209a81",
+     "d0d5ffc14cb702b2",
+     "e23bdd21c73af6c7",
+     "fa2838d3503c7da0",
+     "fa623f313b3d460b"
+    ],
+    "48": [
+     "0482be12a37a8239",
+     "2ca1cfcad9c425a8",
+     "49c0365c1047d161",
+     "54631d06692d2d30",
+     "77df6025e1a592b9",
+     "bbbe71370b7a1b36"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d17681bcf8443bb60a5c48c4fe00c36b3271defe393ba4ff3b238a7dd497bce4",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-lnt",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "03247738cb5d1aa1",
+     "1089b9f367afba51",
+     "696799c6e150ad6d",
+     "a07c0aaa89da3857",
+     "a126218f0d752663",
+     "b0c406791df419c2"
+    ],
+    "24": [
+     "0b7c12fd04dca5bf",
+     "4752b5d5b07745b9",
+     "54b015408f7858fc",
+     "6016b5f652bb5bba",
+     "8625c63bbf87c402",
+     "97b2cd0fa2fda0af",
+     "b01bf07c107edb9a",
+     "dbb558ed8222ffa8",
+     "f4ac392588bcac4c",
+     "f7d456d5f1dc5c68",
+     "f8fa2b34299e0071",
+     "fe34a5a6e122bcf7"
+    ],
+    "32": [
+     "38921799a80590a5",
+     "8b44f30942136ed6",
+     "cabb60d6ef138b68",
+     "f80f6e399f95be51"
+    ],
+    "48": [
+     "143068ed99fefc95",
+     "73bbb2edb96c16e9",
+     "a9324f1ed78859e9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9e0211874d74c9c1cb9e604040556cfa0a29da76de9c2825c52d774fed04c9d2",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-tea",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "18becd431a0f0ab9",
+     "2baa14dcb99deb1d",
+     "594a51745d12342a",
+     "5b112627858254a2",
+     "b7b9d6981f74b9c2",
+     "ce7aed4ff2601654"
+    ],
+    "24": [
+     "0b2c0801a657143e",
+     "23696866340c4f4a",
+     "2e135b65b726b5dd",
+     "5a4e123bb6b3ecbd",
+     "8da0feb9f4b5a9a3",
+     "aa74b83c6a7f9e3b",
+     "dd1ec9850d06ace8",
+     "f9025bc8c47c6664"
+    ],
+    "32": [
+     "07b20c009a7c573b",
+     "3ad07ca02900c8f7",
+     "48847530ba1524ea",
+     "5905bb3a6a675bd2",
+     "bd0aa56a98d6ade5",
+     "f1717e050b7cc9f8"
+    ],
+    "48": [
+     "7453d66e7928df8d",
+     "84ff3dbd19ea9e58"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9e528b6cc00d78f6886a9fd2398bd6f9ab3b7cadc571881e608b363f9d38d833",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-map",
+   "width": 64,
+   "height": 64,
+   "cells": {
+    "16": [
+     "146c0a835d30b6bd",
+     "15379b3ee5aee445",
+     "1f36c1b08438b1f3",
+     "26b17129fed52e0d",
+     "2ae6277938dd4806",
+     "3b4c1a4ba14e47ab",
+     "3ed539426e10d6ec",
+     "3fc9120e4c964b24",
+     "50b6448ce5a72b51",
+     "5a2c6d62a17573af",
+     "8c466201f1aa05ad",
+     "b92f0d9fb3256e02",
+     "bfbe422c6b1c6d6e",
+     "db82966cb6770b88",
+     "e5b267213e19e3dc",
+     "f9a81e18a3896921"
+    ],
+    "24": [
+     "0602aeba5ab26eaf",
+     "086772cefae8a2fb",
+     "11e225ba35407dff",
+     "2afe023d9dc10bc0",
+     "2e32adb680ab79a8",
+     "30064f44e63ac3f7",
+     "30f8ba46cafae805",
+     "354a6bf94b24cf23",
+     "388365462c043495",
+     "3cb896bd9d518687",
+     "418a1c9d5d51c428",
+     "49f73c072fb4de8f",
+     "4f34bc7192f35794",
+     "5225fa88843ed8c8",
+     "59fde552e28c3812",
+     "5b429009996baacd",
+     "5e4b57561924351c",
+     "605a313da4682c50",
+     "65383f18aa0cf118",
+     "668d200e08832321",
+     "67c7d91800ebae56",
+     "6b99c6468eaeb3e6",
+     "6d799fbec4fbfd6c",
+     "84bb5c0b4dee6f9e",
+     "8c994af6f3300194",
+     "8d2e3015db212bdb",
+     "8ecea7f6699f3394",
+     "93a2f132e4c887a1",
+     "99f0a9e27aca84d3",
+     "9b991d1a7179ad31",
+     "9c8c2032ff7c3680",
+     "9ffce3cab8f8e34c",
+     "a16a6372e7a78fe2",
+     "a1c599aa38c74ab8",
+     "a33d496f9ec17df5",
+     "a4e79f6d080af6b3",
+     "a6a1079f3f9065d8",
+     "a88b121943452896",
+     "ad46435b15306562",
+     "b0bf3407dd6160ba",
+     "b39808a3843b5864",
+     "b4fa48a1464fce13",
+     "b9cfa960339c1e77",
+     "c277bd9d08b5ee1c",
+     "c7b6737bef5fc3a8",
+     "cba8aae41af14c9e",
+     "e23b1b4e0c5ffeaa",
+     "e98d66788ee393be",
+     "eaadd92cbce77574",
+     "ee0fb78bc34e6013",
+     "f7d23ae19b7ff3a3",
+     "f984d289a1804d38",
+     "f9c41538de7e6778",
+     "ff68a7fca0e0ebbb"
+    ],
+    "32": [
+     "07f2c8a1bd6cff09",
+     "2c0ebb2b97f67ac8",
+     "38a6fa062b62ab94",
+     "cfcd3800e576649c"
+    ],
+    "48": [
+     "07e0dfef1440709a",
+     "11bcf5895887423e",
+     "317a9b3ea874278e",
+     "3420018c3a80a4b2",
+     "3ef77ffdff2ec8d9",
+     "45a12217e999687c",
+     "488d2a55c0610512",
+     "4ad0d05fdc470c85",
+     "5e5d5bb7e9de90a9",
+     "5f6a29c5a235b567",
+     "6c478c90febfe8a7",
+     "769f0f1c848cdeb3",
+     "83176b2e19f176f5",
+     "86d4d21c9fd2a001",
+     "89e9ffa9a6ad5f4b",
+     "8fc6bae3f6f04ca9",
+     "a4128c7d330b34f1",
+     "a5f928dd8dcdcec1",
+     "a82a0b1c831faab9",
+     "ba90f755579b898d",
+     "c8d62974142c718a",
+     "e162045ea4694752",
+     "f057462c343182aa",
+     "f742262d4aae59b3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c55a6df0d7b2291151b1e1c00ed45576bcf47619b9ccb58be3350b82ca3c8315",
+   "kind": "other",
+   "label": "sengoku_edo/sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-rkd",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "140760eb1197c7e9",
+     "1961547b3295831a",
+     "875d4de482749e44",
+     "a98244708c326a94",
+     "da7a7ad5b1977a09",
+     "e72a8292b05160e3"
+    ],
+    "24": [
+     "215d2a249cecfe18",
+     "31e46390906219b5",
+     "3610d50b0dbd65bf",
+     "52a4b01d8ee5636f",
+     "5de42994f3d4366e",
+     "8eb098c4ae719bd0",
+     "dd33f355ee2f618a",
+     "f71d86d2540dd0a8"
+    ],
+    "32": [
+     "03f4b54fe81cde3a",
+     "945594a12297611f",
+     "a397f3ada819c3bd",
+     "a3c0d8f3b4f426e2",
+     "ca8428fc8c98a07e",
+     "cc42d064be8486a6"
+    ],
+    "48": [
+     "32558669e8623ed2",
+     "ac01d55521a68150"
+    ]
+   }
+  }
+ ]
+}

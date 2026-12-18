@@ -173,6 +173,36 @@
   background: var(--db-studio-inset);
 }
 
+.db-cinematic-workspace .db-cinematic-preset-cover.is-text-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--cinema-accent) 34%, transparent);
+  background:
+    radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--cinema-accent) 14%, transparent), transparent 68%),
+    linear-gradient(155deg, var(--cinema-night), var(--black-soft));
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--cinema-night) 70%, transparent), inset 0 0 0 4px color-mix(in srgb, var(--cinema-accent) 22%, transparent);
+}
+
+.db-cinematic-workspace .db-cinematic-preset-letter-rule {
+  display: block;
+  width: 28px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: color-mix(in srgb, var(--cinema-accent) 68%, transparent);
+}
+
+.db-cinematic-workspace .db-cinematic-preset-letter-quote {
+  color: var(--cinema-paper);
+  font: 500 11px/1.4 var(--font-serif-myeongjo);
+  text-align: center;
+  word-break: keep-all;
+}
+
 .db-cinematic-workspace .db-cinematic-preset-cover > img {
   display: block;
   width: 100%;
@@ -645,14 +675,14 @@
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-system-issues { display: grid; gap: var(--space-2); }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-rows { display: grid; gap: 4px; margin: 0 0 var(--space-3); padding: 0; list-style: none; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row { display: grid; grid-template-columns: 22px minmax(120px, 170px) minmax(0, 1fr) 30px 30px 30px; align-items: center; gap: 8px; padding: 4px 8px; background: var(--db-studio-inset); border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); }
-.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-index { color: var(--db-studio-text-3, var(--db-studio-text-2)); font: 600 12px/1 var(--font-ui); text-align: center; }
+.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-index { color: var(--db-studio-text-3, var(--db-studio-text-2)); font: 600 12px/1.25 var(--font-ui); text-align: center; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-label { min-width: 0; width: 100%; box-sizing: border-box; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-help { min-width: 0; overflow: hidden; color: var(--db-studio-text-2); font: 12px/1.4 var(--font-ui); text-overflow: ellipsis; white-space: nowrap; }
-.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-button { width: 30px; height: 28px; padding: 0; background: transparent; border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); color: var(--db-studio-text-1); font: 12px/1 var(--font-ui); cursor: pointer; }
+.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-button { width: 30px; height: 28px; padding: 0; background: transparent; border: 1px solid var(--db-studio-border-subtle); border-radius: var(--radius-s, 6px); color: var(--db-studio-text-1); font: 12px/1.25 var(--font-ui); cursor: pointer; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-button:hover:not(:disabled) { border-color: var(--db-studio-border-default); background: var(--db-studio-accent-soft); }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-button:disabled { opacity: 0.35; cursor: default; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-add-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-2); }
-.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-add-caption { color: var(--db-studio-text-2); font: 12.5px/1 var(--font-ui); }
+.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-add-caption { color: var(--db-studio-text-2); font: 12.5px/1.3 var(--font-ui); }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-add-row select { flex: 1 1 260px; min-width: 0; max-width: 520px; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-system-starters { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-system-toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-2) var(--space-4); margin-bottom: var(--space-3); }
@@ -691,7 +721,7 @@
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row { padding: 3px 6px; gap: 6px; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-help { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-help-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-badge { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; font: 600 10.5px/1.3 var(--font-ui); white-space: nowrap; }
+.database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-badge { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; font: 600 11px/1.3 var(--font-ui); white-space: nowrap; }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-badge.is-warn { background: rgba(217, 119, 6, 0.14); color: var(--db-studio-warning, rgb(180 83 9)); border: 1px solid rgba(217, 119, 6, 0.32); }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-row-badge.is-info { background: var(--db-studio-accent-soft); color: var(--db-studio-accent); border: 1px solid var(--db-studio-accent-border); }
 .database-modal-backdrop .database-modal-window .db-menu-system-studio .db-menu-system-subbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--db-studio-border-subtle); }
@@ -705,7 +735,7 @@
 .database-modal-backdrop .database-modal-window .db-system-studio-ui-look-host { margin-bottom: 10px; }
 .database-modal-backdrop .database-modal-window .db-ui-look-bar { display: grid; gap: 8px; padding: 8px 12px; background: var(--db-studio-surface); border: 1px solid var(--db-studio-border-subtle); border-radius: 8px; }
 .database-modal-backdrop .database-modal-window .db-ui-look-bar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.database-modal-backdrop .database-modal-window .db-ui-look-bar-title { font: 700 12px/1 var(--font-ui); color: var(--db-studio-text-1); white-space: nowrap; }
+.database-modal-backdrop .database-modal-window .db-ui-look-bar-title { font: 700 12px/1.25 var(--font-ui); color: var(--db-studio-text-1); white-space: nowrap; }
 .database-modal-backdrop .database-modal-window .db-ui-look-select { min-height: 28px; padding: 3px 8px; font: 500 12px/1.3 var(--font-ui); border: 1px solid var(--db-studio-border-default); border-radius: 6px; background: var(--db-studio-surface); color: var(--db-studio-text-1); max-width: 240px; }
 .database-modal-backdrop .database-modal-window .db-ui-look-quick.is-active { border-color: var(--db-studio-accent); background: var(--db-studio-accent-soft); color: var(--db-studio-accent); }
 .database-modal-backdrop .database-modal-window .db-ui-look-status { margin-inline-start: auto; font: 500 11.5px/1.35 var(--font-ui); color: var(--db-studio-text-2); }
@@ -716,7 +746,7 @@
 .database-modal-backdrop .database-modal-window .db-ui-look-chip.is-active { border-color: var(--db-studio-accent); background: var(--db-studio-accent-soft); box-shadow: 0 0 0 1px var(--db-studio-accent); }
 .database-modal-backdrop .database-modal-window .db-ui-look-chip.is-recommended:not(.is-active) { border-style: dashed; border-color: var(--db-studio-accent-border); }
 .database-modal-backdrop .database-modal-window .db-ui-look-chip strong { font: 600 11.5px/1.25 var(--font-ui); color: var(--db-studio-text-1); }
-.database-modal-backdrop .database-modal-window .db-ui-look-chip small { font: 400 10px/1.2 var(--font-ui); color: var(--db-studio-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.database-modal-backdrop .database-modal-window .db-ui-look-chip small { font: 400 11px/1.25 var(--font-ui); color: var(--db-studio-text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 시스템 개요 · 섹션 전체 컴팩트 밀도 */
 .database-modal-backdrop .database-modal-window .db-system-form .db-system-sections { padding: 14px 18px; }
@@ -753,20 +783,20 @@
 
 /* ESC 메뉴 라이브 미리보기 + 비활성 스킨 안내 */
 .database-modal-backdrop .database-modal-window .db-menu-preview-meta { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-.database-modal-backdrop .database-modal-window .db-menu-preview-chip { padding: 1px 7px; border-radius: 999px; background: var(--db-studio-inset); border: 1px solid var(--db-studio-border-subtle); font: 500 10.5px/1.4 var(--font-ui); color: var(--db-studio-text-2); }
+.database-modal-backdrop .database-modal-window .db-menu-preview-chip { padding: 1px 7px; border-radius: 999px; background: var(--db-studio-inset); border: 1px solid var(--db-studio-border-subtle); font: 500 11px/1.4 var(--font-ui); color: var(--db-studio-text-2); }
 .database-modal-backdrop .database-modal-window .db-menu-preview-stage { border: 1px solid var(--db-studio-border-default); border-radius: 8px; overflow: hidden; }
 .database-modal-backdrop .database-modal-window .db-menu-preview-stage.is-hub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px; padding: 9px; background: linear-gradient(180deg, color-mix(in srgb, var(--preview-hub-win, rgb(24 33 106)) 72%, rgb(2 4 15)), rgb(5 8 22)); color: rgb(244 246 255); }
 .database-modal-backdrop .database-modal-window .db-menu-preview-hub-party { display: grid; gap: 5px; align-content: start; }
 .database-modal-backdrop .database-modal-window .db-menu-preview-hub-card { display: grid; gap: 1px; padding: 6px 8px; border-radius: 5px; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.24); font-size: 11px; }
-.database-modal-backdrop .database-modal-window .db-menu-preview-hub-card small { color: rgb(196 206 244); font-size: 10px; }
-.database-modal-backdrop .database-modal-window .db-menu-preview-hub-vital { color: rgb(88 217 138); font-size: 10px; font-weight: 600; }
+.database-modal-backdrop .database-modal-window .db-menu-preview-hub-card small { color: rgb(196 206 244); font-size: 11px; }
+.database-modal-backdrop .database-modal-window .db-menu-preview-hub-vital { color: rgb(88 217 138); font-size: 11px; font-weight: 600; }
 .database-modal-backdrop .database-modal-window .db-menu-preview-hub-right { display: grid; gap: 6px; align-content: space-between; }
 .database-modal-backdrop .database-modal-window .db-menu-preview-hub-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
-.database-modal-backdrop .database-modal-window .db-menu-preview-hub-tile { padding: 7px 6px; border-radius: 5px; text-align: center; font: 600 11px/1.2 var(--font-ui); background: rgba(0, 0, 0, 0.28); border: 1px solid color-mix(in srgb, var(--preview-hub-accent, rgb(255 226 122)) 55%, rgba(255, 255, 255, 0.25)); color: var(--preview-hub-accent, rgb(255 226 122)); }
+.database-modal-backdrop .database-modal-window .db-menu-preview-hub-tile { padding: 7px 6px; border-radius: 5px; text-align: center; font: 600 11px/1.25 var(--font-ui); background: rgba(0, 0, 0, 0.28); border: 1px solid color-mix(in srgb, var(--preview-hub-accent, rgb(255 226 122)) 55%, rgba(255, 255, 255, 0.25)); color: var(--preview-hub-accent, rgb(255 226 122)); }
 .database-modal-backdrop .database-modal-window .db-menu-preview-hub-bar { display: grid; gap: 4px; padding: 6px 7px; border-radius: 5px; background: rgba(0, 0, 0, 0.34); border: 1px solid rgba(255, 255, 255, 0.2); }
-.database-modal-backdrop .database-modal-window .db-menu-preview-hub-gold { font-size: 10px; color: rgb(196 206 244); }
+.database-modal-backdrop .database-modal-window .db-menu-preview-hub-gold { font-size: 11px; color: rgb(196 206 244); }
 .database-modal-backdrop .database-modal-window .db-menu-preview-hub-others { display: flex; flex-wrap: wrap; gap: 4px; }
-.database-modal-backdrop .database-modal-window .db-menu-preview-hub-pill { padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); font-size: 10px; color: rgb(244 246 255); }
+.database-modal-backdrop .database-modal-window .db-menu-preview-hub-pill { padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); font-size: 11px; color: rgb(244 246 255); }
 .database-modal-backdrop .database-modal-window .db-menu-preview-stage.is-legacy { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 10px; align-items: start; padding: 9px; background: var(--db-studio-inset); }
 .database-modal-backdrop .database-modal-window .db-menu-system-aside .db-menu-preview-stage.is-legacy { grid-template-columns: minmax(0, 1fr); }
 .database-modal-backdrop .database-modal-window .db-menu-preview-legacy-thumb { display: grid; gap: 4px; max-width: 240px; }
@@ -774,7 +804,7 @@
 .database-modal-backdrop .database-modal-window .db-menu-preview-legacy-caption { font: 600 11px/1.3 var(--font-ui); color: var(--db-studio-text-2); }
 .database-modal-backdrop .database-modal-window .db-menu-preview-legacy-list { display: grid; gap: 4px; font-size: 11px; }
 .database-modal-backdrop .database-modal-window .db-menu-preview-legacy-list ul { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
-.database-modal-backdrop .database-modal-window .db-menu-preview-legacy-list li { padding: 1px 6px; border-radius: 4px; background: var(--db-studio-surface); border: 1px solid var(--db-studio-border-subtle); font-size: 10.5px; }
+.database-modal-backdrop .database-modal-window .db-menu-preview-legacy-list li { padding: 1px 6px; border-radius: 4px; background: var(--db-studio-surface); border: 1px solid var(--db-studio-border-subtle); font-size: 11px; }
 .database-modal-backdrop .database-modal-window .db-menu-preview-actions { margin-top: 7px; }
 .database-modal-backdrop .database-modal-window .db-system-menu-preview-host { margin-bottom: 10px; }
 .database-modal-backdrop .database-modal-window .db-system-menu-mode-banner,

@@ -325,8 +325,12 @@ export function renderTilePalette(container: HTMLElement): void {
     root.classList.add("has-tile-head");
     const renderEvents = (): void => {
       renderEventEditor(root);
+      sanitizeUnnamedEventSummary(root);
       if (map) offerNewEventInEmptyList(root, map);
     };
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(() => sanitizeUnnamedEventSummary(root)).observe(root, { childList: true, subtree: true });
+    }
     // The event list builds every row and graphic. Give large maps a visible
     // pane before doing that work when the user switches into the event layer.
     const openingLargeList = (map?.events.length ?? 0) >= 100
@@ -752,6 +756,17 @@ function attachPaletteFilters(head: HTMLElement, label: string): HTMLElement {
   }
   head.append(toggle);
   return body;
+}
+
+/** 이벤트 요약 카드가 이름 없는 이벤트에 원시 UUID(ev_…)를 그대로 노출하지 않도록 보정한다. */
+function sanitizeUnnamedEventSummary(root: HTMLElement): void {
+  const launch = root.querySelector<HTMLElement>('[data-testid="event-editor-launch"]');
+  if (!launch) return;
+  const title = launch.querySelector<HTMLElement>(".event-editor-launch-title");
+  const eventId = launch.dataset.eventId ?? "";
+  if (title && eventId && title.textContent?.trim() === eventId) {
+    title.textContent = "이름 없는 이벤트";
+  }
 }
 
 /** 빈 이벤트 목록에는 안내 글만 두지 않고 바로 만드는 단추를 둔다(맵 가운데에서 가장 가까운 빈 칸). */
@@ -1284,12 +1299,20 @@ function filteredTileIndexes(tileset: TilesetDef): readonly number[] {
  * 커스텀 판은 필터 예외·최근 분류도 제자리에서 맞춘다. RM2K 필터는 칸 집합이
  * 달라지므로 다시 그린다. 열린 보조 창/없는 대상 칸도 전체 갱신으로 돌아간다.
  */
-function syncMountedSmartPaletteSelection(): boolean {
+export function syncMountedSmartPaletteSelection(): boolean {
   if (typeof document === "undefined") return false;
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
   if (!root || root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event" || isObjectEditMode(state)) return false;
+  const smart = root.querySelector<HTMLElement>('[data-testid="palette-smart"]');
+  if (!smart) return false;
+  if (smart.dataset.paletteLayer && smart.dataset.paletteLayer !== state.layer) return false;
+  const rendered = renderedPaletteInputs.get(root);
+  const nextInputs = rendered && rendered.shell.parentElement === root ? paletteRenderInputs() : null;
+  if (rendered && nextInputs && nextInputs.length === rendered.inputs.length && nextInputs.every((v, i) => v === rendered.inputs[i])) {
+    return true;
+  }
   const tileset = currentTilesetForPalette();
   const map = store.getCurrent().maps[currentMapId()];
   if (!tileset || !map) return false;
@@ -1322,7 +1345,10 @@ function syncMountedSmartPaletteSelection(): boolean {
 export function syncMountedPaletteSelection(): boolean {
   if (typeof document === "undefined") return false;
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
-  if (!root?.querySelector("[data-testid='tile-palette']")) return false;
+  if (!root) return false;
+  if (!root.querySelector("[data-testid='tile-palette']")) {
+    return syncMountedSmartPaletteSelection();
+  }
   if (root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event") return false;

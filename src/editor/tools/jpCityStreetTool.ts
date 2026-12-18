@@ -169,6 +169,7 @@ export const COMPOSE_JP_CITY_STREET_TOOL: ToolDefinition = {
     const target = next.maps[mapId]!;
     target.lowerTiles.fill(blankFillTileFor(JP_CITY_ID, 0, next.tilesets[map.tilesetId]!));
     for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
+    delete target.structurePlacements;
     const crosswalkTile = sceneCrosswalkTile(tileset);
     // 조수가 짓는 거리(게임 열쇠가 켜진 호출)는 거리 장면 구성기로 — 게임마다 종류·톤·건물 순서가 다르다. 열쇠 없는 호출은 옛 배치 그대로(대표작·손 호출).
     const scene = sceneKey ? planJpCityScene({ mapId, width: target.width, height: target.height, seed, style: asked, shops, key: sceneKey, crosswalkTile, ...(namedKind ? { kind: namedKind.id } : {}) }) : undefined;

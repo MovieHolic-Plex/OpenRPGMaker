@@ -3,11 +3,16 @@ import type { PlaySceneContext } from "@/player/playSceneTypes";
 import type { GameMap, Project, TilesetDef } from "@/project/types";
 import { store } from "@/project/store";
 import { mapTileSize } from "@/project/tileGeometry";
-import { isWaterTagged } from "@/project/vehicles";
+import { boardedVehicleId, isWaterTagged } from "@/project/vehicles";
 import { tileCategoriesForTile } from "@/project/tilesetPalette";
 import { passageMarkForTile } from "@/project/tilesetPassage";
 import { resolvePostFx, type PostFxPresetId } from "@/project/postFx";
 import { MAP_LOWER_LAYER_DEPTH } from "@/player/characterDepth";
+import { characterBaseOrigin } from "@/player/characterOrigin";
+import { reliefFieldOf } from "@/player/reliefStrips";
+import { RELIEF_LIFTED_SHADOW_DEPTH, reliefRowDepth, spriteReliefLiftPx } from "@/player/playSceneRelief";
+import { cellLift, type ReliefLiftField } from "@/project/relief/screen";
+import { reliefBridgeMask } from "@/project/relief/walk";
 
 /**
  * 수면·용암·온천·독늪 타일 미세 도트 디테일 + 물가 캐릭터 Y반전 반사 렌더러.
@@ -28,6 +33,7 @@ export const LIQUID_HOTSPRING = 3;
 export const LIQUID_LAVA = 4;
 export const LIQUID_TOXIC = 5;
 export const LIQUID_CRIMSON = 6;
+export const LIQUID_WATERFALL = 7;
 
 export type LiquidKind =
   | typeof LIQUID_NONE
@@ -36,7 +42,8 @@ export type LiquidKind =
   | typeof LIQUID_HOTSPRING
   | typeof LIQUID_LAVA
   | typeof LIQUID_TOXIC
-  | typeof LIQUID_CRIMSON;
+  | typeof LIQUID_CRIMSON
+  | typeof LIQUID_WATERFALL;
 
 type WaterFxState = {
   mapId: string;
@@ -48,9 +55,231 @@ type WaterFxState = {
   height: number;
   hasAnyLiquid: boolean;
   shimmerGraphics: Phaser.GameObjects.Graphics | null;
-  reflectionSprite: Phaser.GameObjects.Sprite | null;
+  reflectionSprites: Phaser.GameObjects.Sprite[];
+  bridgeMaskField: ReliefLiftField | null;
+  bridgeMask: Uint8Array | undefined;
   lastTick: number;
 };
+
+export interface WaterReflectionPlayerInput {
+  readonly x: number;
+  readonly y: number;
+  readonly visible?: boolean;
+  readonly alpha?: number;
+  readonly scaleX?: number;
+  readonly scaleY?: number;
+  readonly flipX?: boolean;
+  readonly originX?: number;
+  readonly originY?: number;
+  readonly width?: number;
+  readonly height?: number;
+  readonly frameWidth?: number;
+  readonly frameHeight?: number;
+}
+
+export interface WaterReflectionSlice {
+  readonly waterRow: number;
+  readonly depth: number;
+  readonly x: number;
+  readonly y: number;
+  readonly originX: number;
+  readonly originY: number;
+  readonly scaleX: number;
+  readonly scaleY: number;
+  readonly flipX: boolean;
+  readonly flipY: boolean;
+  readonly alpha: number;
+  readonly cropX: number;
+  readonly cropY: number;
+  readonly cropW: number;
+  readonly cropH: number;
+}
+
+const REFLECT_SCALE_Y = 0.82;
+const REFLECT_BASE_ALPHA = 0.3;
+const REFLECT_WATER_GAP_PX = 2;
+const REFLECT_ELEVATION_EPS = 0.05;
+
+function isReflectiveLiquid(kind: number | undefined): boolean {
+  return kind === LIQUID_WATER || kind === LIQUID_RAPID || kind === LIQUID_HOTSPRING;
+}
+
+/**
+ * 물가 캐릭터 Y반전 반사의 수면-클리핑 조각(행별 연속 수면 구간)을 계산한다.
+ * - 직접 남쪽 인접(`pty + 1`)에 같은 높이의 노출 수면이 있을 때만 생성(2칸 앞 마른 길 오발동·순간 점프 차단).
+ * - 다리 위·비행선/배 탑승·절벽 높이 차에서는 차단.
+ * - 각 수면 행의 실제 노출 수면 칸과 교집합으로 crop 을 잘라 육지·건너편 둑·좌우 호안·다리 침범을 0px 로 막는다.
+ */
+export function computeWaterReflectionSlices(input: {
+  readonly map: Pick<GameMap, "width" | "height" | "relief">;
+  readonly size: number;
+  readonly liquidMask: Uint8Array;
+  readonly coveredMask: Uint8Array;
+  readonly player: WaterReflectionPlayerInput;
+  readonly baseOrigin?: { readonly x: number; readonly y: number };
+  readonly boardedVehicle?: string | null;
+  readonly tick: number;
+  readonly reliefField?: ReliefLiftField | null;
+  readonly playerLiftPx?: number;
+  readonly bridges?: Uint8Array;
+}): WaterReflectionSlice[] {
+  const { map, size, liquidMask, coveredMask, player, tick } = input;
+  if (player.visible === false || input.boardedVehicle) return [];
+  const playerAlpha = player.alpha ?? 1;
+  if (playerAlpha < 0.05) return [];
+
+  const frameW = player.frameWidth ?? player.width ?? size;
+  const frameH = player.frameHeight ?? player.height ?? size;
+  if (!(frameW > 0) || !(frameH > 0)) return [];
+
+  const ptx = Math.floor(player.x / size);
+  const pty = Math.floor((player.y - 1) / size);
+  if (ptx < 0 || pty < 0 || ptx >= map.width || pty >= map.height) return [];
+
+  const bridges = input.bridges;
+  const pIdx = pty * map.width + ptx;
+  // 다리(수면 위 덮개 또는 relief 다리) 위에서는 반사를 띄우지 않는다.
+  if ((liquidMask[pIdx] !== LIQUID_NONE && coveredMask[pIdx] === 1) || (bridges?.[pIdx] ?? 0) > 0) {
+    return [];
+  }
+
+  const reliefField = input.reliefField ?? null;
+  const playerLiftPx = input.playerLiftPx ?? 0;
+  const playerLift = playerLiftPx / size;
+  const footScreenY = player.y - playerLiftPx;
+
+  const reflectsAt = (tx: number, ty: number): boolean => {
+    if (tx < 0 || ty < 0 || tx >= map.width || ty >= map.height) return false;
+    const i = ty * map.width + tx;
+    if (coveredMask[i] || (bridges?.[i] ?? 0) > 0) return false;
+    if (!isReflectiveLiquid(liquidMask[i])) return false;
+    if (reliefField && Math.abs(cellLift(reliefField, tx, ty) - playerLift) >= REFLECT_ELEVATION_EPS) {
+      return false;
+    }
+    return true;
+  };
+
+  // 바로 남쪽 행(pty + 1)에 플레이어 발 폭과 닿는 수면이 있어야 반사한다(2칸 앞 마른 길 오발동 방지).
+  const adjColMin = Math.floor((player.x - size * 0.4) / size);
+  const adjColMax = Math.floor((player.x + size * 0.4) / size);
+  let hasAdjacentWater = false;
+  for (let tx = adjColMin; tx <= adjColMax; tx += 1) {
+    if (reflectsAt(tx, pty + 1)) {
+      hasAdjacentWater = true;
+      break;
+    }
+  }
+  if (!hasAdjacentWater) return [];
+
+  const baseOrigin = input.baseOrigin ?? { x: 0.5, y: 1 };
+  const absScaleX = Math.abs(player.scaleX ?? 1) || 1;
+  const absScaleY = Math.abs(player.scaleY ?? 1) || 1;
+  const reflectScaleY = absScaleY * REFLECT_SCALE_Y;
+  const flipX = Boolean(player.flipX) !== ((player.scaleX ?? 1) < 0);
+
+  // 점프 중 originY 상승분은 체공 높이로 환산해 반사를 아래로 밀고 알파를 감쇠한다.
+  const currentOriginY = player.originY ?? baseOrigin.y;
+  const hopLiftPx = Math.max(0, (currentOriginY - baseOrigin.y) * frameH * absScaleY);
+  const hopFade = Math.max(0, 1 - hopLiftPx / (size * 1.5));
+  const alpha = REFLECT_BASE_ALPHA * playerAlpha * hopFade;
+  if (alpha < 0.02) return [];
+
+  // 8fps 정수 픽셀 스냅 물결(비정수 흔들림으로 도트가 흐려지는 문제 제거).
+  const rippleX = Math.round(Math.sin(tick * 0.45) * 0.75);
+  const displayW = frameW * absScaleX;
+  const displayH = frameH * reflectScaleY;
+  // 저작된 발 앵커가 프레임 바닥 위(baseOrigin.y < 1)에 있을 때 뒤집힌 발 위치가 아래로 밀리지 않도록 보정한다.
+  const anchorOffsetY = (1 - baseOrigin.y) * displayH;
+  const refX = Math.round(player.x) + rippleX;
+  const refY = Math.round(footScreenY + REFLECT_WATER_GAP_PX + hopLiftPx - anchorOffsetY);
+
+  const refLeft = refX - displayW * baseOrigin.x;
+  const refRight = refLeft + displayW;
+  const refTop = refY;
+  const refBottom = refTop + displayH;
+
+  const rowMin = Math.max(pty + 1, Math.floor((refTop + playerLiftPx) / size));
+  const rowMax = Math.min(map.height - 1, Math.floor((refBottom - 1e-4 + playerLiftPx) / size));
+  const colMin = Math.max(0, Math.floor(refLeft / size));
+  const colMax = Math.min(map.width - 1, Math.floor((refRight - 1e-4) / size));
+  if (rowMin > rowMax || colMin > colMax) return [];
+
+  const slices: WaterReflectionSlice[] = [];
+  for (let ty = pty + 1; ty <= rowMax; ty += 1) {
+    // 행 전체에 수면이 하나도 없으면(1칸 개울 건너편 육지 등) 그 아래 다른 연못으로 건너뛰지 않도록 중단한다.
+    let rowHasWater = false;
+    for (let tx = colMin; tx <= colMax; tx += 1) {
+      if (reflectsAt(tx, ty)) {
+        rowHasWater = true;
+        break;
+      }
+    }
+    if (!rowHasWater) break;
+    if (ty < rowMin) continue;
+
+    const rowTop = ty * size - playerLiftPx;
+    const rowBottom = (ty + 1) * size - playerLiftPx;
+    const clipT = Math.max(refTop, rowTop);
+    const clipB = Math.min(refBottom, rowBottom);
+    if (clipB - clipT < 1) continue;
+
+    const depth = reliefField
+      ? reliefRowDepth(ty, size, RELIEF_LIFTED_SHADOW_DEPTH + 0.01)
+      : MAP_LOWER_LAYER_DEPTH + 0.8;
+
+    let tx = colMin;
+    while (tx <= colMax) {
+      if (!reflectsAt(tx, ty)) {
+        tx += 1;
+        continue;
+      }
+      const runStart = tx;
+      while (tx + 1 <= colMax && reflectsAt(tx + 1, ty)) tx += 1;
+      const runEnd = tx;
+      tx += 1;
+
+      const clipL = Math.max(refLeft, runStart * size);
+      const clipR = Math.min(refRight, (runEnd + 1) * size);
+      if (clipR - clipL < 1) continue;
+
+      // Phaser 4.2.1 WebGL(TransformerImage)과 CanvasRenderer 의 flipY+setCrop 좌표 차이를 피하기 위해
+      // flipX/flipY 는 false, origin=(0,0) 으로 고정하고 음수 scale 로 반전한다.
+      // 이 경우 두 렌더러 모두 로컬 [cropX..cropX+cropW] × [cropY..cropY+cropH] 를 정확히 [clipL..clipR] × [clipT..clipB] 에 사상한다.
+      const uL = Math.max(0, (clipL - refLeft) / absScaleX);
+      const uR = Math.min(frameW, (clipR - refLeft) / absScaleX);
+      const uT = Math.max(0, (clipT - refTop) / reflectScaleY);
+      const uB = Math.min(frameH, (clipB - refTop) / reflectScaleY);
+      const cropW = uR - uL;
+      const cropH = uB - uT;
+      if (cropW < 0.5 || cropH < 0.5) continue;
+
+      const cropX = flipX ? frameW - uR : uL;
+      const cropY = frameH - uB;
+      const spriteX = flipX ? refRight : refLeft;
+      const spriteY = refBottom;
+
+      slices.push({
+        waterRow: ty,
+        depth,
+        x: spriteX,
+        y: spriteY,
+        originX: 0,
+        originY: 0,
+        scaleX: flipX ? -absScaleX : absScaleX,
+        scaleY: -reflectScaleY,
+        flipX: false,
+        flipY: false,
+        alpha,
+        cropX,
+        cropY,
+        cropW,
+        cropH,
+      });
+    }
+  }
+
+  return slices;
+}
 
 const states = new WeakMap<object, WaterFxState>();
 const tilesetLiquidCache = new WeakMap<TilesetDef, Map<number, LiquidKind>>();
@@ -59,6 +288,7 @@ const LAVA_RE = /(?:용암|마그마|불바다|(?<![a-z])(?:lava|magma)(?![a-z])
 const CRIMSON_RE = /(?:일식|심연수|핏빛|(?<![a-z])(?:crimson|eclipse)(?![a-z]))/iu;
 const TOXIC_RE = /(?:독늪|독성|독물|맹독|산성|점액|(?<![a-z])(?:poison|acid|toxic|slime)(?![a-z]))/iu;
 const HOTSPRING_RE = /(?:온천|노천온천|(?<![a-z])(?:hotspring|hot[\s_-]?spring|onsen)(?![a-z]))/iu;
+const WATERFALL_RE = /(?:폭포|낙수|(?<![a-z])(?:waterfall|cascade|water[\s_-]?fall)(?![a-z]))/iu;
 const RAPID_RE = /(?:급류|폭류|파도|포말|(?<![a-z])(?:rapid|rapids|torrent|surf|waves)(?![a-z]))/iu;
 
 export function classifyLiquidText(text: string): LiquidKind {
@@ -67,6 +297,7 @@ export function classifyLiquidText(text: string): LiquidKind {
   if (CRIMSON_RE.test(text)) return LIQUID_CRIMSON;
   if (TOXIC_RE.test(text)) return LIQUID_TOXIC;
   if (HOTSPRING_RE.test(text)) return LIQUID_HOTSPRING;
+  if (WATERFALL_RE.test(text)) return LIQUID_WATERFALL;
   if (RAPID_RE.test(text)) return LIQUID_RAPID;
   return LIQUID_NONE;
 }
@@ -95,7 +326,10 @@ export function liquidMapForTileset(tileset: TilesetDef | undefined): Map<number
     for (const [tid, raw] of entries) {
       if (!Number.isFinite(tid) || tid < 0 || !raw || typeof raw !== "object") continue;
       if (byTile.has(tid)) continue;
-      const entry = raw as { label?: string; tags?: readonly string[] };
+      const entry = raw as { label?: string; tags?: readonly string[]; role?: string };
+      // 건조 실내 마루·다다미·벽·지붕 타일이 테마 태그("온천" 등) 때문에 물결·기포로 애니메이션되지 않도록 차단한다(rom4-26).
+      if (entry.role && entry.role !== "water" && entry.role !== "hazard") continue;
+      if (/(?:바닥|마루|복도|다다미|벽|지붕|창문|계단|난간|기둥|floor|wood|tatami|wall|roof|window|stair|deck|plank)/iu.test(entry.label ?? "")) continue;
       const kind = classifyLiquidText(`${entry.label ?? ""} ${(entry.tags ?? []).join(" ")}`);
       if (kind !== LIQUID_NONE) byTile.set(tid, kind);
     }
@@ -166,11 +400,17 @@ function buildWaterMask(
       const loOvTile = map.lowerOverlayTiles?.[idx] ?? -1;
       const upTile = upperOv && idx in upperOv ? (upperOv[idx] ?? -1) : (map.upperTiles?.[idx] ?? -1);
 
-      if (isSurfaceCoverTile(tileset, loOvTile) || isSurfaceCoverTile(tileset, upTile)) {
+      const upperLiquid: LiquidKind = upTile >= 0 ? (byTile.get(upTile) ?? LIQUID_NONE) : LIQUID_NONE;
+      if (upperLiquid !== LIQUID_WATERFALL && (isSurfaceCoverTile(tileset, loOvTile) || isSurfaceCoverTile(tileset, upTile))) {
         coveredMask[idx] = 1;
       }
 
-      let kind: LiquidKind = lowerTile >= 0 ? (byTile.get(lowerTile) ?? LIQUID_NONE) : LIQUID_NONE;
+      let kind: LiquidKind =
+        upperLiquid === LIQUID_WATERFALL
+          ? LIQUID_WATERFALL
+          : lowerTile >= 0
+            ? (byTile.get(lowerTile) ?? LIQUID_NONE)
+            : LIQUID_NONE;
       if (kind === LIQUID_NONE) {
         let isWater = !hasLowerOverride && ((depths?.[idx] ?? 0) > 0 || isWaterTagged(project, map, x, y));
         if (!isWater && tileset && lowerTile > 0) {
@@ -311,11 +551,122 @@ function drawTinyRipple3(
   }
 }
 
+function drawWaterfallScrollPulse(
+  g: Phaser.GameObjects.Graphics,
+  mask: Uint8Array,
+  w: number,
+  h: number,
+  tx: number,
+  ty: number,
+  size: number,
+  tick: number,
+): void {
+  const idx = ty * w + tx;
+  const x0 = tx * size;
+  const y0 = ty * size;
+  const isCrest = ty === 0 || mask[idx - w] !== LIQUID_WATERFALL;
+  const isBase = ty === h - 1 || mask[idx + w] !== LIQUID_WATERFALL;
+
+  // Vertical scrolling white/cyan stream streaks flowing continuously downward
+  const cols = [
+    Math.max(2, Math.floor(size * 0.22)),
+    Math.floor(size * 0.5),
+    Math.min(size - 3, Math.floor(size * 0.78)),
+  ];
+  for (let c = 0; c < cols.length; c += 1) {
+    const cx = x0 + cols[c]!;
+    const speed = c === 1 ? 3 : 2;
+    const offset = (tick * speed + tx * 5 + c * 7) % size;
+    const streakLen = Math.max(3, Math.floor(size * 0.34));
+    const sy = y0 + offset;
+    const drawH = Math.min(streakLen, y0 + size - sy);
+    if (drawH > 0) {
+      g.fillStyle(c === 1 ? 0xf2fdff : 0xbceeff, c === 1 ? 0.76 : 0.6);
+      g.fillRect(cx, sy, 1, drawH);
+    }
+    const wrapH = streakLen - drawH;
+    if (wrapH > 0) {
+      g.fillStyle(c === 1 ? 0xf2fdff : 0xbceeff, c === 1 ? 0.72 : 0.54);
+      g.fillRect(cx, y0, 1, wrapH);
+    }
+  }
+
+  // Crest shimmer at the top lip of the waterfall
+  if (isCrest) {
+    const shift = (tick + tx) & 1;
+    g.fillStyle(0xf5feff, 0.86);
+    g.fillRect(x0 + 2 + shift, y0 + 1, Math.max(3, Math.floor(size * 0.32)), 1);
+    g.fillRect(x0 + Math.floor(size * 0.56) - shift, y0 + 1, Math.max(2, Math.floor(size * 0.24)), 1);
+  }
+
+  // Lively plunge-pool foam puffs & rising mist specks at the base
+  if (isBase) {
+    const bob = (tick + tx) % 3;
+    const foamY = y0 + size - 3;
+    g.fillStyle(0xf5feff, 0.9);
+    g.fillRect(x0 + 2 + (bob === 1 ? 1 : 0), foamY, 4, 2);
+    g.fillRect(x0 + Math.floor(size * 0.5) - (bob === 2 ? 1 : 0), foamY + 1, 5, 2);
+    g.fillStyle(0xa8e4fa, 0.78);
+    g.fillRect(x0 + Math.max(2, size - 5), foamY, 3, 1);
+    // Subtle rising mist dot above plunge foam
+    const mistRise = (tick + tx * 3) % 4;
+    g.fillStyle(0xecfbff, mistRise < 2 ? 0.72 : 0.36);
+    g.fillRect(x0 + Math.floor(size * 0.35) + (mistRise & 1), foamY - 1 - mistRise, 1, 1);
+    g.fillRect(x0 + Math.floor(size * 0.72) - (mistRise & 1), foamY - 2 - (mistRise >> 1), 1, 1);
+  }
+}
+
+function drawShorelineFoamPulse(
+  g: Phaser.GameObjects.Graphics,
+  mask: Uint8Array,
+  w: number,
+  h: number,
+  tx: number,
+  ty: number,
+  size: number,
+  tick: number,
+  kind: LiquidKind,
+): void {
+  const idx = ty * w + tx;
+  const x0 = tx * size;
+  const y0 = ty * size;
+  const wave = (tick + tx + ty) % 6;
+  const inset = wave < 3 ? 0 : 1;
+  const foamAlpha = kind === LIQUID_RAPID ? 0.78 : wave === 1 || wave === 2 ? 0.62 : 0.42;
+
+  const northLand = ty > 0 && mask[idx - w] === LIQUID_NONE;
+  const southLand = ty < h - 1 && mask[idx + w] === LIQUID_NONE;
+  const westLand = tx > 0 && mask[idx - 1] === LIQUID_NONE;
+  const eastLand = tx < w - 1 && mask[idx + 1] === LIQUID_NONE;
+
+  if (northLand) {
+    g.fillStyle(0xebfaff, foamAlpha);
+    g.fillRect(x0 + 2 + inset, y0 + 1 + inset, Math.max(2, Math.floor(size * 0.25)), 1);
+    g.fillRect(x0 + Math.floor(size * 0.58) - inset, y0 + 1 + inset, Math.max(2, Math.floor(size * 0.22)), 1);
+  }
+  if (southLand) {
+    g.fillStyle(0xdcf6ff, foamAlpha * 0.9);
+    g.fillRect(x0 + 3 - inset, y0 + size - 2 - inset, Math.max(2, Math.floor(size * 0.28)), 1);
+  }
+  if (westLand) {
+    g.fillStyle(0xe6f8ff, foamAlpha * 0.85);
+    g.fillRect(x0 + 1 + inset, y0 + 3 + (wave & 1), 1, Math.max(2, Math.floor(size * 0.28)));
+  }
+  if (eastLand) {
+    g.fillStyle(0xe6f8ff, foamAlpha * 0.85);
+    g.fillRect(x0 + size - 2 - inset, y0 + Math.floor(size * 0.45) - (wave & 1), 1, Math.max(2, Math.floor(size * 0.28)));
+  }
+}
+
+function hideReflections(state: WaterFxState): void {
+  for (const sprite of state.reflectionSprites) sprite.setVisible(false);
+}
+
 function cleanupState(state: WaterFxState): void {
   state.shimmerGraphics?.destroy();
-  state.reflectionSprite?.destroy();
+  for (const sprite of state.reflectionSprites) sprite.destroy();
   state.shimmerGraphics = null;
-  state.reflectionSprite = null;
+  state.reflectionSprites = [];
 }
 
 export function updateWaterFx(scene: PlaySceneContext): void {
@@ -328,7 +679,7 @@ export function updateWaterFx(scene: PlaySceneContext): void {
   if (!resolved.waterReflections) {
     if (state) {
       state.shimmerGraphics?.setVisible(false);
-      state.reflectionSprite?.setVisible(false);
+      hideReflections(state);
     }
     return;
   }
@@ -352,7 +703,9 @@ export function updateWaterFx(scene: PlaySceneContext): void {
       height: map.height,
       hasAnyLiquid: built.hasAnyLiquid,
       shimmerGraphics: null,
-      reflectionSprite: null,
+      reflectionSprites: [],
+      bridgeMaskField: null,
+      bridgeMask: undefined,
       lastTick: -1,
     };
     states.set(scene, state);
@@ -387,11 +740,12 @@ export function updateWaterFx(scene: PlaySceneContext): void {
 
   if (!state.hasAnyLiquid) {
     if (state.shimmerGraphics) state.shimmerGraphics.setVisible(false);
-    if (state.reflectionSprite) state.reflectionSprite.setVisible(false);
+    hideReflections(state);
     return;
   }
 
   const tone = shimmerTintForPreset(resolved.preset);
+  const reliefField = reliefFieldOf(map.relief);
 
   if (!state.shimmerGraphics && typeof scene.add?.graphics === "function") {
     state.shimmerGraphics = scene.add.graphics().setDepth(MAP_LOWER_LAYER_DEPTH + 0.5);
@@ -417,6 +771,7 @@ export function updateWaterFx(scene: PlaySceneContext): void {
           const kind = state.liquidMask[idx] as LiquidKind;
           if (kind === LIQUID_NONE) continue;
           if (state.coveredMask[idx]) continue;
+          if (reliefField && cellLift(reliefField, tx, ty) > 0) continue;
 
           const h = tileHash(tx, ty);
 
@@ -483,6 +838,11 @@ export function updateWaterFx(scene: PlaySceneContext): void {
             continue;
           }
 
+          if (kind === LIQUID_WATERFALL) {
+            drawWaterfallScrollPulse(g, state.liquidMask, map.width, map.height, tx, ty, size, tick);
+            continue;
+          }
+
           // 일반 물 / 급류·파도:
           // ① 다리·교각 바로 남쪽 물칸(ty-1이 수면을 덮은 물칸) 아랫변에 1px 하얀 물거품 도트
           if (ty > 0 && state.liquidMask[idx - map.width] !== 0 && state.coveredMask[idx - map.width] === 1) {
@@ -496,6 +856,9 @@ export function updateWaterFx(scene: PlaySceneContext): void {
             g.fillStyle(0x9adcf2, 0.72);
             g.fillRect(xMid, ty * size + 1 + foamShift, 1, 1);
           }
+
+          // ①-b 해안·호안 경계 미세 물거품 파동 (shoreline foam polish)
+          drawShorelineFoamPulse(g, state.liquidMask, map.width, map.height, tx, ty, size, tick, kind);
 
           // ② 기존 미세 수면 윤슬 (1px 가로 빛결)
           const phase = Math.sin(t + tx * 1.73 + ty * 2.91);
@@ -523,49 +886,74 @@ export function updateWaterFx(scene: PlaySceneContext): void {
     }
   }
 
-  // 물가 캐릭터 Y반전 반사 — 맑은 물·급류·온천에서만 비추고 용암·독늪·산성액·다리 위는 제외
+  // 물가 캐릭터 Y반전 반사 — 수면 칸으로만 엄격히 클리핑(육지·호안·다리·절벽 침범 차단)
   const player = scene.player;
   if (!player || player.visible === false || !player.texture?.key) {
-    state.reflectionSprite?.setVisible(false);
-    return;
-  }
-  const ptx = Math.floor(player.x / size);
-  const pty = Math.floor((player.y - 2) / size);
-  const reflectsAt = (x: number, y: number): boolean => {
-    if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
-    const i = y * map.width + x;
-    if (state!.coveredMask[i]) return false;
-    const k = state!.liquidMask[i];
-    return k === LIQUID_WATER || k === LIQUID_RAPID || k === LIQUID_HOTSPRING;
-  };
-  const hasWaterBelow = reflectsAt(ptx, pty + 1) || reflectsAt(ptx, pty + 2);
-
-  if (!hasWaterBelow) {
-    state.reflectionSprite?.setVisible(false);
+    hideReflections(state);
     return;
   }
 
-  if (!state.reflectionSprite && typeof scene.add?.sprite === "function") {
-    state.reflectionSprite = scene.add
-      .sprite(player.x, player.y, player.texture.key, player.frame?.name)
-      .setDepth(MAP_LOWER_LAYER_DEPTH + 0.8)
-      .setFlipY(true);
+  if (state.bridgeMaskField !== reliefField) {
+    state.bridgeMaskField = reliefField;
+    state.bridgeMask = reliefField && map.relief ? reliefBridgeMask(map.relief) : undefined;
   }
-  const ref = state.reflectionSprite;
-  if (ref) {
+
+  const slices = computeWaterReflectionSlices({
+    map,
+    size,
+    liquidMask: state.liquidMask,
+    coveredMask: state.coveredMask,
+    player: {
+      x: player.x,
+      y: player.y,
+      visible: player.visible,
+      alpha: player.alpha,
+      scaleX: player.scaleX,
+      scaleY: player.scaleY,
+      flipX: player.flipX,
+      originX: player.originX,
+      originY: player.originY,
+      width: player.width,
+      height: player.height,
+      frameWidth: player.frame?.realWidth ?? player.frame?.cutWidth,
+      frameHeight: player.frame?.realHeight ?? player.frame?.cutHeight,
+    },
+    baseOrigin: characterBaseOrigin(player),
+    boardedVehicle: scene.session ? boardedVehicleId(scene.session) : null,
+    tick,
+    reliefField,
+    playerLiftPx: reliefField ? spriteReliefLiftPx(map, player) : 0,
+    bridges: state.bridgeMask,
+  });
+
+  if (slices.length === 0 || typeof scene.add?.sprite !== "function") {
+    hideReflections(state);
+    return;
+  }
+
+  for (let i = 0; i < slices.length; i += 1) {
+    const slice = slices[i]!;
+    let ref = state.reflectionSprites[i];
+    if (!ref || ref.active === false) {
+      ref = scene.add.sprite(slice.x, slice.y, player.texture.key, player.frame?.name);
+      state.reflectionSprites[i] = ref;
+    }
     if (ref.texture.key !== player.texture.key || ref.frame?.name !== player.frame?.name) {
       ref.setTexture(player.texture.key, player.frame?.name);
     }
-    const rippleX = Math.sin(now * 0.0055) * 1.1;
-    const waterOffsetY = reflectsAt(ptx, pty + 1) ? 2 : size * 0.65;
     ref
-      .setOrigin(player.originX, 1 - player.originY)
-      .setPosition(player.x + rippleX, player.y + waterOffsetY)
-      .setScale(player.scaleX, player.scaleY * 0.82)
-      .setFlipX(player.flipX)
-      .setFlipY(true)
+      .setDepth(slice.depth)
+      .setOrigin(slice.originX, slice.originY)
+      .setPosition(slice.x, slice.y)
+      .setScale(slice.scaleX, slice.scaleY)
+      .setFlipX(slice.flipX)
+      .setFlipY(slice.flipY)
       .setTint(tone.reflectTint)
-      .setAlpha(0.28 * (player.alpha ?? 1))
+      .setAlpha(slice.alpha)
       .setVisible(true);
+    ref.setCrop?.(slice.cropX, slice.cropY, slice.cropW, slice.cropH);
+  }
+  for (let i = slices.length; i < state.reflectionSprites.length; i += 1) {
+    state.reflectionSprites[i]?.setVisible(false);
   }
 }

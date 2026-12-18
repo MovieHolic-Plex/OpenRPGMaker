@@ -1,0 +1,4093 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "원시 거석 유적·매머드 부족·공룡 밀림 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 원시 거석 유적·매머드 부족·공룡 밀림 기물 20종 (20종, prehistoric.json)",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_fantasy-340-t7-prehistoric": {
+        "id": "tex_fantasy-340-t7-prehistoric",
+        "name": "fantasy-340-t7-prehistoric.png",
+        "kind": "tileset",
+        "blob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 80,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 108
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-340-t7-prehistoric": {
+        "id": "ts_fantasy-340-t7-prehistoric",
+        "name": "원시 거석 유적·매머드 부족·공룡 밀림 기물 20종",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-340-t7-prehistoric"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 108,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "매머드 상아 교차 부족 관문 (1,1)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (2,1)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (3,1)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (1,2)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (2,2)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (3,2)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (1,3)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (2,3)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "매머드 상아 교차 부족 관문 (3,3)",
+            "description": "Part of kit ph-ogv2-mammoth-tusk-arch-gate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "매머드",
+              "상아",
+              "부족관문",
+              "아치문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "트리케라톱스 두개골 화석 석대 (1,1)",
+            "description": "Part of kit ph-ogv2-triceratops-skull-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "트리케라톱스",
+              "두개골",
+              "화석",
+              "현무암석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "트리케라톱스 두개골 화석 석대 (2,1)",
+            "description": "Part of kit ph-ogv2-triceratops-skull-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "트리케라톱스",
+              "두개골",
+              "화석",
+              "현무암석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "트리케라톱스 두개골 화석 석대 (3,1)",
+            "description": "Part of kit ph-ogv2-triceratops-skull-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "트리케라톱스",
+              "두개골",
+              "화석",
+              "현무암석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "트리케라톱스 두개골 화석 석대 (1,2)",
+            "description": "Part of kit ph-ogv2-triceratops-skull-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "트리케라톱스",
+              "두개골",
+              "화석",
+              "현무암석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "트리케라톱스 두개골 화석 석대 (2,2)",
+            "description": "Part of kit ph-ogv2-triceratops-skull-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "트리케라톱스",
+              "두개골",
+              "화석",
+              "현무암석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "트리케라톱스 두개골 화석 석대 (3,2)",
+            "description": "Part of kit ph-ogv2-triceratops-skull-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "트리케라톱스",
+              "두개골",
+              "화석",
+              "현무암석대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 돌도끼 석기 제작 작업대 (1,1)",
+            "description": "Part of kit ph-ogv2-obsidian-flint-knapping-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "흑요석",
+              "석기제작",
+              "작업대",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 돌도끼 석기 제작 작업대 (2,1)",
+            "description": "Part of kit ph-ogv2-obsidian-flint-knapping-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "흑요석",
+              "석기제작",
+              "작업대",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 돌도끼 석기 제작 작업대 (3,1)",
+            "description": "Part of kit ph-ogv2-obsidian-flint-knapping-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "흑요석",
+              "석기제작",
+              "작업대",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 돌도끼 석기 제작 작업대 (1,2)",
+            "description": "Part of kit ph-ogv2-obsidian-flint-knapping-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "흑요석",
+              "석기제작",
+              "작업대",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 돌도끼 석기 제작 작업대 (2,2)",
+            "description": "Part of kit ph-ogv2-obsidian-flint-knapping-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "흑요석",
+              "석기제작",
+              "작업대",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 돌도끼 석기 제작 작업대 (3,2)",
+            "description": "Part of kit ph-ogv2-obsidian-flint-knapping-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "흑요석",
+              "석기제작",
+              "작업대",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양치식물 얼룩 공룡알 부화 둥지 (1,1)",
+            "description": "Part of kit ph-ogv2-dino-spotted-egg-nest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "공룡알",
+              "부화둥지",
+              "양치식물",
+              "원시생태"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양치식물 얼룩 공룡알 부화 둥지 (2,1)",
+            "description": "Part of kit ph-ogv2-dino-spotted-egg-nest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "공룡알",
+              "부화둥지",
+              "양치식물",
+              "원시생태"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양치식물 얼룩 공룡알 부화 둥지 (1,2)",
+            "description": "Part of kit ph-ogv2-dino-spotted-egg-nest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "공룡알",
+              "부화둥지",
+              "양치식물",
+              "원시생태"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양치식물 얼룩 공룡알 부화 둥지 (2,2)",
+            "description": "Part of kit ph-ogv2-dino-spotted-egg-nest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "공룡알",
+              "부화둥지",
+              "양치식물",
+              "원시생태"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "독수리와 동굴곰 조각 주술 토템 기둥 (1,1)",
+            "description": "Part of kit ph-ogv2-shaman-totem-spirit-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "주술토템",
+              "나무기둥",
+              "황토채색",
+              "원시신앙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "독수리와 동굴곰 조각 주술 토템 기둥 (2,1)",
+            "description": "Part of kit ph-ogv2-shaman-totem-spirit-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "주술토템",
+              "나무기둥",
+              "황토채색",
+              "원시신앙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "독수리와 동굴곰 조각 주술 토템 기둥 (1,2)",
+            "description": "Part of kit ph-ogv2-shaman-totem-spirit-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "주술토템",
+              "나무기둥",
+              "황토채색",
+              "원시신앙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "독수리와 동굴곰 조각 주술 토템 기둥 (2,2)",
+            "description": "Part of kit ph-ogv2-shaman-totem-spirit-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "주술토템",
+              "나무기둥",
+              "황토채색",
+              "원시신앙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "독수리와 동굴곰 조각 주술 토템 기둥 (1,3)",
+            "description": "Part of kit ph-ogv2-shaman-totem-spirit-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "주술토템",
+              "나무기둥",
+              "황토채색",
+              "원시신앙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "독수리와 동굴곰 조각 주술 토템 기둥 (2,3)",
+            "description": "Part of kit ph-ogv2-shaman-totem-spirit-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "주술토템",
+              "나무기둥",
+              "황토채색",
+              "원시신앙"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 틀 매머드 가죽 건조대 (1,1)",
+            "description": "Part of kit ph-ogv2-mammoth-hide-stretching-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "가죽건조대",
+              "무두질",
+              "통나무틀",
+              "수렵생활"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 틀 매머드 가죽 건조대 (2,1)",
+            "description": "Part of kit ph-ogv2-mammoth-hide-stretching-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "가죽건조대",
+              "무두질",
+              "통나무틀",
+              "수렵생활"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 틀 매머드 가죽 건조대 (3,1)",
+            "description": "Part of kit ph-ogv2-mammoth-hide-stretching-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "가죽건조대",
+              "무두질",
+              "통나무틀",
+              "수렵생활"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 틀 매머드 가죽 건조대 (1,2)",
+            "description": "Part of kit ph-ogv2-mammoth-hide-stretching-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "가죽건조대",
+              "무두질",
+              "통나무틀",
+              "수렵생활"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 틀 매머드 가죽 건조대 (2,2)",
+            "description": "Part of kit ph-ogv2-mammoth-hide-stretching-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "가죽건조대",
+              "무두질",
+              "통나무틀",
+              "수렵생활"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 틀 매머드 가죽 건조대 (3,2)",
+            "description": "Part of kit ph-ogv2-mammoth-hide-stretching-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "가죽건조대",
+              "무두질",
+              "통나무틀",
+              "수렵생활"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "현무암 절구 용암 숯불 원시 화로 (1,1)",
+            "description": "Part of kit ph-ogv2-volcanic-lava-brazier-bowl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "원시화로",
+              "현무암",
+              "용암숯불",
+              "부족불씨"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "현무암 절구 용암 숯불 원시 화로 (2,1)",
+            "description": "Part of kit ph-ogv2-volcanic-lava-brazier-bowl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "원시화로",
+              "현무암",
+              "용암숯불",
+              "부족불씨"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "현무암 절구 용암 숯불 원시 화로 (1,2)",
+            "description": "Part of kit ph-ogv2-volcanic-lava-brazier-bowl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "원시화로",
+              "현무암",
+              "용암숯불",
+              "부족불씨"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "현무암 절구 용암 숯불 원시 화로 (2,2)",
+            "description": "Part of kit ph-ogv2-volcanic-lava-brazier-bowl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "원시화로",
+              "현무암",
+              "용암숯불",
+              "부족불씨"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 곤충 갇힌 호박 결정 정글 바위 (1,1)",
+            "description": "Part of kit ph-ogv2-amber-resin-totem-boulder. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "호박결정",
+              "정글바위",
+              "고대곤충",
+              "화석광물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 곤충 갇힌 호박 결정 정글 바위 (2,1)",
+            "description": "Part of kit ph-ogv2-amber-resin-totem-boulder. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "호박결정",
+              "정글바위",
+              "고대곤충",
+              "화석광물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 곤충 갇힌 호박 결정 정글 바위 (1,2)",
+            "description": "Part of kit ph-ogv2-amber-resin-totem-boulder. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "호박결정",
+              "정글바위",
+              "고대곤충",
+              "화석광물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 곤충 갇힌 호박 결정 정글 바위 (2,2)",
+            "description": "Part of kit ph-ogv2-amber-resin-totem-boulder. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "호박결정",
+              "정글바위",
+              "고대곤충",
+              "화석광물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 곤충 갇힌 호박 결정 정글 바위 (1,3)",
+            "description": "Part of kit ph-ogv2-amber-resin-totem-boulder. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "호박결정",
+              "정글바위",
+              "고대곤충",
+              "화석광물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 곤충 갇힌 호박 결정 정글 바위 (2,3)",
+            "description": "Part of kit ph-ogv2-amber-resin-totem-boulder. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "호박결정",
+              "정글바위",
+              "고대곤충",
+              "화석광물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 갈비뼈 걸이 훈제 고기 구이틀 (1,1)",
+            "description": "Part of kit ph-ogv2-giant-ribcage-meat-smoker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "훈제구이틀",
+              "갈비뼈",
+              "돌화덕",
+              "부족요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 갈비뼈 걸이 훈제 고기 구이틀 (2,1)",
+            "description": "Part of kit ph-ogv2-giant-ribcage-meat-smoker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "훈제구이틀",
+              "갈비뼈",
+              "돌화덕",
+              "부족요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 갈비뼈 걸이 훈제 고기 구이틀 (3,1)",
+            "description": "Part of kit ph-ogv2-giant-ribcage-meat-smoker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "훈제구이틀",
+              "갈비뼈",
+              "돌화덕",
+              "부족요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 갈비뼈 걸이 훈제 고기 구이틀 (1,2)",
+            "description": "Part of kit ph-ogv2-giant-ribcage-meat-smoker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "훈제구이틀",
+              "갈비뼈",
+              "돌화덕",
+              "부족요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 갈비뼈 걸이 훈제 고기 구이틀 (2,2)",
+            "description": "Part of kit ph-ogv2-giant-ribcage-meat-smoker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "훈제구이틀",
+              "갈비뼈",
+              "돌화덕",
+              "부족요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 갈비뼈 걸이 훈제 고기 구이틀 (3,2)",
+            "description": "Part of kit ph-ogv2-giant-ribcage-meat-smoker. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "훈제구이틀",
+              "갈비뼈",
+              "돌화덕",
+              "부족요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (1,1)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (2,1)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (3,1)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (1,2)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (2,2)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (3,2)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (1,3)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (2,3)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "이끼 낀 거대 덮개돌 선사 고인돌 (3,3)",
+            "description": "Part of kit ph-ogv2-megalith-dolmen-trilithon. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "판타지고인돌",
+              "거석유적",
+              "덮개돌",
+              "원시성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 가죽 전투 북과 뼈 북채 (1,1)",
+            "description": "Part of kit ph-ogv2-hollow-log-war-drum-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "전투북",
+              "통나무북",
+              "가죽악기",
+              "부족의식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 가죽 전투 북과 뼈 북채 (2,1)",
+            "description": "Part of kit ph-ogv2-hollow-log-war-drum-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "전투북",
+              "통나무북",
+              "가죽악기",
+              "부족의식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 가죽 전투 북과 뼈 북채 (1,2)",
+            "description": "Part of kit ph-ogv2-hollow-log-war-drum-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "전투북",
+              "통나무북",
+              "가죽악기",
+              "부족의식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 가죽 전투 북과 뼈 북채 (2,2)",
+            "description": "Part of kit ph-ogv2-hollow-log-war-drum-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "전투북",
+              "통나무북",
+              "가죽악기",
+              "부족의식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "솔방울 열매 소철과 거대 양치식물 수풀 (1,1)",
+            "description": "Part of kit ph-ogv2-cycad-giant-fern-clump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "소철",
+              "양치식물",
+              "원시수풀",
+              "밀림식생"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "솔방울 열매 소철과 거대 양치식물 수풀 (2,1)",
+            "description": "Part of kit ph-ogv2-cycad-giant-fern-clump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "소철",
+              "양치식물",
+              "원시수풀",
+              "밀림식생"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "솔방울 열매 소철과 거대 양치식물 수풀 (1,2)",
+            "description": "Part of kit ph-ogv2-cycad-giant-fern-clump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "소철",
+              "양치식물",
+              "원시수풀",
+              "밀림식생"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "솔방울 열매 소철과 거대 양치식물 수풀 (2,2)",
+            "description": "Part of kit ph-ogv2-cycad-giant-fern-clump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "소철",
+              "양치식물",
+              "원시수풀",
+              "밀림식생"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 창과 거북 등껍질 방패 무구대 (1,1)",
+            "description": "Part of kit ph-ogv2-bone-spear-shield-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "무구대",
+              "흑요석창",
+              "거북방패",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 창과 거북 등껍질 방패 무구대 (2,1)",
+            "description": "Part of kit ph-ogv2-bone-spear-shield-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "무구대",
+              "흑요석창",
+              "거북방패",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 창과 거북 등껍질 방패 무구대 (3,1)",
+            "description": "Part of kit ph-ogv2-bone-spear-shield-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "무구대",
+              "흑요석창",
+              "거북방패",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 창과 거북 등껍질 방패 무구대 (1,2)",
+            "description": "Part of kit ph-ogv2-bone-spear-shield-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "무구대",
+              "흑요석창",
+              "거북방패",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 창과 거북 등껍질 방패 무구대 (2,2)",
+            "description": "Part of kit ph-ogv2-bone-spear-shield-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "무구대",
+              "흑요석창",
+              "거북방패",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑요석 창과 거북 등껍질 방패 무구대 (3,2)",
+            "description": "Part of kit ph-ogv2-bone-spear-shield-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "무구대",
+              "흑요석창",
+              "거북방패",
+              "돌도끼"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황토와 광물 물감 분쇄 채색 작업석 (1,1)",
+            "description": "Part of kit ph-ogv2-ochre-pigment-mortar-stones. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "황토물감",
+              "절구통",
+              "분쇄석",
+              "동굴벽화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황토와 광물 물감 분쇄 채색 작업석 (2,1)",
+            "description": "Part of kit ph-ogv2-ochre-pigment-mortar-stones. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "황토물감",
+              "절구통",
+              "분쇄석",
+              "동굴벽화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황토와 광물 물감 분쇄 채색 작업석 (1,2)",
+            "description": "Part of kit ph-ogv2-ochre-pigment-mortar-stones. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "황토물감",
+              "절구통",
+              "분쇄석",
+              "동굴벽화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황토와 광물 물감 분쇄 채색 작업석 (2,2)",
+            "description": "Part of kit ph-ogv2-ochre-pigment-mortar-stones. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "황토물감",
+              "절구통",
+              "분쇄석",
+              "동굴벽화"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검치호 두개골과 깃털 사냥 기념주 (1,1)",
+            "description": "Part of kit ph-ogv2-sabertooth-fang-trophy-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "검치호",
+              "사냥기념주",
+              "두개골",
+              "깃털장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검치호 두개골과 깃털 사냥 기념주 (1,2)",
+            "description": "Part of kit ph-ogv2-sabertooth-fang-trophy-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "검치호",
+              "사냥기념주",
+              "두개골",
+              "깃털장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화석 뼈 잠긴 검은 역청 타르 웅덩이 (1,1)",
+            "description": "Part of kit ph-ogv2-tar-pit-bubbling-bone-pool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "타르웅덩이",
+              "역청",
+              "화석뼈",
+              "원시늪지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화석 뼈 잠긴 검은 역청 타르 웅덩이 (2,1)",
+            "description": "Part of kit ph-ogv2-tar-pit-bubbling-bone-pool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "타르웅덩이",
+              "역청",
+              "화석뼈",
+              "원시늪지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화석 뼈 잠긴 검은 역청 타르 웅덩이 (3,1)",
+            "description": "Part of kit ph-ogv2-tar-pit-bubbling-bone-pool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "타르웅덩이",
+              "역청",
+              "화석뼈",
+              "원시늪지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화석 뼈 잠긴 검은 역청 타르 웅덩이 (1,2)",
+            "description": "Part of kit ph-ogv2-tar-pit-bubbling-bone-pool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "타르웅덩이",
+              "역청",
+              "화석뼈",
+              "원시늪지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화석 뼈 잠긴 검은 역청 타르 웅덩이 (2,2)",
+            "description": "Part of kit ph-ogv2-tar-pit-bubbling-bone-pool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "타르웅덩이",
+              "역청",
+              "화석뼈",
+              "원시늪지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "화석 뼈 잠긴 검은 역청 타르 웅덩이 (3,2)",
+            "description": "Part of kit ph-ogv2-tar-pit-bubbling-bone-pool. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "타르웅덩이",
+              "역청",
+              "화석뼈",
+              "원시늪지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "칡넝쿨 갈대 열매 원시 바구니 묶음 (1,1)",
+            "description": "Part of kit ph-ogv2-woven-reed-grain-baskets. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "갈대바구니",
+              "채집열매",
+              "견과류",
+              "보관용기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "칡넝쿨 갈대 열매 원시 바구니 묶음 (2,1)",
+            "description": "Part of kit ph-ogv2-woven-reed-grain-baskets. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "갈대바구니",
+              "채집열매",
+              "견과류",
+              "보관용기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "칡넝쿨 갈대 열매 원시 바구니 묶음 (1,2)",
+            "description": "Part of kit ph-ogv2-woven-reed-grain-baskets. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "갈대바구니",
+              "채집열매",
+              "견과류",
+              "보관용기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "칡넝쿨 갈대 열매 원시 바구니 묶음 (2,2)",
+            "description": "Part of kit ph-ogv2-woven-reed-grain-baskets. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "갈대바구니",
+              "채집열매",
+              "견과류",
+              "보관용기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 카누 배와 나무 노 거치대 (1,1)",
+            "description": "Part of kit ph-ogv2-dugout-log-canoe-paddles. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "통나무카누",
+              "나무노",
+              "강변거치대",
+              "원시수상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 카누 배와 나무 노 거치대 (2,1)",
+            "description": "Part of kit ph-ogv2-dugout-log-canoe-paddles. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "통나무카누",
+              "나무노",
+              "강변거치대",
+              "원시수상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 카누 배와 나무 노 거치대 (3,1)",
+            "description": "Part of kit ph-ogv2-dugout-log-canoe-paddles. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "통나무카누",
+              "나무노",
+              "강변거치대",
+              "원시수상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 카누 배와 나무 노 거치대 (1,2)",
+            "description": "Part of kit ph-ogv2-dugout-log-canoe-paddles. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "통나무카누",
+              "나무노",
+              "강변거치대",
+              "원시수상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 카누 배와 나무 노 거치대 (2,2)",
+            "description": "Part of kit ph-ogv2-dugout-log-canoe-paddles. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "통나무카누",
+              "나무노",
+              "강변거치대",
+              "원시수상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 카누 배와 나무 노 거치대 (3,2)",
+            "description": "Part of kit ph-ogv2-dugout-log-canoe-paddles. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "통나무카누",
+              "나무노",
+              "강변거치대",
+              "원시수상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호랑이 가죽과 엄니 장식 족장 좌석 (1,1)",
+            "description": "Part of kit ph-ogv2-chieftain-fur-throne-stump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "족장좌석",
+              "고목그루터기",
+              "호랑이가죽",
+              "엄니장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호랑이 가죽과 엄니 장식 족장 좌석 (2,1)",
+            "description": "Part of kit ph-ogv2-chieftain-fur-throne-stump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "족장좌석",
+              "고목그루터기",
+              "호랑이가죽",
+              "엄니장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호랑이 가죽과 엄니 장식 족장 좌석 (1,2)",
+            "description": "Part of kit ph-ogv2-chieftain-fur-throne-stump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "족장좌석",
+              "고목그루터기",
+              "호랑이가죽",
+              "엄니장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호랑이 가죽과 엄니 장식 족장 좌석 (2,2)",
+            "description": "Part of kit ph-ogv2-chieftain-fur-throne-stump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "족장좌석",
+              "고목그루터기",
+              "호랑이가죽",
+              "엄니장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호랑이 가죽과 엄니 장식 족장 좌석 (1,3)",
+            "description": "Part of kit ph-ogv2-chieftain-fur-throne-stump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "족장좌석",
+              "고목그루터기",
+              "호랑이가죽",
+              "엄니장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "호랑이 가죽과 엄니 장식 족장 좌석 (2,3)",
+            "description": "Part of kit ph-ogv2-chieftain-fur-throne-stump. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "족장좌석",
+              "고목그루터기",
+              "호랑이가죽",
+              "엄니장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무두질 가죽과 짐승 뼈 원시 보관함 (1,1)",
+            "description": "Part of kit ph-ogv2-raw-hide-bone-storage-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "보관함",
+              "가죽상자",
+              "뼈테두리",
+              "부족살림"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무두질 가죽과 짐승 뼈 원시 보관함 (2,1)",
+            "description": "Part of kit ph-ogv2-raw-hide-bone-storage-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "보관함",
+              "가죽상자",
+              "뼈테두리",
+              "부족살림"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무두질 가죽과 짐승 뼈 원시 보관함 (1,2)",
+            "description": "Part of kit ph-ogv2-raw-hide-bone-storage-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "보관함",
+              "가죽상자",
+              "뼈테두리",
+              "부족살림"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무두질 가죽과 짐승 뼈 원시 보관함 (2,2)",
+            "description": "Part of kit ph-ogv2-raw-hide-bone-storage-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "prehistoric",
+              "object-gen-v2",
+              "선사",
+              "보관함",
+              "가죽상자",
+              "뼈테두리",
+              "부족살림"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "ph-ogv2-mammoth-tusk-arch-gate",
+            "kind": "section",
+            "name": "매머드 상아 교차 부족 관문",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  8
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거대한 매머드 상아 한 쌍을 밧줄과 붉은 깃털로 교차해 세운 부족 관문",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "매머드",
+                "상아",
+                "부족관문",
+                "아치문",
+                "매머드 상아 교차 부족 관문",
+                "ph-ogv2-mammoth-tusk-arch-gate"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-triceratops-skull-pedestal",
+            "kind": "section",
+            "name": "트리케라톱스 두개골 화석 석대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "현무암 돌단 위에 세 뿔 달린 트리케라톱스 두개골 화석을 올린 전리품 석대",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "트리케라톱스",
+                "두개골",
+                "화석",
+                "현무암석대",
+                "트리케라톱스 두개골 화석 석대",
+                "ph-ogv2-triceratops-skull-pedestal"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-obsidian-flint-knapping-bench",
+            "kind": "section",
+            "name": "흑요석 돌도끼 석기 제작 작업대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16,
+                  17
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19,
+                  20
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "통나무 작업대 위에 검은 흑요석 원석과 돌도끼 창촉 사슴뿔 망치를 둔 석기 제작대",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "흑요석",
+                "석기제작",
+                "작업대",
+                "돌도끼",
+                "흑요석 돌도끼 석기 제작 작업대",
+                "ph-ogv2-obsidian-flint-knapping-bench"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-dino-spotted-egg-nest",
+            "kind": "section",
+            "name": "양치식물 얼룩 공룡알 부화 둥지",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  21,
+                  22
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  23,
+                  24
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "양치식물과 마른 풀 둥지 속에 얼룩무늬 거대 공룡알 세 개가 담긴 부화 둥지",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "공룡알",
+                "부화둥지",
+                "양치식물",
+                "원시생태",
+                "양치식물 얼룩 공룡알 부화 둥지",
+                "ph-ogv2-dino-spotted-egg-nest"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-shaman-totem-spirit-pole",
+            "kind": "section",
+            "name": "독수리와 동굴곰 조각 주술 토템 기둥",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  25,
+                  26
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  29,
+                  30
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "독수리와 동굴곰 얼굴을 조각하고 붉은 황토 물감으로 채색한 주술 토템 기둥",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "주술토템",
+                "나무기둥",
+                "황토채색",
+                "원시신앙",
+                "독수리와 동굴곰 조각 주술 토템 기둥",
+                "ph-ogv2-shaman-totem-spirit-pole"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-mammoth-hide-stretching-rack",
+            "kind": "section",
+            "name": "통나무 틀 매머드 가죽 건조대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  32,
+                  33
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  34,
+                  35,
+                  36
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "통나무 사각 틀에 무두질한 얼룩 가죽을 밧줄로 팽팽히 당겨 말리는 건조대",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "가죽건조대",
+                "무두질",
+                "통나무틀",
+                "수렵생활",
+                "통나무 틀 매머드 가죽 건조대",
+                "ph-ogv2-mammoth-hide-stretching-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-volcanic-lava-brazier-bowl",
+            "kind": "section",
+            "name": "현무암 절구 용암 숯불 원시 화로",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "검은 현무암 절구 화로 속에서 주홍빛 용암 숯불이 이글거리는 원시 화로",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "원시화로",
+                "현무암",
+                "용암숯불",
+                "부족불씨",
+                "현무암 절구 용암 숯불 원시 화로",
+                "ph-ogv2-volcanic-lava-brazier-bowl"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-amber-resin-totem-boulder",
+            "kind": "section",
+            "name": "고대 곤충 갇힌 호박 결정 정글 바위",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  41,
+                  42
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  44
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  45,
+                  46
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "고대 곤충이 갇힌 황금빛 호박 결정 덩어리가 박힌 이끼 낀 정글 바위",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "호박결정",
+                "정글바위",
+                "고대곤충",
+                "화석광물",
+                "고대 곤충 갇힌 호박 결정 정글 바위",
+                "ph-ogv2-amber-resin-totem-boulder"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-giant-ribcage-meat-smoker",
+            "kind": "section",
+            "name": "거대 갈비뼈 걸이 훈제 고기 구이틀",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  47,
+                  48,
+                  49
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  50,
+                  51,
+                  52
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "돌 화덕 위 거대 짐승 갈비뼈 걸이에 훈제 고깃덩이를 매단 원시 구이틀",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "훈제구이틀",
+                "갈비뼈",
+                "돌화덕",
+                "부족요리",
+                "거대 갈비뼈 걸이 훈제 고기 구이틀",
+                "ph-ogv2-giant-ribcage-meat-smoker"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-megalith-dolmen-trilithon",
+            "kind": "section",
+            "name": "이끼 낀 거대 덮개돌 선사 고인돌",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54,
+                  55
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  57,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60,
+                  61
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "이끼 낀 두 기둥 바위 위에 거대한 넓적 덮개돌을 얹은 선사 고인돌 거석",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "판타지고인돌",
+                "거석유적",
+                "덮개돌",
+                "원시성소",
+                "이끼 낀 거대 덮개돌 선사 고인돌",
+                "ph-ogv2-megalith-dolmen-trilithon"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-hollow-log-war-drum-pair",
+            "kind": "section",
+            "name": "통나무 가죽 전투 북과 뼈 북채",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  62,
+                  63
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  64,
+                  65
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "속을 파낸 굵은 통나무에 두꺼운 짐승 가죽을 씌우고 뼈 북채를 둔 전투 북",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "전투북",
+                "통나무북",
+                "가죽악기",
+                "부족의식",
+                "통나무 가죽 전투 북과 뼈 북채",
+                "ph-ogv2-hollow-log-war-drum-pair"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-cycad-giant-fern-clump",
+            "kind": "section",
+            "name": "솔방울 열매 소철과 거대 양치식물 수풀",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  66,
+                  67
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  68,
+                  69
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "둥근 솔방울 열매가 맺힌 소철과 넓은 양치식물 잎이 우거진 원시 수풀",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "소철",
+                "양치식물",
+                "원시수풀",
+                "밀림식생",
+                "솔방울 열매 소철과 거대 양치식물 수풀",
+                "ph-ogv2-cycad-giant-fern-clump"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-bone-spear-shield-rack",
+            "kind": "section",
+            "name": "흑요석 창과 거북 등껍질 방패 무구대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  70,
+                  71,
+                  72
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74,
+                  75
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "통나무 가로대에 흑요석 창과 거북 등껍질 방패 돌도끼를 세운 원시 무구대",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "무구대",
+                "흑요석창",
+                "거북방패",
+                "돌도끼",
+                "흑요석 창과 거북 등껍질 방패 무구대",
+                "ph-ogv2-bone-spear-shield-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-ochre-pigment-mortar-stones",
+            "kind": "section",
+            "name": "황토와 광물 물감 분쇄 채색 작업석",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  76,
+                  77
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  78,
+                  79
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "넓적한 분쇄석 위에 붉은 황토와 푸른 광물 물감 절구통을 늘어놓은 채색 작업석",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "황토물감",
+                "절구통",
+                "분쇄석",
+                "동굴벽화",
+                "황토와 광물 물감 분쇄 채색 작업석",
+                "ph-ogv2-ochre-pigment-mortar-stones"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-sabertooth-fang-trophy-post",
+            "kind": "section",
+            "name": "검치호 두개골과 깃털 사냥 기념주",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  80
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  81
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "통나무 말뚝 위에 검치호 두개골과 깃털 뼈 장식을 매단 사냥 기념주",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "검치호",
+                "사냥기념주",
+                "두개골",
+                "깃털장식",
+                "검치호 두개골과 깃털 사냥 기념주",
+                "ph-ogv2-sabertooth-fang-trophy-post"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-tar-pit-bubbling-bone-pool",
+            "kind": "section",
+            "name": "화석 뼈 잠긴 검은 역청 타르 웅덩이",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83,
+                  84
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86,
+                  87
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "검은 역청 거품이 보글거리고 하얀 늑골 화석이 반쯤 잠긴 타르 웅덩이",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "타르웅덩이",
+                "역청",
+                "화석뼈",
+                "원시늪지",
+                "화석 뼈 잠긴 검은 역청 타르 웅덩이",
+                "ph-ogv2-tar-pit-bubbling-bone-pool"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-woven-reed-grain-baskets",
+            "kind": "section",
+            "name": "칡넝쿨 갈대 열매 원시 바구니 묶음",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "칡넝쿨과 갈대로 촘촘히 엮어 붉은 열매와 견과류를 채운 원시 바구니 묶음",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "갈대바구니",
+                "채집열매",
+                "견과류",
+                "보관용기",
+                "칡넝쿨 갈대 열매 원시 바구니 묶음",
+                "ph-ogv2-woven-reed-grain-baskets"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-dugout-log-canoe-paddles",
+            "kind": "section",
+            "name": "통나무 카누 배와 나무 노 거치대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93,
+                  94
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  95,
+                  96,
+                  97
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "통나무 속을 불로 태워 파낸 카누 배와 나무 노 두 자루를 얹은 강변 거치대",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "통나무카누",
+                "나무노",
+                "강변거치대",
+                "원시수상",
+                "통나무 카누 배와 나무 노 거치대",
+                "ph-ogv2-dugout-log-canoe-paddles"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-chieftain-fur-throne-stump",
+            "kind": "section",
+            "name": "호랑이 가죽과 엄니 장식 족장 좌석",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  98,
+                  99
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  100,
+                  101
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거대 고목 그루터기 위에 호랑이 가죽과 매머드 엄니 팔걸이를 꾸민 족장 좌석",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "족장좌석",
+                "고목그루터기",
+                "호랑이가죽",
+                "엄니장식",
+                "호랑이 가죽과 엄니 장식 족장 좌석",
+                "ph-ogv2-chieftain-fur-throne-stump"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "ph-ogv2-raw-hide-bone-storage-chest",
+            "kind": "section",
+            "name": "무두질 가죽과 짐승 뼈 원시 보관함",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  106,
+                  107
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무두질한 두꺼운 가죽과 짐승 뼈 테두리로 엮은 원시 부족 보관함",
+              "placementRules": "",
+              "tags": [
+                "prehistoric",
+                "object-gen-v2",
+                "선사",
+                "보관함",
+                "가죽상자",
+                "뼈테두리",
+                "부족살림",
+                "무두질 가죽과 짐승 뼈 원시 보관함",
+                "ph-ogv2-raw-hide-bone-storage-chest"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "3936cdc91ca866b62eb6f5fb89a8a579c59f6ffadc10eaeda74efd5d85509a91"
+  ],
+  "blobs": [
+    {
+      "sha256": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+      "mime": "image/png",
+      "bytes": 20979
+    },
+    {
+      "sha256": "3936cdc91ca866b62eb6f5fb89a8a579c59f6ffadc10eaeda74efd5d85509a91",
+      "mime": "image/png",
+      "bytes": 24703
+    }
+  ]
+}

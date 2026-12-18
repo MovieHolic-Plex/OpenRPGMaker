@@ -112,7 +112,7 @@
   "d6b0cc6f1278": "[database] 500 12px/1.4 inherit",
   "d99107a1736b": "[database] grid",
   "dbdcdf1b509b": "[database] 6px",
-  "dc9c6ee6cc9d": "[database] linear-gradient(180deg, rgba(255, 252, 245, 0.55), transparent 42%), var(--db-studio-well, #EEF2F6)",
+  "dc9c6ee6cc9d": "[database] linear-gradient(180deg, color-mix(in srgb, var(--db-studio-surface) 35%, transparent), transparent 42%), var(--db-studio-well)",
   "dd5f9a1920c2": "[database] 0",
   "e129822aa4f4": "[database] relative",
   "e53ab9e23a80": "[database] 32px",

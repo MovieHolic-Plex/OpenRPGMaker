@@ -9,7 +9,7 @@
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import type { Command, EventPage, GameEvent, GameMap, Project } from "@/project/types";
 import { FS_NAMES, FS_PREFIX } from "../fallenStarStory";
-import { ifCond, setSw, swOff, swOn } from "../firstLoveKit";
+import { ifCond, setSw, swOff, swOn } from "../cmdKit";
 
 type Ids = { hub: string; observatory: string; forest: string; vault: string };
 type Cond = Parameters<typeof ifCond>[0];

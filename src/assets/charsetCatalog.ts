@@ -10,10 +10,17 @@ import { OPRN_MONSTER_CHARSET_ASSETS } from "@/assets/oprnMonsterCharsets";
 import { SCARLOXY_CHARSET_ASSETS } from "@/assets/scarloxyPack";
 import { HEROES_CHARSET_ASSETS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_ASSETS } from "@/assets/fantasyPeopleCharsets";
+import { ASTRA_MASTER_CHARSET_ASSETS } from "@/assets/astraMasterCharsets";
 import { MODERN_CHARSET_ASSETS } from "@/assets/modernCharsets";
+import { MODERN_SCHOOL_CHARSET_ASSETS } from "@/assets/modernSchoolCharsets";
+import { MODERN_CITY_CHARSET_ASSETS } from "@/assets/modernCityCharsets";
+import { FANTASY_CROWD_CHARSET_ASSETS } from "@/assets/fantasyCrowdCharsets";
+import { FANTASY_REALMS_CHARSET_ASSETS } from "@/assets/fantasyRealmsCharsets";
+import { THEME_CROWD_CHARSET_ASSETS } from "@/assets/themeCrowdCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_ASSETS } from "@/assets/scarloxyPeopleCharsets";
 import { UNDEAD_CHARSET_ASSETS } from "@/assets/undeadCharsets";
 import { WIZARDING_CHARSET_ASSETS } from "@/assets/wizardingCharsets";
+import { JOSEON_CHARSET_ASSETS } from "@/assets/joseonCharsets";
 import { FALLEN_MIRROR_CHARSET_ASSETS } from "@/assets/fallenMirrorCharsets";
 import { ACTOR_POSES_CHARSET_ASSETS } from "@/assets/actorPosesCharsets";
 import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
@@ -30,11 +37,18 @@ export const CHARSET_ASSETS: readonly EasyRpgCharsetAsset[] = [
   ...UNDEAD_CHARSET_ASSETS,
   ...HARNESS_MONSTER_CHARSET_ASSETS,
   ...WIZARDING_CHARSET_ASSETS,
+  ...JOSEON_CHARSET_ASSETS,
   ...HEROES_CHARSET_ASSETS,
   ...MODERN_CHARSET_ASSETS,
+  ...MODERN_SCHOOL_CHARSET_ASSETS,
+  ...MODERN_CITY_CHARSET_ASSETS,
+  ...FANTASY_CROWD_CHARSET_ASSETS,
+  ...FANTASY_REALMS_CHARSET_ASSETS,
+  ...THEME_CROWD_CHARSET_ASSETS,
   ...SCARLOXY_PEOPLE_CHARSET_ASSETS,
   ...FALLEN_MIRROR_CHARSET_ASSETS,
   ...ACTOR_POSES_CHARSET_ASSETS,
+  ...ASTRA_MASTER_CHARSET_ASSETS,
 ];
 
 /**

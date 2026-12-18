@@ -1,0 +1,3570 @@
+{
+  "packId": "world-obj-pirate-isles-pi01",
+  "title": "해적 군도 PI01 — 해적 군도 자유항구·부두·주점·선장실·조선소·대장간 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 해적 군도 RPG objects (해적 군도 자유항구·부두·주점·선장실·조선소·대장간, 100 sprites)",
+  "description": "해적 군도 PI01 (해적 군도 자유항구·부두·주점·선장실·조선소·대장간), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "pirate_isles",
+    "해적 군도",
+    "pi01",
+    "3/4",
+    "object-gen-v2",
+    "해적",
+    "군도",
+    "자유항구",
+    "부두",
+    "주점",
+    "선장실",
+    "조선소"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "pi-w01-dck-crn",
+      "name": "목재 도르래 항구 화물 기중기 크레인",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "목재 도르래 항구 화물 기중기 크레인 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Timber harbour cargo crane gantry with iron pulley block, coiled hemp rope, and suspended rum crate.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "목재 도르래 항구 화물 기중기 크레인"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-dck-anc",
+      "name": "녹슨 주철 대형 범선 닻과 쇠사슬",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 주철 대형 범선 닻과 쇠사슬 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy forged iron galleon anchor with oak stock resting atop coiled rusty anchor chain on timber dock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "녹슨 주철 대형 범선 닻과 쇠사슬"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-cap",
+      "name": "선원들이 돌리는 목재 항구 캡스턴 권양기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선원들이 돌리는 목재 항구 캡스턴 권양기 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy vertical oak maritime capstan winch wound with thick braided mooring hawser and removable bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "선원들이 돌리는 목재 항구 캡스턴 권양기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-bol",
+      "name": "굵은 밧줄 감긴 주철·통나무 계류 말뚝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "굵은 밧줄 감긴 주철·통나무 계류 말뚝 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Twin tar-weathered wooden harbor mooring bollards looped with figure-eight coiled ship rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "굵은 밧줄 감긴 주철·통나무 계류 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-crt",
+      "name": "향신료·럼주·면포 적재된 항구 화물 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "향신료·럼주·면포 적재된 항구 화물 더미 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Stacked pirate port cargo cluster of stenciled oak crates, bound spice sacks, and hooped rum barrels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "향신료·럼주·면포 적재된 항구 화물 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-lnt",
+      "name": "부두 끝 기둥 위 황동 폭풍 등불등대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부두 끝 기둥 위 황동 폭풍 등불등대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Weathered timber pier lamppost with iron bracket suspending a glowing warm brass storm lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "부두 끝 기둥 위 황동 폭풍 등불등대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-skf",
+      "name": "노와 밧줄 실린 목재 2인용 소형 보트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노와 밧줄 실린 목재 2인용 소형 보트 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Clinker-built wooden harbor rowboat skiff moored with wooden oars, bailer bucket, and coiled line.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "노와 밧줄 실린 목재 2인용 소형 보트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-scl",
+      "name": "부두 밀수품 계량용 대형 황동 천칭 저울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 밀수품 계량용 대형 황동 천칭 저울 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy wooden wharf cargo tripod supporting a dangling brass beam scale weighing bullion sacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "부두 밀수품 계량용 대형 황동 천칭 저울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-bel",
+      "name": "청동 항구 안개 경보 종루 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청동 항구 안개 경보 종루 기둥 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Barnacle-flecked timber harbor bell post holding a gleaming brass fog bell with knotted pull-rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "청동 항구 안개 경보 종루 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-dck-net",
+      "name": "부두 바닥에 널린 해초 얽힌 어망·밧줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 바닥에 널린 해초 얽힌 어망·밧줄 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat sun-dried knotted fishing net with cork floats and rope coils spread over dock planks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "부두 바닥에 널린 해초 얽힌 어망·밧줄"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-tav-bar",
+      "name": "참나무 럼주통 선반 갖춘 해적 선술집 바",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "참나무 럼주통 선반 갖춘 해적 선술집 바 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Scuffed dark-oak pirate tavern bar counter lined with pewter tankards, rum bottles, and glowing tallow candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "참나무 럼주통 선반 갖춘 해적 선술집 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-tav-keg",
+      "name": "황동 꼭지 달린 대형 숙성 럼주 배럴 3열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 꼭지 달린 대형 숙성 럼주 배럴 3열 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Timber rack cradling three iron-hooped rum hogshead casks with brass spigots and drip mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "황동 꼭지 달린 대형 숙성 럼주 배럴 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-tav-tbl",
+      "name": "단검 꽂힌 해적 주점 4인용 참나무 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "단검 꽂힌 해적 주점 4인용 참나무 탁자 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Gouged oak tavern table cluttered with foaming ale mugs, dice cup, spilled gold coins, and a stuck dagger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "단검 꽂힌 해적 주점 4인용 참나무 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-tav-bnc",
+      "name": "거친 목재 해적 주점 장의자 벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "거친 목재 해적 주점 장의자 벤치 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Sturdy scarred dark-oak pirate tavern dining bench on pegged trestle legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "거친 목재 해적 주점 장의자 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-tav-chd",
+      "name": "수레바퀴 개조 촛불 해적 주점 샹들리에",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수레바퀴 개조 촛불 해적 주점 샹들리에 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Iron-chained wooden wagon-wheel tavern chandelier ringed with glowing beeswax candles.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "수레바퀴 개조 촛불 해적 주점 샹들리에"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w01-tav-drt",
+      "name": "단검·화살 박힌 벽걸이 주점 다트 과녁판",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "단검·화살 박힌 벽걸이 주점 다트 과녁판 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wall-mounted circular cork tavern dartboard pierced with feathered darts and a throwing knife.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "단검·화살 박힌 벽걸이 주점 다트 과녁판"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w01-tav-sgn",
+      "name": "해골·럼병 그려진 쇠사슬 주점 돌출 간판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해골·럼병 그려진 쇠사슬 주점 돌출 간판 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wrought-iron hanging tavern signboard painted with crossed cutlasses and a golden rum mug.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "해골·럼병 그려진 쇠사슬 주점 돌출 간판"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w01-tav-pno",
+      "name": "선술집 한켠 낡은 해적 업라이트 피아노",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선술집 한켠 낡은 해적 업라이트 피아노 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Weathered mahogany tavern saloon upright piano with yellowed ivory keys, brass sconces, and rum glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "선술집 한켠 낡은 해적 업라이트 피아노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-tav-fpl",
+      "name": "통돼지 굽는 붉은 벽돌 선술집 화덕 난로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "통돼지 굽는 붉은 벽돌 선술집 화덕 난로 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Smoky brick-and-stone pirate inn hearth crackling with amber embers and hanging iron stew kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "통돼지 굽는 붉은 벽돌 선술집 화덕 난로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-tav-spl",
+      "name": "주점 바닥 쏟아진 럼주·깨진 병·동전 얼룩",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주점 바닥 쏟아진 럼주·깨진 병·동전 얼룩 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat spilled amber rum puddle scattered with green glass shards and gleaming doubloons on floorboards.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "주점 바닥 쏟아진 럼주·깨진 병·동전 얼룩"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-cap-map",
+      "name": "나침반·해도 펼쳐진 선장실 대형 항해탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "나침반·해도 펼쳐진 선장실 대형 항해탁자 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Ornate mahogany captain chart table spread with parchment sea map, brass dividers, spyglass, and wax seal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "나침반·해도 펼쳐진 선장실 대형 항해탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-glb",
+      "name": "황동 자오선 받침 고전 대형 항해 지구본",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 자오선 받침 고전 대형 항해 지구본 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Antique ivory-and-teal terrestrial globe cradled in a carved walnut floor stand with brass meridian ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "황동 자오선 받침 고전 대형 항해 지구본"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-bed",
+      "name": "붉은 커튼 드리운 선장실 천개 4주 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 커튼 드리운 선장실 천개 4주 침대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Carved teak captain cabin four-poster bunk draped in crimson curtains with brass corner posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "붉은 커튼 드리운 선장실 천개 4주 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-dsk",
+      "name": "깃펜·항해일지 놓인 선장 마호가니 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깃펜·항해일지 놓인 선장 마호가니 책상 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Polished captain writing desk topped with leather ship logbook, feather quill, inkwell, and flintlock pistol.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "깃펜·항해일지 놓인 선장 마호가니 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-chs",
+      "name": "황금 동전·루비 넘치는 철띠 선장 보물상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 동전·루비 넘치는 철띠 선장 보물상자 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Open iron-banded mahogany pirate treasure chest overflowing with gold doubloons, ruby necklace, and chalice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "황금 동전·루비 넘치는 철띠 선장 보물상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-whl",
+      "name": "황동 허브 장식 대형 범선 목재 조타륜",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 허브 장식 대형 범선 목재 조타륜 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Polished teak and brass ship steering wheel mounted on carved helm pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "황동 허브 장식 대형 범선 목재 조타륜"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-cab",
+      "name": "약탈 은식기·도자기 전시 선장 유리 장식장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "약탈 은식기·도자기 전시 선장 유리 장식장 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Leaded-glass captain curiosities cabinet displaying gilded goblets, coral branch, and ship-in-a-bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "약탈 은식기·도자기 전시 선장 유리 장식장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-prt",
+      "name": "횃대 위 붉은 깃털 해적 앵무새 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "횃대 위 붉은 깃털 해적 앵무새 스탠드 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Carved wooden T-perch stand with a vivid crimson-and-gold macaw parrot and brass feed cup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "횃대 위 붉은 깃털 해적 앵무새 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-chr",
+      "name": "붉은 가죽 징 박힌 선장용 하이백 안락의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 가죽 징 박힌 선장용 하이백 안락의자 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Deep crimson leather captain armchair studded with brass tacks and carved wooden armrests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "붉은 가죽 징 박힌 선장용 하이백 안락의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-cap-rug",
+      "name": "나침반 방위표 직조 선장실 고급 카펫",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "나침반 방위표 직조 선장실 고급 카펫 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat woven burgundy-and-gold captain cabin floor carpet embroidered with an eight-point compass rose.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "나침반 방위표 직조 선장실 고급 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-shy-hul",
+      "name": "건조 중인 목재 소형 보트 늑골 선체 틀",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "건조 중인 목재 소형 보트 늑골 선체 틀 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Half-planked wooden boat hull rib frame resting on heavy timber keel blocks in shipyard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "건조 중인 목재 소형 보트 늑골 선체 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-saw",
+      "name": "긴 판자 올려진 조선소 목재 톱질 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "긴 판자 올려진 조선소 목재 톱질 작업대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Timber carpenter sawhorses supporting fresh oak ship planking, two-man crosscut saw, and wood shavings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "긴 판자 올려진 조선소 목재 톱질 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-tar",
+      "name": "검은 방수 역청 끓이는 철제 가마솥 화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 방수 역청 끓이는 철제 가마솥 화덕 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Squat iron shipwright pitch cauldron simmering hot glossy tar over glowing brick firebox with daubing mop.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "검은 방수 역청 끓이는 철제 가마솥 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-sal",
+      "name": "재봉 중인 대형 캔버스 돛 천 더미 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "재봉 중인 대형 캔버스 돛 천 더미 탁자 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wide sailmaker workbench draped with cream stitched canvas sailcloth, brass grommets, and twine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "재봉 중인 대형 캔버스 돛 천 더미 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-lum",
+      "name": "건조 중인 선박용 참나무 각재·마스트 더미",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "건조 중인 선박용 참나무 각재·마스트 더미 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Stacked rack of long seasoned oak ship timbers and tapered pine spar masts bound with rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "건조 중인 선박용 참나무 각재·마스트 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-bch",
+      "name": "대패·끌·망치 정렬된 조선 목수 공구대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대패·끌·망치 정렬된 조선 목수 공구대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy timber shipwright workbench lined with wood planes, caulking mallets, chisels, and oak pegs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "대패·끌·망치 정렬된 조선 목수 공구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-fig",
+      "name": "조각 중인 인어·해룡 목재 선수상 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "조각 중인 인어·해룡 목재 선수상 거치대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Partially gilded carved wooden mermaid galleon figurehead propped upright on a shipyard cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "조각 중인 인어·해룡 목재 선수상 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-rop",
+      "name": "거대 선박용 밧줄 감겨진 대형 목재 실패",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 선박용 밧줄 감겨진 대형 목재 실패 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Oversized wooden cable reel drum wound thick with golden manila ship rigging hawser.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "거대 선박용 밧줄 감겨진 대형 목재 실패"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-lad",
+      "name": "선체 도장용 페인트통 걸린 조선 사다리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "선체 도장용 페인트통 걸린 조선 사다리 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Tall paint-flecked wooden shipyard scaling ladder with a tin of crimson hull paint hooked to a rung.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "선체 도장용 페인트통 걸린 조선 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shy-shv",
+      "name": "조선소 바닥에 수북이 흩어진 대팻밥 톱밥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "조선소 바닥에 수북이 흩어진 대팻밥 톱밥 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat golden-tan scatter of curled wood shavings and sawdust across shipyard ground.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "조선소 바닥에 수북이 흩어진 대팻밥 톱밥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-arm-can",
+      "name": "목재 포가 위 청동 12파운드 함선 대포",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목재 포가 위 청동 12파운드 함선 대포 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy gleaming bronze naval cannon mounted on stepped oak wheeled gun carriage with breeching rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "목재 포가 위 청동 12파운드 함선 대포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-blt",
+      "name": "피라미드형 주철 대포 포탄 적재 틀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "피라미드형 주철 대포 포탄 적재 틀 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Square oak shot-garland frame stacked with a tidy pyramid of dark cast-iron cannonballs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "피라미드형 주철 대포 포탄 적재 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-pwd",
+      "name": "붉은 경고띠 화약통·도화선 보관 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 경고띠 화약통·도화선 보관 선반 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wooden powder-magazine rack holding crimson-banded black-powder kegs and coiled slow-match fuse.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "붉은 경고띠 화약통·도화선 보관 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-swd",
+      "name": "커틀러스·사브르 6자루 해적 무기 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "커틀러스·사브르 6자루 해적 무기 거치대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Oak ship-armory weapon rack bristling with curved steel cutlasses, boarding pikes, and brass hilts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "커틀러스·사브르 6자루 해적 무기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-gun",
+      "name": "플린트락 머스킷·권총 진열 벽면 총기장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "플린트락 머스킷·권총 진열 벽면 총기장 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Polished dark-wood armory rack displaying long flintlock muskets, blunderbusses, and brass-butt pistols.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "플린트락 머스킷·권총 진열 벽면 총기장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-frg",
+      "name": "붉은 숯불 타오르는 항구 대장간 화로",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 숯불 타오르는 항구 대장간 화로 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Stone-and-brick coastal smithy forge glowing hot orange coals with leather bellows and tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "붉은 숯불 타오르는 항구 대장간 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-anv",
+      "name": "참나무 통나무 받침 위 묵직한 대장장이 모루",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "참나무 통나무 받침 위 묵직한 대장장이 모루 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy horned iron blacksmith anvil bolted to a banded oak stump beside quenching water tub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "참나무 통나무 받침 위 묵직한 대장장이 모루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-mor",
+      "name": "짧고 굵은 황동 해안 요새 박격포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "짧고 굵은 황동 해안 요새 박격포 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Squat angled brass siege mortar mounted on heavy bolted timber fortress bed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "짧고 굵은 황동 해안 요새 박격포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-trp",
+      "name": "철제 갈고리·사슬 묶음 해적 승선 장비함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철제 갈고리·사슬 묶음 해적 승선 장비함 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Open ironbound deck chest packed with four-prong grappling hooks, chains, and boarding axes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "철제 갈고리·사슬 묶음 해적 승선 장비함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-arm-trgt",
+      "name": "화승총 사격 연습용 짚단·해골 과녁판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "화승총 사격 연습용 짚단·해골 과녁판 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wooden-framed straw pistol target riddled with scorched shot holes on tripod legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "화승총 사격 연습용 짚단·해골 과녁판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-spc",
+      "name": "줄무늬 천막 아래 이국 향신료·커피 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "줄무늬 천막 아래 이국 향신료·커피 가판대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Tattered crimson-and-cream striped awning stall displaying brimming baskets of saffron, cinnamon, and cloves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "줄무늬 천막 아래 이국 향신료·커피 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-jwl",
+      "name": "금괴·진주·에메랄드 거래 밀수 보석상 가판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금괴·진주·에메랄드 거래 밀수 보석상 가판 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Velvet-draped black-market merchant booth glittering with pearl strands, gold ingots, and jeweler loupe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "금괴·진주·에메랄드 거래 밀수 보석상 가판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-slk",
+      "name": "비단 두루마리·양탄자 쌓인 동방 교역 가판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비단 두루마리·양탄자 쌓인 동방 교역 가판 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Timber bazaar stall stacked with rolled teal, crimson, and gold silk bolts and porcelain vases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "비단 두루마리·양탄자 쌓인 동방 교역 가판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-fsh",
+      "name": "얼음 위 참치·바닷가재 진열 항구 어시장대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 위 참치·바닷가재 진열 항구 어시장대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Slanted wet timber fishmonger table overflowing with silver tuna, red lobsters, and baskets of oysters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "얼음 위 참치·바닷가재 진열 항구 어시장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-frt",
+      "name": "파인애플·코코넛·바나나 열대과일 가판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파인애플·코코넛·바나나 열대과일 가판대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Thatched bamboo fruit stand heaped with golden pineapples, green coconuts, mangoes, and banana bunches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "파인애플·코코넛·바나나 열대과일 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-map",
+      "name": "고해도·나침반·망원경 파는 항해 도구상대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고해도·나침반·망원경 파는 항해 도구상대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wood-and-canvas navigator stall displaying rolled charts, brass sextants, hourglasses, and telescopes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "고해도·나침반·망원경 파는 항해 도구상대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-rum",
+      "name": "코코넛·사탕수수 럼주 시음 거리 술수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "코코넛·사탕수수 럼주 시음 거리 술수레 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wheeled wooden port drink cart topped with rum jugs, lime basket, and wooden mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "코코넛·사탕수수 럼주 시음 거리 술수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-pot",
+      "name": "산호·진주조개·향수병 진열 해변 공예가판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산호·진주조개·향수병 진열 해변 공예가판 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Driftwood port table showcasing pink coral branches, giant clam shells, and colored glass perfume flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "산호·진주조개·향수병 진열 해변 공예가판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-cge",
+      "name": "이국 원숭이·앵무새 넣은 황동 새장 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이국 원숭이·앵무새 넣은 황동 새장 스탠드 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Tall ornate domed brass tropical birdcage on tripod stand housing a bright green-and-gold parrot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "이국 원숭이·앵무새 넣은 황동 새장 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-mkt-tnt",
+      "name": "찢어진 돛 천 재활용한 해적 시장 차양 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 돛 천 재활용한 해적 시장 차양 천막 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Patched cream-canvas ship-sail shade canopy stretched over four lashed driftwood market poles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "찢어진 돛 천 재활용한 해적 시장 차양 천막"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-shd-mst",
+      "name": "밧줄·도르래 감긴 굵은 범선 중앙 돛대 기둥",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "밧줄·도르래 감긴 굵은 범선 중앙 돛대 기둥 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Massive iron-banded pine mainmast base lashed with belaying pins, coiled halyards, and rope shrouds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "밧줄·도르래 감긴 굵은 범선 중앙 돛대 기둥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-shd-htc",
+      "name": "격자 목재 화물창 갑판 해치 출입구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "격자 목재 화물창 갑판 해치 출입구 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Raised timber ship deck cargo hatch fitted with wooden ventilation grating and iron ring lift.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "격자 목재 화물창 갑판 해치 출입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shd-bin",
+      "name": "황동 나침반 내장 범선 선미 비나클 기둥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황동 나침반 내장 범선 선미 비나클 기둥 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Polished mahogany and brass ship binnacle housing illuminated magnetic compass and twin compensating spheres.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "황동 나침반 내장 범선 선미 비나클 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shd-hmk",
+      "name": "선실 기둥 사이 매단 선원용 캔버스 해먹",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선실 기둥 사이 매단 선원용 캔버스 해먹 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Slung cream-canvas sailor hammock tied with clew ropes between two dark ship bulkhead posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "선실 기둥 사이 매단 선원용 캔버스 해먹"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shd-gal",
+      "name": "철제 연통 달린 함선 조리실 주철 스토브",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철제 연통 달린 함선 조리실 주철 스토브 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Compact cast-iron ship galley stove bolted to deck with simmering brass stew pot and stovepipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "철제 연통 달린 함선 조리실 주철 스토브"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shd-lnt",
+      "name": "선미 장식 대형 황금·유리 범선 선미등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "선미 장식 대형 황금·유리 범선 선미등 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Ornate hexagonal gilded-brass galleon stern lantern glowing warm amber light atop carved mount.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "선미 장식 대형 황금·유리 범선 선미등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shd-bel",
+      "name": "갑판 황동 시계종·모래시계 당직 기둥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "갑판 황동 시계종·모래시계 당직 기둥 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Carved deck belfry post holding a gleaming brass ship bell and twin-globe watch hourglass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "갑판 황동 시계종·모래시계 당직 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shd-flg",
+      "name": "해골 교차검 펄럭이는 해적 깃발 게양대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "해골 교차검 펄럭이는 해적 깃발 게양대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Weathered spar flagpole flying a tattered charcoal Jolly Roger skull-and-cutlass pirate flag.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "해골 교차검 펄럭이는 해적 깃발 게양대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-shd-crw",
+      "name": "돛대 상단 망원경 놓인 목재 까마귀둥지 망루",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "돛대 상단 망원경 놓인 목재 까마귀둥지 망루 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Circular timber ship crow's-nest lookout basket banded in iron with lashed brass spyglass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "돛대 상단 망원경 놓인 목재 까마귀둥지 망루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-shd-cln",
+      "name": "갑판 바닥에 동그랗게 정리된 굵은 선박 밧줄",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "갑판 바닥에 동그랗게 정리된 굵은 선박 밧줄 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat neatly Flemish-coiled golden hemp nautical rope spiral resting flat on wooden ship deck.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "갑판 바닥에 동그랗게 정리된 굵은 선박 밧줄"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-gov-dsk",
+      "name": "금장 테두리 총독부 대형 집무 책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "금장 테두리 총독부 대형 집무 책상 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Regal walnut colonial governor desk with emerald leather inlay, wax-sealed charters, and brass candelabrum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "금장 테두리 총독부 대형 집무 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-bnt",
+      "name": "해적 수배 전단 빼곡한 항구 현상수배 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "해적 수배 전단 빼곡한 항구 현상수배 게시판 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Roofed timber port noticeboard pinned thick with curling pirate WANTED bounty posters and reward tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "해적 수배 전단 빼곡한 항구 현상수배 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-cge",
+      "name": "쇠창살·자물쇠 매달린 해적 교수형 철제 감옥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇠창살·자물쇠 매달린 해적 교수형 철제 감옥 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Grim suspended wrought-iron gibbet cage hanging from a timber beam frame with rusted padlock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "쇠창살·자물쇠 매달린 해적 교수형 철제 감옥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-stk",
+      "name": "광장 처벌용 2인 목재 족쇄·칼 형틀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광장 처벌용 2인 목재 족쇄·칼 형틀 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Weathered oak colonial harbor pillory stocks with hinged iron clasp and carved neck-and-wrist holes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "광장 처벌용 2인 목재 족쇄·칼 형틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-flg",
+      "name": "황금 문장 나부끼는 해군 총독부 깃대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 문장 나부끼는 해군 총독부 깃대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Tall white-painted naval fortress flagpole flying a royal-blue and gold maritime ensign banner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "황금 문장 나부끼는 해군 총독부 깃대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-gov-cel",
+      "name": "철격자 문·짚더미 놓인 요새 감옥 쇠창살",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "철격자 문·짚더미 놓인 요새 감옥 쇠창살 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy riveted iron colonial fortress prison cell bars with barred archway door and hanging keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "철격자 문·짚더미 놓인 요새 감옥 쇠창살"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-saf",
+      "name": "해군 금화 수송용 리벳 강철 금고 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해군 금화 수송용 리벳 강철 금고 궤짝 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Heavy dark-iron naval payroll strongbox studded with brass rivets and triple keyholes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "해군 금화 수송용 리벳 강철 금고 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-clk",
+      "name": "총독부 응접실 대형 마호가니 괘종시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "총독부 응접실 대형 마호가니 괘종시계 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Tall ornate colonial mahogany grandfather clock with brass pendulum visible behind glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "총독부 응접실 대형 마호가니 괘종시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-arm",
+      "name": "황동 흉갑·삼각모 거치된 해군 장교 갑주대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 흉갑·삼각모 거치된 해군 장교 갑주대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wooden uniform stand displaying a navy-and-gold colonial officer coat, tricorn hat, and dress rapier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "황동 흉갑·삼각모 거치된 해군 장교 갑주대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-gov-crl",
+      "name": "항구 바닥에 새겨진 총독부 청동 방위 나침반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "항구 바닥에 새겨진 총독부 청동 방위 나침반 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat inlaid stone-and-bronze colonial plaza compass medallion set flush in cobblestones.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "항구 바닥에 새겨진 총독부 청동 방위 나침반"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-fsh-rck",
+      "name": "말린 생선 주렁주렁 걸린 해변 어부 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말린 생선 주렁주렁 걸린 해변 어부 건조대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Driftwood A-frame fish-drying rack hung with rows of salted split cod and silver mackerel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "말린 생선 주렁주렁 걸린 해변 어부 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-trp",
+      "name": "대나무·그물로 짠 바닷가재 통발 3개 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무·그물로 짠 바닷가재 통발 3개 묶음 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Cluster of woven wooden-slat lobster pots tangled with damp kelp and cork marker buoys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "대나무·그물로 짠 바닷가재 통발 3개 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-tub",
+      "name": "활어·게 가득 담긴 나무 소금물 수조통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "활어·게 가득 담긴 나무 소금물 수조통 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wide iron-hooped oak seawater tub brimming with live crabs, clams, and splashing water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "활어·게 가득 담긴 나무 소금물 수조통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-smk",
+      "name": "연기 피어오르는 목재 해산물 훈제 오두막통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "연기 피어오르는 목재 해산물 훈제 오두막통 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Tall timber seaside fish smokehouse cabinet venting pale wisps from its iron chimney flue.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "연기 피어오르는 목재 해산물 훈제 오두막통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-buo",
+      "name": "붉고 흰 페인트 칠한 나무·유리 어망 부표 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉고 흰 페인트 칠한 나무·유리 어망 부표 더미 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Pile of weathered red-and-white striped wooden harbor buoys and netted green glass fishing floats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "붉고 흰 페인트 칠한 나무·유리 어망 부표 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-oar",
+      "name": "노·작살·낚싯대 세워둔 해변 목재 장비대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "노·작살·낚싯대 세워둔 해변 목재 장비대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Leaning timber dockside rack holding wooden rowboat oars, iron harpoons, and bamboo fishing rods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "노·작살·낚싯대 세워둔 해변 목재 장비대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-slt",
+      "name": "천일염 소복이 쌓인 목재 염전 소금 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "천일염 소복이 쌓인 목재 염전 소금 수레 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Weathered wooden coastal handcart heaped high with sparkling white sea-salt crystals and scoop.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "천일염 소복이 쌓인 목재 염전 소금 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-shl",
+      "name": "진주 캐낸 거대 조개껍데기·바구니 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진주 캐낸 거대 조개껍데기·바구니 더미 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Woven reed coastal baskets overflowing with iridescent mother-of-pearl oyster shells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "진주 캐낸 거대 조개껍데기·바구니 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-bnc",
+      "name": "유목 통나무로 짠 소박한 해변 오두막 벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "유목 통나무로 짠 소박한 해변 오두막 벤치 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Sun-bleached driftwood coastal bench lashed together with hemp rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "유목 통나무로 짠 소박한 해변 오두막 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-fsh-pdl",
+      "name": "부두 바닥 물기 어린 해초·조개껍데기 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 바닥 물기 어린 해초·조개껍데기 자국 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat damp driftwood-dock puddle scattered with green kelp strands and tiny white shells.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "부두 바닥 물기 어린 해초·조개껍데기 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "pi-w01-prt-wel",
+      "name": "산호석·도르래 지붕 갖춘 항구 식수 우물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "산호석·도르래 지붕 갖춘 항구 식수 우물 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Circular pale-coralstone island harbor freshwater well topped with timber winch roof and hanging bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "산호석·도르래 지붕 갖춘 항구 식수 우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-sgn",
+      "name": "보물섬·주점·부두 가리키는 목재 방향 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보물섬·주점·부두 가리키는 목재 방향 이정표 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Crooked driftwood harbor signpost nailed with three painted directional planks and a hanging skull charm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "보물섬·주점·부두 가리키는 목재 방향 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-fnt",
+      "name": "청동 돌고래·조개 조각 항구 광장 분수대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청동 돌고래·조개 조각 항구 광장 분수대 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Weathered limestone port square fountain sculpted with twin bronze dolphins spouting turquoise water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "청동 돌고래·조개 조각 항구 광장 분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-brz",
+      "name": "항구 야경 밝히는 철제 삼각 횃불 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항구 야경 밝히는 철제 삼각 횃불 화로 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Riveted dark-iron harbor beacon brazier roaring with bright amber flames on three braced legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "항구 야경 밝히는 철제 삼각 횃불 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-wag",
+      "name": "럼주통·금화상자 실은 2륜 목재 항구 마차",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "럼주통·금화상자 실은 2륜 목재 항구 마차 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Spoked wooden harbor cargo dray wagon loaded with rum casks and strapped pirate loot chests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "럼주통·금화상자 실은 2륜 목재 항구 마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-fne",
+      "name": "닻 사슬 연결한 부두 목재 기둥 난간",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "닻 사슬 연결한 부두 목재 기둥 난간 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Three tarred harbor timber posts linked by heavy sagging black iron anchor chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "닻 사슬 연결한 부두 목재 기둥 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-brg",
+      "name": "수로 건너는 아치형 판자 항구 작은 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "수로 건너는 아치형 판자 항구 작은 다리 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Arched timber harbor canal footbridge with rope-lashed side posts and weathered deck planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "수로 건너는 아치형 판자 항구 작은 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-tnt",
+      "name": "선원 휴식용 줄무늬 해변 차양 파라솔",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "선원 휴식용 줄무늬 해변 차양 파라솔 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Weathered turquoise-and-cream striped canvas seaside market umbrella shade over a wooden stool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "선원 휴식용 줄무늬 해변 차양 파라솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-w01-prt-lmp",
+      "name": "벽부착 주철 브래킷 항구 골목 등불",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 주철 브래킷 항구 골목 등불 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Wrought-iron coastal wall bracket suspending a warmly glowing hexagonal glass port lantern.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "벽부착 주철 브래킷 항구 골목 등불"
+      ],
+      "block": []
+    },
+    {
+      "id": "pi-w01-prt-cob",
+      "name": "항구 골목 부서진 판자·닻 문양 보도석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "항구 골목 부서진 판자·닻 문양 보도석 (해적 군도 · 해적 군도 자유항구·부두·주점·선장실·조선소·대장간) — Flat weathered stone harbor paving patch inlaid with a faded anchor motif and sand drifts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "pirate_isles",
+        "해적 군도",
+        "pi01_port_royale_tavern_dock",
+        "해적",
+        "군도",
+        "자유항구",
+        "부두",
+        "주점",
+        "선장실",
+        "조선소",
+        "대장간",
+        "항구 골목 부서진 판자·닻 문양 보도석"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

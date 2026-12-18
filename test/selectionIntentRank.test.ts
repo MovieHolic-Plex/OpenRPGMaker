@@ -276,7 +276,7 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
       userMemo: "레버를 당기면 북쪽 비밀 통로 개방",
     });
     expect(directPrompt).toContain("「얼음 유적 홀」 (저장된 구역 태그)");
-    expect(directPrompt).toContain("author_map_puzzle");
+    expect(directPrompt).toContain("compile_puzzle");
     expect(directPrompt).toContain("서리 봉인");
     expect(directPrompt).toContain("현대 자동차");
     expect(directPrompt).toContain("레버를 당기면 북쪽 비밀 통로 개방");

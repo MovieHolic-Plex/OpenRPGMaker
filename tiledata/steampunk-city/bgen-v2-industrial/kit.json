@@ -1,0 +1,1339 @@
+{
+  "kitId": "steampunk-city-bgen-v2-industrial",
+  "title": "스팀펑크 시티(steampunk_city) 조립형 중소형(S·M) 보일러·비행선 공창 8종 시공 키트 v2",
+  "summary": "리벳 건메탈 배럴지붕·산화황동 격납고 트러스·가마벽돌 주조소·항공등대 압력계탑 조립 부품 및 S·M 산업·비행선 지구 건물 8종",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "steampunk",
+    "industrial",
+    "boiler",
+    "airship-dock",
+    "foundry",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "spi2_roof_iron_l",
+      "name": "리벳 건메탈 배럴볼트 공장 지붕 좌측",
+      "role": "mansard_left",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_roof_iron_l.png"
+    },
+    {
+      "id": "spi2_roof_iron_mA",
+      "name": "리벳 건메탈·채광창 배럴볼트 공장 지붕 중앙",
+      "role": "mansard_mid",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_roof_iron_mA.png"
+    },
+    {
+      "id": "spi2_roof_iron_r",
+      "name": "리벳 건메탈 배럴볼트 공장 지붕 우측",
+      "role": "mansard_right",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_roof_iron_r.png"
+    },
+    {
+      "id": "spi2_roof_hangar_l",
+      "name": "산화황동·청록동판 비행선 격납고 트러스지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "spi2_roof_hangar_l.png"
+    },
+    {
+      "id": "spi2_roof_hangar_mA",
+      "name": "산화황동·청록동판 격납고 트러스지붕 중앙",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_roof_hangar_mA.png"
+    },
+    {
+      "id": "spi2_roof_hangar_r",
+      "name": "산화황동·청록동판 비행선 격납고 트러스지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "spi2_roof_hangar_r.png"
+    },
+    {
+      "id": "spi2_gable_valley_3w",
+      "name": "산업용 트러스 3칸 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 3,
+      "h": 1,
+      "file": "spi2_gable_valley_3w.png"
+    },
+    {
+      "id": "spi2_gable_slope_3w",
+      "name": "산업용 산화황동·트러스 3칸 박공 사면",
+      "role": "gable_slope",
+      "w": 3,
+      "h": 1,
+      "file": "spi2_gable_slope_3w.png"
+    },
+    {
+      "id": "spi2_gable_front_3w",
+      "name": "강철 X브레이싱·발광 고측창 3칸 공장 박공 정면",
+      "role": "gable_front",
+      "w": 3,
+      "h": 2,
+      "file": "spi2_gable_front_3w.png"
+    },
+    {
+      "id": "spi2_wall_foundry_l",
+      "name": "그을음 가마벽돌·강철 타이플레이트 주조소 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_wall_foundry_l.png"
+    },
+    {
+      "id": "spi2_wall_foundry_mA",
+      "name": "그을음 가마벽돌·강철 타이플레이트 주조소 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_wall_foundry_mA.png"
+    },
+    {
+      "id": "spi2_wall_foundry_r",
+      "name": "그을음 가마벽돌·강철 타이플레이트 주조소 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_wall_foundry_r.png"
+    },
+    {
+      "id": "spi2_wall_dock_l",
+      "name": "리벳 철판·부두 목골석재 격납고 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_wall_dock_l.png"
+    },
+    {
+      "id": "spi2_wall_dock_mA",
+      "name": "리벳 철판·부두 목골석재 격납고 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_wall_dock_mA.png"
+    },
+    {
+      "id": "spi2_wall_dock_r",
+      "name": "리벳 철판·부두 목골석재 격납고 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_wall_dock_r.png"
+    },
+    {
+      "id": "spi2_band_girder_l",
+      "name": "리벳 강철 거더·황동 증기배관 층간 띠 (l)",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "spi2_band_girder_l.png"
+    },
+    {
+      "id": "spi2_band_girder_m",
+      "name": "리벳 강철 거더·황동 증기배관 층간 띠 (m)",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "spi2_band_girder_m.png"
+    },
+    {
+      "id": "spi2_band_girder_r",
+      "name": "리벳 강철 거더·황동 증기배관 층간 띠 (r)",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "spi2_band_girder_r.png"
+    },
+    {
+      "id": "spi2_portal_hangar_3w",
+      "name": "리벳 아치 슬라이딩 강철 격납고·화물 대문 3x2",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_portal_hangar_3w.png"
+    },
+    {
+      "id": "spi2_portal_foundry_3w",
+      "name": "주철 용광로 발광 랜턴 정문 3x2",
+      "role": "portal",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_portal_foundry_3w.png"
+    },
+    {
+      "id": "spi2_canopy_loading_4w",
+      "name": "골함석·황동 트러스 하역장 캐노피 출입구 4x3",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "spi2_canopy_loading_4w.png"
+    },
+    {
+      "id": "spi2_win_foundry_arch",
+      "name": "용광로 난색 발광 주철 격자 아치창 1x2",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_win_foundry_arch.png"
+    },
+    {
+      "id": "spi2_win_workshop_bay",
+      "name": "이중 황동 리벳 현창(포트홀) 공방 베이창 2x2",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "spi2_win_workshop_bay.png"
+    },
+    {
+      "id": "spi2_stair_dock_2w",
+      "name": "강철 발판·황동 계류주 하역장 계단 2x2",
+      "role": "terrace_stair",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "spi2_stair_dock_2w.png"
+    },
+    {
+      "id": "spi2_tower_beacon_top",
+      "name": "황동돔·프레넬 항공등대 신호탑 상부 2x3",
+      "role": "tower_top",
+      "w": 2,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "spi2_tower_beacon_top.png"
+    },
+    {
+      "id": "spi2_tower_beacon_shaft",
+      "name": "리벳 벽돌·강철 대형 증기압력계 탑신 2x2",
+      "role": "tower_shaft",
+      "w": 2,
+      "h": 2,
+      "file": "spi2_tower_beacon_shaft.png"
+    },
+    {
+      "id": "spi2_chimney_stack",
+      "name": "그을음 벽돌·철제 인장밴드 산업용 굴뚝 1x2",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_chimney_stack.png"
+    },
+    {
+      "id": "spi2_dormer_turbine",
+      "name": "동제 루프탑 증기터빈·벤트 도머 1x2",
+      "role": "dormer_34",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_dormer_turbine.png"
+    },
+    {
+      "id": "spi2_prop_boiler_pipes",
+      "name": "외벽 코일 동배관·압력계·밸브 소품 1x2",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_prop_boiler_pipes.png"
+    },
+    {
+      "id": "spi2_prop_sign_dock",
+      "name": "비행선·공창 황동 길드 걸이간판 1x1",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "file": "spi2_prop_sign_dock.png"
+    },
+    {
+      "id": "spi2_prop_crane_davit",
+      "name": "강철 석탄 호이스트·크레인 대빗 소품 1x2",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "file": "spi2_prop_crane_davit.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "sp-bgen-boiler-pumphouse",
+      "name": "증기 보일러 펌프실",
+      "topology": "canopy_annex",
+      "tier": "small",
+      "w": 5,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "증기 펌프실",
+        "en": "BOILER PUMP",
+        "ja": "蒸気ポンプ室",
+        "zh": "蒸汽泵房"
+      },
+      "tags": [
+        "steampunk",
+        "industrial",
+        "boiler",
+        "pumphouse",
+        "canopy"
+      ],
+      "description": "리벳 건메탈 배럴볼트 지붕과 동제 증기터빈 도머, 골함석 하역 캐노피 출입구와 우측 코일 동배관 응축기 별관이 결합된 2층 증기 보일러 펌프실.",
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 0,
+          "w": 4,
+          "left": "spi2_roof_iron_l",
+          "mids": [
+            "spi2_roof_iron_mA"
+          ],
+          "right": "spi2_roof_iron_r"
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "spi2_dormer_turbine",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "spi2_prop_crane_davit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "spi2_band_girder_l",
+          "mids": [
+            "spi2_band_girder_m"
+          ],
+          "right": "spi2_band_girder_m"
+        },
+        {
+          "part": "spi2_roof_iron_r",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "part": "spi2_prop_boiler_pipes",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "spi2_canopy_loading_4w",
+          "x": 0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-foundry-smithy",
+      "name": "주철 대장간·주조소",
+      "topology": "cruciform_portico",
+      "tier": "small",
+      "w": 6,
+      "h": 6,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "주철 주조소",
+        "en": "IRON FOUNDRY",
+        "ja": "鋳鉄鍛冶場",
+        "zh": "铸铁锻造所"
+      },
+      "tags": [
+        "steampunk",
+        "industrial",
+        "foundry",
+        "smithy",
+        "portico"
+      ],
+      "description": "쌍둥이 인장밴드 굴뚝과 산화황동 트러스 지붕, 그을음 가마벽돌 외벽 앞으로 강철 X브레이싱 발광 고측창 박공과 용광로 정문이 돌출된 주철 대장간·주조소.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "spi2_roof_hangar_l",
+          "mids": [
+            "spi2_roof_hangar_mA"
+          ],
+          "right": "spi2_roof_hangar_r"
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "spi2_prop_boiler_pipes",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "gable_wing",
+          "x": 1,
+          "y": 1,
+          "valley": "spi2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "spi2_gable_slope_3w",
+          "slopeRows": 0,
+          "front": "spi2_gable_front_3w"
+        },
+        {
+          "part": "spi2_portal_foundry_3w",
+          "x": 1,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-coal-depot",
+      "name": "석탄·증기 연료 창고",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 7,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "석탄 연료창",
+        "en": "COAL DEPOT",
+        "ja": "石炭燃料庫",
+        "zh": "煤炭燃料库"
+      },
+      "tags": [
+        "steampunk",
+        "industrial",
+        "coal",
+        "depot",
+        "canopy"
+      ],
+      "description": "석탄 호이스트 크레인 대빗과 골함석 하역 캐노피가 남향 돌출된 2층 연료 본관에 이중 황동 현창을 갖춘 우측 연료 이송 별관이 결합된 석탄·증기 연료 창고.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "left": "spi2_roof_hangar_l",
+          "mids": [
+            "spi2_roof_hangar_mA"
+          ],
+          "right": "spi2_roof_hangar_r"
+        },
+        {
+          "part": "spi2_dormer_turbine",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "spi2_wall_dock_l",
+          "mids": [
+            "spi2_wall_dock_mA"
+          ],
+          "right": "spi2_wall_dock_r"
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "spi2_prop_crane_davit",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "spi2_band_girder_l",
+          "mids": [
+            "spi2_band_girder_m"
+          ],
+          "right": "spi2_band_girder_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_mA"
+        },
+        {
+          "part": "spi2_roof_iron_mA",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "spi2_roof_iron_r",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "spi2_wall_dock_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "spi2_wall_dock_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "spi2_prop_sign_dock",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "spi2_canopy_loading_4w",
+          "x": 0,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-pressure-gauge-tower",
+      "name": "증기압 관측·신호탑",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 6,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "증기압 신호탑",
+        "en": "GAUGE TOWER",
+        "ja": "蒸気圧信号塔",
+        "zh": "气压信号塔"
+      },
+      "tags": [
+        "steampunk",
+        "industrial",
+        "pressure-gauge",
+        "beacon",
+        "tower"
+      ],
+      "description": "대형 황동 압력계 다이얼과 프레넬 항공 신호등 돔을 얹어 남향 전진 배치된 좌측 관측탑과 우측 배럴볼트 증기 감압실 본관이 결합된 증기압 관측·신호탑.",
+      "stamps": [
+        {
+          "part": "spi2_roof_iron_mA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "spi2_roof_iron_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "spi2_roof_iron_mA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "spi2_roof_iron_r",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "spi2_dormer_turbine",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "left": "spi2_wall_foundry_mA",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 1,
+          "y": 3,
+          "w": 5,
+          "left": "spi2_band_girder_m",
+          "mids": [
+            "spi2_band_girder_m"
+          ],
+          "right": "spi2_band_girder_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 5,
+          "left": "spi2_wall_foundry_mA",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "part": "spi2_portal_foundry_3w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "spi2_tower_beacon_top",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "spi2_tower_beacon_shaft",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "spi2_wall_dock_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "spi2_wall_dock_r",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "spi2_prop_boiler_pipes",
+          "x": 1,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-turbine-generator",
+      "name": "대형 터빈 발전소",
+      "topology": "cruciform_portico",
+      "tier": "medium",
+      "w": 7,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "터빈 발전소",
+        "en": "TURBINE HALL",
+        "ja": "蒸気発電所",
+        "zh": "涡轮发电厂"
+      },
+      "tags": [
+        "steampunk",
+        "industrial",
+        "turbine",
+        "generator",
+        "powerplant"
+      ],
+      "description": "쌍둥이 배기 굴뚝과 루프탑 동제 터빈 도머를 얹은 건메탈 배럴볼트 발전 홀 중앙으로 강철 X브레이싱 고측창 박공과 용광로 출입구가 凸자로 돌출된 대형 터빈 발전소.",
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "spi2_roof_iron_l",
+          "mids": [
+            "spi2_roof_iron_mA"
+          ],
+          "right": "spi2_roof_iron_r"
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "spi2_wall_dock_l",
+          "mids": [
+            "spi2_wall_dock_mA"
+          ],
+          "right": "spi2_wall_dock_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "spi2_band_girder_l",
+          "mids": [
+            "spi2_band_girder_m"
+          ],
+          "right": "spi2_band_girder_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "spi2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "spi2_gable_slope_3w",
+          "slopeRows": 1,
+          "front": "spi2_gable_front_3w"
+        },
+        {
+          "part": "spi2_portal_foundry_3w",
+          "x": 2,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-airship-berth-office",
+      "name": "비행선 계류 관제소",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비행선 관제소",
+        "en": "AIRSHIP DOCK",
+        "ja": "飛行船管制所",
+        "zh": "飞艇系留署"
+      },
+      "tags": [
+        "steampunk",
+        "airship",
+        "dock",
+        "control-tower",
+        "berth"
+      ],
+      "description": "좌측 전진 배치된 3층 프레넬 항공등대·압력계 관제탑과 우측 산화황동 트러스 지붕 계류 터미널, 골함석 캐노피 출입구와 강철 하역 계단이 어우러진 비행선 계류 관제소.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 7,
+          "left": "spi2_roof_hangar_l",
+          "mids": [
+            "spi2_roof_hangar_mA"
+          ],
+          "right": "spi2_roof_hangar_r"
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "spi2_dormer_turbine",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "spi2_wall_dock_mA",
+          "mids": [
+            "spi2_wall_dock_mA"
+          ],
+          "right": "spi2_wall_dock_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 1,
+          "y": 3,
+          "w": 7,
+          "left": "spi2_band_girder_m",
+          "mids": [
+            "spi2_band_girder_m"
+          ],
+          "right": "spi2_band_girder_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 7,
+          "left": "spi2_wall_dock_mA",
+          "mids": [
+            "spi2_wall_dock_mA"
+          ],
+          "right": "spi2_wall_dock_r"
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "spi2_canopy_loading_4w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "spi2_stair_dock_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "spi2_tower_beacon_top",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "spi2_tower_beacon_shaft",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "spi2_wall_foundry_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "spi2_wall_foundry_r",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "spi2_prop_boiler_pipes",
+          "x": 1,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-zeppelin-hangar",
+      "name": "비행선 정비 격납고",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 8,
+      "h": 8,
+      "door": {
+        "dx": 4,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비행선 격납고",
+        "en": "AIRSHIP HANGAR",
+        "ja": "飛行船格納庫",
+        "zh": "飞艇整备机库"
+      },
+      "tags": [
+        "steampunk",
+        "airship",
+        "zeppelin",
+        "hangar",
+        "industrial"
+      ],
+      "description": "좌측 보조 엔진 정비 슬라이딩 베이와 우측 황동 현창 공방, 중앙으로 남향 돌출된 강철 트러스 고측창 박공 및 대형 아치형 슬라이딩 격납고 대문을 갖춘 비행선 정비 격납고.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "spi2_roof_hangar_l",
+          "mids": [
+            "spi2_roof_hangar_mA"
+          ],
+          "right": "spi2_roof_hangar_r"
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "spi2_dormer_turbine",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "spi2_wall_dock_l",
+          "mids": [
+            "spi2_wall_dock_mA"
+          ],
+          "right": "spi2_wall_dock_r"
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "spi2_win_foundry_arch",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "spi2_prop_boiler_pipes",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "spi2_prop_crane_davit",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "spi2_band_girder_l",
+          "mids": [
+            "spi2_band_girder_m"
+          ],
+          "right": "spi2_band_girder_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "part": "spi2_portal_hangar_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 3,
+          "y": 1,
+          "valley": "spi2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "spi2_gable_slope_3w",
+          "slopeRows": 2,
+          "front": "spi2_gable_front_3w"
+        },
+        {
+          "part": "spi2_portal_hangar_3w",
+          "x": 3,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-guild-rail-foundry",
+      "name": "철도·기관차 조립 공창",
+      "topology": "courtyard_u",
+      "tier": "medium",
+      "w": 8,
+      "h": 8,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "기관차 공창",
+        "en": "RAIL FOUNDRY",
+        "ja": "機関車工廠",
+        "zh": "机车装配工场"
+      },
+      "passableCells": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "tags": [
+        "steampunk",
+        "industrial",
+        "railway",
+        "locomotive",
+        "foundry"
+      ],
+      "description": "건메탈 배럴볼트 북측 본관과 좌측 기관차 출고 게이트 날개·우측 크레인 보일러 공방 날개가 골함석 캐노피 및 하역 계단 중정을 ㄷ자로 감싸는 철도·기관차 조립 공창.",
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "spi2_roof_iron_l",
+          "mids": [
+            "spi2_roof_iron_mA"
+          ],
+          "right": "spi2_roof_iron_r"
+        },
+        {
+          "part": "spi2_dormer_turbine",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "spi2_dormer_turbine",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "spi2_band_girder_l",
+          "mids": [
+            "spi2_band_girder_m"
+          ],
+          "right": "spi2_band_girder_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "spi2_wall_foundry_l",
+          "mids": [
+            "spi2_wall_foundry_mA"
+          ],
+          "right": "spi2_wall_foundry_r"
+        },
+        {
+          "part": "spi2_canopy_loading_4w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "spi2_stair_dock_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "spi2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "spi2_gable_slope_3w",
+          "slopeRows": 2,
+          "front": "spi2_gable_front_3w"
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "spi2_portal_hangar_3w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 1,
+          "valley": "spi2_gable_valley_3w",
+          "valleyH": 1,
+          "slope": "spi2_gable_slope_3w",
+          "slopeRows": 2,
+          "front": "spi2_gable_front_3w"
+        },
+        {
+          "part": "spi2_chimney_stack",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 3,
+          "left": "spi2_wall_dock_l",
+          "mids": [
+            "spi2_wall_dock_mA"
+          ],
+          "right": "spi2_wall_dock_r"
+        },
+        {
+          "part": "spi2_win_workshop_bay",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "spi2_prop_sign_dock",
+          "x": 7,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

@@ -69,6 +69,31 @@ export function blueprintRng(seed: number): () => number {
 const pickInt = (rng: () => number, lo: number, hi: number): number => lo + Math.floor(rng() * (hi - lo + 1));
 const pickOf = <T>(rng: () => number, xs: readonly T[]): T => xs[Math.floor(rng() * xs.length)]!;
 
+/**
+ * 한 건물의 외벽 창문 풍경을 요청 뉘앙스·날씨·씨앗에 맞춰 하나로 통일해 고른다(Law 3: 시간대 일관성 + 창밖 풍경 다양화).
+ * spec.objects 에 존재하는 ID 만 후보로 삼아 구형/타 칩셋에서도 안전하게 폴백한다.
+ */
+export function pickModernWindow(
+  spec: HandInteriorSpec,
+  rng: () => number,
+  nuance: SpaceNuance,
+  fallback: "mci-window-blind" | "mci-window-curtain" | "mci-window-city" = "mci-window-blind",
+): string {
+  const has = (id: string) => Boolean(spec.objects[id]);
+  const pickAvail = (ids: readonly string[]): string => {
+    const avail = ids.filter(has);
+    return avail.length ? pickOf(rng, avail) : fallback;
+  };
+  if (nuance.wants.has("rain") && has("mci-window-rain-night")) return "mci-window-rain-night";
+  if (nuance.wants.has("snow") && has("mci-window-snow-night")) return "mci-window-snow-night";
+  if (nuance.wants.has("sunset") && has("mci-window-sunset")) return "mci-window-sunset";
+  if (nuance.wants.has("blossom") && has("mci-window-sakura")) return "mci-window-sakura";
+  if (nuance.wants.has("park") && has("mci-window-day-park")) return "mci-window-day-park";
+  if (nuance.mood === "dark") return pickAvail(["mci-window-rain-night", "mci-window-city", "mci-window-snow-night"]);
+  if (nuance.mood === "warm") return pickAvail(["mci-window-sunset", "mci-window-sakura", "mci-window-curtain"]);
+  return pickAvail(["mci-window-day-park", "mci-window-sunset", "mci-window-sakura", fallback]);
+}
+
 interface FloorRect { readonly x0: number; readonly y0: number; readonly x1: number; readonly y1: number; readonly faceY: number }
 interface Item {
   readonly kind: "object" | "table" | "line" | "goods";
@@ -108,6 +133,15 @@ export class InteriorSketch {
     for (const o of this.composed.openings) {
       if (o.kind === "h") for (let y = o.y - 2; y <= o.y + 3; y++) this.keepCell(o.x, y);
       else for (let x = o.x - 2; x <= o.x + 2; x++) this.keepCell(x, o.y);
+    }
+    // 문 조각(2칸 유리문·나무문 등)이 차지하는 벽면 칸을 flushFace 로 잠가 창문·액자 걸이가 문틀과 겹치지 않게 한다.
+    for (const door of this.composed.doors) {
+      const def = spec.objects[door.id];
+      if (!def) continue;
+      for (const [dx, dy] of def.cells) {
+        const cx = door.x + dx, cy = door.y + dy;
+        if (cx >= 0 && cy >= 0 && cx < this.W && cy < this.H) this.flushFace.add(cy * this.W + cx);
+      }
     }
     const ex = this.composed.exit;
     for (let x = ex.x; x < ex.x + ex.width; x++) for (let y = ex.y - 2; y <= ex.y; y++) this.keepCell(x, y);
@@ -266,8 +300,43 @@ export class InteriorSketch {
       if (g < gaps) { this.items = without; gaps = g; }
     }
     const surfaces = new Set<number>();
-    for (const it of this.items) for (const i of it.surface) surfaces.add(i);
-    this.items = this.items.filter((it) => it.kind !== "goods" || surfaces.has(it.goods!.y * this.W + it.goods!.x));
+    const liftedSurface = new Map<number, number>();
+    const nonFlatCount = new Map<number, number>();
+    const bump = (cx: number, cy: number) => {
+      if (cx < 0 || cy < 0 || cx >= this.W || cy >= this.H) return;
+      const idx = cy * this.W + cx;
+      nonFlatCount.set(idx, (nonFlatCount.get(idx) ?? 0) + 1);
+    };
+    for (const it of this.items) {
+      for (const i of it.surface) surfaces.add(i);
+      if (it.kind === "table" && it.table) {
+        for (let j = 0; j < it.table.h; j++) for (let i = 0; i < it.table.w; i++) bump(it.table.x + i, it.table.y + j);
+      } else if (it.kind === "object" && it.object) {
+        const d = this.spec.objects[it.object.id];
+        if (d && d.kind !== "flat" && d.kind !== "hang") {
+          const seen = new Set<number>();
+          for (const [dx, dy] of d.cells) {
+            const cx = it.object.x + dx, cy = it.object.y + dy;
+            const k = cy * this.W + cx;
+            if (!seen.has(k)) { seen.add(k); bump(cx, cy); }
+          }
+          if (d.surface && (d.up ?? 0) > 0 && d.h === 1) {
+            for (let dx = 0; dx < d.w; dx++) {
+              const baseIdx = it.object.y * this.W + (it.object.x + dx);
+              const upIdx = (it.object.y - 1) * this.W + (it.object.x + dx);
+              if (it.object.y > 0) liftedSurface.set(baseIdx, upIdx);
+            }
+          }
+        }
+      }
+    }
+    this.items = this.items.filter((it) => {
+      if (it.kind !== "goods") return true;
+      const idx = it.goods!.y * this.W + it.goods!.x;
+      const targetIdx = liftedSurface.get(idx) ?? idx;
+      // builder.ts 는 한 칸에 비-flat 조각이 2개 이상 겹치면 4층(L4)이 이미 차서 탁상 물건이 goods-no-layer 오류를 낸다.
+      return surfaces.has(idx) && (nonFlatCount.get(idx) ?? 0) < 2 && (nonFlatCount.get(targetIdx) ?? 0) < 2;
+    });
     return gaps;
   }
 
@@ -397,8 +466,8 @@ export function composeOfficeLobby(spec: HandInteriorSpec, nuance: SpaceNuance, 
   s.put("mci-plant-tall", cx + 2, last);
   s.put("dept-directory-kiosk", cx + 4, last - 1);
   // 북쪽 벽 리듬: 창·액자·게시판, 벽 가구(우편함·자판기·잡지대).
-  // 창밖은 낮 하늘(블라인드)이 기본, 밤·야경을 요청했을 때만 불 켜진 빌딩 야경 창(2026-10-18 사용자 반려 「창문 밖은 항상 어둡기만 한거냐」).
-  const cityWindow = nuance.mood === "dark" ? "mci-window-city" : "mci-window-blind";
+  // 한 건물 안에서는 같은 시간대·날씨 창밖 풍경으로 통일하되, 씨앗·뉘앙스별로 낮 공원·노을·벚꽃·비/눈 밤을 다양하게 고른다(Law 3).
+  const cityWindow = pickModernWindow(spec, rng, nuance, "mci-window-blind");
   hangRhythm(s, h, [cityWindow, "mci-art-frame", cityWindow, "mci-notice-board"], 1, 4);
   const westWall = [h.x0 + 1, h.x0 + 4], eastWall = [h.x1 - 2, h.x1 - 5];
   s.put(mirror ? "subway-vending-machine" : "mci-mailboxes", westWall[0]!, r(0));
@@ -454,7 +523,7 @@ export function composeOfficeLobby(spec: HandInteriorSpec, nuance: SpaceNuance, 
   // ── 업무 윙: 마주 보는 책상 섬(북쪽 의자 + 북향 화면 / 남향 화면), 섬 끝 긴 화분 칸막이.
   const o = s.floorOf("office");
   s.keepRect(o.x0, o.y0 + 1, o.x1, o.y0 + 1);
-  hangRhythm(s, o, ["mci-window-blind", "mci-whiteboard", "mci-window-blind", "mci-wall-clock"], 1, 4);
+  hangRhythm(s, o, [cityWindow, "mci-whiteboard", cityWindow, "mci-wall-clock"], 1, 4);
   for (let wx = o.x0; wx + 1 <= o.x1; wx += 4) s.put(pickOf(rng, ["mci-shelf-office", "mci-filing", "mci-shelf-office"]), wx, o.y0);
   const islandRows = [o.y0 + 2];
   if (o.y0 + 6 + 2 <= o.y1) islandRows.push(o.y0 + 6);
@@ -480,7 +549,7 @@ export function composeOfficeLobby(spec: HandInteriorSpec, nuance: SpaceNuance, 
   const mcx = Math.floor((m.x0 + m.x1) / 2);
   s.put("mci-tv-wall", mcx - 1, m.faceY, true);
   s.put("mci-whiteboard", mcx - 4, m.faceY);
-  s.put("mci-window-blind", mcx + 2, m.faceY);
+  s.put(cityWindow, mcx + 2, m.faceY);
   s.put("mci-plant-tall", m.x0, m.y0);
   s.put("mci-plant-tall", m.x1, m.y0);
   s.put("mci-filing", m.x1 - 2, m.y0);
@@ -492,7 +561,8 @@ export function composeOfficeLobby(spec: HandInteriorSpec, nuance: SpaceNuance, 
     s.put("mci-cafe-chair-e", tx - 1, ty); s.put("mci-cafe-chair-e", tx - 1, ty + 1);
     s.put("mci-cafe-chair-w", tx + tw, ty); s.put("mci-cafe-chair-w", tx + tw, ty + 1);
     const g = ["mci-g-laptop", "mci-g-papers", "mci-g-coffee", "mci-g-laptop", "mci-g-papers", "mci-g-coffee", "mci-g-phone"];
-    for (let k = 0; k < tw; k++) s.goods(g[(k + seed) % g.length]!, tx + k, ty + (k % 2));
+    // 남쪽 의자(mci-chair-office-n, ty+2)가 위로 솟아 ty+1 의 4층을 차지하므로 탁상 물건은 북쪽 줄(ty)에 둔다.
+    for (let k = 0; k < tw; k++) s.goods(g[(k + seed) % g.length]!, tx + k, ty);
   }
   if (ty + 4 <= m.y1) {
     s.put("lounge-sofa-cream", m.x0 + 1, m.y1);
@@ -1039,8 +1109,9 @@ export function composeDepartmentStore(spec: HandInteriorSpec, nuance: SpaceNuan
   //    양옆에 카펫 부티크 알코브를 5줄 간격으로 세운다 - 바깥벽 쪽 색상별 원형 행거 둘, 통로 쪽 마네킹 한 쌍(같은 브랜드 두 착장),
   //    그 아래 니트 평대·넥타이 쇼케이스·모자 진열대. 행거·마네킹을 3칸 격자로 흩어 놓던 배치는 바둑판으로 읽혀 폐기했다.
   //    정문 쪽 문 줄은 가로 통로로 비워 아트리움 → 패션관 → 가운데 통로가 바로 이어진다.
+  const deptWindow = pickModernWindow(spec, rng, nuance, "mci-window-curtain");
   const f = s.floorOf("fashion");
-  hangRhythm(s, f, ["mci-window-curtain", "mci-art-frame"], 1, 3);
+  hangRhythm(s, f, [deptWindow, "mci-art-frame"], 1, 3);
   const FASHION_WALL = ["dept-fitting-booth", "dept-fitting-booth", "dept-fitting-curtain", "dept-shoe-wall", "dept-sneaker-wall", "dept-accessory-wall"] as const;
   for (let x = f.x0, n = 0; x + 1 <= f.x1 - 1 && n < FASHION_WALL.length; x += 3) if (s.put(FASHION_WALL[n]!, x, f.y0)) n++;
   s.put("mci-plant-tall", f.x1, f.y0);
@@ -1107,7 +1178,7 @@ export function composeDepartmentStore(spec: HandInteriorSpec, nuance: SpaceNuan
 
   // ── 화장품관: 북벽 유리 쇼케이스·향수 월·네일 바·핸드백 진열장, 화장품 테스트 섬·스킨케어 카운터·보석 섬 격자, 계산대.
   const b = s.floorOf("beauty");
-  hangRhythm(s, b, ["mci-art-frame", nuance.mood === "dark" ? "mci-window-city" : "mci-window-curtain"], 1, 3);
+  hangRhythm(s, b, ["mci-art-frame", deptWindow], 1, 3);
   const BEAUTY_WALL = ["dept-glass-showcase", "dept-perfume-wall", "dept-handbag-vitrine", "dept-nail-bar", "dept-glass-showcase", "dept-perfume-wall"] as const;
   for (let x = b.x0, n = 0; x + 1 <= b.x1 && n < BEAUTY_WALL.length; n++) x += s.put(BEAUTY_WALL[n]!, x, b.y0) ? (BEAUTY_WALL[n] === "dept-glass-showcase" ? 4 : 3) : 1;
   s.keepRect(b.x0, b.y0 + 1, b.x1, b.y0 + 1);
@@ -1123,7 +1194,7 @@ export function composeDepartmentStore(spec: HandInteriorSpec, nuance: SpaceNuan
 
   // ── 카페: 북벽 커피 스테이션·진열대·메뉴판, 카페 탁자 격자, 구석 화분.
   const k = s.floorOf("cafe");
-  hangRhythm(s, k, ["mci-menu-board", nuance.mood === "dark" ? "mci-window-city" : "mci-window-blind"], 1, 3);
+  hangRhythm(s, k, ["mci-menu-board", deptWindow], 1, 3);
   s.put("mci-coffee-station", k.x0, k.y0);
   s.put("mci-pastry-case", k.x0 + 2, k.y0);
   s.put("mart-bakery-counter", k.x0 + 4, k.y0);
@@ -1154,7 +1225,11 @@ const WANT_WORDS: readonly (readonly [string, RegExp])[] = [
   ["armory", /무기고|병기|무구|armou?ry/iu],
   ["bridge", /다리|교량|bridge/iu],
   ["terrace", /테라스|노천|terrace/iu],
-  ["blossom", /벚꽃|꽃길|blossom/iu],
+  ["blossom", /벚꽃|꽃길|(?:^|[\s,(])봄(?:\s|날|바람|꽃|$)|\bblossom\b|\bsakura\b|\bspring\b/iu],
+  ["rain", /(?:^|[\s,(])비(?:\s|가|를|와|오는|내리|$)|빗물|빗소리|장마|우천|폭우|소나기|\brain(?:y|ing)?\b/iu],
+  ["snow", /(?:^|[\s,(])눈(?:\s|이|을|과|오는|내리|$)|눈보라|함박눈|설경|겨울|\bsnow(?:y|ing)?\b|\bwinter\b/iu],
+  ["sunset", /노을|석양|황혼|저녁|\bsunset\b|\bdusk\b|\bevening\b/iu],
+  ["park", /공원|가로수|(?:^|[\s,(])낮(?:\s|에|시간|$)|한낮|햇살|맑은|\bpark\b|\bdaylight\b|\bsunny\b/iu],
 ];
 
 /** 요청 문장(맵 이름·지시)에서 규모·분위기·선택 구역 낱말을 읽는다. */

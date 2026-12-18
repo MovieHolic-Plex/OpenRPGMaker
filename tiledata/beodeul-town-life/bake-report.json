@@ -1,0 +1,26 @@
+{
+  "world": "beodeul_city",
+  "dry": false,
+  "gate": {
+    "bundle_open": 210,
+    "owner_waiver": {
+      "batch": "owner-beodeul-town-life-60-anim-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제 (owner-beodeul-town-life-60-anim-2026-12-14)"
+    }
+  },
+  "kits_added": 60,
+  "variants_added": 24,
+  "animation_strips_added": 158,
+  "tiles_before": 93315,
+  "tiles_after": 94043,
+  "cells_baked": 728,
+  "sheet_size_before": [
+    2048,
+    11680
+  ],
+  "sheet_size_after": [
+    2048,
+    11760
+  ],
+  "prior_tiles_changed": 0
+}

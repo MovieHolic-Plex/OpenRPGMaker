@@ -1,10 +1,10 @@
 {
   "packId": "gothic-manor-ogv2-w12",
   "title": "고딕 저택·추리 Wave12 리마스터 스토어 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 gothic-manor Wave 1+2 expansion (36 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 gothic-manor Wave 1+2 pack (36 sprites, gothic-manor.json)",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
-  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "palette": "../../../harness/object-gen-v2/palettes/gothic-manor.json",
   "piecesDir": "pieces",
   "items": [
     {
@@ -1282,14 +1282,6 @@
           1
         ],
         [
-          2,
-          1
-        ],
-        [
-          3,
-          1
-        ],
-        [
           4,
           1
         ],
@@ -1306,14 +1298,6 @@
           2
         ],
         [
-          2,
-          2
-        ],
-        [
-          3,
-          2
-        ],
-        [
           4,
           2
         ],
@@ -1327,14 +1311,6 @@
         ],
         [
           1,
-          3
-        ],
-        [
-          2,
-          3
-        ],
-        [
-          3,
           3
         ],
         [

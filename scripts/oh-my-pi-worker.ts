@@ -6,6 +6,7 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { requestPiRender, requestPiOpeningGeneration, resolvePiRender } from "./lib/piRenderBroker.ts";
 import { requestPiCheckpoint, resolvePiCheckpoint } from "./lib/piCheckpointBroker.ts";
 import { completeProvider } from "./lib/ohMyPiPiAiRuntime.ts";
+import { noteCodexClientVersion } from "./lib/codexClientVersion.ts";
 import { fetchProviderUsage } from "./lib/providerUsageRuntime.ts";
 import { generateProviderImage } from "./lib/ohMyPiImageRuntime.ts";
 import { generateCodexImage } from "./lib/codexImageRuntime.ts";
@@ -21,6 +22,9 @@ import { preparePiWorkerSharedContent } from "./lib/piWorkerSharedContent.ts";
 import { preparePiWorkerAudio } from "./lib/piWorkerAudio.ts";
 import { holdWorkerKeys, refreshWorkerKeys } from "./lib/piWorkerKeys.ts";
 import type { PiAgentRequest } from "../src/ai/piAgent/protocol.ts";
+import { BUNDLED_TILESET_DIFF, restoreBundledTilesetDiffs, withLazyBundledTilesets } from "../src/project/bundledTilesetDiff.ts";
+import { isPendingLazyTileset } from "../src/project/bundledTilesetLazy.ts";
+import { BUNDLED_TILESET_REF } from "../src/project/bundledTilesetRefs.ts";
 import { applyLegacyEnvAliases } from "./lib/oprnEnv.mjs";
 import { piTimer } from "./lib/piRunTiming.mjs";
 import { registerOpenAiCompatEndpoints } from "./lib/openAiCompatModel.ts";
@@ -29,7 +33,7 @@ import { configureWorkerStore } from "./lib/workerStore.ts";
 applyLegacyEnvAliases();
 
 const port = Number(process.env.OPRN_OH_MY_PI_WORKER_PORT || 0);
-const MAX_BODY_BYTES = 256 * 1024 * 1024;
+const MAX_BODY_BYTES = 500 * 1024 * 1024;
 
 function sendJson(res: ServerResponse, data: unknown, status = 200): void {
   if (res.headersSent) {
@@ -47,7 +51,7 @@ function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
   const declared = Number(req.headers["content-length"]);
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) {
     req.pause();
-    return Promise.reject(Object.assign(new Error("요청 본문이 최대 크기(256MiB)를 넘었습니다."), { status: 413 }));
+    return Promise.reject(Object.assign(new Error("요청 본문이 최대 크기(500MiB)를 넘었습니다."), { status: 413 }));
   }
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -68,7 +72,7 @@ function readJsonBody(req: IncomingMessage): Promise<Record<string, unknown>> {
         cleanup();
         // 소켓을 즉시 파괴하지 않고 읽기만 멈춰 413 JSON 응답이 클라이언트에 정상 전달되도록 한다.
         req.pause();
-        reject(Object.assign(new Error("요청 본문이 최대 크기(256MiB)를 넘었습니다."), { status: 413 }));
+        reject(Object.assign(new Error("요청 본문이 최대 크기(500MiB)를 넘었습니다."), { status: 413 }));
         return;
       }
       chunks.push(buf);
@@ -127,6 +131,49 @@ const HEAVY_KEYS = ["tilesets", "database", "assets"] as const;
 const HEAVY_CACHE_MAX = 18;
 const heavyCache = new Map<string, unknown>();
 
+const MAX_DIFF_ARRAY_LEN = 1_000_000;
+
+function validateWorkerTilesetDiffs(tilesets: Record<string, unknown>): void {
+  for (const [id, entry] of Object.entries(tilesets)) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry) || isPendingLazyTileset(entry)) continue;
+    if (!Object.prototype.hasOwnProperty.call(entry, BUNDLED_TILESET_DIFF)) continue;
+    const diff = (entry as Record<string, unknown>)[BUNDLED_TILESET_DIFF];
+    if (!diff || typeof diff !== "object" || Array.isArray(diff)) {
+      throw Object.assign(new Error(`타일셋 ${id} 의 차이 형식이 올바르지 않습니다.`), { status: 400 });
+    }
+    const record = diff as Record<string, unknown>;
+    if (Array.isArray(record.keys)) {
+      for (const key of record.keys) {
+        if (key === BUNDLED_TILESET_DIFF || key === BUNDLED_TILESET_REF) {
+          throw Object.assign(new Error(`타일셋 ${id} 의 차이 키 목록에 예약 키(${String(key)})가 들어 있습니다.`), { status: 400 });
+        }
+      }
+    }
+    if (record.arrays && typeof record.arrays === "object" && !Array.isArray(record.arrays)) {
+      for (const [field, patch] of Object.entries(record.arrays as Record<string, unknown>)) {
+        if (!patch || typeof patch !== "object" || Array.isArray(patch)) continue;
+        const p = patch as Record<string, unknown>;
+        const b = p.b;
+        const n = p.n;
+        const tailLen = Array.isArray(p.tail) ? p.tail.length : 0;
+        if (
+          typeof b !== "number" || !Number.isInteger(b) || b < 0 || b > MAX_DIFF_ARRAY_LEN
+          || typeof n !== "number" || !Number.isInteger(n) || n < 0 || n > MAX_DIFF_ARRAY_LEN
+          || n > b + tailLen
+        ) {
+          throw Object.assign(new Error(`타일셋 ${id}.${field} 의 배열 차이 크기가 허용 범위를 넘었습니다.`), { status: 400 });
+        }
+      }
+    }
+  }
+}
+
+function restoreWorkerTilesetDiffs(tilesets: unknown): void {
+  if (!tilesets || typeof tilesets !== "object" || Array.isArray(tilesets)) return;
+  validateWorkerTilesetDiffs(tilesets as Record<string, unknown>);
+  withLazyBundledTilesets(new Set(), () => restoreBundledTilesetDiffs({ tilesets }));
+}
+
 function resolveWorkerHeavy(
   project: PiAgentRequest["project"],
   refs: Record<string, string>,
@@ -148,6 +195,7 @@ function resolveWorkerHeavy(
       missing.push(hash);
       continue;
     }
+    if (key === "tilesets") restoreWorkerTilesetDiffs(value);
     heavyCache.delete(hash);
     heavyCache.set(hash, value);
     next[key] = value;
@@ -170,6 +218,7 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? "/", "http://127.0.0.1");
     if (req.method === "POST" && url.pathname === "/complete") {
       const body = await readJsonBody(req);
+      if (typeof body.codexClientVersion === "string") noteCodexClientVersion(body.codexClientVersion);
       const provider = typeof body.provider === "string" ? body.provider : "openai-codex";
       const payload = body.body && typeof body.body === "object" ? body.body as Record<string, unknown> : body;
       const apiKey = typeof body.apiKey === "string" ? body.apiKey : undefined;
@@ -212,6 +261,7 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "POST" && url.pathname === "/agent/checkpoint") {
       const body = await readJsonBody(req) as { checkpointId?: string; ok?: boolean; issue?: string; project?: PiAgentRequest["project"] };
+      restoreWorkerTilesetDiffs(body.project?.tilesets);
       const found = typeof body.checkpointId === "string" && resolvePiCheckpoint(body.checkpointId, { ok: body.ok === true, issue: body.issue, project: body.project });
       sendJson(res, { ok: found }, found ? 200 : 409);
       return;
@@ -227,11 +277,13 @@ const server = createServer(async (req, res) => {
         apiKey?: string;
         providerApiKeys?: Record<string, string | undefined>;
         codexApiKey?: string;
+        codexClientVersion?: string;
         compatEndpoints?: Record<string, never>;
         request?: PiAgentRequest;
         heavy?: Record<string, string>;
         heavyRaw?: Record<string, unknown>;
       };
+      if (typeof body.codexClientVersion === "string") noteCodexClientVersion(body.codexClientVersion);
       timer.mark("json");
       registerOpenAiCompatEndpoints(body.compatEndpoints);
       const sentRequest = body.request;
@@ -247,6 +299,7 @@ const server = createServer(async (req, res) => {
         return;
       }
       const resolvedRequest: PiAgentRequest = resolved ? { ...sentRequest, project: resolved.project } : sentRequest;
+      restoreWorkerTilesetDiffs(resolvedRequest.project.tilesets);
       const agentRequest: PiAgentRequest = resolvedRequest.monsterTurn === undefined
         ? { ...resolvedRequest, monsterTurn: isMonsterRequestTurn(resolvedRequest.task) }
         : resolvedRequest;
@@ -282,6 +335,7 @@ const server = createServer(async (req, res) => {
         "Content-Type": "application/x-ndjson; charset=utf-8",
         "Cache-Control": "no-cache",
         "X-Oprn-Heavy-Refs": "1",
+        "X-Oprn-Tileset-Diffs": "1",
       });
       const reader = stream.getReader();
       let finished = false;

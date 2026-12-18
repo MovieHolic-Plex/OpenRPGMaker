@@ -1,0 +1,699 @@
+{
+  "code": "MC03",
+  "slug": "mc03_quad_plaza_transit_fest",
+  "nameKo": "현대 캠퍼스 중앙광장·수목·정문·셔틀버스·운동장·축제 부스",
+  "count": 80,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "mc03_b01": {
+      "title": "캠퍼스 중앙광장 시계탑 기단·분수대·동상·안내도 (10)",
+      "items": [
+        {
+          "id": "mc-w03-plz-fnt",
+          "nameKo": "청동 2단 원형 캠퍼스 중앙 분수대",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Grand carved limestone circular campus plaza fountain with two tiers and sparkling cyan water arcs."
+        },
+        {
+          "id": "mc-w03-plz-st",
+          "nameKo": "화강암 좌대 위 학교 설립자 청동 동상",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Patina-bronze statue of a robed scholar holding a book atop a stepped granite pedestal."
+        },
+        {
+          "id": "mc-w03-plz-map",
+          "nameKo": "지붕 달린 대형 캠퍼스 안내 지도 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Covered dark-steel campus directory kiosk displaying a color-coded building map and legend."
+        },
+        {
+          "id": "mc-w03-plz-bnc",
+          "nameKo": "곡선 목재 슬랫 광장 쉼터 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Architectural curved warm-wood and dark-iron campus plaza seating bench."
+        },
+        {
+          "id": "mc-w03-plz-lmp",
+          "nameKo": "쌍등 클래식 주철 캠퍼스 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall dark-iron campus lamppost branching into twin glowing warm-glass globe lanterns."
+        },
+        {
+          "id": "mc-w03-plz-sun",
+          "nameKo": "석재 받침 위 청동 천구 해시계 조형물",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Decorative bronze armillary sphere sundial monument set on a carved stone plinth."
+        },
+        {
+          "id": "mc-w03-plz-flg",
+          "nameKo": "교기 휘날리는 대형 캠퍼스 광장 국기게양대",
+          "w": 2,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall white tapered outdoor flagpole with fluttering navy university crest banner on stone base."
+        },
+        {
+          "id": "mc-w03-plz-pgl",
+          "nameKo": "등나무 덩굴 감긴 캠퍼스 목재 퍼걸러",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Timber campus courtyard pergola trellis draped with cascading lavender wisteria blossoms."
+        },
+        {
+          "id": "mc-w03-plz-bin",
+          "nameKo": "목재 루버 외장 야외 광장 분리수거함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Outdoor campus waste and recycling station clad in vertical cedar wood slats."
+        },
+        {
+          "id": "mc-w03-plz-med",
+          "nameKo": "화강암 바닥 상감 대형 학교 문장 엠블럼",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat circular granite plaza inlay medallion featuring an engraved gold-and-navy campus seal.",
+          "decal": true
+        }
+      ]
+    },
+    "mc03_b02": {
+      "title": "캠퍼스 사계절 수목·벚나무·은행나무·화단·잔디 (10)",
+      "items": [
+        {
+          "id": "mc-w03-flr-skr",
+          "nameKo": "만개한 분홍 벚꽃 캠퍼스 대형 벚나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Lush blooming cherry blossom tree with irregular multi-lobed pink petal clusters and gnarled bark trunk."
+        },
+        {
+          "id": "mc-w03-flr-gnk",
+          "nameKo": "황금빛 단풍 물든 캠퍼스 대형 은행나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall golden-yellow autumn ginkgo tree with layered scalloped foliage clusters and sturdy ridged trunk."
+        },
+        {
+          "id": "mc-w03-flr-zel",
+          "nameKo": "풍성한 녹음 캠퍼스 중앙 느티나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Broad green summer zelkova shade tree with rich multi-tiered irregular leafy canopy and flared roots."
+        },
+        {
+          "id": "mc-w03-flr-pin",
+          "nameKo": "정원 전지된 캠퍼스 소나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Sculpted campus pine tree with organic tiered dark-needle cloud pads and reddish-brown bark."
+        },
+        {
+          "id": "mc-w03-flr-hdg",
+          "nameKo": "붉은 벽돌 화단 위 정갈한 회양목 생울타리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Trimmed irregular leafy boxwood hedge growing inside a low red-brick campus planter bed."
+        },
+        {
+          "id": "mc-w03-flr-flw",
+          "nameKo": "튤립·수국 만발한 원형 캠퍼스 꽃화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Circular stone-curbed campus flowerbed bursting with clustered red tulips, yellow marigolds, and hydrangeas."
+        },
+        {
+          "id": "mc-w03-flr-shb",
+          "nameKo": "진달래 꽃 핀 캠퍼스 관목 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Organic multi-lobed flowering azalea shrub bush dotted with bright magenta blossoms."
+        },
+        {
+          "id": "mc-w03-flr-pot",
+          "nameKo": "테라코타 대형 화분 입구 관상용 올리브나무",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Potted ornamental campus doorway tree with jagged leafy crown in a ribbed terracotta urn."
+        },
+        {
+          "id": "mc-w03-flr-ptl",
+          "nameKo": "바람에 흩날린 분홍 벚꽃잎 바닥 산포",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scattered drifts of delicate pink cherry blossom petals fallen on campus pavement.",
+          "decal": true
+        },
+        {
+          "id": "mc-w03-flr-lvf",
+          "nameKo": "가을 은행잎 수북이 쌓인 보도블록 낙엽",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat irregular scatter of golden-yellow fallen ginkgo leaves carpeting the ground.",
+          "decal": true
+        }
+      ]
+    },
+    "mc03_b03": {
+      "title": "캠퍼스 정문·경비초소·차단기·교명석 (10)",
+      "items": [
+        {
+          "id": "mc-w03-gat-pil",
+          "nameKo": "화강암·적벽돌 캠퍼스 정문 웅장한 문주",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Monumental red-brick and granite university main gate pillar topped with a bronze lantern cap."
+        },
+        {
+          "id": "mc-w03-gat-bth",
+          "nameKo": "유리창·지붕 갖춘 정문 캠퍼스 경비초소",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Compact campus security guardhouse booth with sliding glass window, desk monitor, and overhanging roof."
+        },
+        {
+          "id": "mc-w03-gat-bar",
+          "nameKo": "황흑 줄무늬 자동 차량 차단기 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Automated campus parking entry gate motor box with yellow-and-black striped barrier arm."
+        },
+        {
+          "id": "mc-w03-gat-stn",
+          "nameKo": "교명 새겨진 대형 화강암 기념 교명석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rough-hewn monumental granite campus entrance boulder inlaid with a gold-lettered name plaque."
+        },
+        {
+          "id": "mc-w03-gat-blrd",
+          "nameKo": "야간 점등 스테인리스 보행자 안전 볼라드 3열",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Row of three brushed stainless steel pedestrian safety bollards with warm top LED rings."
+        },
+        {
+          "id": "mc-w03-gat-sgn",
+          "nameKo": "주차·건물 방향 표시 다단 캠퍼스 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern dark-steel campus directional wayfinding totem post with multi-colored arrow blades."
+        },
+        {
+          "id": "mc-w03-gat-cal",
+          "nameKo": "청색 경광등 부착 캠퍼스 비상벨 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall emergency campus help-phone pillar topped with a glowing cyan beacon light and call button."
+        },
+        {
+          "id": "mc-w03-gat-fnc",
+          "nameKo": "적벽돌 기단·주철 창살 캠퍼스 담장 구간",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Red-brick base wall topped with ornate dark wrought-iron spear-tip campus perimeter fence."
+        },
+        {
+          "id": "mc-w03-gat-mir",
+          "nameKo": "교차로 안전 대형 주황 테두리 반사경",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Convex circular road-safety traffic mirror framed in bright orange on a galvanized pole."
+        },
+        {
+          "id": "mc-w03-gat-xwk",
+          "nameKo": "정문 앞 흰색 횡단보도 노면 표시",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat crisp white-painted pedestrian crosswalk zebra stripes for campus roadway.",
+          "decal": true
+        }
+      ]
+    },
+    "mc03_b04": {
+      "title": "캠퍼스 셔틀버스·자전거 보관대·전동킥보드·정류장 (10)",
+      "items": [
+        {
+          "id": "mc-w03-trn-bus",
+          "nameKo": "학교 로고 도색 중형 캠퍼스 셔틀버스",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Clean white-and-navy mid-size university shuttle bus with panoramic windows, glowing route LED, and side crest."
+        },
+        {
+          "id": "mc-w03-trn-stp",
+          "nameKo": "유리 지붕·노선도 갖춘 셔틀버스 정류장 쉘터",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Modern glass-and-steel campus shuttle bus shelter with bench, backlit route map, and arrival display."
+        },
+        {
+          "id": "mc-w03-trn-bik",
+          "nameKo": "지붕형 철제 캠퍼스 자전거 보관대·자전거 3대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Covered steel bicycle rack shelter parked with three colorful commuter bikes."
+        },
+        {
+          "id": "mc-w03-trn-sct",
+          "nameKo": "공유 전동킥보드 충전 도킹 스테이션",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Solar-accented campus dock lined with three neatly parked teal-and-black electric scooters."
+        },
+        {
+          "id": "mc-w03-trn-car",
+          "nameKo": "캠퍼스 보안 순찰용 소형 전기 순찰카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact white campus utility and security electric golf cart with roof amber beacon and rear cargo bed."
+        },
+        {
+          "id": "mc-w03-trn-chg",
+          "nameKo": "친환경 전기차 완속 충전기 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek white-and-green electric vehicle charging pedestal with coiled cable and glowing screen."
+        },
+        {
+          "id": "mc-w03-trn-mtr",
+          "nameKo": "배달·통학용 파스텔 스쿠터 오토바이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact retro pastel-blue campus commuter motor scooter with windshield and rear helmet box."
+        },
+        {
+          "id": "mc-w03-trn-pms",
+          "nameKo": "자전거 타이어 셀프 공기주입·정비 스테이션",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright yellow outdoor public bicycle repair stand with hanging air pump and tethered tools."
+        },
+        {
+          "id": "mc-w03-trn-sgn",
+          "nameKo": "파란 버스 아이콘 캠퍼스 셔틀 정류장 표지판",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall steel campus bus-stop signpost topped with a blue shuttle icon disc and timetable panel."
+        },
+        {
+          "id": "mc-w03-trn-prk",
+          "nameKo": "바닥 페인트 자전거 전용 주차 구역 표시",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat painted blue-and-white bicycle parking zone ground stencil markings.",
+          "decal": true
+        }
+      ]
+    },
+    "mc03_b05": {
+      "title": "야외 운동장 축구골대·트랙·스탠드·철봉·야구 덕아웃 (10)",
+      "items": [
+        {
+          "id": "mc-w03-fld-gol",
+          "nameKo": "그물 팽팽한 야외 운동장 대형 축구 골대",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "White aluminum regulation outdoor soccer goal frame strung with crisp white diamond netting."
+        },
+        {
+          "id": "mc-w03-fld-dug",
+          "nameKo": "지붕형 선수 대기 야외 운동장 벤치 쉘터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Covered transparent-polycarbonate team dugout shelter with blue plastic stadium seats."
+        },
+        {
+          "id": "mc-w03-fld-bar",
+          "nameKo": "3단 높이 운동장 야외 철봉 운동기구",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Three-height painted galvanized steel outdoor pull-up horizontal bar set anchored in sand."
+        },
+        {
+          "id": "mc-w03-fld-lgt",
+          "nameKo": "운동장 야간 조명용 대형 투광등 타워",
+          "w": 2,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall tapered steel sports-field floodlight pole topped with a gleaming six-lamp LED bank."
+        },
+        {
+          "id": "mc-w03-fld-lin",
+          "nameKo": "운동장 백선 긋는 바퀴형 석회 라인마커",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic wheeled metal chalk field line-marking hopper filled with white lime powder."
+        },
+        {
+          "id": "mc-w03-fld-con",
+          "nameKo": "훈련용 주황·노랑 스포츠 라바콘 세트",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Cluster of bright orange athletic training traffic cones and agility rings on grass."
+        },
+        {
+          "id": "mc-w03-fld-ten",
+          "nameKo": "녹색 방풍막·심판 의자 야외 테니스 네트 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Elevated white outdoor tennis umpire chair beside a taut court net post."
+        },
+        {
+          "id": "mc-w03-fld-spr",
+          "nameKo": "잔디 운동장 회전식 자동 스프링클러",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Pop-up brass and steel turf sprinkler head spraying fine sparkling cyan water arcs."
+        },
+        {
+          "id": "mc-w03-fld-rck",
+          "nameKo": "야구방망이·글러브 정리된 야외 장비 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tubular steel outdoor baseball dugout rack holding aluminum bats, helmets, and catcher mitt."
+        },
+        {
+          "id": "mc-w03-fld-mrk",
+          "nameKo": "우레탄 육상트랙 흰색 레인 번호 바닥표시",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat painted white running-track lane numbers 1-2-3 and start line on terracotta track surface.",
+          "decal": true
+        }
+      ]
+    },
+    "mc03_b06": {
+      "title": "대학 축제·학원제 부스·가랜드·야외 무대·푸드트럭 (10)",
+      "items": [
+        {
+          "id": "mc-w03-fst-tnt",
+          "nameKo": "알록달록 삼각기 걸린 동아리 축제 캐노피 부스",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "White pop-up festival canopy tent strung with colorful pennants, folding counter, and club banner."
+        },
+        {
+          "id": "mc-w03-fst-trk",
+          "nameKo": "어닝 펼친 대학축제 타코·버거 푸드트럭",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive red-and-cream campus festival food truck with raised serving awning, menu board, and warm string lights."
+        },
+        {
+          "id": "mc-w03-fst-stg",
+          "nameKo": "트러스·스피커 갖춘 축제 야외 밴드 소무대",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Raised wooden outdoor campus festival stage decked with front speakers, mic stand, and colorful backdrop banner."
+        },
+        {
+          "id": "mc-w03-fst-gld",
+          "nameKo": "전구·색종이 깃발 달린 축제 장식 기둥 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive campus walkway arch of twin wooden poles strung with glowing warm bulbs and pastel bunting flags."
+        },
+        {
+          "id": "mc-w03-fst-ctn",
+          "nameKo": "분홍 솜사탕·팝콘 축제 간식 수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wheeled vintage-style festival snack cart housing a glass popcorn popper and fluffy pink cotton candy."
+        },
+        {
+          "id": "mc-w03-fst-gam",
+          "nameKo": "경품 인형 진열된 축제 고리던지기 게임대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Striped wooden campus festival booth lined with plush prizes, pegs, and colorful toss rings."
+        },
+        {
+          "id": "mc-w03-fst-bal",
+          "nameKo": "형형색색 헬륨 풍선 묶음 축제 장식 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cheerful vertical cluster of glossy red, yellow, cyan, and pink helium festival balloons on weighted base."
+        },
+        {
+          "id": "mc-w03-fst-tbl",
+          "nameKo": "빨간 체크 식탁보 덮인 축제 야외 피크닉 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden festival picnic table draped with red-and-white gingham cloth holding skewer plates and drinks."
+        },
+        {
+          "id": "mc-w03-fst-pht",
+          "nameKo": "인생네컷 스타일 캠퍼스 축제 즉석 포토부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Pastel-pink festival photo-sticker booth with curtain entry, heart neon sign, and sample photo strip board."
+        },
+        {
+          "id": "mc-w03-fst-cnf",
+          "nameKo": "바닥에 흩뿌려진 형형색색 축제 색종이 조각",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat joyful scatter of multicolored festival paper confetti and streamers on campus pavement.",
+          "decal": true
+        }
+      ]
+    },
+    "mc03_b07": {
+      "title": "야외 테라스 카페·연못·생태정원·야외 스터디 (10)",
+      "items": [
+        {
+          "id": "mc-w03-ter-umb",
+          "nameKo": "크림색 대형 파라솔 덮인 야외 테라스 테이블",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Round wooden outdoor campus terrace table shaded by a wide cream canvas patio umbrella with coffee cups."
+        },
+        {
+          "id": "mc-w03-ter-dek",
+          "nameKo": "계단식 야외 스터디 원목 계단 좌석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier stepped cedar-wood outdoor campus amphitheater seating deck with built-in cushions."
+        },
+        {
+          "id": "mc-w03-ter-brg",
+          "nameKo": "생태 연못 위 아치형 목재 보행 작은 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gentle arched timber garden footbridge with slatted railings spanning a campus koi pond."
+        },
+        {
+          "id": "mc-w03-ter-ltx",
+          "nameKo": "연못 수면 위 분홍 연꽃·수련 잎 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of notched green lily pads floating beside blooming pink campus pond lotus flowers.",
+          "decal": true
+        },
+        {
+          "id": "mc-w03-ter-dck",
+          "nameKo": "연못가 청동 오리 조형물·먹이 안내판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute pair of sculpted bronze campus ducks perched beside a small wooden ecology info sign."
+        },
+        {
+          "id": "mc-w03-ter-lnt",
+          "nameKo": "잔디길 따라 세운 낮은 정원 볼라드 조명",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low dark-bronze architectural campus garden path bollard light emitting a warm golden glow."
+        },
+        {
+          "id": "mc-w03-ter-swg",
+          "nameKo": "지붕 달린 캠퍼스 정원 2인용 원목 그네벤치",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Canopy-roofed cedar wooden garden porch swing bench suspended by steel chains."
+        },
+        {
+          "id": "mc-w03-ter-hmk",
+          "nameKo": "원목 프레임 야외 잔디 휴식용 패브릭 해먹",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved laminated-wood freestanding hammock stand strung with a striped canvas sling."
+        },
+        {
+          "id": "mc-w03-ter-fnt",
+          "nameKo": "식수·반려동물 겸용 야외 석재 음수대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved gray-stone outdoor park drinking fountain with brass spout and low basin."
+        },
+        {
+          "id": "mc-w03-ter-stp",
+          "nameKo": "잔디밭 위 불규칙 화강암 디딤돌 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat trio of natural irregular gray granite garden stepping stones laid across lawn.",
+          "decal": true
+        }
+      ]
+    },
+    "mc03_b08": {
+      "title": "캠퍼스 시설 유지보수·조경·배송·기상관측 소품 (10)",
+      "items": [
+        {
+          "id": "mc-w03-fac-wth",
+          "nameKo": "백엽상·풍향계 갖춘 캠퍼스 기상 관측대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Classic white louvered wooden Stevenson screen weather station topped with spinning cup anemometer."
+        },
+        {
+          "id": "mc-w03-fac-grh",
+          "nameKo": "유리 지붕 소형 생물학과 식물 온실 포팅대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Greenhouse cedar potting bench crowded with clay seedling pots, watering can, and labeled botanical trays."
+        },
+        {
+          "id": "mc-w03-fac-dlv",
+          "nameKo": "택배 상자 가득 실은 캠퍼스 무인 배송 로봇",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute six-wheeled white-and-cyan autonomous campus delivery robot with flag mast and glowing sensor visor."
+        },
+        {
+          "id": "mc-w03-fac-box",
+          "nameKo": "캠퍼스 무인 택배 보관함 로커 뱅크",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Outdoor weatherproof amber-and-slate automated parcel pickup locker bank with touch keypad."
+        },
+        {
+          "id": "mc-w03-fac-mow",
+          "nameKo": "잔디 깎는 자주식 녹색 캠퍼스 잔디깎이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact ride-on green campus groundskeeping lawn mower with yellow seat and rear grass bag."
+        },
+        {
+          "id": "mc-w03-fac-gen",
+          "nameKo": "방음 하우징 캠퍼스 비상 발전기 유닛",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy steel olive-gray standby backup power generator cabinet with louver vents and exhaust stack."
+        },
+        {
+          "id": "mc-w03-fac-bar",
+          "nameKo": "공사 구간 출입통제 노란 안전 바리케이드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Interlocking yellow plastic campus maintenance safety barrier fence with striped warning sign."
+        },
+        {
+          "id": "mc-w03-fac-lad",
+          "nameKo": "시설관리용 접이식 알루미늄 A형 사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall brushed aluminum A-frame maintenance stepladder with tool tray and yellow caution label."
+        },
+        {
+          "id": "mc-w03-fac-hse",
+          "nameKo": "바퀴형 조경용 호스 릴 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling steel garden hose reel cart wound with coiled green watering hose and brass spray nozzle."
+        },
+        {
+          "id": "mc-w03-fac-mnh",
+          "nameKo": "학교 문양 주철 원형 캠퍼스 맨홀 뚜껑",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Flat round weathered cast-iron campus utility manhole cover embossed with geometric ring pattern.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

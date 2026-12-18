@@ -76,8 +76,14 @@ export function classifyRunProcessText(text: string): RunProcessStep["kind"] {
   return "other";
 }
 
-const PROCESS_STATUS_RE =
-  /^(?:planner:|ralph:|Ralph |volume-contract:|볼륨 계약|zero-change-rekick|spec-npc-autobuild|agent_run:auto-continue|자율 실행 계속|phase:|턴 종료|턴 중단|WorkPlan |완료 보류:)/u;
+const PROCESS_STATUS_PREFIXES = [
+  "planner:", "ralph:", "Ralph ", "volume-contract:", "볼륨 계약",
+  "zero-change-rekick", "spec-npc-autobuild", "agent_run:auto-continue",
+  "자율 실행 계속", "phase:", "턴 종료", "턴 중단", "WorkPlan ", "완료 보류:",
+] as const;
+
+const isProcessStatusText = (text: string): boolean =>
+  PROCESS_STATUS_PREFIXES.some((prefix) => text.startsWith(prefix));
 
 export function extractRunProcess(audit: readonly RecapAuditEntry[]): RunProcessStep[] {
   const steps: RunProcessStep[] = [];
@@ -99,7 +105,7 @@ export function extractRunProcess(audit: readonly RecapAuditEntry[]): RunProcess
     if (entry.kind !== "status") continue;
     const status = entry as Extract<RecapAuditEntry, { kind: "status" }>;
     if (status.text.startsWith("run-recap ")) continue;
-    if (!PROCESS_STATUS_RE.test(status.text)) continue;
+    if (!isProcessStatusText(status.text)) continue;
     steps.push({ kind: classifyRunProcessText(status.text), at: status.at, text: status.text.slice(0, 240) });
   }
   return steps.slice(0, 80);
@@ -123,8 +129,8 @@ export function buildRunRecap(input: {
     toolCalls: tools.length,
     toolFailures: tools.filter((entry) => !entry.ok && !entry.deferred).length,
     ...(deferredToolCalls > 0 ? { deferredToolCalls } : {}),
-    ralphContinues: process.filter((step) => step.kind === "ralph" && /ralph:continue/u.test(step.text)).length,
-    volumeContinues: process.filter((step) => step.kind === "volume" && /volume-contract:continue/u.test(step.text)).length,
+    ralphContinues: process.filter((step) => step.kind === "ralph" && step.text.includes("ralph:continue")).length,
+    volumeContinues: process.filter((step) => step.kind === "volume" && step.text.includes("volume-contract:continue")).length,
     proposedWrites: input.proposedWrites,
     stoppedReason: input.stoppedReason,
     process,

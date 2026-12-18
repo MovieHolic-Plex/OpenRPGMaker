@@ -4,6 +4,7 @@ import { backlogViewIsOpen, backlogRecentlyClosed, closeBacklogView, openBacklog
 import { dialogueUiText } from '@/player/dialogueUiStrings';
 import { applyWindowOpacity } from '@/player/dialogueWindowOpacity';
 import {
+  CINEMATIC_BUST_PORTRAIT_DEFAULTS, CINEMATIC_BUST_VEIL_PRESET_ID,
   DUAL_FULLBODY_VEIL_PRESET_ID, ROMANCE_FULL_PORTRAIT_DEFAULTS,
   SKIP_STEP_DELAY_MS, appendBacklog, autoAdvanceDelayMs, dialogueReadKey, dialogueSystemHasControls, isDialogueRead, markDialogueRead,
   normalizeBacklog, resolveDialogueSystem, skipVerdict,
@@ -18,7 +19,7 @@ import { resolveAuthoredVnLook, resolveVnLook, vnLookAttributes, vnLookShowsPort
 import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
-import { applyPixelBust, pixelBustSettled, preloadPixelBust } from "@/player/bustPixelate";
+import { applyPixelBalloonAvatar, applyPixelBust, pixelBustSettled, preloadPixelBust } from "@/player/bustPixelate";
 import { warmImageUrl } from "@/assets/imageWarmQueue";
 import { dialogueFaceForEmotion, findSharedPortrait, sharedExpressionSetIdOf, sharedPortraitId, sharedPortraitNativeGaze, sharedPortraitRendering } from "@/assets/sharedPortraitAssets";
 import { FACE_IMAGE_SIZE } from "@/assets/resourceSlicing";
@@ -70,12 +71,14 @@ import {
   type DialogueFullPortraitLayout,
   type DialogueLook,
 } from "@/project/dialogueStyles";
+import { effectiveDialogueStyleId } from "@/project/uiLook";
 import { resolveFontStack } from "@/project/fontRegistry";
 import { EMOTE_ASSET_PATH, EMOTE_FRAME_SIZE, emoteFrameIndex, type EmoteKind } from "@/project/emotes";
 import { withInlineAsset } from "@/assets/inlineAssetStore";
 import { PLAY_RESOLUTION } from "@/player/playResolution";
 import { el, clearChildren } from "@/util/dom";
 import { stampEmeraldSurface } from "@/player/emeraldSurfaces";
+import { detectStarterChoiceSpecies, mountStarterShowcase, type StarterShowcaseHandle } from "@/player/emeraldStarterSelect";
 import { stripSpeakerEcho } from "@/project/dialogueSpeakerEcho";
 import { parseDialogueText, resolveDialogueSpeakerName, type DialogueTextContext } from "./dialogueText";
 
@@ -130,7 +133,7 @@ export type DialogueTextRequest = DialogueSurfaceSettings & {
    * 말하는 캐릭터의 머리 위 한 점(대사 무대의 논리 px). 말풍선·흘림 대사가 여기에 붙는다.
    * 매 프레임 다시 부른다 — 캐릭터가 움직이면 말풍선도 따라간다. 없으면 말풍선은 상자가 된다.
    */
-  readonly anchor?: () => { readonly x: number; readonly y: number } | undefined;
+  readonly anchor?: () => { readonly x: number; readonly y: number; readonly footY?: number } | undefined;
   /** 초상 무대가 「같은 화자인가」를 가르는 열쇠. 생략하면 화자 이름. */
   readonly speakerKey?: string;
   /** [소리:id] 태그. 런타임이 효과음을 낸다. */
@@ -163,7 +166,7 @@ const DIALOGUE_CONFIRM_REPEAT_MS = 160;
 const WHEEL_OPEN_WINDOW_MS = 300;
 const WHEEL_OPEN_THRESHOLD = 40;
 /** 말풍선 본문 폭(논리 px). 넘으면 줄을 바꾸고, 세 줄을 넘으면 상자로 간다. */
-const DIALOGUE_BALLOON_TEXT_WIDTH = 150;
+const DIALOGUE_BALLOON_TEXT_WIDTH = 168;
 const DIALOGUE_BALLOON_MAX_LINES = 3;
 const DIALOGUE_BALLOON_EDGE = 4;
 const DIALOGUE_BALLOON_TAIL = 7;
@@ -244,16 +247,51 @@ const DIALOGUE_VISIBLE_LINES = 3;
  * 초상은 대사창 뒤에 서므로 글 여백이 없다. CSS(--runtime-dialogue-full-*)는 이 한 곳의 값만 쓴다.
  */
 const DIALOGUE_FULL_ASPECT = 9 / 16;
+/** 시네마틱 흉상 무대의 넓은 프레임 비율 — 날개·긴 머리·어깨가 가로로 잘리지 않게 넉넉히 잡는다. */
+const DIALOGUE_CINEMATIC_BUST_ASPECT = 0.94;
 
-/** 상자 뒤에 서는 전신 초상의 크기·내림을 화면 높이로 심는다. 위치·층은 CSS(.dialogue-face-behind). */
-function styleBehindPortrait(node: HTMLElement, hostHeight: number, face: FaceGraphic, isDualFullbodyVeil = false): void {
-  const configured = store.getCurrent()?.system.dialogueFullPortrait ?? (isDualFullbodyVeil ? ROMANCE_FULL_PORTRAIT_DEFAULTS : undefined);
+/** 상자 뒤에 서는 전신·시네마틱 흉상 초상의 크기·내림을 화면 높이로 심는다. 위치·층은 CSS(.dialogue-face-behind). */
+function styleBehindPortrait(
+  node: HTMLElement,
+  hostHeight: number,
+  face: FaceGraphic,
+  stageMode: false | "full" | "bust" = false,
+): void {
+  const configured = store.getCurrent()?.system.dialogueFullPortrait
+    ?? (stageMode === "bust" ? CINEMATIC_BUST_PORTRAIT_DEFAULTS : stageMode === "full" ? ROMANCE_FULL_PORTRAIT_DEFAULTS : undefined);
   const layout = resolveDialogueFullPortraitLayout(configured, face.fullScale);
-  const metrics = fullPortraitMetrics(hostHeight, layout);
+  const aspect = stageMode === "bust" ? DIALOGUE_CINEMATIC_BUST_ASPECT : DIALOGUE_FULL_ASPECT;
+  const metrics = fullPortraitMetrics(hostHeight, layout, aspect);
   node.classList.add("dialogue-face-behind");
   node.style.setProperty("--runtime-dialogue-full-height", `${metrics.height}px`);
   node.style.setProperty("--runtime-dialogue-full-width", `${metrics.width}px`);
   node.style.setProperty("--runtime-dialogue-full-drop", `${metrics.drop}px`);
+}
+
+/**
+ * 시네마틱 흉상 베일 프리셋에서 얼굴·전신 리소스를 같은 인물의 흉상(bust) 초상으로 맞춘다.
+ * 사용자가 직접 올린 반신/흉상 일러스트는 리소스 ID 를 유지한 채 bust 모드로 세운다.
+ */
+export function promoteFaceToBustPortrait(
+  face: FaceGraphic | undefined,
+  emotion?: string,
+  expressionFace?: string,
+): FaceGraphic | undefined {
+  if (!face?.resourceId) return undefined;
+  const setId = sharedExpressionSetIdOf(face.resourceId);
+  if (setId) {
+    const baseExpr = findSharedPortrait(face.resourceId)?.expression ?? "base";
+    const bustBase = sharedPortraitId(setId, "bust", baseExpr);
+    const bustEmotion = dialogueFaceForEmotion(bustBase, emotion, expressionFace) ?? bustBase;
+    if (findSharedPortrait(bustEmotion)) {
+      return { ...face, resourceId: bustEmotion, presentation: "bust" };
+    }
+  }
+  if (face.resourceId === "generated-face-actor1-full") {
+    return { ...face, resourceId: "generated-face-actor1-bust", presentation: "bust" };
+  }
+  const lineFace = dialogueFaceForEmotion(face.resourceId, emotion, expressionFace);
+  return { ...face, ...(lineFace ? { resourceId: lineFace } : {}), presentation: "bust" };
 }
 
 /**
@@ -322,31 +360,43 @@ function portraitIdentityOf(key: string, face: FaceGraphic): string {
   return trimmed || face.resourceId;
 }
 
+function promoteForStageMode(
+  face: FaceGraphic | undefined,
+  mode: "full" | "bust",
+  emotion?: string,
+  expressionFace?: string,
+): FaceGraphic | undefined {
+  return mode === "bust"
+    ? promoteFaceToBustPortrait(face, emotion, expressionFace)
+    : promoteFaceToFullPortrait(face, emotion, expressionFace);
+}
+
 function resolveActorFullPortrait(
   project: Project,
   rawActor: Project["database"]["actors"][number] | undefined,
+  mode: "full" | "bust" = "full",
 ): FaceGraphic | undefined {
   if (!rawActor) return undefined;
   if (rawActor.appearanceId) {
-    const appFace = resolveAppearancePortrait(project, rawActor.appearanceId, "full");
-    if (appFace) return promoteFaceToFullPortrait(appFace);
+    const appFace = resolveAppearancePortrait(project, rawActor.appearanceId, mode);
+    if (appFace) return promoteForStageMode(appFace, mode);
   }
   const actor = resolveActorAppearance(project, rawActor);
   if (actor.faceResourceId) {
-    return promoteFaceToFullPortrait({
+    return promoteForStageMode({
       resourceId: actor.faceResourceId,
       position: "left",
       flipHorizontally: false,
-    });
+    }, mode);
   }
   if (actor.characterResourceId) {
     const paired = reviewedFaceIdForCharset(actor.characterResourceId, actor.characterIndex ?? 0);
     if (paired) {
-      return promoteFaceToFullPortrait({
+      return promoteForStageMode({
         resourceId: paired,
         position: "left",
         flipHorizontally: false,
-      });
+      }, mode);
     }
   }
   return undefined;
@@ -355,24 +405,25 @@ function resolveActorFullPortrait(
 function resolveEventFullPortrait(
   project: Project,
   event: Project["maps"][string]["events"][number],
+  mode: "full" | "bust" = "full",
 ): FaceGraphic | undefined {
   for (const page of event.pages ?? []) {
     if (page.graphic?.appearanceId) {
-      const appFace = resolveAppearancePortrait(project, page.graphic.appearanceId, "full");
-      if (appFace) return promoteFaceToFullPortrait(appFace);
+      const appFace = resolveAppearancePortrait(project, page.graphic.appearanceId, mode);
+      if (appFace) return promoteForStageMode(appFace, mode);
     }
     for (const cmd of page.commands ?? []) {
       if (cmd.kind === "changeFace") {
         if (cmd.appearanceId) {
-          const appFace = resolveAppearancePortrait(project, cmd.appearanceId, "full");
-          if (appFace) return promoteFaceToFullPortrait(appFace);
+          const appFace = resolveAppearancePortrait(project, cmd.appearanceId, mode);
+          if (appFace) return promoteForStageMode(appFace, mode);
         }
         if (cmd.resourceId) {
-          return promoteFaceToFullPortrait({
+          return promoteForStageMode({
             resourceId: cmd.resourceId,
             position: cmd.position,
             flipHorizontally: cmd.flipHorizontally,
-          });
+          }, mode);
         }
       }
     }
@@ -381,11 +432,11 @@ function resolveEventFullPortrait(
       const charIdx = decodeCharsetFrameIndex(typeof page.graphic.pattern === "number" ? page.graphic.pattern : 0).characterIndex;
       const paired = reviewedFaceIdForCharset(spriteId, charIdx);
       if (paired) {
-        return promoteFaceToFullPortrait({
+        return promoteForStageMode({
           resourceId: paired,
           position: "right",
           flipHorizontally: false,
-        });
+        }, mode);
       }
     }
   }
@@ -395,24 +446,25 @@ function resolveEventFullPortrait(
 function resolveSpeakerFullPortraitFromProject(
   project: Project | undefined,
   speakerName: string | undefined,
+  mode: "full" | "bust" = "full",
 ): FaceGraphic | undefined {
   const name = speakerName?.trim();
   if (!project || !name) return undefined;
   const actor = project.database.actors.find((entry) => entry.name.trim() === name);
   if (actor) {
-    const actorFace = resolveActorFullPortrait(project, actor);
+    const actorFace = resolveActorFullPortrait(project, actor, mode);
     if (actorFace) return actorFace;
   }
   const appearance = project.database.characterAppearances?.find((entry) => entry.name.trim() === name);
   if (appearance) {
-    const appFace = resolveAppearancePortrait(project, appearance.id, "full");
-    if (appFace) return promoteFaceToFullPortrait(appFace);
+    const appFace = resolveAppearancePortrait(project, appearance.id, mode);
+    if (appFace) return promoteForStageMode(appFace, mode);
   }
   for (const map of Object.values(project.maps)) {
     for (const event of map.events) {
       const charName = event.characterId ? project.characters?.[event.characterId]?.displayName?.trim() : undefined;
       if (charName === name || event.name?.trim() === name) {
-        const evFace = resolveEventFullPortrait(project, event);
+        const evFace = resolveEventFullPortrait(project, event, mode);
         if (evFace) return evFace;
       }
     }
@@ -425,20 +477,21 @@ function resolveDualStagePartner(
   session: DialogueTextContext["session"] | undefined,
   speakerKey: string,
   speakerFace: FaceGraphic,
+  mode: "full" | "bust" = "full",
 ): { readonly key: string; readonly face: FaceGraphic } | undefined {
   if (!project) return undefined;
   const speakerId = portraitIdentityOf(speakerKey, speakerFace);
   const partyIds = (session as { readonly partyActorIds?: readonly string[] } | undefined)?.partyActorIds;
   const leadActorId = partyIds?.[0] ?? project.system.startActorIds?.[0] ?? project.database.actors[0]?.id;
   const leadActor = project.database.actors.find((entry) => entry.id === leadActorId) ?? project.database.actors[0];
-  const leadFace = resolveActorFullPortrait(project, leadActor);
+  const leadFace = resolveActorFullPortrait(project, leadActor, mode);
   if (leadFace && portraitIdentityOf(leadActor?.name ?? "", leadFace) !== speakerId && leadActor?.name?.trim() !== speakerKey) {
     return { key: leadActor?.name?.trim() || "__hero__", face: leadFace };
   }
   const currentMapId = (session as { readonly currentMapId?: string } | undefined)?.currentMapId ?? project.startMapId;
   const currentMap = project.maps[currentMapId];
   for (const event of currentMap?.events ?? []) {
-    const evFace = resolveEventFullPortrait(project, event);
+    const evFace = resolveEventFullPortrait(project, event, mode);
     const evName = (event.characterId ? project.characters?.[event.characterId]?.displayName : undefined)?.trim()
       || event.name?.trim()
       || event.id;
@@ -447,13 +500,13 @@ function resolveDualStagePartner(
     }
   }
   for (const app of project.database.characterAppearances ?? []) {
-    const appFace = promoteFaceToFullPortrait(resolveAppearancePortrait(project, app.id, "full"));
+    const appFace = promoteForStageMode(resolveAppearancePortrait(project, app.id, mode), mode);
     if (appFace && portraitIdentityOf(app.name, appFace) !== speakerId && app.name.trim() !== speakerKey) {
       return { key: app.name.trim() || app.id, face: appFace };
     }
   }
   for (const actor of project.database.actors) {
-    const actorFace = resolveActorFullPortrait(project, actor);
+    const actorFace = resolveActorFullPortrait(project, actor, mode);
     if (actorFace && portraitIdentityOf(actor.name, actorFace) !== speakerId && actor.name.trim() !== speakerKey) {
       return { key: actor.name.trim() || actor.id, face: actorFace };
     }
@@ -489,9 +542,10 @@ export function resolveEndingCouplePortraits(
 function fullPortraitMetrics(
   hostHeight: number,
   layout: DialogueFullPortraitLayout,
+  aspect: number = DIALOGUE_FULL_ASPECT,
 ): { height: number; width: number; drop: number } {
   const height = Math.round(hostHeight * layout.heightRatio);
-  const width = Math.round(height * DIALOGUE_FULL_ASPECT);
+  const width = Math.round(height * aspect);
   return {
     height,
     width,
@@ -916,7 +970,10 @@ export function createDialogueUI(
     const activeProjectForRequest = (request.textContext?.project && "system" in request.textContext.project ? request.textContext.project as Project : undefined) ?? store.getCurrent();
     const voiceFile = request.voiceResourceId?.trim();
     const voiceUrl = voiceFile ? resolveAudioSource(voiceFile, activeProjectForRequest) : null;
-    const requestedLook = request.look ?? resolveDialogueLook(activeProjectForRequest, {
+    const dialogueProjectForLook = !activeProjectForRequest.system.dialogueStyle && activeProjectForRequest.maps && activeProjectForRequest.tilesets
+      ? { ...activeProjectForRequest, system: { ...activeProjectForRequest.system, dialogueStyle: effectiveDialogueStyleId(activeProjectForRequest) } }
+      : activeProjectForRequest;
+    const requestedLook = request.look ?? resolveDialogueLook(dialogueProjectForLook, {
       speaker: resolveDialogueSpeakerName(request.speaker, request.textContext) ?? request.speaker,
       emotion: request.emotion,
     });
@@ -982,15 +1039,21 @@ export function createDialogueUI(
         box = dialogueBox("", "dialogue-box");
         const activeProject = (request.textContext?.project && "system" in request.textContext.project ? request.textContext.project as Project : undefined) ?? store.getCurrent();
         applyDialogueLook(overlay, box, look);
-        const rawVnLook = resolveVnLook(activeProject);
-        const effectiveVnLook = look.style === DUAL_FULLBODY_VEIL_PRESET_ID && (!rawVnLook || rawVnLook.source === "setting-default")
-          ? resolveAuthoredVnLook({ version: 1, preset: DUAL_FULLBODY_VEIL_PRESET_ID }, "setting-default")
+        const rawVnLook = balloon ? undefined : resolveVnLook(activeProject);
+        const stagePresetFromStyle = !balloon && (look.style === CINEMATIC_BUST_VEIL_PRESET_ID || look.style === DUAL_FULLBODY_VEIL_PRESET_ID)
+          ? look.style
+          : undefined;
+        const effectiveVnLook = stagePresetFromStyle && (!rawVnLook || rawVnLook.source === "setting-default")
+          ? resolveAuthoredVnLook({ version: 1, preset: stagePresetFromStyle }, "setting-default")
           : rawVnLook;
         const vnLook = applyVnLook(overlay, effectiveVnLook);
-        const isDualFullbodyVeil = look.style === DUAL_FULLBODY_VEIL_PRESET_ID || vnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID;
-        const uiScale = isDualFullbodyVeil ? Math.max(1, Math.round((logicalHostHeight(host) / PLAY_RESOLUTION.height) * 1000) / 1000) : 1;
-        if (isDualFullbodyVeil) {
-          overlay.dataset.dialogueStage = DUAL_FULLBODY_VEIL_PRESET_ID;
+        const isCinematicBustVeil = !balloon && (look.style === CINEMATIC_BUST_VEIL_PRESET_ID || vnLook?.preset === CINEMATIC_BUST_VEIL_PRESET_ID);
+        const isDualFullbodyVeil = !balloon && !isCinematicBustVeil && (look.style === DUAL_FULLBODY_VEIL_PRESET_ID || vnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID);
+        const isDualVeilStage = isDualFullbodyVeil || isCinematicBustVeil;
+        const veilStageMode: "full" | "bust" = isCinematicBustVeil ? "bust" : "full";
+        const uiScale = isDualVeilStage ? Math.max(1, Math.round((logicalHostHeight(host) / PLAY_RESOLUTION.height) * 1000) / 1000) : 1;
+        if (isDualVeilStage) {
+          overlay.dataset.dialogueStage = isCinematicBustVeil ? CINEMATIC_BUST_VEIL_PRESET_ID : DUAL_FULLBODY_VEIL_PRESET_ID;
           if (uiScale > 1) overlay.style.setProperty("--dialogue-ui-scale", String(uiScale));
           else overlay.style.removeProperty("--dialogue-ui-scale");
         } else {
@@ -999,6 +1062,15 @@ export function createDialogueUI(
         }
         const speakerName = nameplateSpeaker(request.speaker, request.textContext);
         const allowPortrait = !look.hideFace && !balloon && vnLookShowsPortraits(vnLook);
+        // 말풍선(balloon) 모드에서도 전용 흉상·업로드 초상이 명시 저작됐으면 본문 왼쪽에 콤팩트 아바타로 보여 준다(rom3-08·14·22·23).
+        const authoredBalloonFace = balloon && !look.hideFace && request.face?.resourceId
+          && (
+            request.face.presentation === "bust"
+            || request.face.resourceId.startsWith("appearance-bust_")
+            || Boolean(activeProject?.assets?.uploaded?.[request.face.resourceId])
+          )
+          ? request.face
+          : undefined;
         const stagedSpeakerFace = !wasOpen
           ? undefined
           : stageSlots.left && speakerKey !== "" && stageSlots.left.key === speakerKey
@@ -1008,9 +1080,11 @@ export function createDialogueUI(
               : undefined;
         const baseFace = !allowPortrait
           ? undefined
-          : request.face ?? (isDualFullbodyVeil ? (stagedSpeakerFace ?? resolveSpeakerFullPortraitFromProject(activeProject, speakerName)) : undefined);
+          : request.face ?? (isDualVeilStage ? (stagedSpeakerFace ?? resolveSpeakerFullPortraitFromProject(activeProject, speakerName, veilStageMode)) : undefined);
         // 공용 흉상·전신이면 줄의 표정으로 같은 모양의 표정 그림을 고른다(sharedPortraitAssets.ts).
-        if (baseFace && isDualFullbodyVeil) {
+        if (baseFace && isCinematicBustVeil) {
+          faceForLine = promoteFaceToBustPortrait(baseFace, look.emotion, look.expressionFace);
+        } else if (baseFace && isDualFullbodyVeil) {
           faceForLine = promoteFaceToFullPortrait(baseFace, look.emotion, look.expressionFace);
         } else {
           const lineFaceId = baseFace ? faceForDialogueEmotion(activeProject, baseFace.resourceId, look.emotion, look.expressionFace) : undefined;
@@ -1020,7 +1094,7 @@ export function createDialogueUI(
         const portraitMode = dialoguePortraitMode(face);
         const isPortrait = portraitMode !== "face";
         // 흉상·전신이 실제로 그려지는 줄은 저작한 위치(위·가운데)와 상관없이 아래다. 위치 결정은 여기 한 곳이다.
-        const forceBottom = portraitForcesBottom(portraitMode);
+        const forceBottom = portraitForcesBottom(portraitMode) || isCinematicBustVeil;
         // 같은 세션에서 초상 규칙이 창 자리를 바꾸는 줄에서만 앞 창이 있던 자리에서 미끄러진다(그 밖의 줄은 옛 동작 그대로).
         glideFromPrevious = wasOpen && lastLineForcedBottom !== forceBottom;
         lastLineForcedBottom = forceBottom;
@@ -1034,8 +1108,8 @@ export function createDialogueUI(
         const content = el("div", {
           class: [
             "dialogue-content",
-            !isDualFullbodyVeil && face?.position === "right" ? "face-right" : "",
-            !isDualFullbodyVeil && isPortrait ? "has-bust" : "",
+            !isDualVeilStage && face?.position === "right" ? "face-right" : "",
+            !isDualVeilStage && isPortrait ? "has-bust" : "",
             isPortrait ? `portrait-${portraitMode}` : "",
           ]
             .filter(Boolean)
@@ -1045,6 +1119,19 @@ export function createDialogueUI(
         veilFaceEl = undefined;
         if (face && !isPortrait) {
           faceEl = renderFace(face);
+          content.append(faceEl);
+        } else if (authoredBalloonFace) {
+          const lineFaceId = faceForDialogueEmotion(activeProject, authoredBalloonFace.resourceId, look.emotion, look.expressionFace);
+          const resolvedBalloonFace: FaceGraphic = {
+            ...authoredBalloonFace,
+            presentation: "face",
+            resourceId: lineFaceId && lineFaceId !== authoredBalloonFace.resourceId ? lineFaceId : authoredBalloonFace.resourceId,
+          };
+          faceEl = renderFace(resolvedBalloonFace);
+          faceEl.classList.add("dialogue-balloon-face");
+          const avatarUrl = safeResourceImageUrl(resolveAssetResourceUrl(resolvedBalloonFace.resourceId, { project: activeProject }));
+          if (avatarUrl) applyPixelBalloonAvatar(faceEl, avatarUrl);
+          box.classList.add("has-balloon-face");
           content.append(faceEl);
         }
         const textColumn = el("div", { class: "dialogue-text-column" });
@@ -1057,7 +1144,7 @@ export function createDialogueUI(
         }
         if (face && isPortrait) {
           const idKey = portraitIdentityOf(speakerKey, face);
-          if (isDualFullbodyVeil) {
+          if (isDualVeilStage) {
             let speakerSide: "left" | "right";
             if (stageSlots.left && (stageSlots.left.idKey === idKey || (speakerKey !== "" && stageSlots.left.key === speakerKey))) {
               speakerSide = "left";
@@ -1074,10 +1161,18 @@ export function createDialogueUI(
             faceForLine = face;
             stageSlots[speakerSide] = { key: speakerKey, idKey, face };
             const otherSide: "left" | "right" = speakerSide === "left" ? "right" : "left";
-            if (!stageSlots[otherSide] || stageSlots[otherSide]?.idKey === idKey) {
+            if (request.listenerFace?.resourceId && portraitIdentityOf(`listener:${request.listenerFace.resourceId}`, request.listenerFace) !== idKey) {
+              const authoredListener = promoteForStageMode(request.listenerFace, veilStageMode) ?? request.listenerFace;
+              const partnerFace: FaceGraphic = { ...authoredListener, position: otherSide };
+              stageSlots[otherSide] = {
+                key: `listener:${authoredListener.resourceId}`,
+                idKey: portraitIdentityOf(`listener:${authoredListener.resourceId}`, partnerFace),
+                face: partnerFace,
+              };
+            } else if (!stageSlots[otherSide] || stageSlots[otherSide]?.idKey === idKey) {
               const partner = (listenerPortrait && portraitIdentityOf(listenerPortrait.key, listenerPortrait.face) !== idKey)
-                ? { key: listenerPortrait.key, face: promoteFaceToFullPortrait(listenerPortrait.face) ?? listenerPortrait.face }
-                : resolveDualStagePartner(activeProject, request.textContext?.session, speakerKey || speakerName || "", face);
+                ? { key: listenerPortrait.key, face: promoteForStageMode(listenerPortrait.face, veilStageMode) ?? listenerPortrait.face }
+                : resolveDualStagePartner(activeProject, request.textContext?.session, speakerKey || speakerName || "", face, veilStageMode);
               if (partner) {
                 const partnerFace: FaceGraphic = { ...partner.face, position: otherSide };
                 stageSlots[otherSide] = {
@@ -1106,9 +1201,9 @@ export function createDialogueUI(
           }
           // Attach to the message box so left/right tracks the window, not the full screen.
           box.classList.add("has-bust-face", `portrait-${portraitMode}`);
-          // 하단 전신: 초상이 대사창 **뒤**에 서도록 상자 밖(오버레이의 상자 앞 형제)에 둔다.
+          // 하단 전신 및 시네마틱 흉상 베일: 초상이 대사창 **뒤**에 서도록 상자 밖(오버레이의 상자 앞 형제)에 둔다.
           // 상자는 backdrop-filter 로 자기 쌓임 맥락을 만들어 안의 자식은 상자 배경 뒤로 갈 수 없다.
-          const tallFull = portraitMode === "full" && position === "bottom";
+          const tallFull = (portraitMode === "full" || isCinematicBustVeil) && position === "bottom";
           if (tallFull) {
             box.classList.add("portrait-full-tall");
           }
@@ -1116,18 +1211,21 @@ export function createDialogueUI(
           else box.classList.add("bust-left");
           overlay.classList.add("has-bust-face");
           faceEl = renderFace(face);
+          const behindStageMode = isCinematicBustVeil ? "bust" : isDualFullbodyVeil ? "full" : false;
           if (tallFull) {
-            styleBehindPortrait(faceEl, logicalHostHeight(host), face, isDualFullbodyVeil);
+            styleBehindPortrait(faceEl, logicalHostHeight(host), face, behindStageMode);
             behindPortraits.push(faceEl);
-          if (isDualFullbodyVeil) {
-            veilFaceEl = renderVeilSpeakerFace(face);
-            if (veilFaceEl) {
-              box.classList.add("has-veil-speaker-face");
-              content.classList.add("has-veil-speaker-face");
-              content.prepend(veilFaceEl);
+          } else {
+            box.append(faceEl);
+            if (isDualFullbodyVeil) {
+              veilFaceEl = renderVeilSpeakerFace(face);
+              if (veilFaceEl) {
+                box.classList.add("has-veil-speaker-face");
+                content.classList.add("has-veil-speaker-face");
+                content.prepend(veilFaceEl);
+              }
             }
           }
-          } else box.append(faceEl);
           if (listenerPortrait) {
             const side: FaceGraphic["position"] = face.position === "right" ? "left" : "right";
             const other = renderFace({ ...listenerPortrait.face, position: side });
@@ -1135,7 +1233,7 @@ export function createDialogueUI(
             other.dataset.testid = "dialogue-portrait-listener";
             box.classList.add("has-portrait-listener");
             if (tallFull) {
-              styleBehindPortrait(other, logicalHostHeight(host), listenerPortrait.face, isDualFullbodyVeil);
+              styleBehindPortrait(other, logicalHostHeight(host), listenerPortrait.face, behindStageMode);
               behindPortraits.push(other);
             } else box.append(other);
           }
@@ -1210,12 +1308,12 @@ export function createDialogueUI(
             );
         const maxLines = balloon ? DIALOGUE_BALLOON_MAX_LINES : dialogueMaxLines(bodyEl);
         pages = paginateDialogueSegments(segmentsAll, { maxWidth: baseWidth, measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
-        // 안전망: 글꼴 폭 측정이 실제 렌더와 어긋나 한 줄이 더 접히면 페이지가 상자보다 길어진다. 실제로 붙여 보고
-        // 넘치면 폭을 조금씩 줄여 다시 나눈다(글이 소리 없이 잘리는 것보다 줄이 조금 일찍 접히는 편이 낫다).
+        // 안전망: 글꼴 폭 측정이 실제 렌더와 어긋나 한 줄이 더 접히면 페이지가 상자보다 길어지거나 어절이 깨진다.
+        // 말풍선과 대사창 모두 넘치면 폭을 조금씩 줄여 다시 나눈다.
+        for (let shrink = 1; shrink <= (balloon ? 6 : 8) && dialoguePagesOverflowBody(bodyEl, pages); shrink += 1) {
+          pages = paginateDialogueSegments(segmentsAll, { maxWidth: Math.max(1, baseWidth - shrink * 4), measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
+        }
         if (!balloon) {
-          for (let shrink = 1; shrink <= 8 && dialoguePagesOverflowBody(bodyEl, pages); shrink += 1) {
-            pages = paginateDialogueSegments(segmentsAll, { maxWidth: Math.max(1, baseWidth - shrink * 4), measure, maxLines, fallbackCharWidth: DIALOGUE_FALLBACK_CHAR_WIDTH });
-          }
           // 페이지를 나눈 **뒤에** 높이를 줄인다 — 줄 수 계산이 상자 높이를 먼저 봐야 하므로 순서가 바뀌면 순환한다.
           if (!face) fitDialogueBoxToPages(overlay, box, bodyEl, pages);
         }
@@ -1819,12 +1917,20 @@ export function createDialogueUI(
     const wasOpen = takeOverOverlay();
     return new Promise<number>((resolve, reject) => {
       const activeProject = (request.textContext?.project && "system" in request.textContext.project ? request.textContext.project as Project : undefined) ?? store.getCurrent();
-      const choiceLook = request.look ?? resolveDialogueLook(activeProject);
+      const choiceProjectForLook = !activeProject.system.dialogueStyle && activeProject.maps && activeProject.tilesets
+        ? { ...activeProject, system: { ...activeProject.system, dialogueStyle: effectiveDialogueStyleId(activeProject) } }
+        : activeProject;
+      const choiceLook = request.look ?? resolveDialogueLook(choiceProjectForLook);
       const rawVnLook = resolveVnLook(activeProject);
-      const effectiveVnLook = choiceLook.style === DUAL_FULLBODY_VEIL_PRESET_ID && (!rawVnLook || rawVnLook.source === "setting-default")
-        ? resolveAuthoredVnLook({ version: 1, preset: DUAL_FULLBODY_VEIL_PRESET_ID }, "setting-default")
+      const choiceStagePreset = choiceLook.style === CINEMATIC_BUST_VEIL_PRESET_ID || choiceLook.style === DUAL_FULLBODY_VEIL_PRESET_ID
+        ? choiceLook.style
+        : undefined;
+      const effectiveVnLook = choiceStagePreset && (!rawVnLook || rawVnLook.source === "setting-default")
+        ? resolveAuthoredVnLook({ version: 1, preset: choiceStagePreset }, "setting-default")
         : rawVnLook;
-      const isDualFullbodyVeil = choiceLook.style === DUAL_FULLBODY_VEIL_PRESET_ID || effectiveVnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID;
+      const isCinematicBustVeil = choiceLook.style === CINEMATIC_BUST_VEIL_PRESET_ID || effectiveVnLook?.preset === CINEMATIC_BUST_VEIL_PRESET_ID;
+      const isDualFullbodyVeil = !isCinematicBustVeil && (choiceLook.style === DUAL_FULLBODY_VEIL_PRESET_ID || effectiveVnLook?.preset === DUAL_FULLBODY_VEIL_PRESET_ID);
+      const isDualVeilStage = isDualFullbodyVeil || isCinematicBustVeil;
       // 선택지는 바로 앞 대사 상자와 같은 자리에 선다(같은 세션 안에서 창이 위로 뛰지 않게). 앞 창이 없으면 대사와 같은 규칙으로 정한다.
       const anchorPosition = wasOpen ? lastBoxPosition : undefined;
       const framePrevious = previousTextBox;
@@ -1832,16 +1938,16 @@ export function createDialogueUI(
       if (anchorPosition) overlay.dataset.dialoguePositionReason = "previous-box";
       const position = anchorPosition
         ? (overlay.classList.add(`position-${anchorPosition}`), anchorPosition)
-        : applyOverlayPosition(overlay, request, isDualFullbodyVeil);
+        : applyOverlayPosition(overlay, request, isDualVeilStage);
       lastBoxPosition = position;
       overlay.classList.add("choices-active");
       if (request.options.length >= 4) overlay.classList.add("choices-compact");
       const choicesWindow = dialogueBox("choices", "dialogue-box");
       applyDialogueLook(overlay, choicesWindow, choiceLook);
       applyVnLook(overlay, effectiveVnLook);
-      const uiScale = isDualFullbodyVeil ? Math.max(1, Math.round((logicalHostHeight(host) / PLAY_RESOLUTION.height) * 1000) / 1000) : 1;
-      if (isDualFullbodyVeil) {
-        overlay.dataset.dialogueStage = DUAL_FULLBODY_VEIL_PRESET_ID;
+      const uiScale = isDualVeilStage ? Math.max(1, Math.round((logicalHostHeight(host) / PLAY_RESOLUTION.height) * 1000) / 1000) : 1;
+      if (isDualVeilStage) {
+        overlay.dataset.dialogueStage = isCinematicBustVeil ? CINEMATIC_BUST_VEIL_PRESET_ID : DUAL_FULLBODY_VEIL_PRESET_ID;
         if (uiScale > 1) overlay.style.setProperty("--dialogue-ui-scale", String(uiScale));
         else overlay.style.removeProperty("--dialogue-ui-scale");
       } else {
@@ -1856,19 +1962,20 @@ export function createDialogueUI(
       applyDialogueScrim(scrim, choicesProfile, position);
       activeExitMs = choicesProfile.exitMs;
       const choiceBehindPortraits: HTMLElement[] = [];
-      if (isDualFullbodyVeil && (stageSlots.left || stageSlots.right)) {
+      if (isDualVeilStage && (stageSlots.left || stageSlots.right)) {
         overlay.classList.add("has-bust-face");
-        choicesWindow.classList.add("has-bust-face", "portrait-full", "portrait-full-tall");
+        choicesWindow.classList.add("has-bust-face", isCinematicBustVeil ? "portrait-bust" : "portrait-full", "portrait-full-tall");
         const hostHeight = logicalHostHeight(host);
+        const choiceStageMode = isCinematicBustVeil ? "bust" : "full";
         if (stageSlots.left) {
           const leftEl = renderFace({ ...stageSlots.left.face, position: "left" });
-          styleBehindPortrait(leftEl, hostHeight, stageSlots.left.face, true);
+          styleBehindPortrait(leftEl, hostHeight, stageSlots.left.face, choiceStageMode);
           choiceBehindPortraits.push(leftEl);
         }
         if (stageSlots.right) {
           const rightEl = renderFace({ ...stageSlots.right.face, position: "right" });
           rightEl.classList.add("dialogue-portrait-listener");
-          styleBehindPortrait(rightEl, hostHeight, stageSlots.right.face, true);
+          styleBehindPortrait(rightEl, hostHeight, stageSlots.right.face, choiceStageMode);
           choiceBehindPortraits.push(rightEl);
         }
       }
@@ -1902,8 +2009,12 @@ export function createDialogueUI(
       let sawKeyDown = false;
       let sawPointerDown = false;
       choicesEl.addEventListener("pointerdown", () => { sawPointerDown = true; });
+      let starterStage: StarterShowcaseHandle | null = null;
       const cleanup = (): void => {
         settled = true;
+        starterStage?.destroy();
+        starterStage = null;
+        overlay.classList.remove("has-starter-stage");
         document.removeEventListener("keydown", onKey);
         request.signal?.removeEventListener("abort", abort);
         if (cancelActiveChoice === abort) cancelActiveChoice = undefined;
@@ -1936,6 +2047,7 @@ export function createDialogueUI(
       const buttons: HTMLButtonElement[] = [];
       const setSelected = (nextIndex: number): void => {
         selectedIndex = nextIndex;
+        starterStage?.update(selectedIndex);
         buttons.forEach((button, buttonIndex) => {
           const selected = buttonIndex === selectedIndex;
           button.classList.toggle("selected", selected);
@@ -1982,12 +2094,13 @@ export function createDialogueUI(
         // 반복(repeat)만 CHOICE_REPEAT_STEP_MS 간격으로 늦춘다. 새로 누른 키는 늘 바로 옮긴다 —
         // 빠르게 두 번 찍어 두 줄 내리는 손을 막지 않는다. 스틱·가상패드도 같은 규칙을 받는다.
         const dir = directionForKey(key);
-        if (dir === "up" || dir === "down") {
+        const horizontalStarterStep = starterStage !== null && (dir === "left" || dir === "right");
+        if (dir === "up" || dir === "down" || horizontalStarterStep) {
           e.preventDefault();
           const now = performance.now();
           if (e.repeat && now - lastCursorStepAt < CHOICE_REPEAT_STEP_MS) return;
           lastCursorStepAt = now;
-          const delta = dir === "up" ? request.options.length - 1 : 1;
+          const delta = dir === "up" || dir === "left" ? request.options.length - 1 : 1;
           setSelected((selectedIndex + delta) % request.options.length);
           return;
         }
@@ -2049,6 +2162,13 @@ export function createDialogueUI(
       choicesWindow.append(choicesEl);
       if (frame) overlay.append(frame);
       overlay.append(choicesWindow, ...choiceBehindPortraits);
+      // 에메랄드 몬스터 수집 게임에서 스타터 3종 선택지이면 전용 3캡슐 + 능력치 UI 로 승격한다.
+      const starterSpecies = detectStarterChoiceSpecies(activeProject, request.options);
+      if (starterSpecies) {
+        overlay.classList.add("has-starter-stage");
+        starterStage = mountStarterShowcase(overlay, activeProject, starterSpecies, setSelected, pick);
+        starterStage.update(selectedIndex);
+      }
       // 질문은 타이핑되지 않는다. 창이 붙는 순간 한 번만 알린다 — 글자마다 갱신하면 질문이 조각나 읽힌다.
       if (promptId) {
         const announcement = el("div", {
@@ -2125,19 +2245,24 @@ export function createDialogueUI(
  */
 function placeBalloonNode(
   node: HTMLElement,
-  anchor: { readonly x: number; readonly y: number } | undefined,
+  anchor: { readonly x: number; readonly y: number; readonly footY?: number } | undefined,
   host: HTMLElement,
 ): void {
-  const hostWidth = logicalHostWidth(host);
-  const hostHeight = logicalHostHeight(host);
+  const container = node.offsetParent instanceof HTMLElement ? node.offsetParent : host;
+  const hostWidth = container.clientWidth > 0 ? Math.min(logicalHostWidth(host), container.clientWidth) : logicalHostWidth(host);
+  const hostHeight = container.clientHeight > 0 ? Math.min(logicalHostHeight(host), container.clientHeight) : logicalHostHeight(host);
   const width = node.offsetWidth;
   const height = node.offsetHeight;
-  const point = anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
+  const point: { readonly x: number; readonly y: number; readonly footY?: number } =
+    anchor ?? { x: hostWidth / 2, y: height + DIALOGUE_BALLOON_TAIL + DIALOGUE_BALLOON_EDGE * 2 };
+  const minTop = DIALOGUE_BALLOON_EDGE + (node.classList.contains("has-speaker") ? 13 : 0);
   const maxLeft = Math.max(DIALOGUE_BALLOON_EDGE, hostWidth - width - DIALOGUE_BALLOON_EDGE);
+  const maxTop = Math.max(minTop, hostHeight - height - DIALOGUE_BALLOON_EDGE);
   const left = Math.min(maxLeft, Math.max(DIALOGUE_BALLOON_EDGE, point.x - width / 2));
   let top = point.y - height - DIALOGUE_BALLOON_TAIL;
-  const below = top < DIALOGUE_BALLOON_EDGE;
-  if (below) top = Math.min(hostHeight - height - DIALOGUE_BALLOON_EDGE, point.y + DIALOGUE_BALLOON_BELOW);
+  const below = top < minTop;
+  if (below) top = point.footY !== undefined ? point.footY + DIALOGUE_BALLOON_TAIL : point.y + DIALOGUE_BALLOON_BELOW;
+  top = Math.min(maxTop, Math.max(minTop, top));
   node.style.left = `${Math.round(left)}px`;
   node.style.top = `${Math.round(top)}px`;
   node.classList.toggle("tail-up", below);
@@ -2457,7 +2582,11 @@ function applyDialogueLook(overlay: HTMLElement, box: HTMLElement, look: Dialogu
   if (look.context !== "speech") box.dataset.dialogueContext = look.context;
   // 외침은 감정 흔들림과 같은 규칙을 탄다 — 움직임 줄이기 안전망도 그대로 받는다.
   if (look.shake) box.dataset.dialogueShake = "1";
-  if (look.font) box.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
+  // 픽셀 격자 대화창에서는 픽셀 글꼴(galmuri9·galmuri11·neodgm) 지정만 덮어써서 부드러운 벡터 고딕(rounded)이 픽셀 맵 위에서 mixel 슬롭을 만들지 않게 한다(rom5-23).
+  // 시네마틱 흉상 베일(cinematic-bust-veil)은 고해상도 일러스트·산세리프 대화창이므로 벡터 글꼴을 그대로 허용한다.
+  if (look.font && (look.font === "galmuri9" || look.font === "galmuri11" || look.font === "neodgm" || look.style === "glass" || look.style === CINEMATIC_BUST_VEIL_PRESET_ID)) {
+    box.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
+  }
 }
 
 const vnVarNames = new WeakMap<HTMLElement, readonly string[]>();
@@ -2612,7 +2741,12 @@ type PendingLinePortrait = { readonly url: string; readonly kind: "bust" | "face
  */
 function unsettledLinePortraits(request: DialogueTextRequest, look: DialogueLook, project: Project): PendingLinePortrait[] {
   if (runningUnderTest() || typeof window === "undefined" || typeof Image === "undefined") return [];
-  if (look.hideFace || look.container === "balloon") return [];
+  if (look.hideFace) return [];
+  if (look.container === "balloon") {
+    const rid = request.face?.resourceId;
+    const isAuthoredBust = Boolean(rid && (request.face?.presentation === "bust" || rid.startsWith("appearance-bust_") || project.assets?.uploaded?.[rid]));
+    if (!isAuthoredBust) return [];
+  }
   const faces: FaceGraphic[] = [];
   if (request.face?.resourceId) {
     faces.push(request.face);
@@ -2655,14 +2789,15 @@ function dialoguePortraitMode(face: FaceGraphic | undefined): "face" | "bust" | 
   return face.presentation ?? facePresentationForResource(face.resourceId);
 }
 
-/** 흉상·전신이 그 자리(왼쪽/오른쪽)에서 화면 바깥을 보는가 — 원래 시선을 아는 그림만(모르면 그대로 둔다). */
-function portraitLooksOutward(resourceId: string, side: "left" | "right"): boolean {
-  const gaze = sharedPortraitNativeGaze(resourceId);
+/** 흉상·전신이 그 자리(왼쪽/오른쪽)에서 화면 바깥을 보는가 — 원래 시선을 아는 그림만(공용 세트 + 업로드 meta.nativeGaze). */
+function portraitLooksOutward(resourceId: string, side: "left" | "right", project?: Pick<Project, "assets">): boolean {
+  const gaze = sharedPortraitNativeGaze(resourceId) ?? project?.assets?.uploaded?.[resourceId]?.meta?.nativeGaze ?? null;
   return gaze !== null && gaze === side;
 }
 
 function renderFace(face: FaceGraphic): HTMLElement {
-  const url = safeResourceImageUrl(resolveAssetResourceUrl(face.resourceId, { project: store.getCurrent() }));
+  const currentProject = store.getCurrent();
+  const url = safeResourceImageUrl(resolveAssetResourceUrl(face.resourceId, { project: currentProject }));
   if (!url) {
     return el("div", {
       class: "dialogue-face missing",
@@ -2681,7 +2816,7 @@ function renderFace(face: FaceGraphic): HTMLElement {
         `dialogue-face-side-${side}`,
         face.flipHorizontally ? "flipped" : "",
         // 그림의 원래 시선이 화면 바깥쪽이면 거울로 뒤집어 대화창 가운데(상대)를 보게 한다. 저작된 flipped 는 그 위에서 한 번 더 뒤집는다.
-        portraitLooksOutward(face.resourceId, side) ? "gaze-mirror" : "",
+        portraitLooksOutward(face.resourceId, side, currentProject) ? "gaze-mirror" : "",
       ]
         .filter(Boolean)
         .join(" "),
@@ -2695,7 +2830,11 @@ function renderFace(face: FaceGraphic): HTMLElement {
         faceMode: mode,
         position: side,
         resourceId: face.resourceId,
-        portraitRender: sharedPortraitRendering(face.resourceId, store.getCurrent().system.portraitStyle),
+        portraitRender:
+          currentProject.system.dialogueStyle === CINEMATIC_BUST_VEIL_PRESET_ID
+          || currentProject.meta?.oprnVnLook?.preset === CINEMATIC_BUST_VEIL_PRESET_ID
+            ? "smooth"
+            : sharedPortraitRendering(face.resourceId, currentProject.system.portraitStyle),
       },
     });
     // 그림(또는 에메랄드 화면의 도트 변환본)이 준비될 때까지 숨긴다 — 빈 틀이 먼저 보였다(2026-10-21 아스트라 첫 10분 녹화).

@@ -1,0 +1,181 @@
+{
+  "batchId": "pirate_isles-b11",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b11.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b11",
+  "items": [
+    {
+      "id": "pi-treasure-heap",
+      "replacesKitId": "pi-treasure-heap",
+      "name": "huge heap of gold coins with goblets, a jewelled crown, pearls and a sword stuck",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "debris",
+        "보물",
+        "금화"
+      ],
+      "desc": "금화 큰 무더기(잔·보석 왕관·진주·꽂힌 칼). 보물 동굴. 아래 줄 막힘(윗부분은 뒤로 겹침).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-treasure-urn",
+      "replacesKitId": "pi-treasure-urn",
+      "name": "ornate clay urn with gold bands seen from above at 3/4, its wide open mouth full",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "container",
+        "보물",
+        "항아리"
+      ],
+      "desc": "금테 두른 보물 항아리(넓은 아가리에 보석·금화 가득). 보물 동굴. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-treasure-x",
+      "replacesKitId": "pi-treasure-x",
+      "name": "red painted X mark on the sand with a small dug mound, a buried treasure spot",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "flat",
+        "보물",
+        "해변"
+      ],
+      "desc": "보물 묻은 자리(모래 위 붉은 X 표시와 작은 흙더미, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tree-broad",
+      "replacesKitId": "pi-tree-broad",
+      "name": "broadleaf tropical tree with layered round canopy and short trunk",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "나무",
+        "밀림"
+      ],
+      "desc": "넓은잎 열대 나무(짙은 수관). 밀림·마을 뒤. 밑동 두 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tree-fruit",
+      "replacesKitId": "pi-tree-fruit",
+      "name": "mango tree with round canopy and orange fruit",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "나무",
+        "과일"
+      ],
+      "desc": "망고 나무(주황 열매). 마을 뜰·밭가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-wardrobe-ship",
+      "replacesKitId": "pi-wardrobe-ship",
+      "name": "tall dark wooden ship wardrobe seen from above at 3/4: deep top surface with a f",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "선장실",
+        "옷장",
+        "배"
+      ],
+      "desc": "배 옷장(문짝 둘, 윗면에 접은 담요). 북벽에 붙인다. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-well",
+      "replacesKitId": "pi-well",
+      "name": "round stone well with wooden roof and bucket",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "우물",
+        "마을"
+      ],
+      "desc": "돌 우물(나무 지붕·두레박).",
+      "source": "today-cull"
+    }
+  ]
+}

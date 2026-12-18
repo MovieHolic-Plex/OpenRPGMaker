@@ -7,16 +7,16 @@
 
 export const TITLE_STAGE_WIDTH = 320;
 
-/** 글자 한 개의 폭(em). */
+/** 글자 한 개의 폭(em). 굵은 도트 한글(Neo둥근모)은 실제 렌더 폭이 1em보다 넓어 1.12em으로 보수 어림한다. */
 function glyphEm(char: string): number {
   const code = char.codePointAt(0) ?? 0;
-  if (char === " ") return 0.35;
+  if (char === " ") return 0.38;
   if (code <= 0x7f) {
-    if (/[A-Z]/u.test(char)) return 0.75;
-    if (/[.,:;'!|]/u.test(char)) return 0.32;
-    return 0.6;
+    if (/[A-Z]/u.test(char)) return 0.8;
+    if (/[.,:;'!|]/u.test(char)) return 0.35;
+    return 0.64;
   }
-  return 1;
+  return 1.12;
 }
 
 /** 문자열 전체 폭(em), 자간 포함. */
@@ -39,18 +39,21 @@ export type TitleFit = {
  * 제목이 left(논리 px)에서 시작할 때 들어갈 글자 크기. basePx 가 한 줄에 들어가면 그대로,
  * 아니면 한 줄이 들어가는 가장 큰 크기(minOneLinePx 이상), 그것도 안 되면 두 줄이 들어가는 가장 큰 크기.
  */
-export function fitTitleText(text: string, options: { readonly left: number; readonly basePx: number; readonly letterSpacingEm: number; readonly minOneLinePx?: number; readonly minPx?: number; readonly rightMargin?: number }): TitleFit {
-  const availablePx = Math.max(60, TITLE_STAGE_WIDTH - options.left - (options.rightMargin ?? 14));
+export function fitTitleText(text: string, options: { readonly left: number; readonly basePx: number; readonly letterSpacingEm: number; readonly minOneLinePx?: number; readonly minPx?: number; readonly rightMargin?: number; readonly centered?: boolean }): TitleFit {
+  const margin = options.rightMargin ?? 18;
+  const availablePx = options.centered
+    ? Math.max(80, TITLE_STAGE_WIDTH - margin * 2)
+    : Math.max(60, TITLE_STAGE_WIDTH - options.left - margin);
   const em = estimateTextEm(text.trim(), options.letterSpacingEm);
   const minOne = options.minOneLinePx ?? Math.round(options.basePx * 0.74);
   const minPx = options.minPx ?? 12;
   const oneLineMax = Math.floor((availablePx / Math.max(0.01, em)) * 10) / 10;
   if (oneLineMax >= options.basePx) return { fontPx: options.basePx, lines: 1, availablePx };
   if (oneLineMax >= minOne) return { fontPx: Math.floor(oneLineMax), lines: 1, availablePx };
-  // 두 줄 — 줄바꿈 여유(낱말 경계에서 못 나눌 때의 손실)로 폭을 8% 깎는다.
-  const twoLineMax = Math.floor(((availablePx * 2 * 0.92) / Math.max(0.01, em)));
+  // 두 줄 — 줄바꿈 여유(낱말 경계에서 못 나눌 때의 손실)로 폭을 12% 깎는다.
+  const twoLineMax = Math.floor(((availablePx * 2 * 0.88) / Math.max(0.01, em)));
   const fontPx = Math.max(minPx, Math.min(options.basePx, twoLineMax));
-  const lines = Math.max(1, Math.min(3, Math.ceil((em * fontPx) / (availablePx * 0.96))));
+  const lines = Math.max(1, Math.min(3, Math.ceil((em * fontPx) / (availablePx * 0.92))));
   return { fontPx, lines, availablePx };
 }
 

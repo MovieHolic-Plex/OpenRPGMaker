@@ -44,52 +44,129 @@ function isLockPage(page: EventPage): boolean {
   return /_locked$/u.test(page.id) || /_open_\d+$/u.test(page.id) || (!pageHasTransfer(page) && /\(잠김\)$/u.test(page.name ?? ""));
 }
 
-function transferTargetMaps(event: GameEvent): Set<string> {
-  const targets = new Set<string>();
+interface TransferDest {
+  readonly mapId: string;
+  readonly x?: number;
+  readonly y?: number;
+}
+
+function transferDests(event: GameEvent): TransferDest[] {
+  const out: TransferDest[] = [];
   for (const page of event.pages ?? []) {
     for (const command of page.commands ?? []) {
-      if (command.kind === "transfer" && typeof command.mapId === "string") targets.add(command.mapId);
-    }
-  }
-  return targets;
-}
-
-function sharesTransferTarget(a: GameEvent, b: GameEvent): boolean {
-  const ta = transferTargetMaps(a);
-  if (ta.size === 0) return false;
-  for (const id of transferTargetMaps(b)) if (ta.has(id)) return true;
-  return false;
-}
-
-/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 목적지로 이어지는 맞닿은 이동 이벤트(같은 줄/열) — 두 칸 폭 문의 양쪽 반쪽만 함께 잠근다. */
-function findGateEvents(map: GameMap, x: number, y: number): GameEvent[] {
-  const transfers = map.events.filter(isTransferEvent);
-  const seeds = transfers.filter((event) => Math.abs(event.x - x) + Math.abs(event.y - y) <= 1);
-  if (seeds.length === 0) return [];
-  const anchor = seeds.find((event) => event.x === x && event.y === y) ?? seeds[0]!;
-  // 시작 칸에 바로 붙은 다른 방 문까지 한꺼번에 잠기지 않게 anchor 와 같은 목적지 맵인 씨앗만 묶는다.
-  const group = new Set<GameEvent>(seeds.filter((event) => event === anchor || sharesTransferTarget(anchor, event)));
-  let grew = true;
-  while (grew) {
-    grew = false;
-    for (const event of transfers) {
-      if (group.has(event) || !sharesTransferTarget(anchor, event)) continue;
-      const sameLine = event.x === anchor.x || event.y === anchor.y;
-      if (!sameLine) continue;
-      for (const member of group) {
-        if (Math.abs(member.x - event.x) + Math.abs(member.y - event.y) === 1) {
-          group.add(event);
-          grew = true;
-          break;
-        }
+      if (command.kind === "transfer" && typeof command.mapId === "string") {
+        out.push({
+          mapId: command.mapId,
+          ...(typeof command.x === "number" ? { x: command.x } : {}),
+          ...(typeof command.y === "number" ? { y: command.y } : {}),
+        });
       }
     }
   }
-  return [...group].sort((a, b) => a.y - b.y || a.x - b.x);
+  return out;
 }
 
-/** 문에서 한 걸음 물러설 방향. 준 칸이 문 앞 칸이면 그쪽, 아니면 가장자리에서 먼 걷기 가능 이웃. */
-function stepBackDir(project: Parameters<typeof isPassable>[0], map: GameMap, gate: GameEvent, hint: { x: number; y: number }, gateCells: ReadonlySet<string>): Dir | undefined {
+function sharesTransferMap(a: GameEvent, b: GameEvent): boolean {
+  const da = transferDests(a);
+  const db = transferDests(b);
+  return da.some((x) => db.some((y) => x.mapId === y.mapId));
+}
+
+function sharesNearbyTransferDest(a: GameEvent, b: GameEvent): boolean {
+  const da = transferDests(a);
+  const db = transferDests(b);
+  if (da.length === 0 || db.length === 0) return false;
+  for (const x of da) {
+    for (const y of db) {
+      if (x.mapId !== y.mapId) continue;
+      if (typeof x.x === "number" && typeof x.y === "number" && typeof y.x === "number" && typeof y.y === "number") {
+        if (Math.abs(x.x - y.x) + Math.abs(x.y - y.y) <= 2) return true;
+      } else {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+/** create_transfer_pair / 문 확장이 함께 생성한 다중 칸 개구부의 공통 줄기 ID(예: ev_gate_xxx_r1 → ev_gate_xxx). */
+function openingStem(eventId: string): string {
+  return eventId.replace(/_(?:[lrud]\d+|w\d+)$/u, "");
+}
+
+/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 개구부(동일 줄기 ID 인접·동일 목적지, 또는 레거시 동일 축 인접·앵커 목적지 공유) 다중 칸 이동 이벤트 전체를 함께 잠근다. */
+function findGateEvents(map: GameMap, x: number, y: number): { anchor: GameEvent; gates: GameEvent[] } | null {
+  const transfers = map.events.filter(isTransferEvent);
+  const seeds = transfers.filter((event) => Math.abs(event.x - x) + Math.abs(event.y - y) <= 1);
+  if (seeds.length === 0) return null;
+  const anchor = seeds.find((event) => event.x === x && event.y === y) ?? seeds[0]!;
+
+  // 1) create_transfer_pair / 문 확장이 함께 생성한 개구부 정체성(공통 줄기 ID):
+  //    멀리 떨어진 별개 문이나 다른 목적지 맵 문까지 묶지 않도록 앵커와 4방향으로 이어지고 같은 목적지 맵을 가리키는 인접 형제만 묶는다.
+  const stem = openingStem(anchor.id);
+  const sameStemPool = transfers.filter((event) => openingStem(event.id) === stem && sharesTransferMap(anchor, event));
+  if (sameStemPool.length > 1) {
+    const stemGroup = new Set<GameEvent>([anchor]);
+    let grew = true;
+    while (grew && stemGroup.size < 16) {
+      grew = false;
+      for (const ev of sameStemPool) {
+        if (stemGroup.has(ev)) continue;
+        for (const member of stemGroup) {
+          if (Math.abs(member.x - ev.x) + Math.abs(member.y - ev.y) === 1) {
+            stemGroup.add(ev);
+            grew = true;
+            break;
+          }
+        }
+        if (stemGroup.size >= 16) break;
+      }
+    }
+    if (stemGroup.size > 1) {
+      return { anchor, gates: [...stemGroup].sort((a, b) => a.y - b.y || a.x - b.x) };
+    }
+  }
+
+  // 2) 레거시(공통 줄기 ID 없이 수동 배치된 인접 문): 모서리로 꺾이지 않게 같은 행/열의 인접 형제 중 앵커와 목적지 맵을 공유하고 착지가 가까운 칸만 확장한다.
+  const group = new Set<GameEvent>([anchor]);
+  const expandAxis = (axis: "row" | "col"): GameEvent[] => {
+    const line = new Set<GameEvent>([anchor]);
+    let grew = true;
+    while (grew && line.size < 16) {
+      grew = false;
+      for (const event of transfers) {
+        if (line.has(event)) continue;
+        if (axis === "row" && event.y !== anchor.y) continue;
+        if (axis === "col" && event.x !== anchor.x) continue;
+        if (!sharesTransferMap(anchor, event)) continue;
+        for (const member of line) {
+          if (Math.abs(member.x - event.x) + Math.abs(member.y - event.y) === 1 && sharesNearbyTransferDest(member, event)) {
+            line.add(event);
+            grew = true;
+            break;
+          }
+        }
+        if (line.size >= 16) break;
+      }
+    }
+    return [...line];
+  };
+  const horiz = expandAxis("row");
+  const vert = expandAxis("col");
+  const chosen = horiz.length >= vert.length ? horiz : vert;
+  for (const ev of chosen) group.add(ev);
+  return { anchor, gates: [...group].sort((a, b) => a.y - b.y || a.x - b.x) };
+}
+
+/** 문에서 한 걸음 물러설 방향. 준 칸이 문 앞 칸이면 그쪽(다중 칸 대문 형제 칸들도 anchor→hint 방향을 동일하게 따름), 아니면 가장자리에서 먼 걷기 가능 이웃. */
+function stepBackDir(
+  project: Parameters<typeof isPassable>[0],
+  map: GameMap,
+  gate: GameEvent,
+  hint: { x: number; y: number },
+  gateCells: ReadonlySet<string>,
+  anchorDir?: Dir,
+): Dir | undefined {
   const open = DIRS.filter(({ dx, dy }) => {
     const nx = gate.x + dx;
     const ny = gate.y + dy;
@@ -98,6 +175,10 @@ function stepBackDir(project: Parameters<typeof isPassable>[0], map: GameMap, ga
   if (open.length === 0) return undefined;
   const hinted = open.find(({ dx, dy }) => gate.x + dx === hint.x && gate.y + dy === hint.y);
   if (hinted) return hinted.dir;
+  if (anchorDir) {
+    const sameSide = open.find((d) => d.dir === anchorDir);
+    if (sameSide) return sameSide.dir;
+  }
   const edgeDistance = (px: number, py: number): number => Math.min(px, py, map.width - 1 - px, map.height - 1 - py);
   let best = open[0]!;
   for (const candidate of open) {
@@ -188,14 +269,16 @@ const lockDoor: ToolDefinition = {
     } else if (hasOne || hasAny) {
       throw new ToolError("unlock:true 와 unlockWhen/unlockWhenAny 는 함께 쓰지 않습니다.", { code: "invalid-args" });
     }
-    const gates = findGateEvents(map, x, y);
-    if (gates.length === 0) {
+    const found = findGateEvents(map, x, y);
+    if (!found || found.gates.length === 0) {
       throw new ToolError(`${map.name}(${map.id}) 의 (${x},${y}) 근처에 이동(transfer) 이벤트가 없습니다 — find_events 로 문 자리를 확인하거나 create_transfer_pair 로 문을 먼저 만드세요.`, { code: "no-door", mapId: map.id, x, y });
     }
+    const { anchor, gates } = found;
     const parsed = unlock ? undefined : parseAlternatives(draft, hasAny ? args.unlockWhenAny : [args.unlockWhen]);
     const stepBack = args.stepBack !== false;
     const speaker = typeof args.speaker === "string" && args.speaker.trim() ? args.speaker.trim() : undefined;
     const gateCells = new Set(gates.map((gate) => `${gate.x},${gate.y}`));
+    const anchorDir = DIRS.find(({ dx, dy }) => anchor.x + dx === x && anchor.y + dy === y)?.dir;
     const warnings: string[] = [...(parsed?.notes ?? [])];
     const pagesOut: Array<{ eventId: string; pageIds: string[] }> = [];
 
@@ -226,7 +309,7 @@ const lockDoor: ToolDefinition = {
       const isBumpDoor = !isPassable(draft, map, gate.x, gate.y);
       const shouldStepBack = args.stepBack === true || (stepBack && !isBumpDoor);
       if (shouldStepBack) {
-        const dir = stepBackDir(draft, map, gate, { x, y }, gateCells);
+        const dir = stepBackDir(draft, map, gate, { x, y }, gateCells, anchorDir);
         if (dir) commands.push({ kind: "moveEvent", eventId: "@player", route: { moves: [{ kind: "move", dir }], repeat: false, wait: true } });
         else warnings.push(`문 (${gate.x},${gate.y}) 주변에 걸어서 물러설 칸이 없어 stepBack 을 넣지 않았습니다.`);
       }

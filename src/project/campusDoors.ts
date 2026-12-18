@@ -26,7 +26,8 @@ export interface CampusDoorCells {
 
 export function campusDoorCells(kit: CampusKit): CampusDoorCells | undefined {
   if (!kit.door || kit.height < 2) return undefined;
-  return { dx: kit.door.dx, w: kit.door.w, topRow: kit.height - 2, bottomRow: kit.height - 1 };
+  const bottomRow = Math.min(kit.height - 1, Math.max(1, kit.door.dy ?? kit.height - 1));
+  return { dx: kit.door.dx, w: kit.door.w, topRow: bottomRow - 1, bottomRow };
 }
 
 /** 키트가 문 칸에 쓰는 (윗층/바닥층) 타일 번호. 문 그림 판정의 기준이다. */

@@ -265,7 +265,7 @@ describe("editorPanelsSuite", () => {
       const panel = renderAiChatPanel();
       document.body.append(panel);
       const delegate = panel.querySelector<HTMLButtonElement>("[data-testid='ai-export']");
-      const action = panel.querySelector<HTMLButtonElement>("[data-testid='ai-command-menu-export']");
+      const action = panel.querySelector<HTMLButtonElement>("[data-testid='ai-more-export']");
       if (!delegate || !action) throw new Error("export controls missing");
       expect(delegate.disabled).toBe(false);
       const underlay = document.createElement("div");

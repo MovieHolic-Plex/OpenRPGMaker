@@ -22,6 +22,20 @@ export const BEODEUL_KIT_INTERIOR: Readonly<Record<string, readonly string[]>> =
   "bd-facility-village-hall": ["waiting_room", "study"], "bd-facility-guardhouse": ["guard_room"], "bd-facility-prison": ["jail", "guard_room"], "bd-facility-library": ["library"],
   "bd-facility-bakery": ["bakery_shop"], "bd-facility-smithy": ["forge"], "bd-facility-brewery": ["brewery"], "bd-facility-warehouse": ["storeroom"], "bd-facility-granary": ["storeroom"],
   "bd-facility-stable": ["stable"], "bd-facility-general-shop": ["general_store"], "bd-facility-weapon-shop": ["weapon_shop"], "bd-facility-apothecary": ["pharmacy_shop"], "bd-facility-carpenter": ["carpentry"],
+  // 클래식 RPG 2-Layer 항구·마을 가옥(cat73·cat74, bd-bgen-m100-erpg-*)
+  "bd-bgen-m100-erpg-harbor-guild-inn": ["tavern"],
+  "bd-bgen-m100-erpg-port-council-hall": ["waiting_room", "study"],
+  "bd-bgen-m100-erpg-log-carpenter-home": ["carpentry"],
+  "bd-bgen-m100-erpg-crossgable-merchant-house": ["general_store", "living"],
+  "bd-bgen-m100-erpg-quay-tavern": ["tavern"],
+  "bd-bgen-m100-erpg-harbor-warehouse-hall": ["storeroom"],
+  "bd-bgen-m100-erpg-village-bakery": ["bakery_shop"],
+  "bd-bgen-m100-erpg-herbalist-chalet": ["pharmacy_shop"],
+  "bd-bgen-m100-erpg-weapon-armor-shop": ["weapon_shop"],
+  "bd-bgen-m100-erpg-general-goods-store": ["general_store"],
+  "bd-bgen-m100-erpg-blacksmith-forge": ["forge"],
+  "bd-bgen-m100-erpg-village-chapel": ["chapel"],
+  "bd-bgen-m100-erpg-adventurer-guild": ["great_hall", "study"],
 };
 
 /** 문 달린 킷마다 tier: 태그(없을 때만)와 표의 interior: 태그(없을 때만)를 적는다. 바뀐 킷 수. */

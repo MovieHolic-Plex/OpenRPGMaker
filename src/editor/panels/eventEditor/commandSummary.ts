@@ -11,6 +11,7 @@ import {
   timerIdLabel,
 } from "./options";
 import { formatWeightedBranchSummary } from "./weightedBranchTable";
+import { formatChanceSummary } from "@/project/eventCommands/chanceCommand";
 import { findBgmTrack } from "@/assets/bgmCatalog";
 import { SE_CATALOG } from "@/assets/seCatalog";
 import { parseFieldFxId, type ContainerStyle } from "@/project/containerFx";
@@ -172,6 +173,7 @@ const commandSummaryPartHandlers: CommandSummaryPartHandlers = {
     ...(cmd.consume ? [plainPart(" · "), valuePart("소모")] : [])
   ),
   fork: (cmd) => commandLine("조건 분기", valuePart(conditionSummary(cmd.condition))),
+  chance: (cmd) => commandLine("확률", valuePart(formatChanceSummary(cmd.branches, cmd.resultVariableId))),
   wait: (cmd) => {
     if (cmd.variableId?.trim()) {
       return commandLine("대기", plainPart("변수 "), recordPart("variable", cmd.variableId));
@@ -754,6 +756,8 @@ function weatherLabel(kind: Extract<Command, { kind: "setWeather" }>["weather"])
     case "storm": return "폭풍";
     case "snow": return "눈";
     case "fog": return "안개";
+    case "meteor": return "유성우";
+    case "petals": return "꽃잎";
   }
 }
 
@@ -876,7 +880,7 @@ function weightedBranchSummaryParts(
   const resultVariableId = String(cmd.fields.resultVariableId ?? "").trim();
   const variableName = resultVariableId ? recordName("variable", resultVariableId) : undefined;
   const summary = formatWeightedBranchSummary(table, resultVariableId, variableName);
-  return commandLine("가중 분기", valuePart(summary));
+  return commandLine("확률", valuePart(summary));
 }
 
 function m2NumericValueLabel(cmd: Extract<Command, { kind: "m2Command" }>): string {
@@ -1092,7 +1096,7 @@ function page3M2SummaryParts(
     case "Show Screen":
       return commandLine(labelOf("화면 표시"), valuePart(hideShowFadeLabel(str("value") || str("transition"), "페이드 인")));
     case "Tint Screen": {
-      const color = str("value") || str("color") || "기본";
+      const color = str("value") || str("color") || "neutral";
       const duration = tintDurationMs(cmd.fields);
       // 채도·흑백·세피아가 중립이 아니면 요약에 덧붙인다. 옛 명령(필드 없음)의 요약은 그대로다.
       const filter = screenFilterFromFields(cmd.fields);
@@ -1103,7 +1107,7 @@ function page3M2SummaryParts(
       ].filter(Boolean);
       return commandLine(
         labelOf("화면 색조 변경"),
-        valuePart(color),
+        valuePart(m2ScreenColorLabel(color)),
         plainPart(" · "), valuePart(duration > 0 ? `${duration}ms` : "즉시 전환"),
         ...(filterParts.length > 0 ? [plainPart(" · "), valuePart(filterParts.join(" "))] : [])
       );
@@ -1345,6 +1349,8 @@ function m2WeatherValueLabel(value: string): string {
   if (raw.startsWith("storm")) return "폭풍";
   if (raw.startsWith("snow")) return "눈";
   if (raw.startsWith("fog")) return "안개";
+  if (raw.startsWith("meteor")) return "유성우";
+  if (raw.startsWith("petal")) return "꽃잎";
   if (raw === "none" || raw === "" || raw === "clear") return "맑음";
   // "rain,0.5" style runtime strings
   const head = raw.split(",")[0]?.trim() ?? raw;
@@ -1352,6 +1358,8 @@ function m2WeatherValueLabel(value: string): string {
   if (head === "storm") return "폭풍";
   if (head === "snow") return "눈";
   if (head === "fog") return "안개";
+  if (head === "meteor") return "유성우";
+  if (head === "petals") return "꽃잎";
   if (head === "none") return "맑음";
   return value || "맑음";
 }
@@ -1494,6 +1502,11 @@ export function forkConditionSentence(condition: Extract<Command, { kind: "fork"
 /** The event list's fork row: 「만약 <조건 문장>」. */
 export function forkSentenceParts(cmd: Extract<Command, { kind: "fork" }>): readonly CommandSummaryToken[] {
   return [plainPart("만약 "), valuePart(forkConditionSentence(cmd.condition))];
+}
+
+/** The event list's chance row: 「확률로 <결과 · 퍼센트>」. */
+export function chanceSentenceParts(cmd: Extract<Command, { kind: "chance" }>): readonly CommandSummaryToken[] {
+  return [plainPart("확률로 "), valuePart(formatChanceSummary(cmd.branches, cmd.resultVariableId))];
 }
 
 function conditionSummary(condition: Extract<Command, { kind: "fork" }>['condition']): string {

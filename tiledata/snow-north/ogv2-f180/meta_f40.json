@@ -1,0 +1,119 @@
+[
+  {
+    "id": "sn-f18-in-wall-stave-meadhall",
+    "name": "바이킹 통나무 대회당 목조 판벽·방패 창 걸이 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "interior",
+      "wall",
+      "mead-hall",
+      "stave",
+      "viking",
+      "shield",
+      "spear",
+      "torch",
+      "seamless"
+    ],
+    "description": "3/4 상단 용 매듭 서까래 코니스와 타르 칠한 어두운 가문비나무 수직 통판 벽면 위에 진홍·남색 4분할 원형 바이킹 방패와 교차한 강철 창 한 쌍, 연철 벽 횃불 스콘스 및 조각 웨인스코트·화강암 기단을 갖춘 좌우 심리스 대회당 실내 벽체"
+  },
+  {
+    "id": "sn-f18-in-wall-frost-sanctum",
+    "name": "북방 빙하 화강암·오로라 첨두창 대성당 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "interior",
+      "wall",
+      "cathedral",
+      "sanctum",
+      "granite",
+      "frost-crystal",
+      "aurora",
+      "lancet",
+      "seamless"
+    ],
+    "description": "서리 수정 홈이 박힌 3/4 피오르 화강암 코니스와 다발 기둥, 청록·에메랄드빛 오로라 밤하늘과 창가 성에가 빛나는 고딕 첨두창, 3지 은촛대 벽등 및 맹아케이드 화강암 기단을 갖춘 좌우 심리스 성소 실내 벽체"
+  },
+  {
+    "id": "sn-f18-in-jarl-dragon-throne",
+    "name": "쌍용머리 다크 가문비 야를 고좌·북극곰 모피 보좌",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "interior",
+      "furniture",
+      "throne",
+      "jarl",
+      "high-seat",
+      "dragon",
+      "polar-bear",
+      "granite"
+    ],
+    "description": "강철 징과 띠쇠를 박은 8각 피오르 화강암 계단 연단 위로 황금 매듭 박공 등받이와 좌우 쌍용머리 기둥(온드베기스술루르)이 솟아 있고, 순백의 북극곰 통모피와 머리·발톱이 풍성하게 드리워진 바이킹 야를의 고좌(하세티)"
+  },
+  {
+    "id": "sn-f18-in-meadhall-banquet-table",
+    "name": "바이킹 대회당 가문비 장식탁·통멧돼지 구이 성찬상",
+    "type": "furniture",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "interior",
+      "furniture",
+      "table",
+      "banquet",
+      "feast",
+      "mead-hall",
+      "roast-boar",
+      "drinking-horn",
+      "bench"
+    ],
+    "description": "진홍 직조 러너를 깐 6타일 장대 가문비나무 가교 식탁 위에 사과를 문 통멧돼지 구이 은쟁반, 연철 3지 촛대, 거품이 넘치는 황동 테 뿔잔 세 개, 땋은 호밀빵·치즈·벌꿀주 통잔을 차리고 늑대 모피 벤치를 곁들인 대회당 연회 식탁"
+  },
+  {
+    "id": "sn-f18-in-longhouse-hearth-pit",
+    "name": "롱하우스 화강암 경계석 중앙 화덕·연철 걸이 스튜 가마솥",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "interior",
+      "furniture",
+      "hearth",
+      "fire-pit",
+      "longhouse",
+      "cauldron",
+      "spit",
+      "stew"
+    ],
+    "description": "다듬은 피오르 화강암 경계석으로 두른 롱하우스 중앙 장방형 화덕 안에서 가문비 장작불이 타오르고, 용소용돌이 연철 걸이대에 매달린 둥근 무쇠 가마솥에서 따끈한 고기 스튜가 끓으며 나무 국자와 부지깽이가 놓인 실내 화덕"
+  },
+  {
+    "id": "sn-f18-in-polar-pelt-fur-bed",
+    "name": "북방 조각 가문비 침상·북극곰 늑대 모피 침구와 발치 궤짝",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "interior",
+      "furniture",
+      "bed",
+      "bedstead",
+      "polar-bear",
+      "wolf-fur",
+      "chest",
+      "bolster"
+    ],
+    "description": "우르네스 매듭을 조각한 묵직한 다크 가문비나무 침대 틀 위에 금사 띠를 두른 진홍 양모 원통 베개와 은회색 늑대 모피·두툼한 순백 북극곰 모피 이불을 겹겹이 덮고, 침대 발치에 띠쇠 박힌 조각 수납 궤짝을 배치한 북방 침상"
+  }
+]

@@ -55,7 +55,7 @@ export async function runFinishAutoBuild(env: PiAssistantV2Env, session: V2Sessi
   if (env.ctx.project.gameBlueprint) {
     const whole = blueprintTurn(env);
     for (const stage of phase("blueprint")) if (whole || stage.ownWork) await timedStage(`blueprint:${stage.id}`, () => recordedRun(ctx, stage));
-    if (ctx.done.length) ctx.autoPath = [`[자동으로 지음] 청사진이 엔딩까지 이어지지 않거나 길목·출구가 막혀 함수가 대신 지었다 — 최종 보고에 「자동으로 지음:」으로 이 목록을 그대로 적는다(네가 지었다고 쓰지 않는다):`, ...ctx.done.map((d) => `- ${d}`), `대사를 다듬으려면 build_blueprint_path{steps:[{id,lines,lockedLines}]} 로 다시 부른다(같은 이벤트를 고쳐 쓴다). ${worldOf(env.ctx.project)?.composer ? "세계 장소는 구성기가 한 번에 깐 맵이라 다시 짓지 않는다 — 꾸미려면 place_object·add_people." : "자동으로 지은 장소를 꾸미려면 edit_place·dress_room."}`].join("\n");
+    if (ctx.done.length) ctx.autoPath = [`[자동으로 지음] 청사진이 엔딩까지 이어지지 않거나 길목·출구가 막혀 함수가 대신 지었다 — 최종 보고에 「자동으로 지음:」으로 이 목록을 그대로 적는다(네가 지었다고 쓰지 않는다):`, ...ctx.done.map((d) => `- ${d}`), `대사를 다듬으려면 build_blueprint_path{steps:[{id,lines,lockedLines}]} 로 다시 부른다(같은 이벤트를 고쳐 쓴다). ${worldOf(env.ctx.project)?.composer ? "세계 장소는 구성기가 한 번에 깐 맵이라 다시 짓지 않는다 — 꾸미려면 place_object·add_people." : "장소를 고치려면 review_layout·edit_place(layoutPatch)를 쓴다."}`].join("\n");
   }
   if (buildsWholeGame(env.ctx.project, env.request.task)) {
     for (const stage of phase("assembly")) await timedStage(`assembly:${stage.id}`, () => recordedRun(ctx, stage));

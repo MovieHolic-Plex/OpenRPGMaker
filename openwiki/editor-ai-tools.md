@@ -568,10 +568,18 @@ CLI는 UI 의도 분류 요청을 대신하지 않는다. 에디터 채팅과 �
 
 
 
-## 조수 웹 검색 도구 (2026-09-21)
+## 조수 웹 검색 도구 (2026-09-21 · 2026-12-06 로컬 CLI 내장 검색 전환)
 
-조수가 `web_search({query})` 로 인터넷을 검색한다. 레지스트리 등록은 `src/editor/tools/webSearchTool.ts`,
-업스트림 계약은 `scripts/lib/codexWebSearchRuntime.ts`, Pi 배선은 `scripts/lib/piAgentRuntime.ts` 다.
+- **로컬 CLI 경로(`local-cli:claude|codex|agy|gemini`)는 각 CLI 자신의 내장 웹 검색만 선별 허용한다(2026-12-06).**
+  Claude·Gemini·Agy 단독 사용자가 Codex(ChatGPT) 로그인 없이도 자기 구독으로 검색할 수 있게, 셸·파일·브라우저·`WebFetch`는
+  계속 차단한 채 웹 검색 도구 하나만 연다(`claude`: `--tools WebSearch` + `--allowedTools WebSearch,mcp__oprn`,
+  `codex`: `web_search="live"`, `gemini`: `EXCLUDED_BUILTINS`에서 `google_web_search`만 해제,
+  `agy`: `search_web` 허용 및 `native_tool_start/end` 브리지). 리드 오케스트레이터·`smallTask`·보조 `complete()`에서는 끄고,
+  로컬 CLI 세션에는 Codex OAuth에 묶인 MCP `web_search`를 중복 선언하지 않는다. 각 CLI의 네이티브 웹 검색 이벤트는
+  `LocalCliEvent`의 `native_tool_start` / `native_tool_end` → `tool_execution_start/end (name:"web_search")`로 브리지돼
+  편집기 상태바·활동 로그·웹 검색 통계와 동일하게 연동된다.
+- **비-CLI(직접 API) 경로는 기존 `web_search({query})`를 유지한다.** 레지스트리 등록은 `src/editor/tools/webSearchTool.ts`,
+  업스트림 계약은 `scripts/lib/codexWebSearchRuntime.ts`, Pi 배선은 `scripts/lib/piAgentRuntime.ts` 다.
 
 - **검색 엔진은 Codex(ChatGPT) 백엔드다.** 조수 제공자가 Antigravity(Gemini) · Claude(공장 기본, 2026-11-16)여도 검색은
   ChatGPT 구독 자격으로 나간다 — `tools:[{type:"web_search"}]` + `stream:true` 계약을 실측으로 고정했다

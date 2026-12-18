@@ -35,7 +35,7 @@
   "ca35dfc28d89": "[database] nowrap",
   "d00f70b7c44a": "[database] auto",
   "d3579a4f7854": "[database] block",
-  "d3af93665420": "[database] 700 10.5px/1.2 var(--font-ui)",
+  "d3af93665420": "[database] 700 11px/1.25 var(--font-ui)",
   "d6f7dd6997f9": "[database] clip",
   "dd89f30ef9e5": "[database] normal",
   "de15a77fa78a": "[database] var(--db-studio-accent-border, color-mix(in srgb, var(--accent) 16%, transparent))",

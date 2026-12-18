@@ -1,6 +1,12 @@
 // 청사진 단계 조건 고치기(끝맺음) — 조건이 빈 단계 페이지 채우기(fillUnsetStepConditions), 문을 여는 단계 잠그기(gateOpenSteps). 걷기·검사는 blueprint.ts.
 import type { GameEvent, GameMap, Project } from "@/project/types";
-import { Obj, obj, findMap, findEvent, pagesOf, settersOf, eventSetter, pageNeeds, hasCommands, walkBlueprint } from "./blueprint";
+import { Obj, obj, findMap, findEvent, pagesOf, settersOf, eventSetter, pageNeeds, hasCommands, walk, walkBlueprint } from "./blueprint";
+import { josa } from "./blueprintPathNames";
+
+const STOP_KINDS = new Set(["transfer", "gameOver", "returnToTitle", "ending", "endGame", "triggerEnding", "battleProcessing"]);
+const DONE_STOP_KINDS = new Set(["transfer", "gameOver", "returnToTitle", "triggerEnding", "battleProcessing"]);
+const SPECIAL_KINDS = new Set(["battleProcessing", "transfer", "shop", "inputNumber", "choices", "presentItem", "startBattle"]);
+const AUTO_TRIGGERS = new Set(["auto", "parallel", "autorun"]);
 
 /**
  * 어디서도 안 켜지는 단계 조건을 앞 단계 이벤트가 켜게 한다(결정적, 출하 전 끝맺음).
@@ -21,9 +27,9 @@ export function fillUnsetStepConditions(project: Project): string[] {
   const switchIds = new Set(((project.switches ?? []) as unknown as { id: unknown }[]).map((s) => String(s.id)));
   const itemIds = new Set(((project.database.items ?? []) as unknown as { id: unknown }[]).map((s) => String(s.id)));
   for (const b of unset) {
-    const m = /^(\S+) (\S+) needs (\S+)$/u.exec(b.evidence);
-    if (!m) continue;
-    const k = resolved.findIndex((r) => r.step.id === m[1] && r.ev?.id === m[2]);
+    const parts = b.evidence.split(" ");
+    if (parts.length !== 4 || parts[2] !== "needs") continue;
+    const k = resolved.findIndex((r) => r.step.id === parts[0] && r.ev?.id === parts[1]);
     if (k <= 0) continue;
     let p = k - 1;
     while (p >= 0 && (!resolved[p]!.ev || resolved[p]!.ev === resolved[k]!.ev)) p--;
@@ -33,18 +39,20 @@ export function fillUnsetStepConditions(project: Project): string[] {
     for (let j = 0; j < p; j++) { const ev = resolved[j]!.ev; if (!ev) continue; const s = eventSetter(project, ev); for (const id of [...s.switches, ...s.items, ...s.variables]) have.add(id); }
     const pages = pagesOf(prev.ev!);
     let page: Obj | undefined;
-    // 증거를 내밀어야 넘어가는 페이지(추리 용의자 「· 증거」)가 있으면 그 페이지 — 증거를 앞 단계가 아닌 조사 칸이 주면(evidenceOnThing) have 에 없어
-    // 말만 걸면 도는 첫 페이지가 골라져 증거 없이 조건이 켜졌다(2026-10-29 vm5 argon 추리 재생).
-    // 단, 그 페이지의 조건이 앞 단계 결과이거나 그 페이지가 내밀게 하는 증거일 때만 — 앞 단계와 뒤 지목 단계가 같은 사람이면 지목 페이지(뒤 단계 자백·
-    // 탐문 스위치가 조건)가 골라져 첫 단계 조건이 엔딩 갈래 안에서야 켜졌다(2026-10-29 vm3 argon 추리 회귀: 「사건 조사 시작」이 범인 지목 안에).
-    const presentedIds = (pg: Obj): Set<string> => new Set([...JSON.stringify(pg.commands ?? []).matchAll(/"itemIds":\[([^\]]*)\]/gu)].flatMap((x) => [...x[1]!.matchAll(/"([^"]+)"/gu)].map((y) => y[1]!)));
+    const presentedIds = (pg: Obj): Set<string> => {
+      const out = new Set<string>();
+      walk(pg.commands, (c) => {
+        if (Array.isArray(c.itemIds)) for (const id of c.itemIds) if (typeof id === "string") out.add(id);
+      });
+      return out;
+    };
     page = [...pages].reverse().find((pg) => hasCommands(pg) && JSON.stringify(pg.commands).includes('"presentItem"')
       && pageNeeds(pg).every((n) => have.has(n.id) || presentedIds(pg).has(n.id)));
     if (!page) for (let i = pages.length - 1; i >= 0; i--) if (hasCommands(pages[i]!) && pageNeeds(pages[i]!).every((n) => have.has(n.id))) { page = pages[i]; break; }
     if (!page) continue;
     const commands = page.commands as Obj[];
     const add: Obj[] = [];
-    for (const id of m[3]!.split(",")) {
+    for (const id of parts[3]!.split(",")) {
       if (JSON.stringify(commands).includes(`"${id}"`)) continue;
       if (switchIds.has(id)) add.push({ kind: "setSwitch", switchId: id, value: true });
       else if (itemIds.has(id)) add.push({ kind: "changeItem", itemId: id, op: "+=", amount: 1 });
@@ -54,13 +62,13 @@ export function fillUnsetStepConditions(project: Project): string[] {
     // (2026-10-29 vm5 argon 추리: 「모든 단서」가 상인 오언에게 말만 걸면 켜져 증거를 안 내밀어도 지목이 열렸다).
     const presented = ((): Obj[] | undefined => {
       const seen: Obj[] = [];
-      const walk = (list: unknown): void => { if (!Array.isArray(list)) return; for (const c of list as Obj[]) { if (!c || typeof c !== "object") continue; if (c.kind === "presentItem") seen.push(c); for (const v of Object.values(c)) if (Array.isArray(v)) { walk(v); for (const o of v as Obj[]) if (o && typeof o === "object" && Array.isArray(o.branch)) walk(o.branch); } } };
-      walk(commands);
+      const walkPresent = (list: unknown): void => { if (!Array.isArray(list)) return; for (const c of list as Obj[]) { if (!c || typeof c !== "object") continue; if (c.kind === "presentItem") seen.push(c); for (const v of Object.values(c)) if (Array.isArray(v)) { walkPresent(v); for (const o of v as Obj[]) if (o && typeof o === "object" && Array.isArray(o.branch)) walkPresent(o.branch); } } };
+      walkPresent(commands);
       const right = seen.map((c) => ((c.options ?? []) as Obj[])[0]).find((o) => Array.isArray(o?.branch));
       return right ? right.branch as Obj[] : undefined;
     })();
     const into = presented ?? commands;
-    const stop = into.findIndex((c) => /^(transfer|gameOver|returnToTitle|ending|endGame|triggerEnding|battleProcessing)$/u.test(String(c.kind ?? "")));
+    const stop = into.findIndex((c) => STOP_KINDS.has(String(c.kind ?? "")));
     into.splice(stop < 0 ? into.length : stop, 0, ...add);
     notes.push(`청사진 ${resolved[k]!.step.id} 「${resolved[k]!.step.event}」 의 조건 ${add.map((c) => String(c.switchId ?? c.itemId)).join("·")} 을 앞 단계 「${prev.step.event}」 가 켜게 했다.`);
   }
@@ -74,9 +82,11 @@ export function fillUnsetStepConditions(project: Project): string[] {
 export function markStepDone(project: Project, map: GameMap, ev: GameEvent, step: { readonly id: string; readonly gives: string }): { ev: GameEvent; cond: Obj; name: string } {
   const id = `sw_bp_${String(step.id).replace(/[^A-Za-z0-9_]/gu, "_")}_done`;
   const switches = ((project as unknown as { switches?: { id: string; name: string }[] }).switches ??= []);
-  const name = /«([^»]+)»/u.exec(step.gives)?.[1] ?? step.gives;
+  const open = step.gives.indexOf("«");
+  const close = open >= 0 ? step.gives.indexOf("»", open + 1) : -1;
+  const name = close > open ? step.gives.slice(open + 1, close) : step.gives;
   if (!switches.some((s) => s.id === id)) switches.push({ id, name: name.slice(0, 40) });
-  const stop = (commands: Obj[]) => { const i = commands.findIndex((c) => /^(transfer|gameOver|returnToTitle|triggerEnding|battleProcessing)$/u.test(String(c.kind ?? ""))); return i < 0 ? commands.length : i; };
+  const stop = (commands: Obj[]) => { const i = commands.findIndex((c) => DONE_STOP_KINDS.has(String(c.kind ?? ""))); return i < 0 ? commands.length : i; };
   const anyGated = pagesOf(ev).some((pg) => pageNeeds(pg).length > 0);
   const pages = pagesOf(ev).map((pg) => {
     if (!Array.isArray(pg.commands) || !(pg.commands as unknown[]).length || (anyGated ? !pageNeeds(pg).length : false)) return pg;
@@ -107,8 +117,18 @@ export function gateOpenSteps(project: Project): string[] {
     return { step, map, ev: map ? findEvent(map, step.event) : undefined };
   });
   const label = (e: GameEvent) => String((e as unknown as Obj).name ?? e.id);
-  const special = (ev: GameEvent) => /"kind":"(battleProcessing|transfer|shop|inputNumber|choices|presentItem|monster[A-Za-z]*|startBattle)"/u.test(JSON.stringify(ev.pages ?? []))
-    || pagesOf(ev).some((p) => /^(auto|parallel|autorun)$/u.test(String(obj(p.trigger)?.kind ?? "")));
+  const special = (ev: GameEvent): boolean => {
+    let hit = false;
+    for (const p of pagesOf(ev)) {
+      if (AUTO_TRIGGERS.has(String(obj(p.trigger)?.kind ?? ""))) return true;
+      walk(p.commands, (c) => {
+        const k = String(c.kind ?? "");
+        if (SPECIAL_KINDS.has(k) || k.startsWith("monster")) hit = true;
+      });
+      if (hit) return true;
+    }
+    return false;
+  };
   const doing = (page: Obj) => { const s = settersOf(page.commands); return s.switches.size + s.items.size + s.variables.size > 0 || s.ends; };
   const writeEvent = (map: GameMap, ev: GameEvent, pages: Obj[]) => {
     map.events = map.events.map((e) => e.id === ev.id ? ({ ...e, pages } as unknown as GameEvent) : e);
@@ -134,7 +154,13 @@ export function gateOpenSteps(project: Project): string[] {
     // 앞 단계 결과 — 대화만 하는 앞 단계면 「마침」 스위치를 만들어 켜게 한다.
     let prevEv = prev.ev!;
     const g = eventSetter(project, prevEv);
-    const sw = [...g.switches].find((id) => !/_taken_\d+$/u.test(id)) ?? [...g.switches][0];
+    const isTakenSwitch = (id: string): boolean => {
+      const idx = id.lastIndexOf("_taken_");
+      if (idx < 0) return false;
+      const tail = id.slice(idx + "_taken_".length);
+      return tail.length > 0 && [...tail].every((c) => c >= "0" && c <= "9");
+    };
+    const sw = [...g.switches].find((id) => !isTakenSwitch(id)) ?? [...g.switches][0];
     let cond: Obj | undefined = sw ? { kind: "switch", switchId: sw, value: true } : g.items.size ? { kind: "item", itemId: [...g.items][0], present: true } : undefined;
     if (!cond) {
       if (special(prevEv)) continue;
@@ -145,9 +171,10 @@ export function gateOpenSteps(project: Project): string[] {
     }
     const key = JSON.stringify(cond);
     const first = curPages[0] ?? {};
-    const speakers = JSON.stringify(cur.ev.pages ?? []).match(/"speaker":"([^"]+)"/gu)?.map((m) => m.slice(11, -1).trim()).filter(Boolean) ?? [];
-    const who = speakers[0]?.split(/\s+/u).at(-1);
-    const body = who ? `${who}${/[가-힣]/u.test(who.at(-1)!) && (who.at(-1)!.charCodeAt(0) - 0xac00) % 28 ? "은" : "는"} 아직 할 이야기가 없는 듯하다.` : "아직 살펴볼 때가 아닌 것 같다.";
+    const speakers: string[] = [];
+    for (const pg of curPages) walk(pg.commands, (c) => { if (typeof c.speaker === "string" && c.speaker.trim()) speakers.push(c.speaker.trim()); });
+    const who = speakers[0]?.split(" ").filter(Boolean).at(-1);
+    const body = who ? `${who}${josa(who, "은", "는")} 아직 할 이야기가 없는 듯하다.` : "아직 살펴볼 때가 아닌 것 같다.";
     const locked: Obj = { ...structuredClone(first), id: `${String(first.id ?? "p0")}_step_order`, name: "아직", conditions: [], commands: [{ kind: "text", body }] };
     const gated = curPages.map((pg) => {
       const conds = Array.isArray(pg.conditions) ? (pg.conditions as Obj[]) : [];

@@ -1,0 +1,4317 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "해적 군도 난파선·갑판·항구·보물동굴 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 해적 군도 난파선·갑판·항구·보물동굴 기물 20종 (20종, pirate-isles.json)",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_fantasy-280-t3-pirate": {
+        "id": "tex_fantasy-280-t3-pirate",
+        "name": "fantasy-280-t3-pirate.png",
+        "kind": "tileset",
+        "blob": "cfd5b6fec50780e75dae2d9a1533c1b8fdca154eaf224e931362b610a3b51363",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 80,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 115
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-280-t3-pirate": {
+        "id": "ts_fantasy-280-t3-pirate",
+        "name": "해적 군도 난파선·갑판·항구·보물동굴 기물 20종",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-280-t3-pirate"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 115,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "산호초 암초 황금 인어 범선 선수상 (1,1)",
+            "description": "Part of kit pi-ogv2-gilded-mermaid-figurehead. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "선수상",
+              "인어",
+              "산호초",
+              "조각상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호초 암초 황금 인어 범선 선수상 (2,1)",
+            "description": "Part of kit pi-ogv2-gilded-mermaid-figurehead. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "선수상",
+              "인어",
+              "산호초",
+              "조각상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호초 암초 황금 인어 범선 선수상 (1,2)",
+            "description": "Part of kit pi-ogv2-gilded-mermaid-figurehead. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "선수상",
+              "인어",
+              "산호초",
+              "조각상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호초 암초 황금 인어 범선 선수상 (2,2)",
+            "description": "Part of kit pi-ogv2-gilded-mermaid-figurehead. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "선수상",
+              "인어",
+              "산호초",
+              "조각상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호초 암초 황금 인어 범선 선수상 (1,3)",
+            "description": "Part of kit pi-ogv2-gilded-mermaid-figurehead. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "선수상",
+              "인어",
+              "산호초",
+              "조각상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산호초 암초 황금 인어 범선 선수상 (2,3)",
+            "description": "Part of kit pi-ogv2-gilded-mermaid-figurehead. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "선수상",
+              "인어",
+              "산호초",
+              "조각상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (1,1)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (2,1)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (3,1)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (4,1)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (1,2)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (2,2)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (3,2)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (4,2)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (1,3)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (2,3)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (3,3)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "부러진 돛대 해변 좌초 갤리온 뱃머리 (4,3)",
+            "description": "Part of kit pi-ogv2-shattered-galleon-prow-wreck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "난파선",
+              "갤리온",
+              "뱃머리",
+              "해변"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 나침반과 큰 조타륜 갑판 조타대 (1,1)",
+            "description": "Part of kit pi-ogv2-captain-brass-helm-binnacle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조타륜",
+              "나침반",
+              "갑판",
+              "항해기구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 나침반과 큰 조타륜 갑판 조타대 (2,1)",
+            "description": "Part of kit pi-ogv2-captain-brass-helm-binnacle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조타륜",
+              "나침반",
+              "갑판",
+              "항해기구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 나침반과 큰 조타륜 갑판 조타대 (1,2)",
+            "description": "Part of kit pi-ogv2-captain-brass-helm-binnacle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조타륜",
+              "나침반",
+              "갑판",
+              "항해기구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 나침반과 큰 조타륜 갑판 조타대 (2,2)",
+            "description": "Part of kit pi-ogv2-captain-brass-helm-binnacle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조타륜",
+              "나침반",
+              "갑판",
+              "항해기구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 포차 바퀴와 포탄 해적 함포 (1,1)",
+            "description": "Part of kit pi-ogv2-heavy-naval-cannon-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "함포",
+              "대포",
+              "포탄",
+              "갑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 포차 바퀴와 포탄 해적 함포 (2,1)",
+            "description": "Part of kit pi-ogv2-heavy-naval-cannon-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "함포",
+              "대포",
+              "포탄",
+              "갑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 포차 바퀴와 포탄 해적 함포 (1,2)",
+            "description": "Part of kit pi-ogv2-heavy-naval-cannon-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "함포",
+              "대포",
+              "포탄",
+              "갑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 포차 바퀴와 포탄 해적 함포 (2,2)",
+            "description": "Part of kit pi-ogv2-heavy-naval-cannon-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "함포",
+              "대포",
+              "포탄",
+              "갑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금화와 루비 왕관 쏟아진 해적 보물산 (1,1)",
+            "description": "Part of kit pi-ogv2-overflowing-doubloon-chest-pile. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "보물상자",
+              "금화",
+              "왕관",
+              "전리품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금화와 루비 왕관 쏟아진 해적 보물산 (2,1)",
+            "description": "Part of kit pi-ogv2-overflowing-doubloon-chest-pile. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "보물상자",
+              "금화",
+              "왕관",
+              "전리품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금화와 루비 왕관 쏟아진 해적 보물산 (3,1)",
+            "description": "Part of kit pi-ogv2-overflowing-doubloon-chest-pile. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "보물상자",
+              "금화",
+              "왕관",
+              "전리품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금화와 루비 왕관 쏟아진 해적 보물산 (1,2)",
+            "description": "Part of kit pi-ogv2-overflowing-doubloon-chest-pile. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "보물상자",
+              "금화",
+              "왕관",
+              "전리품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금화와 루비 왕관 쏟아진 해적 보물산 (2,2)",
+            "description": "Part of kit pi-ogv2-overflowing-doubloon-chest-pile. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "보물상자",
+              "금화",
+              "왕관",
+              "전리품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금화와 루비 왕관 쏟아진 해적 보물산 (3,2)",
+            "description": "Part of kit pi-ogv2-overflowing-doubloon-chest-pile. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "보물상자",
+              "금화",
+              "왕관",
+              "전리품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 문양 럼주 오크통 피라미드 (1,1)",
+            "description": "Part of kit pi-ogv2-rum-barrel-pyramid-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "럼주",
+              "오크통",
+              "선술집",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 문양 럼주 오크통 피라미드 (2,1)",
+            "description": "Part of kit pi-ogv2-rum-barrel-pyramid-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "럼주",
+              "오크통",
+              "선술집",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 문양 럼주 오크통 피라미드 (3,1)",
+            "description": "Part of kit pi-ogv2-rum-barrel-pyramid-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "럼주",
+              "오크통",
+              "선술집",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 문양 럼주 오크통 피라미드 (1,2)",
+            "description": "Part of kit pi-ogv2-rum-barrel-pyramid-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "럼주",
+              "오크통",
+              "선술집",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 문양 럼주 오크통 피라미드 (2,2)",
+            "description": "Part of kit pi-ogv2-rum-barrel-pyramid-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "럼주",
+              "오크통",
+              "선술집",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 문양 럼주 오크통 피라미드 (3,2)",
+            "description": "Part of kit pi-ogv2-rum-barrel-pyramid-tap. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "럼주",
+              "오크통",
+              "선술집",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 백상아리 턱뼈 해적소굴 아치문 (1,1)",
+            "description": "Part of kit pi-ogv2-shark-jaw-trophy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "상어턱뼈",
+              "아치문",
+              "소굴",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 백상아리 턱뼈 해적소굴 아치문 (2,1)",
+            "description": "Part of kit pi-ogv2-shark-jaw-trophy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "상어턱뼈",
+              "아치문",
+              "소굴",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 백상아리 턱뼈 해적소굴 아치문 (3,1)",
+            "description": "Part of kit pi-ogv2-shark-jaw-trophy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "상어턱뼈",
+              "아치문",
+              "소굴",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 백상아리 턱뼈 해적소굴 아치문 (1,2)",
+            "description": "Part of kit pi-ogv2-shark-jaw-trophy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "상어턱뼈",
+              "아치문",
+              "소굴",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 백상아리 턱뼈 해적소굴 아치문 (3,2)",
+            "description": "Part of kit pi-ogv2-shark-jaw-trophy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "상어턱뼈",
+              "아치문",
+              "소굴",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 백상아리 턱뼈 해적소굴 아치문 (1,3)",
+            "description": "Part of kit pi-ogv2-shark-jaw-trophy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "상어턱뼈",
+              "아치문",
+              "소굴",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 백상아리 턱뼈 해적소굴 아치문 (3,3)",
+            "description": "Part of kit pi-ogv2-shark-jaw-trophy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "상어턱뼈",
+              "아치문",
+              "소굴",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "따개비와 해초 엉킨 거대 무쇠 닻 (1,1)",
+            "description": "Part of kit pi-ogv2-barnacle-giant-anchor-chain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무쇠닻",
+              "쇠사슬",
+              "따개비",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "따개비와 해초 엉킨 거대 무쇠 닻 (2,1)",
+            "description": "Part of kit pi-ogv2-barnacle-giant-anchor-chain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무쇠닻",
+              "쇠사슬",
+              "따개비",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "따개비와 해초 엉킨 거대 무쇠 닻 (1,2)",
+            "description": "Part of kit pi-ogv2-barnacle-giant-anchor-chain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무쇠닻",
+              "쇠사슬",
+              "따개비",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "따개비와 해초 엉킨 거대 무쇠 닻 (2,2)",
+            "description": "Part of kit pi-ogv2-barnacle-giant-anchor-chain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무쇠닻",
+              "쇠사슬",
+              "따개비",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노 한 쌍과 밀수품 실은 상륙 조각배 (1,1)",
+            "description": "Part of kit pi-ogv2-smuggler-rowboat-supply-load. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조각배",
+              "밀수품",
+              "나룻배",
+              "상륙정"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노 한 쌍과 밀수품 실은 상륙 조각배 (2,1)",
+            "description": "Part of kit pi-ogv2-smuggler-rowboat-supply-load. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조각배",
+              "밀수품",
+              "나룻배",
+              "상륙정"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노 한 쌍과 밀수품 실은 상륙 조각배 (3,1)",
+            "description": "Part of kit pi-ogv2-smuggler-rowboat-supply-load. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조각배",
+              "밀수품",
+              "나룻배",
+              "상륙정"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노 한 쌍과 밀수품 실은 상륙 조각배 (1,2)",
+            "description": "Part of kit pi-ogv2-smuggler-rowboat-supply-load. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조각배",
+              "밀수품",
+              "나룻배",
+              "상륙정"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노 한 쌍과 밀수품 실은 상륙 조각배 (2,2)",
+            "description": "Part of kit pi-ogv2-smuggler-rowboat-supply-load. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조각배",
+              "밀수품",
+              "나룻배",
+              "상륙정"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노 한 쌍과 밀수품 실은 상륙 조각배 (3,2)",
+            "description": "Part of kit pi-ogv2-smuggler-rowboat-supply-load. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조각배",
+              "밀수품",
+              "나룻배",
+              "상륙정"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (1,1)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (2,1)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (3,1)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (1,2)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (2,2)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (3,2)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (1,3)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (2,3)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "그물망 화물 들어올리는 부두 기중기 (3,3)",
+            "description": "Part of kit pi-ogv2-harbor-crane-cargo-net. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "기중기",
+              "부두",
+              "화물망",
+              "항구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (1,1)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (2,1)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (1,2)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (2,2)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (1,3)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (2,3)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (1,4)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "해골 교차검 검은 깃발 까마귀 망루돛대 (2,4)",
+            "description": "Part of kit pi-ogv2-pirate-jolly-roger-mast. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "돛대",
+              "망루",
+              "해적기",
+              "감시탑"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "커틀러스 곡도와 화승총 선실 무기고대 (1,1)",
+            "description": "Part of kit pi-ogv2-cutlass-flintlock-armory-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무기고",
+              "커틀러스",
+              "화승총",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "커틀러스 곡도와 화승총 선실 무기고대 (2,1)",
+            "description": "Part of kit pi-ogv2-cutlass-flintlock-armory-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무기고",
+              "커틀러스",
+              "화승총",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "커틀러스 곡도와 화승총 선실 무기고대 (3,1)",
+            "description": "Part of kit pi-ogv2-cutlass-flintlock-armory-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무기고",
+              "커틀러스",
+              "화승총",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "커틀러스 곡도와 화승총 선실 무기고대 (1,2)",
+            "description": "Part of kit pi-ogv2-cutlass-flintlock-armory-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무기고",
+              "커틀러스",
+              "화승총",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "커틀러스 곡도와 화승총 선실 무기고대 (2,2)",
+            "description": "Part of kit pi-ogv2-cutlass-flintlock-armory-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무기고",
+              "커틀러스",
+              "화승총",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "커틀러스 곡도와 화승총 선실 무기고대 (3,2)",
+            "description": "Part of kit pi-ogv2-cutlass-flintlock-armory-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "무기고",
+              "커틀러스",
+              "화승총",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 금강앵무 앉은 황동 고리 횃대 (1,1)",
+            "description": "Part of kit pi-ogv2-tropical-macaw-perch-cage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "앵무새",
+              "횃대",
+              "금강앵무",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 금강앵무 앉은 황동 고리 횃대 (1,2)",
+            "description": "Part of kit pi-ogv2-tropical-macaw-perch-cage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "앵무새",
+              "횃대",
+              "금강앵무",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문어 촉수 조각과 야광산호 심해 석상 (1,1)",
+            "description": "Part of kit pi-ogv2-kraken-tentacle-totem-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "석상",
+              "촉수",
+              "야광산호",
+              "심해"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문어 촉수 조각과 야광산호 심해 석상 (2,1)",
+            "description": "Part of kit pi-ogv2-kraken-tentacle-totem-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "석상",
+              "촉수",
+              "야광산호",
+              "심해"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문어 촉수 조각과 야광산호 심해 석상 (1,2)",
+            "description": "Part of kit pi-ogv2-kraken-tentacle-totem-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "석상",
+              "촉수",
+              "야광산호",
+              "심해"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문어 촉수 조각과 야광산호 심해 석상 (2,2)",
+            "description": "Part of kit pi-ogv2-kraken-tentacle-totem-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "석상",
+              "촉수",
+              "야광산호",
+              "심해"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문어 촉수 조각과 야광산호 심해 석상 (1,3)",
+            "description": "Part of kit pi-ogv2-kraken-tentacle-totem-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "석상",
+              "촉수",
+              "야광산호",
+              "심해"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문어 촉수 조각과 야광산호 심해 석상 (2,3)",
+            "description": "Part of kit pi-ogv2-kraken-tentacle-totem-stone. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "석상",
+              "촉수",
+              "야광산호",
+              "심해"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "역청 가마솥과 밧줄 선박 수리 작업대 (1,1)",
+            "description": "Part of kit pi-ogv2-shipwright-tar-caulking-pot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조선소",
+              "역청솥",
+              "작업대",
+              "선박수리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "역청 가마솥과 밧줄 선박 수리 작업대 (2,1)",
+            "description": "Part of kit pi-ogv2-shipwright-tar-caulking-pot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조선소",
+              "역청솥",
+              "작업대",
+              "선박수리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "역청 가마솥과 밧줄 선박 수리 작업대 (1,2)",
+            "description": "Part of kit pi-ogv2-shipwright-tar-caulking-pot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조선소",
+              "역청솥",
+              "작업대",
+              "선박수리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "역청 가마솥과 밧줄 선박 수리 작업대 (2,2)",
+            "description": "Part of kit pi-ogv2-shipwright-tar-caulking-pot. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "조선소",
+              "역청솥",
+              "작업대",
+              "선박수리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대나무 가재 통발과 유리부표 어망더미 (1,1)",
+            "description": "Part of kit pi-ogv2-lobster-trap-buoy-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "판타지통발",
+              "유리부표",
+              "어망",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대나무 가재 통발과 유리부표 어망더미 (2,1)",
+            "description": "Part of kit pi-ogv2-lobster-trap-buoy-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "판타지통발",
+              "유리부표",
+              "어망",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대나무 가재 통발과 유리부표 어망더미 (1,2)",
+            "description": "Part of kit pi-ogv2-lobster-trap-buoy-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "판타지통발",
+              "유리부표",
+              "어망",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대나무 가재 통발과 유리부표 어망더미 (2,2)",
+            "description": "Part of kit pi-ogv2-lobster-trap-buoy-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "판타지통발",
+              "유리부표",
+              "어망",
+              "부두"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 육분의와 지구본 해적 작전탁 (1,1)",
+            "description": "Part of kit pi-ogv2-captain-globe-sextant-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "작전탁",
+              "지구본",
+              "육분의",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 육분의와 지구본 해적 작전탁 (2,1)",
+            "description": "Part of kit pi-ogv2-captain-globe-sextant-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "작전탁",
+              "지구본",
+              "육분의",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 육분의와 지구본 해적 작전탁 (3,1)",
+            "description": "Part of kit pi-ogv2-captain-globe-sextant-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "작전탁",
+              "지구본",
+              "육분의",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 육분의와 지구본 해적 작전탁 (1,2)",
+            "description": "Part of kit pi-ogv2-captain-globe-sextant-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "작전탁",
+              "지구본",
+              "육분의",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 육분의와 지구본 해적 작전탁 (2,2)",
+            "description": "Part of kit pi-ogv2-captain-globe-sextant-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "작전탁",
+              "지구본",
+              "육분의",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황동 육분의와 지구본 해적 작전탁 (3,2)",
+            "description": "Part of kit pi-ogv2-captain-globe-sextant-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "작전탁",
+              "지구본",
+              "육분의",
+              "선실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전 반사경 해안 암초 등대 화로탑 (1,1)",
+            "description": "Part of kit pi-ogv2-lighthouse-fresnel-beacon-brazier. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "등대",
+              "봉화대",
+              "암초",
+              "항로표지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전 반사경 해안 암초 등대 화로탑 (2,1)",
+            "description": "Part of kit pi-ogv2-lighthouse-fresnel-beacon-brazier. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "등대",
+              "봉화대",
+              "암초",
+              "항로표지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전 반사경 해안 암초 등대 화로탑 (1,2)",
+            "description": "Part of kit pi-ogv2-lighthouse-fresnel-beacon-brazier. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "등대",
+              "봉화대",
+              "암초",
+              "항로표지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전 반사경 해안 암초 등대 화로탑 (2,2)",
+            "description": "Part of kit pi-ogv2-lighthouse-fresnel-beacon-brazier. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "등대",
+              "봉화대",
+              "암초",
+              "항로표지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전 반사경 해안 암초 등대 화로탑 (1,3)",
+            "description": "Part of kit pi-ogv2-lighthouse-fresnel-beacon-brazier. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "등대",
+              "봉화대",
+              "암초",
+              "항로표지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "회전 반사경 해안 암초 등대 화로탑 (2,3)",
+            "description": "Part of kit pi-ogv2-lighthouse-fresnel-beacon-brazier. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "등대",
+              "봉화대",
+              "암초",
+              "항로표지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 기둥 해골 호박등 항로 표식주 (1,1)",
+            "description": "Part of kit pi-ogv2-driftwood-skull-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "유목기둥",
+              "호박등",
+              "해골장식",
+              "표식주"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 기둥 해골 호박등 항로 표식주 (1,2)",
+            "description": "Part of kit pi-ogv2-driftwood-skull-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "유목기둥",
+              "호박등",
+              "해골장식",
+              "표식주"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 기둥 해골 호박등 항로 표식주 (1,3)",
+            "description": "Part of kit pi-ogv2-driftwood-skull-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "유목기둥",
+              "호박등",
+              "해골장식",
+              "표식주"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 모닥불과 꼬치구이 해변 연회불 (1,1)",
+            "description": "Part of kit pi-ogv2-beach-roast-boar-bonfire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "모닥불",
+              "꼬치구이",
+              "해변연회",
+              "야자열매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 모닥불과 꼬치구이 해변 연회불 (2,1)",
+            "description": "Part of kit pi-ogv2-beach-roast-boar-bonfire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "모닥불",
+              "꼬치구이",
+              "해변연회",
+              "야자열매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 모닥불과 꼬치구이 해변 연회불 (3,1)",
+            "description": "Part of kit pi-ogv2-beach-roast-boar-bonfire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "모닥불",
+              "꼬치구이",
+              "해변연회",
+              "야자열매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 모닥불과 꼬치구이 해변 연회불 (1,2)",
+            "description": "Part of kit pi-ogv2-beach-roast-boar-bonfire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "모닥불",
+              "꼬치구이",
+              "해변연회",
+              "야자열매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 모닥불과 꼬치구이 해변 연회불 (2,2)",
+            "description": "Part of kit pi-ogv2-beach-roast-boar-bonfire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "모닥불",
+              "꼬치구이",
+              "해변연회",
+              "야자열매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "유목 모닥불과 꼬치구이 해변 연회불 (3,2)",
+            "description": "Part of kit pi-ogv2-beach-roast-boar-bonfire. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "pirate_isles",
+              "object-gen-v2",
+              "해적",
+              "모닥불",
+              "꼬치구이",
+              "해변연회",
+              "야자열매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "pi-ogv2-gilded-mermaid-figurehead",
+            "kind": "section",
+            "name": "산호초 암초 황금 인어 범선 선수상",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "산호 석회암 암초 받침 위에 청록 비늘 꼬리와 물보라를 두른 황금 인어 선수상",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "선수상",
+                "인어",
+                "산호초",
+                "조각상",
+                "산호초 암초 황금 인어 범선 선수상",
+                "pi-ogv2-gilded-mermaid-figurehead"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-shattered-galleon-prow-wreck",
+            "kind": "section",
+            "name": "부러진 돛대 해변 좌초 갤리온 뱃머리",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11,
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15,
+                  16,
+                  17
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "모래톱에 반쯤 파묻힌 채 찢어진 진홍 돛천과 해초가 엉킨 난파 갤리온 뱃머리",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "난파선",
+                "갤리온",
+                "뱃머리",
+                "해변",
+                "부러진 돛대 해변 좌초 갤리온 뱃머리",
+                "pi-ogv2-shattered-galleon-prow-wreck"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-captain-brass-helm-binnacle",
+            "kind": "section",
+            "name": "황동 나침반과 큰 조타륜 갑판 조타대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "여덟 살 티크 조타륜과 반짝이는 황동 나침반 덮개 기둥을 갖춘 함선 조타대",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "조타륜",
+                "나침반",
+                "갑판",
+                "항해기구",
+                "황동 나침반과 큰 조타륜 갑판 조타대",
+                "pi-ogv2-captain-brass-helm-binnacle"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-heavy-naval-cannon-carriage",
+            "kind": "section",
+            "name": "붉은 포차 바퀴와 포탄 해적 함포",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "진홍색 계단형 목재 포차에 얹힌 주철 함포와 완충 밧줄, 포탄 더미",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "함포",
+                "대포",
+                "포탄",
+                "갑판",
+                "붉은 포차 바퀴와 포탄 해적 함포",
+                "pi-ogv2-heavy-naval-cannon-carriage"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-overflowing-doubloon-chest-pile",
+            "kind": "section",
+            "name": "금화와 루비 왕관 쏟아진 해적 보물산",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  26,
+                  27,
+                  28
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  29,
+                  30,
+                  31
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "쏟아진 황금 금화 더미 위로 열린 철제 보물상자와 루비 목걸이, 황금 왕관",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "보물상자",
+                "금화",
+                "왕관",
+                "전리품",
+                "금화와 루비 왕관 쏟아진 해적 보물산",
+                "pi-ogv2-overflowing-doubloon-chest-pile"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-rum-barrel-pyramid-tap",
+            "kind": "section",
+            "name": "해골 문양 럼주 오크통 피라미드",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  32,
+                  33,
+                  34
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  35,
+                  36,
+                  37
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "받침목 위에 다섯 단으로 쌓은 해골 문양 럼주 오크통과 황동 꼭지, 주석 잔",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "럼주",
+                "오크통",
+                "선술집",
+                "부두",
+                "해골 문양 럼주 오크통 피라미드",
+                "pi-ogv2-rum-barrel-pyramid-tap"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-shark-jaw-trophy-arch",
+            "kind": "section",
+            "name": "거대 백상아리 턱뼈 해적소굴 아치문",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  38,
+                  39,
+                  40
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  41,
+                  -1,
+                  42
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  -1,
+                  44
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "유목 기둥에 쇠사슬과 호박등으로 결박해 밑으로 지나가는 백상아리 턱뼈 아치문",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "상어턱뼈",
+                "아치문",
+                "소굴",
+                "입구",
+                "거대 백상아리 턱뼈 해적소굴 아치문",
+                "pi-ogv2-shark-jaw-trophy-arch"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-barnacle-giant-anchor-chain",
+            "kind": "section",
+            "name": "따개비와 해초 엉킨 거대 무쇠 닻",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  45,
+                  46
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  47,
+                  48
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "굵은 쇠사슬과 청록 해초, 하얀 따개비가 잔뜩 엉겨 붙은 대형 무쇠 닻",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "무쇠닻",
+                "쇠사슬",
+                "따개비",
+                "부두",
+                "따개비와 해초 엉킨 거대 무쇠 닻",
+                "pi-ogv2-barnacle-giant-anchor-chain"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-smuggler-rowboat-supply-load",
+            "kind": "section",
+            "name": "노 한 쌍과 밀수품 실은 상륙 조각배",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  50,
+                  51
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  52,
+                  53,
+                  54
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "방수포 화물상자와 럼주 작은 통과 노 한 쌍, 뱃머리 등불을 실은 상륙 조각배",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "조각배",
+                "밀수품",
+                "나룻배",
+                "상륙정",
+                "노 한 쌍과 밀수품 실은 상륙 조각배",
+                "pi-ogv2-smuggler-rowboat-supply-load"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-harbor-crane-cargo-net",
+            "kind": "section",
+            "name": "그물망 화물 들어올리는 부두 기중기",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  56,
+                  57
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  58,
+                  59,
+                  60
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  61,
+                  62,
+                  63
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "쇠도르래와 밧줄 그물망으로 나무 화물상자를 매달아 올리는 목재 부두 기중기",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "기중기",
+                "부두",
+                "화물망",
+                "항구",
+                "그물망 화물 들어올리는 부두 기중기",
+                "pi-ogv2-harbor-crane-cargo-net"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-pirate-jolly-roger-mast",
+            "kind": "section",
+            "name": "해골 교차검 검은 깃발 까마귀 망루돛대",
+            "width": 2,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  64,
+                  65
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  66,
+                  67
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  68,
+                  69
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  70,
+                  71
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "밧줄 사다리와 원통 망루 위로 해골 교차검 검은 해적기가 휘날리는 감시 돛대",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "돛대",
+                "망루",
+                "해적기",
+                "감시탑",
+                "해골 교차검 검은 깃발 까마귀 망루돛대",
+                "pi-ogv2-pirate-jolly-roger-mast"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-cutlass-flintlock-armory-rack",
+            "kind": "section",
+            "name": "커틀러스 곡도와 화승총 선실 무기고대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  72,
+                  73,
+                  74
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  76,
+                  77
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황동 코등이 커틀러스 곡도와 화승총, 도선 도끼와 화약뿔을 거치한 선실 무기고대",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "무기고",
+                "커틀러스",
+                "화승총",
+                "선실",
+                "커틀러스 곡도와 화승총 선실 무기고대",
+                "pi-ogv2-cutlass-flintlock-armory-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-tropical-macaw-perch-cage",
+            "kind": "section",
+            "name": "붉은 금강앵무 앉은 황동 고리 횃대",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  78
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  79
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "깎은 목재 기둥과 황동 고리 횃대 위에 진홍빛 날개 금강앵무가 앉은 선실 소품",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "앵무새",
+                "횃대",
+                "금강앵무",
+                "선실",
+                "붉은 금강앵무 앉은 황동 고리 횃대",
+                "pi-ogv2-tropical-macaw-perch-cage"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-kraken-tentacle-totem-stone",
+            "kind": "section",
+            "name": "문어 촉수 조각과 야광산호 심해 석상",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  84,
+                  85
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "휘감긴 거대 문어 촉수와 청록 야광 보석 눈, 산호 왕관이 돋보이는 심해 석상",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "석상",
+                "촉수",
+                "야광산호",
+                "심해",
+                "문어 촉수 조각과 야광산호 심해 석상",
+                "pi-ogv2-kraken-tentacle-totem-stone"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-shipwright-tar-caulking-pot",
+            "kind": "section",
+            "name": "역청 가마솥과 밧줄 선박 수리 작업대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  86,
+                  87
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "잉걸불 위 끓는 검은 역청 솥과 삼베 밧줄 타래, 나무망치와 대패를 둔 수리대",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "조선소",
+                "역청솥",
+                "작업대",
+                "선박수리",
+                "역청 가마솥과 밧줄 선박 수리 작업대",
+                "pi-ogv2-shipwright-tar-caulking-pot"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-lobster-trap-buoy-stack",
+            "kind": "section",
+            "name": "대나무 가재 통발과 유리부표 어망더미",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  91
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "나무 살 가재 통발 두 단 옆에 청록과 주홍 유리 부표와 어망을 걸친 어구 더미",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "판타지통발",
+                "유리부표",
+                "어망",
+                "부두",
+                "대나무 가재 통발과 유리부표 어망더미",
+                "pi-ogv2-lobster-trap-buoy-stack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-captain-globe-sextant-table",
+            "kind": "section",
+            "name": "황동 육분의와 지구본 해적 작전탁",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95,
+                  96
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  98,
+                  99
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황동 지구본과 육분의, 망원경과 해골 촛대, 방위별 해도를 펼친 선실 작전탁",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "작전탁",
+                "지구본",
+                "육분의",
+                "선실",
+                "황동 육분의와 지구본 해적 작전탁",
+                "pi-ogv2-captain-globe-sextant-table"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-lighthouse-fresnel-beacon-brazier",
+            "kind": "section",
+            "name": "회전 반사경 해안 암초 등대 화로탑",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  100,
+                  101
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붉은 띠 산호석 탑 위에 황동 회전 반사경 유리창과 주황 봉화를 밝힌 등대 화로탑",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "등대",
+                "봉화대",
+                "암초",
+                "항로표지",
+                "회전 반사경 해안 암초 등대 화로탑",
+                "pi-ogv2-lighthouse-fresnel-beacon-brazier"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-driftwood-skull-lantern-post",
+            "kind": "section",
+            "name": "유목 기둥 해골 호박등 항로 표식주",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  106
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  107
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  108
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "밧줄 감은 구부러진 유목 기둥 꼭대기에 뿔 달린 해골과 호박등을 매단 표식주",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "유목기둥",
+                "호박등",
+                "해골장식",
+                "표식주",
+                "유목 기둥 해골 호박등 항로 표식주",
+                "pi-ogv2-driftwood-skull-lantern-post"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "pi-ogv2-beach-roast-boar-bonfire",
+            "kind": "section",
+            "name": "유목 모닥불과 꼬치구이 해변 연회불",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  109,
+                  110,
+                  111
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  112,
+                  113,
+                  114
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "유목 모닥불 위 갈래 나무 걸이에 노릇한 고기 꼬치를 굽고 야자 열매를 둔 연회불",
+              "placementRules": "",
+              "tags": [
+                "pirate_isles",
+                "object-gen-v2",
+                "해적",
+                "모닥불",
+                "꼬치구이",
+                "해변연회",
+                "야자열매",
+                "유목 모닥불과 꼬치구이 해변 연회불",
+                "pi-ogv2-beach-roast-boar-bonfire"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "dcb1690e93df9ab63a49a2336f86abd205baf668dc67ddb510431d8f900d26f9"
+  ],
+  "blobs": [
+    {
+      "sha256": "cfd5b6fec50780e75dae2d9a1533c1b8fdca154eaf224e931362b610a3b51363",
+      "mime": "image/png",
+      "bytes": 20726
+    },
+    {
+      "sha256": "dcb1690e93df9ab63a49a2336f86abd205baf668dc67ddb510431d8f900d26f9",
+      "mime": "image/png",
+      "bytes": 24184
+    }
+  ]
+}

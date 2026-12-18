@@ -1,0 +1,46 @@
+{
+  "kitId": "steampunk-city-bgen-v2-industrial",
+  "overlays": [
+    {
+      "id": "spi2_win_foundry_arch_lit",
+      "name": "점등 주철 격자 아치창 오버레이 1x2",
+      "label": "점등 주철 아치창 오버레이 (야간·용광로용)",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "overlayOnly": true,
+      "tags": [
+        "window",
+        "lit",
+        "night",
+        "furnace",
+        "overlay",
+        "창문",
+        "점등",
+        "야간"
+      ],
+      "file": "spi2_win_foundry_arch_lit.png"
+    },
+    {
+      "id": "spi2_win_workshop_bay_lit",
+      "name": "점등 이중 황동 현창 공방 베이창 오버레이 2x2",
+      "label": "점등 이중 황동 현창 오버레이 (야간·공방용)",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "overlayOnly": true,
+      "tags": [
+        "window",
+        "lit",
+        "night",
+        "porthole",
+        "overlay",
+        "창문",
+        "현창",
+        "점등",
+        "야간"
+      ],
+      "file": "spi2_win_workshop_bay_lit.png"
+    }
+  ]
+}

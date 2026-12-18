@@ -126,11 +126,26 @@ function autoConnectHint(autoOn: boolean, candidate: boolean): string {
   return candidate ? (autoOn ? "이웃 성형" : "오토타일 브러시(항상 성형)") : "이 타일 단독";
 }
 
-/** Selecting a tile changes the inline hint even when the popup stays closed. */
+/** Selecting a tile changes the inline hint and auto-connect toggle even when the popup stays closed. */
 export function syncTileBrushAssistSelection(root: HTMLElement, selectedTile: number, tileset: TilesetDef): void {
+  const autoOn = editorState.get().autoConnectMode;
+  const toggle = root.querySelector<HTMLElement>('[data-testid="auto-connect-mode-toggle"]');
+  if (toggle) {
+    const pressed = String(autoOn);
+    if (toggle.getAttribute("aria-pressed") !== pressed) {
+      toggle.setAttribute("aria-pressed", pressed);
+      toggle.classList.toggle("active", autoOn);
+      toggle.title = autoOn
+        ? "이웃 연결 켜짐 — 이웃 지형까지 다시 검사해 이어 붙입니다."
+        : "이웃 연결 꺼짐 — 일반 타일은 그대로 둡니다. 단 오토타일 브러시(흙길·모래·실내 366 등)는 항상 성형됩니다."
+          + " 이것은 지형 연결만 끕니다 — 나무·벤치 같은 구조물의 짝 배치는 아래 「구조 보조」가 따로 정합니다.";
+      const mark = toggle.querySelector(".tile-brush-toggle-mark");
+      if (mark) mark.outerHTML = autoOn ? TOGGLE_ON_ICON : TOGGLE_OFF_ICON;
+    }
+  }
   const hint = root.querySelector<HTMLElement>('[data-testid="auto-connect-mode-hint"]');
   if (!hint) return;
-  const text = autoConnectHint(editorState.get().autoConnectMode, isAutoConnectCandidate(selectedTile, tileset));
+  const text = autoConnectHint(autoOn, isAutoConnectCandidate(selectedTile, tileset));
   if (hint.textContent === text) return;
   if (hint.firstChild instanceof Text && hint.childNodes.length === 1) hint.firstChild.data = text;
   else hint.textContent = text;

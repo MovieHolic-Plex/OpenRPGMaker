@@ -1,0 +1,248 @@
+{
+  "batchId": "pirate_isles-b10",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b10.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b10",
+  "items": [
+    {
+      "id": "pi-stalagmite",
+      "replacesKitId": "pi-stalagmite",
+      "name": "cave stalagmite seen from above at 3/4: a broad flat rock ledge (top surface vis",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "other",
+        "동굴",
+        "석순",
+        "바위"
+      ],
+      "desc": "동굴 석순(넓은 바위 턱 위 굵은 석순, 물 고인 납작한 꼭대기). 동굴 바닥. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-stool-int",
+      "replacesKitId": "pi-stool-int",
+      "name": "round wooden bar stool seen from above at 3/4: big round seat top, three splayed",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "seat",
+        "술집",
+        "걸상"
+      ],
+      "desc": "둥근 나무 걸상(다리 셋). 계산대 앞·탁자 둘레.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-table-stools",
+      "replacesKitId": "pi-table-stools",
+      "name": "round wooden table with two stools",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "low_furniture",
+        "탁자",
+        "마을"
+      ],
+      "desc": "둥근 나무 탁자 + 걸상 둘(술집 앞·마을 광장).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tavern-chair",
+      "replacesKitId": "pi-tavern-chair",
+      "name": "simple wooden tavern chair with spindle back toward the north",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "seat",
+        "술집",
+        "의자"
+      ],
+      "desc": "술집 나무 의자(살 등받이 = 북쪽). 탁자 북쪽에 두고 남쪽을 본다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tavern-table-round",
+      "replacesKitId": "pi-tavern-table-round",
+      "name": "round wooden tavern table with two ale mugs, a lit candle and a plate on top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "술집",
+        "탁자"
+      ],
+      "desc": "술집 둥근 탁자(술잔 둘·촛불·접시). 의자·걸상을 둘레에. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tavern-table",
+      "replacesKitId": "pi-tavern-table",
+      "name": "long rectangular wooden tavern table seen from above at 3/4: deep plank top with",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "술집",
+        "탁자"
+      ],
+      "desc": "술집 긴 사각 탁자(술잔·음식 접시·촛불). 긴 의자·걸상을 양옆에. 3×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tide-pool",
+      "replacesKitId": "pi-tide-pool",
+      "name": "small rock tide pool with clear water and a starfish, flat on the beach",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "flat",
+        "해변",
+        "물"
+      ],
+      "desc": "모래 위 작은 바위 웅덩이(물·불가사리, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tiki-torch",
+      "replacesKitId": "pi-tiki-torch",
+      "name": "bamboo tiki torch on a round stone base, flame burning in an open bowl seen from",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "횃불",
+        "마을"
+      ],
+      "desc": "대나무 횃불(돌 받침·불꽃). 마을 길가·모닥불 곁.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-torch-stand",
+      "replacesKitId": "pi-torch-stand",
+      "name": "standing iron brazier seen from above at 3/4: wide round fire bowl full of glowi",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "횃불",
+        "화로",
+        "동굴"
+      ],
+      "desc": "쇠 화로대(넓은 둥근 불 그릇에 숯불·불꽃, 세발 받침). 동굴·요새·보물 방. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-totem",
+      "replacesKitId": "pi-totem",
+      "name": "carved wooden tiki totem pole with painted faces on a square stone base, flat ca",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "figure",
+        "토템",
+        "마을"
+      ],
+      "desc": "새긴 나무 토템(칠한 얼굴). 마을 광장.",
+      "source": "today-cull"
+    }
+  ]
+}

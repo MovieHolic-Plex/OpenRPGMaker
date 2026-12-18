@@ -1,0 +1,228 @@
+{
+  "batchId": "jp_city-b02",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b02",
+  "items": [
+    {
+      "id": "jp-in-as-door-locked",
+      "replacesKitId": "jp-in-as-door-locked",
+      "name": "쇠사슬 감긴 문(잠긴 문)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "폐교",
+        "문",
+        "잠긴 문",
+        "과학실",
+        "음악실"
+      ],
+      "desc": "녹슨 쇠사슬이 문틀에 X 자로 감기고 가운데 놋쇠 자물쇠가 매달린 나무 미닫이 문 — 문짝은 밀려 있지만 사슬이 길을 막는다(열쇠로 여는 자리). 아래 문턱 레일에 사슬 끝이 늘어졌다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-as-lab-bench-dusty",
+      "replacesKitId": "jp-in-as-lab-bench-dusty",
+      "replacesSpecId": "as-lab-bench-dusty",
+      "name": "깨진 유리 흩어진 실험대",
+      "w": 2,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "폐교",
+        "과학실"
+      ],
+      "desc": "버려진 과학실 실험대 2칸 — 검은 상판에 먼지와 말라붙은 약품 얼룩, 깨진 비커 조각이 반짝이고 개수대 수도꼭지는 녹슬었다. 윗면에 물건을 올린다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-as-staff-desk-dusty",
+      "replacesKitId": "jp-in-as-staff-desk-dusty",
+      "replacesSpecId": "as-staff-desk-dusty",
+      "name": "먼지 쌓인 교사 책상",
+      "w": 2,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "폐교",
+        "교무실",
+        "책상"
+      ],
+      "desc": "버려진 교무실의 회색 철제 교사 책상 2칸 — 먼지 앉은 매트, 흩어진 누런 서류, 꺼진 모니터, 녹슨 서랍. 윗면에 물건을 올린다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-as-window-broken",
+      "replacesKitId": "jp-in-as-window-broken",
+      "name": "깨진 학교 창",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "폐교",
+        "창",
+        "교실",
+        "복도",
+        "窓"
+      ],
+      "desc": "유리가 깨진 옛 나무 미닫이 창 2칸 — 깨진 구멍 너머 어두운 밤하늘과 담쟁이 잎, 남은 유리는 때가 끼고 금이 갔으며 창틀에 덩굴이 감겼다. 창턱에 유리 조각과 먼지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-as-blackboard-cracked",
+      "replacesKitId": "jp-in-as-blackboard-cracked",
+      "replacesSpecId": "as-blackboard-cracked",
+      "name": "금 간 칠판",
+      "w": 4,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "폐교",
+        "교실",
+        "칠판"
+      ],
+      "desc": "금이 가고 귀퉁이가 떨어져 나간 교실 칠판 4칸 — 바랜 녹색 판에 반쯤 지워진 분필 자국(소용돌이·얼룩뿐, 글자 없음), 곰팡이 핀 나무 틀, 분필 없이 먼지만 남은 받침.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-bookshelf",
+      "replacesKitId": "jp-in-bookshelf",
+      "name": "책장",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "거실",
+        "서재"
+      ],
+      "desc": "나무 책장. 위 윗면 4px, 앞면은 안으로 들어가고 선반 4칸에 색색 책등이 꽂혀 있다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-chair-dining-e",
+      "replacesKitId": "jp-in-chair-dining-e",
+      "replacesSpecId": "chair-dining-e",
+      "name": "식탁 의자(동 향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "다이닝",
+        "식탁"
+      ],
+      "desc": "식탁 의자. 동쪽을 보고 앉는다. 옆모습 L자(등받이 서쪽).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-chair-dining-n",
+      "replacesKitId": "jp-in-chair-dining-n",
+      "replacesSpecId": "chair-dining-n",
+      "name": "식탁 의자(북 향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "다이닝",
+        "식탁"
+      ],
+      "desc": "식탁 의자. 북쪽을 보고 앉는다. 등받이 뒷면이 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-chair-dining-w",
+      "replacesKitId": "jp-in-chair-dining-w",
+      "replacesSpecId": "chair-dining-w",
+      "name": "식탁 의자(서 향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "다이닝",
+        "식탁"
+      ],
+      "desc": "식탁 의자. 서쪽을 보고 앉는다. 옆모습 L자(등받이 동쪽).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-cs-debris",
+      "replacesKitId": "jp-in-cs-debris",
+      "replacesSpecId": "cs-debris",
+      "name": "콘크리트 부스러기·종이",
+      "w": 1,
+      "h": 1,
+      "kind": "flat",
+      "tags": [
+        "공사장",
+        "공사 중 빌딩",
+        "工事現場",
+        "construction",
+        "던전",
+        "지하 주차장"
+      ],
+      "desc": "바닥에 흩어진 콘크리트 부스러기, 구겨진 도면 종이 한 장, 깨진 유리 조각 — 밟고 지나간다.",
+      "source": "prev-interior",
+      "place": "ground"
+    }
+  ]
+}

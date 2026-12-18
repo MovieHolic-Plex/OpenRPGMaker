@@ -1,0 +1,55 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-steam-cyber-exp-2026-12-08 (steampunk + cyberpunk indoor expansion, 10 items).",
+  "items": [
+    {
+      "png": "tiledata/cyberpunk-city/ogv2-indoor-expansion/pieces/cp-ogv2-in-neon-rain-window.png",
+      "kind": "wall_mounted",
+      "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-neon-rain-window"
+    },
+    {
+      "png": "tiledata/cyberpunk-city/ogv2-indoor-expansion/pieces/cp-ogv2-in-synth-vending-mini.png",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-synth-vending-mini"
+    },
+    {
+      "png": "tiledata/cyberpunk-city/ogv2-indoor-expansion/pieces/cp-ogv2-in-holo-city-table.png",
+      "kind": "low_furniture",
+      "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-holo-city-table"
+    },
+    {
+      "png": "tiledata/cyberpunk-city/ogv2-indoor-expansion/pieces/cp-ogv2-in-drone-repair-bench.png",
+      "kind": "low_furniture",
+      "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-drone-repair-bench"
+    },
+    {
+      "png": "tiledata/cyberpunk-city/ogv2-indoor-expansion/pieces/cp-ogv2-in-cyber-koi-tank.png",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-cyber-koi-tank"
+    },
+    {
+      "png": "tiledata/cyberpunk-city/ogv2-indoor-expansion/pieces/cp-ogv2-in-ramen-noren-shelf.png",
+      "kind": "wall_mounted",
+      "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-ramen-noren-shelf"
+    },
+    {
+      "png": "tiledata/steampunk-city/ogv2-indoor-expansion/pieces/sp-ogv2-in-brass-arch-window.png",
+      "kind": "wall_mounted",
+      "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-brass-arch-window"
+    },
+    {
+      "png": "tiledata/steampunk-city/ogv2-indoor-expansion/pieces/sp-ogv2-in-porthole-sky-window.png",
+      "kind": "wall_mounted",
+      "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-porthole-sky-window"
+    },
+    {
+      "png": "tiledata/steampunk-city/ogv2-indoor-expansion/pieces/sp-ogv2-in-steam-tea-samovar.png",
+      "kind": "low_furniture",
+      "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-steam-tea-samovar"
+    },
+    {
+      "png": "tiledata/steampunk-city/ogv2-indoor-expansion/pieces/sp-ogv2-in-gear-blueprint-board.png",
+      "kind": "wall_mounted",
+      "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-gear-blueprint-board"
+    }
+  ]
+}

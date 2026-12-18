@@ -1,0 +1,94 @@
+[
+  {
+    "id": "fm-f18-bld-country-smithy",
+    "name": "시골 농기구 대장간",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "smithy",
+      "forge",
+      "anvil",
+      "horseshoe",
+      "tools"
+    ],
+    "description": "짙은 슬레이트 박공 지붕과 붉은 불씨가 피어오르는 돌 화덕 굴뚝, 개방형 측면 모루 작업장과 모루·편자 픽토그램 현판을 갖춘 시골 농기구 대장간"
+  },
+  {
+    "id": "fm-f18-bld-animal-vet-clinic",
+    "name": "가축 동물 진료소",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "clinic",
+      "vet",
+      "animal",
+      "emerald-cross",
+      "porch-ramp"
+    ],
+    "description": "상쾌한 민트 청록 싱글 지붕과 크림색 클랩보드 외벽, 완만한 목재 반려·가축 경사로 포치와 에메랄드 십자·발바닥 하트 픽토그램 간판이 달린 가축 동물 진료소"
+  },
+  {
+    "id": "fm-f18-bld-town-grange-hall",
+    "name": "농촌 마을 회관",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "grange-hall",
+      "town-hall",
+      "belfry",
+      "clock",
+      "harvest"
+    ],
+    "description": "삼나무·자연석 박공 본관 위로 솟은 지붕 종탑 시계 큐폴라와 수확 화환 기둥, 황금 종·수확 별 픽토그램 현판을 갖춘 농촌 마을 회관"
+  },
+  {
+    "id": "fm-f18-bld-horse-riding-stable",
+    "name": "승마 마구간 외양간",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "stable",
+      "horse",
+      "hayloft",
+      "dutch-door",
+      "saddle"
+    ],
+    "description": "도르래 호이스트가 달린 건초 다락 도머와 삼나무 지붕, 좌우 대칭 더치 반문 출입구와 편자·가죽 안장 픽토그램 현판을 갖춘 승마 마구간 외양간"
+  }
+]

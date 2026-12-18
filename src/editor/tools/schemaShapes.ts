@@ -247,6 +247,22 @@ export const COMMAND_SCHEMA: JsonSchema = {
     victoryBranch: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "battleProcessing(branchOnResult:true): 이겼을 때 실행할 Command[]" },
     defeatBranch: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "battleProcessing(branchOnResult:true, canLose:true): 졌을 때 실행할 Command[]" },
     escapeBranch: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "battleProcessing(branchOnResult:true, canEscape:true): 도망쳤을 때 실행할 Command[]" },
+    branches: {
+      type: "array",
+      description:
+        'chance: 가중치로 결과 하나를 뽑는다. 각 항목 {label?, weight, then: Command[]}. 빈 then 은 아무 일도 없음. '
+        + '예: {kind:"chance",branches:[{label:"물약",weight:70,then:[{kind:"changeItem",itemId:"item_potion",op:"+=",amount:1}]},{label:"없음",weight:30,then:[]}]}',
+      items: {
+        type: "object",
+        properties: {
+          label: { type: "string", description: "chance: 결과 이름(목록·미리보기용)" },
+          weight: { type: "number", description: "chance: 상대 가중치. 편집기에서 퍼센트로 보여 준다." },
+          then: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "chance: 이 결과가 뽑혔을 때 실행할 Command[]" },
+        },
+        required: ["weight", "then"],
+      },
+    },
+    resultVariableId: { type: "string", description: "chance: 뽑힌 결과의 저장값(양수 가중 행만 0부터)을 쓸 변수 ID. 생략하면 저장하지 않는다." },
   },
 };
 /** 같은 도구 안에 Command 목록이 두 번째로 나올 때 쓰는 설명 없는 사본. 설명은 첫 commands 에 있다. */
@@ -269,11 +285,11 @@ export const GRAPHIC_SPEC_SCHEMA: JsonSchema = {
 /** `SimplePage.face` / place_npc `face` — 두 지정 방식의 키 합집합. */
 export const FACE_SCHEMA: JsonSchema = {
   type: "object",
-  description: "{resourceId} 또는 {textureKey,characterIndex}. resourceId는 얼굴 낱장(48×48)·흉상(bust)·전신(full) 초상 id를 모두 받는다. list_resources(kind:faceset,portraitMode:bust|full)로 후보를 확인한다. 같은 인물의 초상만 고른다. 생략 시 각 페이지 graphic의 검토된 짝 얼굴을 사용하며, 미검토·얼굴 없음·미등록은 추정하지 않는다.",
+  description: "{resourceId} 또는 {textureKey,characterIndex}. resourceId는 얼굴 낱장(48×48)·흉상(bust)·전신(full) 초상 id를 모두 받는다. list_resources(kind:faceset,portraitMode:bust|full)로 후보를 확인한다. 같은 인물의 초상만 고른다. 오른쪽(position:'right')에 세우는 업로드 흉상이 오른쪽을 보고 있으면 flipHorizontally:true 로 안쪽(대화 상대)을 보게 한다(공용 shared-modern-* 는 자동 반전이므로 flipHorizontally 금지). 생략 시 각 페이지 graphic의 검토된 짝 얼굴을 사용하며, 미검토·얼굴 없음·미등록은 추정하지 않는다.",
   properties: {
     resourceId: { type: "string", description: "얼굴 또는 초상 id. 예: easyrpg-faceset-actor1-07, shared-brown-headband-expressions-bust-base. id가 bust/full이면 큰 초상으로 표시된다." },
     position: { type: "string", enum: ["left", "right"] },
-    flipHorizontally: { type: "boolean" },
+    flipHorizontally: { type: "boolean", description: "업로드 초상의 시선을 좌우 반전. 공용 shared-modern-* 은 자동 반전되므로 주지 않는다." },
     textureKey: { type: "string" },
     characterIndex: { type: "integer" },
   },
@@ -368,7 +384,7 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
     alpha: { type: "number", minimum: 0, maximum: 1, description: "look 비트: 불투명도 0~1(유령 0.5~0.7)" },
     reset: { type: "boolean", description: "look 비트: 먼저 원래 모습으로 되돌린 뒤 나머지 칸을 적용" },
     emote: { type: "string", enum: [...EMOTE_KINDS], description: "emote 비트: 머리 위 말풍선. 놀람=exclamation, 의문=question, 호감=heart, 화남=anger, 당황=sweat, 침묵=ellipsis, 잠=sleep, 깨달음=idea." },
-    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog"], description: "weather 비트: 날씨(컷신 뒤에도 남는다)" },
+    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog", "meteor", "petals"], description: "weather 비트: 날씨(컷신 뒤에도 남는다)" },
     // 진행 비트: switch{switchId|key,value} · transfer{mapId,x,y,facing,fade} · ending{endingId}
     switchId: { type: "string", description: "switch 비트: 켤 전역 스위치 id" },
     key: { type: "string", enum: ["A", "B", "C", "D"], description: "switch 비트: 이 이벤트의 셀프 스위치(switchId 대신)" },

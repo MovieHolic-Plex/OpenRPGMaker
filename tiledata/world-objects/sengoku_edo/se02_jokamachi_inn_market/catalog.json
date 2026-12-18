@@ -1,0 +1,868 @@
+{
+  "code": "SE02",
+  "slug": "se02_jokamachi_inn_market",
+  "nameKo": "전국·에도 조카마치·상가·여관",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "batches": {
+    "se02_b01": {
+      "title": "에도 소바·스시·오뎅·단고 포장마차(야타이) (10)",
+      "items": [
+        {
+          "id": "se-w02-fud-soba",
+          "nameKo": "남색 노렌 달린 에도 소바 목재 포장마차",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic wheeled wooden Edo soba noodle yatai stall with indigo noren and steaming pot."
+        },
+        {
+          "id": "se-w02-fud-sush",
+          "nameKo": "신선한 생선·초밥 진열 에도 스시 야타이",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber Edo nigiri sushi street stall with cedar counter, woven basket, and red lantern."
+        },
+        {
+          "id": "se-w02-fud-oden",
+          "nameKo": "김 피어오르는 네모 솥 오뎅·사케 포장마차",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy wooden street oden cart simmering skewers in divided broth pot beside sake flasks."
+        },
+        {
+          "id": "se-w02-fud-dang",
+          "nameKo": "삼색 경단(당고)·녹차 찻집 좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red-cloth covered roadside teahouse counter stacked with skewered sweet dango dumplings."
+        },
+        {
+          "id": "se-w02-fud-temp",
+          "nameKo": "가마솥 튀김(덴푸라) 기름 솥 노점",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden street fryer stall with copper oil pan, drained tempura tray, and bamboo screen."
+        },
+        {
+          "id": "se-w02-fud-bnch",
+          "nameKo": "붉은 천(모센) 덮은 찻집 야외 나무 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic vermilion-cloth draped Japanese teahouse bench set with two green ceramic teacups."
+        },
+        {
+          "id": "se-w02-fud-umbr",
+          "nameKo": "붉은 대형 노다테가사(야외 차 양산)·찻상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand crimson oiled-paper garden parasol shading a low wooden bench and sweet tray."
+        },
+        {
+          "id": "se-w02-fud-lnt",
+          "nameKo": "노점 앞 '소바·주' 붉은 조친(제등) 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender wooden pole hanging a warm glowing crimson paper chochin lantern."
+        },
+        {
+          "id": "se-w02-fud-sign",
+          "nameKo": "글씨 적힌 목재 입간판·메뉴 팻말 걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered cedar A-frame street signboard displaying brush-written dish prices."
+        },
+        {
+          "id": "se-w02-fud-pave",
+          "nameKo": "상가 골목 젖은 돌포장·배수 석판(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable damp Edo merchant-alley granite paving slabs with recessed drainage seam.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b02": {
+      "title": "이자카야·선술집·사케 양조장·술통 (10)",
+      "items": [
+        {
+          "id": "se-w02-izk-cnt",
+          "nameKo": "따뜻한 원목 이자카야 바 카운터·도쿠리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished cedar izakaya tavern counter lined with ceramic sake flasks, bowls, and skewers."
+        },
+        {
+          "id": "se-w02-izk-keg",
+          "nameKo": "짚 장식 대형 사케 술통(코모다루) 3단 적층",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic straw-wrapped Edo ceremonial sake casks stacked neatly with calligraphy labels."
+        },
+        {
+          "id": "se-w02-izk-gril",
+          "nameKo": "숯불 생선·닭꼬치 굽는 로바타 화덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glowing charcoal robatayaki grill hearth skewered with golden-brown fish and yakitori."
+        },
+        {
+          "id": "se-w02-izk-tbl",
+          "nameKo": "낮은 4인 원목 술상·술병·안주 접시",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low varnished wooden tavern table crowded with sake cups, sashimi plate, and cushions."
+        },
+        {
+          "id": "se-w02-izk-menu",
+          "nameKo": "나무 팻말 주렁주렁 걸린 이자카야 메뉴벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark wooden wall rack hung with neat vertical rows of pale-wood drink and dish plaques."
+        },
+        {
+          "id": "se-w02-izk-sugi",
+          "nameKo": "양조장 처마 매단 초록 삼나무 구(스기다마)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber brewery post suspending a classic round green cedar-needle sugidama brewer's ball."
+        },
+        {
+          "id": "se-w02-izk-vat",
+          "nameKo": "사케 양조장 대형 삼나무 발효 탱크·사다리",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive bamboo-hooped cedar sake brewing vat with wooden stirring paddle and step."
+        },
+        {
+          "id": "se-w02-izk-jar",
+          "nameKo": "도자기 술병·마수(나무 잔) 진열 목재 찬장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tavern timber bottle shelf filled with glazed stoneware sake jugs and square wood cups."
+        },
+        {
+          "id": "se-w02-izk-scrn",
+          "nameKo": "좌석 분리용 대나무 격자 칸막이(츠이타테)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Freestanding woven bamboo-and-cedar tavern partition screen."
+        },
+        {
+          "id": "se-w02-izk-mat",
+          "nameKo": "선술집 입구 짚 발판·게타 나막신(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable woven straw tavern entrance mat with a pair of wooden geta sandals.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b03": {
+      "title": "조카마치 포목점·우키요에 서점·부채·도자기점 (10)",
+      "items": [
+        {
+          "id": "se-w02-shp-silk",
+          "nameKo": "화려한 기모노 원단(단모노) 진열 목재 장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Merchant cedar rack neatly displaying vibrant bolts of crimson, indigo, and gold silk."
+        },
+        {
+          "id": "se-w02-shp-ukiy",
+          "nameKo": "우키요에 목판화 걸린 에도 판화 가판대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Covered Edo print-shop stall hung with colorful ukiyo-e wave and actor woodblock prints."
+        },
+        {
+          "id": "se-w02-shp-pot",
+          "nameKo": "아리타·이마리 청화 도자기 진열 상점 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tiered wooden merchant shelf displaying crisp blue-and-white porcelain bowls and vases."
+        },
+        {
+          "id": "se-w02-shp-fan",
+          "nameKo": "종이 접부채(센스)·기름우산(와가사) 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright street stall fanned out with painted folding fans and open crimson oiled-paper umbrellas."
+        },
+        {
+          "id": "se-w02-shp-book",
+          "nameKo": "화본·목판 서적 쌓인 에도 서점 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bookshop timber desk stacked with thread-bound blue Edo storybooks and woodblock plates."
+        },
+        {
+          "id": "se-w02-shp-mask",
+          "nameKo": "여우·오카메·텐구 탈 걸린 축제 가면 좌판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden craft stall hung with painted white kitsune fox masks, tengu, and festival masks."
+        },
+        {
+          "id": "se-w02-shp-lacq",
+          "nameKo": "붉은 칠기 밥그릇·도시락통(주바코) 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished merchant counter showcasing glossy red-and-black gold-trimmed lacquerware boxes."
+        },
+        {
+          "id": "se-w02-shp-abac",
+          "nameKo": "상점 주인장 격자(코시) 계산대·주판·장부",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Edo merchant's low lattice counting desk with wooden soroban abacus and bound ledger."
+        },
+        {
+          "id": "se-w02-shp-doll",
+          "nameKo": "히나 인형·다루마·마네키네코 잡화 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cheerful shop shelf stocked with red daruma tumbling dolls and beckoning lucky cats."
+        },
+        {
+          "id": "se-w02-shp-norn",
+          "nameKo": "상가 입구 남색 가문 문장 바닥 러그(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable faded indigo merchant-shop woven entrance runner with white geometric trim.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b04": {
+      "title": "어시장·청과 시장·건어물·차 상인 노점 (10)",
+      "items": [
+        {
+          "id": "se-w02-mkt-fish",
+          "nameKo": "도미·참치·문어 올린 목재 어물전 좌판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slanted wet cedar fishmonger stall displaying gleaming red snapper, tuna, and baskets."
+        },
+        {
+          "id": "se-w02-mkt-tub",
+          "nameKo": "살아있는 잉어·조개 담긴 나무 수조 2개",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Twin wide bamboo-hooped wooden market tubs brimming with glistening fish and clams."
+        },
+        {
+          "id": "se-w02-mkt-veg",
+          "nameKo": "무·가지·호박·귤 담긴 대나무 바구니 좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Colorful Edo produce stand heaped with white daikon radishes, purple eggplants, and oranges."
+        },
+        {
+          "id": "se-w02-mkt-tea",
+          "nameKo": "녹차 잎 보관 대형 도자기 찻독(차츠보) 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tea merchant wooden rack lined with large glazed ceramic tea-leaf jars and bamboo scoops."
+        },
+        {
+          "id": "se-w02-mkt-dry",
+          "nameKo": "다시마·가쓰오부시·김 건어물 진열 나무함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slanted wooden market trays packed with dried kelp bundles, bonito blocks, and seaweed."
+        },
+        {
+          "id": "se-w02-mkt-salt",
+          "nameKo": "소금·설탕 짚포대·나무 되박 계량대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Merchant counter holding open woven salt sacks, wooden measuring scoops, and beam scale."
+        },
+        {
+          "id": "se-w02-mkt-flow",
+          "nameKo": "매화·국화·대나무 가지 파는 꽃장수 지게",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pair of water-filled wooden flower buckets overflowing with vibrant seasonal blossoms."
+        },
+        {
+          "id": "se-w02-mkt-bask",
+          "nameKo": "장보러 나온 대나무 채반·광주리 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked assortment of hand-woven golden bamboo market baskets and sieves."
+        },
+        {
+          "id": "se-w02-mkt-cart",
+          "nameKo": "생선 상자 실은 나무 시장 손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered two-wheeled timber market barrow stacked with damp cedar fish boxes."
+        },
+        {
+          "id": "se-w02-mkt-wet",
+          "nameKo": "어시장 물기 젖은 판석·물웅덩이(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable wet grey fish-market flagstones glistening with shallow water puddles.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b05": {
+      "title": "에도 여관(하타고)·고급 료칸 객실·접수처 (10)",
+      "items": [
+        {
+          "id": "se-w02-inn-desk",
+          "nameKo": "여관 접수 카운터(초바)·객실 나무 열쇠판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional Edo inn reception desk with lattice divider, guest ledger, and hanging wooden room keys."
+        },
+        {
+          "id": "se-w02-inn-shoe",
+          "nameKo": "여관 현관 나막신·짚신 보관 목재 신발장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden inn genkan shoe cubby neatly lined with wooden geta sandals and cloth slippers."
+        },
+        {
+          "id": "se-w02-inn-tbl",
+          "nameKo": "객실 2인 화로 찻상·화과자·다기 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low varnished ryokan guest table set with ceramic teapot, sweets dish, and two cushions."
+        },
+        {
+          "id": "se-w02-inn-bed",
+          "nameKo": "손님용 깔끔히 깔린 온돌식 이불(후톤)·베개",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Laid-out plush crimson-and-white guest futon mattress with neatly folded quilt and pillow."
+        },
+        {
+          "id": "se-w02-inn-van",
+          "nameKo": "거울·빗 놓인 흑칠 좌식 화장대(교다이)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact black-lacquered Japanese floor vanity stand with oval bronze mirror and comb drawer."
+        },
+        {
+          "id": "se-w02-inn-shoj",
+          "nameKo": "따뜻한 빛 비치는 전통 격자 쇼지 미닫이문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crisp cedar-framed translucent white paper shoji sliding screen panels."
+        },
+        {
+          "id": "se-w02-inn-lamp",
+          "nameKo": "객실 침대 옆 작은 사각 아리아케 안돈 등",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small portable wooden bedside night lantern glowing softly behind warm paper."
+        },
+        {
+          "id": "se-w02-inn-rack",
+          "nameKo": "손님용 유카타·수건 걸린 낮은 대나무 걸이",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Light jointed bamboo guest towel and yukata robe stand."
+        },
+        {
+          "id": "se-w02-inn-sign",
+          "nameKo": "여관 입구 상호 적힌 대형 목재 간판·초롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Freestanding timber inn signboard paired with a glowing white paper entryway lantern."
+        },
+        {
+          "id": "se-w02-inn-mat",
+          "nameKo": "여관 현관 밟고 올라서는 디딤돌(구쓰누기)(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable flat smooth granite entryway shoe-removal stone flanked by dark pebbles.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b06": {
+      "title": "가부키 극장·게이샤 찻집(오차야)·풍류 무대 (10)",
+      "items": [
+        {
+          "id": "se-w02-kab-curt",
+          "nameKo": "검정·주황·초록 삼색 가부키 무대 막(조시키)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic black, persimmon-orange, and green vertical-striped kabuki theater curtain frame."
+        },
+        {
+          "id": "se-w02-kab-sham",
+          "nameKo": "샤미센·북·피리 놓인 오차야 연주 단상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red-draped performance platform holding a three-string shamisen, small tsuzumi drum, and fan."
+        },
+        {
+          "id": "se-w02-kab-sign",
+          "nameKo": "가부키 배우 그림 화려한 대형 간판(마네키)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate theater facade signboard painted with bold kabuki kumadori face and gold borders."
+        },
+        {
+          "id": "se-w02-kab-box",
+          "nameKo": "붉은 난간 2층 귀빈 관람석(사지키) 부스",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red-lacquered box-seat theater viewing balcony with bento boxes and sake flasks."
+        },
+        {
+          "id": "se-w02-kab-lnt",
+          "nameKo": "극장 처마 줄줄이 매달린 흰색·붉은 제등",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Horizontal timber beam hung with five bright alternating red and white theater lanterns."
+        },
+        {
+          "id": "se-w02-kab-drum",
+          "nameKo": "극장 입구 홍보용 대형 북(야구라다이코)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden kabuki drum stand decorated with clan crests and crimson tassels."
+        },
+        {
+          "id": "se-w02-kab-prop",
+          "nameKo": "분장실 가발·부채·화장 거울 분장대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Backstage actor dressing desk cluttered with wooden wig stands, mirrors, and makeup jars."
+        },
+        {
+          "id": "se-w02-kab-scrn",
+          "nameKo": "벚꽃·금구름 화려한 오차야 4폭 금병풍",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Luminous gold-leaf folding screen adorned with blooming pink cherry blossoms."
+        },
+        {
+          "id": "se-w02-kab-braz",
+          "nameKo": "겨울 연회장 금박 칠기 대형 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Round crimson-and-gold lacquered charcoal warmer with brass rim and iron tongs."
+        },
+        {
+          "id": "se-w02-kab-walk",
+          "nameKo": "관객석 관통 가부키 하나미치(꽃길) 무대(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable pale cypress raised kabuki hanamichi stage walkway planks.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b07": {
+      "title": "에도 한방 약방·전당포·환전상(료가에) (10)",
+      "items": [
+        {
+          "id": "se-w02-med-cab",
+          "nameKo": "수십 칸 약재 서랍장(야쿠단스)·약봉지",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark timber Japanese apothecary drawer cabinet studded with tiny brass ring pulls."
+        },
+        {
+          "id": "se-w02-med-cnt",
+          "nameKo": "환전상(료가에) 천칭 저울·고반 금화 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Edo money-changer desk with tall brass balance scale, stacked oval koban gold coins, and ledger."
+        },
+        {
+          "id": "se-w02-med-grnd",
+          "nameKo": "약재 빻는 배 모양 무쇠 약갈이(야겐)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cast-iron boat-shaped herbal grinder with rolling wheel resting on a low timber table."
+        },
+        {
+          "id": "se-w02-med-dry",
+          "nameKo": "약초·인삼·버섯 말리는 대나무 채반 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden trestle holding round woven bamboo trays of drying roots and green medicinal herbs."
+        },
+        {
+          "id": "se-w02-med-cage",
+          "nameKo": "전당포(시치야) 굵은 목재 창살 감정 창구",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy vertical-barred Edo pawnshop counter with abacus and tagged collateral bundles."
+        },
+        {
+          "id": "se-w02-med-safe",
+          "nameKo": "전당포 철판 보강 대형 보물 창고 궤짝",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iron-plated dark oak merchant vault chest secured by heavy brass clasp and padlock."
+        },
+        {
+          "id": "se-w02-med-jar",
+          "nameKo": "약술·환약 보관 도자기·유리병 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Apothecary timber shelf neatly lined with labeled ceramic medicine jars and tonic flasks."
+        },
+        {
+          "id": "se-w02-med-pot",
+          "nameKo": "탕약 달이는 흙 화덕·도자기 약탕기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small clay charcoal brazier simmering a spouted earthenware herbal medicine kettle."
+        },
+        {
+          "id": "se-w02-med-sign",
+          "nameKo": "약방·환전상 나무 간판(약봉지 모양 조형)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved Edo apothecary hanging wooden signboard with bold black calligraphy."
+        },
+        {
+          "id": "se-w02-med-mat",
+          "nameKo": "점포 앞 닳은 마루·고자 돗자리(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable worn golden woven rush shop mat bordered with dark indigo trim.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b08": {
+      "title": "에도 운하·목교·나룻배·부두 창고 (10)",
+      "items": [
+        {
+          "id": "se-w02-riv-boat",
+          "nameKo": "에도 운하 지붕 덮인 유람선(야카타부네)",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful wooden Edo river pleasure-boat with slatted cabin roof and glowing red lanterns."
+        },
+        {
+          "id": "se-w02-riv-barg",
+          "nameKo": "쌀가마니·술통 실은 납작 화물 거룻배",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low flat-bottomed timber canal cargo barge piled with straw rice bales and sake kegs."
+        },
+        {
+          "id": "se-w02-riv-brdg",
+          "nameKo": "기보시(황동 장식) 아치형 에도 목교 구간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic arched Japanese timber canal bridge with brass giboshi post finials."
+        },
+        {
+          "id": "se-w02-riv-pier",
+          "nameKo": "운하 목재 선착장 잔교·계류 말뚝·밧줄",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered cedar river pier supported on damp pilings with coiled hemp mooring rope."
+        },
+        {
+          "id": "se-w02-riv-will",
+          "nameKo": "운하 물가 늘어진 수양버들 나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Graceful riverside weeping willow with cascading multi-lobed emerald frond clusters."
+        },
+        {
+          "id": "se-w02-riv-lnt",
+          "nameKo": "선착장 야간 항로 안내 높은 등대(조야토)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall carved stone-and-timber Edo harbor beacon lantern glowing warmly over the canal."
+        },
+        {
+          "id": "se-w02-riv-crgo",
+          "nameKo": "부두 하역 나무 화물 상자·기름종이 덮개",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked merchant shipping crates and tied straw bales resting on dockside duckboards."
+        },
+        {
+          "id": "se-w02-riv-net",
+          "nameKo": "어부 투망·대나무 어망 통발 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber riverside drying rail draped with woven fishing nets and bamboo fish creels."
+        },
+        {
+          "id": "se-w02-riv-wall",
+          "nameKo": "운하 호안 석축 위 낡은 나무 난간",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Low weathered timber waterfront guard railing bolted along grey canal stone."
+        },
+        {
+          "id": "se-w02-riv-reed",
+          "nameKo": "강변 물가 갈대·붓꽃·젖은 강돌 군락(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of lush green riverbank reeds, purple iris blooms, and wet smooth stones."
+        }
+      ]
+    },
+    "se02_b09": {
+      "title": "에도 서민 골목(나가야)·우물가·방화수·빨래 (10)",
+      "items": [
+        {
+          "id": "se-w02-aly-well",
+          "nameKo": "골목 공동 우물(이도)·나무 빨래판·물통",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Communal square-timber Edo alley well surrounded by cedar wash tubs and laundry board."
+        },
+        {
+          "id": "se-w02-aly-wash",
+          "nameKo": "대나무 장대 걸린 기모노·천 빨래 건조대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden alley drying posts strung with bamboo poles holding indigo and white kimono."
+        },
+        {
+          "id": "se-w02-aly-fire",
+          "nameKo": "화재 대비 방화수 통(텐스이오케)·사다리",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall hooped wooden rainwater fire-prevention barrel beside a propped bamboo fire ladder."
+        },
+        {
+          "id": "se-w02-aly-plan",
+          "nameKo": "처마 밑 나팔꽃·분재 화분 놓인 나무 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tiered rustic alley flower shelf blooming with blue morning glories and clay pots."
+        },
+        {
+          "id": "se-w02-aly-gate",
+          "nameKo": "골목 입구 목재 기둥·야간 통행 목책문(기도)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional Edo neighborhood wooden security gate frame with side watchman shutter."
+        },
+        {
+          "id": "se-w02-aly-bnch",
+          "nameKo": "여름밤 마실용 골목 나무 평상(엔다이)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low slatted wooden summer alley bench topped with a paper fan and tea pitcher."
+        },
+        {
+          "id": "se-w02-aly-cat",
+          "nameKo": "햇볕 쬐는 골목 나무 상자·삼색 고양이 방석",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered alley merchant crate topped with a worn straw cushion and ceramic dish."
+        },
+        {
+          "id": "se-w02-aly-lamp",
+          "nameKo": "골목 모퉁이 처마 기둥 나무 등롱(츠지도)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim weathered cedar street-corner lantern post casting a cozy warm amber glow."
+        },
+        {
+          "id": "se-w02-aly-fenc",
+          "nameKo": "검은 탄화 삼나무(야키스기) 판자 담장",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charred dark-cedar plank residential Edo alley fence topped with small grey tiles."
+        },
+        {
+          "id": "se-w02-aly-drn",
+          "nameKo": "골목 중앙 나무 덮개 배수로(도부이타)(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable weathered wooden plank alley drain covers set into packed grey earth.",
+          "decal": true
+        }
+      ]
+    },
+    "se02_b10": {
+      "title": "에도 공중목욕탕(센토)·이발소·길거리 화원 (10)",
+      "items": [
+        {
+          "id": "se-w02-snt-desk",
+          "nameKo": "목욕탕 높은 감시 카운터(반다이)·돈통",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated Edo bathhouse attendant podium with wooden coin drawer and hanging towels."
+        },
+        {
+          "id": "se-w02-snt-mural",
+          "nameKo": "후지산·파도 그려진 목욕탕 벽화 타일 패널",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Framed blue-and-white painted bathhouse wall panel depicting snow-capped Mount Fuji."
+        },
+        {
+          "id": "se-w02-snt-bath",
+          "nameKo": "김 서린 목욕탕 대형 석조·목재 욕조 코너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steaming traditional bathhouse hot soaking pool rimmed with smooth pale granite."
+        },
+        {
+          "id": "se-w02-snt-lock",
+          "nameKo": "나무 자물쇠 열쇠 꽂힌 목욕탕 옷장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of warm-wood bathhouse locker cubbies fitted with classic carved wooden key tags."
+        },
+        {
+          "id": "se-w02-snt-bar",
+          "nameKo": "에도 이발소(카미유이도코) 의자·면도 세면대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional Edo barber station with wooden stool, copper wash basin, and razor box."
+        },
+        {
+          "id": "se-w02-snt-bons",
+          "nameKo": "소나무·단풍 분재 진열 에도 화원 계단 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Three-tier outdoor nursery shelf packed with sculpted bonsai pines and red maples."
+        },
+        {
+          "id": "se-w02-snt-well",
+          "nameKo": "화원 물뿌리개·옹기 물항아리·모종 화분",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of glazed garden watering jugs, bamboo ladle, and potted chrysanthemum seedlings."
+        },
+        {
+          "id": "se-w02-snt-bird",
+          "nameKo": "대나무 새장 매단 풍류 쉼터 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall carved garden post suspending a finely crafted bamboo songbird cage."
+        },
+        {
+          "id": "se-w02-snt-bell",
+          "nameKo": "유리 풍경(후린) 주렁주렁 매단 여름 노점",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber summer street rack hung with shimmering colorful glass wind chimes and strips."
+        },
+        {
+          "id": "se-w02-snt-tile",
+          "nameKo": "목욕탕 물 빠지는 화강암 석판 바닥(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable damp pale-grey bathhouse granite floor tiles with neat drainage grooves.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

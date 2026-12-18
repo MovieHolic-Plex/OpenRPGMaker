@@ -1,0 +1,869 @@
+{
+  "code": "SE01",
+  "slug": "se01_castle_dojo_warfare",
+  "nameKo": "전국·에도 성곽·도장·전장",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "batches": {
+    "se01_b01": {
+      "title": "천수각 다이묘 알현실·금박 병풍·어좌 (10)",
+      "items": [
+        {
+          "id": "se-w01-cas-thrn",
+          "nameKo": "다이묘 단상·비단 좌석·팔걸이(쿄소쿠)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated dark-lacquered tatami dais with crimson silk cushion and curved armrest."
+        },
+        {
+          "id": "se-w01-cas-byob",
+          "nameKo": "금박 소나무·학 6폭 대형 병풍(뵤부)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate six-panel gold-leaf folding screen painted with pine boughs and white cranes."
+        },
+        {
+          "id": "se-w01-cas-armr",
+          "nameKo": "붉은 칠 오요로이 다이묘 갑옷 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand crimson-lacquered samurai armor suit with golden crescent kabuto on wood stand."
+        },
+        {
+          "id": "se-w01-cas-swd",
+          "nameKo": "흑칠 가문 문장 다이쇼 카타나 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glossy black-lacquered sword stand displaying paired katana and wakizashi with gold tsuba."
+        },
+        {
+          "id": "se-w01-cas-fusu",
+          "nameKo": "황금 운룡 그림 미닫이 후스마 장지문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sliding gilded fusuma palace doors painted with sweeping black-ink clouds and dragon."
+        },
+        {
+          "id": "se-w01-cas-braz",
+          "nameKo": "청동 용조각 알현실 대형 히바치 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy patinated bronze hibachi charcoal brazier set on a carved cedar pedestal."
+        },
+        {
+          "id": "se-w01-cas-lamp",
+          "nameKo": "고급 흑칠 6각 실내 안돈(행등) 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall black-lacquered wooden andon floor lantern glowing warm amber through washi paper."
+        },
+        {
+          "id": "se-w01-cas-chab",
+          "nameKo": "장군 회의용 흑칠 낮은 상·부채·두루마리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long lacquered war-council low table spread with tactical scroll and iron war fan."
+        },
+        {
+          "id": "se-w01-cas-toko",
+          "nameKo": "도코노마 족자·생화(이케바나) 단상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Recessed wooden tokonoma alcove centerpiece with ink calligraphy scroll and plum vase."
+        },
+        {
+          "id": "se-w01-cas-tatm",
+          "nameKo": "금색 비단 테두리 상급 다다미 매트(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable woven pale-green palace tatami mats trimmed with brocade indigo-gold borders.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b02": {
+      "title": "사무라이 검술 도장·궁도장·병기창 (10)",
+      "items": [
+        {
+          "id": "se-w01-doj-rack",
+          "nameKo": "목검·죽도·나기나타 대형 병기 거치대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy cedar dojo weapon rack neatly lined with wooden bokken, shinai, and naginata."
+        },
+        {
+          "id": "se-w01-doj-kendo",
+          "nameKo": "검술 방호구(면·갑·수) 보관 목재 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber dojo shelf neatly displaying indigo-laced bamboo practice armor sets."
+        },
+        {
+          "id": "se-w01-doj-maki",
+          "nameKo": "타격 수련용 짚 감은 마키와라 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy upright timber strike post wrapped tightly in golden braided rice straw."
+        },
+        {
+          "id": "se-w01-doj-targ",
+          "nameKo": "일본 궁도(유미) 원형 짚 과녁·화살",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional black-and-white concentric kyudo archery target mounted on a banked mound."
+        },
+        {
+          "id": "se-w01-doj-bow",
+          "nameKo": "장궁(유미)·화살통(에비라) 세로 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender lacquered archery stand holding tall asymmetric Japanese yumi bows and quivers."
+        },
+        {
+          "id": "se-w01-doj-shrn",
+          "nameKo": "도장 정면 가미다나(신단)·시메나와",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Miniature unpainted cypress dojo shrine shelf hung with braided straw rope and zigzag paper."
+        },
+        {
+          "id": "se-w01-doj-drum",
+          "nameKo": "대련 개시 대형 와다이코 북·거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Taut hide-headed wooden taiko dojo drum mounted angled on a dark timber frame."
+        },
+        {
+          "id": "se-w01-doj-tame",
+          "nameKo": "베기 수련용 젖은 다다미 말아 세운 받침",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden tameshigiri test-cutting stand impaling a freshly rolled green tatami cylinder."
+        },
+        {
+          "id": "se-w01-doj-gun",
+          "nameKo": "전국시대 화승총(다네가시마)·화약통 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Armory timber rack holding brass-banded matchlock arquebuses and leather powder flasks."
+        },
+        {
+          "id": "se-w01-doj-flr",
+          "nameKo": "윤기 흐르는 도장 히노키 마룻바닥(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable polished honey-toned hinoki wood dojo floorboards with crisp plank seams.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b03": {
+      "title": "전국시대 본진 군막·노보리 깃발·공성 방벽 (10)",
+      "items": [
+        {
+          "id": "se-w01-war-maku",
+          "nameKo": "가문 문장 진막(진마쿠)·장수 야전 의자",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stretched indigo-and-white clan camp curtain framing a folding samurai camp stool."
+        },
+        {
+          "id": "se-w01-war-nobo",
+          "nameKo": "전국시대 세로 깃발 노보리 3기 묶음",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Trio of tall vertical crimson and gold clan nobori war banners planted in stone sockets."
+        },
+        {
+          "id": "se-w01-war-shld",
+          "nameKo": "화살 막는 나무 타테(대형 이동 방패) 3열",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of angled iron-banded heavy wooden battlefield arrow shields propped by struts."
+        },
+        {
+          "id": "se-w01-war-uma",
+          "nameKo": "기병 저지용 대나무·목재 우마보세키(목책)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crossed sharpened bamboo and pine anti-cavalry palisade fence lashed with hemp rope."
+        },
+        {
+          "id": "se-w01-war-map",
+          "nameKo": "합전 지형도·가문 말 놓인 작전 나무탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Field command timber table spread with a painted castle siege map and lacquered tokens."
+        },
+        {
+          "id": "se-w01-war-braz",
+          "nameKo": "야간 군영 철제 바구니 카가리비 횃불 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall three-legged iron basket cresset blazing bright orange with crackling pinewood."
+        },
+        {
+          "id": "se-w01-war-drum",
+          "nameKo": "출진 신호 진다이코(진영 북)·소라고둥",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Field battle drum resting beside a woven-cord horagai conch war horn and banner."
+        },
+        {
+          "id": "se-w01-war-spear",
+          "nameKo": "아시가루 장창(야리) 묶음 원뿔형 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked tepee bundle of long ashigaru spears with gleaming steel tips and red tassels."
+        },
+        {
+          "id": "se-w01-war-box",
+          "nameKo": "갑옷·군량미 수송 구소쿠비츠(갑옷 궤짝)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lacquered clan-crested wooden armor storage chest fitted with iron carrying pole rings."
+        },
+        {
+          "id": "se-w01-war-mud",
+          "nameKo": "전장 꽂힌 부러진 화살·진흙 자국(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable churned dark battlefield mud marked with wheel ruts and snapped fletched arrows.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b04": {
+      "title": "도검 대장간·타타라 용광로·갑옷 공방 (10)",
+      "items": [
+        {
+          "id": "se-w01-fge-furn",
+          "nameKo": "옥강 제련 점토 화덕·나무 상자 풀무(후이고)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional Japanese clay katana forge glowing bright orange beside a wooden box bellows."
+        },
+        {
+          "id": "se-w01-fge-anvl",
+          "nameKo": "통나무 박힌 도공 사각 강철 모루·망치",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Square Japanese swordsmith anvil embedded in an oak block with forged tongs and hammer."
+        },
+        {
+          "id": "se-w01-fge-trou",
+          "nameKo": "야키이레(담금질) 긴 나무 수조·증기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long dark cedar blade-quenching water trough venting faint wisps of white steam."
+        },
+        {
+          "id": "se-w01-fge-pol",
+          "nameKo": "명검 연마용 숫돌·물통 토기시 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low wooden sword-polisher bench lined with graded whetstones and wooden water bucket."
+        },
+        {
+          "id": "se-w01-fge-tama",
+          "nameKo": "반짝이는 옥강(다마하가네)·숯 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Woven bamboo baskets heaped with black pine charcoal and glittering raw steel blooms."
+        },
+        {
+          "id": "se-w01-fge-lace",
+          "nameKo": "갑옷 비단 끈(오도시) 엮는 공방 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Armorer's wooden workbench scattered with lacquered iron scales and crimson silk cords."
+        },
+        {
+          "id": "se-w01-fge-tsub",
+          "nameKo": "칼코등이(츠바)·칼집 전시 목재 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Craftsman timber display shelf holding ornate bronze tsuba guards and wrapped hilts."
+        },
+        {
+          "id": "se-w01-fge-shrn",
+          "nameKo": "대장간 불신 모신 작은 시메나와 화덕 신단",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small soot-warmed wooden forge shelf with sake cups and folded paper shide charms."
+        },
+        {
+          "id": "se-w01-fge-rack",
+          "nameKo": "미완성 검신 꽂힌 철제 냉각 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Simple iron-and-oak rack holding newly forged unmounted steel katana blades."
+        },
+        {
+          "id": "se-w01-fge-ash",
+          "nameKo": "대장간 바닥 다진 흙·숯가루 얼룩(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable packed dark earthen forge floor dusted with fine charcoal soot and cinders.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b05": {
+      "title": "다도실(차시츠)·이로리 화로·무사 저택 실내 (10)",
+      "items": [
+        {
+          "id": "se-w01-tea-iror",
+          "nameKo": "천장 쇠고리·무쇠 솥 걸린 이로리(바닥 화로)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Square sunken wooden irori hearth with glowing charcoal ash and hanging cast-iron kettle."
+        },
+        {
+          "id": "se-w01-tea-set",
+          "nameKo": "말차 다완·차선·대나무 국자 다도 쟁반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark lacquered tea tray neatly arranged with black raku bowl, bamboo whisk, and caddy."
+        },
+        {
+          "id": "se-w01-tea-shelf",
+          "nameKo": "다기·청자 항아리 놓인 치가이다나 장식장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Asymmetric staggered cedar display shelves holding glazed ceramic tea jars and scrolls."
+        },
+        {
+          "id": "se-w01-tea-desk",
+          "nameKo": "붓·벼루·화선지 놓인 낮은 분즈쿠에 서안",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low polished zelkova writing desk with black inkstone, bamboo brush, and poem paper."
+        },
+        {
+          "id": "se-w01-tea-tans",
+          "nameKo": "철제 경첩 달린 에도 계단식 찬장(가이단단스)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic stepped wooden Japanese kaidan-dansu staircase chest with dark iron handles."
+        },
+        {
+          "id": "se-w01-tea-koto",
+          "nameKo": "13현 전통 일본 고토(거문고) 연주대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Graceful long paulownia-wood koto zither with white ivory bridges resting on low stands."
+        },
+        {
+          "id": "se-w01-tea-go",
+          "nameKo": "바둑돌 통 놓인 두꺼운 비자나무 바둑판(고반)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Thick golden kaya-wood Go board on carved feet flanked by two wooden stone bowls."
+        },
+        {
+          "id": "se-w01-tea-futn",
+          "nameKo": "다다미 위 곱게 개어둔 비단 이불(후톤)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plump folded indigo-and-cream patterned cotton futon bedding with cylindrical pillow."
+        },
+        {
+          "id": "se-w01-tea-kim",
+          "nameKo": "화려한 기모노·하오리 걸린 이코(옷걸이)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lacquered wooden kimono display rack draped with an embroidered crimson silk robe."
+        },
+        {
+          "id": "se-w01-tea-mat",
+          "nameKo": "대나무 발·방석 2개 깔린 툇마루 자리(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable woven rush floor mat laid with two neat indigo square zabuton cushions.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b06": {
+      "title": "성곽 석벽·망루 방어물·성문 경비 초소 (10)",
+      "items": [
+        {
+          "id": "se-w01-fort-gate",
+          "nameKo": "쇠징 박힌 육중한 성문 목재 문짝 구간",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy iron-studded dark cedar castle gate leaf framed by thick timber lintel beams."
+        },
+        {
+          "id": "se-w01-fort-wall",
+          "nameKo": "총안(사마) 뚫린 백회 성곽 기와 담장",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "White-plastered castle parapet wall pierced with triangular firing ports under grey tiles."
+        },
+        {
+          "id": "se-w01-fort-bell",
+          "nameKo": "성곽 비상 경보 매달린 반쇼(쇠종) 틀",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall timber watchtower alarm frame suspending a bronze warning bell and mallet."
+        },
+        {
+          "id": "se-w01-fort-bar",
+          "nameKo": "관문 검문용 붉은 봉·목재 세키쇼 차단기",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Edo road checkpoint timber barrier bar flanked by guard pike rack and lantern."
+        },
+        {
+          "id": "se-w01-fort-rock",
+          "nameKo": "적 투하용 성곽 방어 둥근 돌덩이·통나무 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat defense stockpile of heavy rounded boulders and bound timber logs on a pallet."
+        },
+        {
+          "id": "se-w01-fort-sign",
+          "nameKo": "성문 앞 목재 고사쓰(법령 공고판)·기와 지붕",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tile-roofed timber Edo decree noticeboard hung with brush-written wooden edicts."
+        },
+        {
+          "id": "se-w01-fort-lnt",
+          "nameKo": "성문 양옆 화강암 받침 높은 목재 등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall roofed timber castle-gate lantern post glowing warmly behind white paper panels."
+        },
+        {
+          "id": "se-w01-fort-tub",
+          "nameKo": "화재 진압용 물 채운 대형 구리 방화 수조",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy riveted copper courtyard fire-prevention water tub filled to the brim."
+        },
+        {
+          "id": "se-w01-fort-rack",
+          "nameKo": "성문 경비대 사스마타·츠쿠보(포박 도구) 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Checkpoint wooden rack holding forked sasumata catchpoles and spiked guard staves."
+        },
+        {
+          "id": "se-w01-fort-cob",
+          "nameKo": "성곽 진입로 큼직한 화강암 판석 길(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable interlocking carved grey granite castle approach flagstones.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b07": {
+      "title": "온천 료칸·노천탕·대나무 수통·유카타 쉼터 (10)",
+      "items": [
+        {
+          "id": "se-w01-ons-pool",
+          "nameKo": "김이 모락모락 나는 바위 노천 온천탕",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Natural mossy boulder hot-spring bath brimming with steaming pale-teal mineral water."
+        },
+        {
+          "id": "se-w01-ons-tub",
+          "nameKo": "히노키 편백나무 사각 실내 온천 욕조",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm golden cypress wood ryokan soaking tub steaming with clear hot spring water."
+        },
+        {
+          "id": "se-w01-ons-spout",
+          "nameKo": "대나무 홈통 온천수 급수구·이끼 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bound green bamboo spout pouring steaming hot spring water over mossy dark stones."
+        },
+        {
+          "id": "se-w01-ons-wash",
+          "nameKo": "목욕 나무 의자·히노키 대야·수건 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low wooden bathhouse stool beside a brass-hooped cypress wash bucket and folded towel."
+        },
+        {
+          "id": "se-w01-ons-fenc",
+          "nameKo": "온천 가림막 촘촘한 대나무 울타리(다케가키)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hand-tied golden-green split bamboo privacy fence knotted with black palm twine."
+        },
+        {
+          "id": "se-w01-ons-bask",
+          "nameKo": "탈의실 등나무 옷 바구니 4칸 나무 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean cedar changing-room cubby rack holding woven bamboo baskets and folded yukata."
+        },
+        {
+          "id": "se-w01-ons-norn",
+          "nameKo": "'유(湯)' 글자 남색 온천 노렌 커튼 프레임",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber bathhouse doorway hung with a split indigo cotton noren curtain bearing a steam mark."
+        },
+        {
+          "id": "se-w01-ons-tbl",
+          "nameKo": "목욕 후 우유병·차 즐기는 대나무 평상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Relaxing woven veranda bench holding porcelain teacups, fan, and chilled glass bottles."
+        },
+        {
+          "id": "se-w01-ons-lnt",
+          "nameKo": "노천탕 옆 낮은 이끼 낀 유키미(설견) 석등",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide-brimmed three-legged granite yukimi-doro snow-viewing stone lantern glowing softly."
+        },
+        {
+          "id": "se-w01-ons-deck",
+          "nameKo": "온천가 물기 젖은 편백나무 깔판(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable slatted wet cedar bathhouse duckboard walkway.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b08": {
+      "title": "무사 가옥 부엌(도마)·아궁이·쌀창고 (10)",
+      "items": [
+        {
+          "id": "se-w01-kit-kama",
+          "nameKo": "무쇠 솥 2구 얹힌 회반죽 카마도(아궁이)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional plastered Japanese kamado hearth stove with two steaming iron rice pots."
+        },
+        {
+          "id": "se-w01-kit-sink",
+          "nameKo": "나무 물통·국자·도마 놓인 옛 부엌 조리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered cedar kitchen prep counter with fish cleaver, wooden tub, and ceramic jugs."
+        },
+        {
+          "id": "se-w01-kit-cupb",
+          "nameKo": "격자 미닫이문 미즈야단스(식기 찬장)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm dark-wood mizuya-dansu kitchen cupboard displaying stacked lacquered bowls and dishes."
+        },
+        {
+          "id": "se-w01-kit-rice",
+          "nameKo": "짚으로 묶은 쌀가마니(코메다와라) 4개 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic cylindrical straw-bound Japanese rice bales stacked neatly on timber planks."
+        },
+        {
+          "id": "se-w01-kit-miso",
+          "nameKo": "된장·간장 숙성 삼나무 대형 나무통 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of bamboo-hooped cedar miso and soy-sauce fermentation barrels weighted with stones."
+        },
+        {
+          "id": "se-w01-kit-mort",
+          "nameKo": "떡 찧는 통나무 절구(우스)·나무 떡메",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved tree-trunk mochi pounding mortar filled with white rice cake and wooden mallet."
+        },
+        {
+          "id": "se-w01-kit-fish",
+          "nameKo": "처마 밑 말린 생선·무·버섯 나무 건조 틀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber pantry drying frame hung with split dried fish, white daikon, and herb bundles."
+        },
+        {
+          "id": "se-w01-kit-well",
+          "nameKo": "부엌 옆 지붕 달린 목재 우물·두레박",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Square timber-curbed Edo courtyard well with pulley wheel and wooden water bucket."
+        },
+        {
+          "id": "se-w01-kit-wood",
+          "nameKo": "가지런히 쌓은 참나무 장작·도끼질 통나무",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat stack of split stove firewood beside a scarred chopping block and iron hatchet."
+        },
+        {
+          "id": "se-w01-kit-flr",
+          "nameKo": "전통 흙바닥(도마) 납작 디딤돌(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable hard-packed grey-brown earthen kitchen doma floor with flat entry stone.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b09": {
+      "title": "마구간·다이묘 가마(카고)·가도 이정표 (10)",
+      "items": [
+        {
+          "id": "se-w01-trn-kago",
+          "nameKo": "금박 가문 문장 다이묘 고급 가마(노리모노)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Black-and-gold lacquered daimyo palanquin sedan resting on a long polished cedar beam."
+        },
+        {
+          "id": "se-w01-trn-kag2",
+          "nameKo": "대나무 엮은 서민 여행용 츠지카고 가마",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open woven-bamboo Edo roadside hired palanquin with straw sunshade and carrying pole."
+        },
+        {
+          "id": "se-w01-trn-cart",
+          "nameKo": "나무 바퀴 짐수레(다이바치구루마)·쌀자루",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional large two-wheeled Japanese handcart loaded with strapped merchant bales."
+        },
+        {
+          "id": "se-w01-trn-hors",
+          "nameKo": "붉은 안장·갑주 얹은 전국시대 군마(대기)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark-bay samurai warhorse outfitted with crimson lacquered saddle and braided reins."
+        },
+        {
+          "id": "se-w01-trn-trou",
+          "nameKo": "마구간 나무 건초 구유·물통·마구 걸이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy timber stable feeding trough packed with golden hay beside hanging leather tack."
+        },
+        {
+          "id": "se-w01-trn-mile",
+          "nameKo": "가도 1리 표지 이치리즈카 소나무·이정석",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved stone Edo highway milestone beside a small mound and weathered direction post."
+        },
+        {
+          "id": "se-w01-trn-post",
+          "nameKo": "역참 말 매는 가로대(우마츠나기)·등롱",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Post-town timber hitching bar with coiled rope and small wooden drinking bucket."
+        },
+        {
+          "id": "se-w01-trn-shoe",
+          "nameKo": "짚신(와라지)·삿갓 걸린 역참 휴게 가판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered wayside stand strung with woven straw sandals, rain capes, and bamboo hats."
+        },
+        {
+          "id": "se-w01-trn-box",
+          "nameKo": "파발꾼(히캬쿠) 밀서 보관 흑칠 서찰통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small lacquered courier dispatch chest tied with red cords resting on a wayside bench."
+        },
+        {
+          "id": "se-w01-trn-road",
+          "nameKo": "도카이도 흙길 수레바퀴 자국·자갈(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable sun-baked Edo highway dirt track pressed with paired wooden cart ruts.",
+          "decal": true
+        }
+      ]
+    },
+    "se01_b10": {
+      "title": "관청(부교쇼)·감옥 창살·형벌 기구 (10)",
+      "items": [
+        {
+          "id": "se-w01-gov-desk",
+          "nameKo": "에도 마치부교 재판상·문서·붓통",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elevated dark timber magistrate platform with scroll ledger, ink box, and lacquered fan."
+        },
+        {
+          "id": "se-w01-gov-cell",
+          "nameKo": "두꺼운 각목 짠 에도 감옥(로야) 창살 벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy vertical square-timber Edo jailhouse barred wall fitted with iron slide bolt."
+        },
+        {
+          "id": "se-w01-gov-sign",
+          "nameKo": "죄인 현상 수배 목판 고지판(닌소우가키)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered timber street board posted with woodblock-printed wanted sketches and seals."
+        },
+        {
+          "id": "se-w01-gov-safe",
+          "nameKo": "고반 금화 보관 쇠테 두른 센료바코 금고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy iron-bound Edo thousand-ryo gold coin chest with brass lockplate and gold glint."
+        },
+        {
+          "id": "se-w01-gov-arch",
+          "nameKo": "호적·세금 두루마리 꽂힌 관청 서류 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark timber official archive shelf stuffed with tied tax scrolls and wood ledgers."
+        },
+        {
+          "id": "se-w01-gov-lnt",
+          "nameKo": "'어용(御用)' 붉은 글자 포졸 초롱 거치대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden patrol post suspending a glowing white paper goyou lantern with red band."
+        },
+        {
+          "id": "se-w01-gov-jitt",
+          "nameKo": "포졸 짓테(십수)·포승줄·등불 장비 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Guardhouse timber desk displaying iron jitte truncheons, hemp arrest ropes, and lamp."
+        },
+        {
+          "id": "se-w01-gov-drum",
+          "nameKo": "시각·화재 알리는 야구라 경보 북대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated square timber lookout frame holding a town watch drum and bronze gong."
+        },
+        {
+          "id": "se-w01-gov-shld",
+          "nameKo": "관청 앞 정숙 팻말·나무 방패 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tidy wooden rack holding painted order plaques and official iron-tipped staves."
+        },
+        {
+          "id": "se-w01-gov-grav",
+          "nameKo": "재판 마당 하얀 시라스(백사) 자갈 바닥(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable raked pale-white shirasu courthouse gravel courtyard patch.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

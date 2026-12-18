@@ -188,9 +188,9 @@ describe("jpCity", () => {
       const project = createBlankProject();
       const create = declaredIntent({ mode: "create", space: "outdoor" });
 
-      it("일본 상가 거리·칩셋 이름을 말한 생성 요청은 새 맵 대상이다", () => {
-        expect(jpCityTargetFor(project, create, "일본 상가 거리 맵 만들어 줘", START, false)).toEqual({});
+      it("칩셋 이름을 말한 생성 요청은 새 맵 대상이고 자유 문장은 추정하지 않는다", () => {
         expect(jpCityTargetFor(project, create, "jp_city 로 맵 하나", START, false)).toEqual({});
+        expect(jpCityTargetFor(project, create, "일본 상가 거리 맵 만들어 줘", START, false)).toBeNull();
       });
       it("무관한 요청·실내·질문·NPC 는 대상이 아니다", () => {
         expect(jpCityTargetFor(project, create, "성 하나 만들어줘", START, false)).toBeNull();
@@ -240,7 +240,7 @@ describe("jpCity", () => {
       it("jp_city 요청·맵이면 첫 요청부터 조립 도구·참고문서·도로 키트 도구가 보인다(author_village 선언이어도)", async () => {
         const ctx = projectWithJpMap();
         const turn = await classifyPlainPiTurn({
-          project: ctx.project, text: "일본 상가 거리 맵 만들어 줘", currentMapId: START, selection: null, hasActivePlan: false,
+          project: ctx.project, text: "jp_city 상가 거리 맵 만들어 줘", currentMapId: START, selection: null, hasActivePlan: false,
           autonomy: resolveAutonomy("balanced"), declarer: () => fixedDeclarer({ mode: "create", space: "outdoor", tools: ["author_village"] }), piTeam: false,
         });
         for (const name of JP_CITY_EXPOSED_TOOLS) expect(turn.initialToolNames, name).toContain(name);

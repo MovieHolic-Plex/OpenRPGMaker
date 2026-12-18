@@ -1,0 +1,220 @@
+{
+  "items": [
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-surgical-cyber-chair.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-surgical-cyber-chair"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-cyberarm-display-case.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-cyberarm-display-case"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-biomonitor-console.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-biomonitor-console"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-prototype-cyber-stasis-vat.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-prototype-cyber-stasis-vat"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-smart-glass-partition.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-smart-glass-partition"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-club-speaker-stack.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-club-speaker-stack"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-triple-monitor-rig.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-triple-monitor-rig"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-netrunner-recliner.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-netrunner-recliner"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-exec-leather-desk.png",
+      "kind": "other",
+      "chipset": "cyberpunk_city",
+      "id": "cp-ogv2-in-exec-leather-desk"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-yatai-tako.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-yatai-tako"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-gacha.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-gacha"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-menucase.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-menucase"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-signbox.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-signbox"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-swing-sm.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-swing-sm"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-prop-utility-pole.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-utility-pole"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-prop-mirror2.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-mirror2"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-guard-mid.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-guard-mid"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-net-g.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-net-g"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-barrier.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-barrier"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-cage.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-cage"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-cones.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-cones"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-heater.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-st-heater"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-prop-swing-lg.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-prop-swing-lg"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-kamidana.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-kamidana"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-ikebana.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ikebana"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-tv-old.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-tv-old"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-h2-irori.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-h2-irori"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-fd-water-jug.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fd-water-jug"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-ox-shredder.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ox-shredder"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-ox-water-boiler.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-ox-water-boiler"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-fr-soup-bar.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fr-soup-bar"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-fr-gyu-pot.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-fr-gyu-pot"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-hs-ultrasound.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-hs-ultrasound"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-sx-xylophone.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-sx-xylophone"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-wh-shop-window.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-wh-shop-window"
+    },
+    {
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-cs-scaffold.png",
+      "kind": "other",
+      "chipset": "jp_city",
+      "id": "jp-ogv2-in-cs-scaffold"
+    }
+  ]
+}

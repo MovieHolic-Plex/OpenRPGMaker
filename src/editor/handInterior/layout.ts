@@ -493,13 +493,16 @@ function programBuilding(tilesetId: string, program: string | undefined): string
   return byBuilding[program] ? program : Object.entries(byBuilding).find(([, maps]) => maps.some((m) => m.map === program))?.[0];
 }
 
-/** program 변주(modernPresets.ts MODERN_PROGRAM_VARIATION) — seed 1 은 견본 그대로, 그 뒤로 동↔서 뒤집기·바닥 벽면 묶음·큰 방 넓히기. */
+/** program 변주(modernPresets.ts MODERN_PROGRAM_VARIATION + 범용 themed 폴백) — seed 1 은 견본 그대로, 그 뒤로 동↔서 뒤집기·바닥 벽면 묶음·큰 방 넓히기. */
 function programVariation(tilesetId: string, req: LayoutRequest): { v: ModernProgramVariation; k: number; flip: boolean; palette?: Readonly<Record<string, readonly [string, string]>> } | undefined {
   const building = programBuilding(tilesetId, req.program);
   const v = (req.program ? MODERN_PROGRAM_VARIATION[tilesetId]?.[req.program] : undefined)
     ?? (building ? MODERN_PROGRAM_VARIATION[tilesetId]?.[building] : undefined);
-  if (!v) return undefined;
   const k = Math.max(0, Math.floor(req.seed ?? 1) - 1);
+  if (!v) {
+    if (!req.program || k <= 0) return undefined;
+    return { v: { palettes: [] }, k, flip: k % 2 === 1 };
+  }
   const p = k % (v.palettes.length + 1);
   return { v, k, flip: k % 2 === 1, ...(p ? { palette: v.palettes[p - 1] } : {}) };
 }
@@ -915,7 +918,9 @@ function buildCandidatesForVariant(
         return e.kind === "h" && !/^(genkan|entrance)$/u.test(lower.kind) ? { a: e.a, b: e.b, open: true, span } : { a: e.a, b: e.b, open: true };
       }
       const door = DOOR_OF[A.kind]?.[e.kind] ?? DOOR_OF[B.kind]?.[e.kind];
-      return { a: e.a, b: e.b, ...(door && S.objects[door] ? { door } : vary?.v.plainDoorways ? { door: "none" } : {}) };
+      // beodeul_city 의 세로 칸막이(좌우 통로) 기본 sidedoor oak 은 정면 닫힌 나무문처럼 보여 통로가 막힌 것으로 읽힌다 — 트인 통로(door:"none")로 둔다.
+      const plainSide = e.kind === "v" && tilesetId === "beodeul_city";
+      return { a: e.a, b: e.b, ...(door && S.objects[door] ? { door } : (vary?.v.plainDoorways || plainSide) ? { door: "none" } : {}) };
     });
     // 변주 seed 의 동↔서 뒤집기는 점수를 다 매긴 뒤 결과 좌표에만 한다 — 왼·오른 쌍 규칙까지 거울로 뒤집힌 배치가 된다.
     const rooms: LayoutRoom[] = wants.map((w) => {

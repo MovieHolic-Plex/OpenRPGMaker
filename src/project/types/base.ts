@@ -91,6 +91,55 @@ export interface PassFlag {
   right: boolean;
 }
 
+/**
+ * 필드 주인공 이동 물리 모드.
+ * - "grid": 고전 RPG Maker/포켓몬식 1칸(16px) 단위 타일 스텝 이동(기본, 0% 회귀).
+ * - "pixel": 서브타일(1px/연속 실수) 8방향 자유 이동 + 모서리 슬라이딩 + 서브타일 충돌체.
+ */
+export type MovementMode = "grid" | "pixel";
+
+/** 맵별 이동 모드 오버라이드. 생략/"inherit" = 프로젝트·액션 전투 기본 규칙을 따른다. */
+export type MapMovementMode = "inherit" | MovementMode;
+
+/**
+ * 서브타일 이동("pixel") 모드에서 막힌(X) 타일 한 칸(16×16)이 갖는 세부 충돌 형상.
+ * - "none": 지형 차단 없음(열림)
+ * - "full": 칸 전체(16×16) 차단
+ * - "bottomHalf" | "topHalf" | "leftHalf" | "rightHalf": 상/하/좌/우 절반(8px) 차단
+ * - "wallBase": 하단 6px 얇은 기단·난간 차단
+ * - "pillar": 중앙 원형 기둥·나무 밑동·배럴·횃불(r ≈ 0.32 타일) 차단 — 360° 모서리 활주
+ * - "slopeNE" | "slopeNW" | "slopeSE" | "slopeSW": 45° 대각선 벽·물가 모서리 차단(이름은 막힌 삼각 영역 방향)
+ * - "q1".."q15": 2×2 서브타일(8×8px 4분면: 1=NW, 2=NE, 4=SW, 8=SE) 비트마스크 차단
+ */
+export type TileCollisionShapeCode =
+  | "none"
+  | "full"
+  | "bottomHalf"
+  | "topHalf"
+  | "leftHalf"
+  | "rightHalf"
+  | "wallBase"
+  | "pillar"
+  | "slopeNE"
+  | "slopeNW"
+  | "slopeSE"
+  | "slopeSW"
+  | "q1"
+  | "q2"
+  | "q3"
+  | "q4"
+  | "q5"
+  | "q6"
+  | "q7"
+  | "q8"
+  | "q9"
+  | "q10"
+  | "q11"
+  | "q12"
+  | "q13"
+  | "q14"
+  | "q15";
+
 export interface TileAiMetadata {
   label: string;
   description: string;
@@ -489,6 +538,12 @@ export interface StructureKitAiMeta {
    */
   variantOf?: string;
   /**
+   * 변형 선택 범위(기본 "game"):
+   * - "game": 한 게임/마을 안에서 같은 종류는 같은 모습으로 통일한다(우물·벤치·가로등·이정표 등 설치물).
+   * - "site": 찍는 좌표(mapId|x|y)를 해시에 넣어 한 맵 안에서도 자리마다 다른 변형 도트를 고른다(허수아비·상자·통·화분·장작 등 산재 소품).
+   */
+  variantScope?: "game" | "site";
+  /**
    * 변형 킷에만: 함께 바뀌는 가족의 으뜸 원본 킷 id. 이어 붙는 그림(벽면 ↔ 창 난 벽면)은 한 게임에서 같은 순번의 변형이어야 한다 —
    * 이 값이 있으면 원본을 고를 때 그 으뜸 원본의 이름으로 뽑는다(변형 수가 으뜸과 같아야 순번이 맞는다, 굽기가 맞춘다).
    */
@@ -613,6 +668,11 @@ export interface TilesetDef {
    */
   slideTiles?: Record<string, SlideRule>;
   /**
+   * 서브타일("pixel") 이동 전용 타일별 세부 충돌 형상 오버라이드. 타일 번호(문자열) → 형상 코드.
+   * 생략된 타일은 런타임이 통행표(O/X/★)와 픽셀 알파 실루엣에서 비파괴 추론해 WeakMap 에 캐시한다.
+   */
+  collisionShapes?: Record<string, TileCollisionShapeCode>;
+  /**
    * 카운터 속성(RPG Maker 「카운터」, 2026-10-22). 타일 번호 목록. 주인공 정면 칸이 이 타일이면 조사 버튼이
    * 그 너머(최대 두 칸 연속 카운터를 넘어) 칸의 이벤트에 닿는다 — 카운터 뒤 상점 주인, 식탁 건너편 사람.
    * 통행과 별개다. undefined = 시드 전(번들 칩셋은 이름표에서 시드), [] = 없음. 판정은 `@/project/counterTiles`.
@@ -684,6 +744,9 @@ export interface AutotileGroup {
   memberTileIds: number[];
   // 연결된 이웃으로 간주할 타일 목록. 생략 시 memberTileIds 사용(예: 모래는 물까지 포함).
   connectTileIds?: number[];
+  // 지정 시 이 목록에 든 타일을 만나는 방향만 끊긴(가장자리) 것으로 판정한다.
+  // 예: 보도·연석(mc-sidewalk-curb)은 차도·아스팔트(1~6, 77~92)를 만나는 방향에만 연석을 세우고, 잔디·광장 등 일반 땅과는 평평한 보도로 유지한다.
+  borderTileIds?: number[];
   // 이 타일을 편집(칠/채우기/지우기)했을 때 그룹 재계산을 유발하는 타일 목록.
   // 생략 시 connectTileIds ?? memberTileIds 사용.
   triggerTileIds?: number[];
@@ -693,6 +756,11 @@ export interface AutotileGroup {
   // [0] 2칸 안에 이어지지 않은 칸이 있는 속, [1] 그보다 깊은 속. 칠하는 도구가 칸 위치 해시로 고른다
   // (autotileEngine.shadeAutotileInterior). 굽이숲 수관의 잎 채움(forestGrove.ts)이 쓴다.
   interiorVariants?: number[][];
+  /**
+   * 속 칸(mask=255) 변주 선택 모드. 생략/"grid" = 기존 4×4 주기 격자,
+   * "hash" = StarCraft형 비주기 결정적 좌표 해시(cellHash(x,y))로 격자 반복감을 제거한다.
+   */
+  interiorMode?: "grid" | "hash";
   // 위치 위상 변형(2026-10-20 jp 숲 r3): 칸 그림이 이웃 마스크뿐 아니라 (x mod w, y mod h) 에도 달린다.
   // 여러 칸에 걸친 수관처럼 세계 좌표로 이어지는 그림을 오토타일로 칠하기 위한 것이다. maps[(y%h)*w + x%w] 는 8방 마스크(정규화된 47 키 또는 256 키) → 칸.
   // 키가 없으면 variantMap 으로 내려간다. 좌표를 모르는 호출(autotileVariantForMask 의 x,y 생략)도 variantMap 을 쓴다.
@@ -700,9 +768,14 @@ export interface AutotileGroup {
   // 나무 composer(2026-10-20 jp 숲 r4): 이 그룹은 1층 「숲 바닥」 표시이고, 칠하거나 지운 칸 둘레를
   // src/project/defaults/treeComposer.ts 가 나무 그림 조각으로 2~4층에 다시 짠다(칸마다 깊이 순 — 이웃 수관이 겹친다).
   composer?: TreeComposerDef;
-  // 이웃을 세고 모양을 바꾸는 레이어. 생략 = lower. "upper" 는 바닥 위에 겹치는 투명 오토타일
-  // (RPG Maker MV A2 오른쪽 절반의 울타리·주차선·균열처럼)이다 — 아래층 지면을 지우지 않는다.
-  layer?: "lower" | "upper";
+  // 이웃을 세고 모양을 바꾸는 레이어. 생략 = lower(1층).
+  // "lowerOverlay" 는 1층 바닥 위에 겹치는 투명 알파 엣지 47-blob 지형(2층 lowerOverlayTiles — 어떤 1층 바닥 위에도 이음새 없이 연결).
+  // "upper" 는 3층 오브젝트/울타리/주차선/균열 투명 오토타일이다 — 아래층 지면을 지우지 않는다.
+  layer?: "lower" | "lowerOverlay" | "upper";
+  /** 외곽(outer)이 alpha=0 투명인 47-blob 오토타일 여부(O(N) 다중 지형 조합용). */
+  alphaEdge?: boolean;
+  /** 다중 지형 경계 우선순위(낮을수록 베이스, 높을수록 위에 겹침). */
+  terrainPriority?: number;
   // 맵 가장자리 바깥을 이어진 이웃으로 본다. 둘 다 같은 뜻이다. edgeConnects 는 MZ 팩, outsideConnects 는 MV 팩 프리셋.
   edgeConnects?: boolean;
   outsideConnects?: boolean;
@@ -792,6 +865,8 @@ export interface UploadedAsset {
      */
     sheetCell?: number;
     sheetSourceId?: string;
+    /** 업로드·생성 초상화의 원본 시선 방향("left"|"right"). 설정하면 대화창 반대 자리에서 자동으로 안쪽(상대)을 보게 거울 반전한다. */
+    nativeGaze?: "left" | "right";
     /**
      * 에디터 「도트 몬스터 공방」·author_enemy_pixel_sheet 가 만든 retro2003 9칸 전투 시트(src/assets/pixelEnemySheets.ts).
      * 이 자산(한 칸 초상)과 같은 id 의 적은 sheetResourceId 의 3×3 시트로 전투·미리보기에서 움직인다.

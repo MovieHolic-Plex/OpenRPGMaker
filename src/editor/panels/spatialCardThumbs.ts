@@ -119,6 +119,9 @@ function reusableThumb(cardId: string): HTMLElement | undefined {
     || candidate?.querySelector('[data-preview-state="error"]');
   if (failed) return undefined;
   if (!candidate?.isConnected) return candidate;
+  const stillPending = candidate.matches('[data-preview-state="pending"]')
+    || Boolean(candidate.querySelector('[data-preview-state="pending"]'));
+  if (stillPending) return undefined;
   // 셸이 다시 그려지는 동안 이전 그림이 아직 붙어 있으면, 새 카드는 빈 자리로 남고
   // 곧이은 두 번째 클릭의 확대가 그림을 못 집는다. 붙어 있는 그림은 복제해서 쓴다.
   return cloneAttachedThumb(candidate);
@@ -172,8 +175,45 @@ function storeWhenPainted(cacheKey: SpatialThumbCacheKey, art: HTMLElement): voi
   observer.observe(art, { attributes: true, attributeFilter: ["data-preview-state"] });
 }
 
+/**
+ * 타일셋 이미지 디코딩이 끝나기 전 pending 캔버스가 검은 사각형으로 번쩍이지 않도록
+ * `data-preview-state` 가 바뀔 때까지 숨기고 슬롯을 중립 스켈레톤 상태로 둔다.
+ */
+export function softenPendingCanvas(node: HTMLElement, slot?: HTMLElement): HTMLElement {
+  const targets: HTMLCanvasElement[] = [];
+  if (node instanceof HTMLCanvasElement && node.dataset.previewState === "pending") {
+    targets.push(node);
+  } else {
+    for (const canvas of node.querySelectorAll<HTMLCanvasElement>('canvas[data-preview-state="pending"]')) {
+      targets.push(canvas);
+    }
+  }
+  if (targets.length === 0) {
+    if (slot) delete slot.dataset.previewState;
+    return node;
+  }
+  if (slot) slot.dataset.previewState = "pending";
+  let remaining = targets.length;
+  for (const canvas of targets) {
+    canvas.style.opacity = "0";
+    canvas.style.transition = "opacity 160ms ease";
+    if (typeof MutationObserver !== "undefined") {
+      const observer = new MutationObserver(() => {
+        if (canvas.dataset.previewState === "pending") return;
+        observer.disconnect();
+        canvas.style.opacity = "";
+        remaining -= 1;
+        if (slot && remaining <= 0) delete slot.dataset.previewState;
+      });
+      observer.observe(canvas, { attributes: true, attributeFilter: ["data-preview-state"] });
+    }
+  }
+  return node;
+}
+
 function place(entry: PendingThumb, art: HTMLElement): void {
   art.classList.add("spatial-card-thumb-art");
+  softenPendingCanvas(art, entry.slot);
   const src = art instanceof HTMLImageElement
     ? (art.currentSrc || art.getAttribute("src") || "")
     : (art.querySelector("img")?.getAttribute("src") ?? "");
@@ -296,6 +336,7 @@ export function deferredSpatialCardThumb(
     dataset: { thumb: cached ? "ready" : "pending", thumbCard: card.id },
   });
   if (cached) {
+    softenPendingCanvas(cached, slot);
     slot.append(cached);
     return slot;
   }

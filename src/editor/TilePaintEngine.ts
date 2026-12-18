@@ -17,8 +17,8 @@ import {
 import { revealPaletteTileFromMap } from "@/editor/panels/tilePalette";
 import { selectTileRegion } from "@/editor/mapClipboard";
 import { canEditMap, toastMapEditLockNotice } from "@/editor/mapEditLocks";
-import { appendCellCountToLatestMapEdit, getMapEditHistoryMarker, recordMapEditIfChanged } from "@/editor/mapEditHistory";
-import { beginKitStampCapture, checkKitStampConditions, commitKitStampCapture } from "@/editor/structurePlacementActions";
+import { appendCellCountToLatestMapEdit, getMapEditHistoryMarker, recordMapEditIfChanged, recordProjectSnapshot } from "@/editor/mapEditHistory";
+import { beginKitStampCapture, checkKitStampConditions, commitKitStampCapture, findStructureKit } from "@/editor/structurePlacementActions";
 import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
 import { paletteStampOrigin, type PaletteStamp } from "@/editor/tilePaletteStamp";
 import { beodeulPlaceableObjectForKit } from "@/assets/beodeulPlaceableObjects";
@@ -179,35 +179,39 @@ export class TilePaintEngine {
     // 왼쪽 기물 패널 「상호작용」 탭에서 고른 120종 프롭을 클릭 한 번으로 이벤트 배치한다.
     if (tool === "paint" && activeInteractivePropId) {
       if (!firstStrokeTile) return;
-      const prop = interactivePropById(activeInteractivePropId, store.getCurrent());
+      const current = store.getCurrent();
+      const currentMap = current.maps[mid];
+      const prop = interactivePropById(activeInteractivePropId, current);
       const placeTool = SEARCH_CONTAINER_TOOLS.find((t) => t.name === "place_interactive_props");
-      if (!prop || !placeTool) return;
-      let placedId: string | undefined;
-      let warningText: string | undefined;
-      const change: { scope: "map"; mapId: MapId; label: string; eventId?: string } = {
+      if (!currentMap || !prop || !placeTool) return;
+      // 먼저 가벼운 사본(events 배열만 얕은 복사)에서 유효성·발자국 충돌을 검증하고 새 이벤트만 생성한다.
+      // 차단된 클릭(겹침·경계 밖)이면 스토어를 건드리지 않아 불필요한 dirty·autosave·구독자 재렌더를 막는다.
+      const probeEvents = currentMap.events.slice();
+      const probeProject = {
+        ...current,
+        maps: { ...current.maps, [mid]: { ...currentMap, events: probeEvents } },
+      };
+      const res = placeTool.run(probeProject, {
+        mapId: mid,
+        props: [{ x, y, propId: prop.id, toggleable: prop.playback === "toggle" }],
+      });
+      const warningText = res.warnings?.[0];
+      const placedEvent = probeEvents.length > currentMap.events.length ? probeEvents[probeEvents.length - 1] : undefined;
+      if (!placedEvent || !store.isProjectEditable()) {
+        if (warningText) toast(warningText, "error");
+        return;
+      }
+      recordProjectSnapshot(`「${prop.name}」 배치`, mid, { kind: "map", mapId: mid });
+      // replaceEvent(projectWithEventRevision) 는 map.events 배열만 얕은 복사해 structuredClone(currentMap) 없이 커밋한다.
+      store.replaceEvent(mid, placedEvent.id, placedEvent, {
         scope: "map",
         mapId: mid,
+        eventId: placedEvent.id,
         label: "상호작용 오브젝트 배치",
-      };
-      store.update((draft) => {
-        const beforeCount = draft.maps[mid]?.events.length ?? 0;
-        const res = placeTool.run(draft, {
-          mapId: mid,
-          props: [{ x, y, propId: prop.id, toggleable: prop.playback === "toggle" }],
-        });
-        warningText = res.warnings?.[0];
-        const mapAfter = draft.maps[mid];
-        if (mapAfter && mapAfter.events.length > beforeCount) {
-          placedId = mapAfter.events[mapAfter.events.length - 1]?.id;
-          if (placedId) change.eventId = placedId;
-        }
-      }, change);
-      if (placedId) {
-        editorState.set({ selectedEventId: placedId });
-        toast(`「${prop.name}」 배치 (${x}, ${y})`, "info");
-      } else if (warningText) {
-        toast(warningText, "error");
-      }
+        cells: [{ x, y, layer: "event" }],
+      });
+      editorState.set({ selectedEventId: placedEvent.id });
+      toast(`「${prop.name}」 배치 (${x}, ${y})`, "info");
       return;
     }
 
@@ -240,7 +244,8 @@ export class TilePaintEngine {
               return;
             }
             if (comboTileset && stamp.kitId) {
-              const currentKit = comboTileset.structureKits?.find((k) => k.id === stamp.kitId);
+              const currentKit = findStructureKit(comboTileset, stamp.kitId)
+                ?? comboTileset.structureKits?.find((k) => k.id === stamp.kitId);
               if (!currentKit) {
                 editorState.set({ activePaletteStamp: null });
                 return;
@@ -288,7 +293,7 @@ export class TilePaintEngine {
             const kitId = stamp.kitId;
             if (comboMap && kitId && beodeulPlaceableObjectForKit(kitId)?.surface === "water") {
               const tileset = store.getCurrent().tilesets[comboMap.tilesetId];
-              const kit = tileset?.structureKits?.find(candidate => candidate.id === kitId);
+              const kit = findStructureKit(tileset, kitId) ?? tileset?.structureKits?.find(candidate => candidate.id === kitId);
               const placementProblem = kit && tileset ? checkKitPlacement(comboMap, tileset, kitId, kit, origin.x, origin.y) : null;
               if (placementProblem) {
                 if (!this.placementNoticeShown) {
@@ -320,7 +325,7 @@ export class TilePaintEngine {
             // 계단 키트: 들어서는 앞 칸이 막혔으면 알린다(찍기는 막지 않는다 — 앞 칸을 나중에 비울 수 있다). project/stairs/placement.ts
             if (firstStrokeTile && stamp.kitId && !this.placementNoticeShown && comboMap) {
               const ts = store.getCurrent().tilesets[comboMap.tilesetId];
-              const kit = ts?.structureKits?.find((k) => k.id === stamp.kitId);
+              const kit = findStructureKit(ts, stamp.kitId) ?? ts?.structureKits?.find((k) => k.id === stamp.kitId);
               const stairProblem = ts && kit ? stairApproachProblem(comboMap, ts, kit, origin.x, origin.y) : null;
               if (stairProblem) { this.placementNoticeShown = true; toast(stairProblem, "info"); }
             }

@@ -82,9 +82,15 @@ export function leadForRequest<L extends RequestLead>(request: { readonly provid
  */
 function leadCallFailure(text: string): string | undefined {
   const head = text.trim().slice(0, 400);
-  if (/^API Error\b/iu.test(head)) return head.slice(0, 200);
-  // 한 줄짜리 오류 답만 본다 — 계획은 여러 줄(TODO·SPECS)이라 본문의 «not found» 같은 말에 걸리지 않는다.
-  if (!head.includes("\n") && head.length < 300 && /\b(model[^.\n]{0,40}(not (found|available|supported)|unavailable|does not exist|unknown)|unknown (provider|model)|not available (on|with|for) (your|this) (plan|subscription|account)|upgrade your plan|invalid model)\b/iu.test(head)) return head.slice(0, 200);
+  const lower = head.toLowerCase();
+  if (lower.startsWith("api error")) return head.slice(0, 200);
+  if (
+    !head.includes("\n") &&
+    head.length < 300 &&
+    ["model not found", "model is not", "unknown model", "unknown provider", "invalid model", "upgrade your plan"].some((k) => lower.includes(k))
+  ) {
+    return head.slice(0, 200);
+  }
   return undefined;
 }
 

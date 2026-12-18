@@ -1,0 +1,2762 @@
+{
+  "packId": "world-obj-gothic-manor-gm04",
+  "title": "고딕 저택 GM04 — 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리 (50종)",
+  "summary": "Carbon Medium 1-pass 3/4 고딕 저택 RPG objects (저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리, 50 sprites)",
+  "description": "고딕 저택 GM04 (저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리), 50 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "gothic_manor",
+    "고딕 저택",
+    "gm04",
+    "3/4",
+    "object-gen-v2",
+    "저주받은",
+    "고목",
+    "숲",
+    "검은",
+    "장미",
+    "정원",
+    "고딕"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "gm-w04-tre-oak",
+      "name": "뒤틀린 거대 저주받은 검은 참나무",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "description": "뒤틀린 거대 저주받은 검은 참나무 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Ancient gnarled dark-barked gothic oak with clustered multi-lobed deep-olive and indigo shadow foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "뒤틀린 거대 저주받은 검은 참나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-wil",
+      "name": "안개 속 늘어진 고딕 수양버들",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "안개 속 늘어진 고딕 수양버들 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Melancholic twisted gothic weeping willow draped in cascading dark blue-green multi-lobed leaf curtains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "안개 속 늘어진 고딕 수양버들"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-cyp",
+      "name": "묘지 뾰족 검은 사이프러스 나무",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "묘지 뾰족 검은 사이프러스 나무 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Tall slender gothic cemetery cypress built from layered dark-pine clustered foliage tiers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "묘지 뾰족 검은 사이프러스 나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-red",
+      "name": "핏빛 잎사귀 고딕 붉은 단풍나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "핏빛 잎사귀 고딕 붉은 단풍나무 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Dramatic dark-trunk gothic crimson maple crowned with clustered multi-lobed deep-ruby foliage puffs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "핏빛 잎사귀 고딕 붉은 단풍나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-ded",
+      "name": "까마귀 앉은 뒤틀린 고목 백골수",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "까마귀 앉은 뒤틀린 고목 백골수 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Twisted leafless pale-barked gothic dead tree reaching clawed branches into moonlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "까마귀 앉은 뒤틀린 고목 백골수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-yew",
+      "name": "묘지 오래된 고딕 주목 고목",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "묘지 오래된 고딕 주목 고목 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Wide ancient churchyard yew tree with gnarled reddish trunk and deep layered dark-emerald foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "묘지 오래된 고딕 주목 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-tws",
+      "name": "쌍둥이 뒤틀린 검은숲 침엽수",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "쌍둥이 뒤틀린 검은숲 침엽수 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Paired dark gothic spruce trees with scalloped deep-forest and indigo-shaded needle boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "쌍둥이 뒤틀린 검은숲 침엽수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-hol",
+      "name": "속 빈 안개 피어오르는 고목나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "속 빈 안개 피어오르는 고목나무 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Hollow gnarled gothic tree trunk cradling faint blue mist and tiny glowing mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "속 빈 안개 피어오르는 고목나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-lnt",
+      "name": "랜턴 매달린 길가 뒤틀린 고목",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "랜턴 매달린 길가 뒤틀린 고목 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Crooked roadside gothic tree suspending a warm flickering wrought-iron lantern from its bough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "랜턴 매달린 길가 뒤틀린 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-tre-sap",
+      "name": "어두운 숲 어린 검은잎 묘목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "어두운 숲 어린 검은잎 묘목 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Young gothic forest sapling with irregular dark-crimson and deep-teal clustered leaf tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "어두운 숲 어린 검은잎 묘목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-ros",
+      "name": "진홍·검은 장미 만발한 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍·검은 장미 만발한 덤불 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Lush thorny dark-emerald rosebush blooming with dramatic deep-crimson and ink-dark roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "진홍·검은 장미 만발한 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-thn",
+      "name": "날카로운 가시덩굴 방어 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "날카로운 가시덩굴 방어 울타리 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Tangled barrier wall of wicked dark woody brambles, thorns, and withered crimson petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "날카로운 가시덩굴 방어 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-hed",
+      "name": "고딕 저택 정원 미로 생울타리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고딕 저택 정원 미로 생울타리 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Tall manicured dark-green gothic manor hedge wall edged with stone coping and ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "고딕 저택 정원 미로 생울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-top",
+      "name": "가고일·나선형 정원 토피어리 화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "가고일·나선형 정원 토피어리 화분 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Ornamental sculpted spiral dark-evergreen topiary tree in weathered stone urn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "가고일·나선형 정원 토피어리 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-msh",
+      "name": "발광 청록·진홍 고딕 독버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 청록·진홍 고딕 독버섯 군락 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Cluster of eerie bioluminescent teal and crimson-capped forest toadstools on rotten bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "발광 청록·진홍 고딕 독버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-pum",
+      "name": "덩굴 감긴 음산한 호박·덩굴밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 감긴 음산한 호박·덩굴밭 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Twisted autumn vines bearing ribbed orange and pale ghostly pumpkins amid dead leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "덩굴 감긴 음산한 호박·덩굴밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-ivy",
+      "name": "석조 화분 넘치는 어두운 담쟁이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "석조 화분 넘치는 어두운 담쟁이 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Cracked grey gothic urn overflowing with cascading dark-emerald ivy and violet blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "석조 화분 넘치는 어두운 담쟁이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-frn",
+      "name": "안개숲 짙은 청록 양치 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "안개숲 짙은 청록 양치 덤불 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Dense nocturnal clump of deep blue-green gothic forest ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "안개숲 짙은 청록 양치 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-log",
+      "name": "버섯·이끼 핀 쓰러진 검은 고목",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "버섯·이끼 핀 쓰러진 검은 고목 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Fallen mossy dark-oak forest trunk encrusted with pale shelf fungi and thorns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "버섯·이끼 핀 쓰러진 검은 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-flr-flw",
+      "name": "달빛에 피는 은백 밤꽃 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "달빛에 피는 은백 밤꽃 군락 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Patch of luminous pale-white moonflowers blooming amid dark velvety foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "달빛에 피는 은백 밤꽃 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-crg",
+      "name": "진홍 커튼 빅토리아 검은 귀족마차",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "진홍 커튼 빅토리아 검은 귀족마차 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Glossy black gothic Victorian coach trimmed with gold scroll, red velvet curtains, and brass lamps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "진홍 커튼 빅토리아 검은 귀족마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-hrs",
+      "name": "유리관·깃털 장식 고딕 영구마차",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "유리관·깃털 장식 고딕 영구마차 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Ornate black-and-silver Victorian funerary hearse carriage topped with dark ostrich plumes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "유리관·깃털 장식 고딕 영구마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-cab",
+      "name": "안개 거리 2륜 빅토리아 한솜 마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "안개 거리 2륜 빅토리아 한솜 마차 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Compact black Victorian hansom cab with tall spoked wheels and glowing side carriage lamps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "안개 거리 2륜 빅토리아 한솜 마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-trp",
+      "name": "철제 문주·쌍둥이 가고일 저택 정문",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "철제 문주·쌍둥이 가고일 저택 정문 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Grand wrought-iron manor driveway entrance pillars crowned with lanterns and gothic crest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "철제 문주·쌍둥이 가고일 저택 정문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-lmp",
+      "name": "쌍등 빅토리아 연철 가로등 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "쌍등 빅토리아 연철 가로등 기둥 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Elegant twin-globe black wrought-iron Victorian street gaslight emitting warm amber glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "쌍등 빅토리아 연철 가로등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-hit",
+      "name": "말 머리 조각 주철 말 매는 기둥",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "말 머리 조각 주철 말 매는 기둥 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Classic black cast-iron horse-head hitching post with iron tether ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "말 머리 조각 주철 말 매는 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-trh",
+      "name": "마구간 석조 말 물통·건초더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마구간 석조 말 물통·건초더미 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Moss-edged granite stable horse trough beside golden hay bale and wooden bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "마구간 석조 말 물통·건초더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-whl",
+      "name": "수리 중인 대형 목제 마차 바퀴대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수리 중인 대형 목제 마차 바퀴대 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Tall iron-rimmed black spoked carriage wheel leaning against wooden axle jack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "수리 중인 대형 목제 마차 바퀴대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-box",
+      "name": "저택 앞 빅토리아 주철 우체통",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "저택 앞 빅토리아 주철 우체통 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Ornate crimson-and-black fluted Victorian pillar postbox capped with crown finial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "저택 앞 빅토리아 주철 우체통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-veh-sgn",
+      "name": "안개 마을 고딕 연철 거리 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "안개 마을 고딕 연철 거리 이정표 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Filigree black wrought-iron village street signpost pointing toward manor, abbey, and crypt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "안개 마을 고딕 연철 거리 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-fnt",
+      "name": "안개 광장 고딕 석조 사자 대분수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "안개 광장 고딕 석조 사자 대분수 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Weathered grey-stone gothic village square fountain spouting cool moonlight-tinted water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "안개 광장 고딕 석조 사자 대분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-stl",
+      "name": "진홍 천막 고딕 약초·골동품 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "진홍 천막 고딕 약초·골동품 노점 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Dark-wood Victorian street stall shaded by burgundy awning selling candles, herbs, and relics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "진홍 천막 고딕 약초·골동품 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-brd",
+      "name": "지붕 달린 고딕 마을 현상금 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지붕 달린 고딕 마을 현상금 게시판 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Steep-roofed timber-and-iron village noticeboard pinned with yellowed monster bounties and lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "지붕 달린 고딕 마을 현상금 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-bnc",
+      "name": "곡선 연철 빅토리아 거리 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "곡선 연철 빅토리아 거리 벤치 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Scrolled black cast-iron and dark-slat Victorian street bench dusted with fallen leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "곡선 연철 빅토리아 거리 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-sgn",
+      "name": "까마귀 문양 고딕 여관 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "까마귀 문양 고딕 여관 입간판 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Ornate wrought-iron hanging tavern post painted with a perched black raven and moon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "까마귀 문양 고딕 여관 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-clk",
+      "name": "마을 광장 빅토리아 철제 시계탑주",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "마을 광장 빅토리아 철제 시계탑주 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Tall black-and-gold cast-iron Victorian plaza street clock glowing faintly amber.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "마을 광장 빅토리아 철제 시계탑주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-brl",
+      "name": "거리 모퉁이 와인통·화물 궤짝",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거리 모퉁이 와인통·화물 궤짝 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Weathered stack of dark iron-banded tavern barrels, wine crates, and burlap sacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "거리 모퉁이 와인통·화물 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-brz",
+      "name": "야경꾼 거리 난방 주철 화로통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야경꾼 거리 난방 주철 화로통 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Perforated iron street watchman brazier glowing orange-red against foggy night chill.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "야경꾼 거리 난방 주철 화로통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-crt",
+      "name": "등불 매단 약장수 수레 노점",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "등불 매단 약장수 수레 노점 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Two-wheeled gothic peddler cart stacked with glass elixirs, candles, and silver charms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "등불 매단 약장수 수레 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-vil-new",
+      "name": "빅토리아 목제 신문·책 가판 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빅토리아 목제 신문·책 가판 부스 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Steep-eaved dark-green Victorian street kiosk stocked with newspapers, books, and lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "빅토리아 목제 신문·책 가판 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-gzb",
+      "name": "연철 돔 고딕 장미 정원 파고라",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "연철 돔 고딕 장미 정원 파고라 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Ornate black wrought-iron gothic garden gazebo draped with climbing crimson roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "연철 돔 고딕 장미 정원 파고라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-arc",
+      "name": "진홍 장미 덩굴 연철 정원 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "진홍 장미 덩굴 연철 정원 아치 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Pointed gothic wrought-iron garden trellis arch heavy with dark foliage and red roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "진홍 장미 덩굴 연철 정원 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-sun",
+      "name": "이끼 낀 석조·황동 고딕 해시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 석조·황동 고딕 해시계 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Carved mossy gothic stone pedestal topped with patinated brass sundial gnomon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "이끼 낀 석조·황동 고딕 해시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-stt",
+      "name": "검 든 석조 여신 저택 정원상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "검 든 석조 여신 저택 정원상 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Dramatic weathered limestone gothic garden statue of a hooded lady holding inverted sword.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "검 든 석조 여신 저택 정원상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-bth",
+      "name": "까마귀 앉은 석조 정원 새목욕반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "까마귀 앉은 석조 정원 새목욕반 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Mossy carved stone garden birdbath reflecting moonlight with a tiny dark raven perched on rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "까마귀 앉은 석조 정원 새목욕반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-swg",
+      "name": "덩굴 감긴 연철 고딕 정원 그네",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 감긴 연철 고딕 정원 그네 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Filigree black wrought-iron estate garden swing bench cushioned in burgundy velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "덩굴 감긴 연철 고딕 정원 그네"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-crw",
+      "name": "저택 정원 쇠사슬 까마귀 횃대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "저택 정원 쇠사슬 까마귀 횃대 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Twisted iron falconry perch stand with tiny brass bell and glossy black feathers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "저택 정원 쇠사슬 까마귀 횃대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-urn",
+      "name": "쌍둥이 사자 조각 정원 석조 화병",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쌍둥이 사자 조각 정원 석조 화병 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Weathered grey-stone estate terrace urn overflowing with trailing dark roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "쌍둥이 사자 조각 정원 석조 화병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-chs",
+      "name": "정원 야외 흑백 대리석 체스탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 야외 흑백 대리석 체스탁자 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Carved dark-and-pale checkered marble gothic garden chess table with tiny ivory pieces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "정원 야외 흑백 대리석 체스탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "gm-w04-gdn-lnt",
+      "name": "정원 오솔길 석조 고딕 등불 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 오솔길 석조 고딕 등불 기둥 (고딕 저택 · 저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리) — Pointed gothic stone path lantern glowing soft amber through leaded glass panes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "gothic_manor",
+        "고딕 저택",
+        "gm04_cursed_forest_carriage",
+        "저주받은",
+        "고목",
+        "숲",
+        "검은",
+        "장미",
+        "정원",
+        "고딕",
+        "마차",
+        "안개",
+        "마을",
+        "거리",
+        "정원 오솔길 석조 고딕 등불 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

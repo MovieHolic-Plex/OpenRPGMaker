@@ -1,0 +1,267 @@
+{
+  "code": "WL04",
+  "slug": "wl04_survival_gear_relics",
+  "nameKo": "생존 제작대·고철 가구·구문명 유물",
+  "count": 30,
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "batches": {
+    "wl04_b01": {
+      "title": "생존 제작대·무기·방어구 공방 (10)",
+      "items": [
+        {
+          "id": "wl-w04-crf-wpn",
+          "nameKo": "무기 개조 제작대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy wooden-and-steel gunsmith bench with pegboard, vise, and scope."
+        },
+        {
+          "id": "wl-w04-crf-arm",
+          "nameKo": "방어구 용접 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel armor-crafting table with riveted plates, torch, and helmet."
+        },
+        {
+          "id": "wl-w04-crf-chm",
+          "nameKo": "화학·약품 조합 실험대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Salvaged table holding glass flasks, burner, tubing, and pill jars."
+        },
+        {
+          "id": "wl-w04-crf-amm",
+          "nameKo": "탄약 재장전 프레스대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact bench mounted with red brass-casing reloading press and tins."
+        },
+        {
+          "id": "wl-w04-crf-lth",
+          "nameKo": "가죽·천 재봉 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Manual sewing station with leather hides, spools, and awl tools."
+        },
+        {
+          "id": "wl-w04-crf-sml",
+          "nameKo": "고철 소형 용해로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brick-and-drum scrap smelter glowing with molten metal crucible."
+        },
+        {
+          "id": "wl-w04-crf-blp",
+          "nameKo": "설계도 거치 이젤 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted drafting frame pinned with faded blue mechanical schematics."
+        },
+        {
+          "id": "wl-w04-crf-chg",
+          "nameKo": "배터리·에너지 셀 충전기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact salvaged charger dock with green-amber indicator LEDs."
+        },
+        {
+          "id": "wl-w04-crf-tol",
+          "nameKo": "붉은 철제 공구함 캐비닛",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Battered red rolling mechanic tool chest with chrome handles."
+        },
+        {
+          "id": "wl-w04-crf-mat",
+          "nameKo": "고무 공방 작업 매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat ribbed rubber workshop floor mat decal with scattered bolts.",
+          "decal": true
+        }
+      ]
+    },
+    "wl04_b02": {
+      "title": "고철 가구·난민 숙소 생활 소품 (10)",
+      "items": [
+        {
+          "id": "wl-w04-hom-sof",
+          "nameKo": "팔레트 목재 소파",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Makeshift couch stacked from shipping pallets and patched cushions."
+        },
+        {
+          "id": "wl-w04-hom-stv",
+          "nameKo": "드럼통 난로·연통",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact iron drum heater with vertical stovepipe and warm grate."
+        },
+        {
+          "id": "wl-w04-hom-tbl",
+          "nameKo": "탄약 상자 커피 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low table made of stenciled wooden crate with tin mug and lantern."
+        },
+        {
+          "id": "wl-w04-hom-wrd",
+          "nameKo": "함석판 간이 옷장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated metal locker-wardrobe hung with scrap leather straps."
+        },
+        {
+          "id": "wl-w04-hom-ham",
+          "nameKo": "천막 해먹 침대 프레임",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Canvas hammock slung between two welded iron A-frame posts."
+        },
+        {
+          "id": "wl-w04-hom-frg",
+          "nameKo": "구형 녹슨 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rounded vintage refrigerator rusted and strapped shut with chain."
+        },
+        {
+          "id": "wl-w04-hom-shf",
+          "nameKo": "우유 상자 책장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked plastic crates and planks holding scavenged books and tins."
+        },
+        {
+          "id": "wl-w04-hom-lnd",
+          "nameKo": "빨래줄·누더기 건조대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rope clothesline strung between scrap poles with patched garments."
+        },
+        {
+          "id": "wl-w04-hom-lmp",
+          "nameKo": "병 스탠드 탁상 램프",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Small end-crate holding a homemade bottle-and-wire warm lamp."
+        },
+        {
+          "id": "wl-w04-hom-rug",
+          "nameKo": "기워 만든 숙소 러그",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat patchwork stitched fabric floor rug decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl04_b03": {
+      "title": "구문명 유물·자판기·거리 표지 (10)",
+      "items": [
+        {
+          "id": "wl-w04-rel-arc",
+          "nameKo": "전원 켜진 구문명 오락기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rare working pre-war arcade cabinet glowing softly amid dust."
+        },
+        {
+          "id": "wl-w04-rel-col",
+          "nameKo": "녹슨 콜라 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Faded red vintage soda vending machine with cracked front glass."
+        },
+        {
+          "id": "wl-w04-rel-atm",
+          "nameKo": "부서진 은행 ATM 기기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pried-open concrete-mounted ATM terminal with dark screen."
+        },
+        {
+          "id": "wl-w04-rel-trf",
+          "nameKo": "기울어진 사거리 신호등",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bent rusted steel traffic light pole with hanging yellow casing."
+        },
+        {
+          "id": "wl-w04-rel-mal",
+          "nameKo": "녹슨 구형 우체통",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Weathered blue-and-rust street mailbox leaning on its base."
+        },
+        {
+          "id": "wl-w04-rel-hyd",
+          "nameKo": "부서진 빨간 소화전",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chipped rusted cast-iron fire hydrant with cracked nozzle cap."
+        },
+        {
+          "id": "wl-w04-rel-nws",
+          "nameKo": "파손된 신문 판매함",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Row of two rusted street newspaper dispenser boxes."
+        },
+        {
+          "id": "wl-w04-rel-blb",
+          "nameKo": "찢어진 대형 광고판 틀",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted steel billboard frame with peeling faded retro poster."
+        },
+        {
+          "id": "wl-w04-rel-clk",
+          "nameKo": "멈춘 광장 시계탑 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Corroded ornamental street clock post frozen at 11:55."
+        },
+        {
+          "id": "wl-w04-rel-man",
+          "nameKo": "녹슨 거리 맨홀 뚜껑",
+          "w": 2,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat embossed rusted cast-iron manhole cover decal.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,857 @@
+{
+  "category": "c07_retail_mart",
+  "nameKo": "편의점·마트·백화점",
+  "total": 100,
+  "batches": {
+    "c07_b01": {
+      "title": "편의점 냉장·냉동·즉석조리 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-cvs-drink-cooler",
+          "nameKo": "편의점 3도어 음료 냉장고",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright glowing 3-glass-door convenience store beverage cooler packed with colorful sodas, teas, milk, and energy drinks"
+        },
+        {
+          "id": "mo2k-c07-cvs-bento-open",
+          "nameKo": "편의점 도시락·삼각김밥 매대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open-front chilled Korean/Japanese konbini refrigerated case stacked with triangle kimbap, bentos, and sandwiches"
+        },
+        {
+          "id": "mo2k-c07-cvs-icecream-frz",
+          "nameKo": "아이스크림 슬라이딩 냉동고",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Horizontal glass-top sliding convenience-store chest freezer packed with colorful popsicle bars and ice-cream pints"
+        },
+        {
+          "id": "mo2k-c07-cvs-ramen-boiler",
+          "nameKo": "한강·편의점 즉석 라면 조리기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic Korean convenience-store instant-ramen induction counter with foil bowls, hot water tap, and chopstick bin"
+        },
+        {
+          "id": "mo2k-c07-cvs-hot-steamer",
+          "nameKo": "호빵·군고구마 보온 진열장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glowing warm countertop convenience-store glass bun steamer holding fluffy white hoppang & roasted sweet potatoes"
+        },
+        {
+          "id": "mo2k-c07-cvs-fried-case",
+          "nameKo": "편의점 치킨·핫바 온장고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm-lit glass counter convenience-store hot-food warmer displaying golden fried chicken legs and corn dogs"
+        },
+        {
+          "id": "mo2k-c07-cvs-coffee-mach",
+          "nameKo": "편의점 원두커피 자판기 머신",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-black convenience-store self-serve automatic bean-to-cup coffee machine with cup stacks and lid holder"
+        },
+        {
+          "id": "mo2k-c07-cvs-icecup-frz",
+          "nameKo": "얼음컵 전용 스탠드 냉동고",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim upright frosted-glass convenience-store freezer packed floor-to-ceiling with clear sealed ice cups"
+        },
+        {
+          "id": "mo2k-c07-cvs-micro-station",
+          "nameKo": "편의점 전자레인지·온수 코너",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact convenience-store heating station with stacked white microwaves, hot-water dispenser, and trash chute"
+        },
+        {
+          "id": "mo2k-c07-cvs-window-bar",
+          "nameKo": "편의점 창가 취식 바 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright white-and-oak convenience-store window eating counter with 2 high stools, cup ramen, and triangle kimbap"
+        }
+      ]
+    },
+    "c07_b02": {
+      "title": "편의점·마트 진열대 곤돌라 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-gondola-snacks",
+          "nameKo": "과자·스낵 양면 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Supermarket metal gondola shelving packed with bright colorful potato chip bags, biscuit boxes, and price tags"
+        },
+        {
+          "id": "mo2k-c07-gondola-ramen",
+          "nameKo": "컵라면·봉지라면 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall convenience-store aisle shelf loaded with rows of red/yellow/green cup noodles and multipack ramen"
+        },
+        {
+          "id": "mo2k-c07-gondola-daily",
+          "nameKo": "생활용품·화장지·세제 매대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mart household-goods shelving stacked with giant toilet-paper packs, shampoo pumps, and blue detergent jugs"
+        },
+        {
+          "id": "mo2k-c07-gondola-liquor",
+          "nameKo": "마트 주류·와인·맥주 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Supermarket beverage aisle shelf lined with craft-beer 4-packs, wine bottles, and whiskey boxes"
+        },
+        {
+          "id": "mo2k-c07-endcap-promo-1p1",
+          "nameKo": "1+1 행사 엔드캡 프로모션대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eye-catching yellow-header promotional endcap rack stacked high with sale snack boxes and bright red price tag"
+        },
+        {
+          "id": "mo2k-c07-wire-bin-dump",
+          "nameKo": "특가 할인 와이어 덤프 빈",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chrome wire supermarket bargain dump bin piled with assorted discounted snacks and plushies with yellow sale sign"
+        },
+        {
+          "id": "mo2k-c07-magazine-rack-cvs",
+          "nameKo": "편의점 잡지·만화 스탠드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic sloped konbini window magazine rack displaying colorful weekly manga, fashion magazines, and newspapers"
+        },
+        {
+          "id": "mo2k-c07-umbrella-bin-cvs",
+          "nameKo": "편의점 비닐우산 스탠드 통",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clear/wire store-entrance bin bristling with folded clear vinyl umbrellas and yellow 'RAINY DAY' tag"
+        },
+        {
+          "id": "mo2k-c07-candy-checkout-rk",
+          "nameKo": "계산대 앞 껌·초콜릿 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact stepped impulse-buy rack packed with colorful gum packs, chocolate bars, and mint tins"
+        },
+        {
+          "id": "mo2k-c07-parcel-kiosk-cvs",
+          "nameKo": "편의점 택배 접수 무인기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern convenience-store parcel drop-off kiosk with digital weighing scale platform, slim touchscreen, and label printer"
+        }
+      ]
+    },
+    "c07_b03": {
+      "title": "계산대·POS·무인키오스크·카트 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-cvs-checkout-cnt",
+          "nameKo": "편의점 카운터 & 담배 진열장",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean convenience-store checkout counter with slim dual POS monitor, barcode scanner, plastic bags, and glowing counter mat"
+        },
+        {
+          "id": "mo2k-c07-mart-checkout-belt",
+          "nameKo": "대형마트 컨베이어 계산대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Supermarket checkout lane with black rubber conveyor belt, groceries, slim POS touchscreen, and stainless bagging bay"
+        },
+        {
+          "id": "mo2k-c07-self-checkout-ksk",
+          "nameKo": "마트 무인 셀프계산대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern blue-and-white self-checkout kiosk with slim scanner screen, weighing bag area, and glowing green lane beacon"
+        },
+        {
+          "id": "mo2k-c07-shopping-cart-emp",
+          "nameKo": "마트 쇼핑카트(단독)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chrome wire supermarket shopping cart with red plastic handle, folding child seat, and 4 swivel wheels"
+        },
+        {
+          "id": "mo2k-c07-shopping-cart-full",
+          "nameKo": "장바구니 가득 찬 쇼핑카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chrome shopping cart overflowing with fresh broccoli, baguette, milk carton, cereal box, and apples"
+        },
+        {
+          "id": "mo2k-c07-cart-corral-stack",
+          "nameKo": "겹쳐 쌓인 쇼핑카트 줄(3대)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Nested row of three stacked chrome-and-red supermarket shopping carts parked neatly together"
+        },
+        {
+          "id": "mo2k-c07-basket-stack-ent",
+          "nameKo": "입구 핸드 장바구니 스택",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rolling metal stand holding a tall neat stack of bright green plastic supermarket hand baskets"
+        },
+        {
+          "id": "mo2k-c07-security-gate-eas",
+          "nameKo": "매장 입구 도난방지 게이트",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Pair of sleek silver-and-acrylic EAS retail anti-theft sensor pedestals flanking a store exit"
+        },
+        {
+          "id": "mo2k-c07-packing-table-mart",
+          "nameKo": "마트 자율 포장대(테이프·박스)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Supermarket self-bagging table stocked with folded cardboard boxes, green packing-tape dispensers, and twine"
+        },
+        {
+          "id": "mo2k-c07-customer-srv-desk",
+          "nameKo": "마트 고객만족센터 안내데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean retail customer-service & refund counter with slim computer monitor, return bin, and overhead sign"
+        }
+      ]
+    },
+    "c07_b04": {
+      "title": "마트 신선식품·청과·정육·수산 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-produce-island-fr",
+          "nameKo": "청과물 과일 진열 아일랜드",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slanted wooden supermarket produce display bursting with crates of red apples, oranges, yellow bananas, and green grapes"
+        },
+        {
+          "id": "mo2k-c07-produce-veg-chill",
+          "nameKo": "신선 채소 냉장 오픈 매대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chilled supermarket open misted vegetable display packed with cabbages, carrots, bell peppers, and leafy greens"
+        },
+        {
+          "id": "mo2k-c07-butcher-case-meat",
+          "nameKo": "정육점·마트 육류 유리쇼케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated refrigerated butcher display counter showing marbled beef steaks, pork cuts, and sausages on trays"
+        },
+        {
+          "id": "mo2k-c07-seafood-ice-bed",
+          "nameKo": "수산코너 얼음 생선 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sloped stainless supermarket fishmonger bed packed with crushed ice displaying silver mackerel, salmon fillets, and shrimp"
+        },
+        {
+          "id": "mo2k-c07-seafood-live-tank",
+          "nameKo": "횟집·마트 활어 수족관 2단",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Commercial tiered blue-lit glass live-seafood aquarium tank bubbling with flounder, crabs, and shellfish"
+        },
+        {
+          "id": "mo2k-c07-dairy-milk-cooler",
+          "nameKo": "유제품·우유·계란 오픈냉장고",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall chilled supermarket dairy wall stocked with milk cartons, yogurt cups, cheese blocks, and brown egg cartons"
+        },
+        {
+          "id": "mo2k-c07-deli-rotisserie",
+          "nameKo": "마트 즉석구이 로티세리 치킨",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glowing hot-deli counter glass warmer stocked with golden whole roasted chickens in domed containers"
+        },
+        {
+          "id": "mo2k-c07-produce-scale-hang",
+          "nameKo": "청과 코너 저울 & 비닐롤대",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Supermarket produce weighing stand with hanging dial scale and clear plastic roll-bag dispenser"
+        },
+        {
+          "id": "mo2k-c07-rice-sack-pallet",
+          "nameKo": "쌀포대·잡곡 파렛트 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low blue retail pallet stacked high with plump 20kg cream-and-green Korean rice bags and price placard"
+        },
+        {
+          "id": "mo2k-c07-bakery-corner-mart",
+          "nameKo": "마트 인스토어 베이커리 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm supermarket bakery self-serve display filled with clear-packed morning rolls, muffins, and sliced loaves"
+        }
+      ]
+    },
+    "c07_b05": {
+      "title": "의류 매장·패션 부티크·편집숍 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-cloth-rack-round",
+          "nameKo": "원형 크롬 의류 행거 랙",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Circular chrome boutique clothing carousel packed with colorful pastel jackets, blouses, and dresses"
+        },
+        {
+          "id": "mo2k-c07-cloth-rack-long",
+          "nameKo": "부티크 2단 스틸 행거 레일",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Minimalist matte-black and brass boutique clothing rack displaying curated coats, knit sweaters, and folded denim"
+        },
+        {
+          "id": "mo2k-c07-cloth-fold-table",
+          "nameKo": "접힌 니트·티셔츠 중앙 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm oak retail folding display table neatly stacked with rainbow-sorted cotton tees, hoodies, and jeans"
+        },
+        {
+          "id": "mo2k-c07-mannequin-pair",
+          "nameKo": "쇼윈도 패션 마네킹 2종",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Pair of stylish boutique display mannequins dressed in a camel trench coat and a navy tailored blazer on pedestals"
+        },
+        {
+          "id": "mo2k-c07-fitting-room-curt",
+          "nameKo": "의류 매장 피팅룸 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Warm wood-framed clothing-store fitting room doorway with sage velvet privacy curtain and 'FITTING' plaque"
+        },
+        {
+          "id": "mo2k-c07-shoe-wall-sneaker",
+          "nameKo": "스니커즈·신발 월 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated modern sneaker-boutique wall shelving showcasing crisp colorful high-top trainers and runners"
+        },
+        {
+          "id": "mo2k-c07-shoe-bench-mirror",
+          "nameKo": "신발 시착 벤치 & 발거울",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cushioned leather shoe-store try-on bench paired with an angled floor-level shoe mirror and shoehorn"
+        },
+        {
+          "id": "mo2k-c07-hat-bag-display",
+          "nameKo": "모자·가방·스카프 진열대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Boutique tiered display shelf showcasing structured leather handbags, caps, and folded silk scarves"
+        },
+        {
+          "id": "mo2k-c07-garment-steamer-st",
+          "nameKo": "매장용 스팀 다리미 & 태그건",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Commercial retail clothing steamer beside a hanging denim jacket ready for the sales floor"
+        },
+        {
+          "id": "mo2k-c07-boutique-cashwrap",
+          "nameKo": "편집숍 미니멀 계산 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sculptural cream travertine boutique checkout counter with slim tablet POS, paper shopping bags, and vase"
+        }
+      ]
+    },
+    "c07_b06": {
+      "title": "백화점 명품·보석·화장품·드럭스토어 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-jewelry-glass-cnt",
+          "nameKo": "주얼리·시계 유리 쇼케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Luxury champagne-gold and velvet glass jewelry counter illuminated with sparkling diamond rings, necklaces, and watches"
+        },
+        {
+          "id": "mo2k-c07-cosmetic-tester-b",
+          "nameKo": "화장품·올리브영 테스터 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bright glowing beauty-store cosmetics display lined with lipsticks, eyeshadow palettes, skincare pumps, and tiny mirrors"
+        },
+        {
+          "id": "mo2k-c07-perfume-pedestal",
+          "nameKo": "니치 향수 대리석 아일랜드",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stepped white-marble luxury fragrance display podium holding faceted glass perfume bottles and scent blotters"
+        },
+        {
+          "id": "mo2k-c07-handbag-vitrine",
+          "nameKo": "명품 핸드백 조명 유리장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall museum-grade boutique glass pedestal spotlighting a structured crimson designer handbag on brass riser"
+        },
+        {
+          "id": "mo2k-c07-eyewear-display",
+          "nameKo": "안경·선글라스 회전 진열장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated optical-shop wall/stand display neatly holding rows of tortoiseshell eyeglasses and sunglasses + mirror"
+        },
+        {
+          "id": "mo2k-c07-drugstore-shelf",
+          "nameKo": "드럭스토어 마스크팩·뷰티 매대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Colorful Korean beauty-drugstore gondola stocked with sheet-mask boxes, pastel sunscreens, and yellow 'BEST' tags"
+        },
+        {
+          "id": "mo2k-c07-luxury-sofa-vip",
+          "nameKo": "백화점 VIP 라운지 소파세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plush cream velvet department-store lounge loveseat with small brass champagne side table"
+        },
+        {
+          "id": "mo2k-c07-gift-wrap-station",
+          "nameKo": "백화점 선물포장 데스크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Boutique gift-wrapping counter stocked with rolls of pastel wrapping paper, satin ribbons, and gift boxes"
+        },
+        {
+          "id": "mo2k-c07-mall-directory-k",
+          "nameKo": "백화점·쇼핑몰 층별 안내기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek vertical matte-black mall touch-screen directory kiosk displaying colorful floor map and store list"
+        },
+        {
+          "id": "mo2k-c07-velvet-stanchion",
+          "nameKo": "명품관 골드 벨벳 대기 차단봉",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of gleaming brass floor stanchion posts linked by a draped crimson velvet queue rope"
+        }
+      ]
+    },
+    "c07_b07": {
+      "title": "서점·음반·문구·굿즈·토이숍 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-bookstore-island",
+          "nameKo": "대형서점 신간 평대 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Generous warm-oak bookstore flat display table neatly tiled with colorful face-up hardcover bestsellers and POP signs"
+        },
+        {
+          "id": "mo2k-c07-bookstore-aisle",
+          "nameKo": "서점 높은 양면 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark-oak bookstore shelving packed tight with color-coded novels, essays, and glowing section header sign"
+        },
+        {
+          "id": "mo2k-c07-record-shop-bins",
+          "nameKo": "LP 음반숍 디깅 레코드함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic birch vinyl record-store flip-through browser bins packed with illustrated album covers and genre dividers"
+        },
+        {
+          "id": "mo2k-c07-listening-station",
+          "nameKo": "음반매장 헤드폰 청음 부스",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern record-store listening kiosk with slim album display screen and two hanging studio headphones"
+        },
+        {
+          "id": "mo2k-c07-stationery-penwall",
+          "nameKo": "문구점 컬러펜·노트 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rainbow-sorted stationery store wall display packed with pastel fountain pens, markers, notebooks, and washi tape"
+        },
+        {
+          "id": "mo2k-c07-toy-shop-shelf",
+          "nameKo": "완구점 피규어·블록 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright toy-store shelf stocked with colorful building-block boxes, robot kits, and plush characters"
+        },
+        {
+          "id": "mo2k-c07-blindbox-display",
+          "nameKo": "아트토이 블라인드박스 매대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trendy pop-store display counter stacked with colorful mystery blind-box figurines and acrylic showcase topper"
+        },
+        {
+          "id": "mo2k-c07-comic-manga-rack",
+          "nameKo": "만화방·코믹스 전용 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-density comic-book & manga retail shelf bursting with numbered manga volumes and promotional standee"
+        },
+        {
+          "id": "mo2k-c07-book-search-pc",
+          "nameKo": "서점 도서검색 전용 PC대",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact standing bookstore book-finder terminal with slim monitor, keyboard, and receipt-location printer"
+        },
+        {
+          "id": "mo2k-c07-card-gift-rack",
+          "nameKo": "인사카드·스티커 회전 랙",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall 4-sided spinning retail greeting-card and sticker display tower bursting with illustrated cards"
+        }
+      ]
+    },
+    "c07_b08": {
+      "title": "전자제품·스마트폰·가전매장 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-phone-demo-table",
+          "nameKo": "스마트폰·태블릿 체험 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Apple-store style pale-oak tech showroom table lined with tethered glowing smartphones, tablets, and smartwatches"
+        },
+        {
+          "id": "mo2k-c07-laptop-demo-table",
+          "nameKo": "노트북 체험 전시 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean minimalist electronics-store display table showcasing 3 open glowing sleek silver & black laptops"
+        },
+        {
+          "id": "mo2k-c07-tv-demo-wall",
+          "nameKo": "가전매장 대형 OLED TV 월",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek dark showroom display wall mounting a glowing ultra-thin 4K cinema TV with vibrant nature demo & soundbar"
+        },
+        {
+          "id": "mo2k-c07-headphone-bar-el",
+          "nameKo": "헤드폰·스피커 청음 체험대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern audio-shop counter lined with 4 colorful over-ear headphones on stands and Bluetooth speakers"
+        },
+        {
+          "id": "mo2k-c07-camera-showcase-el",
+          "nameKo": "카메라·렌즈 전자매장 유리장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated glass electronics counter displaying mirrorless cameras, telephoto lenses, and action cams"
+        },
+        {
+          "id": "mo2k-c07-console-demo-kiosk",
+          "nameKo": "게임콘솔 시연 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Glowing blue-accented video-game store demo kiosk with slim screen and dual tethered controllers"
+        },
+        {
+          "id": "mo2k-c07-accessory-pegwall",
+          "nameKo": "폰케이스·충전기 타공 진열벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white electronics retail slatwall hung neatly with colorful phone cases, braided cables, and power banks"
+        },
+        {
+          "id": "mo2k-c07-drone-display-ped",
+          "nameKo": "드론·로봇 체험 전시 좌대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern matte-white tech pedestal showcasing a sleek quadcopter camera drone and controller"
+        },
+        {
+          "id": "mo2k-c07-appliance-show-row",
+          "nameKo": "가전매장 냉장고·세탁기 쇼룸",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Showroom plinth displaying a pastel Bespoke fridge beside a drum washer with energy-efficiency stickers"
+        },
+        {
+          "id": "mo2k-c07-tech-repair-bar",
+          "nameKo": "지니어스바·AS 수리 상담대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean oak tech-support bar with two stools, diagnostic tablet, precision tool kit, and service queue display"
+        }
+      ]
+    },
+    "c07_b09": {
+      "title": "꽃집·반려동물숍·생활잡화·다이소 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-florist-tier-stand",
+          "nameKo": "꽃집 3단 생화 진열 계단",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stepped wooden florist display bursting with galvanized zinc buckets of red roses, sunflowers, tulips, and hydrangeas"
+        },
+        {
+          "id": "mo2k-c07-florist-cooler-cab",
+          "nameKo": "꽃집 유리 생화 냉장쇼케이스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall glass-door flower-shop floral cooler illuminating fresh wrapped bouquets and orchid pots inside"
+        },
+        {
+          "id": "mo2k-c07-florist-wrap-table",
+          "nameKo": "꽃다발 포장 작업 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic florist worktable covered with craft wrap rolls, floral shears, ribbons, and a half-tied bouquet"
+        },
+        {
+          "id": "mo2k-c07-petshop-food-rack",
+          "nameKo": "펫숍 사료·간식 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright pet-store shelf stacked with illustrated dog/cat kibble bags, canned treats, and chew bones"
+        },
+        {
+          "id": "mo2k-c07-petshop-toy-bin",
+          "nameKo": "반려동물 장난감·목줄 매대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cheerful pet-boutique display rack hanging colorful leashes, collars, and plush squeaky pet toys"
+        },
+        {
+          "id": "mo2k-c07-daiso-peg-aisle",
+          "nameKo": "생활잡화점 만물 후크 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dense Daiso-style white retail gondola packed with kitchen gadgets, storage baskets, and bold price tags"
+        },
+        {
+          "id": "mo2k-c07-ceramic-shop-tbl",
+          "nameKo": "리빙 편집숍 도자기·식기 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Curated wooden lifestyle-shop table showcasing handmade stoneware mugs, linen napkins, and ceramic bowls"
+        },
+        {
+          "id": "mo2k-c07-candle-soap-shop",
+          "nameKo": "수제비누·캔들 부티크 매대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Artisanal bath-shop wooden display stacked with colorful pastel marbled soap loaves and scented jar candles"
+        },
+        {
+          "id": "mo2k-c07-thrift-crate-rack",
+          "nameKo": "빈티지숍 소품·LP 잡화 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Eclectic vintage-shop wooden table holding retro film cameras, brass lamps, enamel mugs, and old books"
+        },
+        {
+          "id": "mo2k-c07-shopping-bag-pile",
+          "nameKo": "쇼핑백·기프트백 진열 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neat retail counter rack displaying colorful kraft and boutique ribbon-handle shopping bags"
+        }
+      ]
+    },
+    "c07_b10": {
+      "title": "매장 창고·물류·세일 배너·소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c07-sale-banner-stand",
+          "nameKo": "매장 입구 SALE 배너 X배너",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Freestanding retail X-banner display sign in bright crimson and yellow reading bold 'SALE' graphics"
+        },
+        {
+          "id": "mo2k-c07-stock-cart-boxes",
+          "nameKo": "매장 진열 보충 박스 핸드카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Blue folding flat-bed retail stocking dolly piled high with taped brown merchandise delivery cartons"
+        },
+        {
+          "id": "mo2k-c07-step-ladder-stock",
+          "nameKo": "매장 창고 이동식 스텝 사다리",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sturdy steel rolling retail stockroom ladder with yellow safety handrails for reaching top shelves"
+        },
+        {
+          "id": "mo2k-c07-price-sign-floor",
+          "nameKo": "할인 특가 플로어 사인 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chrome telescopic retail sign holder framing a bright yellow-and-red '50% OFF' promo placard"
+        },
+        {
+          "id": "mo2k-c07-locker-bag-mart",
+          "nameKo": "마트 입구 무료 물품보관함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean blue-and-white 9-door supermarket entrance bag-check coin locker bank with tiny brass keys"
+        },
+        {
+          "id": "mo2k-c07-atm-cvs-compact",
+          "nameKo": "편의점 내부 소형 ATM 기기",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact blue-and-silver convenience-store indoor ATM terminal with glowing screen, keypad, and cash slot"
+        },
+        {
+          "id": "mo2k-c07-umbrella-bagger",
+          "nameKo": "매장 입구 우산 비닐포장기",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed stainless steel rainy-day mall entrance wet-umbrella sleeve wrapper with green plastic bags"
+        },
+        {
+          "id": "mo2k-c07-sanitizer-stand",
+          "nameKo": "입구 손소독제·안내 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slim white metal entrance pedestal holding an automatic hand-sanitizer dispenser and welcome card"
+        },
+        {
+          "id": "mo2k-c07-store-mirror-sec",
+          "nameKo": "매장 천장 볼록 방범거울",
+          "w": 1,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Circular convex acrylic retail security dome mirror mounted on slim angled bracket"
+        },
+        {
+          "id": "mo2k-c07-promo-balloon-arch",
+          "nameKo": "매장 오픈 축하 풍선 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive retail grand-opening stacked column of glossy crimson, gold, and white helium balloons"
+        }
+      ]
+    }
+  }
+}

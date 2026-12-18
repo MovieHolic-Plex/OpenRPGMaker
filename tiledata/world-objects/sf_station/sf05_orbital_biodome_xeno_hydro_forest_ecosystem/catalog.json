@@ -1,0 +1,513 @@
+{
+  "code": "sf05",
+  "slug": "orbital-biodome-xeno-hydro-forest-ecosystem",
+  "nameKo": "SF 궤도 바이오돔 산소림·외계 수경식물 생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "sf05_b01": {
+      "title": "SF05 sf05_b01 (8 items)",
+      "items": [
+        {
+          "id": "sf-sf05-elder-oxygen-mother-tree",
+          "nameKo": "궤도 바이오돔 산소생성 모체거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Colossal 3/4 orbital oxygen-generator mother bio-tree anchored in a white-titanium life-support ring with glowing cyan conduits and lush emerald canopy."
+        },
+        {
+          "id": "sf-sf05-elder-xeno-crystal-tree",
+          "nameKo": "외계 결정 산호 첨탑거목",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental 3/4 crystalline xeno-coral spire tree uniting faceted sapphire-cyan crystal boughs, pink alien polyps, and glowing spore pods."
+        },
+        {
+          "id": "sf-sf05-arch-biodome-vine-ring",
+          "nameKo": "생체발광 에어록 덩굴링 아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 orbital biodome airlock ring arch overgrown with emerald oxygen vines and glowing cyan-pink bioluminescent blooms."
+        },
+        {
+          "id": "sf-sf05-grove-oxygen-birch-cluster",
+          "nameKo": "바이오돔 은자작 산소림 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Overlapping 3/4 orbital park grove of silver-white oxygen birches with seafoam-emerald crowns and brushed-steel root sensor collar."
+        },
+        {
+          "id": "sf-sf05-tree-aeropod-silver-birch",
+          "nameKo": "에어로포드 은자작 산소수목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Twin 3/4 pale silver birch trunks rooted in a circular white aero-pod basin with mint-emerald leaf clusters and cyan LED rim."
+        },
+        {
+          "id": "sf-sf05-tree-glow-xeno-willow",
+          "nameKo": "시안 생체발광 외계 수양버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Drooping 3/4 cyan-and-teal bioluminescent xeno-willow tendrils cascading around a dark alien trunk in an orbital deck collar."
+        },
+        {
+          "id": "sf-sf05-tree-alien-spore-palm",
+          "nameKo": "나선형 외계 포자 야자수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Spiral-ribbed 3/4 alien spore-palm crowned with broad teal-emerald frond plates and glowing pink-orange spore bladders."
+        },
+        {
+          "id": "sf-sf05-tree-hydro-algae-column",
+          "nameKo": "수경 시트러스·조류 배양기둥나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Vertical 3/4 glass-and-titanium hydroponic algae column topped by a sculpted emerald citrus canopy studded with bright orange fruit."
+        }
+      ]
+    },
+    "sf05_b02": {
+      "title": "SF05 sf05_b02 (8 items)",
+      "items": [
+        {
+          "id": "sf-sf05-tree-xeno-coral-bonsai",
+          "nameKo": "외계 산호수 바이오 포드목",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 pink-and-cyan xeno-coral canopy tree mounted in a beveled white-titanium orbital bio-planter."
+        },
+        {
+          "id": "sf-sf05-tree-cryo-pine-pod",
+          "nameKo": "극저온 적응 청침엽 산소목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tiered 3/4 blue-teal and frost-white orbital conifer tree rooted in an insulated slate-steel cryo planter pod."
+        },
+        {
+          "id": "sf-sf05-tree-crimson-nebula-maple",
+          "nameKo": "성운 적단풍 바이오돔 정원수",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Broad 3/4 crimson-and-rose nebula foliage tree set in a brushed-platinum deck ring with glowing cyan moisture sensors."
+        },
+        {
+          "id": "sf-sf05-grove-xeno-spore-thicket",
+          "nameKo": "외계 발광포자·수정식물 군락",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dense 3/4 xenobotany cluster combining spiral spore-fronds, sapphire crystal spires, and glowing seafoam xeno-ferns."
+        },
+        {
+          "id": "sf-sf05-bush-glow-plasma-kelp",
+          "nameKo": "발광 플라즈마 켈프 수조관목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pressurized 3/4 cylindrical glass bio-tank housing swaying cyan-and-emerald glowing plasma-kelp blades."
+        },
+        {
+          "id": "sf-sf05-bush-crystal-xeno-shroom",
+          "nameKo": "결정질 외계 발광버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tiered 3/4 crystalline sapphire-and-cyan xeno-shroom cluster erupting from a mossy regolith containment tray."
+        },
+        {
+          "id": "sf-sf05-fern-xeno-prism-rosette",
+          "nameKo": "프리즘 외계 양치류 포드",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rosette of chunky 3/4 teal-emerald xeno-fern fronds tipped with pale cyan crystal buds inside a white hexagonal pod."
+        },
+        {
+          "id": "sf-sf05-bush-hydro-berry-rack",
+          "nameKo": "궤도 수경 베리 재배트레이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two-tier 3/4 white-steel orbital hydroponic grow rack lush with green leaves and glowing orange nutrient berry clusters."
+        }
+      ]
+    },
+    "sf05_b03": {
+      "title": "SF05 sf05_b03 (8 items)",
+      "items": [
+        {
+          "id": "sf-sf05-bush-nebula-orchid-dome",
+          "nameKo": "무중력 유리돔 성운난초",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hemispherical 3/4 glass micro-dome sheltering vivid pink-and-white xeno-orchid blooms on emerald moss."
+        },
+        {
+          "id": "sf-sf05-bush-oxygen-reed-filter",
+          "nameKo": "공기정화 청갈대 바이오필터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chunky 3/4 vertical teal bio-scrubber reeds anchored in a vented brushed-steel air-filtration trough."
+        },
+        {
+          "id": "sf-sf05-water-zerog-sphere-basin",
+          "nameKo": "무중력 자기장 수구 분수대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 zero-G magnetic fountain ring suspending a luminous 3D cyan-blue water sphere and orbiting droplets over a sleek basin."
+        },
+        {
+          "id": "sf-sf05-water-nutrient-bio-pool",
+          "nameKo": "영양안개 수경 양식 수조연못",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 beveled white-titanium aquaculture pool filled with glowing azure-teal nutrient water, floating bio-pads, and mist nozzles."
+        },
+        {
+          "id": "sf-sf05-water-hydro-cascade-wall",
+          "nameKo": "바이오돔 산소 폭포 수벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Stepped 3/4 titanium-and-moss waterfall wall streaming sparkling cyan-blue oxygenated water into a deck basin."
+        },
+        {
+          "id": "sf-sf05-rock-asteroid-moss-core",
+          "nameKo": "테라포밍 이끼 소행성 표본석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Faceted 3/4 dark asteroid regolith boulder colonized by emerald moss pads and a glowing cyan crystal core seam."
+        },
+        {
+          "id": "sf-sf05-fungi-spore-incubator-pod",
+          "nameKo": "외계 포자낭 배양 캡슐",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open 3/4 titanium bio-incubator dish sprouting bulbous pink-and-cyan glowing alien spore pods."
+        },
+        {
+          "id": "sf-sf05-stump-petrified-xeno-trunk",
+          "nameKo": "규화 외계고목 단면 표본대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mounted 3/4 petrified alien tree stump revealing concentric glowing cyan crystal heartwood rings inside dark bark."
+        }
+      ]
+    },
+    "sf05_b04": {
+      "title": "SF05 sf05_b04 (8 items)",
+      "items": [
+        {
+          "id": "sf-sf05-ruin-terraform-beacon",
+          "nameKo": "테라포밍 생태 관측 모놀리스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek 3/4 white-and-slate terraforming sensor monolith wrapped in living green vines with a glowing cyan holo-rune lens."
+        },
+        {
+          "id": "sf-sf05-craft-pollinator-drone-pod",
+          "nameKo": "바이오돔 수분드론 벌집포드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Domed 3/4 white-titanium pollinator drone pod with glowing orange-amber docking ports and cyan telemetry strip."
+        },
+        {
+          "id": "sf-sf05-craft-biodome-bee-hive",
+          "nameKo": "궤도 생태계 인공 양봉 하이브",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Orbital 3/4 brushed-platinum bio-apiary hive unit with glowing ports and orbiting silver-winged pollinator drones."
+        },
+        {
+          "id": "sf-sf05-craft-plasma-grow-lantern",
+          "nameKo": "태양광 모사 플라즈마 생장등주",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Brushed-steel 3/4 biodome pathway solar-spectrum lantern column glowing with warm orange-amber plasma light over moss."
+        },
+        {
+          "id": "sf-sf05-flora-glow-spore-grate",
+          "nameKo": "발광 포자이끼 데크 그레이트 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 orbital steel deck-grate decal overgrown with emerald moss clusters and glowing cyan-teal xeno-spores.",
+          "decal": true,
+          "tags": [
+            "sf_station",
+            "sf05",
+            "spore-grate",
+            "decal"
+          ]
+        },
+        {
+          "id": "sf-sf05-water-condensation-ripple",
+          "nameKo": "바이오돔 결로 물결 바닥 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 concentric cyan-blue condensation water ripple decal on brushed orbital deck plating.",
+          "decal": true,
+          "tags": [
+            "sf_station",
+            "sf05",
+            "condensation-ripple",
+            "decal"
+          ]
+        },
+        {
+          "id": "sf-sf05-flora-xeno-petal-drift",
+          "nameKo": "외계 발광꽃잎 산책로 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 drift of bioluminescent pink-and-cyan xeno blossom petals across dark-moss biodome turf.",
+          "decal": true,
+          "tags": [
+            "sf_station",
+            "sf05",
+            "xeno-petals",
+            "decal"
+          ]
+        },
+        {
+          "id": "sf-sf05-flora-hex-turf-stepping",
+          "nameKo": "육각 바이오잔디 디딤패널 데칼",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 interlocking white-titanium hexagonal stepping plates set into emerald biodome oxygen turf.",
+          "decal": true,
+          "tags": [
+            "sf_station",
+            "sf05",
+            "hex-turf",
+            "decal"
+          ]
+        }
+      ]
+    },
+    "sf05_v01": {
+      "title": "SF05 Sibling Variants A (8 items)",
+      "items": [
+        {
+          "id": "sf-sf05-tree-aeropod-silver-birch-v2",
+          "nameKo": "에어로포드 은자작 산소수목 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-aeropod-silver-birch",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-aeropod-silver-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-aeropod-silver-birch (Twin 3/4 pale silver birch trunks rooted in a circular white aero-pod basin with mint-emerald leaf clusters and cyan LED rim.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-aeropod-silver-birch-v3",
+          "nameKo": "에어로포드 은자작 산소수목 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-aeropod-silver-birch",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-aeropod-silver-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-aeropod-silver-birch (Twin 3/4 pale silver birch trunks rooted in a circular white aero-pod basin with mint-emerald leaf clusters and cyan LED rim.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-glow-xeno-willow-v2",
+          "nameKo": "시안 생체발광 외계 수양버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-glow-xeno-willow",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-glow-xeno-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-glow-xeno-willow (Drooping 3/4 cyan-and-teal bioluminescent xeno-willow tendrils cascading around a dark alien trunk in an orbital deck collar.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-glow-xeno-willow-v3",
+          "nameKo": "시안 생체발광 외계 수양버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-glow-xeno-willow",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-glow-xeno-willow.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-glow-xeno-willow (Drooping 3/4 cyan-and-teal bioluminescent xeno-willow tendrils cascading around a dark alien trunk in an orbital deck collar.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-alien-spore-palm-v2",
+          "nameKo": "나선형 외계 포자 야자수 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-alien-spore-palm",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-alien-spore-palm.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-alien-spore-palm (Spiral-ribbed 3/4 alien spore-palm crowned with broad teal-emerald frond plates and glowing pink-orange spore bladders.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-alien-spore-palm-v3",
+          "nameKo": "나선형 외계 포자 야자수 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-alien-spore-palm",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-alien-spore-palm.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-alien-spore-palm (Spiral-ribbed 3/4 alien spore-palm crowned with broad teal-emerald frond plates and glowing pink-orange spore bladders.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-hydro-algae-column-v2",
+          "nameKo": "수경 시트러스·조류 배양기둥나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-hydro-algae-column",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-hydro-algae-column.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-hydro-algae-column (Vertical 3/4 glass-and-titanium hydroponic algae column topped by a sculpted emerald citrus canopy studded with bright orange fruit.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-hydro-algae-column-v3",
+          "nameKo": "수경 시트러스·조류 배양기둥나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-hydro-algae-column",
+          "variantScope": "site",
+          "basePng": "sf05_b01/pieces/sf-sf05-tree-hydro-algae-column.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-hydro-algae-column (Vertical 3/4 glass-and-titanium hydroponic algae column topped by a sculpted emerald citrus canopy studded with bright orange fruit.) preserving exact occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "sf05_v02": {
+      "title": "SF05 Sibling Variants B (8 items)",
+      "items": [
+        {
+          "id": "sf-sf05-tree-xeno-coral-bonsai-v2",
+          "nameKo": "외계 산호수 바이오 포드목 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-xeno-coral-bonsai",
+          "variantScope": "site",
+          "basePng": "sf05_b02/pieces/sf-sf05-tree-xeno-coral-bonsai.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-tree-xeno-coral-bonsai (Sculpted 3/4 pink-and-cyan xeno-coral canopy tree mounted in a beveled white-titanium orbital bio-planter.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-tree-xeno-coral-bonsai-v3",
+          "nameKo": "외계 산호수 바이오 포드목 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "sf-sf05-tree-xeno-coral-bonsai",
+          "variantScope": "site",
+          "basePng": "sf05_b02/pieces/sf-sf05-tree-xeno-coral-bonsai.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-tree-xeno-coral-bonsai (Sculpted 3/4 pink-and-cyan xeno-coral canopy tree mounted in a beveled white-titanium orbital bio-planter.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-bush-glow-plasma-kelp-v2",
+          "nameKo": "발광 플라즈마 켈프 수조관목 (개체변형 B)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "sf-sf05-bush-glow-plasma-kelp",
+          "variantScope": "site",
+          "basePng": "sf05_b02/pieces/sf-sf05-bush-glow-plasma-kelp.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-bush-glow-plasma-kelp (Pressurized 3/4 cylindrical glass bio-tank housing swaying cyan-and-emerald glowing plasma-kelp blades.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-bush-glow-plasma-kelp-v3",
+          "nameKo": "발광 플라즈마 켈프 수조관목 (개체변형 C)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "sf-sf05-bush-glow-plasma-kelp",
+          "variantScope": "site",
+          "basePng": "sf05_b02/pieces/sf-sf05-bush-glow-plasma-kelp.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-bush-glow-plasma-kelp (Pressurized 3/4 cylindrical glass bio-tank housing swaying cyan-and-emerald glowing plasma-kelp blades.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-bush-crystal-xeno-shroom-v2",
+          "nameKo": "결정질 외계 발광버섯 군락 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "sf-sf05-bush-crystal-xeno-shroom",
+          "variantScope": "site",
+          "basePng": "sf05_b02/pieces/sf-sf05-bush-crystal-xeno-shroom.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-bush-crystal-xeno-shroom (Tiered 3/4 crystalline sapphire-and-cyan xeno-shroom cluster erupting from a mossy regolith containment tray.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-bush-crystal-xeno-shroom-v3",
+          "nameKo": "결정질 외계 발광버섯 군락 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "sf-sf05-bush-crystal-xeno-shroom",
+          "variantScope": "site",
+          "basePng": "sf05_b02/pieces/sf-sf05-bush-crystal-xeno-shroom.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-bush-crystal-xeno-shroom (Tiered 3/4 crystalline sapphire-and-cyan xeno-shroom cluster erupting from a mossy regolith containment tray.) preserving exact occupied 16x16 cell mask."
+        },
+        {
+          "id": "sf-sf05-flora-glow-spore-grate-v2",
+          "nameKo": "발광 포자이끼 데크 그레이트 데칼 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "sf-sf05-flora-glow-spore-grate",
+          "variantScope": "site",
+          "basePng": "sf05_b04/pieces/sf-sf05-flora-glow-spore-grate.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of sf-sf05-flora-glow-spore-grate (Walkable 3/4 orbital steel deck-grate decal overgrown with emerald moss clusters and glowing cyan-teal xeno-spores.) preserving exact occupied 16x16 cell mask.",
+          "decal": true,
+          "tags": [
+            "sf_station",
+            "sf05",
+            "spore-grate",
+            "decal"
+          ]
+        },
+        {
+          "id": "sf-sf05-flora-glow-spore-grate-v3",
+          "nameKo": "발광 포자이끼 데크 그레이트 데칼 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "sf-sf05-flora-glow-spore-grate",
+          "variantScope": "site",
+          "basePng": "sf05_b04/pieces/sf-sf05-flora-glow-spore-grate.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of sf-sf05-flora-glow-spore-grate (Walkable 3/4 orbital steel deck-grate decal overgrown with emerald moss clusters and glowing cyan-teal xeno-spores.) preserving exact occupied 16x16 cell mask.",
+          "decal": true,
+          "tags": [
+            "sf_station",
+            "sf05",
+            "spore-grate",
+            "decal"
+          ]
+        }
+      ]
+    }
+  }
+}

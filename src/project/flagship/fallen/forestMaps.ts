@@ -101,8 +101,9 @@ function inward(map: GameMap, at: Cell): { cell: Cell; dir: Dir } {
 
 /** 소품 키트를 둘 수 있는 자리(전부 걸을 수 있고 길이 아니고 이벤트와 한 칸 넘게 떨어진)를 가까운 데부터 찾아 찍는다. */
 function placeKit(project: Project, mapId: string, kitId: string, want: Cell, avoid: Set<number>, radius = 3): Cell | undefined {
-  const kit = project.tilesets.beodeul_city?.structureKits?.find((k) => k.id === kitId);
-  if (!kit) return undefined;
+  const tileset = project.tilesets.beodeul_city;
+  const kit = tileset?.structureKits?.find((k) => k.id === kitId);
+  if (!kit || !tileset) return undefined;
   const offsets: Cell[] = [];
   for (let r = 0; r <= radius; r += 1) for (let dy = -r; dy <= r; dy += 1) for (let dx = -r; dx <= r; dx += 1) if (Math.max(Math.abs(dx), Math.abs(dy)) === r) offsets.push({ x: dx, y: dy });
   for (const o of offsets) {
@@ -111,7 +112,12 @@ function placeKit(project: Project, mapId: string, kitId: string, want: Cell, av
     let ok = true;
     for (let dy = 0; dy < kit.height && ok; dy += 1) for (let dx = 0; dx < kit.width && ok; dx += 1) {
       const x = x0 + dx, y = y0 + dy;
-      if (x < 1 || y < 1 || x >= map.width - 1 || y >= map.height - 1 || !isPassable(project, map, x, y) || avoid.has(y * map.width + x)) ok = false;
+      const cellIdx = y * map.width + x;
+      const upTile = map.upperTiles[cellIdx] ?? -1;
+      const uoTile = map.upperOverlayTiles?.[cellIdx] ?? -1;
+      const underOverheadStructure = (upTile >= 0 && /나무|수관|건물|지붕|박공/.test(tileset.tileMeta?.[upTile]?.label ?? ""))
+        || (uoTile >= 0 && /나무|수관|건물|지붕|박공/.test(tileset.tileMeta?.[uoTile]?.label ?? ""));
+      if (x < 1 || y < 1 || x >= map.width - 1 || y >= map.height - 1 || !isPassable(project, map, x, y) || underOverheadStructure || avoid.has(cellIdx)) ok = false;
       else if (map.events.some((e) => Math.abs(e.x - x) + Math.abs(e.y - y) <= 1)) ok = false;
     }
     if (!ok) continue;

@@ -1,0 +1,267 @@
+{
+  "code": "FM04",
+  "slug": "fm04_winery_festival_apiary",
+  "nameKo": "농장 계곡 와이너리·치즈숙성·수확축제·양봉·정원",
+  "count": 30,
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "batches": {
+    "fm04_b01": {
+      "title": "포도원 와이너리 압착기·오크통·포도덩굴 아치·시음대 (10)",
+      "items": [
+        {
+          "id": "fm-w04-win-prs",
+          "nameKo": "보라 포도 즙 짜는 원목 나사식 와인 압착기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Traditional slatted-oak screw vineyard grape press dripping rich purple wine must into wooden vat."
+        },
+        {
+          "id": "fm-w04-win-keg",
+          "nameKo": "황동 꼭지 달린 2단 숙성 오크 와인통 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy timber cellar rack cradling four banded oak wine barrels with gleaming brass taps."
+        },
+        {
+          "id": "fm-w04-win-arc",
+          "nameKo": "잘 익은 포도송이 주렁주렁 달린 목재 포도 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Rustic cedar vineyard pergola arbor draped with irregular leafy green grapevine clusters and purple grapes."
+        },
+        {
+          "id": "fm-w04-win-bar",
+          "nameKo": "와인병·잔·치즈 플래터 차린 농장 와이너리 시음대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Warm oak vineyard tasting counter displaying dark-green wine bottles, ruby goblets, and golden cheese."
+        },
+        {
+          "id": "fm-w04-win-shf",
+          "nameKo": "빈티지 와인병 가지런히 꽂힌 벌집형 원목 와인랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Floor-to-ceiling diamond-grid oak wine cellar rack stocked with crimson-sealed bottles."
+        },
+        {
+          "id": "fm-w04-win-vat",
+          "nameKo": "포도 수북이 담긴 대형 목재 발효 통·나무 국자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide iron-hooped oak fermentation vat brimming with crushed purple vineyard grapes."
+        },
+        {
+          "id": "fm-w04-win-crt",
+          "nameKo": "포도 바구니 가득 실은 농장 수확용 목재 손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered wooden vineyard harvest cart loaded with wicker baskets overflowing with purple and green grapes."
+        },
+        {
+          "id": "fm-w04-win-chs",
+          "nameKo": "노란 둥근 수제 치즈 숙성시키는 4단 원목 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Pine dairy aging rack lined with plump golden-waxed farmhouse cheese wheels and cloth wraps."
+        },
+        {
+          "id": "fm-w04-win-jam",
+          "nameKo": "딸기·복숭아·꿀 유리병 진열된 농가 가공품 가판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gingham-trimmed farm-store display stand stocked with bright red strawberry jam, peach, and honey jars."
+        },
+        {
+          "id": "fm-w04-win-mat",
+          "nameKo": "포도 덩굴 문양 직조된 와이너리 현관 코이어 매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat woven natural coir doormat printed with a purple grape-cluster farm emblem.",
+          "decal": true
+        }
+      ]
+    },
+    "fm04_b02": {
+      "title": "가을 수확축제 가판·호박전시·사과게임·축제무대·가랜드 (10)",
+      "items": [
+        {
+          "id": "fm-w04-fst-pmp",
+          "nameKo": "황금 리본 달린 우승 후보 초대형 호박 전시대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Hay-covered wooden farm-fair prize podium showcasing a colossal ribbed orange harvest pumpkin with blue ribbon."
+        },
+        {
+          "id": "fm-w04-fst-stg",
+          "nameKo": "건초·가랜드 장식된 시골 수확축제 목재 공연무대",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive timber harvest-festival bandstand decorated with colorful bunting flags, pumpkins, and straw bales."
+        },
+        {
+          "id": "fm-w04-fst-pie",
+          "nameKo": "갓 구운 애플·호박 파이 심사 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Checkered-cloth country fair baking contest table lined with golden lattice apple pies and prize ribbons."
+        },
+        {
+          "id": "fm-w04-fst-apl",
+          "nameKo": "붉은 사과 동동 띄운 축제 사과 물기 나무통 게임",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide hooped oak harvest-festival tub filled with sparkling water and bobbing red orchard apples."
+        },
+        {
+          "id": "fm-w04-fst-arc",
+          "nameKo": "밀짚·옥수수·등불 장식한 수확축제 환영 아치문",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Timber farm-festival entrance arch bound with golden wheat sheaves, autumn leaves, and warm string lights."
+        },
+        {
+          "id": "fm-w04-fst-cdr",
+          "nameKo": "따뜻한 사과주·도넛 파는 줄무늬 축제 간식 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Red-and-cream striped autumn farm-fair booth serving hot spiced apple cider mugs and cinnamon donuts."
+        },
+        {
+          "id": "fm-w04-fst-whl",
+          "nameKo": "행운의 농산물 경품 돌리는 축제 원목 룰렛판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Colorful painted wooden harvest-fair prize wheel mounted on a sturdy tripod stand."
+        },
+        {
+          "id": "fm-w04-fst-wgn",
+          "nameKo": "건초·호박·아이들 태우는 축제 건초마차 트레일러",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Festive wooden hayride wagon packed with golden straw bales, sunflowers, and autumn bunting."
+        },
+        {
+          "id": "fm-w04-fst-scr",
+          "nameKo": "축제 호박머리 장식한 유쾌한 가을 허수아비",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cheerful harvest-festival scarecrow sporting a smiling carved pumpkin head, flannel shirt, and straw hat."
+        },
+        {
+          "id": "fm-w04-fst-pet",
+          "nameKo": "축제 광장 바닥 흩뿌려진 해바라기 꽃잎·지푸라기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat festive country-fair scatter of golden straw wisps, autumn leaves, and sunflower petals.",
+          "decal": true
+        }
+      ]
+    },
+    "fm04_b03": {
+      "title": "양봉장·허브 정원·연못 오리집·꽃 온실·정원 휴게 (10)",
+      "items": [
+        {
+          "id": "fm-w04-api-hve",
+          "nameKo": "파스텔 지붕 3단 목재 양봉 벌통·꿀단지 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three charming painted pastel-blue, cream, and yellow wooden farm beehives beside golden honey pots."
+        },
+        {
+          "id": "fm-w04-api-ext",
+          "nameKo": "원심 분리로 꿀 짜내는 양봉장 수동 꿀 채밀기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cylindrical tin-and-wood hand-crank honey extractor drum dripping bright golden honey into a jar."
+        },
+        {
+          "id": "fm-w04-api-flw",
+          "nameKo": "해바라기·라벤더 만발한 양봉장 밀원 꽃밭 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Raised timber garden bed blooming tall golden sunflowers and fragrant purple lavender spikes."
+        },
+        {
+          "id": "fm-w04-api-dck",
+          "nameKo": "연못가 목재 경사로 달린 아담한 오리 집 오두막",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute shingled cedar floating-edge pond duck house with tiny slatted ramp and white duck."
+        },
+        {
+          "id": "fm-w04-api-swg",
+          "nameKo": "꽃덩굴 감긴 시골 정원 2인용 원목 그네 의자",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Charming white-painted wooden garden A-frame swing bench entwined with pink climbing roses."
+        },
+        {
+          "id": "fm-w04-api-brh",
+          "nameKo": "형형색색 새집 3개 달린 정원 원목 새집 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall rustic garden post topped with three cozy painted wooden songbird houses."
+        },
+        {
+          "id": "fm-w04-api-pnd",
+          "nameKo": "수련·금붕어 노니는 정원 석조 작은 연못 분수",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fieldstone-rimmed farmhouse garden koi pond with lily pads, trickling bamboo spout, and orange fish."
+        },
+        {
+          "id": "fm-w04-api-pot",
+          "nameKo": "모종·물뿌리개·삽 정돈된 정원 분갈이 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cedar garden potting bench stacked with clay seedling pots, green watering can, and seed packets."
+        },
+        {
+          "id": "fm-w04-api-tre",
+          "nameKo": "붉은 체리 주렁주렁 열린 농장 과수원 체리나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Lush farmyard orchard cherry tree with clustered irregular multi-lobed green foliage and bright red cherries."
+        },
+        {
+          "id": "fm-w04-api-stp",
+          "nameKo": "꽃잎 흩날린 정원 통나무 원형 디딤돌 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat trio of sliced-oak round garden stepping logs bordered with clover and tiny white daisies.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -54,6 +54,15 @@ import {
 import { markUserTileRuntimeMetadata } from "@/editor/runtimeTileMetadata";
 import { tileLayerHome } from "@/editor/tileLayerClassification";
 import { stampRectHouseKit } from "@/editor/houseKit";
+import {
+  BEODEUL_HOUSE_STYLES,
+  beodeulHouseMinWidth,
+  beodeulHouseStyles,
+  isBeodeulHouseStyle,
+  quickBeodeulHouse,
+  type BeodeulHouseStyle,
+} from "@/editor/beodeulQuickHouse";
+import { appendAssembledStructurePlacement, captureStructureTiles, structureRectFitsMap } from "@/project/structurePlacements";
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { EXTRA_LAYER_KEYS, compactMapLayers, cropExtraLayers, layerTileAt, setLayerTileAt, setShadowAt, shadowAt, type TileLayerNo } from "@/project/mapLayers";
 import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
@@ -1060,7 +1069,66 @@ function paletteLayerForTile(tileset: TilesetDef, tile: number, role: PaletteSlo
   return "lower";
 }
 
-function stampBuildHouse(map: GameMap, { origin, width, height, material }: HouseBuildArgs): Point {
+function beodeulStyleForMaterial(material: SmallHouseMaterial): BeodeulHouseStyle {
+  if (material === "stone") return "beodeul-manor-b";
+  if (material === "wood") return "beodeul-log-green";
+  return "beodeul-manor-a";
+}
+
+interface StampedBuildHouse {
+  readonly door: Point;
+  readonly rect: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
+  readonly kitId: string;
+  readonly label: string;
+}
+
+function resolveBeodeulBuildHouseKit(tileset: TilesetDef | undefined, house: HouseBuildArgs, requestedStyle?: string) {
+  if (!tileset || tileset.id !== "beodeul_city") return undefined;
+  const styles = beodeulHouseStyles(tileset);
+  if (styles.length === 0) return undefined;
+  const preferred = requestedStyle && isBeodeulHouseStyle(requestedStyle) ? requestedStyle : beodeulStyleForMaterial(house.material);
+  const style = styles.includes(preferred) ? preferred : styles[0]!;
+  const width = Math.min(24, Math.max(beodeulHouseMinWidth(style), house.width));
+  const stories = house.height >= 9 ? 2 : 1;
+  return quickBeodeulHouse(tileset, { style, width, height: house.height, stories });
+}
+
+function stampBuildHouse(map: GameMap, house: HouseBuildArgs, tileset?: TilesetDef, requestedStyle?: string): StampedBuildHouse {
+  const { origin, width, height, material } = house;
+  const beodeulKit = resolveBeodeulBuildHouseKit(tileset, house, requestedStyle);
+  if (beodeulKit) {
+    const fittedW = beodeulKit.width;
+    const fittedH = beodeulKit.height;
+    if (origin.x < 0 || origin.y < 0 || origin.x + fittedW > map.width || origin.y + fittedH > map.height) {
+      throw new ToolError(
+        `버들항 조립 집(${fittedW}×${fittedH})이 맵 범위(${map.width}×${map.height})를 벗어납니다.`,
+        { code: "house-out-of-bounds", mapId: map.id },
+      );
+    }
+    for (let dy = 0; dy < fittedH; dy += 1) {
+      const row = beodeulKit.rows[dy]!;
+      for (let dx = 0; dx < fittedW; dx += 1) {
+        const index = (origin.y + dy) * map.width + (origin.x + dx);
+        const lower = row.tiles[dx] ?? TILE.EMPTY;
+        const upper = row.upperTiles?.[dx] ?? TILE.EMPTY;
+        if (lower !== TILE.EMPTY) map.lowerTiles[index] = lower;
+        if (upper !== TILE.EMPTY) map.upperTiles[index] = upper;
+      }
+    }
+    const doorPart = beodeulKit.parts?.find((part) => part.kind === "entrance");
+    const door: Point = doorPart
+      ? { x: origin.x + doorPart.dx, y: origin.y + doorPart.dy + doorPart.h - 1 }
+      : { x: origin.x + Math.floor(fittedW / 2), y: origin.y + fittedH - 1 };
+    const baseName = requestedStyle && isBeodeulHouseStyle(requestedStyle)
+      ? BEODEUL_HOUSE_STYLES[requestedStyle]
+      : material === "stone" ? "버들항 석조 저택" : material === "wood" ? "버들항 통나무 집" : "버들항 반목조 집";
+    return {
+      door,
+      rect: { x: origin.x, y: origin.y, w: fittedW, h: fittedH },
+      kitId: beodeulKit.id,
+      label: `${baseName} (${fittedW}×${fittedH})`,
+    };
+  }
   const result = stampRectHouseKit(map, {
     x: origin.x,
     y: origin.y,
@@ -1073,7 +1141,14 @@ function stampBuildHouse(map: GameMap, { origin, width, height, material }: Hous
   const door = result.doorAt;
   map.lowerTiles[(door.y - 1) * map.width + door.x] = HOUSE_DOOR_TOP;
   map.lowerTiles[door.y * map.width + door.x] = HOUSE_DOOR_BOTTOM;
-  return door;
+  const houseKitId = kitIdForSmallHouseMaterial(material);
+  const materialKo = material === "stone" ? "석조" : material === "wood" ? "목조" : "회벽";
+  return {
+    door,
+    rect: { x: origin.x, y: origin.y, w: width, h: height },
+    kitId: `assembled:house:${houseKitId}`,
+    label: `${materialKo} 조립 집 (${width}×${height})`,
+  };
 }
 
 function houseGrid(map: GameMap, origin: Point, width: number, height: number): { readonly lower: number[][]; readonly upper: number[][] } {
@@ -1112,12 +1187,14 @@ const previewHouse: ToolDefinition = {
   run(project, args): ToolExecResult {
     const map = requireMap(project, args.mapId as string);
     const house = houseBuildArgs(map, args);
+    const tileset = readTileset(project.tilesets, map.tilesetId);
     const previewMap = structuredClone(map);
-    const door = stampBuildHouse(previewMap, house);
-    const grid = houseGrid(previewMap, house.origin, house.width, house.height);
+    const requestedStyle = typeof args.style === "string" ? args.style : undefined;
+    const stamped = stampBuildHouse(previewMap, house, tileset, requestedStyle);
+    const grid = houseGrid(previewMap, { x: stamped.rect.x, y: stamped.rect.y }, stamped.rect.w, stamped.rect.h);
     return {
-      summary: `${map.name}에 ${house.width}×${house.height} ${house.material} 집 미리보기(${house.origin.x},${house.origin.y}) — 문 (${door.x},${door.y})`,
-      data: { tilesetId: map.tilesetId, x: house.origin.x, y: house.origin.y, w: house.width, h: house.height, lower: grid.lower, upper: grid.upper, door },
+      summary: `${map.name}에 ${stamped.rect.w}×${stamped.rect.h} ${house.material} 집 미리보기(${stamped.rect.x},${stamped.rect.y}) — 문 (${stamped.door.x},${stamped.door.y})`,
+      data: { tilesetId: map.tilesetId, x: stamped.rect.x, y: stamped.rect.y, w: stamped.rect.w, h: stamped.rect.h, lower: grid.lower, upper: grid.upper, door: stamped.door },
     };
   },
 };
@@ -1125,7 +1202,7 @@ const previewHouse: ToolDefinition = {
 const buildHouse: ToolDefinition = {
   name: "build_house",
   description:
-    `요청한 크기의 직사각형 집을 짓는다(지붕 4행 + 벽 + 문 + 창문 자동 구성). width 5~30, height 6~24, material: plaster(회벽)/wood(목재)/stone(석재). 프리셋이 있으면 개별 타일 id 대신 presetId+paletteRole을 우선 사용하라. '10x10 집'처럼 크기가 지정된 집은 벽 타일을 직접 칠하지 말고 이 툴을 써라. 반환 data에 문 좌표 포함. ${NATURALNESS_GUIDANCE}`,
+    `요청한 크기의 조립식 건물을 짓는다(지붕 + 벽 + 문 + 창문 + 탑/포치/다락창/굴뚝/간판 자동 구성). width 5~30, height 6~24, material: plaster(회벽)/wood(목재)/stone(석재). 버들항 맵에서는 style 로 15종(beodeul-manor-tower 원탑 저택, beodeul-manor-porch 포치 관저, beodeul-manor-dormer 다락창 여관, beodeul-manor-ivy 담쟁이 고저택, beodeul-plank-tavern 판자 선술집, beodeul-plank-hall 판자 상점, beodeul-cabin-gable 박공 산장, beodeul-cabin-shop 간판 통나무 상점, beodeul-longhouse 롱하우스 등)을 직접 지정할 수 있다. 반환 data에 문 좌표 포함. ${NATURALNESS_GUIDANCE}`,
   mode: "write",
   parameters: {
     type: "object",
@@ -1135,6 +1212,7 @@ const buildHouse: ToolDefinition = {
       width: { type: "integer", description: `가로 칸 수(${HOUSE_MIN_WIDTH}~${HOUSE_MAX_WIDTH})` },
       height: { type: "integer", description: `세로 칸 수(${HOUSE_MIN_HEIGHT}~${HOUSE_MAX_HEIGHT}, 지붕 4행 포함)` },
       material: { type: "string", enum: HOUSE_MATERIALS as unknown as string[] },
+      style: { type: "string", enum: Object.keys(BEODEUL_HOUSE_STYLES), description: "버들항 조립식 건물 스타일(선택, 15종)" },
       presetId: { type: "string", description: "팔레트 프리셋 id. 지정 시 paletteRole과 함께 slot tileIds에서 선택" },
       paletteRole: { type: "string", description: "팔레트 role. presetId와 함께 지정" },
       naturalness: { type: "number", description: "0~1 자연도. origin을 최대 2칸 지터(기본 0.5)" },
@@ -1147,28 +1225,42 @@ const buildHouse: ToolDefinition = {
     const baseHouse = houseBuildArgs(map, args);
     const naturalness = naturalnessArg(args);
     const tileset = readTileset(draft.tilesets, map.tilesetId);
-    const picker = tileset ? paletteTilePickerForTool(tileset, args, houseSeedSignature(map, baseHouse, naturalness)) : null;
+    const requestedStyle = typeof args.style === "string" ? args.style : undefined;
+    const beodeulPreviewKit = resolveBeodeulBuildHouseKit(tileset, baseHouse, requestedStyle);
+    const targetW = beodeulPreviewKit ? beodeulPreviewKit.width : baseHouse.width;
+    const targetH = beodeulPreviewKit ? beodeulPreviewKit.height : baseHouse.height;
+    const picker = tileset && !beodeulPreviewKit
+      ? paletteTilePickerForTool(tileset, args, houseSeedSignature(map, baseHouse, naturalness))
+      : null;
     const origin = jitterPlacement(
       baseHouse.origin,
       jitterMaxOffset(naturalness),
       rngForTool(args, houseSeedSignature(map, baseHouse, naturalness)),
-      (candidate) => houseFits(map, candidate, baseHouse.width, baseHouse.height)
+      (candidate) => houseFits(map, candidate, targetW, targetH)
     );
     const house = { ...baseHouse, origin };
-    const bbox = { ...origin, w: house.width, h: house.height };
+    const bbox = { ...origin, w: targetW, h: targetH };
     assertHousePlacement(map, bbox);
     const before = snapshotTiles(map);
-    const door = stampBuildHouse(map, house);
+    const beforeRect = captureStructureTiles(map, bbox);
+    const stamped = stampBuildHouse(map, house, tileset, requestedStyle);
     const paletteTiles = picker && tileset
-      ? applyPaletteToChangedCells(map, tileset, before, { x: house.origin.x, y: house.origin.y, width: house.width, height: house.height }, picker)
+      ? applyPaletteToChangedCells(map, tileset, before, { x: stamped.rect.x, y: stamped.rect.y, width: stamped.rect.w, height: stamped.rect.h }, picker)
       : 0;
+    const placement = appendAssembledStructurePlacement(map, {
+      kitId: stamped.kitId,
+      label: stamped.label,
+      rect: stamped.rect,
+      before: beforeRect,
+      source: "ai",
+    });
     registerCompletedHouse(draft, map, {
-      ...bbox, label: `${house.material} 집`, kitId: kitIdForSmallHouseMaterial(house.material),
-      doorAt: door, front: { x: door.x, y: door.y + 1 },
+      ...stamped.rect, label: `${house.material} 집`, kitId: stamped.kitId,
+      doorAt: stamped.door, front: { x: stamped.door.x, y: stamped.door.y + 1 },
     });
     return {
-      summary: `${map.name}에 ${house.width}×${house.height} ${house.material} 집 건설(${house.origin.x},${house.origin.y}) — 문 (${door.x},${door.y}) — 자연도 ${naturalnessLabel(naturalness)}${picker ? ` — 프리셋 ${picker.presetId}/${picker.role} ${paletteTiles}칸` : ""}`,
-      data: { door, origin: house.origin, width: house.width, height: house.height, material: house.material, paletteTiles },
+      summary: `${map.name}에 ${stamped.rect.w}×${stamped.rect.h} ${house.material} 집 건설(${stamped.rect.x},${stamped.rect.y}) — 문 (${stamped.door.x},${stamped.door.y}) — 자연도 ${naturalnessLabel(naturalness)}${picker ? ` — 프리셋 ${picker.presetId}/${picker.role} ${paletteTiles}칸` : ""}`,
+      data: { door: stamped.door, origin: { x: stamped.rect.x, y: stamped.rect.y }, width: stamped.rect.w, height: stamped.rect.h, material: house.material, paletteTiles, ...(placement ? { placementId: placement.id } : {}) },
     };
   },
 };
@@ -1450,15 +1542,31 @@ const setStartPosition: ToolDefinition = {
     const x = args.x as number;
     const y = args.y as number;
     if (!inMapBounds(map, x, y)) throw new ToolError(`시작 위치가 맵 밖입니다: (${x}, ${y})`, { code: "start-out-of-bounds", mapId: map.id, x, y });
-    if (!isPassable(draft, map, x, y)) {
-      // 가까운 걸을 수 있는 칸을 같이 알려 준다 — 모델이 칸을 짐작해 다시 부르던 왕복을 줄인다(2026-10-31 asst-parity 원룸 시작 (5,4)).
-      let near: { x: number; y: number } | undefined;
-      for (let r = 1; r <= 4 && !near; r++) for (let dy = -r; dy <= r && !near; dy++) for (let dx = -r; dx <= r && !near; dx++) {
+    /** 3/4 시점 가구 상단 솟음 칸(upper/upperOverlay 에 가구가 그려져 있고 바로 아래 칸이 막힌 칸)은 책상/카운터 상판 위이므로 시작점으로 쓰지 않는다. */
+    const isPropOverhang = (cx: number, cy: number): boolean => {
+      if (!inMapBounds(map, cx, cy) || !inMapBounds(map, cx, cy + 1)) return false;
+      const ci = cy * map.width + cx;
+      const hasUpper = (map.upperTiles[ci] ?? -1) >= 0 || (map.upperOverlayTiles?.[ci] ?? -1) >= 0;
+      if (!hasUpper) return false;
+      return !isPassable(draft, map, cx, cy + 1);
+    };
+    const isCleanSpawn = (cx: number, cy: number): boolean => inMapBounds(map, cx, cy) && isPassable(draft, map, cx, cy) && !isPropOverhang(cx, cy);
+    const findNearestCleanSpawn = (): { x: number; y: number } | undefined => {
+      for (let r = 1; r <= 4; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
         const nx = x + dx, ny = y + dy;
-        if (inMapBounds(map, nx, ny) && isPassable(draft, map, nx, ny)) near = { x: nx, y: ny };
+        if (isCleanSpawn(nx, ny)) return { x: nx, y: ny };
       }
+      return undefined;
+    };
+    if (!isPassable(draft, map, x, y)) {
+      // 가까운 걸을 수 있는 칸을 같이 알려 준다 — 모델이 칸을 짐작해 다시 부르던 왕복을 줄인다(2026-10-31 asst-parity 원룸 시작 (5,4)).
+      const near = findNearestCleanSpawn();
       throw new ToolError(`시작 위치가 통행 불가 타일입니다: (${x}, ${y})${near ? ` — 가까운 걸을 수 있는 칸: (${near.x}, ${near.y})` : ""}`, { code: "start-impassable", mapId: map.id, x, y });
+    }
+    if (isPropOverhang(x, y)) {
+      const near = findNearestCleanSpawn();
+      throw new ToolError(`시작 위치 (${x}, ${y}) 가 가구·책상 상단(윗면 솟음 칸) 위입니다 — 플레이어가 가구 위에 끼어 보입니다.${near ? ` 가까운 빈 바닥 칸: (${near.x}, ${near.y})` : ""}`, { code: "start-on-prop", mapId: map.id, x, y });
     }
     const previous = draft.maps[draft.startMapId];
     draft.startMapId = map.id;
@@ -2406,6 +2514,20 @@ const setMapProperties: ToolDefinition = {
           map.lowerTiles = map.lowerTiles.map((t) => (t === prevBlank ? nextBlank : t));
           changed.push(`빈 바닥=${nextBlank}`);
         }
+        // 타일셋이 바뀌면 이전 칩셋 구성기/캔버스가 남긴 유령 건물·배치 로케이션을 정리한다(사람이 직접 단 일반 이름표는 보존).
+        if (map.locations?.length) {
+          const isStaleComposedLocation = (loc: { readonly tags?: readonly string[]; readonly note?: string }): boolean => {
+            const tags = loc.tags ?? [];
+            if (tags.some((t) => t === "composed-layout" || t === "bbox-layout-decl" || t === "canvas-building" || t.endsWith("-building"))) return true;
+            return Boolean(loc.note && prevTilesetId && loc.note.includes(`tileset:${prevTilesetId}`));
+          };
+          const kept = map.locations.filter((loc) => !isStaleComposedLocation(loc));
+          const removed = map.locations.length - kept.length;
+          if (removed > 0) {
+            map.locations = kept;
+            changed.push(`구 칩셋 로케이션 ${removed}건 정리`);
+          }
+        }
       }
     }
     if (typeof args.encounterRate === "number") {
@@ -2637,14 +2759,21 @@ const setMapProperties: ToolDefinition = {
       changed.push(`기후=${climate.mode}`);
     }
     if (args.clearTilesetLook === true) {
+      delete map.tilesetLook;
       const ts = draft.tilesets[map.tilesetId];
       if (ts?.look) {
-        const nextTs = Object.isFrozen(ts) ? structuredClone(ts) : ts;
-        delete nextTs.look;
-        if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
-        else draft.tilesets[map.tilesetId] = nextTs;
-        changed.push("타일셋 겉모습=기본");
+        const otherMaps = Object.values(draft.maps).filter((m) => m.id !== map.id && m.tilesetId === map.tilesetId);
+        if (otherMaps.length === 0) {
+          const nextTs = Object.isFrozen(ts) ? structuredClone(ts) : ts;
+          delete nextTs.look;
+          if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
+          else draft.tilesets[map.tilesetId] = nextTs;
+        } else {
+          // 형제 맵들이 공유 ts.look 을 유지해야 할 때는 이 맵에 중립 오버라이드를 걸어 공유 look 이 다시 씌워지지 않게 한다.
+          map.tilesetLook = { textureKey: ts.look.textureKey };
+        }
       }
+      changed.push("타일셋 겉모습=기본");
     } else if (args.tilesetLook && typeof args.tilesetLook === "object" && !Array.isArray(args.tilesetLook)) {
       const rawLook = args.tilesetLook as Record<string, unknown>;
       const rawTs = draft.tilesets[map.tilesetId];
@@ -2655,7 +2784,7 @@ const setMapProperties: ToolDefinition = {
       const nextTs = Object.isFrozen(rawTs) ? structuredClone(rawTs) : rawTs;
       const baseLook: TilesetLook = typeof rawLook.seed === "string" && rawLook.seed.trim()
         ? (chooseTilesetLook(table, rawLook.seed.trim()) ?? { textureKey: table.texture })
-        : { ...(nextTs.look ?? { textureKey: table.texture }), textureKey: table.texture };
+        : { ...(map.tilesetLook ?? nextTs.look ?? { textureKey: table.texture }), textureKey: table.texture };
       for (const part of TILESET_LOOK_PARTS) {
         const v = rawLook[part];
         if (v === undefined) continue;
@@ -2676,9 +2805,13 @@ const setMapProperties: ToolDefinition = {
       if (stands && (baseLook.stand || baseLook.meadow || baseLook.grain)) baseLook.standKey = stands.texture;
       const waters = tilesetWaterTableFor(table.tilesetId);
       if (waters && baseLook.water) baseLook.waterKey = waters.texture;
-      nextTs.look = baseLook;
-      if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
-      else draft.tilesets[map.tilesetId] = nextTs;
+      map.tilesetLook = baseLook;
+      const otherMaps = Object.values(draft.maps).filter((m) => m.id !== map.id && m.tilesetId === map.tilesetId);
+      if (otherMaps.length === 0 || !nextTs.look) {
+        nextTs.look = baseLook;
+        if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
+        else draft.tilesets[map.tilesetId] = nextTs;
+      }
       const summaryParts = TILESET_LOOK_PARTS.filter((p) => baseLook[p]).map((p) => `${p}=${baseLook[p]}`);
       changed.push(`겉모습(${summaryParts.join(",") || "기본"})`);
     }
@@ -2980,6 +3113,11 @@ const resizeMapTool: ToolDefinition = {
     else delete map.upperTileStacks;
     refitExtendedMapEdges(map, draft.tilesets, 0, 0, oldW, oldH);
     clampMapDoorsToMapSize(map, width, height);
+    if (map.structurePlacements?.length) {
+      const kept = map.structurePlacements.filter((placement) => structureRectFitsMap(placement, map));
+      if (kept.length > 0) map.structurePlacements = kept;
+      else delete map.structurePlacements;
+    }
     return { summary: `${map.name} 크기 변경 ${oldW}×${oldH} → ${width}×${height}`, data: { mapId: map.id, width, height } };
   },
 };
@@ -3004,6 +3142,22 @@ const removeMapTool: ToolDefinition = {
       throw new ToolError("시작 맵은 삭제할 수 없습니다 — 먼저 set_start_position으로 시작 맵을 옮기세요. (빈 시드 맵에서 시작이 자동으로 옮겨진 맵을 다시 지으려는 것이면, 잠깐 옮겼다 지우고 새로 지으면 새 맵이 다시 시작 맵이 된다 — 보고 전 get_project_summary 의 startMapId 로 확인)", { code: "start-map" });
     }
     const wasStartMap = draft.startMapId === map.id;
+    // 지울 맵을 가리키는 map-view:<mapId> 참조가 오프닝·타이틀·엔딩에 남아 있으면 남은 맵으로 자동 이관해
+    // 빈 시작 맵 삭제 시 오프닝을 통째로 날리는 회귀를 막는다(rom1-12).
+    const fallbackViewMapId = draft.startMapId !== map.id && draft.maps[draft.startMapId]
+      ? draft.startMapId
+      : Object.keys(draft.maps).find((id) => id !== map.id);
+    if (fallbackViewMapId) {
+      const staleView = `map-view:${map.id}`;
+      const nextView = `map-view:${fallbackViewMapId}`;
+      const sysJson = JSON.stringify(draft.system);
+      if (sysJson.includes(`"${staleView}"`)) {
+        draft.system = JSON.parse(sysJson.split(`"${staleView}"`).join(`"${nextView}"`));
+      }
+      if (Array.isArray(draft.endings) && JSON.stringify(draft.endings).includes(`"${staleView}"`)) {
+        draft.endings = JSON.parse(JSON.stringify(draft.endings).split(`"${staleView}"`).join(`"${nextView}"`));
+      }
+    }
     let impact;
     if (isToolCommitLintEnabled(draft)) {
       const plan = planMapDeletion(draft, map.id);

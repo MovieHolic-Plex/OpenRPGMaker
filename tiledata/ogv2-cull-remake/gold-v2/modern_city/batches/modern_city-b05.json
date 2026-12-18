@@ -1,0 +1,271 @@
+{
+  "batchId": "modern_city-b05",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b05.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b05",
+  "items": [
+    {
+      "id": "mc-in-opus-arcade-purikura",
+      "replacesKitId": "mc-in-opus-arcade-purikura",
+      "name": "스티커 사진기",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "게임센터",
+        "스티커 사진"
+      ],
+      "desc": "분홍 커튼 스티커 사진 부스.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-arcade-rhythm",
+      "replacesKitId": "mc-in-opus-arcade-rhythm",
+      "name": "리듬게임 기체",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락실",
+        "게임센터",
+        "리듬게임"
+      ],
+      "desc": "빛나는 화면, 스피커, 색 버튼 리듬게임 기체.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-book-shelf",
+      "replacesKitId": "mc-in-opus-book-shelf",
+      "name": "서점 서가",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "서점",
+        "서가"
+      ],
+      "desc": "색색 책등 꽂힌 나무 서가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-cinema-poster",
+      "replacesKitId": "mc-in-opus-cinema-poster",
+      "name": "영화 포스터 라이트박스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "영화관",
+        "포스터"
+      ],
+      "desc": "검은 틀 라이트박스 속 노을과 주인공 실루엣, 노란 제목 띠의 영화 포스터.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-council-trophy-case",
+      "replacesKitId": "mc-in-opus-council-trophy-case",
+      "name": "트로피 진열장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "학생회실",
+        "트로피"
+      ],
+      "desc": "트로피와 상패가 든 유리 진열장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-court-emblem",
+      "replacesKitId": "mc-in-opus-court-emblem",
+      "name": "법원 휘장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "법정",
+        "법정",
+        "휘장"
+      ],
+      "desc": "저울 문양 금빛 휘장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-court-witness-stand",
+      "replacesKitId": "mc-in-opus-court-witness-stand",
+      "name": "증인석",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "법정",
+        "법정",
+        "증인석"
+      ],
+      "desc": "마이크 달린 나무 증인석.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-clothing-rack",
+      "replacesKitId": "mc-in-opus-dept-clothing-rack",
+      "name": "의류 행거",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "의류",
+        "옷가게"
+      ],
+      "desc": "크롬 T자 레일에 걸린 색색 셔츠·재킷.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-fitting-booth",
+      "replacesKitId": "mc-in-opus-dept-fitting-booth",
+      "name": "탈의실 부스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "탈의실 부스"
+      ],
+      "desc": "나무 지붕 탈의실. 왼쪽 전신 거울, 오른쪽 금 고리 레일에 걸린 자주 커튼.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-mannequin-podium",
+      "replacesKitId": "mc-in-opus-dept-mannequin-podium",
+      "name": "마네킹 단상",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "의류",
+        "패션"
+      ],
+      "desc": "나무 단상 위 빨간 코트·파란 드레스 토르소 마네킹 둘.",
+      "source": "today-cull"
+    }
+  ]
+}

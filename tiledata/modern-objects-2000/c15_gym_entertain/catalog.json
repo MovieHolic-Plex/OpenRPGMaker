@@ -1,0 +1,857 @@
+{
+  "category": "c15_gym_entertain",
+  "nameKo": "피트니스·스포츠·오락실",
+  "total": 100,
+  "batches": {
+    "c15_b01": {
+      "title": "헬스장 유산소·웨이트·프리웨이트 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-treadmill-pro",
+          "nameKo": "헬스장 상업용 러닝머신(트레드밀)",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern matte-black and silver commercial gym treadmill with glowing console display, cup holders, and crisp belt track"
+        },
+        {
+          "id": "mo2k-c15-spin-bike-gym",
+          "nameKo": "헬스장 실내 사이클 & 스핀바이크",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sleek matte-black and crimson studio indoor cycling spin bike with heavy flywheel, sport saddle, and water bottle"
+        },
+        {
+          "id": "mo2k-c15-rowing-machine",
+          "nameKo": "크로스핏 로잉머신(실내 조정기)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Concept2-style dark-grey commercial indoor rowing ergometer with circular fan cage, sliding seat rail, and handle"
+        },
+        {
+          "id": "mo2k-c15-bench-press-bar",
+          "nameKo": "벤치프레스 & 올림피아 바벨 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy-duty black steel flat weight-lifting bench rack loaded with a gleaming chrome barbell and red/blue bumper plates"
+        },
+        {
+          "id": "mo2k-c15-power-rack-squat",
+          "nameKo": "헬스장 스쿼트 파워랙 & 턱걸이바",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Full commercial black-and-yellow steel squat cage power rack with racked barbell, plate pegs, and pull-up bar"
+        },
+        {
+          "id": "mo2k-c15-dumbbell-rack-2t",
+          "nameKo": "헬스장 2단 덤벨 거치대 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy dark-steel two-tier commercial gym dumbbell rack neatly graduated with heavy rubber hex dumbbells"
+        },
+        {
+          "id": "mo2k-c15-cable-crossover",
+          "nameKo": "헬스장 대형 케이블 크로스오버 머신",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Wide dual-tower commercial gym cable pulley crossover station with twin steel weight stacks and central chin-up bar"
+        },
+        {
+          "id": "mo2k-c15-leg-press-mach",
+          "nameKo": "하체 레그프레스 & 랫풀다운 머신",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Angled commercial 45-degree plate-loaded leg press machine with padded black backrest, footplate, and yellow weight discs"
+        },
+        {
+          "id": "mo2k-c15-kettlebell-box",
+          "nameKo": "크로스핏 케틀벨·플라이오박스·로프",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "CrossFit functional-training cluster: wooden 3-height plyo jump box, colorful kettlebells, and coiled black battle rope"
+        },
+        {
+          "id": "mo2k-c15-gym-water-towel",
+          "nameKo": "헬스장 인바디·수건·운동복 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean fitness-club amenity counter stacked with crisp rolled grey gym towels, locker key tray, and protein-shaker display"
+        }
+      ]
+    },
+    "c15_b02": {
+      "title": "복싱·무술도장·필라테스·요가·클라이밍 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-boxing-ring-cor",
+          "nameKo": "복싱체육관 링 코너 포스트 & 로프",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic red-corner boxing ring turnbuckle post and triple taut red/white/blue tension ropes atop canvas apron"
+        },
+        {
+          "id": "mo2k-c15-heavy-bag-stand",
+          "nameKo": "복싱 헤비 샌드백 & 스피드백 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Heavy black-and-red leather hanging boxing punching bag suspended on steel frame beside red boxing gloves"
+        },
+        {
+          "id": "mo2k-c15-pilates-reformer",
+          "nameKo": "필라테스 스튜디오 원목 리포머 베드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Refined pale-maple Pilates reformer bed with cream leather carriage, spring tension bar, straps, and wooden tower"
+        },
+        {
+          "id": "mo2k-c15-yoga-mat-cubby",
+          "nameKo": "요가 스튜디오 매트·폼롤러·볼 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm birch wellness-studio rack neatly stocked with rolled sage/lavender yoga mats, cork blocks, and teal stability balls"
+        },
+        {
+          "id": "mo2k-c15-boulder-wall-sm",
+          "nameKo": "실내 클라이밍 볼더링 암벽 패널",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Textured plywood indoor climbing gym bouldering wall studded with vibrant red, yellow, teal, and purple climbing holds"
+        },
+        {
+          "id": "mo2k-c15-taekwondo-pad-rk",
+          "nameKo": "태권도·격투기 호구·미트·송판 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Martial-arts dojang wooden gear rack holding red/blue chest protectors, kicking shields, headgear, and stacked wood boards"
+        },
+        {
+          "id": "mo2k-c15-ballet-barre-mir",
+          "nameKo": "무용·댄스연습실 발레바 & 대형거울",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Bright dance-rehearsal studio full-wall mirror fronted by a polished double-height wooden ballet barre rail"
+        },
+        {
+          "id": "mo2k-c15-golf-sim-bay",
+          "nameKo": "스크린골프 타석 매트·오토티업·채꽂이",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic Korean indoor screen-golf hitting bay with emerald turf mat, auto tee-up ball tray, golf bag, and launch sensor"
+        },
+        {
+          "id": "mo2k-c15-locker-gym-wood",
+          "nameKo": "피트니스 탈의실 우드 락커 & 벤치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Upscale gym changing-room walnut-and-charcoal tall lockers fronted by a cushioned bench and gym duffel bag"
+        },
+        {
+          "id": "mo2k-c15-boxing-timer-bell",
+          "nameKo": "체육관 라운드 타이머 & 공(벨) 보드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted gym digital LED round timer glowing red '02:59' beside a gleaming brass boxing ring bell"
+        }
+      ]
+    },
+    "c15_b03": {
+      "title": "볼링장·당구장·탁구장·다트 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-bowling-return",
+          "nameKo": "볼링장 자동 볼리턴기 & 컬러 볼",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glossy futuristic bowling-alley automatic ball-return console topped with vibrant crimson, royal-blue, and neon-pink bowling balls"
+        },
+        {
+          "id": "mo2k-c15-bowling-pins-10",
+          "nameKo": "볼링 레인 말단 10핀 & 거터 가드",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic crisp triangle of 10 white red-necked bowling pins standing cleanly under a glowing bowling pinsetter hood"
+        },
+        {
+          "id": "mo2k-c15-bowling-score-d",
+          "nameKo": "볼링장 레인 좌석 & 스코어 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Retro-modern bowling-alley curved seating booth paired with an overhead/pedestal digital strike-scoring display"
+        },
+        {
+          "id": "mo2k-c15-billiard-table-g",
+          "nameKo": "포켓볼·당구장 녹색 당구대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic walnut-framed tournament billiard pool table with crisp emerald felt, racked colorful numbered balls, and cue stick"
+        },
+        {
+          "id": "mo2k-c15-carom-table-blue",
+          "nameKo": "한국 3쿠션·4구 블루 대대 당구대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Authentic Korean pocketless 3-cushion carom billiard table with bright royal-blue cloth, red/yellow/white balls, and chalk"
+        },
+        {
+          "id": "mo2k-c15-cue-rack-score",
+          "nameKo": "당구장 큐대 거치대 & 전자점수판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wall-side walnut billiard cue-stick rack neatly holding 6 maple cues beside a glowing digital score tablet and chalk cubes"
+        },
+        {
+          "id": "mo2k-c15-pingpong-table",
+          "nameKo": "탁구장 블루 공식 탁구대 & 네트",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Regulation tournament navy-blue table-tennis table with crisp white border lines, taut center net, red paddles, and balls"
+        },
+        {
+          "id": "mo2k-c15-dart-machine-el",
+          "nameKo": "펍·오락실 전자 다트 머신(LED)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glowing black-and-neon electronic soft-tip dartboard cabinet (Dartslive style) with bright scoring screen and dart holder"
+        },
+        {
+          "id": "mo2k-c15-air-hockey-tbl",
+          "nameKo": "오락실 네온 에어하키 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek arcade glowing white-and-cyan air-hockey table with overhead digital score bridge, red mallets, and puck"
+        },
+        {
+          "id": "mo2k-c15-bowling-shoe-rk",
+          "nameKo": "볼링장 대여화 신발장 & 볼 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bowling alley counter rack neatly cubbied with red-and-blue striped rental bowling shoes beside colorful house balls"
+        }
+      ]
+    },
+    "c15_b04": {
+      "title": "오락실 아케이드·리듬·레이싱·인형뽑기 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-arcade-candy-cab",
+          "nameKo": "오락실 일본식 캔디 아케이드 기기 2대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pair of iconic white Japanese Astro/Vewlix sit-down arcade cabinets glowing crisp pixel fighting-game screens with stools"
+        },
+        {
+          "id": "mo2k-c15-arcade-upright-r",
+          "nameKo": "레트로 스탠딩 아케이드 캐비닛(네온)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic 80s/90s upright arcade machine with illuminated colorful marquee, bright space-shooter screen, and twin joysticks"
+        },
+        {
+          "id": "mo2k-c15-rhythm-dance-pad",
+          "nameKo": "오락실 펌프·DDR 댄스 리듬게임기",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Vibrant glowing dance-rhythm arcade machine featuring a tall neon-framed screen, side speakers, and glowing arrow footpads"
+        },
+        {
+          "id": "mo2k-c15-racing-sit-cab",
+          "nameKo": "오락실 체감형 레이싱 게임기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Thrilling red-and-black sit-in arcade racing simulator cabinet with bucket seat, steering wheel, shifter, and track screen"
+        },
+        {
+          "id": "mo2k-c15-claw-crane-twin",
+          "nameKo": "인형뽑기 대형 2구 크레인 머신",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brightly illuminated pink-and-cyan dual UFO-catcher claw machine packed with adorable pastel plush toys and suspended steel claw"
+        },
+        {
+          "id": "mo2k-c15-basketball-arc",
+          "nameKo": "오락실 스트리트 농구 슈팅 게임기",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall cage-netted arcade basketball free-throw machine with glowing red countdown scoreboard and mini orange basketballs"
+        },
+        {
+          "id": "mo2k-c15-punch-machine-ar",
+          "nameKo": "오락실 펀치력 측정 머신(파워펀치)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bold crimson-and-yellow arcade boxing-punch power machine with suspended leather speed-ball and glowing '999' high score"
+        },
+        {
+          "id": "mo2k-c15-taiko-drum-arc",
+          "nameKo": "오락실 태고의 달인 북 리듬게임기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cheerful red-and-yellow arcade festival drum rhythm machine featuring twin mounted white Japanese taiko drums and sticks"
+        },
+        {
+          "id": "mo2k-c15-pinball-neon",
+          "nameKo": "레트로 네온 핀볼 테이블 머신",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Classic tilted glass-top arcade pinball table bursting with glowing bumpers, ramps, flippers, and tall illustrated backglass"
+        },
+        {
+          "id": "mo2k-c15-coin-changer-arc",
+          "nameKo": "오락실 지폐·동전 교환기 & 경품장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glowing arcade token-and-coin bill changer machine beside a small illuminated glass ticket-redemption prize display"
+        }
+      ]
+    },
+    "c15_b05": {
+      "title": "PC방·코인노래방·보드게임카페 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-pcbang-seat-2p",
+          "nameKo": "한국 PC방 게이밍 좌석 2연석(RGB)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Authentic Korean PC-bang dual gaming booths with slim curved monitors, RGB glowing keyboards, headsets, cup noodles, and gaming chairs"
+        },
+        {
+          "id": "mo2k-c15-pcbang-kiosk-pay",
+          "nameKo": "PC방 무인 선불결제 충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek matte-black and cyan Korean PC-bang prepaid time-charging touchscreen kiosk with bill acceptor and card slot"
+        },
+        {
+          "id": "mo2k-c15-pcbang-snack-bar",
+          "nameKo": "PC방 즉석 먹거리·라면·소떡 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glowing dark-wood PC-bang food counter stocked with iced drinks, hotdog warmer, snack boxes, and POS order screen"
+        },
+        {
+          "id": "mo2k-c15-coin-karaoke-st",
+          "nameKo": "코인노래방 반주기·모니터·마이크대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Iconic Korean coin-noraebang singing booth wall featuring TJ/KY karaoke machine, slim lyrics TV, twin mics, and mirrorball"
+        },
+        {
+          "id": "mo2k-c15-karaoke-sofa-tbl",
+          "nameKo": "노래방 소파·유리테이블·탬버린·책자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy neon-accented karaoke room red vinyl sofa fronting a smoked-glass table holding thick songbooks, remote, and tambourine"
+        },
+        {
+          "id": "mo2k-c15-boardgame-shelf",
+          "nameKo": "보드게임카페 대용량 보드게임 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm oak board-game cafe floor-to-ceiling shelving packed tight with colorful illustrated board-game boxes"
+        },
+        {
+          "id": "mo2k-c15-boardgame-table",
+          "nameKo": "보드게임카페 4인 게임 플레이 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Square wood board-game cafe table spread with a colorful hex strategy board, dice, card decks, and iced drinks"
+        },
+        {
+          "id": "mo2k-c15-manga-cafe-booth",
+          "nameKo": "만화카페 복층 다락방 쿠션 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy two-story birch-wood Korean comic-cafe cubby cave lined with colorful floor cushions, mini bed-desk, and manga piles"
+        },
+        {
+          "id": "mo2k-c15-vr-zone-pod",
+          "nameKo": "도심 VR 테마파크 체감형 어트랙션 포드",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Futuristic white-and-cyan twin-seat egg-pod hydraulic motion VR ride simulator with safety harnesses and neon ring base"
+        },
+        {
+          "id": "mo2k-c15-escape-room-prop",
+          "nameKo": "방탈출카페 자물쇠·단서 보관함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mysterious escape-room vintage desk chest covered with brass padlocks, UV flashlight, cipher wheel, and glowing countdown clock"
+        }
+      ]
+    },
+    "c15_b06": {
+      "title": "영화관·극장·매표소·팝콘바 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-cinema-popcorn-b",
+          "nameKo": "영화관 매점 대형 팝콘기계 & 콤보바",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glowing multiplex cinema concession counter featuring a golden glass popcorn popper bursting with popcorn, soda cups, and nachos"
+        },
+        {
+          "id": "mo2k-c15-cinema-seats-4",
+          "nameKo": "영화관 레드 리클라이너 좌석 4연좌",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of 4 plush crimson velvet movie-theater seats with cup-holder armrests, popcorn bucket, and aisle step glow"
+        },
+        {
+          "id": "mo2k-c15-cinema-poster-lb",
+          "nameKo": "영화관 로비 최신작 조명 포스터함",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek matte-black backlit multiplex movie-poster lightbox displaying a dramatic sci-fi/action blockbuster poster"
+        },
+        {
+          "id": "mo2k-c15-cinema-ticket-k",
+          "nameKo": "영화관 무인 발권·포토티켓 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Crimson-and-charcoal cinema lobby touchscreen ticket & photo-card printing kiosk with glowing seat-map screen"
+        },
+        {
+          "id": "mo2k-c15-cinema-proj-lens",
+          "nameKo": "영사실 대형 디지털 시네마 영사기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial dark-slate cinema projection-booth 4K laser movie projector with gleaming telephoto lens and exhaust duct"
+        },
+        {
+          "id": "mo2k-c15-cinema-showtime",
+          "nameKo": "영화관 상영시간표 대형 LED 보드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek theater lobby multi-screen showtimes display glowing crimson/amber movie titles, hall numbers, and seat counts"
+        },
+        {
+          "id": "mo2k-c15-cinema-ticket-pd",
+          "nameKo": "상영관 입구 검표대 & 3D안경 바구니",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Theater hall entrance podium with barcode ticket scanner, 'HALL 3' glow sign, and neat tray of 3D cinema glasses"
+        },
+        {
+          "id": "mo2k-c15-cinema-standee",
+          "nameKo": "영화관 로비 블록버스터 포토 스탠디",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Vibrant 3D cardboard cinema lobby promotional movie cutout standee featuring a heroic starship & bold marquee title"
+        },
+        {
+          "id": "mo2k-c15-cinema-carpet-q",
+          "nameKo": "시사회 레드카펫 & 골드 대기줄 봉",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Glamorous movie-premiere plush crimson red-carpet runner flanked by gold brass stanchions and velvet ropes"
+        },
+        {
+          "id": "mo2k-c15-cinema-screen-ed",
+          "nameKo": "극장 붉은 벨벳 무대 커튼 & 스크린",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Classic theater glowing cinema screen framed by richly pleated deep-crimson velvet stage curtains and footlights"
+        }
+      ]
+    },
+    "c15_b07": {
+      "title": "라이브클럽·콘서트 무대·DJ·공연장 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-dj-booth-neon",
+          "nameKo": "클럽 네온 DJ 부스 & 턴테이블 데크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pulsing dark club DJ booth counter glowing magenta/cyan LED bars topped with dual vinyl turntables, mixer, and laptop"
+        },
+        {
+          "id": "mo2k-c15-line-array-spk",
+          "nameKo": "공연장 대형 PA 서브우퍼 스택 스피커",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Towering matte-black live-concert dual subwoofer and PA speaker stack with circular cone grilles and yellow badge"
+        },
+        {
+          "id": "mo2k-c15-stage-truss-lt",
+          "nameKo": "콘서트 무대 트러스 & 컬러 스포트라이트",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Brushed-aluminum concert stage lighting truss arch rigged with glowing cyan, magenta, and amber moving-head par spotlights"
+        },
+        {
+          "id": "mo2k-c15-guitar-amp-stack",
+          "nameKo": "라이브하우스 기타 앰프 풀스택 & 기타",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic rock-club black-and-gold Marshall-style full guitar amp cabinet stack beside a leaning crimson electric guitar"
+        },
+        {
+          "id": "mo2k-c15-stage-synth-key",
+          "nameKo": "밴드 무대 2단 신디사이저 키보드 스탠드",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Double-tier X-frame live stage stand supporting a red Nord-style stage piano and dark analog synthesizer with glowing LEDs"
+        },
+        {
+          "id": "mo2k-c15-stage-monitor-w",
+          "nameKo": "무대 앞 바닥 모니터 스피커 & 마이크",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Front-of-stage wedge floor monitor speaker paired with a classic chrome vocal boom microphone stand and coiled cable"
+        },
+        {
+          "id": "mo2k-c15-foh-mixer-desk",
+          "nameKo": "공연장 FOH 대형 음향·조명 믹싱콘솔",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Concert hall sound-engineer mixing table loaded with a wide fader console, glowing green/red VU meters, and DMX light board"
+        },
+        {
+          "id": "mo2k-c15-merch-booth-live",
+          "nameKo": "콘서트장 굿즈·응원봉·티셔츠 판매부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lively concert-lobby merchandise booth hanging graphic band tour tees, glowing K-pop lightsticks, and vinyl records"
+        },
+        {
+          "id": "mo2k-c15-backstage-mirror",
+          "nameKo": "공연장 대기실 전구 분장대 거울",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Iconic backstage star dressing-room vanity framed by warm glowing Hollywood lightbulbs with makeup brushes and flowers"
+        },
+        {
+          "id": "mo2k-c15-flight-case-st",
+          "nameKo": "공연장 장비 운반 알루미늄 로드케이스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rugged black-and-aluminum wheeled concert touring flight road-case plastered with colorful tour stickers and steel latches"
+        }
+      ]
+    },
+    "c15_b08": {
+      "title": "수영장·워터파크·테니스·야구연습장 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-pool-start-block",
+          "nameKo": "실내수영장 스타트대 & 레인부표",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crisp white-and-blue competitive swimming-pool numbered starting block beside floating red-and-white lane buoys"
+        },
+        {
+          "id": "mo2k-c15-pool-ladder-deck",
+          "nameKo": "수영장 스텐 입수 사다리 & 구명튜브",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Polished chrome poolside curved grab-rail ladder beside a bright orange rescue buoy and kickboard stack"
+        },
+        {
+          "id": "mo2k-c15-tennis-umpire-ch",
+          "nameKo": "테니스 코트 심판석 의자 & 볼바스켓",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Elevated green-and-white tennis court umpire highchair beside a rolling chrome basket overflowing with neon tennis balls"
+        },
+        {
+          "id": "mo2k-c15-tennis-net-post",
+          "nameKo": "테니스·배드민턴 코트 중앙 네트 & 라켓",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Crisp black diamond-mesh tennis court net with white headband stretched between forest-green steel crank posts"
+        },
+        {
+          "id": "mo2k-c15-baseball-dugout",
+          "nameKo": "야구장·배팅장 배트 거치대 & 헬멧 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sports dugout gear rack neatly holding wooden/aluminum baseball bats, batting helmets, leather catcher mitt, and ball bucket"
+        },
+        {
+          "id": "mo2k-c15-batting-pitch-m",
+          "nameKo": "실내 배팅연습장 자동 피칭머신",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Blue-and-yellow dual-wheel automatic baseball batting-cage pitching machine topped with a spiral feeder full of baseballs"
+        },
+        {
+          "id": "mo2k-c15-ice-rink-zamboni",
+          "nameKo": "아이스링크 스케이트 대여 랙 & 벤치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Winter skating-rink timber cubby rack lined with crisp white figure skates and black hockey skates beside lacing bench"
+        },
+        {
+          "id": "mo2k-c15-team-bench-sport",
+          "nameKo": "구장 선수 벤치 쉘터 & 아이스쿨러",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Clear-polycarbonate covered outdoor sports team dugout bench with bright orange Gatorade cooler jug and water bottles"
+        },
+        {
+          "id": "mo2k-c15-podium-medal-123",
+          "nameKo": "경기장 1·2·3위 시상대 포디움",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean royal-blue and white three-step Olympic-style winners' medal podium boldly numbered '2 · 1 · 3'"
+        },
+        {
+          "id": "mo2k-c15-stadium-floodlt",
+          "nameKo": "야간 구장 이동식 LED 투광 조명탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall galvanized sports-field lighting mast crowned with a dazzling bright-white bank of 6 stadium LED floodlights"
+        }
+      ]
+    },
+    "c15_b09": {
+      "title": "스포츠용품점·스키·캠핑·자전거숍 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-bike-shop-stand",
+          "nameKo": "자전거 전문숍 로드바이크 정비 스탠드",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Blue Park-Tool style bicycle shop repair clamp holding a sleek red road bike aloft beside a pegboard of wrenches"
+        },
+        {
+          "id": "mo2k-c15-skateboard-wall",
+          "nameKo": "스트리트 스케이트보드 데크 진열벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Trendy skate-shop raw-wood wall rack showcasing 6 graphic colorful skateboard decks, neon wheels, and helmets"
+        },
+        {
+          "id": "mo2k-c15-jersey-display-r",
+          "nameKo": "스포츠숍 유니폼·축구화·공 매대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Athletic retail display wall hanging vibrant red & blue team soccer jerseys above cleat pedestals and soccer balls"
+        },
+        {
+          "id": "mo2k-c15-golf-club-rack",
+          "nameKo": "골프숍 드라이버·아이언 진열 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Upscale green-and-walnut golf pro-shop display lined with gleaming drivers, putters, and leather tour golf bags"
+        },
+        {
+          "id": "mo2k-c15-helmet-glove-shf",
+          "nameKo": "아웃도어숍 등산화·배낭·폴대 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Outdoor gear shop timber display loaded with colorful hiking backpacks, trekking poles, and rugged boots"
+        },
+        {
+          "id": "mo2k-c15-bowling-pro-ball",
+          "nameKo": "볼링 프로숍 마이볼 진열 쇼케이스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated black pro-shop display rack showcasing swirled marble-gloss custom bowling balls and wrist guards"
+        },
+        {
+          "id": "mo2k-c15-protein-bar-gym",
+          "nameKo": "헬스장 프로틴 쉐이크·보충제 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Matte-black and lime-green gym protein-shake & energy-bar refrigerated vending machine with glowing shaker cup display"
+        },
+        {
+          "id": "mo2k-c15-arcade-prize-shf",
+          "nameKo": "오락실 티켓 경품 교환 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright glass arcade redemption counter bursting with plushies, game consoles, headphones, and rolled prize tickets"
+        },
+        {
+          "id": "mo2k-c15-gym-mirror-wall",
+          "nameKo": "헬스장 전신 거울 & 덤벨존 고무매트",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Crisp floor-to-ceiling fitness studio wall mirror framed by dark steel trim and motivational stripe accent"
+        },
+        {
+          "id": "mo2k-c15-trophy-belt-case",
+          "nameKo": "체육관 챔피언벨트·트로피 유리진열장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spotlighted gym hall-of-fame glass cabinet displaying a gleaming gold championship boxing belt and signed gloves"
+        }
+      ]
+    },
+    "c15_b10": {
+      "title": "스포츠·오락·파티 소품 비네트 10종",
+      "items": [
+        {
+          "id": "mo2k-c15-gym-bag-shaker",
+          "nameKo": "헬스 더플백·프로틴쉐이커·스트랩",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Gym-goer locker-room vignette: sporty navy duffel bag, protein shaker bottle, jump rope, and rolled workout towel"
+        },
+        {
+          "id": "mo2k-c15-roller-skate-pr",
+          "nameKo": "롤러장 레트로 롤러스케이트·보호대",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Retro neon roller-rink grouping: pastel-pink & teal quad roller skates with bright wheels and wrist guards"
+        },
+        {
+          "id": "mo2k-c15-disco-ball-hang",
+          "nameKo": "클럽·노래방 회전 미러볼 조명",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Glittering faceted silver-glass ceiling disco mirrorball catching cyan, magenta, and gold light sparkles"
+        },
+        {
+          "id": "mo2k-c15-karaoke-mic-std",
+          "nameKo": "스탠드 레트로 마이크 & 반짝이 커튼",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Gleaming vintage chrome Elvis-style vocal microphone perched on a weighted round floor stand"
+        },
+        {
+          "id": "mo2k-c15-foam-roller-mat",
+          "nameKo": "스트레칭 매트·폼롤러·아령 비네트",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Home/gym stretching floor setup: unrolled mint yoga mat, ridged blue foam roller, pastel dumbbells, and water bottle"
+        },
+        {
+          "id": "mo2k-c15-ticket-eater-arc",
+          "nameKo": "오락실 티켓 자동 카운터(티켓이터)",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cheerful arcade blue-and-yellow ticket-counting kiosk chewing a bright strip of paper tickets with glowing LED counter"
+        },
+        {
+          "id": "mo2k-c15-bowling-ball-bag",
+          "nameKo": "볼링 마이볼 롤러백 & 볼 타월",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sporty black-and-red wheeled 2-ball bowling tournament roller bag with clear top window showing swirled balls"
+        },
+        {
+          "id": "mo2k-c15-dart-chalk-board",
+          "nameKo": "펍 클래식 브리슬 다트보드 & 스코어판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open wooden pub dartboard cabinet framing a crisp green/red/cream sisal dartboard with 3 embedded feathered darts"
+        },
+        {
+          "id": "mo2k-c15-gacha-capsule-p",
+          "nameKo": "오락실 인형·캡슐·코인 바구니 소품",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Joyful arcade haul vignette: clear basket overflowing with cute plush keychain, rainbow capsules, and gold tokens"
+        },
+        {
+          "id": "mo2k-c15-neon-arcade-sgn",
+          "nameKo": "오락실·볼링장 네온사인 벽면장식",
+          "w": 3,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Electric glowing arcade wall neon sign reading vibrant cyan-and-magenta 'PLAY · GAME' with pixel joystick icon"
+        }
+      ]
+    }
+  }
+}

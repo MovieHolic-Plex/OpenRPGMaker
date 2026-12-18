@@ -1,0 +1,869 @@
+{
+  "code": "HG02",
+  "slug": "hg02_gate_control_urban_raid",
+  "nameKo": "게이트 통제선·레드게이트·도심 브레이크·채굴·방송",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "hg02_b01": {
+      "title": "게이트 통제선·현장 작전 본부 (10)",
+      "items": [
+        {
+          "id": "hg-w02-ctl-pyl",
+          "nameKo": "게이트 안정화 마력 파일런",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tripod field pylon emitting a steady cyan stabilizing field beam."
+        },
+        {
+          "id": "hg-w02-ctl-tnt",
+          "nameKo": "헌터 협회 현장 지휘 천막",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Navy-and-white pop-up tactical command canopy with table and screens."
+        },
+        {
+          "id": "hg-w02-ctl-sns",
+          "nameKo": "마력 농도 측정 삼각대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-tech tripod mana-density scanner with glowing telemetry screen."
+        },
+        {
+          "id": "hg-w02-ctl-bar",
+          "nameKo": "황색 게이트 통제 바리케이드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Yellow-and-black striped crowd barrier printed with Hunter Control tape."
+        },
+        {
+          "id": "hg-w02-ctl-brd",
+          "nameKo": "레이드 진입 명단 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weatherproof tactical whiteboard listing raid party slots and timer."
+        },
+        {
+          "id": "hg-w02-ctl-lgt",
+          "nameKo": "이동식 현장 LED 투광탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Telescoping portable work-light tower with twin bright LED panels."
+        },
+        {
+          "id": "hg-w02-ctl-gen",
+          "nameKo": "현장용 저소음 발전기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact blue-and-black portable power generator with cable reels."
+        },
+        {
+          "id": "hg-w02-ctl-sat",
+          "nameKo": "이동식 위성 통신 안테나",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Fold-out tactical parabolic dish tripod wired to a rugged laptop."
+        },
+        {
+          "id": "hg-w02-ctl-box",
+          "nameKo": "현장 보급 장비 케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked black hard-shell tactical equipment pelican cases."
+        },
+        {
+          "id": "hg-w02-ctl-lin",
+          "nameKo": "현장 통제선 바닥 마킹",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat yellow-and-black hazard zone tape stripe decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b02": {
+      "title": "레드게이트 비상 봉쇄선·군경 지원 (10)",
+      "items": [
+        {
+          "id": "hg-w02-red-van",
+          "nameKo": "특수기동대 장갑 지휘차",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Matte-black armored tactical response van with blue-red roof lightbar."
+        },
+        {
+          "id": "hg-w02-red-tur",
+          "nameKo": "자동 마력 포탑 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Automated tripod sentry turret with glowing blue targeting optics."
+        },
+        {
+          "id": "hg-w02-red-blk",
+          "nameKo": "강화 콘크리트 방어 블록",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy beveled concrete jersey barrier with yellow reflective stripes."
+        },
+        {
+          "id": "hg-w02-red-srn",
+          "nameKo": "적색 경보 사이렌 비콘 폴",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall emergency alert pole flashing a bright crimson beacon light."
+        },
+        {
+          "id": "hg-w02-red-tnt",
+          "nameKo": "비상 제염·구급 텐트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Inflatable white-and-red emergency medical response shelter."
+        },
+        {
+          "id": "hg-w02-red-amm",
+          "nameKo": "마력탄·보급 탄약 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Reinforced dark-gray ammo crates stamped with glowing cyan emblems."
+        },
+        {
+          "id": "hg-w02-red-snd",
+          "nameKo": "모래주머니 방어 진지",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked olive tactical sandbags protecting an urban firing line."
+        },
+        {
+          "id": "hg-w02-red-shd",
+          "nameKo": "기동대 방패 거치 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Metal rack lined with transparent reinforced ballistic shields."
+        },
+        {
+          "id": "hg-w02-red-com",
+          "nameKo": "야전 군경 통신 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rugged fold-out military field desk with encrypted radios."
+        },
+        {
+          "id": "hg-w02-red-flr",
+          "nameKo": "도로 비상 발연탄 흔적",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat red emergency flare markers on scorched asphalt decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b03": {
+      "title": "던전 브레이크 파괴된 도심 거리 (10)",
+      "items": [
+        {
+          "id": "hg-w02-brk-tax",
+          "nameKo": "전복된 도심 택시 잔해",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Overturned orange-and-silver city taxi with cracked windows and dents."
+        },
+        {
+          "id": "hg-w02-brk-sgn",
+          "nameKo": "부서진 편의점 네온 간판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Fallen cracked storefront sign glowing dimly amid street rubble."
+        },
+        {
+          "id": "hg-w02-brk-lmp",
+          "nameKo": "마정석 돋아난 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bent modern streetlamp pierced by glowing blue dungeon crystal growth."
+        },
+        {
+          "id": "hg-w02-brk-bus",
+          "nameKo": "파손된 도심 버스 정류장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shattered glass-and-steel city bus shelter with cracked route display."
+        },
+        {
+          "id": "hg-w02-brk-sct",
+          "nameKo": "쓰러진 배달 스쿠터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Toppled urban delivery scooter with spilled storage box."
+        },
+        {
+          "id": "hg-w02-brk-trf",
+          "nameKo": "꺾인 도심 신호등 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Snapped modern traffic signal pole flashing broken amber light."
+        },
+        {
+          "id": "hg-w02-brk-nws",
+          "nameKo": "부서진 가로 가판대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Damaged sidewalk kiosk with bent shutter and scattered papers."
+        },
+        {
+          "id": "hg-w02-brk-hyd",
+          "nameKo": "파열된 소화전·물보라",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cracked red city fire hydrant surrounded by splashed water foam."
+        },
+        {
+          "id": "hg-w02-brk-rbl",
+          "nameKo": "마력 균열 콘크리트 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heap of broken sidewalk slabs with faint cyan mana glow beneath."
+        },
+        {
+          "id": "hg-w02-brk-fis",
+          "nameKo": "마력 균열 아스팔트 틈",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Cracked city asphalt decal glowing bright cyan along fissures.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b04": {
+      "title": "채굴팀·전리품 수거 차량·장비 (10)",
+      "items": [
+        {
+          "id": "hg-w02-min-trk",
+          "nameKo": "마정석 채굴 덤프 트럭",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy yellow-and-slate dump truck loaded with glowing blue mana ore."
+        },
+        {
+          "id": "hg-w02-min-trl",
+          "nameKo": "대형 마수 수송 트레일러",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced flatbed cargo trailer with heavy steel tie-down chains."
+        },
+        {
+          "id": "hg-w02-min-crn",
+          "nameKo": "이동식 유압 크레인 유닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact yellow hydraulic hoist rig lifting a sealed mana-core crate."
+        },
+        {
+          "id": "hg-w02-min-tnk",
+          "nameKo": "고압 마력 가스 탱크 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel cage holding pressurized blue-striped mana-gas cylinders."
+        },
+        {
+          "id": "hg-w02-min-tol",
+          "nameKo": "채굴용 마력 곡괭이·드릴 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Field rack organizing pneumatic rock drills, pickaxes, and helmets."
+        },
+        {
+          "id": "hg-w02-min-cnt",
+          "nameKo": "전리품 밀봉 화물 컨테이너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy navy cargo container stamped with Hunter Mining Guild stencil."
+        },
+        {
+          "id": "hg-w02-min-scl",
+          "nameKo": "현장 광석 계량대 플랫폼",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low industrial steel weighbridge platform with digital readout post."
+        },
+        {
+          "id": "hg-w02-min-wnc",
+          "nameKo": "전동 케이블 윈치 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wheeled motorized cable winch for hauling heavy dungeon loot."
+        },
+        {
+          "id": "hg-w02-min-cnv",
+          "nameKo": "휴대용 광석 선별 컨베이어",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fold-out inclined conveyor belt carrying glittering blue mana shards."
+        },
+        {
+          "id": "hg-w02-min-dst",
+          "nameKo": "흩어진 마정석 분진 자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat sparkling blue mana-dust and tire grime decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b05": {
+      "title": "도심 대피소·재난 구호 본부 (10)",
+      "items": [
+        {
+          "id": "hg-w02-evc-cot",
+          "nameKo": "접이식 대피소 간이 침대 열",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of neat blue folding disaster-relief cots with folded blankets."
+        },
+        {
+          "id": "hg-w02-evc-wtr",
+          "nameKo": "구호 생수 팔레트 적재",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wooden shipping pallet stacked high with wrapped bottled water packs."
+        },
+        {
+          "id": "hg-w02-evc-dsk",
+          "nameKo": "재난 구호 접수 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Folding table with blue cloth banner, laptop, and aid boxes."
+        },
+        {
+          "id": "hg-w02-evc-chg",
+          "nameKo": "비상 휴대폰 충전 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Portable disaster charging station tower with glowing green ports."
+        },
+        {
+          "id": "hg-w02-evc-med",
+          "nameKo": "적십자 구호 천막",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White pop-up emergency first-aid tent marked with red cross emblem."
+        },
+        {
+          "id": "hg-w02-evc-spk",
+          "nameKo": "비상 방송 확성기 폴",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Portable tripod mast topped with four white PA horn loudspeakers."
+        },
+        {
+          "id": "hg-w02-evc-box",
+          "nameKo": "구호 담요·식량 상자 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked cardboard relief cartons labeled with neat blue stripes."
+        },
+        {
+          "id": "hg-w02-evc-brd",
+          "nameKo": "대피소 실종자·공지 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Standing panel board covered in neat white evacuation schedules."
+        },
+        {
+          "id": "hg-w02-evc-toi",
+          "nameKo": "이동식 간이 화장실 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean blue molded portable disaster restroom cabin."
+        },
+        {
+          "id": "hg-w02-evc-tap",
+          "nameKo": "대피 구역 바닥 구획선",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat yellow-and-white shelter zone floor tape decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b06": {
+      "title": "헌터 전용 차량·이동 작전차 (10)",
+      "items": [
+        {
+          "id": "hg-w02-veh-suv",
+          "nameKo": "길드 전용 방탄 블랙 SUV",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek armored matte-black guild SUV with tinted glass and roof rack."
+        },
+        {
+          "id": "hg-w02-veh-cmd",
+          "nameKo": "이동식 마력 관측 트럭",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-tech white-and-navy mobile lab truck with roof sensor array."
+        },
+        {
+          "id": "hg-w02-veh-bik",
+          "nameKo": "헌터 고속 전술 바이크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek black-and-cyan sport motorcycle with reinforced fairing."
+        },
+        {
+          "id": "hg-w02-veh-arm",
+          "nameKo": "마정석 호송 장갑 밴",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced silver-and-navy armored money-and-crystal transport van."
+        },
+        {
+          "id": "hg-w02-veh-drn",
+          "nameKo": "전술 드론 발사대 플랫폼",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Deployable steel launch deck carrying a sleek black recon UAV."
+        },
+        {
+          "id": "hg-w02-veh-rck",
+          "nameKo": "차량 정비·예비 타이어 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling metal rack with heavy tactical tires and hydraulic jack."
+        },
+        {
+          "id": "hg-w02-veh-pmp",
+          "nameKo": "이동식 연료·마력 충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact dual-nozzle roadside refueling and battery boost unit."
+        },
+        {
+          "id": "hg-w02-veh-bol",
+          "nameKo": "유압 방호 볼라드 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of raised brushed-steel hydraulic security bollards with LED rings."
+        },
+        {
+          "id": "hg-w02-veh-cas",
+          "nameKo": "차량용 루프 장비 박스",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Aerodynamic black hard-shell roof cargo pod resting on stands."
+        },
+        {
+          "id": "hg-w02-veh-skd",
+          "nameKo": "급제동 스키드·마력 그을음",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat tire skid marks and faint scorch tracks decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b07": {
+      "title": "옥상 헬기장·드론 관제 초소 (10)",
+      "items": [
+        {
+          "id": "hg-w02-rof-bcn",
+          "nameKo": "헬기장 유도 비콘 라이트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Low-profile armored helipad perimeter beacon glowing bright green-amber."
+        },
+        {
+          "id": "hg-w02-rof-drn",
+          "nameKo": "대형 정찰 드론 착륙대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Illuminated hexagonal drone pad holding a twin-rotor surveillance UAV."
+        },
+        {
+          "id": "hg-w02-rof-dom",
+          "nameKo": "옥상 레이더 돔 안테나",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White geodesic rooftop radar radome mounted on a steel base."
+        },
+        {
+          "id": "hg-w02-rof-wnd",
+          "nameKo": "항공 풍향계 깃발 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Metal aviation mast flying a crisp orange-and-white striped windsock."
+        },
+        {
+          "id": "hg-w02-rof-ac",
+          "nameKo": "대형 빌딩 옥상 공조기",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Boxy industrial rooftop HVAC chiller unit with twin fan grilles."
+        },
+        {
+          "id": "hg-w02-rof-snp",
+          "nameKo": "옥상 저격·관측 장비함",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tactical overwatch crate with spotting scope on mini-tripod."
+        },
+        {
+          "id": "hg-w02-rof-dor",
+          "nameKo": "옥상 계단실 출입문 박스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Concrete rooftop stairwell bulkhead with heavy steel exit door."
+        },
+        {
+          "id": "hg-w02-rof-lgt",
+          "nameKo": "옥상 대형 서치라이트 뱅크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bank of four high-powered stadium floodlights on steel truss."
+        },
+        {
+          "id": "hg-w02-rof-ral",
+          "nameKo": "옥상 안전 철제 난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean galvanized rooftop safety railing segment with hazard kickplate."
+        },
+        {
+          "id": "hg-w02-rof-hmk",
+          "nameKo": "헬기장 H 착륙 마킹",
+          "w": 4,
+          "h": 3,
+          "formClass": "D",
+          "brief": "Flat painted yellow-and-white rooftop helipad H circle decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b08": {
+      "title": "지하철 게이트 출현 현장 (10)",
+      "items": [
+        {
+          "id": "hg-w02-sub-rft",
+          "nameKo": "지하철 블루 게이트 균열",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Swirling vertical glowing cyan-blue dimensional hunter gate portal."
+        },
+        {
+          "id": "hg-w02-sub-psd",
+          "nameKo": "금이 간 승강장 스크린도어",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern subway glass platform screen door cracked by mana shockwave."
+        },
+        {
+          "id": "hg-w02-sub-bnc",
+          "nameKo": "지하철 승강장 스테인리스 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek brushed-steel Seoul metro waiting bench."
+        },
+        {
+          "id": "hg-w02-sub-trn",
+          "nameKo": "마력 서린 지하철 개찰구",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern transit ticket gates glowing faint blue with frost cracks."
+        },
+        {
+          "id": "hg-w02-sub-lcd",
+          "nameKo": "깜빡이는 열차 도착 전광판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Suspended dark-frame metro LED arrival monitor showing alert text."
+        },
+        {
+          "id": "hg-w02-sub-fir",
+          "nameKo": "지하철 소화전·방독면함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red wall-mounted emergency subway fire-hose and gas-mask cabinet."
+        },
+        {
+          "id": "hg-w02-sub-esc",
+          "nameKo": "통제선 쳐진 에스컬레이터 입구",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Metro escalator entrance blocked by yellow Hunter Control tape."
+        },
+        {
+          "id": "hg-w02-sub-lug",
+          "nameKo": "버려진 출근 가방·캐리어",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Toppled rolling suitcase and commuter briefcase left in panic."
+        },
+        {
+          "id": "hg-w02-sub-tik",
+          "nameKo": "교통카드 무인 충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek blue-and-silver subway fare kiosk with lit touchscreen."
+        },
+        {
+          "id": "hg-w02-sub-til",
+          "nameKo": "금이 간 승강장 점자 타일",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat subway tile floor with yellow tactile safety strip decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b09": {
+      "title": "한강 교량·강변 봉쇄 방어선 (10)",
+      "items": [
+        {
+          "id": "hg-w02-riv-anc",
+          "nameKo": "교량 강철 케이블 앵커 블록",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive angled steel-and-concrete suspension bridge cable anchor."
+        },
+        {
+          "id": "hg-w02-riv-pst",
+          "nameKo": "강변 헌터 감시 초소",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated prefabricated navy guard booth overlooking the river."
+        },
+        {
+          "id": "hg-w02-riv-buy",
+          "nameKo": "수중 마력 탐지 부표 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Metal cradle holding two bright orange sonar-mana river buoys."
+        },
+        {
+          "id": "hg-w02-riv-bot",
+          "nameKo": "구조용 고무보트·모터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Inflatable orange-and-gray tactical rescue zodiac boat with outboard."
+        },
+        {
+          "id": "hg-w02-riv-gat",
+          "nameKo": "교량 차량 차단 게이트",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Reinforced red-and-white striped highway bridge blockade gate."
+        },
+        {
+          "id": "hg-w02-riv-lgt",
+          "nameKo": "강변 쌍둥이 투광기 삼각대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dual high-output rescue floodlights on heavy steel tripod."
+        },
+        {
+          "id": "hg-w02-riv-pol",
+          "nameKo": "수위·마력 계측기 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Riverside telemetry pole with solar panel and blue sensor box."
+        },
+        {
+          "id": "hg-w02-riv-box",
+          "nameKo": "구명조끼·구조 로프 보관함",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Bright orange riverside rescue locker box with life-ring on side."
+        },
+        {
+          "id": "hg-w02-riv-ral",
+          "nameKo": "교량 강철 가드레일",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean galvanized highway bridge guardrail section with reflectors."
+        },
+        {
+          "id": "hg-w02-riv-wet",
+          "nameKo": "젖은 교량 콘크리트 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Damp concrete bridge deck decal with lane paint stripe.",
+          "decal": true
+        }
+      ]
+    },
+    "hg02_b10": {
+      "title": "헌터 방송국·미디어 중계 현장 (10)",
+      "items": [
+        {
+          "id": "hg-w02-med-van",
+          "nameKo": "위성 생중계 방송 차량",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-blue TV news broadcast van with raised roof satellite dish."
+        },
+        {
+          "id": "hg-w02-med-cam",
+          "nameKo": "삼각대 방송용 카메라 리그",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Professional broadcast video camera mounted on sturdy fluid-head tripod."
+        },
+        {
+          "id": "hg-w02-med-dsk",
+          "nameKo": "뉴스 속보 스튜디오 앵커석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved illuminated blue-and-glass TV studio news anchor desk."
+        },
+        {
+          "id": "hg-w02-med-lgt",
+          "nameKo": "스튜디오 소프트박스 조명",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tripod-mounted studio softbox key light glowing bright warm-white."
+        },
+        {
+          "id": "hg-w02-med-bck",
+          "nameKo": "기자회견 인터뷰 백드롭",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Step-and-repeat press conference wall printed with guild logos."
+        },
+        {
+          "id": "hg-w02-med-mix",
+          "nameKo": "음향·영상 중계 믹서 콘솔",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flight-case table packed with audio faders and preview monitors."
+        },
+        {
+          "id": "hg-w02-med-cas",
+          "nameKo": "방송 장비 알루미늄 케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked silver-trimmed road cases holding boom mics and lenses."
+        },
+        {
+          "id": "hg-w02-med-mon",
+          "nameKo": "다중 생중계 모니터 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rolling steel rack stacked with four live-feed broadcast screens."
+        },
+        {
+          "id": "hg-w02-med-rmp",
+          "nameKo": "황흑 방송 케이블 보호 램프",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy yellow-and-black floor cable protector ramp across walkway."
+        },
+        {
+          "id": "hg-w02-med-tap",
+          "nameKo": "스튜디오 위치 마킹 테이프",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dark studio floor decal with crisp gaffer-tape marks.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

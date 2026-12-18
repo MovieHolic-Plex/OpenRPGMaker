@@ -1,0 +1,3360 @@
+{
+  "packId": "jp-j19-jp-danchi-alley-rooftop",
+  "title": "일본 오브젝트 J19 — 주택가·단지·골목·옥상 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (주택가·단지·골목·옥상, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J19 (주택가·단지·골목·옥상), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j19",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "주택가",
+    "단지",
+    "골목",
+    "옥상"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j19-house-block-wall",
+      "name": "일본 주택가 콘크리트 블록 담장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 주택가 콘크리트 블록 담장 (주택가·단지·골목·옥상 · j19_b01) — Classic grey Japanese residential concrete-block perimeter wall (blokkubei) with weathered top coping and moss base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "일본 주택가 콘크리트 블록 담장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-sliding-gt",
+      "name": "주택가 미닫이 목재·알루미늄 대문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "주택가 미닫이 목재·알루미늄 대문 (주택가·단지·골목·옥상 · j19_b01) — Japanese suburban house dark-wood-and-aluminum slatted sliding entry gate set between concrete gateposts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "주택가 미닫이 목재·알루미늄 대문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-intercom-p",
+      "name": "문패·인터폰·우편함 일체형 기능문주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "문패·인터폰·우편함 일체형 기능문주 (주택가·단지·골목·옥상 · j19_b01) — Slim modern Japanese residential entry pillar combining family nameplate, camera intercom, porch light, and mail slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "문패·인터폰·우편함 일체형 기능문주"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-porch-roof",
+      "name": "일본 주택 현관 기와 차양 캐노피",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 주택 현관 기와 차양 캐노피 (주택가·단지·골목·옥상 · j19_b01) — Small dark-clay tiled Japanese residential front-door porch canopy roof supported by timber brackets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "일본 주택 현관 기와 차양 캐노피"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-hedge-trim",
+      "name": "주택가 깔끔히 깎은 생울타리(이케가키)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "주택가 깔끔히 깎은 생울타리(이케가키) (주택가·단지·골목·옥상 · j19_b01) — Neatly trimmed lush green Japanese suburban privet hedge fence (ikegaki) bordered by low curb stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "주택가 깔끔히 깎은 생울타리(이케가키)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-hose-reel",
+      "name": "마당 수도꼭지와 파란 물호스 릴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 수도꼭지와 파란 물호스 릴 (주택가·단지·골목·옥상 · j19_b01) — Japanese suburban yard concrete standpipe faucet paired with a coiled blue garden hose on a compact reel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "마당 수도꼭지와 파란 물호스 릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-milk-box",
+      "name": "대문 옆 레트로 우유배달함·신문함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대문 옆 레트로 우유배달함·신문함 (주택가·단지·골목·옥상 · j19_b01) — Nostalgic white-and-blue wooden Japanese home milk-delivery box mounted on a low post beside a red newspaper tube.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "대문 옆 레트로 우유배달함·신문함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-entry-pots",
+      "name": "현관 앞 2단 목재 화분 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 앞 2단 목재 화분 진열대 (주택가·단지·골목·옥상 · j19_b01) — Two-tier cedar flower stand outside a Japanese house doorway filled with colorful geranium and pansy pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "현관 앞 2단 목재 화분 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-trash-cage",
+      "name": "주택가 접이식 파란 쓰레기 분리수거함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주택가 접이식 파란 쓰레기 분리수거함 (주택가·단지·골목·옥상 · j19_b01) — Folding blue steel-mesh neighborhood Japanese household garbage cage containing neatly tied translucent trash bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "주택가 접이식 파란 쓰레기 분리수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-house-gutter-dc",
+      "name": "주택가 도로변 배수구 그레이팅(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "주택가 도로변 배수구 그레이팅(바닥) (주택가·단지·골목·옥상 · j19_b01) — Walkable ground decal of a classic Japanese residential street concrete side ditch topped with steel grating slabs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "주택가 도로변 배수구 그레이팅(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-danchi-futon-blc",
+      "name": "이불 널린 단지(Danchi) 콘크리트 베란다",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "이불 널린 단지(Danchi) 콘크리트 베란다 (주택가·단지·골목·옥상 · j19_b02) — Classic Japanese danchi apartment concrete balcony railing draped with two sunlit patterned futon mattresses airing out.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "이불 널린 단지(Danchi) 콘크리트 베란다"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-laundry-p",
+      "name": "빨래 걸린 알루미늄 장대(모노호시)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "빨래 걸린 알루미늄 장대(모노호시) (주택가·단지·골목·옥상 · j19_b02) — Japanese balcony aluminum laundry drying pole stand hung with pastel T-shirts, white towels, and a round clothespin hanger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "빨래 걸린 알루미늄 장대(모노호시)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-planter-b",
+      "name": "베란다 방울토마토·시소 텃밭 화분",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "베란다 방울토마토·시소 텃밭 화분 (주택가·단지·골목·옥상 · j19_b02) — Balcony brown plastic planter boxes growing staked red cherry tomatoes and leafy green shiso herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "베란다 방울토마토·시소 텃밭 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-washer-od",
+      "name": "베란다 야외용 통돌이 세탁기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "베란다 야외용 통돌이 세탁기 (주택가·단지·골목·옥상 · j19_b02) — Compact white top-loading Japanese washing machine placed outdoors on a danchi balcony with corrugated drain hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "베란다 야외용 통돌이 세탁기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-stair-flt",
+      "name": "단지 중앙 공용 콘크리트 계단부",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "단지 중앙 공용 콘크리트 계단부 (주택가·단지·골목·옥상 · j19_b02) — Iconic open-front Showa danchi concrete stairwell landing with pale turquoise steel handrail and recessed steps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "단지 중앙 공용 콘크리트 계단부"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-mailbox-b",
+      "name": "단지 1층 로비 은색 집합우편함 벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "단지 1층 로비 은색 집합우편함 벽 (주택가·단지·골목·옥상 · j19_b02) — Grid of brushed-steel Japanese danchi apartment lobby collective mailboxes with tiny paper name labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "단지 1층 로비 은색 집합우편함 벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-num-sign",
+      "name": "단지 외벽 대형 '5号棟' 동 번호판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "단지 외벽 대형 '5号棟' 동 번호판 (주택가·단지·골목·옥상 · j19_b02) — Weathered off-white concrete danchi wall panel painted with bold dark-green building number signage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "단지 외벽 대형 '5号棟' 동 번호판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-bike-shed",
+      "name": "단지 공용 초록 지붕 자전거 보관소",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "단지 공용 초록 지붕 자전거 보관소 (주택가·단지·골목·옥상 · j19_b02) — Corrugated dark-green roofed Japanese danchi communal bicycle parking shelter with steel wheel racks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "단지 공용 초록 지붕 자전거 보관소"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-notice-bd",
+      "name": "단지 자치회 지붕 달린 공고 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "단지 자치회 지붕 달린 공고 게시판 (주택가·단지·골목·옥상 · j19_b02) — Glass-fronted wooden danchi residents-association notice board under a pitched mini-roof pinned with flyers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "단지 자치회 지붕 달린 공고 게시판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-danchi-sand-dc",
+      "name": "단지 중정 모래놀이터 테두리(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "단지 중정 모래놀이터 테두리(바닥) (주택가·단지·골목·옥상 · j19_b02) — Walkable ground decal of a sunken concrete-rimmed danchi courtyard sandpit with a plastic shovel and bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "단지 중정 모래놀이터 테두리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-roji-pot-cluster",
+      "name": "골목 벽면 빼곡한 화분 군락(로지 가든)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "골목 벽면 빼곡한 화분 군락(로지 가든) (주택가·단지·골목·옥상 · j19_b03) — Dense charming Japanese back-alley cluster of mismatched terracotta pots, blooming hydrangeas, and trailing ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 벽면 빼곡한 화분 군락(로지 가든)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-rain-barrel",
+      "name": "골목 처마 밑 파란 빗물받이 드럼통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 처마 밑 파란 빗물받이 드럼통 (주택가·단지·골목·옥상 · j19_b03) — Blue plastic Japanese back-alley rainwater collection barrel catching a grey PVC downspout pipe with wooden ladle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 처마 밑 파란 빗물받이 드럼통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-meter-rack",
+      "name": "골목 벽면 가스·수도 계량기 배관함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 벽면 가스·수도 계량기 배관함 (주택가·단지·골목·옥상 · j19_b03) — Cluster of grey Japanese residential LP-gas meters, steel piping, and white gas cylinders chained neatly against an alley wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 벽면 가스·수도 계량기 배관함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-ac-double",
+      "name": "골목 2단 적재 에어컨 실외기·배관",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 2단 적재 에어컨 실외기·배관 (주택가·단지·골목·옥상 · j19_b03) — Two weathered cream air-conditioner outdoor condenser units stacked on a steel rack with taped insulated tubing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 2단 적재 에어컨 실외기·배관"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-crate-stack",
+      "name": "골목 쌓아둔 파란·노란 플라스틱 상자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 쌓아둔 파란·노란 플라스틱 상자 (주택가·단지·골목·옥상 · j19_b03) — Tidy stack of blue and yellow Japanese commercial milk and sake delivery crates tucked beside a back-alley wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 쌓아둔 파란·노란 플라스틱 상자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-neko-bottle",
+      "name": "골목 고양이 접근방지 물 페트병 줄",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "골목 고양이 접근방지 물 페트병 줄 (주택가·단지·골목·옥상 · j19_b03) — Quirky Japanese residential alley row of clear water-filled PET bottles lined along a wall base (neko-yoke).",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 고양이 접근방지 물 페트병 줄"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-cat-house",
+      "name": "골목 길고양이 골판지 쉼터·사료그릇",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "골목 길고양이 골판지 쉼터·사료그릇 (주택가·단지·골목·옥상 · j19_b03) — Taped cardboard box shelter lined with a folded towel and two small ceramic kibble-and-water bowls in a quiet alley.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 길고양이 골판지 쉼터·사료그릇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-lean-shed",
+      "name": "골목 좁은 양철 처마 창고(물건 적치)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 좁은 양철 처마 창고(물건 적치) (주택가·단지·골목·옥상 · j19_b03) — Narrow corrugated-tin Japanese back-alley lean-to storage nook holding brooms, folded ladder, and buckets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 좁은 양철 처마 창고(물건 적치)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-wood-lamp",
+      "name": "골목 옛 목재 전신주와 갓등 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "골목 옛 목재 전신주와 갓등 가로등 (주택가·단지·골목·옥상 · j19_b03) — Slender Showa-era dark timber utility pole in a narrow alley topped with an enameled curved reflector streetlamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "골목 옛 목재 전신주와 갓등 가로등"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roji-drain-dc",
+      "name": "좁은 골목 젖은 돌바닥 배수로(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "좁은 골목 젖은 돌바닥 배수로(바닥) (주택가·단지·골목·옥상 · j19_b03) — Walkable ground decal of narrow mossy Japanese back-alley flagstones with a narrow central stone rainwater channel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "좁은 골목 젖은 돌바닥 배수로(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-apato-steel-str",
+      "name": "일본 2층 아파트 외부 철제 계단",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "일본 2층 아파트 외부 철제 계단 (주택가·단지·골목·옥상 · j19_b04) — Classic Japanese two-story wooden apato exterior painted-steel staircase with open risers and blue-grey pipe railings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "일본 2층 아파트 외부 철제 계단"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-corridor-d",
+      "name": "아파트 복도 철제 현관문·우유투입구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아파트 복도 철제 현관문·우유투입구 (주택가·단지·골목·옥상 · j19_b04) — Painted mint-steel Japanese apato front door with frosted transom window, door number plate, and built-in mail slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "아파트 복도 철제 현관문·우유투입구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-post-row",
+      "name": "아파트 계단 밑 벽걸이 우편함 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "아파트 계단 밑 벽걸이 우편함 열 (주택가·단지·골목·옥상 · j19_b04) — Row of six small galvanized-steel Japanese apato mailboxes mounted on a timber post under the exterior stairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "아파트 계단 밑 벽걸이 우편함 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-shoe-cab",
+      "name": "좁은 현관 목재 신발장·열쇠 트레이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "좁은 현관 목재 신발장·열쇠 트레이 (주택가·단지·골목·옥상 · j19_b04) — Compact light-wood Japanese apartment genkan shoe cabinet topped with a ceramic key dish and small potted succulent.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "좁은 현관 목재 신발장·열쇠 트레이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-umb-stand",
+      "name": "아파트 복도 비닐우산 꽂힌 우산꽂이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아파트 복도 비닐우산 꽂힌 우산꽂이 (주택가·단지·골목·옥상 · j19_b04) — Slim black wire umbrella stand outside an apartment door holding clear vinyl and navy folding umbrellas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "아파트 복도 비닐우산 꽂힌 우산꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-parcel-bx",
+      "name": "아파트 1층 무인 택배보관함(타쿠하이)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아파트 1층 무인 택배보관함(타쿠하이) (주택가·단지·골목·옥상 · j19_b04) — Modern dark-grey Japanese apartment entrance automated parcel delivery locker unit with keypad display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "아파트 1층 무인 택배보관함(타쿠하이)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-cor-rail",
+      "name": "아파트 2층 개방 복도 철제 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "아파트 2층 개방 복도 철제 난간 (주택가·단지·골목·옥상 · j19_b04) — Open-air second-floor Japanese apartment walkway steel bar railing segment with bottom concrete curb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "아파트 2층 개방 복도 철제 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-shared-sk",
+      "name": "오래된 아파트 공용 복도 세면대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오래된 아파트 공용 복도 세면대 (주택가·단지·골목·옥상 · j19_b04) — Vintage tiled Japanese boarding-house communal hallway sink with brass faucet, soap bar, and wall mirror.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "오래된 아파트 공용 복도 세면대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-fire-ext",
+      "name": "아파트 복도 소화기 거치대·게시판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "아파트 복도 소화기 거치대·게시판 (주택가·단지·골목·옥상 · j19_b04) — Red cylindrical Japanese apartment corridor fire extinguisher in a white steel stand beside a wall rules sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "아파트 복도 소화기 거치대·게시판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-apato-mat-dc",
+      "name": "현관 앞 코코넛 섬유 도어매트(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "현관 앞 코코넛 섬유 도어매트(바닥) (주택가·단지·골목·옥상 · j19_b04) — Walkable ground decal of a woven brown coir apartment welcome mat and paired indoor slippers at a doorway.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "현관 앞 코코넛 섬유 도어매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-room-low-table",
+      "name": "자취방 접이식 좌식 테이블·노트북",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자취방 접이식 좌식 테이블·노트북 (주택가·단지·골목·옥상 · j19_b05) — Warm light-oak Japanese one-room folding low table holding an open silver laptop, ceramic mug, and notebook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "자취방 접이식 좌식 테이블·노트북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-futon-bed",
+      "name": "원룸 바닥에 편 단정한 1인용 이불",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원룸 바닥에 편 단정한 1인용 이불 (주택가·단지·골목·옥상 · j19_b05) — Neatly laid single Japanese floor futon with crisp white sheet, navy quilt duvet, and plump pillow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "원룸 바닥에 편 단정한 1인용 이불"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-mini-fridg",
+      "name": "자취방 2단 소형 냉장고+전자레인지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "자취방 2단 소형 냉장고+전자레인지 (주택가·단지·골목·옥상 · j19_b05) — Compact white two-door Japanese apartment mini-refrigerator topped with a white microwave oven and kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "자취방 2단 소형 냉장고+전자레인지"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-kitchenet",
+      "name": "원룸 1구 인덕션 미니 스테인리스 주방",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "원룸 1구 인덕션 미니 스테인리스 주방 (주택가·단지·골목·옥상 · j19_b05) — Compact Japanese one-room stainless-steel kitchenette unit with single burner, tiny sink, dish drainer, and upper shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "원룸 1구 인덕션 미니 스테인리스 주방"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-zaisu-set",
+      "name": "등받이 좌식의자(자이스)와 방석 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "등받이 좌식의자(자이스)와 방석 세트 (주택가·단지·골목·옥상 · j19_b05) — Cozy quilted beige Japanese legless floor chair (zaisu) angled beside a square indigo cotton cushion.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "등받이 좌식의자(자이스)와 방석 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-manga-shf",
+      "name": "만화책·피규어 가득한 흰 책장",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "만화책·피규어 가득한 흰 책장 (주택가·단지·골목·옥상 · j19_b05) — Tall white MDF Japanese apartment bookcase packed neatly with colorful tankobon manga volumes and boxed collectibles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "만화책·피규어 가득한 흰 책장"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-indoor-rk",
+      "name": "자취방 실내 접이식 빨래 건조대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "자취방 실내 접이식 빨래 건조대 (주택가·단지·골목·옥상 · j19_b05) — Compact stainless-steel X-frame indoor laundry rack draped with socks, dress shirt, and bath towel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "자취방 실내 접이식 빨래 건조대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-study-dsk",
+      "name": "원룸 컴팩트 책상·스탠드·벽달력",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원룸 컴팩트 책상·스탠드·벽달력 (주택가·단지·골목·옥상 · j19_b05) — Compact birch student desk in a Japanese apartment with clip lamp, stacked textbooks, and hanging wall calendar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "원룸 컴팩트 책상·스탠드·벽달력"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-tv-consol",
+      "name": "원룸 낮은 TV 선반·게임기·스피커",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "원룸 낮은 TV 선반·게임기·스피커 (주택가·단지·골목·옥상 · j19_b05) — Low walnut Japanese apartment TV console holding a flat-screen television, retro game console, and two controllers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "원룸 낮은 TV 선반·게임기·스피커"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-room-rug-dc",
+      "name": "원룸 베이지 사각 러그 매트(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "원룸 베이지 사각 러그 매트(바닥) (주택가·단지·골목·옥상 · j19_b05) — Walkable ground decal of a soft woven cream-and-sage geometric floor rug for a cozy Japanese one-room apartment.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "원룸 베이지 사각 러그 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-roof-water-tnk",
+      "name": "옥상 고가 FRP 사각 물탱크·사다리",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 고가 FRP 사각 물탱크·사다리 (주택가·단지·골목·옥상 · j19_b06) — Iconic Japanese building rooftop elevated pale-grey fiberglass panel water tank on steel legs with side access ladder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 고가 FRP 사각 물탱크·사다리"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-chain-fnc",
+      "name": "옥상 가장자리 높은 철망 안전펜스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 가장자리 높은 철망 안전펜스 (주택가·단지·골목·옥상 · j19_b06) — Tall galvanized chain-link Japanese rooftop perimeter safety fence mounted on a concrete parapet wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 가장자리 높은 철망 안전펜스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-hatch-dr",
+      "name": "옥상 계단실 출입문(펜트하우스 도어)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 계단실 출입문(펜트하우스 도어) (주택가·단지·골목·옥상 · j19_b06) — Boxy concrete rooftop stairwell access penthouse with weathered blue-grey heavy steel exit door and small light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 계단실 출입문(펜트하우스 도어)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-vent-duct",
+      "name": "옥상 은색 환기 덕트·회전 벤틸레이터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 은색 환기 덕트·회전 벤틸레이터 (주택가·단지·골목·옥상 · j19_b06) — Galvanized sheet-metal rooftop exhaust duct run terminating in two spinning mushroom turbine roof ventilators.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 은색 환기 덕트·회전 벤틸레이터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-ac-bank",
+      "name": "옥상 대형 3연속 공조 실외기 뱅크",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 대형 3연속 공조 실외기 뱅크 (주택가·단지·골목·옥상 · j19_b06) — Industrial row of three large top-discharge commercial HVAC rooftop condenser units on steel vibration rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 대형 3연속 공조 실외기 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-antenna-m",
+      "name": "옥상 TV 야기 안테나·위성 접시 마스트",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 TV 야기 안테나·위성 접시 마스트 (주택가·단지·골목·옥상 · j19_b06) — Tall steel tripod rooftop mast mounting a classic Japanese fishbone TV Yagi antenna and white BS satellite dish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 TV 야기 안테나·위성 접시 마스트"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-solar-pnl",
+      "name": "옥상 경사형 태양광 발전 패널 열",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 경사형 태양광 발전 패널 열 (주택가·단지·골목·옥상 · j19_b06) — Array of dark navy-blue gridded photovoltaic solar panels tilted on aluminum rooftop mounting frames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 경사형 태양광 발전 패널 열"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-beacon-rd",
+      "name": "옥상 피뢰침·적색 항공장애등 지주",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "옥상 피뢰침·적색 항공장애등 지주 (주택가·단지·골목·옥상 · j19_b06) — Slender galvanized rooftop lightning-rod mast topped with a glowing crimson glass aviation obstruction beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 피뢰침·적색 항공장애등 지주"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-parapet-c",
+      "name": "옥상 콘크리트 난간벽·우수 배수관",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 콘크리트 난간벽·우수 배수관 (주택가·단지·골목·옥상 · j19_b06) — Weathered concrete rooftop parapet wall segment topped with aluminum coping cap and vertical rainwater drain pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 콘크리트 난간벽·우수 배수관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-puddle-dc",
+      "name": "옥상 방수 바닥 균열·빗물 웅덩이(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 방수 바닥 균열·빗물 웅덩이(바닥) (주택가·단지·골목·옥상 · j19_b06) — Walkable ground decal of green-grey rooftop waterproof coating with a crisp sky-reflecting rainwater puddle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 방수 바닥 균열·빗물 웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-roof-sunset-bn",
+      "name": "옥상 노을 감상용 나무 슬랫 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 노을 감상용 나무 슬랫 벤치 (주택가·단지·골목·옥상 · j19_b07) — Weathered warm-cedar rooftop park bench with dark cast-iron armrests facing the city skyline.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 노을 감상용 나무 슬랫 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-veg-bed",
+      "name": "옥상 목재 텃밭 상자(가지·토마토)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 목재 텃밭 상자(가지·토마토) (주택가·단지·골목·옥상 · j19_b07) — Raised wooden rooftop urban garden bed lush with staked tomato vines, purple eggplants, and leafy greens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 목재 텃밭 상자(가지·토마토)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-deck-chr",
+      "name": "옥상 접이식 비치체어·줄무늬 파라솔",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 접이식 비치체어·줄무늬 파라솔 (주택가·단지·골목·옥상 · j19_b07) — Canvas striped folding rooftop lounge chair shaded by a tilted cream-and-navy patio parasol.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 접이식 비치체어·줄무늬 파라솔"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-sheet-ln",
+      "name": "옥상 바람에 펄럭이는 흰 시트 빨래줄",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 바람에 펄럭이는 흰 시트 빨래줄 (주택가·단지·골목·옥상 · j19_b07) — Steel rooftop clothesline posts strung with billowing crisp white bedsheets catching the afternoon breeze.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 바람에 펄럭이는 흰 시트 빨래줄"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-vending-b",
+      "name": "옥상 휴게코너 빈티지 파란 음료 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 휴게코너 빈티지 파란 음료 자판기 (주택가·단지·골목·옥상 · j19_b07) — Slightly sun-faded blue Japanese beverage vending machine tucked into a building rooftop break area.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 휴게코너 빈티지 파란 음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-flower-bd",
+      "name": "옥상 콘크리트 화단(코스모스·메리골드)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 콘크리트 화단(코스모스·메리골드) (주택가·단지·골목·옥상 · j19_b07) — Long grey concrete rooftop planter box overflowing with bright orange marigolds and breezy pink cosmos.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 콘크리트 화단(코스모스·메리골드)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-locker-cb",
+      "name": "옥상 공구·청소용 철제 보관 캐비닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 공구·청소용 철제 보관 캐비닛 (주택가·단지·골목·옥상 · j19_b07) — Weathered beige steel outdoor rooftop storage locker with louvered vents and a brass padlock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 공구·청소용 철제 보관 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-picnic-tb",
+      "name": "옥상 접이식 피크닉 테이블·캔음료",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 접이식 피크닉 테이블·캔음료 (주택가·단지·골목·옥상 · j19_b07) — Compact folding aluminum rooftop picnic table with attached stools holding two soda cans and a thermos.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 접이식 피크닉 테이블·캔음료"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-bbq-grill",
+      "name": "옥상 소형 바비큐 그릴·숯 양동이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 소형 바비큐 그릴·숯 양동이 (주택가·단지·골목·옥상 · j19_b07) — Portable charcoal BBQ grill stand on a rooftop terrace beside a steel bucket of charcoal and long tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 소형 바비큐 그릴·숯 양동이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-drain-dc",
+      "name": "옥상 바닥 배수홈·철제 트렌치(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "옥상 바닥 배수홈·철제 트렌치(바닥) (주택가·단지·골목·옥상 · j19_b07) — Walkable ground decal of a recessed rooftop concrete drainage channel fitted with a metal sump strainer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 바닥 배수홈·철제 트렌치(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-yard-steel-shd",
+      "name": "마당 조립식 철제 창고(이나바 물치)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마당 조립식 철제 창고(이나바 물치) (주택가·단지·골목·옥상 · j19_b08) — Iconic Japanese suburban corrugated-steel garden storage shed (Inaba monooki) with sliding dual doors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "마당 조립식 철제 창고(이나바 물치)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-bike-cvr",
+      "name": "주택 처마 밑 방수커버 씌운 자전거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주택 처마 밑 방수커버 씌운 자전거 (주택가·단지·골목·옥상 · j19_b08) — Suburban Japanese bicycle parked under a small translucent carport canopy, draped neatly in a silver rain cover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "주택 처마 밑 방수커버 씌운 자전거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-engawa-wn",
+      "name": "단독주택 툇마루 미닫이 유리창(사시)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "단독주택 툇마루 미닫이 유리창(사시) (주택가·단지·골목·옥상 · j19_b08) — Wide aluminum-framed Japanese suburban living-room sliding glass patio window opening onto a narrow wooden veranda step.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "단독주택 툇마루 미닫이 유리창(사시)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-doghouse",
+      "name": "마당 빨간 지붕 목재 개집(빈 집·밥그릇)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 빨간 지붕 목재 개집(빈 집·밥그릇) (주택가·단지·골목·옥상 · j19_b08) — Cozy wooden Japanese suburban doghouse with sloped red shingle roof, arched entrance, and empty steel food bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "마당 빨간 지붕 목재 개집(빈 집·밥그릇)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-birdbath",
+      "name": "작은 정원 돌 수반·미니 석등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "작은 정원 돌 수반·미니 석등 (주택가·단지·골목·옥상 · j19_b08) — Moss-flecked carved stone garden birdbath beside a compact traditional Japanese garden lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "작은 정원 돌 수반·미니 석등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-util-sink",
+      "name": "마당 야외 콘크리트 세면대(타치스이센)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 야외 콘크리트 세면대(타치스이센) (주택가·단지·골목·옥상 · j19_b08) — Japanese suburban outdoor tiled garden washbasin with low brass tap, scrub brush, and watering can.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "마당 야외 콘크리트 세면대(타치스이센)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-trellis-v",
+      "name": "마당 덩굴식물 목재 격자 트렐리스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마당 덩굴식물 목재 격자 트렐리스 (주택가·단지·골목·옥상 · j19_b08) — Cream-painted wooden garden lattice trellis twined with lush green climbing vines and white blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "마당 덩굴식물 목재 격자 트렐리스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-patio-set",
+      "name": "정원 철제 티테이블·접이식 의자 2개",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 철제 티테이블·접이식 의자 2개 (주택가·단지·골목·옥상 · j19_b08) — Small round white wrought-iron patio tea table flanked by two matching folding garden chairs with teapot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "정원 철제 티테이블·접이식 의자 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-tool-rack",
+      "name": "마당 정원용품 거치대·손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 정원용품 거치대·손수레 (주택가·단지·골목·옥상 · j19_b08) — Wooden garden rack holding a rake, pruning shears, soil bags, and a bright-blue steel wheelbarrow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "마당 정원용품 거치대·손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-yard-brick-dc",
+      "name": "주택 마당 붉은 벽돌 정원길(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "주택 마당 붉은 벽돌 정원길(바닥) (주택가·단지·골목·옥상 · j19_b08) — Walkable ground decal of warm terracotta-brick garden stepping stones set into trimmed green suburban lawn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "주택 마당 붉은 벽돌 정원길(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-akichi-pipes-3",
+      "name": "일본 공터(아키치) 3단 콘크리트 토관",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 공터(아키치) 3단 콘크리트 토관 (주택가·단지·골목·옥상 · j19_b09) — Iconic anime Japanese vacant-lot pyramid of three giant grey concrete drainage pipes (dokkan) resting on weeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "일본 공터(아키치) 3단 콘크리트 토관"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-park-eleph-sld",
+      "name": "동네 공원 노란 코끼리 미끄럼틀",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 공원 노란 코끼리 미끄럼틀 (주택가·단지·골목·옥상 · j19_b09) — Retro Japanese neighborhood park painted-steel yellow slide with rear ladder and curved side rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "동네 공원 노란 코끼리 미끄럼틀"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-park-swing-2",
+      "name": "동네 공원 2인용 철제 그네",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 공원 2인용 철제 그네 (주택가·단지·골목·옥상 · j19_b09) — Classic teal-and-yellow Japanese neighborhood playground A-frame steel swing set with two empty plank seats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "동네 공원 2인용 철제 그네"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-park-jungle-gm",
+      "name": "동네 공원 파란 철제 정글짐",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 공원 파란 철제 정글짐 (주택가·단지·골목·옥상 · j19_b09) — Cubic painted blue-and-red steel pipe playground jungle gym structure in a quiet Japanese neighborhood park.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "동네 공원 파란 철제 정글짐"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-park-fountain",
+      "name": "공원 콘크리트 음수대·손씻기 수도",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 콘크리트 음수대·손씻기 수도 (주택가·단지·골목·옥상 · j19_b09) — Classic Japanese neighborhood park tiled concrete drinking fountain pillar with silver bubbler and lower hand faucet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "공원 콘크리트 음수대·손씻기 수도"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-river-emb-str",
+      "name": "하천 둑길(도테) 잔디 콘크리트 계단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "하천 둑길(도테) 잔디 콘크리트 계단 (주택가·단지·골목·옥상 · j19_b09) — Japanese riverside grassy embankment (dote) concrete staircase descending cleanly with a central steel handrail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "하천 둑길(도테) 잔디 콘크리트 계단"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-river-guard-m",
+      "name": "하천 둑길 흰 가드레일·거리 표지주",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "하천 둑길 흰 가드레일·거리 표지주 (주택가·단지·골목·옥상 · j19_b09) — White-painted Japanese riverside cycling-path steel rail paired with a kilometer distance marker post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "하천 둑길 흰 가드레일·거리 표지주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-akichi-fence-w",
+      "name": "공터 '출입금지' 목재 말뚝·쇠사슬 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공터 '출입금지' 목재 말뚝·쇠사슬 울타리 (주택가·단지·골목·옥상 · j19_b09) — Weathered timber posts linked by a sagging rusty chain and small white-and-red Japanese keep-out placard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "공터 '출입금지' 목재 말뚝·쇠사슬 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-park-clock-tw",
+      "name": "동네 공원 원형 시계탑 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "동네 공원 원형 시계탑 기둥 (주택가·단지·골목·옥상 · j19_b09) — Slender green-painted Japanese neighborhood park clock tower pole topped with a round white analog clock face.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "동네 공원 원형 시계탑 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-park-chalk-dc",
+      "name": "공원 흙바닥 분필 땅따먹기 낙서(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 흙바닥 분필 땅따먹기 낙서(바닥) (주택가·단지·골목·옥상 · j19_b09) — Walkable ground decal of packed neighborhood park dirt scrawled with cheerful pastel chalk hopscotch squares.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "공원 흙바닥 분필 땅따먹기 낙서(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j19-watering-can",
+      "name": "초록 물뿌리개와 작은 꽃삽",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "초록 물뿌리개와 작은 꽃삽 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop pair of a pastel-green Japanese plastic garden watering can and small wooden-handled trowel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "초록 물뿌리개와 작은 꽃삽"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-cat-bowls-pr",
+      "name": "길고양이 사료·물 도자기 그릇 쌍",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "길고양이 사료·물 도자기 그릇 쌍 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop pair of two tiny ceramic bowls filled with cat kibble and clear water on a folded paper mat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "길고양이 사료·물 도자기 그릇 쌍"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-laundry-bsk-p",
+      "name": "빨래바구니와 알록달록 빨래집게",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨래바구니와 알록달록 빨래집게 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop of a small sky-blue plastic laundry basket holding folded towels and colorful clothespins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "빨래바구니와 알록달록 빨래집게"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-milk-carrier",
+      "name": "빨간 철제 바구니 유리 우유병 3개",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨간 철제 바구니 유리 우유병 3개 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop of three nostalgic Japanese glass milk bottles with paper caps nestled in a red wire carrier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "빨간 철제 바구니 유리 우유병 3개"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-futon-beater",
+      "name": "등나무 이불털이개(후톤타타키)·슬리퍼",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "등나무 이불털이개(후톤타타키)·슬리퍼 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop of a traditional woven rattan Japanese futon beater beside a pair of balcony vinyl slippers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "등나무 이불털이개(후톤타타키)·슬리퍼"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-paper-bundle",
+      "name": "끈으로 십자 묶은 신문지·골판지 묶음",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "끈으로 십자 묶은 신문지·골판지 묶음 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop of a neat recycling stack of Japanese newspapers and flattened cardboard tied crosswise with white twine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "끈으로 십자 묶은 신문지·골판지 묶음"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-katori-buta-s",
+      "name": "도자기 돼지 모기향(카토리부타)·부채",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "도자기 돼지 모기향(카토리부타)·부채 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop of a classic white ceramic pig-shaped Japanese mosquito-coil holder puffing green coil beside a uchiwa fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "도자기 돼지 모기향(카토리부타)·부채"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-roof-padlock",
+      "name": "옥상 쇠자물쇠·열쇠고리·분필",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "옥상 쇠자물쇠·열쇠고리·분필 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop of a heavy brass rooftop padlock, silver keychain, and small red soda can on concrete.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "옥상 쇠자물쇠·열쇠고리·분필"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-cactus-pot-s",
+      "name": "창틀 미니 선인장·나팔꽃 화분 쌍",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "창틀 미니 선인장·나팔꽃 화분 쌍 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop pair of a tiny terracotta windowsill cactus pot and a small blue morning-glory cup.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "창틀 미니 선인장·나팔꽃 화분 쌍"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j19-meter-wrench",
+      "name": "배관 스패너·절연테이프·손전등",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "배관 스패너·절연테이프·손전등 (주택가·단지·골목·옥상 · j19_b10) — Micro-prop utility kit of a steel pipe wrench, roll of black electrical tape, and compact flashlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j19_jp_danchi_alley_rooftop",
+        "일본",
+        "주택가",
+        "단지",
+        "골목",
+        "옥상",
+        "배관 스패너·절연테이프·손전등"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

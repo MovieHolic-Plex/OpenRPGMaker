@@ -38,9 +38,9 @@ export function normalizeCameraZoom(
   return clamped;
 }
 
-/** 양쪽 전신 대화창 프로젝트는 배율 생략이 3.2 를 뜻하므로 작가가 고른 1 도 값으로 남긴다(playResolution 과 같은 규칙). */
+/** 양쪽 전신·시네마틱 흉상 대화창 프로젝트는 배율 생략이 고해상도 배율을 뜻하므로 작가가 고른 1 도 값으로 남긴다(playResolution 과 같은 규칙). */
 function keepsExplicitDefaultZoom(system: Pick<SystemRecords, "dialogueStyle"> | undefined): boolean {
-  return system?.dialogueStyle === "dual-fullbody-veil";
+  return system?.dialogueStyle === "dual-fullbody-veil" || system?.dialogueStyle === "cinematic-bust-veil";
 }
 
 /** 플레이·편집기가 쓰는 유효 배율. 저작이 없으면 1. */
@@ -49,8 +49,9 @@ export function resolveCameraZoom(
 ): number {
   const normalized = normalizeCameraZoom(system?.cameraZoom, { keepDefault: true });
   if (normalized !== undefined) return normalized;
-  // 양쪽 전신 승격(1024×768·3.2배)은 해상도를 아무도 안 정한 옛 프로젝트에만 — resolvePlayResolution 과 같은 조건.
+  // 양쪽 전신·시네마틱 흉상 승격은 해상도를 아무도 안 정한 프로젝트에만 — resolvePlayResolution 과 같은 조건.
   if (system?.dialogueStyle === "dual-fullbody-veil" && system.playResolution === undefined) return 3.2;
+  if (system?.dialogueStyle === "cinematic-bust-veil" && system.playResolution === undefined) return 3;
   return DEFAULT_CAMERA_ZOOM;
 }
 
@@ -90,7 +91,7 @@ export function pixelSnappedCameraZoom(
 ): number {
   if (!Number.isFinite(zoom) || zoom < 1) return zoom;
   if (Math.abs(zoom - Math.round(zoom)) < 1e-6) return Math.round(zoom);
-  if (system?.dialogueStyle === "dual-fullbody-veil") return zoom;
+  if (system?.dialogueStyle === "dual-fullbody-veil" || system?.dialogueStyle === "cinematic-bust-veil") return zoom;
   if (resolvePlayResolution(system).height > PIXEL_ZOOM_SNAP_MAX_HEIGHT) return zoom;
   return Math.max(1, Math.round(zoom));
 }

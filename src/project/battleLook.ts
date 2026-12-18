@@ -36,11 +36,11 @@ export const BATTLE_LOOK_LEVEL_LABELS: Readonly<Record<BattleLookLevel, string>>
 /** 고전 창(도트 창 계열)은 장갑 커서·픽셀 글꼴 등 도트 창 속을 그대로 쓰고 겉판만 바꾼다. 나머지는 현대 창 속(마름모 커서·가는 게이지). */
 export const BATTLE_LOOK_RETRO_WINDOWS: readonly BattleLookWindow[] = ["pixel", "line", "teal", "pattern"];
 
-/** 창 꾸밈마다의 기본 글꼴. undefined = 프로젝트 픽셀 글꼴(system.fonts.pixel). */
+/** 창 꾸밈마다의 기본 글꼴. undefined = 프로젝트 픽셀 글꼴(system.fonts.pixel) — 모든 전투 창을 갈무리 픽셀 격자로 통일한다(jrpg1-02·05). */
 export const BATTLE_LOOK_WINDOW_FONTS: Readonly<Record<BattleLookWindow, FontFamilyId | undefined>> = {
   pixel: undefined, line: undefined, teal: undefined, pattern: undefined,
-  ink: "myeongjo", gold: "myeongjo", parch: "myeongjo", bare: "myeongjo",
-  veil: "system-sans", pop: "system-sans", soft: "rounded",
+  ink: undefined, gold: undefined, parch: undefined, bare: undefined,
+  veil: undefined, pop: undefined, soft: undefined,
 };
 
 export interface BattleLookAxes {
@@ -80,8 +80,8 @@ export interface MonsterBattleTheme {
 export const MONSTER_BATTLE_THEMES: Readonly<Record<MonsterBattleThemeId, MonsterBattleTheme>> = {
   dark: { label: "다크 사선 (기본)", summary: "어두운 사선 바 · 메탈릭 은선", description: "어두운 슬레이트 사선 상태 바와 메탈릭 은선 테두리, 고대비 다크 하단 창." },
   classic: { label: "클래식 도트", summary: "크림 HP판 · 청록 메시지 · 흰 2×2", description: "따뜻한 크림색 상태판, 청록색 메시지 창, 순백 2×2 명령 창과 선명한 빨강 강조." },
-  glass: { label: "화이트 글래스", summary: "반투명 흰 카드 · 플랫 HP · 모던 고딕", description: "밝은 반투명 화이트 카드와 얇은 플랫 HP 바, 깔끔한 현대형 인터페이스.", font: "system-sans" },
-  gold: { label: "판타지 금테", summary: "먹빛 반투명 · 금선 · 명조체", description: "먹빛 반투명 상태판과 가는 금선 테두리, 명조 서체로 꾸민 판타지 분위기.", font: "myeongjo" },
+  glass: { label: "화이트 글래스", summary: "반투명 흰 카드 · 플랫 HP · 모던", description: "밝은 반투명 화이트 카드와 얇은 플랫 HP 바, 깔끔한 현대형 인터페이스." },
+  gold: { label: "판타지 금테", summary: "먹빛 반투명 · 금선 · 픽셀", description: "먹빛 반투명 상태판과 가는 금선 테두리로 꾸민 판타지 분위기." },
 };
 
 export function isMonsterBattleThemeId(value: unknown): value is MonsterBattleThemeId {

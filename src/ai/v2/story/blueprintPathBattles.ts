@@ -1,7 +1,9 @@
 // 청사진 경로의 전투 단계 — 이겨야 진행되게(gateBattleSteps), 단계 순서대로 싸우게(orderStepBattles), 보스 승리가 단계를 끝내게, 못 이기는 전투 맞추기(fitUnwinnableStepBattles).
 import type { GameMap, Project } from "@/project/types";
+import { normalizeActionCombatConfig, normalizeEnemyActionProfile } from "@/project/actionCombat";
+import { battleMethodOf } from "@/project/battleMethod";
 import type { BuildRun } from "../shared/types";
-import { battleStepBypass, isBattleStep, isCodeStep, victoryGatedSwitches } from "./blueprint";
+import { battleStepBypass, isBattleStep, isCodeStep, victoryGatedSwitches, walk } from "./blueprint";
 import { foeTroop } from "./stepFoeTroop";
 import { fitTroopCopy } from "@/editor/tools/bossThreatScaling";
 import { simulateBattle } from "@/battle/simulate";
@@ -36,14 +38,24 @@ export function gateBattleSteps(run: BuildRun, gaps?: string[]): string[] {
     if (!map || !ev || !battleStepBypass(project, ev)) continue;
     const won = victoryGatedSwitches(project);
     const bosses = map.events.filter((e) => e.id !== ev.id).flatMap((e) => {
-      const text = JSON.stringify(e.pages ?? []);
-      const sw = [...text.matchAll(/"switchId":"([^"]+)"/gu)].map((m) => m[1]!).find((id) => won.has(id));
-      const troopId = /"troopId":"([^"]+)"/u.exec(text)?.[1];
-      // 보스·수문장만 — 도망칠 수 있는 떠도는 잡몹(임프 무리)을 「이겨야 할 상대」로 걸지 않는다.
-      const boss = /boss|보스/iu.test(`${e.id} ${troopId ?? ""}`) || text.includes('"canEscape":false');
-      return sw && boss ? [{ event: e, sw, troopId, named: /boss|보스/iu.test(`${e.id} ${troopId ?? ""}`) }] : [];
+      let sw: string | undefined;
+      let troopId: string | undefined;
+      let cannotEscape = false;
+      for (const p of e.pages ?? []) {
+        if (p.actionEnemy?.onDefeatSwitchId && won.has(p.actionEnemy.onDefeatSwitchId)) {
+          sw = p.actionEnemy.onDefeatSwitchId;
+          cannotEscape = true;
+        }
+        walk(p.commands, (cmd) => {
+          if (!sw && cmd.kind === "setSwitch" && typeof cmd.switchId === "string" && won.has(cmd.switchId)) sw = cmd.switchId;
+          if (!troopId && (cmd.kind === "battleProcessing" || cmd.kind === "tacticsBattle") && typeof cmd.troopId === "string") troopId = cmd.troopId;
+          if ((cmd.kind === "battleProcessing" && cmd.canEscape === false) || cmd.kind === "tacticsBattle") cannotEscape = true;
+        });
+      }
+      // 보스·수문장만 — 도망칠 수 있는 떠도는 잡몹을 「이겨야 할 상대」로 걸지 않는다.
+      return sw && cannotEscape ? [{ event: e, sw, troopId }] : [];
     });
-    const boss = bosses.find((b) => b.named) ?? bosses.at(-1);
+    const boss = bosses.at(-1);
     const pages = structuredClone(ev.pages ?? []) as unknown as RawPage[];
     const out: RawPage[] = [];
     if (boss) {
@@ -74,14 +86,86 @@ export function gateBattleSteps(run: BuildRun, gaps?: string[]): string[] {
       // 그 단계의 상대를 고르는 한 곳(stepFoeTroop — 장소 테마 · 현행 그림)에 묻는다. DB 에서 가장 센 무리(구형 그림의 붉은 드래곤)를 쓰던 자리.
       const troopId = foeTroop(project, step.id, undefined, true, map.id, bp.steps.indexOf(step), gaps ?? []);
       if (!troopId) continue;
-      for (const page of pages) {
-        if (!pageMoves(page)) { out.push(page); continue; }
-        out.push({ ...page, commands: [
-          { kind: "battleProcessing", troopId, canEscape: false, canLose: false },
-          { kind: "fork", condition: { kind: "battleResult", result: "victory" }, then: page.commands ?? [] },
-        ] });
+      const isActionMode = bp.battleMethod === "action" || battleMethodOf(project) === "action";
+      if (isActionMode) {
+        const troopRec = project.database.troops.find((t) => t.id === troopId);
+        const leadEnemyId = troopRec?.members?.[0]?.enemyId ?? troopRec?.enemyIds?.[0] ?? project.database.enemies[0]?.id;
+        const enemyRec = leadEnemyId ? project.database.enemies.find((e) => e.id === leadEnemyId) : undefined;
+        if (enemyRec) {
+          const isFinalBattle = bp.steps.filter((s) => isBattleStep(s)).at(-1)?.id === step.id;
+          enemyRec.actionProfile = normalizeEnemyActionProfile({
+            ...(enemyRec.actionProfile ?? {}),
+            contactDamage: enemyRec.actionProfile?.contactDamage ?? 8,
+            aggroRange: enemyRec.actionProfile?.aggroRange ?? 7,
+            boss: isFinalBattle || enemyRec.actionProfile?.boss === true,
+            ...(isFinalBattle ? { maxPoise: enemyRec.actionProfile?.maxPoise ?? 36, phaseThresholds: enemyRec.actionProfile?.phaseThresholds ?? [55] } : {}),
+            attack: enemyRec.actionProfile?.attack ?? {
+              kind: "melee",
+              windupMs: 520,
+              recoverMs: 460,
+              damage: Math.max(10, Math.round(enemyRec.stats.attack * 0.85)),
+              range: 1,
+            },
+          });
+          map.actionCombat = true;
+          project.system.actionCombat = normalizeActionCombatConfig({
+            ...(project.system.actionCombat ?? {}),
+            enabled: true,
+            hud: { stamina: true, ...(project.system.actionCombat?.hud ?? {}) },
+          });
+          const defeatSwId = `sw_action_defeat_${ev.id}`;
+          if (!project.switches.some((s) => s.id === defeatSwId)) {
+            project.switches.push({ id: defeatSwId, name: `${enemyRec.name} 실시간 처치` });
+          }
+          for (const page of pages) {
+            if (!pageMoves(page)) { out.push(page); continue; }
+            out.push({
+              ...page,
+              commands: [],
+              movement: { type: "approach", speed: 3, frequency: 5, sightRange: 7 },
+              actionEnemy: {
+                enemyId: enemyRec.id,
+                ...(isFinalBattle ? { boss: true } : {}),
+                onDefeatSelfSwitch: "A",
+                onDefeatSwitchId: defeatSwId,
+              },
+            } as unknown as RawPage);
+            out.push({
+              id: `${String(page.id ?? "p1")}_action_won`,
+              name: "처치 직후 진행",
+              conditions: [{ kind: "selfSwitch", key: "A", value: true }],
+              graphic: { transparent: true },
+              trigger: { kind: "autorun" },
+              priority: "below",
+              overlapForbidden: false,
+              commands: [
+                ...(page.commands ?? []),
+                { kind: "setSelfSwitch", key: "B", value: true },
+              ],
+            } as unknown as RawPage);
+            out.push({
+              id: `${String(page.id ?? "p1")}_action_cleared`,
+              name: "처치 완료",
+              conditions: [{ kind: "selfSwitch", key: "B", value: true }],
+              graphic: { transparent: true },
+              trigger: { kind: "action" },
+              priority: "below",
+              overlapForbidden: false,
+              commands: [],
+            } as unknown as RawPage);
+          }
+          notes.push(`「${step.event}」을 실시간 액션 교전(${enemyRec.id})으로 전환하고 처치 후 진행되도록 연결했다`);
+        }
+      } else {
+        for (const page of pages) {
+          if (!pageMoves(page)) { out.push(page); continue; }
+          out.push({ ...page, commands: [
+            { kind: "battleProcessing", troopId, canEscape: false, canLose: false },
+            { kind: "fork", condition: { kind: "battleResult", result: "victory" }, then: page.commands ?? [] },
+          ] });
+        }
+        notes.push(`「${step.event}」 안에서 ${troopId} 와 싸우고 이겨야 넘어간다`);
       }
-      notes.push(`「${step.event}」 안에서 ${troopId} 와 싸우고 이겨야 넘어간다`);
     }
     const event = { ...structuredClone(ev), pages: out };
     if (!run.call("upsert_event", { mapId: map.id, event: event as unknown as Record<string, unknown>, replacePages: true }).ok) notes.pop();
@@ -98,7 +182,7 @@ export function gateBattleSteps(run: BuildRun, gaps?: string[]): string[] {
 function foldProgressIntoVictory(page: RawPage): { page: RawPage; moved: number } {
   type Cmd = Record<string, unknown> & { kind?: string };
   const cmds = (page.commands ?? []) as Cmd[];
-  const b = cmds.findIndex((c) => c.kind === "battleProcessing");
+  const b = cmds.findIndex((c) => c.kind === "battleProcessing" || c.kind === "tacticsBattle");
   if (b < 0) return { page, moved: 0 };
   const take = new Set<number>();
   cmds.forEach((c, i) => {
@@ -212,28 +296,6 @@ export function orderStepBattlesIn(project: Project): string[] {
       }
     }
   }
-  // 잠김 대사 「X이 있어야 할 것 같다.」 → X 를 주는 앞 단계 이벤트를 함께 말한다.
-  bp.steps.forEach((_step, k) => {
-    const ref = stepEvents[k];
-    const prev = k > 0 ? bp.steps[k - 1] : undefined;
-    const prevRef = k > 0 ? stepEvents[k - 1] : undefined;
-    if (!ref || !prev?.gives || !prevRef) return;
-    const prevName = String((prevRef.ev as { name?: string }).name ?? prev.event);
-    const where = prevRef.map.id === ref.map.id ? "" : `${prevRef.map.name ?? prevRef.map.id}의 `;
-    let touched = false;
-    const pages = ((ref.ev.pages ?? []) as unknown as RawPage[]).map((pg) => {
-      const cmds = (pg.commands ?? []) as { kind?: string; body?: string }[];
-      const hit = cmds.findIndex((c) => c.kind === "text" && typeof c.body === "string" && /^(.+?)(이|가) 있어야 할 것 같다\.$/u.test(c.body) && sameName(/^(.+?)(이|가) 있어야/u.exec(c.body)![1]!, prev.gives!));
-      if (hit < 0) return structuredClone(pg);
-      touched = true;
-      const next = structuredClone(cmds);
-      const talkTo = ((prevRef.ev.pages ?? []) as unknown as RawPage[]).some((p) => { const g = (p.graphic ?? {}) as { sprite?: unknown; transparent?: boolean }; return Boolean(g.sprite) && g.transparent !== true; }) && !JSON.stringify(prevRef.ev.pages ?? []).includes('"battleProcessing"');
-      next[hit] = { ...next[hit], body: `${next[hit]!.body} 먼저 ${where}「${prevName}」${talkTo ? "에게 말을 걸어야 한다." : `${josa(prevName, "을", "를")} 마쳐야 한다.`}` };
-      return { ...structuredClone(pg), commands: next };
-    });
-    if (touched) ref.map.events = ref.map.events.map((e) => e.id === ref.ev.id ? { ...e, pages: pages as unknown as typeof e.pages } : e);
-    if (touched) notes.push(`「${String((ref.ev as { name?: string }).name ?? ref.ev.id)}」 잠김 대사가 「${prevName}」 을 가리킨다`);
-  });
   return notes;
 }
 
@@ -338,7 +400,7 @@ export function fitUnwinnableStepBattlesIn(project: Project, write?: (mapId: str
         const cmd = node as Record<string, unknown>;
         if (cmd.kind === "battleProcessing" && typeof cmd.troopId === "string") {
           const troopId = cmd.troopId;
-          const gating = cmd.canEscape === false || /boss|보스|마왕/iu.test(`${ev.id} ${troopId} ${project.database.troops.find((t) => t.id === troopId)?.name ?? ""}`);
+          const gating = cmd.canEscape === false;
           if (gating) {
             if (!verdict.has(troopId)) {
               let replace: string | undefined;

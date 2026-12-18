@@ -1,0 +1,857 @@
+{
+  "category": "c06_dining_bar",
+  "nameKo": "레스토랑·주점·포차",
+  "total": 100,
+  "batches": {
+    "c06_b01": {
+      "title": "업소용 주방 화구·철판·튀김기 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-wok-station-2b",
+          "nameKo": "중식 2구 화력 웍 화구대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy commercial stainless Chinese wok stove with roaring orange flames, seasoned black carbon wok, and water faucet"
+        },
+        {
+          "id": "mo2k-c06-teppan-grill-lg",
+          "nameKo": "철판요리 데판야키 그릴대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished steel commercial teppanyaki flat-top griddle sizzling with steak, shrimp, and garlic chips + metal spatulas"
+        },
+        {
+          "id": "mo2k-c06-deep-fryer-dbl",
+          "nameKo": "업소용 2조 튀김기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial stainless steel dual-basket deep fryer with golden fries/tonkatsu draining in raised wire baskets"
+        },
+        {
+          "id": "mo2k-c06-ramen-boiler-6",
+          "nameKo": "라멘 6구 면 삶는 보일러",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Japanese ramen-shop steaming stainless noodle boiler fitted with 6 wooden-handled mesh noodle baskets"
+        },
+        {
+          "id": "mo2k-c06-yakitori-grill",
+          "nameKo": "숯불 야키토리·꼬치 그릴",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long narrow tabletop/counter binchotan charcoal yakitori grill lined with sizzling glazed chicken skewers"
+        },
+        {
+          "id": "mo2k-c06-steamer-dimsum",
+          "nameKo": "대나무 딤섬·만두 대형 찜기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial stainless steamer station stacked high with steaming woven bamboo dim-sum baskets"
+        },
+        {
+          "id": "mo2k-c06-pizza-oven-brick",
+          "nameKo": "이탈리안 화덕 피자 오븐",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tiled dome wood-fired pizzeria brick oven with glowing fiery mouth, stacked firewood below, and long wooden peel"
+        },
+        {
+          "id": "mo2k-c06-soup-kettle-com",
+          "nameKo": "대형 육수 솥·곰탕 화구",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Deep commercial stainless stockpot simmering milky bone broth over a heavy low gas burner with huge ladle"
+        },
+        {
+          "id": "mo2k-c06-salamander-grill",
+          "nameKo": "오픈 주방 살라만더 오븐",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed stainless upper infrared restaurant broiler/salamander glowing bright orange over gratin dishes"
+        },
+        {
+          "id": "mo2k-c06-pass-heatlamp",
+          "nameKo": "주방 배식대 & 보온 램프",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stainless restaurant kitchen pass counter under dual hanging copper heat lamps holding plated gourmet dishes & order tickets"
+        }
+      ]
+    },
+    "c06_b02": {
+      "title": "초밥·라멘·오마카세 카운터 바 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-sushi-neta-case",
+          "nameKo": "초밥집 유리 네타 쇼케이스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hinoki-wood sushi counter topped with chilled glass neta display case showing crimson tuna, salmon, and tamago"
+        },
+        {
+          "id": "mo2k-c06-sushi-conveyor-s",
+          "nameKo": "회전초밥 레일 카운터(직선)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern kaiten-zushi conveyor belt counter carrying colorful ceramic sushi plates, green tea tap, and ginger jar"
+        },
+        {
+          "id": "mo2k-c06-ramen-counter-2p",
+          "nameKo": "라멘집 1인 칸막이 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ichiran-style wooden ramen counter booth with divider partitions, steaming tonkotsu bowl, water tap, and chopstick box"
+        },
+        {
+          "id": "mo2k-c06-omakase-hinoki",
+          "nameKo": "오마카세 편백 셰프 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Refined pale-hinoki omakase sushi counter with black ceramic geta plates, sake carafe, and sculpted sashimi knife"
+        },
+        {
+          "id": "mo2k-c06-izakaya-counter",
+          "nameKo": "이자카야 오픈 주방 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm dark-wood Japanese izakaya bar counter lined with glowing shochu bottles, small appetizer bowls, and frosted beer mug"
+        },
+        {
+          "id": "mo2k-c06-oden-pot-counter",
+          "nameKo": "오뎅·어묵 탕 전골 카운터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm wooden counter built around a steaming 6-compartment brass oden pot with daikon, konjac, and fishcake skewers"
+        },
+        {
+          "id": "mo2k-c06-noren-curtain-jp",
+          "nameKo": "식당 입구 노렌 천 커튼",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Indigo-dyed split Japanese restaurant fabric noren curtain hanging on a bamboo pole with crisp white crest"
+        },
+        {
+          "id": "mo2k-c06-chochin-lanterns",
+          "nameKo": "이자카야 붉은 제등 3연등",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Three glowing warm vermilion-red paper izakaya chochin lanterns strung neatly under an eave"
+        },
+        {
+          "id": "mo2k-c06-sake-barrel-deco",
+          "nameKo": "장식용 사케 짚통(코모다루)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional decorative straw-wrapped sake cask barrel with crisp red-and-blue emblem on wooden stand"
+        },
+        {
+          "id": "mo2k-c06-ticket-vend-jp",
+          "nameKo": "라멘·식권 자동 발매기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic Japanese restaurant meal-ticket vending machine covered in colorful photo buttons, coin slot, and ticket tray"
+        }
+      ]
+    },
+    "c06_b03": {
+      "title": "한국 고깃집·포차·분식·백반 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-kbbq-table-hood",
+          "nameKo": "고깃집 불판 테이블 & 후드",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Korean BBQ stainless table with sizzling pork belly on round charcoal grill, side banchan dishes, and overhead copper exhaust duct"
+        },
+        {
+          "id": "mo2k-c06-pocha-round-tbl",
+          "nameKo": "포장마차 드럼통 원형 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic Korean round stainless pocha drum table set with green soju bottles, beer glasses, and spicy stir-fry pan"
+        },
+        {
+          "id": "mo2k-c06-pocha-plastic-ch",
+          "nameKo": "포차 빨간·파란 플라스틱 의자",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Stack of iconic red and blue Korean outdoor pocha round plastic stools"
+        },
+        {
+          "id": "mo2k-c06-bunsik-tteok-pan",
+          "nameKo": "분식집 떡볶이·어묵 철판대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Vibrant Korean street bunsik counter with bubbling crimson tteokbokki pan, crispy tempura tray, and steaming fishcake skewers"
+        },
+        {
+          "id": "mo2k-c06-banchan-selfbar",
+          "nameKo": "한식당 반찬·쌈채소 셀프바",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chilled stainless Korean restaurant self-serve banchan bar with 6 metal trays of kimchi, lettuce, garlic, and ssamjang"
+        },
+        {
+          "id": "mo2k-c06-soju-fridge-kr",
+          "nameKo": "식당 업소용 주류 유리냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Commercial tall glass-door Korean restaurant beverage cooler packed with emerald green soju and amber beer bottles"
+        },
+        {
+          "id": "mo2k-c06-rice-warmer-com",
+          "nameKo": "업소용 대형 보온 밥통대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial stainless restaurant giant thermal rice warmer on steel table with stack of silver Korean rice bowls"
+        },
+        {
+          "id": "mo2k-c06-kimbap-roll-bar",
+          "nameKo": "김밥·분식 조리 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean glass-shielded kimbap prep counter lined with colorful trays of pickled radish, spinach, egg strips, and rolled kimbap"
+        },
+        {
+          "id": "mo2k-c06-pocha-orange-tent",
+          "nameKo": "주황 포장마차 천막 & 카트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic glowing Korean orange-tarpaulin street pojangmacha stall with hanging bulb, steam, and counter stools"
+        },
+        {
+          "id": "mo2k-c06-delivery-box-moto",
+          "nameKo": "배달 보온탑박스 & 헬멧",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial insulated restaurant delivery thermal box sitting beside a scooter helmet and stacked food containers"
+        }
+      ]
+    },
+    "c06_b04": {
+      "title": "칵테일 바·펍·와인바 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-bar-counter-mahog",
+          "nameKo": "클래식 마호가니 칵테일 바",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished dark-mahogany cocktail bar counter with brass footrail, shaker, martini glass, and glowing under-bar LED"
+        },
+        {
+          "id": "mo2k-c06-liquor-backbar-lg",
+          "nameKo": "조명 리쿼 백바 진열장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Backlit stepped dark-wood cocktail backbar glittering with jewel-toned whiskey, gin, and liqueur bottles"
+        },
+        {
+          "id": "mo2k-c06-beer-tap-tower-4",
+          "nameKo": "수제맥주 4구 드래프트 탭",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Polished brass 4-handle craft-beer draft tower mounted on stainless drip tray beside a frothy golden IPA pint"
+        },
+        {
+          "id": "mo2k-c06-wine-cellar-wall",
+          "nameKo": "와인바 대형 유리 셀러장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall climate-controlled black-frame glass wine wall displaying angled rows of vintage Bordeaux and Champagne bottles"
+        },
+        {
+          "id": "mo2k-c06-wine-barrel-table",
+          "nameKo": "오크 와인배럴 하이 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic iron-banded oak wine barrel topped with round tabletop holding red wine bottle, two glasses, and cheese board"
+        },
+        {
+          "id": "mo2k-c06-bar-stool-leather",
+          "nameKo": "가죽 브라스 바 스툴",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Swivel cognac-leather high barstool with curved low backrest and circular brass footrest"
+        },
+        {
+          "id": "mo2k-c06-cocktail-shaker-s",
+          "nameKo": "바텐더 셰이커·가니시 스테이션",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Stainless bar-top garnish caddy with sliced lime/olives, Boston shaker, jigger, and strainer"
+        },
+        {
+          "id": "mo2k-c06-neon-bar-open",
+          "nameKo": "펍·바 네온 칵테일 사인",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Glowing neon magenta-and-cyan martini glass & 'BAR' wall sign on dark backing (Class B slim)"
+        },
+        {
+          "id": "mo2k-c06-pub-dart-board",
+          "nameKo": "펍 전자·브리스틀 다트보드",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic wooden cabinet pub dartboard open with scoreboard, colorful darts, and warm spotlight above"
+        },
+        {
+          "id": "mo2k-c06-keg-barrel-stack",
+          "nameKo": "생맥주 스텐 케그 & 탄산통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of brushed stainless commercial beer kegs beside a tall green CO2 gas regulator cylinder"
+        }
+      ]
+    },
+    "c06_b05": {
+      "title": "패스트푸드·버거·피자·푸드코트 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-burger-order-cnt",
+          "nameKo": "패스트푸드 주문 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bright modern burger-shop front counter with dual slim POS screens, burger trays, and drink cup dispenser"
+        },
+        {
+          "id": "mo2k-c06-soda-fountain-8",
+          "nameKo": "탄산음료 8구 셀프 디스펜서",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial self-serve stainless soda & ice fountain machine with 8 colorful flavor levers and ice chute"
+        },
+        {
+          "id": "mo2k-c06-fries-warmer-bin",
+          "nameKo": "감자튀김 보온 덤프 스테이션",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless commercial fry-warming station glowing warm orange over a golden mountain of French fries and scoop"
+        },
+        {
+          "id": "mo2k-c06-softserve-machine",
+          "nameKo": "소프트 아이스크림 머신",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless twin-twist soft-serve ice cream dispenser with 3 pull handles and crisp waffle cones beside it"
+        },
+        {
+          "id": "mo2k-c06-pizza-warmer-case",
+          "nameKo": "조각피자 회전 보온 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm-lit glass counter pizza warmer showing rotating tiers of pepperoni and cheese slices"
+        },
+        {
+          "id": "mo2k-c06-foodcourt-table",
+          "nameKo": "푸드코트 4인 일체형 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern bright food-court 4-seat laminate table with trays of burgers, fries, and soft drinks"
+        },
+        {
+          "id": "mo2k-c06-diner-booth-red",
+          "nameKo": "아메리칸 다이너 레드 부스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Retro ribbed crimson-vinyl diner booth sofa paired with chrome-rimmed checkered table and milkshake"
+        },
+        {
+          "id": "mo2k-c06-trash-tray-ff",
+          "nameKo": "패스트푸드 트레이 정리함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Swinging-flap commercial food-court trash cabinet topped with neatly stacked dark plastic meal trays"
+        },
+        {
+          "id": "mo2k-c06-menu-screen-3x",
+          "nameKo": "상단 디지털 메뉴보드 3연동",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three slim ceiling-mounted illuminated digital fast-food menu screens showing burgers, combos, and prices"
+        },
+        {
+          "id": "mo2k-c06-order-pickup-mon",
+          "nameKo": "주문번호 호출 모니터",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Slim matte-black wall-mounted pickup-number display screen glowing green 'READY' order numbers"
+        }
+      ]
+    },
+    "c06_b06": {
+      "title": "레스토랑 홀·파인다이닝·뷔페 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-finedining-tbl-2",
+          "nameKo": "파인다이닝 화이트 2인 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crisp floor-length white-linen fine-dining table set with wine glasses, silver cutlery, candle, and single rose"
+        },
+        {
+          "id": "mo2k-c06-finedining-tbl-4",
+          "nameKo": "파인다이닝 4인 만찬 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elegant white-tablecloth 4-seat restaurant table with champagne bucket, bread basket, and glowing taper candles"
+        },
+        {
+          "id": "mo2k-c06-buffet-chafing-2",
+          "nameKo": "호텔 뷔페 보온 체이핑디시",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Marble buffet counter holding two gleaming stainless roll-top chafing dishes revealing pasta and roast dishes"
+        },
+        {
+          "id": "mo2k-c06-salad-bar-island",
+          "nameKo": "샐러드바 냉장 아일랜드",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sneeze-guarded buffet salad-bar island bursting with crisp greens, cherry tomatoes, dressings, and ceramic bowls"
+        },
+        {
+          "id": "mo2k-c06-host-podium-rest",
+          "nameKo": "레스토랑 입구 예약 안내대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished walnut restaurant host stand holding open reservation ledger, leather menus, and warm mini lamp"
+        },
+        {
+          "id": "mo2k-c06-serving-cart-lux",
+          "nameKo": "호텔 룸서비스 서빙 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Brass-and-walnut wheeled restaurant serving trolley holding silver cloche dome, wine bottle, and plates"
+        },
+        {
+          "id": "mo2k-c06-champagne-stand",
+          "nameKo": "스탠딩 샴페인 아이스버킷",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chrome floor stand holding a chilled silver ice bucket with foil-necked champagne bottle"
+        },
+        {
+          "id": "mo2k-c06-waiter-station",
+          "nameKo": "홀 서빙 스테이션 캐비닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark-wood restaurant service credenza stocked with folded linen napkins, water carafes, cutlery bins, and POS"
+        },
+        {
+          "id": "mo2k-c06-wine-trolley-bar",
+          "nameKo": "소믈리에 와인·치즈 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling walnut sommelier cart displaying vintage wine bottles, decanter, and wheel of artisanal cheese"
+        },
+        {
+          "id": "mo2k-c06-menu-easel-rest",
+          "nameKo": "입구 조명 메뉴판 이젤",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Upscale brass-framed illuminated restaurant menu board standing on a slim wooden floor easel"
+        }
+      ]
+    },
+    "c06_b07": {
+      "title": "푸드트럭·야시장·노점 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-foodtruck-counter",
+          "nameKo": "푸드트럭 서빙 창구 모듈",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Vibrant mint-and-cream food-truck side serving counter with flip-up awning, menu chalkboard, and condiment bottles"
+        },
+        {
+          "id": "mo2k-c06-churro-crepe-cart",
+          "nameKo": "크레페·츄러스 스트리트 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming striped-awning street dessert cart with round crepe griddle, nutella jars, and golden churros"
+        },
+        {
+          "id": "mo2k-c06-bbq-smoker-drum",
+          "nameKo": "드럼통 바비큐 훈연 스모커",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-black horizontal steel barrel BBQ smoker grill with chimney pipe, temp gauge, and fragrant smoke wisps"
+        },
+        {
+          "id": "mo2k-c06-kebab-doner-mach",
+          "nameKo": "케밥 회전 그릴 머신",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stainless vertical rotating doner kebab broiler with golden seasoned meat cone and carving tray"
+        },
+        {
+          "id": "mo2k-c06-taco-prep-bar",
+          "nameKo": "타코·부리또 토핑 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Colorful Mexican street-food prep bar with stainless pans of salsa, guacamole, lime wedges, and warm tortillas"
+        },
+        {
+          "id": "mo2k-c06-hotdog-steamer",
+          "nameKo": "뉴욕 핫도그 스트리트 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic yellow-and-blue umbrella street hot-dog pushcart with stainless bun warmer, mustard & ketchup bottles"
+        },
+        {
+          "id": "mo2k-c06-cotton-candy-cart",
+          "nameKo": "솜사탕·팝콘 축제 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Festive red-and-gold wheeled street carnival cart with spinning pink cotton candy dome and popcorn kettle"
+        },
+        {
+          "id": "mo2k-c06-shaved-ice-stall",
+          "nameKo": "여름 야시장 팥빙수·슬러시",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright blue-awning street stall with twin swirling cherry/blue-raspberry slushie tanks and syrup bottles"
+        },
+        {
+          "id": "mo2k-c06-folding-market-t",
+          "nameKo": "야시장 접이식 식사 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Simple folding outdoor night-market plastic table with beer cups, skewers, and portable lantern"
+        },
+        {
+          "id": "mo2k-c06-propane-tank-pair",
+          "nameKo": "업소용 LPG 가스통 2구",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of weathered grey-and-red commercial steel LPG propane tanks with brass valve regulators"
+        }
+      ]
+    },
+    "c06_b08": {
+      "title": "주방 백오피스·냉장·세척·저장 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-fridge-com-4door",
+          "nameKo": "업소용 4도어 스텐 냉장고",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall heavy-duty brushed stainless steel 4-door commercial kitchen reach-in refrigerator with digital temp LED"
+        },
+        {
+          "id": "mo2k-c06-prep-table-steel",
+          "nameKo": "업소용 스텐 조리 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial stainless steel kitchen prep worktable with thick cutting board, cambro bins, and lower pan shelf"
+        },
+        {
+          "id": "mo2k-c06-sink-com-3comp",
+          "nameKo": "업소용 3조 세척 싱크대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Commercial restaurant 3-compartment stainless wash sink with high spring pre-rinse sprayer and draining racks"
+        },
+        {
+          "id": "mo2k-c06-dishwash-hood-com",
+          "nameKo": "업소용 도어타입 식기세척기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall stainless pass-through commercial restaurant hood dishwasher with pull-down handle and steam wisps"
+        },
+        {
+          "id": "mo2k-c06-metro-rack-kitchen",
+          "nameKo": "업소용 5단 식자재 스텐 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Commercial chrome wire pantry rack stocked with giant oil tins, soy sauce jugs, flour sacks, and hotel pans"
+        },
+        {
+          "id": "mo2k-c06-grease-hood-wall",
+          "nameKo": "업소용 대형 주방 배기 후드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide commercial stainless steel baffled kitchen exhaust canopy hood mounted over cooking line"
+        },
+        {
+          "id": "mo2k-c06-handwash-sink-com",
+          "nameKo": "주방 위생 손세정대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact wall-hung stainless kitchen hand-washing sink with soap dispenser and paper-towel box"
+        },
+        {
+          "id": "mo2k-c06-ingredient-bins",
+          "nameKo": "바퀴달린 밀가루·쌀 대용량통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of commercial white rolling slanted-lid kitchen bulk flour and rice storage bins with scoop"
+        },
+        {
+          "id": "mo2k-c06-pot-rack-hanging",
+          "nameKo": "벽걸이 냄비·프라이팬 랙",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Heavy stainless restaurant wall rail hung neatly with gleaming copper pans, skillets, and giant ladles"
+        },
+        {
+          "id": "mo2k-c06-ice-bin-rolling",
+          "nameKo": "업소용 이동식 아이스 캐디",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Insulated slate-grey wheeled commercial bar ice transport bin with sliding top hatch"
+        }
+      ]
+    },
+    "c06_b09": {
+      "title": "요리·상차림·주류 테이블 비네트 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-dish-ramen-set",
+          "nameKo": "돈코츠 라멘 & 교자 한상",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Black tray holding steaming chashu ramen bowl with soft-boiled egg beside crisp gyoza dumplings"
+        },
+        {
+          "id": "mo2k-c06-dish-sushi-boat",
+          "nameKo": "특선 모둠 초밥 나무배",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Wooden sushi geta boat loaded with vibrant tuna, salmon, shrimp nigiri, and wasabi"
+        },
+        {
+          "id": "mo2k-c06-dish-steak-wine",
+          "nameKo": "스테이크 & 레드와인 디너",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Sizzling dark skillet ribeye steak with herb butter, mashed potatoes, and glass of crimson wine"
+        },
+        {
+          "id": "mo2k-c06-dish-kbbq-platter",
+          "nameKo": "삼겹살·소주·쌈 한상",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Sizzling pork belly platter beside emerald soju bottle, shot glasses, and fresh green ssam leaves"
+        },
+        {
+          "id": "mo2k-c06-dish-pizza-whole",
+          "nameKo": "화덕 페퍼로니 피자 한판",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Round wooden pizza peel holding hot melted cheese and pepperoni pizza with fresh basil leaves"
+        },
+        {
+          "id": "mo2k-c06-dish-burger-meal",
+          "nameKo": "수제버거·감튀·콜라 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Red diner basket holding towering cheeseburger, golden fries, and striped soda cup"
+        },
+        {
+          "id": "mo2k-c06-dish-chimaek-set",
+          "nameKo": "치킨 & 생맥주 치맥 세트",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Golden crispy fried chicken platter paired with two frothy amber draft beer mugs and pickled radish"
+        },
+        {
+          "id": "mo2k-c06-dish-jjigae-kr",
+          "nameKo": "뚝배기 김치찌개 백반 한상",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Bubbling black earthen ttukbaegi red stew beside silver rice bowl and three tiny banchan dishes"
+        },
+        {
+          "id": "mo2k-c06-dish-pasta-salad",
+          "nameKo": "크림파스타 & 샐러드 플레이트",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Wide white ceramic bowl of creamy truffle pasta beside fresh tomato caprese and breadsticks"
+        },
+        {
+          "id": "mo2k-c06-dish-cocktail-fl",
+          "nameKo": "시그니처 칵테일 3종 트레이",
+          "w": 1,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Sleek black bar tray holding ruby Negroni, emerald Mojito, and amber Old Fashioned with citrus garnish"
+        }
+      ]
+    },
+    "c06_b10": {
+      "title": "식당 인테리어·대기석·소품·간판 10종",
+      "items": [
+        {
+          "id": "mo2k-c06-waiting-bench-rst",
+          "nameKo": "식당 입구 대기 벤치 & 명부",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm timber restaurant waiting bench beside a small clipboard podium for customer waitlist"
+        },
+        {
+          "id": "mo2k-c06-booth-divider-wd",
+          "nameKo": "식당 목재 살대 파티션",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Japanese/Korean vertical oak-slat restaurant booth privacy divider with warm subtle glow"
+        },
+        {
+          "id": "mo2k-c06-condiment-caddy",
+          "nameKo": "테이블 양념·수저통 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Compact wooden table caddy holding soy sauce, vinegar, chili flakes, toothpicks, and napkin holder"
+        },
+        {
+          "id": "mo2k-c06-water-pitcher-set",
+          "nameKo": "식당 보리차 물병 & 컵 세트",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Chilled condensation-beaded polycarbonate water pitcher beside a neat stack of stainless Korean cups"
+        },
+        {
+          "id": "mo2k-c06-highchair-rest",
+          "nameKo": "식당용 적층 아기 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic wooden restaurant toddler booster highchair with safety strap"
+        },
+        {
+          "id": "mo2k-c06-wine-cork-jar",
+          "nameKo": "와인 코르크 대형 유리병",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tall decorative glass apothecary cylinder packed full of vintage stamped wine corks"
+        },
+        {
+          "id": "mo2k-c06-chalk-special-bd",
+          "nameKo": "오늘의 특선 셰프 칠판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rustic wooden framed wall chalkboard displaying 'TODAY SPECIAL' dish sketch and prices (Class B)"
+        },
+        {
+          "id": "mo2k-c06-coat-stand-bistro",
+          "nameKo": "비스트로 브라스 코트 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic curved brass bistro coat-and-hat tree stand near restaurant entrance"
+        },
+        {
+          "id": "mo2k-c06-hanging-lamps-bar",
+          "nameKo": "바 카운터 산업용 펜던트등",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Three matte-black enamel dome industrial pendant lamps casting warm golden pools over a bar"
+        },
+        {
+          "id": "mo2k-c06-cashier-tip-mint",
+          "nameKo": "계산대 박하사탕·이쑤시개",
+          "w": 1,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Tiny restaurant checkout tray with crystal bowl of green mints, business card holder, and toothpick box"
+        }
+      ]
+    }
+  }
+}

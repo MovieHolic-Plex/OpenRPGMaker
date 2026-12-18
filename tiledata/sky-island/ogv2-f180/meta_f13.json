@@ -1,0 +1,56 @@
+[
+  {
+    "id": "si-f18-in-tavern-bar-counter",
+    "name": "하늘항구 주점 바 카운터",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "tags": ["실내", "주점", "카운터", "가구"],
+    "description": "거품 맥주잔·셀레스트 술병·황동 탭과 오크통 진열대를 갖춘 천공 삼나무 주점 카운터."
+  },
+  {
+    "id": "si-f18-in-tavern-round-table",
+    "name": "하늘항구 원형 식탁과 스툴",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": ["실내", "주점", "식탁", "가구"],
+    "description": "구이 요리와 구름빵·시안 테이블 랜턴이 놓인 천공 삼나무 원형 식탁 세트."
+  },
+  {
+    "id": "si-f18-in-aether-forge-anvil",
+    "name": "에테르 화로와 대장간 모루",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": ["실내", "대장간", "모루", "가구"],
+    "description": "청록빛 에테르 석탄 화로와 오크 받침 강철 모루·담금질 수조·망치 집게 세트."
+  },
+  {
+    "id": "si-f18-in-brass-orrery-stand",
+    "name": "태엽식 천구의 오러리",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": ["실내", "천문대", "천구의", "가구"],
+    "description": "팔각 대리석 기단 위에서 황동 톱니 고리와 사파이어·황금 행성구가 맞물려 도는 오러리."
+  },
+  {
+    "id": "si-f18-in-wind-organ-pipes",
+    "name": "성소 에테르 풍금 파이프오르간",
+    "type": "furniture",
+    "w": 4,
+    "h": 4,
+    "tags": ["실내", "성소", "오르간", "가구"],
+    "description": "점층 배열된 황동·은빛 파이프와 마호가니 연주대·상아 건반을 갖춘 천공 성소 파이프오르간."
+  },
+  {
+    "id": "si-f18-in-relic-display-pedestal",
+    "name": "천공 유물 유리돔 전시대",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": ["실내", "박물관", "전시대", "가구"],
+    "description": "날개 왕관 유리돔과 부유하는 에테르 결정 파편을 모신 쌍둥이 홈줄 대리석 전시 기단."
+  }
+]

@@ -1,0 +1,386 @@
+{
+  "fa-camp-cookfire-bell": {
+    "file": "08874dfc207168f04c851a750b126bb96eb67a0143c39e47e9d26bc9326bb6d8",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:39:56.901Z"
+  },
+  "fa-camp-pannier-table": {
+    "file": "1a854da84149375d5743be53eeafadcea1f6d60cf8745e1695dcd4dbce1b1f05",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-hooded-pack": {
+    "file": "aea314d01d10c48522fe111d5447920c8ccb142f47e4807df7520916eb85ef84",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-birch-bark-cooler": {
+    "file": "ae23fac584ebdaf34af02267e36295a41cdf2ebce55c9425ff69bbd4e42a47a3",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-cornhusk-kneeler": {
+    "file": "69c0e36a8ac9b68e9b9407950f7fb0dd72ee529fd824a7b41bd45140cc6749eb",
+    "kind": "flat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-onion-net-crock": {
+    "file": "fd010108a709ad3a7aca1bfefe200bb49937f0a38523fdd88ac57deabe4ed4f9",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-rush-seat-packstool": {
+    "file": "b65acae78af60dc0f5de619dbea6e43f8f4fc5900186aad0ea368af2e78bcbe3",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-biscuit-drum": {
+    "file": "0019a70d640b60b40223f90d679cfe054551413e168d18a203ef67e639ac074c",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:51:39.730Z"
+  },
+  "fa-camp-willow-pot-carrier": {
+    "file": "30bcbee0226204905e38bd53e9fae22104b88675f42370a9c23c7fe02e449b8f",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-split-log-gameboard": {
+    "file": "0f24427201a1f47082d5c311bce1e1b4853f1a6199378f3501d0ead02b568085",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-saddlecloth-roll": {
+    "file": "5d5a7349fd2a862b506aaca1b9ae8a5f135f01675f80367a6f5bfad7ffd20a0c",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-camp-stoneware-coffee-pot": {
+    "file": "992d8a9ad2e370d20ee515d16630dc4f8040fa4086ce35c5cb42ce1f49ee24fa",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-tumble-bookcase": {
+    "file": "fb2229052ac43192bba947f439b722c16d265c7de8e5febdf4bf356b3e2a546c",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-stair-spine-desk": {
+    "file": "0ca643a1069252d42b49c0553e6cc9e2fc84d22a04979cb11d95eb87207a994b",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-satchel-backrest": {
+    "file": "16df35ee1c96b22d1bce6b22eebec4674c35b12355aee2c5df0a9c1a2ef6b400",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-book-hammock": {
+    "file": "56444eba44437f99d1f9e2a697e0be97ff40a684c5b2e76280d420f6b9104330",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-seal-press-stool": {
+    "file": "ac4abf28a257b59bd3eb42f2f01098d64d409b9daac2e4f61ae3afc105ce926e",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-pullout-map-cabinet": {
+    "file": "ee2fde8aaf7de64582c746f28a8a43edb465318cd9fda28d6b741d897830ae82",
+    "kind": "tall_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-bookbinder-ribbon-bin": {
+    "file": "634133a9c58e187f5aa92f97afaf426a48e48c91f2e067dfa85e3d4cda0e0b68",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-scroll-weight-bolster": {
+    "file": "4fa2f3099f26fd3d9428c3430a430e4f44f860399ecfbbea0e7f393e4311878a",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-pear-bookends": {
+    "file": "5765a7a9f245904c81e3b3c9bfd2c7d4e7c4cf6a9633711a06053003de1d3267",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-hatbox-index": {
+    "file": "38ef5ea5627e3f802919513fbbb97656a34022c072a24d909655158d09d55b7d",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:39:56.901Z"
+  },
+  "fa-library-twin-slope-lectern": {
+    "file": "0926e278e339d22b7bc714f33ea3e79f840f7373038732662a65075587ff8d37",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-library-paperboat-bin": {
+    "file": "1480a058517414b390103f7e9f1cbd723cf37a36b4655d32d06871cd2198691e",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-market-fan-mushroom-basket": {
+    "file": "19a55f0410dfd1d006da67650185c68408539d91b0111dcda9968039109a5c39",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-market-stuffed-pepper-pan": {
+    "file": "d3122b579e4bd83944b85f8754591a3f6a5ca41422dd53eda6b656952f970833",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:39:56.901Z"
+  },
+  "fa-market-rhubarb-free-rhubarb": {
+    "file": "2e242667a216acedece1e31493ccb9fc0cba75d61e0237a7af3b14568af35e63",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-market-fig-leaf-cheese": {
+    "file": "91dfbf1cdbec256c14d964e318d521bd82046401ec5cb12d8bd7ec9995d24371",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-market-poppy-loaf-sheaf": {
+    "file": "6b553f12fe145ed85e90052884e511b547d5a1fedae3ffea629f44b113422b30",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-market-pink-grapefruit-sled": {
+    "file": "0b178f6597cb6c4d2756fe55982239119240dbfedd7d11de2520105604585473",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.941Z"
+  },
+  "fa-market-bamboo-shoot-cradle": {
+    "file": "f18dac226c7a3f3f9904ee0f329c30f790c0c7d4ed5ed0732eac2e3b0d666a08",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:39:56.901Z"
+  },
+  "fa-market-twisted-towel-stack": {
+    "file": "7bbb6d53ceb3d3a31291fce717e81c80311948e1e1ea6ef52c828d0bad8e3365",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-market-teapot-basket": {
+    "file": "bc3366390ed6d67d4b7091bef1e8a3dc25ca3b835d99cb6b25f64d43642c02e4",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-market-carrot-bread-bin": {
+    "file": "096488004012f0c3c7886b8e45e85cc532f846d499f4b181f0096fe305aed0fa",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-market-muffin-pan-rack": {
+    "file": "e570ca2f33113411ec64e3d6f9b735c1acd2c58bc4a89897a0f74b8adcd793c7",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-market-scalloped-cake-carrier": {
+    "file": "c3f99bbc6c59c73e54d0520c0e8496db50c445d7b9a5f342748f6cb6337a81a3",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-bread-bearer": {
+    "file": "7ddd7729678f6ad78d01128c9836dc828f5cd754be1c6284194fae3589acf66b",
+    "kind": "figure",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-bellows-organ": {
+    "file": "3245167550557aa2992d1c88ed15f0448bd731cac6587277a606e84e8c19ca7f",
+    "kind": "low_furniture",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-butterfly-basin": {
+    "file": "98700a82d96c7c7d163cd4d5c9df3af7025ab2929d69a94899012ef2cdb7f3c7",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-saffron-robe-rolls": {
+    "file": "399aede4baeac94454a95114411bbc4031e422de662ec5f2b44bcdfee28da4c7",
+    "kind": "other",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-lamp-lighter-statue": {
+    "file": "0a7e73f87a4707e4aa2e65b075e5f0ff9b0da886bc828bc08aacae237236f768",
+    "kind": "figure",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-mooncake-press-chest": {
+    "file": "00facfc98d86d9aa451ee7ccae2122c85a1b4d16cd4e86da7ab5888a100a1214",
+    "kind": "box",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-dove-pair-statue": {
+    "file": "fd5dd5000e66ef77af8147d02b1ca9d886288d065223c9a54402c998d1d15c3d",
+    "kind": "figure",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-handbell-bench": {
+    "file": "8cece37826bc3c8d2845bb5d9fca6a9bc83c988f866c8d4b838341743decb24b",
+    "kind": "frame",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-sunflower-prayer-rug": {
+    "file": "6e36f3fab64a549f605b945274014f66822e8f3b2d2794829f3ecdcd2d54550c",
+    "kind": "flat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-incense-cone-tray": {
+    "file": "2863f007adc666d84f20698ce4c9ad5e0d8dbc1c7e22d923f38e47daff27f7b8",
+    "kind": "container",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-watermelon-drum": {
+    "file": "41f23f2cc70b56c4d7351bb2b4e6a8e44e1b0c60da458b5506f8c9184a0a4195",
+    "kind": "round_body",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  },
+  "fa-temple-pilgrim-sandal-bench": {
+    "file": "5146e28b731fbcddcc05f65d22ca8af808ced5ef5cc0971f455334f7e23d60c6",
+    "kind": "seat",
+    "accepted": true,
+    "judge": "agent (Claude, 직접 심사)",
+    "fix": "",
+    "at": "2026-12-12T12:17:58.942Z"
+  }
+}

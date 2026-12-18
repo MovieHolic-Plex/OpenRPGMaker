@@ -6,6 +6,7 @@ import {
   APP_UPDATE_CHECK_TIMEOUT_MS,
   APP_UPDATE_FIRST_CHECK_MS,
   APP_UPDATE_INTERVAL_MS,
+  APP_UPDATE_REOPEN_TTL_MS,
   appUpdateButtonView,
   appUpdateChipText,
   appUpdateIndicatorView,
@@ -13,18 +14,26 @@ import {
   appUpdateQuitAndInstallOptions,
   appUpdateVersionJumpLabel,
   compareSemver,
+  formatDownloadProgressMeta,
+  formatUpdateBytes,
+  formatUpdateEta,
+  formatUpdateSpeed,
+  isDeltaUpdateTransfer,
+  isReleaseNoteHeading,
   isSafeReleaseDownloadUrl,
+  isUpdateSnoozed,
+  parseReleaseNoteCategory,
   portableDownloadUrl,
   releasePageUrl,
   releasesLatestPageUrl,
   releasesListPageUrl,
+  resolveValidReopenProjectDirs,
   restoreLaunchEnv,
   shouldRefreshPreparedUpdate,
   snapshotLaunchEnv,
   summarizeReleaseNotes,
   summarizeReleaseNotesRange,
   summarizeReleaseNotesRangeDetailed,
-  isReleaseNoteHeading,
 } from "../electron/shared/appUpdate";
 
 describe("appUpdateModeFor", () => {
@@ -302,5 +311,79 @@ describe("appUpdateIndicatorView", () => {
       releaseUrl: releasesListPageUrl(),
       action: "install",
     });
+    expect(appUpdateIndicatorView({
+      kind: "available",
+      version: "0.463.0",
+      downloadUrl: releasesLatestPageUrl(),
+      canAutoDownload: true,
+      cancelled: true,
+    })).toMatchObject({
+      kind: "available",
+      version: "0.463",
+      canAutoDownload: true,
+      cancelled: true,
+      action: "start-download",
+    });
+    expect(appUpdateIndicatorView({
+      kind: "downloading",
+      version: "0.463.0",
+      percent: 50,
+      transferredBytes: 15 * 1024 * 1024,
+      totalBytes: 30 * 1024 * 1024,
+      bytesPerSecond: 5 * 1024 * 1024,
+    })).toMatchObject({
+      kind: "downloading",
+      percent: 50,
+      isDelta: true,
+      progressMeta: "15.0 MB / 30.0 MB · 5.0 MB/s · 약 3초 남음",
+    });
+  });
+});
+
+describe("download formatting, snooze, note category, and reopen restore", () => {
+  it("전송 용량·속도·남은 시간과 차등 패치 여부를 일관되게 포맷한다", () => {
+    expect(formatUpdateBytes(512)).toBe("512 B");
+    expect(formatUpdateBytes(15 * 1024 * 1024)).toBe("15.0 MB");
+    expect(formatUpdateBytes(682 * 1024 * 1024)).toBe("682 MB");
+    expect(formatUpdateSpeed(12.5 * 1024 * 1024)).toBe("12.5 MB/s");
+    expect(formatUpdateEta(10, 100, 10)).toBe("약 9초 남음");
+    expect(formatUpdateEta(99, 100, 10)).toBe("곧 완료");
+    expect(isDeltaUpdateTransfer(35 * 1024 * 1024)).toBe(true);
+    expect(isDeltaUpdateTransfer(680 * 1024 * 1024)).toBe(false);
+    expect(formatDownloadProgressMeta({
+      transferredBytes: 10 * 1024 * 1024,
+      totalBytes: 40 * 1024 * 1024,
+      bytesPerSecond: 10 * 1024 * 1024,
+    })).toBe("10.0 MB / 40.0 MB · 10.0 MB/s · 약 3초 남음");
+  });
+
+  it("스누즈 만료 여부를 시각 기준으로 판정한다", () => {
+    expect(isUpdateSnoozed(2_000, 1_000)).toBe(true);
+    expect(isUpdateSnoozed(1_000, 1_000)).toBe(false);
+    expect(isUpdateSnoozed(null, 1_000)).toBe(false);
+  });
+
+  it("릴리스 노트 줄에서 카테고리 배지를 추출한다", () => {
+    expect(parseReleaseNoteCategory("feat(editor): 자동 복원 추가")).toEqual({
+      badge: "기능",
+      tone: "feat",
+      text: "자동 복원 추가",
+    });
+    expect(parseReleaseNoteCategory("ai — 영역 지시에 다리를 더한다")).toEqual({
+      badge: "AI",
+      tone: "ai",
+      text: "영역 지시에 다리를 더한다",
+    });
+    expect(parseReleaseNoteCategory("일반 변경 사항")).toEqual({
+      badge: null,
+      tone: "default",
+      text: "일반 변경 사항",
+    });
+  });
+
+  it("업데이트 재시작 복원 목록은 유효 기간 안의 중복 없는 경로만 돌려준다", () => {
+    const now = 1_000_000;
+    expect(resolveValidReopenProjectDirs({ dirs: ["/a", " /b ", "/a", ""], savedAt: now - 5_000 }, now)).toEqual(["/a", "/b"]);
+    expect(resolveValidReopenProjectDirs({ dirs: ["/a"], savedAt: now - APP_UPDATE_REOPEN_TTL_MS - 1 }, now)).toEqual([]);
   });
 });

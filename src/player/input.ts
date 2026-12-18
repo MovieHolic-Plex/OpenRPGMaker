@@ -11,6 +11,8 @@ import {
   isAttackKey,
   isConfirmKey,
   isDashKey,
+  isDodgeKey,
+  isEstusFlaskKey,
   isGuardKey,
   isLeaderSwitchKey,
   isSkillCycleKey,
@@ -106,12 +108,23 @@ export class RuntimeKeyHoldTracker {
   private pendingSkillEdge = false;
   private pendingSkillCycleEdge = false;
   private pendingLeaderSwitchEdge = false;
+  private pendingFlaskEdge = false;
+  private pendingDedicatedDodgeEdge = false;
+  private pendingQuickSkillSlot: number | null = null;
   private attackMode = false;
   private dashHeld = false;
+  /** 전용 회피 키(B/Ctrl) 또는 Shift 새 눌림 시 1회 회피를 무장한다(누른 채 계속 달려도 스태미나 연속 고갈 없음). */
+  private dodgeArmed = false;
 
   setAttackMode(enabled: boolean): void {
     this.attackMode = enabled;
-    if (!enabled) this.pendingAttackEdge = false;
+    if (!enabled) {
+      this.pendingAttackEdge = false;
+      this.pendingQuickSkillSlot = null;
+      this.pendingFlaskEdge = false;
+      this.pendingDedicatedDodgeEdge = false;
+      this.dodgeArmed = false;
+    }
   }
 
   // repeat=true 는 OS 키 리피트다. 눌린 상태는 이미 기록돼 있으므로 엣지를 만들지 않는다.
@@ -119,8 +132,23 @@ export class RuntimeKeyHoldTracker {
   // 리피트 속도로 연사되던 결함(적대 리뷰 9)의 수정 지점.
   keyDown(key: string, repeat = false): void {
     if (repeat) return;
-    if (isDashKey(key)) this.dashHeld = true;
+    if (isDashKey(key)) {
+      if (!this.dashHeld && this.attackMode && !playerAlwaysRun()) {
+        this.dodgeArmed = true;
+      }
+      this.dashHeld = true;
+    }
+    if (this.attackMode && isDodgeKey(key)) {
+      this.dodgeArmed = true;
+      this.pendingDedicatedDodgeEdge = true;
+    }
+    if (this.attackMode && isEstusFlaskKey(key)) {
+      this.pendingFlaskEdge = true;
+    }
     const normalized = normalizeKey(key);
+    if (this.attackMode && (normalized === "1" || normalized === "2" || normalized === "3")) {
+      this.pendingQuickSkillSlot = Number(normalized) - 1;
+    }
     if (isSkillKey(key)) {
       if (!this.skillKeys.has(normalized)) this.pendingSkillEdge = true;
       this.skillKeys.add(normalized);
@@ -154,7 +182,12 @@ export class RuntimeKeyHoldTracker {
   }
 
   keyUp(key: string): void {
-    if (isDashKey(key)) this.dashHeld = false;
+    if (isDashKey(key)) {
+      this.dashHeld = false;
+    }
+    if (isDodgeKey(key)) {
+      this.dodgeArmed = false;
+    }
     const normalized = normalizeKey(key);
     if (isConfirmKey(key)) this.actionKeys.delete(normalized);
     if (isSkillKey(key)) this.skillKeys.delete(normalized);
@@ -172,11 +205,15 @@ export class RuntimeKeyHoldTracker {
     this.directions.clear();
     this.tappedDirections.clear();
     this.dashHeld = false;
+    this.dodgeArmed = false;
     this.pendingActionEdge = false;
     this.pendingAttackEdge = false;
     this.pendingSkillEdge = false;
     this.pendingSkillCycleEdge = false;
     this.pendingLeaderSwitchEdge = false;
+    this.pendingFlaskEdge = false;
+    this.pendingDedicatedDodgeEdge = false;
+    this.pendingQuickSkillSlot = null;
   }
 
   isGuarding(): boolean {
@@ -201,6 +238,34 @@ export class RuntimeKeyHoldTracker {
 
   isDashing(): boolean {
     return this.dashHeld;
+  }
+
+  isDodgeArmed(): boolean {
+    return this.dodgeArmed;
+  }
+
+  consumeDodgeArm(): boolean {
+    const armed = this.dodgeArmed;
+    this.dodgeArmed = false;
+    return armed;
+  }
+
+  consumeQuickSkillSlot(): number | null {
+    const slot = this.pendingQuickSkillSlot;
+    this.pendingQuickSkillSlot = null;
+    return slot;
+  }
+
+  consumeFlaskEdge(): boolean {
+    const edge = this.pendingFlaskEdge;
+    this.pendingFlaskEdge = false;
+    return edge;
+  }
+
+  consumeDedicatedDodgeEdge(): boolean {
+    const edge = this.pendingDedicatedDodgeEdge;
+    this.pendingDedicatedDodgeEdge = false;
+    return edge;
   }
 
   consumeActionEdge(): boolean {
@@ -238,6 +303,10 @@ export class RuntimeKeyHoldTracker {
   clearPendingCombatSwitchEdges(): void {
     this.pendingSkillCycleEdge = false;
     this.pendingLeaderSwitchEdge = false;
+    this.pendingFlaskEdge = false;
+    this.pendingDedicatedDodgeEdge = false;
+    this.pendingQuickSkillSlot = null;
+    this.dodgeArmed = false;
   }
 
   heldDirections(): readonly Dir[] {
@@ -383,10 +452,12 @@ export class Input {
       // 정면 이벤트를 다시 조사했다(2026-10-29 vm3 terra 방탈출 A6: 불러오자 번호 쪽지 대사가 다시 시작). 그 한 번의 엣지만 버린다.
       this.dropEdgesOnce = false;
       this.runtimeKeys.clearPendingActionEdge();
+      this.runtimeKeys.clearPendingCombatSwitchEdges();
       this.runtimeKeys.clearTappedDirections();
     }
     if (!this.enabled) {
       this.runtimeKeys.clearPendingActionEdge();
+      this.runtimeKeys.clearPendingCombatSwitchEdges();
       this.runtimeKeys.clearTappedDirections();
       return { dir: null, x: 0, y: 0, dash: false, actionPressed: false, confirmPressed: false, attackPressed: false, skillPressed: false };
     }
@@ -501,6 +572,31 @@ export class Input {
   // 가드 키가 누렸는가(지속). 입력이 닫힐 동안은 가드도 서지 않는다.
   isGuardHeld(): boolean {
     return this.enabled && this.runtimeKeys.isGuarding();
+  }
+
+  /** Shift 를 새로 눌러 무장된 회피 롤 요청이 있는가(방향 이동과 결합될 때만 consumeDodgeArm 으로 1회 소모). */
+  isDodgeArmed(): boolean {
+    return this.enabled && this.runtimeKeys.isDodgeArmed();
+  }
+
+  consumeDodgeArm(): boolean {
+    const armed = this.runtimeKeys.consumeDodgeArm();
+    return this.enabled ? armed : false;
+  }
+
+  consumeQuickSkillSlot(): number | null {
+    const slot = this.runtimeKeys.consumeQuickSkillSlot();
+    return this.enabled ? slot : null;
+  }
+
+  consumeFlaskEdge(): boolean {
+    const edge = this.runtimeKeys.consumeFlaskEdge();
+    return this.enabled ? edge : false;
+  }
+
+  consumeDedicatedDodgeEdge(): boolean {
+    const edge = this.runtimeKeys.consumeDedicatedDodgeEdge();
+    return this.enabled ? edge : false;
   }
 
   // 방향 지속 입력 주입(자동화용). dir을 눌린 상태로 설정한다.

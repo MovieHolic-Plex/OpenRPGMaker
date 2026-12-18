@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+    line-height: 1.35;
+  }
+  .wrap { display: flex; flex-direction: column; gap: 12px; }
+
+  /* KPI strip */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  .kpi-val.ok { color: var(--success); }
+  .kpi-val.acc { color: var(--primary); }
+  .kpi-lbl {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+
+  /* Progress banner */
+  .prog-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .prog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .prog-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--secondary-foreground, var(--foreground));
+    border: 1px solid var(--border);
+  }
+  .pill.ok {
+    color: var(--success);
+    border-color: var(--success);
+  }
+  .full-bar {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--secondary);
+    overflow: hidden;
+  }
+  .full-fill {
+    height: 100%;
+    width: 100%;
+    background: var(--success);
+    border-radius: 999px;
+  }
+
+  /* 3-col tileset showcase grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ts-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .thumb-box {
+    height: 76px;
+    background: var(--code-background, var(--secondary));
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) - 2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 6px;
+  }
+  .thumb-box img {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    height: 64px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .ts-meta { display: flex; flex-direction: column; gap: 4px; }
+  .ts-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px;
+  }
+  .ts-name {
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: var(--font-mono, monospace);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .badge-pass {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--success);
+    white-space: nowrap;
+  }
+  .ts-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ts-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--secondary);
+    overflow: hidden;
+  }
+  .ts-fill {
+    height: 100%;
+    background: var(--chart-1, var(--primary));
+    border-radius: 999px;
+  }
+  .ts-foot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--muted-foreground);
+  }
+  .pal-tag {
+    font-family: var(--font-mono, monospace);
+    opacity: 0.9;
+  }
+
+  /* Summary footer strip */
+  .part-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    font-size: 11.5px;
+  }
+  @media (max-width: 560px) {
+    .part-box { grid-template-columns: 1fr; }
+  }
+  .part-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--foreground);
+  }
+  .part-list {
+    color: var(--muted-foreground);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-val ok">1,099 / 1,099</div>
+      <div class="kpi-lbl">골드 재작화 전수 PASS</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val acc">15 / 15</div>
+      <div class="kpi-lbl">타일셋 · 116 마이크로 배치</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val ok">pv=0 · av=0</div>
+      <div class="kpi-lbl">잠금 팔레트 · 순흑 0px</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-val">+1,650</div>
+      <div class="kpi-lbl">구형 은퇴 (누적 6,340)</div>
+    </div>
+  </div>
+
+  <div class="prog-box">
+    <div class="prog-head">
+      <span>object-gen-v2 · Carbon Medium 10개 소배치 전면 재작화 완료</span>
+      <span style="color:var(--success)">100.0% PASS</span>
+    </div>
+    <div class="full-bar"><div class="full-fill"></div></div>
+    <div class="prog-pills">
+      <span class="pill ok">치수 불일치 0</span>
+      <span class="pill ok">누락 0 · 여분 0</span>
+      <span class="pill ok">4× 통합 QA 갤러리 15종</span>
+      <span class="pill">박스 템플릿 0 · 개별 픽셀 작화</span>
+      <span class="pill">번들 시트 미굽기 (승인 대기)</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAACEElEQVR4nMWVP2gTURzHP3cEvKENrcRgIcRBPMrhUBwKikPbQcSpQxCRzhKkYwcHwT+DgziJQynFSYpIh1RUOpR4lOLQoWQ4jiMESeFoY3rEDhkKXq2D3Mu93ItNdPALB7/3430/9/v93oMH/1taFGTOXjjp1xS0doVPi8x+9Ym0qe3bCWOj5uE6Afdf/hAQPW7Qz1yntDlCznxE+uJDNr7OMj7zWcQqpeKL1to84aYPwMq3LZab63L+xlACoMcXCy88ACbzGssb61RLdSbzmsi7TkDFCSVAYgaq3uP9V5yQpfKJmIFooe3bNGqeMLhOIGLrckYJTcwAYOrevmLbPvbSmBKgq5I38xpp/RiA8WdXe/5dWYFXnmYoNyXlapl6T4BUwcrbBvB7HjV7kafFx7R9m/zM+/4AvfTl9q1/A+SKKVFdt8Q98MrT0jGqpLoHAtBPJXFJgAhi/hw91fj6bobshIn54CNBa1eTjvHD82sANCtVkatXDyXAJzvALXVuqQRoVqrCMLdzIBnfXDmnrEh5CnM7B6T1Y+nrBioriLR15xLZCVPKxav7I2DVDVkwYfvdNqtuSMFKiXwUn9rCIEoAjrLJMhuL88q8EmA0RxKbzhdfKfNKwKBKAApWSkw7PrSClcLdC7u3y1d51hjFUlcKgHvYiUtH3zGM4b972iIZxnCnhfh716/Z33MG8ij1CzcQ2UnMKZYTAAAAAElFTkSuQmCC" alt="jp_city" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">jp_city</span>
+          <span class="badge-pass">261/261</span>
+        </div>
+        <div class="ts-sub">맥주 상자 (파일럿 원점)</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:100%"></div></div>
+        <div class="ts-foot">
+          <span>26 배치</span>
+          <span class="pal-tag">fable-city</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAYAAABU1PscAAAD90lEQVR4nNWYa0hUQRTH/1sm9UEtshKTTVBoKYlFpaxwdSVwwTShh0YP0S9R20PDDKRwRfCx9lBIwSDNHqC93BBpAylbqTZQuZXWfigqKbEHlfXBEMM+7N67M/fOvbtXMfUHsjPnzDn3nJkzd64DzHE0fMOQmT8xk4GoxWGr0QBEAnYnNxG7Zq1kYHn9dRQf2vPf5H2vBtzxdHEwJetlEzAl6DUAEEAKeWMxMyX3B2EFRscm5lQJRa2OwdC7AY2wAqm7CrAj24SLNZdnMCzfbMk0odNmF/oB4gGFlZX/NSC1cM4uqi9JQEzWplUSWeuTD7Lje1zfEK8LnTa9GNkEWIGTOrkkyIezfGyMCgIAPH37W9ZebKc0YVQCDgeHrbt0Po14rtk47M3UC78kShMAuBMRJyFnQ05Yn5OTT8Bg0CM60mdVCVjy42Gp6YElP56Sx4Wv9Mt+Y1QQvv4dFfq9Q59kx/JxxSboqU08z+9oPThcH6k+Gbylpgdx4StxorFXkKUX3WW300oAAMvmL1L07wvVCRh0EbI6nS6CCp6F+Ww3AKC9oxTpaSVITytBXob3zafknwWVgMPBqTLmabEPo8U+LJHzyZAzz7P94FUEaqMRqI0GAORlVFKJyCHeA9TH3I5sE7JSk2FoOgbjuiBh0MMXv+HIrWU6LGvtl8hcro/QeWbSxSiJ4TfvJbKxwTdCu/vRGdkEKhpa0Gmz4/vnlxh6N6CRlFDk/lQhaP6PlJOB7ym1i82p4NVArkZiUiESkwr9svP/lUNQ1trPDHSywZMEaqPxVtMGrVGHkt5TwgQCwOBDFw5szqXGS84BfiDJfO1SGI+mILenyi2IApwvn0OHYsXgWeWjBjJ4Hp/nQMf1e0xnDttz2QeRwVfnxeFEY68gm2wS4knkEZ8DkhI6ba4S2v1FZsRY61DebmU6C48c9/yGARj3+siKwaVn4wDGPToxLJmXsro2RT2JX3ugOL0IgDchOUasx2Hx5BpSdM7vIMSwJpHnC0evjGQPGH/QJRTSfFK2P5JTRetUBl2QsgEAcP7BM0o+Yj0u2+8LXk/pmOeAGszNNkX91UNZQntffatPf3U5mYp68TkgKSFzsw0XEuhT9bBTuWaV8Cdo8fOVEL+kJQmcWtyF27WvKZkRQNuKAqbDdus25qeCEpOx4YkI+0P1JQmEBbzH9jT6C/F2xyh+jr1iOkzMZ8uVmIyNl3CqpwHc9X/rSjUAYOjOEYnJ4/uvsbOhcwoPnR6WBy/w7gH+bkau2qdydzMd5O12X4YJK3CzaXbfRrBYsWShdwUqGlooZZ+TQ2yCftbKbjS4S171f2SzDeEgCw7VzqmrRQD49W1Q8w+FB6iWAvoR7QAAAABJRU5ErkJggg==" alt="modern_city" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">modern_city</span>
+          <span class="badge-pass">254/254</span>
+        </div>
+        <div class="ts-sub">목욕탕 후지산 벽화</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:97%"></div></div>
+        <div class="ts-foot">
+          <span>26 배치</span>
+          <span class="pal-tag">hunter-gate</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAYAAABU1PscAAAEG0lEQVR4nO2Xf0wbZRjHP+ASQhkyQ5utsQiIqboNIYpj0pgokpBlzSTOzEiig0yNybLpTGYCGtPEuCX+ITpcVKJuburEBIam/oHT7A/CrzlxGzCwoXRrq3XjR4DaGoNJ/WPc0bfXa+8KETF+k8u9z3vf5/s8z909770H/3U4G+0RZ6M9stJ5qGFNMoLddPs/kUfKSFoAY9eXNWAoOBkJh2YwbbgjbTn0Eos07RdfnQNH0gAuHH8+AlBa976uJELBSUEvK9uYJs1LY70QnkBJgVUIkF6cx0+nfwTvBJmDv2BduL5hzZW4/GQIh2boP/KiEK9nsAdYLK6iuCKpzsUrLrlYuYACkyXyRq0Vi9UiE+sB5+hNlH/2AbdttfOJoxLrZiNzo+f57bKfW0nnkOMhTcl3d45w9OQZxmc24vP6+DUQoNVRSfuZAdxuN+MeD/3952h1VCbU8bv87G6eikwFp9KEAgCueoJc9YwsTuwpIueVxxm9PCgnYbHtUiQWjV1NHwn2lwf2AJBfmI3NdJHugRHM4Xl6JsN0d45wb0MRbrdb5ndMlGAa+ELTTVEUkF+YLY8tVgt7B308OLbwCi1cN8wGmFPxebjhuCJAXUsbZw/X0dU3zZNRT1fyHRtzC3PjHg9lC5pb67dhmA3gGpoEbtz9WKRHG1190/Jx6sQlBbmrbzrunHSEQzOcrXlBOIdDM7Jfx0QJ/beUc86Qz3Xjurh6Pq9P1jPMBnC1d3DqxCUstmLKNv6l8JGbocBkiRysKsJWfbdAePOtHxRBYvHyS/cDkLXlacW1b19vEDRj9bY5Dos9sO8uhYbFVoz/2Ht0e3IBeM05hNQDQgHvPluaNNlEKN//tmIuetVRw+fOgGDX2s0J+bube4nbxABlO6qSBlSDIWudYAeHP9WkV7ZDe4y2d04LtqKA819/p10tBnfevEWwf16ClhqiFw2I+RLnZucuedPW8dWH8rjm0WeWKhcX0usDMQXU3nNfZHguCMBsKKxJrMK8nuG5oMB/qv4JTh5r1e2nhQ/il1hYRvOMGTz3QOIGioVt01qFT7Lk1fxS4St6YOf2TFp6b4wrzOsTiuYZM9i5PZPqV8c18VP1yzNmKHJTLaDp4znBtm1aG1e0e/h3ANq++UMTP1U/iR8vN9DyPwB4r83jm/xTvhN6+Vp99caBmB5Yjfi/gJXGqi8gaRO39C5utKQPiYR4zabGjx7r8VPjS1At4GBVEQA21JdF77V5XfxU/aL5sRC2Enp/0lcKcX/qAfxTUwB8v8/MI80BtEIvfzljCE/gQuPmiPWxGsI5i3sOw6zSKZxjFuajbck3mZ9eH+nsau+g9NBQ/N2otJ0+Wp3N3s5grJYq9PKXI4bilxIgy1S4KnoAIDThURYg4d9eiJQ8wN8WQ+RntZO5WgAAAABJRU5ErkJggg==" alt="pirate_isles" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">pirate_isles</span>
+          <span class="badge-pass">107/107</span>
+        </div>
+        <div class="ts-sub">해적 선술집 바 카운터</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:41%"></div></div>
+        <div class="ts-foot">
+          <span>11 배치</span>
+          <span class="pal-tag">pirate-isles</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAwCAYAAAAYX/pXAAADhklEQVR4nL2WXWhbZRjHf4nByKzHOYrWtowzWkYYZYYZRXfTIl5EHMZBq0PnkClsgkKGMEJpcxHLKGWwXHihF4qUIIFWp1IxiAUv2mHbjMbiQkhaDeUsHjH9WJoG0oqvF+k55uTka1L3v3nPe97n/b/P83+e9wP2GxvZeREb7BHN2lvLO+F+WdzKtzPy6BA+l9wUiVVbVQ25RefVGU50dADg9TpYWRpvSGIFeKT1aYsaV+ieeZvg9Bzp5K+ocYWFgL/ZSErwuWShadBsCCaoIfd/m6zpsJGdF4XokP6thtxVvzV9LOXuO2Xoe9nBj18lAIilwSmbW8fRFsLf5xmNpi2VjhhCWFkaF22dp0S1VrO3mhj2EO6XxaF2B7HRv0re7LWRc2kWAn6kg04BYKtF4P2ph9lMgsdf/Q62d8gdfBFJakEdeBbHxGn4oWRnIrC7AxB8Re9f/uQmAImEgrqcpq1b5uqBf+1NIRQjd1c8NTXYd4KJofbGBD6XLOzuAF6vw2B06WQc+8NP8fWVQ41X0upAy/dGdl4UdoWYSStC3SwKNeQWscEeoaWxYQjFiJ/g9BwnOjp497PrbB9/zTBesw402N0BztueIDg9x4dvnoYpD1tl4yYP7O6AoT88aYUpD++4Su3Z6EXDeFN1MJIfAeD5sNs01nQaB0YyVf/vfyFVanDpZBwoFVJbt0zI9VF9gkoNrt04xgf9f1OM+Pn4fK6+iLUqcXjSytnoRTyD6/VDGI2mLcWIn2AwYTKshYYa3DXBPT8PGu6FsbeeJLe9Qy53BEl6gVwuT6Esk3U12AqPUbyzAFMe7tv8Vm8TyXxtgnINHjpzmeFJK06fja7j5yxOn40Ln0o4jrZUJ6isg2s3jpFIKBTyim6jLqcNHuh45jmPSK6uicoTSTt5NLR1njKcSPrkwq4QhV0h1M2iSK6uidnFlKj13FlZGhfhftl4pOW2d0xerWcSvPTlA6b/W+ExzkyWLladQHrw/r105flzbR3ldobXvV+YYwWcV37Rb2UbQF/uZ4p3FpDS30AiSiGuIJJ5+nLwOa1VSQw47HCJ5OqaKOwKMbuYEupmUcwupsQbF94Xhx2uuq+Ve3e1/W8E+maSpBaU39fpuvUe6oQCA9d1o8eOGIvpj99iehYsUBKxt7cXgFRqWTfMZG4DkM1umFYuZFcsOkE5DrR2NXwjapP3Bf8AdovQVN3HbrMAAAAASUVORK5CYII=" alt="sky_island" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">sky_island</span>
+          <span class="badge-pass">65/65</span>
+        </div>
+        <div class="ts-sub">천공 성소 배너</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:25%"></div></div>
+        <div class="ts-foot">
+          <span>7 배치</span>
+          <span class="pal-tag">sky-island</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAACZ0lEQVR4nL2Vb0gTcRzGPycaVE6iZlvDNlejP6TDFyMkFwgZhphKBRkYVK8yeiFEkGBkIOQbwXdJRAmTKIIglWHlCykFi71apmajm9dRGkNi+qKQuF7I/ebtbm35ogd+cL/nee77fe7L7+7AAsG+bi3Y161Zabkgfu+xtjIZ0dK58TZzzbx0YiA2plX4nACUtl3dUAi738dA1wNWJiOavkYGX1t6DQEGYmOmhva6JssQoWcvNX2la4WVAaml4xKuxmYAXI3NlPncBHtvSOleQZR7D2gAb5+eEWJyNsLxm3FT81+2GsM+uRSnuCBm4IbaOwFwXDjLYv8T1Ok4rc/7AXgvz4q+kt48dKta3OzMj7MwrcK+oNXDc6JDRf48xGjdeWrCIbx7TjLSVSJ0dU4FQHu3jd37XXz5+BXp8A+hX7kfRfmuSAD5pupz4xSdaloLMDfOhLxDSFW1Bw3WmnCIY/U9AEy8mAHA47VR3dBJIhpj8/UmAHYBn273MhVTKPErhhpiAnfO+QQZaEiNODI4arhhXl7G47VZTmY9ykpbUKfjYj8VU/ht+4DHa7OewPqm65HOB7K21rFA4aZUgMoKAH2CUcGLw+De6daCzuKcy28UI/I8S8sJ0ddwBqoOFWYcby6jz+Z5NPzNxJkO4by8DMDFa0cBeNjzxqRl0nP1/DWAsrgKQO3pYQCO7N0CgNtRIDQrPVdP1gBheWntIk/f/wTgssOR0iz0XDzltq3ZA9R5t1smVRZXM2r/4kHOEsDtKKD9lZxOm9DqT3357kbVrP56V+oNK7K7NYBkQpEMPwdd+F9IJhTpD7zH9bkTPOV1AAAAAElFTkSuQmCC" alt="modern_campus" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">modern_campus</span>
+          <span class="badge-pass">63/63</span>
+        </div>
+        <div class="ts-sub">기숙사 서랍장 (테디베어)</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:24%"></div></div>
+        <div class="ts-foot">
+          <span>7 배치</span>
+          <span class="pal-tag">hunter-gate</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAwCAYAAABwrHhvAAAEX0lEQVR4nOWYX2hbVRzHPxlVkc5OU5aUm5vUIazkYa5g0qF1E6eosFImiDAEx5gPc+iLhYq++CoVUV/0pUPYg4WBOkr3oFCHzo5iCzIpSxemZclNzE1Ndc5Ix6rxYZ6zc0/Ozb1NFB/8Pp37O7/7+37P7/y7vwv/d0R0QyqWbIh2oVqM+PW1Qqv39L4u3fGb6TEqy8s4eYfjkzQK1WJEBJieOBBILt4TZH4xjQIA6Xhl5ZoUJYidvBMo4MrKNd5/YTeAFKLHVNGUqof7YhSv/sEvW9a5Wq8zPXFAEmdGHw8UUFleZu6zHAD9O+7i+OQF9JgtMzD+ShYn73Bufo2ppTpO3sHeaQPwzuunAgUAHHr+fgApRI+pokmADnunLQOl4rd5+o6M7QXgw7fPeezCf/jJNMz+0DL+liABIpiO4R01YzvMuyoCM1Bwb8i2SO3Uye8ouD0c4vTN5/ke4IanPywCBahp16dibqX372dzPwBLbQo4//3v9N/Zi7v7Gd+Xz35wAoBHXzzq69N//gQvvzHPq8/ZmxMgAr829pKx7+dff5PtIB8hdFMCovfGAon9oPv4xQLDLhgdPxNI0A4+mvmRqaUiANbAsLwbAhehOpr85ZW2ffzgEaBePHrAL85+6RskjI/KYd2TkhzG63hbd3dgoHYg7gFrYLhRvjQXAZ8peOu+rf8I4cXyhuf53Xq9ycd4FO978yn6hta5WN6gb2i97WeA/Qc3OHZyhP0HN0xU5il4oqt388MNgc83asFTEO+Nc/vgAA8+9ABW0iaesHFLN78HykWHYqFEMpUAwEra0g5QLJQAZL94dpwKpfIq8WoXhWrRw+cRkE1nGk+PPCKDxxO3jk+VXBemk1tJW4pynIr0sWJRsmQapT99BAiIEQC4JUcGUyHsxUIJx6lg232SXEepvGqi8RcgRqPb1NGofiq5Ph0C5eoaVizaWsBCbjFixaKNPUO7pE2dBhVW0vYQqiM3iRUiFnKLEd+jOJvONPYM7WqaZz3Vurhy0TGOXPWVHGHWgGkKREB1nlVxAur6gVs7INQUiBdUqKk1pVVNtz5ik39LAQu5xQjQyA4O+IoQpMlUwrMIwbv/BbnYAVYsalwDnqM4m840soMDTalW14A6qmQq0ZRydToEecLaLkVk0xnPbRv4PaCfAXqaTStefw69BsQU6E4qidgJ6jFrghi9Shy4DQHcmsvMrAvAscPPGoMKiGz4nXTl6hoA3+b8C5SA8vwUI4/tayIplVdJWNvlFtPtqs2tuejluXoxB5bnM7NfGZX7jcpk77g87wSj42eayvNaZCvb7o5SvjQXCVWed4qOyvMwPyVaYvJCy+5AAR+/96lsHxnb2/QvQLeZfDoSoJbn+U9OU3B7PP26zeTTkYDiT9dle2LmDuC6p1+3mXw6EvB1pRo6WDsIFFCLdFak9DZaV9OBf0q74+lQf0f9UHdzEVNMcQ40CeiUMCx8BYC3fv+3ICqj/xx/AU+e9a641dgRAAAAAElFTkSuQmCC" alt="snow_north" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">snow_north</span>
+          <span class="badge-pass">63/63</span>
+        </div>
+        <div class="ts-sub">북방 모피 침대</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:24%"></div></div>
+        <div class="ts-foot">
+          <span>7 배치</span>
+          <span class="pal-tag">snow-north</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEXklEQVR4nK2Xf0zUZRzHX8d0WSOtuMru+HE0MvHEJofKEglNaDlZRLixVmTLGD/WYjjMGuDApkTZaA08QMVBY2w1YNNgA0ojtOOHl8g4xV0FeLgTvs26WImk3/6g+8KX7/fgGLz/eZ7P5/N+Pp/3Pc/zfZ7nNCwRdMFGcbbv5m/9mvnGzUtQw6hrUmwZvUDcE1sBiHlhOzs+3afgfZ9zAtvPHXPWWLCAgRu/i88G+EnjdMFGMbEyh0iDAQDL4KCMX52cj0sY9ljHZyHFv7KflxV/KyNHBIg0GLAMDiJeuUueKZktLp3XOb0WMOqaFN8IiZGK19S3iACpGZmY2yxctjsB2BhuAuCy3Sn5lkTA7T9dqv6KslKpXz5q5ekP3qR81OptWpapOUNN0Yod/eXAGVX/qsf8+PWTGo8F9EEG9EEGEeDqpXbFXpAJCDVFiz+c+0410dUBO+81xkt2V/clABobGxTczi4rWzaHq6URo6K2MTZkk4RInVBTtOhOlp6eyfHjpVK7PTqa4tZS7A022ZSfa29XFdvZZSUo0F81BpCU9JokQnUJ1HAgNtNb6oIgE/DoqpUA1NXWyNqiz0pUB7v5SyZAvHdPlfTSjm2qfk98D+s/twBBEIjZGef1wKWCbAYaGxtIT8+kp7tnUUn1/jrM5nLVWEFBAYIgqAtwQ7txJ4LVAsDBajNFKWkAlJqLZbyjhwtxjIyzQqvjjnATgBVaHTAOQPzueGYjYlOEzFYVUJCaSFvbw7x74H0qi7/g1aRYqeBHX3/MkT25OG4M4x8QKMXACEDz+X5ZrrILJ6R+xlbljakq4FBFPfuy9rJr827Zr/PX+3JkT+5UPyAQgIZvWlVmYBqWwUHyTMk8s3a9WinPd4F72mFqGQAcI+M4RsbpqYyR+vMh11mH+G0C14+FqMbnPYiyPs+XiWnqOkv9v3ZSakOofr1ExrXbu1kf+YrMt2a/fc78cwo4WG2mJLtQsssullBnb5PslNosmYiZN+bQsIPunk5FzvR0+Yk6p4CilLT/N5mRXzb4YW6zKDgzN+Em04uyPfDTxBl8evVoNFOXqCgqH0YyAU7nKDD1FWSmWcjOSZViwX95UBk8fRxn56RSVnVWsn169VK/6tQp9r79ztwC3DhUUQ9Awu0yAFav88dpc0jxNYkJXK9vlOyZ8TICpwU8t5z7vZOIoka1uEcBANrwSBLdDxsrgGE6aBWAqBn2dNw3EBizAXC/dxKAuH+O0fLgfu8FGJb94UmXd3hKx+mqk5J5mkeAk6pUaVc8HrRO7Oj4cXGFvcTMV5FMQFjYBonkHHEoBn6Yly+zjx4uVHBW66deQj2Wi0REPq9oAfr6rjBx5y6uW3aN1y8iTwUXC9kMaLXaJS+gBkEQlDMwNmTTLPcxirEv75KRW5ubGP97YsFFfB96gLXGMIX/Wn8fY0M2zconQ0RQ+Qpam5sWXMwTrvX3zctRnI1uZbPhumVf0B9ZT3lm5/sP5xCcKN4fo60AAAAASUVORK5CYII=" alt="sf_station" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">sf_station</span>
+          <span class="badge-pass">61/61</span>
+        </div>
+        <div class="ts-sub">SF 3D 프린터</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:23%"></div></div>
+        <div class="ts-foot">
+          <span>7 배치</span>
+          <span class="pal-tag">hunter-gate</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAD30lEQVR4nNWWX0xTVxzHPyXMGbIWDIWV0mTr3ABJs7GM4oMPxoxNk7FEmS9LfFCzKWpCnOHBzdkHHLpEIokLUcyS8eD+PGyjiWwhWjfCE9SauQS74gYLlkAtlwytI2ia3T0053jv7Z/blpft+3LP+Z3z+/2+v+/vnpMD/3fELu9Q1+JfslYCtwYVOVZ+7y+YTFEEVkIfqwDnGpt0Ce0vHbEUE69gjLQ2q9qxkUghKEqBHYGQRSR3tKzS6CwtNn/+BMx+Nq0qAJHDrXmpUnTPRPWORhex8Byx4HqpTCEoqAWiSm21pZvfzrm+ZgK3PvLogongjpZVXPsOkZy4gpgD9L+7VbffrHWmBJpOT2aVNTlxBVtDM45Gl7RtXPxbt8exZyRnW/JqwdjQoO6oid4bIVSA1B0xNjRo2gpTAt+c/0StrnXx9CvlaWu2hmb5NRJyduymutaV1pKCCRw50cf1vlOcDUwDT6rU/nxaiHWjX9EEBDqr7Lp52f0F3dxI6MvN7rzi5iRQaa1UX934AlvcS6a3nZFQeD7JFvcSL9bW8HyVK2sbTBXYtakso32lvCbnXBDO5m9KwOn2mP7Bav1R1PqjrJTXpCmQb7w0Ak63R3W6PepJ3wkAhn5bAVKSAvzkT1VWdn+BR4/+SAXZ8Jr0F+tiv/A/2HFAxs5JQCAeXwSeSNgTjRKeT3LPUUZd+04eREIAksSDSIi69p38uO4pwvNJzi8qOv/q6qqMeXS3lLbyeHyR+hvnaKh7htc/W6C7zYNveJL3vPVsK3lM0147toZmSQRSr6NexcIv0zN0t3k4G5jG/34FkTsP+eutMzLuwMVLzP+ZumFLMiXXInLnIQC+4Um62zxsK3kMpI7d2PERYuE5vjodk5dSl11lu/dlfMOTOn8tRDt0BHLh9gWvHPcqKdFCh76g49cYX4/b6IlGGTs+gqNllZ//WSf3jvd5TGPLw51IJBgfn5AL164GOOk7w4YfPmTUH+H2BS97epfosqs07bXrHqMCseB6vr2XZPezKdKj/ggAU95jDHT38MabrQSDN2U+nQIJZdby/XdDmuSpdojejfojXO6qZLlCYdQfYblCT2C5QmG5QqFnU5wP9ttkcuF/sOMA164GAJiL3pV+aS0QJLSY8h6TJLT4dGspn9+Yon+7VWc3JtdCmxwMp8Bqf06e0fZ3dkl7MHiTzs7DOkdxTI3HS9gBZmZmpH+m5All1lJiNIixUYlT3T1p1eSyD1y8pJtnSg5ZHqVaJbQwqiICZ7Nng7bQjMcwocxatJsEjKrMRe9itVoz2vONm/czOpsqZshUyH8K/wJTmbs6cj3xaAAAAABJRU5ErkJggg==" alt="prehistoric" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">prehistoric</span>
+          <span class="badge-pass">60/60</span>
+        </div>
+        <div class="ts-sub">원시 모닥불</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:23%"></div></div>
+        <div class="ts-foot">
+          <span>6 배치</span>
+          <span class="pal-tag">prehistoric</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAwCAYAAABwrHhvAAAFUklEQVR4nL2YXWhTZxjHf+mKTkbEJqmNbShkzRLZ1MLGAo6xrEUYOL2ZN3a0MCrKbiYDQbayXQlFHMKgN6LoLqzuSrxoV3GM1MJU1sqgrYw0nlIoJ/Fk+SrNvijas4v0fXvOyTlpujU+UJrznud9///3Of/neT9gzTxun/7Xo690j9unUyezw2g0OiwnHpmctxK8UMq5rBgVBLTfVAl+9lT/lgCn0xoAw6NjthNyiR8et0/vPXKY1la/7LTVNptQ2L83xPDomIyIKQICfHh0jM5QuC4krNbo9OKVhX+ItQRNbXP5HAARr29T7dqzEgCLqyXYGzL5NGzEMBzwEw745bMYzKl9s+YYAWFJ1V4PTu1i1ltCYCKzgL/RLZ8nV9K0N7grQJzahS2uOkfHROB0zzYCXWPy2aoB8uV/1m/t1C4ItTeUJ/Hg+SLnz7QzPOpAwFgk3j1xiOcWtiE6ADbdHqJcD15lX22F6Oyp/rrVgsEfdhP/zE/3EHqhlHPZFqK78Z/rAi4sXyyi5rMUSjlXhQhv3hqhb/vrzOVzHO3cR1LVmMgsEGsJMpfPMbmSBmBm+YnrwM7XdOvv6LZWIl6fqY8YR/b3rMNWzQIBvrhaYi6fk7mu6kXOnzkra/vHoF+4fI2AqwnA1Cfi9TEy/dixTtgSuP50hui2VqCcQjPLT1zsRBfgvUcOk05r9Ad/BeDawpv0HjnM8OgYrCAjxE508uXsmHyaltmwIQFYq2z59WdVLwJwKBplNqHQ7NmF/8NA2feXHNnCEoeiUX6anKwYayKz4ATjTODkWwdJqhpapoS6JlBAggOc/m69kjd7dpEtLNEZCosVTxd6OBrYx9dTP9ZOoG/PAUamH5sKy2xCkb+zhSXHGRl9tWclIpQ10LfngG0kNtSAsPd6PuGLz09W+J7/9opj+9C5AWIE5Zh2Gqi6Ggo1A/QdP2broyjztu3C35g9dlZVhP5GN4sr5c6pjP1CEwp1kNIKFe3C3zpOzQT8jW6ZPgDx8Qm6u2IVfooyb0suPj4BIIsRwJ/Bl2HeTMRRhNaldejcADBY4Xvn+6uEQh0V7UPnBviyNSaLkZiIsQo6EhAiFKq9Hb9PW4uPNr/H5JfSCvQdP2aKgJj5R9vfMI2n6kW8NFdgVRXh4moJVS8S7bTfoKYyOVKZXJlcSzlljZ9J1H5VLzpuch01IDrejt8npRVMs5+cTgLruhDv2vweUlqB7q4YcSB14Ua1+VUnIMCjnWFSWqH8txbq+PgEijLPqZP98r0xKkZrb3CjPi86ErD9BFbwNr9HzrIWcKEDKGfBOy+1M60kNxcB4+Bi9rWCpy7cQHtWkikYawlCBh4oSQJesxAdRSjB14R2+co1gJrBjfuBalt1xwhYv3co1EF3V6xm8PYGtwSPeH1omU1WQiOwFVzowZgN/9WqbslEhevuisk8b/N7JLAR3Dr7LSEgBv5m8JIUVMTrIzo8WBVcnKauP52xLes1E7ATVDjgZ7J3gD9OfFDhI3ZA4YBf7qY2Ois6i7DKwHP5HJGrd+Va4eQTawlWnC+tZjqYqOOfAhDoulSV9f81I47t2XCr7oeczHg+fKF3REa793AKNZ+t1MDNWyN4m5rqTkCYowj3r93l3Hs4xd4O8z1BYn6B9w++DWA6HdXib9zeVyVgdRYnHuPGYjahyNPR7B1Fks4WluTqF/A2S0KzCYV8sWiKcNUd0X7LjZbd+56Ly/RcXN7QV/hbP2+FCO89nHohGhB3BLafYFpJsrqjPiQa/i4S8Daj5rOs7mgyR8DoWE8CRgyX8eWu3a/V7arezpZ+f+L6F15dTbzfguSaAAAAAElFTkSuQmCC" alt="gothic_manor" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">gothic_manor</span>
+          <span class="badge-pass">51/51</span>
+        </div>
+        <div class="ts-sub">고딕 캐노피 침대</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:20%"></div></div>
+        <div class="ts-foot">
+          <span>6 배치</span>
+          <span class="pal-tag">gothic-manor</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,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" alt="steampunk_city" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">steampunk_city</span>
+          <span class="badge-pass">38/38</span>
+        </div>
+        <div class="ts-sub">스팀펑크 보일러</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:15%"></div></div>
+        <div class="ts-foot">
+          <span>4 배치</span>
+          <span class="pal-tag">fable-city</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAwCAYAAABwrHhvAAAEJElEQVR4nM2YfUwbZRzHPxCyLGqWqDEkB9mWC7WYmFk2F6DThoBli5lZY4QMkc2RGQ3CWBYngyHORYdoJLwYX5oAA9kkshm3JcpGXAKDhk2RjaApgyAl0FiadRvRxT/Mzj/Olh4t7R20yPef+z6vv09/d/c89xRWk4zmHGmlY8T4F27cnJFeys2PKsCZb07x1OMJvrhx/o3WplZqP6mJKoC1qVVRVgBcungJ54wzqgAjIyOKcuzCDkKCQOG+AoQEQbXPyjT5xofzHo8nNMBKKwBg6Jch31WLd7lcuFyusH6h4hZWpGxOUVzV+vj4eFV+dHRUEc+XAZ0hQ8renh1AGGmZTCYeXb/JtxYoMuBN547sLE3+CX2SIr1qfFAAb7ocDocm7z9Wjfe/Df/7WxAH8v237NpJv+0qAA7HlC9d0fCF+/bQ3NIm3ZoajokzmnOk8iNv0dt7ZckpXYp/71gl9Q2fSXG27s6YQ263ZNm1U13OIqR3j73PralheVPSGTKkGzdnJJ0hQ1pJD37bsdGcI3mfTr1eT7S9rbszRgEAcLrhIwnAkJbK9QH5gYyGf/nA2764CgCArJRU1V9Fnd2NAOSYS9QO4cehq4qYAXvB+PT890BSooD79h2GJ0cDQAFG+rokk6UqaBvIP8Z9+w53/7q3KNCyFqJQwdUqAKDVWkPR3heXO69C1e+ULDpnVJbijj6r1NFnVfUsRQUgv+ZrfpuaVtU34CFcqqpOV0kAraUt7M17VvW4iAEc77fLJjed1tIWHLnpZEUC4EFRT7qoD3s/Pz5cy+HCIirKy7BMuanalsxWSylHXytcOsC9h+OpKC9T1P3kvsjWx7b7yqcGvyJ/SwEAFeVldJ45S76QwmTPn0xylrtrH1o6gFcnqudPS+b9BkV5Q7bAieoaLnedI7OwSDGuoCCfnp6e5QO41ggA/Nwup7O9bXYe4L/2QeeMr58WqQJ4RFzP2k3yG2urPc7+g5W88XQsHqedyu9tCJaNAPx6/nPMzXJ2/h6+rwpA0zrgcdq59uRmTMmJeJx2RduRrnbMzTV8uOMVLVNqew1ftTnJXCcHAzhplFP+/MYMX59eu7oFSDPASaPA7i+m4Rm/9Brly7fnL2sKqgkgIUHAWpzHHGAthu+ut2AtzpMb/7kCMF+OBkBdfSN1H+zm4NGO+boe+UOk6k0Da35/gLr6xugBiKJIQ9M1RFEMaGv/YS5ovb8isg4ATExMqO0KEBbMq9VxNAul6fsTJMaKpKWlapp4dtbNwHhvBAAmpkEEZpX1A+O9/DHpwvJcTtBx3vZwUnxUXujuD9h2i0sOhJ0klD5tbAioe8G8Lfi5YM/rh0Lu+2Nj4+h0SSEDqunT9mVtcIANyVui/lctgMM+uPjJaF28bkUg5lxjgWfDlQLxBl8V+hdKkDiIRHpEAgAAAABJRU5ErkJggg==" alt="sengoku_edo" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">sengoku_edo</span>
+          <span class="badge-pass">24/24</span>
+        </div>
+        <div class="ts-sub">에도 신사 쵸즈야</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:9%"></div></div>
+        <div class="ts-foot">
+          <span>3 배치</span>
+          <span class="pal-tag">sengoku-edo</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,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" alt="desert_east" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">desert_east</span>
+          <span class="badge-pass">20/20</span>
+        </div>
+        <div class="ts-sub">오아시스 팔각 분수</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:8%"></div></div>
+        <div class="ts-foot">
+          <span>2 배치</span>
+          <span class="pal-tag">fable-city</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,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" alt="wasteland_ruins" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">wasteland_ruins</span>
+          <span class="badge-pass">18/18</span>
+        </div>
+        <div class="ts-sub">황무지 고철 노점</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:7%"></div></div>
+        <div class="ts-foot">
+          <span>2 배치</span>
+          <span class="pal-tag">wasteland-ruins</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAE00lEQVR4nO1Zf2hbRRz/dFapol3QCCYsWWDdcEzY6CrGUuzWpVK2WqRbSqwlBixj0v0Rp5b5q6gbqLHM/NG6MSJ0JantstVRxhi2tGmtmmpWRCiWLozkrU2HBKy16izC84/1veby7l5e8vLsNvxAeXff+969z+fue9+79AH/4y7GUjjCrzUHVfhrmddcwDqtX6A17ngBBWoH+DPyDv/L5BOwHHSIY/mjIWroNJXsUv2+dBSqHeCBsuM5k1oKR/gHrWWqROV9RgD25r3/voLbbwVoeGPsjBbDUpGzAH80xHPRIon9rRqrJqvKgiYrkAn+aIgPx2LUtg6bK6sJUCXg5ad2SGyvLvP84h9/0zsMgU8n6NFF0bpQkjOHrAT4oyE+NRU+/YJb4jM1cFLRWI4SGwBgEjY49Kv2jmwIIUsBSvP4vrdPiGX3kXJ4T3wLALDWG0W789DxbF7NhKoQ2vu6lahfag+rIpMLVAlgEa6vqxLLXHS1nsC0aG92uyT9fN4uALdOd6UHpGIB47FZfmx6liDW7HYhUbhKShDUPzCMkPNZ3FO6E+e5UWoICWRpyOZ0V51GWauQ/CmKA91fwX2knLB3ft4re8Uu1pv5xSSnWEBGx2K9me/p64Nukwmb1+sl7ceu9IrlS+1hTA2cxKfDE9SxEoXT2BovwvrKx0A7BH3eLrxm3wUACAaDmIz8gEximCsgEI/H4ojH4tBtMuHF9y9L/K5NS1egf2BYLKdnoe17KhD7JwpzyU2iT9vhXqJut9tht9sRDAZ5OSESAQLxQCCAQCAg2rfvqaAK/e4LL67+lqS25YLxb8aJusFowL66Oswn5qlCCAGp5GlwHdYR9a6OBapfpixU/YhV0odzF8Hn7cLVIiM230xI2g1GA0rLnsRkBMQeEQXIkR8dGUFL21Em4XTIhRAA7O/zSvokLsQAADM9ZzEDYEtjg0QITUReLnNuT7dY/tr7Zj6GVAyqgNGREbFcuXu3WH68doHwm76oow6aKYQ+qmki/I9e9jMJsrgIYK6AZ7ATrdUtiginI1MIyRF+2LWSLJZXbZPHTCh99zrVf01+DxyykZv41FAYyfBKOl556BsbFI3FFJA++/nEqSHp2aG33hIlCkkBa/YBhgBarO3dUct4aQ1h21b3CkGi7Ron1md6AMePNioRGnEWl1SI+bRYb+Y//NiDOMcxnf3dZ7D0672EAOPzFsIncSFG2JTUU8lvaWxA1aPsyP5+YoK4YhCnmhIRqUKc59yyfkrRfcCbkTggJQ9QLnNKV8Iz2EnYKoZv4LM5eeEC3ntuEf06MpRaq1vQ5HwpK/JUAQIEIRstGyVtB5ubqX1O+3zyzHPo3/5Ju+ytVNG9W06MFshEOhVUh2K9+bb8MEETxFRYVeuQiDCZTRK/h+q3EXWrxSKW95srAQDnuVHRlv4Prd/7pyRjXuekeX/4Ym/2IbR15zOECIPByHLNK+bnyVvoz1fGmDwV/aTsPO3D0NCgaPvybJ8afkyUWcsJ8nPxWMZ9kPMXmsUkV5D6BwAbTGZsMJnh7P1A9snqnws0+cQk7APWM5/QRICwUVnPfOLu/8hH28S0NAcAN+ZmqfZ08Ovo82YwGLPexIoEKGKlEVQJWGvyqVB1FxLwXwpSk1rvKPwLbls1VzUJa7YAAAAASUVORK5CYII=" alt="cyberpunk_city" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">cyberpunk_city</span>
+          <span class="badge-pass">8/8</span>
+        </div>
+        <div class="ts-sub">홀로 시티 투영 테이블</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:6%"></div></div>
+        <div class="ts-foot">
+          <span>1 배치</span>
+          <span class="pal-tag">hunter-gate</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="ts-card">
+      <div class="thumb-box">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEaElEQVR4nM2WX0hbVxzHP5Zi3dYVa0VjtBpRS9QsxFBWcYqSh+J8sp2jTmQLtKxu4CjDh1HK6rqulD1I6UB0yAhF/EP7EPZgXUuDpZlrIWgoMQ2do/6J8RpsHVaYEzF7SO9prvdGI+vKvnA55/x+v/M93/O79/7Ogf8jpN7ayOvi2q1lTK1tROolomseToo38WyDQUF86caUZux2XLviLSD5g/FcnG0wRL7uaifdn0p4NJWmRh11FkPcnW7FpRLQevJkZNeeStKbz1FXcXzL9H3cZ+HM1RT8vkVNfyJcKgF/PFraak2BleAIiz/G31miXOIbKDVUayqU7UvL88LmcEFTYwB/xiL4wOFcxzuTjD7tkODYvy8rLhfAxNTdJCGg1FAd+e3+dwA0Hu9QTJLtM+42TrTtodhUjD43h3ZHkHa7l74BiTdzaimIhMlae87EX2uct8+hL2/l0oU+BVd3V6von24hMjF1N0lkIOUtHc7+Ya517uPxL834fYvYj8Lwz14AStKicck5NcAkALpCIyBpJY4xT0DFNeaxquIUv6G1woJrFGzvgt/nxtrgEL7VQK9iYtfFVaTJAE2NOsDLZ9/qFX7rYSMByYixMMqlL7+MHDHmCYg49W8YuoI0GcDrW+en9mbN3e0N94h+34BE34BEVdGYmur+V4JrqKdNk0tViKwNDoacI+gs0fGQc4S6+hrhXwuOsJJ7CrPt2gtLsvBVZiq59OWXcXkCgmvME8B62BhfQEZ6tLWfqmEzZjaNKypsLMxGP7yNggIWZsOw9lw1b/OCm6EQENauJ/8pFAJy83RxA5fXjcAT9Lk5AOhzc0Q/NBMk82AGG2SA7xElpnRyLfG5zBYd3T23XwrI0x/A2T+8tdSQG8jmztDtbXfVNyDh7eigtk79222G6oQqNVRH8vQHVIHffxmi3WFhYTZM5sEM8f7nk98WBaj0jWTcC9Nc+WIDxy2zimM69FRUQBmax3FB8X6Vze97CEDZe1ZCM9EzoLM/G5fTzY3BfEWs17euyTMdeoo+7VAk9OyxEKEp4MSH7yvGg9dvUmJKB89L2ztJG1pTAbCYduMNQdWRMoXddWdSFat5HzBbdKJaDV6/CaA4crsurnLBkcrenBps9ZV09mdz3j4n/HIGAO49GAfA4XBpio17IdmMElO66LecS+HYJ8usBEdwOd2YbaN848gWfotJM7H/ToCcgfFf1SW3MjNPMY7NwCsTEJuB7bCTDCQcqXXt+vyjOeaTzWShLME7yUDCAmz1lZSYvC9GoRhP7OJ/A2n4fYt4Y0O2QMKvAODop8/QFRoVrWyPbc9cTZxWM/KhVxKnmFwTXE43HxyrUrV+36JmK0OuBXa7bXsB8tU5NCMpnqojZThumVVtUX5+3La2zooU/lPxAFiMJoUAURJLDdWR7q5WzFucYvGytVOcbvlBeSuWIe84FvcejKtKaizknWnh9ydPKMrP1/TJZ4IiAwmIf2VYWp5HIUBW9boEyCfiPwVv3jKbuMyeAAAAAElFTkSuQmCC" alt="atlas_biome_interior" />
+      </div>
+      <div class="ts-meta">
+        <div class="ts-top">
+          <span class="ts-name">atlas_biome_interior</span>
+          <span class="badge-pass">6/6</span>
+        </div>
+        <div class="ts-sub">판타지 황금 성배 제단</div>
+        <div class="ts-bar"><div class="ts-fill" style="width:6%"></div></div>
+        <div class="ts-foot">
+          <span>1 배치</span>
+          <span class="pal-tag">fable-city</span>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="part-box">
+    <div>
+      <div class="part-title">Part 1 · 구형 은퇴 & 추천 누수 차단 (코드 반영)</div>
+      <div class="part-list">
+        <span>• retiredObjects.json +1,650건 (누적 6,340건)</span>
+        <span>• handInterior · interiorCatalog · roomParts · objectGenTool 차단</span>
+        <span>• Carbon/ogv2 교체작 611건 보존 · typecheck:app 0 오류</span>
+      </div>
+    </div>
+    <div>
+      <div class="part-title">Part 2 · 골드 에셋 정본 위치 (gold-v2)</div>
+      <div class="part-list">
+        <span>• tiledata/ogv2-cull-remake/gold-v2/&lt;tileset&gt;/pieces/</span>
+        <span>• 각 타일셋별 qa/all/gallery.html 4× 검수 시트 완비</span>
+        <span>• 폐기된 1차 벌크(shard-1..4) 정리 대기</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

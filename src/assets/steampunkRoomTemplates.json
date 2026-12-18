@@ -13,12 +13,42 @@
         "floor": "sp-v2-flr-workshop-plank",
         "wall": "sp-v2-iwall-brick-pipe",
         "items": [
-          { "t": "o", "id": "sp-v2-in-parts-pigeonhole-shelf", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-tool-pegboard-cabinet", "x": 6, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-grandfather-gear-clock", "x": 10, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-clockmaker-workbench", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-gear-lathe-machine", "x": 6, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-automaton-assembly-frame", "x": 9, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-parts-pigeonhole-shelf",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-tool-pegboard-cabinet",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-grandfather-gear-clock",
+            "x": 10,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-clockmaker-workbench",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-gear-lathe-machine",
+            "x": 6,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-automaton-assembly-frame",
+            "x": 9,
+            "y": 5
+          }
         ]
       },
       {
@@ -31,10 +61,30 @@
         "floor": "sp-v2-flr-oak-herringbone",
         "wall": "sp-v2-iwall-brass-wainscot",
         "items": [
-          { "t": "o", "id": "sp-v2-in-pneumatic-tube-terminal", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-parts-pigeonhole-shelf", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-blueprint-drafting-table", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-brass-orrery-globe", "x": 6, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-pneumatic-tube-terminal",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-parts-pigeonhole-shelf",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-blueprint-drafting-table",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-orrery-globe",
+            "x": 6,
+            "y": 5
+          }
         ]
       },
       {
@@ -47,12 +97,42 @@
         "floor": "sp-v2-flr-boiler-ironplate",
         "wall": "sp-v2-iwall-riveted-boiler",
         "items": [
-          { "t": "o", "id": "sp-v2-in-boiler-furnace-core", "x": 2, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-brass-pressure-manifold", "x": 6, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-copper-condenser-vat", "x": 9, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-iron-catwalk-stairs", "x": 1, "y": 4 },
-          { "t": "o", "id": "sp-v2-in-coal-hopper-bin", "x": 4, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-valve-control-desk", "x": 8, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-boiler-furnace-core",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-pressure-manifold",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-copper-condenser-vat",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-iron-catwalk-stairs",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-coal-hopper-bin",
+            "x": 4,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-valve-control-desk",
+            "x": 8,
+            "y": 5
+          }
         ]
       },
       {
@@ -65,10 +145,30 @@
         "floor": "sp-v2-flr-boiler-ironplate",
         "wall": "sp-v2-iwall-brick-pipe",
         "items": [
-          { "t": "o", "id": "sp-v2-in-tool-pegboard-cabinet", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-boiler-furnace-core", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-coal-hopper-bin", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-coal-hopper-bin", "x": 6, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-tool-pegboard-cabinet",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-boiler-furnace-core",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-coal-hopper-bin",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-coal-hopper-bin",
+            "x": 6,
+            "y": 5
+          }
         ]
       },
       {
@@ -81,12 +181,42 @@
         "floor": "sp-v2-flr-brass-inlay-stone",
         "wall": "sp-v2-iwall-clockwork-arch",
         "items": [
-          { "t": "o", "id": "sp-v2-in-brass-pressure-manifold", "x": 2, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-voltaic-coil-rack", "x": 6, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-copper-condenser-vat", "x": 9, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-steam-turbine-dynamo", "x": 2, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-iron-catwalk-stairs", "x": 7, "y": 4 },
-          { "t": "o", "id": "sp-v2-in-vertical-piston-press", "x": 10, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-pressure-manifold",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-voltaic-coil-rack",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-copper-condenser-vat",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-steam-turbine-dynamo",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-iron-catwalk-stairs",
+            "x": 7,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-vertical-piston-press",
+            "x": 10,
+            "y": 5
+          }
         ]
       },
       {
@@ -99,10 +229,30 @@
         "floor": "sp-v2-flr-boiler-ironplate",
         "wall": "sp-v2-iwall-clockwork-arch",
         "items": [
-          { "t": "o", "id": "sp-v2-in-brass-pressure-manifold", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-departure-flap-board", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-valve-control-desk", "x": 1, "y": 4 },
-          { "t": "o", "id": "sp-v2-in-battery-jar-bank", "x": 6, "y": 4 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-pressure-manifold",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-departure-flap-board",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-valve-control-desk",
+            "x": 1,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-battery-jar-bank",
+            "x": 6,
+            "y": 4
+          }
         ]
       },
       {
@@ -115,12 +265,42 @@
         "floor": "sp-v2-flr-brass-inlay-stone",
         "wall": "sp-v2-iwall-brass-wainscot",
         "items": [
-          { "t": "o", "id": "sp-v2-in-voltaic-coil-rack", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-pneumatic-tube-terminal", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-voltaic-coil-rack", "x": 9, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-battery-jar-bank", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-blueprint-drafting-table", "x": 4, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-automaton-assembly-frame", "x": 9, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-voltaic-coil-rack",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-pneumatic-tube-terminal",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-voltaic-coil-rack",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-battery-jar-bank",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-blueprint-drafting-table",
+            "x": 4,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-automaton-assembly-frame",
+            "x": 9,
+            "y": 5
+          }
         ]
       },
       {
@@ -133,10 +313,30 @@
         "floor": "sp-v2-flr-victorian-checker",
         "wall": "sp-v2-iwall-brass-wainscot",
         "items": [
-          { "t": "o", "id": "sp-v2-in-copper-condenser-vat", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-parts-pigeonhole-shelf", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-alchemical-glass-distiller", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-brass-orrery-globe", "x": 6, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-copper-condenser-vat",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-parts-pigeonhole-shelf",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-alchemical-glass-distiller",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-orrery-globe",
+            "x": 6,
+            "y": 5
+          }
         ]
       },
       {
@@ -149,12 +349,42 @@
         "floor": "sp-v2-flr-station-terrazzo",
         "wall": "sp-v2-iwall-mahogany-pub",
         "items": [
-          { "t": "o", "id": "sp-v2-in-brass-ticket-booth", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-departure-flap-board", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-cast-iron-potbelly-stove", "x": 9, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-gas-chandelier-rug", "x": 5, "y": 4 },
-          { "t": "o", "id": "sp-v2-in-station-oak-bench", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-luggage-steamer-stack", "x": 9, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-ticket-booth",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-departure-flap-board",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-cast-iron-potbelly-stove",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-gas-chandelier-rug",
+            "x": 5,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-station-oak-bench",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-luggage-steamer-stack",
+            "x": 9,
+            "y": 5
+          }
         ]
       },
       {
@@ -167,12 +397,42 @@
         "floor": "sp-v2-flr-oak-herringbone",
         "wall": "sp-v2-iwall-mahogany-pub",
         "items": [
-          { "t": "o", "id": "sp-v2-in-oak-wardrobe-trunk", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-grandfather-gear-clock", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-cast-iron-potbelly-stove", "x": 8, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-victorian-canopy-bed", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-leather-chesterfield-sofa", "x": 6, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-gramophone-horn-stand", "x": 9, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-oak-wardrobe-trunk",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-grandfather-gear-clock",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-cast-iron-potbelly-stove",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-victorian-canopy-bed",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-leather-chesterfield-sofa",
+            "x": 6,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-gramophone-horn-stand",
+            "x": 9,
+            "y": 5
+          }
         ]
       },
       {
@@ -185,12 +445,42 @@
         "floor": "sp-v2-flr-velvet-pub-carpet",
         "wall": "sp-v2-iwall-mahogany-pub",
         "items": [
-          { "t": "o", "id": "sp-v2-in-brass-beer-tap-backbar", "x": 2, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-cast-iron-potbelly-stove", "x": 9, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-grandfather-gear-clock", "x": 11, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-mahogany-brass-bar", "x": 2, "y": 4 },
-          { "t": "o", "id": "sp-v2-in-pub-round-table-set", "x": 2, "y": 6 },
-          { "t": "o", "id": "sp-v2-in-pub-round-table-set", "x": 8, "y": 6 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-beer-tap-backbar",
+            "x": 2,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-cast-iron-potbelly-stove",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-grandfather-gear-clock",
+            "x": 11,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-mahogany-brass-bar",
+            "x": 2,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-pub-round-table-set",
+            "x": 2,
+            "y": 6
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-pub-round-table-set",
+            "x": 8,
+            "y": 6
+          }
         ]
       },
       {
@@ -203,11 +493,36 @@
         "floor": "sp-v2-flr-oak-herringbone",
         "wall": "sp-v2-iwall-mahogany-pub",
         "items": [
-          { "t": "o", "id": "sp-v2-in-cast-iron-potbelly-stove", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-grandfather-gear-clock", "x": 7, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-gas-chandelier-rug", "x": 4, "y": 3 },
-          { "t": "o", "id": "sp-v2-in-leather-chesterfield-sofa", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-gramophone-horn-stand", "x": 7, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-cast-iron-potbelly-stove",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-grandfather-gear-clock",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-gas-chandelier-rug",
+            "x": 4,
+            "y": 3
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-leather-chesterfield-sofa",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-gramophone-horn-stand",
+            "x": 7,
+            "y": 5
+          }
         ]
       },
       {
@@ -220,12 +535,42 @@
         "floor": "sp-v2-flr-airship-teak",
         "wall": "sp-v2-iwall-airship-cabin",
         "items": [
-          { "t": "o", "id": "sp-v2-in-pneumatic-tube-terminal", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-departure-flap-board", "x": 5, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-brass-pressure-manifold", "x": 8, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-airship-helm-wheel", "x": 5, "y": 4 },
-          { "t": "o", "id": "sp-v2-in-valve-control-desk", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-navigation-chart-table", "x": 8, "y": 5 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-pneumatic-tube-terminal",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-departure-flap-board",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-pressure-manifold",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-airship-helm-wheel",
+            "x": 5,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-valve-control-desk",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-navigation-chart-table",
+            "x": 8,
+            "y": 5
+          }
         ]
       },
       {
@@ -238,24 +583,105 @@
         "floor": "sp-v2-flr-airship-teak",
         "wall": "sp-v2-iwall-airship-cabin",
         "items": [
-          { "t": "o", "id": "sp-v2-in-oak-wardrobe-trunk", "x": 1, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-pneumatic-tube-terminal", "x": 7, "y": 2 },
-          { "t": "o", "id": "sp-v2-in-navigation-chart-table", "x": 6, "y": 4 },
-          { "t": "o", "id": "sp-v2-in-iron-frame-bunk-bed", "x": 1, "y": 5 },
-          { "t": "o", "id": "sp-v2-in-brass-orrery-globe", "x": 7, "y": 6 }
+          {
+            "t": "o",
+            "id": "sp-v2-in-oak-wardrobe-trunk",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-pneumatic-tube-terminal",
+            "x": 7,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-navigation-chart-table",
+            "x": 6,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-iron-frame-bunk-bed",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "sp-v2-in-brass-orrery-globe",
+            "x": 7,
+            "y": 6
+          }
         ]
       }
     ]
   },
   "programs": {
     "steampunk_city": {
-      "sp_workshop": [{ "map": "sp-workshop", "kinds": ["clockwork_workshop", "blueprint_study"] }],
-      "sp_boiler": [{ "map": "sp-boiler-room", "kinds": ["boiler_core", "coal_bunker"] }],
-      "sp_engine": [{ "map": "sp-engine-room", "kinds": ["turbine_hall", "valve_control"] }],
-      "sp_lab": [{ "map": "sp-lab", "kinds": ["voltaic_lab", "alchemical_room"] }],
-      "sp_inn": [{ "map": "sp-inn", "kinds": ["inn_lobby", "victorian_suite"] }],
-      "sp_tavern": [{ "map": "sp-tavern", "kinds": ["brass_taproom", "snug_lounge"] }],
-      "sp_airship": [{ "map": "sp-airship-cabin", "kinds": ["airship_bridge", "chart_cabin"] }]
+      "sp_workshop": [
+        {
+          "map": "sp-workshop",
+          "kinds": [
+            "clockwork_workshop",
+            "blueprint_study"
+          ]
+        }
+      ],
+      "sp_boiler": [
+        {
+          "map": "sp-boiler-room",
+          "kinds": [
+            "boiler_core",
+            "coal_bunker"
+          ]
+        }
+      ],
+      "sp_engine": [
+        {
+          "map": "sp-engine-room",
+          "kinds": [
+            "turbine_hall",
+            "valve_control"
+          ]
+        }
+      ],
+      "sp_lab": [
+        {
+          "map": "sp-lab",
+          "kinds": [
+            "voltaic_lab",
+            "alchemical_room"
+          ]
+        }
+      ],
+      "sp_inn": [
+        {
+          "map": "sp-inn",
+          "kinds": [
+            "inn_lobby",
+            "victorian_suite"
+          ]
+        }
+      ],
+      "sp_tavern": [
+        {
+          "map": "sp-tavern",
+          "kinds": [
+            "brass_taproom",
+            "snug_lounge"
+          ]
+        }
+      ],
+      "sp_airship": [
+        {
+          "map": "sp-airship-cabin",
+          "kinds": [
+            "airship_bridge",
+            "chart_cabin"
+          ]
+        }
+      ]
     }
   }
 }

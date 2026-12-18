@@ -42,8 +42,8 @@ import type { DailyWeatherConfig, DailyWeatherRule, Season, WeatherKind } from "
 import { el } from "@/util/dom";
 import { toast } from "@/util/toast";
 
-/** 날씨 종류는 다섯으로 고정 — "잔잔함 → 거침" 순으로 세워 막대가 그라데이션처럼 읽힌다. */
-const WEATHER_KINDS: readonly WeatherKind[] = ["none", "fog", "rain", "snow", "storm"];
+/** 날씨 종류 — "잔잔함 → 거침" 순으로 세워 막대가 그라데이션처럼 읽힌다. */
+const WEATHER_KINDS: readonly WeatherKind[] = ["none", "petals", "meteor", "fog", "rain", "snow", "storm"];
 const SEASON_LABEL: Record<Season, string> = { spring: "봄", summer: "여름", fall: "가을", winter: "겨울" };
 const WEATHER_LABEL: Record<WeatherKind, string> = {
   none: "맑음",
@@ -51,6 +51,8 @@ const WEATHER_LABEL: Record<WeatherKind, string> = {
   storm: "폭풍",
   snow: "눈",
   fog: "안개",
+  meteor: "유성우",
+  petals: "꽃잎",
 };
 /**
  * 종류별 색 대신 **단일 액센트의 농도 램프**를 쓴다. DB 모달은 --db-studio-* 토큰만
@@ -58,10 +60,12 @@ const WEATHER_LABEL: Record<WeatherKind, string> = {
  * 구분하는 편이 임의의 새 hex 를 들이는 것보다 낫다.
  */
 const WEATHER_SHADE: Record<WeatherKind, string> = {
-  none: "0.16",
-  fog: "0.34",
-  rain: "0.54",
-  snow: "0.72",
+  none: "0.14",
+  petals: "0.24",
+  meteor: "0.32",
+  fog: "0.42",
+  rain: "0.58",
+  snow: "0.76",
   storm: "0.94",
 };
 

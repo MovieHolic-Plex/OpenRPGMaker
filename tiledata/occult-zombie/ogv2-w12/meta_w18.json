@@ -98,10 +98,16 @@
   },
   {
     "id": "oz-bld-abandoned-hospital",
-    "name": "폐쇄된 세광병원 본관",
+    "name": "폐쇄된 종합병원 본관",
     "type": "building",
     "w": 9,
     "h": 9,
+    "signSlot": {
+      "dx": 2,
+      "dy": 6,
+      "w": 5,
+      "h": 1
+    },
     "tags": [
       "occult-zombie",
       "building",
@@ -110,14 +116,20 @@
       "talisman",
       "korean"
     ],
-    "description": "판자로 못질된 병실 창문과 붉은 부적, 파란 옥상 물탱크, 깨진 응급실 현관과 선명한 세광병원 간판이 있는 폐병원"
+    "description": "판자로 못질된 병실 창문과 부적, 파란 옥상 물탱크, 에메랄드 의료 십자·심전도(ECG)·병상 픽토그램 간판이 있는 폐병원 본관"
   },
   {
     "id": "oz-bld-shaman-shrine",
-    "name": "천지신당 무당 점집",
+    "name": "당산 신당 무당 점집",
     "type": "building",
     "w": 6,
     "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
     "tags": [
       "occult-zombie",
       "building",
@@ -126,14 +138,20 @@
       "occult",
       "korean"
     ],
-    "description": "오색 만장기 대나무 장대와 붉은 만(卍)/태극 등롱, 장독대, 천지신당 한글 현판이 걸린 기와 점집"
+    "description": "오방기 대나무 신장대와 청사초롱, 장독대, 황금 연꽃·삼족오·무구 방울 목각 현판이 걸린 기와 점집"
   },
   {
     "id": "oz-bld-looted-mart",
-    "name": "약탈당한 우리마트",
+    "name": "약탈당한 동네 마트",
     "type": "building",
     "w": 7,
     "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 5,
+      "h": 1
+    },
     "tags": [
       "occult-zombie",
       "building",
@@ -142,7 +160,7 @@
       "zombie",
       "korean"
     ],
-    "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 우리마트 한글 간판이 있는 약탈당한 동네 마트"
+    "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 카트·사과·음료병 바구니 픽토그램 간판이 있는 약탈당한 동네 마트"
   },
   {
     "id": "oz-bld-old-redbrick-villa",
@@ -166,6 +184,12 @@
     "type": "structure",
     "w": 7,
     "h": 5,
+    "signSlot": {
+      "dx": 2,
+      "dy": 1,
+      "w": 4,
+      "h": 1
+    },
     "tags": [
       "occult-zombie",
       "structure",
@@ -174,7 +198,7 @@
       "quarantine",
       "korean"
     ],
-    "description": "모래주머니 벙커와 위장막 초소, 적백 차단봉, 격리구역 한글 경고판이 설치된 군 방역 검문소"
+    "description": "모래주머니 벙커와 위장막 초소, 차단봉, 생물재해(☣)·정지 팔각 방패 픽토그램 갠트리가 설치된 군 방역 검문소"
   },
   {
     "id": "oz-bld-subway-shelter-entrance",
@@ -182,6 +206,12 @@
     "type": "structure",
     "w": 5,
     "h": 5,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1
+    },
     "tags": [
       "occult-zombie",
       "structure",
@@ -190,7 +220,7 @@
       "quarantine",
       "korean"
     ],
-    "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 대피소 계단 캐노피와 선명한 대피소 한글 표지판"
+    "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 전동차·대피 방패·화살표 픽토그램 캐노피 계단 입구"
   },
   {
     "id": "oz-bld-decon-medical-tent",
@@ -206,7 +236,7 @@
       "decon",
       "biohazard"
     ],
-    "description": "공기주입식 노란 방역 에어텐트와 외부 고압 산소통, 생물재해(☣) 및 적십자 표식이 붙은 야전 진료소"
+    "description": "공기주입식 방역 에어텐트와 외부 고압 산소통, 생물재해(☣)·제독 샤워 물방울·에메랄드 의료 십자 표식이 붙은 야전 진료소"
   },
   {
     "id": "oz-bld-sealed-ancestral-祠",

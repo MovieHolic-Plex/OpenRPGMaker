@@ -399,8 +399,19 @@ function normalizeMapRegion(
       }
     }
   }
+  if (!jsonEqual(original.structurePlacements, map.structurePlacements)) {
+    const oldList = original.structurePlacements ?? [];
+    const newList = map.structurePlacements ?? [];
+    const inRect = (p: { readonly x: number; readonly y: number; readonly w: number; readonly h: number }) =>
+      p.x >= x && p.y >= y && p.x + p.w <= x + w && p.y + p.h <= y + h;
+    if (!jsonEqual(oldList.filter(p => !inRect(p)), newList.filter(p => !inRect(p)))) {
+      report(`${label}의 선택 영역 바깥 기물 배치`);
+    }
+  }
   const normalized = { ...map };
   for (const key of MAP_TILE_KEYS) Object.assign(normalized, { [key]: original[key] });
+  if ("structurePlacements" in original) normalized.structurePlacements = original.structurePlacements;
+  else delete normalized.structurePlacements;
   return { ...after, maps: { ...after.maps, [mapId]: normalized }, tilesets: mapRegionPassability(before, after, original, inside) };
 }
 

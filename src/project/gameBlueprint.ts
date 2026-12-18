@@ -151,6 +151,8 @@ export interface GameBlueprint {
   scale?: "small" | "mvp" | "full";
   /** 요청이 싸움이 없어도 된다고 했다고 모델이 적은 값(false) — 청사진 검사가 전투 단계를 요구하지 않는다. 없으면 장르가 정한다. */
   battles?: false;
+  /** 주 전투 엔진 선택(side=측면 턴제, fieldCommand=심리스 현장 전술, action=실시간 2D 액션, monster=몬스터 포획). 생략 시 프로젝트 현재 전투 방식을 유지한다. */
+  battleMethod?: "side" | "monster" | "fieldCommand" | "action";
   /** 판정자가 받는 유일한 글 — 새 플레이어에게 «무엇을 하면 되는지» 한 줄. */
   playerGoal: string;
   /**
@@ -290,6 +292,9 @@ export function normalizeGameBlueprint(value: unknown): GameBlueprint {
     ...(() => { const hud = normalizeBlueprintHud(data.hud); return hud ? { hud } : {}; })(),
     ...(data.scale === "small" || data.scale === "mvp" || data.scale === "full" ? { scale: data.scale } : {}),
     ...(data.battles === false ? { battles: false as const } : {}),
+    ...(data.battleMethod === "side" || data.battleMethod === "monster" || data.battleMethod === "fieldCommand" || data.battleMethod === "action"
+      ? { battleMethod: data.battleMethod }
+      : {}),
     ...(() => { const cast = normalizeCast(data.cast); return cast ? { cast } : {}; })(),
     ...(() => { const world = normalizeWorld(data.world); return world ? { world } : {}; })(),
     ...(() => { const items = shortList(data.items, 8, 30); return items.length ? { items } : {}; })(),
@@ -366,7 +371,7 @@ function normalizePlaces(value: unknown): GameBlueprintPlace[] {
 export function gameBlueprintText(blueprint: GameBlueprint): string {
   return [
     `[이 게임의 청사진 — 짓는 모든 단계는 이 문서의 항목 하나를 구현한다. 바꾸려면 write_blueprint 로 다시 쓴다]`,
-    `제목: ${blueprint.title} · 장르: ${blueprint.genre}`,
+    `제목: ${blueprint.title} · 장르: ${blueprint.genre}${blueprint.battleMethod ? ` · 전투: ${blueprint.battleMethod}` : ""}`,
     `플레이어 목표(새 플레이어가 받는 유일한 안내): ${blueprint.playerGoal}`,
     ...(blueprint.cast ? [`인물: ${[blueprint.cast.hero ? `주인공 ${blueprint.cast.hero.name}${blueprint.cast.hero.role ? `(${blueprint.cast.hero.role})` : ""}` : "", ...(blueprint.cast.companions ?? []).map((p) => `동료 ${p.name}${p.role ? `(${p.role})` : ""}`), blueprint.cast.boss ? `보스 ${blueprint.cast.boss.name}` : ""].filter(Boolean).join(" · ")}`] : []),
     ...(blueprint.world?.premise ? [`세계: ${blueprint.world.name ? `${blueprint.world.name} — ` : ""}${blueprint.world.premise}`] : []),

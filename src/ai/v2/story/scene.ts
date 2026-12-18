@@ -13,6 +13,8 @@ import { decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { sceneContract } from "@/harnesses/romance-scene/runtime";
 import { ROMANCE_IDS } from "@/harnesses/romance-scene/contract";
 import { startStateOf } from "@/project/session";
+import { createBlankProject } from "@/project/defaults";
+import { uiLookFacts } from "@/project/uiLook";
 import { pickPersonGraphic, placeNpcWithGraphic } from "../place/people";
 import { resolveWhere } from "../place/where";
 import { findMap } from "../place/cells";
@@ -111,12 +113,13 @@ function dressPartner(run: BuildRun, mapId: string, event: GameEvent, spec: Scen
 function dressHero(run: BuildRun, mapId: string, partnerKey: string | undefined, warnings: string[]): string | undefined {
   const project = run.ctx.project;
   const map = findMap(project, mapId);
-  if (!map || !/jp_city|jp-|modern|campus|school|city16/i.test(map.tilesetId)) return undefined;
+  if (!map || uiLookFacts(project).era !== "modern") return undefined;
   const leaderId = startStateOf(project).partyActorIds[0];
   const actor = leaderId ? project.database.actors.find((a) => a.id === leaderId) : undefined;
   if (!actor || actor.appearanceId) return undefined;
   const cur = actor.characterResourceId ?? "";
-  if (cur && !/easyrpg-charset-actor|(^|[-_])actor[1-4]\b|^Actor/i.test(cur)) return undefined;
+  const defaultRes = createBlankProject().database.actors.find((a) => a.id === actor.id)?.characterResourceId ?? "";
+  if (cur && cur !== defaultRes && !cur.startsWith("easyrpg-charset-actor") && !cur.startsWith("Actor")) return undefined;
   const pick = pickPersonGraphic(project, map, "남학생", "교복 남학생");
   if (!pick || `${pick.textureKey}#${pick.characterIndex}` === partnerKey) { warnings.push("주인공: 현대 무대에 맞는 사람 그림을 못 찾아 기본 그림 그대로 둔다."); return undefined; }
   const res = run.call("upsert_actor", { actor: { id: actor.id, characterResourceId: pick.textureKey, characterIndex: pick.characterIndex, ...(pick.faceResourceId ? { faceResourceId: pick.faceResourceId } : {}) } });

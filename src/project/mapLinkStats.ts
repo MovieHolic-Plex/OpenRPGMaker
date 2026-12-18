@@ -59,6 +59,19 @@ export function collectMapLinkStats(project: Project, mapId: MapId): MapLinkStat
   };
 }
 
+/** 단일 맵의 나가는 이동(transfer) 대상 맵 서명 — 이벤트 수정 시 다른 맵의 들어오는 문 수 변동 여부를 판별한다. */
+export function mapOutgoingTransferSignature(mapId: MapId, events: readonly GameEvent[]): string {
+  const transfers = eventTransfers(events);
+  if (transfers.length === 0) return "";
+  const targets: string[] = [];
+  for (const { command } of transfers) {
+    if (command.mapId !== mapId) targets.push(command.mapId);
+  }
+  if (targets.length === 0) return "";
+  targets.sort();
+  return targets.join(",");
+}
+
 function linkIndexFor(project: Project): LinkIndex {
   const inputs = linkInputs(project);
   const cached = indexCache.get(inputs);

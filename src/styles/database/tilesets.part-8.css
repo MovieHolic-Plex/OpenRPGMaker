@@ -21,11 +21,11 @@
   }
 }
 
-.tileset-layer-choice.active,
-.tileset-passage-choice.active {
-  background: var(--accent-muted);
-  border-color: var(--accent-border);
-  color: var(--accent);
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-layer-choice.active,
+.database-modal-backdrop .database-modal-window .database-modal-body .tileset-passage-choice.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
 }
 

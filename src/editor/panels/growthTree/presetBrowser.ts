@@ -10,7 +10,7 @@ import { renderGrowthCanvas, type GraphNode } from './canvas';
 import { skillPrerequisiteGraph } from './skillGraph';
 import { editGrowth } from './actions';
 
-export interface PresetBrowserState { presetId: string; treeId?: string; selected?: string; zoom: number; x?: number; y?: number }
+export interface PresetBrowserState { presetId: string; treeId?: string; selected?: string; zoom: number; zoomCustomized?: boolean; x?: number; y?: number }
 export function newPresetBrowserState(): PresetBrowserState { return { presetId: 'bundle-vanguard', zoom: 1 }; }
 
 /** Browsing never reads destination allocation. Only Apply touches the live store. */
@@ -23,7 +23,7 @@ export function presetBrowser(mode: GrowthStudioMode, close: () => void, added: 
   let project = createGrowthPresetPreview(state.presetId);
   let statusMessage = '';
   const selectPreset = (id: string): void => {
-    state.presetId = id; state.treeId = undefined; state.selected = undefined; state.zoom = 1; state.x = 0; state.y = 0;
+    state.presetId = id; state.treeId = undefined; state.selected = undefined; state.zoom = 1; state.zoomCustomized = false; state.x = 0; state.y = 0;
     project = createGrowthPresetPreview(id); statusMessage = ''; draw();
   };
   const draw = (): void => {
@@ -36,8 +36,11 @@ export function presetBrowser(mode: GrowthStudioMode, close: () => void, added: 
     const edges = mode === 'promotion' ? promotionEdges(project) : dependency.edges;
     const ids = mode === 'promotion' ? project.database.classes.map(c => c.id) : [...dependency.portals.map(p => p.id), ...(tree?.nodes.map(n => n.id) ?? [])];
     const positions = arrangeTree(ids, edges);
-    // Keep native-size nodes, bringing the first row into view rather than shrinking to fit.
-    for (const p of Object.values(positions)) { p.x -= 40; p.y -= 44; }
+    // Keep native-size nodes in full browser; in compact strip, compress vertical spacing & fit zoom so branching rows stay unclipped.
+    for (const p of Object.values(positions)) {
+      p.x -= 40;
+      p.y = options.compact ? Math.max(8, Math.round((p.y - 44) * 0.78)) : p.y - 44;
+    }
     const nodes: GraphNode[] = mode === 'promotion' ? project.database.classes.map(c => ({ id: c.id, name: c.name, ...positions[c.id]!, badge: c.name.slice(0, 1),
       iconUrl: resolveAssetResourceUrl(classGrowthArt(project, c)) ?? undefined,
       subtitle: `승급 Lv.${project.database.classes.flatMap(from => from.promotions ?? []).find(path => path.toClassId === c.id)?.requires.level ?? 1} · 스킬 트리 ${project.growth!.skillTrees.filter(t => t.classIds.includes(c.id)).length}개`,
@@ -52,13 +55,17 @@ export function presetBrowser(mode: GrowthStudioMode, close: () => void, added: 
     ];
     if (!ids.includes(state.selected ?? '')) state.selected = mode === 'skill' ? tree?.nodes[0]?.id : ids[0];
     const showTree = (id: string, nodeId?: string): void => { state.treeId = id; state.selected = nodeId; state.x = 0; state.y = 0; draw(); };
-    const graph = renderGrowthCanvas({ nodes, edges, zoom: state.zoom, selected: state.selected, readOnly: true,
+    const maxNodeBottom = nodes.reduce((max, n) => Math.max(max, n.y + 106), 116);
+    const compactZoom = options.compact && !state.zoomCustomized
+      ? Math.max(0.55, Math.min(0.82, Math.floor((144 / maxNodeBottom) * 100) / 100))
+      : state.zoom;
+    const graph = renderGrowthCanvas({ nodes, edges, zoom: compactZoom, selected: state.selected, readOnly: true, compactControls: Boolean(options.compact),
       testIdPrefix: 'growth-preset', label: '프리셋 노드 미리보기 · 미적용',
       onSelect: id => {
         const portal = dependency.portals.find(p => p.id === id);
         if (portal) showTree(portal.tree.id, portal.requirement.nodeId);
         else { state.selected = id; draw(); }
-      }, onMove: () => {}, onArrange: () => {}, onZoom: zoom => { state.zoom = zoom; draw(); },
+      }, onMove: () => {}, onArrange: () => {}, onZoom: zoom => { state.zoom = zoom; state.zoomCustomized = true; draw(); },
     });
     const viewport = graph.querySelector<HTMLElement>('.growth-viewport')!;
     viewport.addEventListener('scroll', () => { state.x = viewport.scrollLeft; state.y = viewport.scrollTop; });
@@ -113,6 +120,9 @@ export function presetBrowser(mode: GrowthStudioMode, close: () => void, added: 
     // 그대로 흘러 무엇인지 알 수 없었다(2026-09-23). 다른 트리로 건너가는 **버튼**만 남긴다.
     if (options.compact) for (const line of Array.from(inspect.querySelectorAll('.growth-note'))) line.remove();
     const showInspect = !options.compact || inspect.childElementCount > 0;
+    if (options.compact) {
+      root.style.gridTemplateRows = showInspect ? 'auto minmax(0, 1fr) auto auto' : 'auto minmax(0, 1fr) auto';
+    }
     root.replaceChildren(toolbar,
       ...(!options.compact ? [el('div', { class: 'growth-preset-collection', children: cards })] : []), graph, ...(showInspect ? [inspect] : []),
       ...(options.compact ? [status] : [el('div', { class: 'growth-preset-details', children: details }),

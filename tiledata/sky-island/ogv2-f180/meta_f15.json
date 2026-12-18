@@ -1,0 +1,106 @@
+[
+  {
+    "id": "si-f18-prop-propeller-repair-rig",
+    "name": "비공정 격납고 4엽 황동 프로펠러 밸런싱 작업대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "hangar",
+      "propeller",
+      "hoist",
+      "toolbox",
+      "repair"
+    ],
+    "description": "강철 I빔 체인 호이스트와 에테르 수평계가 달린 목재·강철 밸런싱 가대에 거치된 4엽 황동 프로펠러와 구리 오일캔·열린 공구함."
+  },
+  {
+    "id": "si-f18-prop-aether-battery-bank",
+    "name": "리벳 강철 스키드 3연장 구리·유리 에테르 축전지 뱅크",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "prop",
+      "hangar",
+      "aether",
+      "battery",
+      "capacitor",
+      "copper"
+    ],
+    "description": "리벳 강철 스키드 팔레트 위에 병렬 구리 모선과 아날로그 충전 계기함으로 연결된 시안빛 발광 에테르 유리 축전 셀 3기."
+  },
+  {
+    "id": "si-f18-prop-cloud-tea-gazebo-set",
+    "name": "셀레스트 파라솔·백색 단조 비스트로 다과 테이블 세트",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "garden",
+      "plaza",
+      "parasol",
+      "bistro-table",
+      "tea-set"
+    ],
+    "description": "8폭 셀레스트·순백 줄무늬 파라솔 아래 백색 단조 의자 한 쌍과 도자기 구름 찻주전자·찻잔 세트가 차려진 야외 다과 테이블."
+  },
+  {
+    "id": "si-f18-prop-sky-well-pulley",
+    "name": "청동 도르래 백대리석 구름이슬 우물",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "garden",
+      "plaza",
+      "well",
+      "pulley",
+      "marble",
+      "cloud-dew"
+    ],
+    "description": "단조 청동 아치 도르래와 삼나무 두레박이 매달려 있고 영롱한 청금·시안빛 구름이슬 수면이 일렁이는 조각 백대리석 저수 우물."
+  },
+  {
+    "id": "si-f18-in-observatory-lens-cradle",
+    "name": "천문대 사파이어 대물렌즈 정밀 연마 크래들",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "interior",
+      "observatory",
+      "lens",
+      "brass",
+      "micrometer",
+      "furniture"
+    ],
+    "description": "금술 벨벳 광학포가 깔린 마호가니 작업대 위에서 3축 황동 마이크로미터 암과 연마제 병으로 대형 볼록 사파이어 망원경 렌즈를 가공하는 크래들."
+  },
+  {
+    "id": "si-f18-in-treasure-sky-chest",
+    "name": "비공정 길드 날개 청동·셀레스트 칠보 금고 상자",
+    "type": "furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "interior",
+      "treasure",
+      "chest",
+      "vault",
+      "gold",
+      "scroll-tube",
+      "furniture"
+    ],
+    "description": "날개 청동 장식과 에테르 보석 자물쇠가 빛나는 셀레스트 칠보 금고 상자와 금화가 쏟아진 붉은 가죽 주머니·수정 해도 보관통."
+  }
+]

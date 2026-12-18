@@ -1,0 +1,60 @@
+{
+  "packId": "joseon-ogv2-terrains-village",
+  "title": "Joseon Village Road, Courtyard, Capital Paving & Farmland Grounds (object-gen-v2 Carbon Medium)",
+  "summary": "6 toroidal-seamless 64x64 (4x4 16px-tile) Joseon/Baram low-contrast village roads, hanok courtyard, capital granite paving, palace bakseok & farmland grounds.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["joseon", "baram", "terrain", "ground", "village", "capital", "farmland", "object-gen-v2", "3/4"],
+  "items": [
+    {
+      "id": "js-trn-dirt-road",
+      "name": "조선 다진 흙길",
+      "w": 4,
+      "h": 4,
+      "place": "ground",
+      "tags": ["조선", "흙길", "도로", "마을", "지형"]
+    },
+    {
+      "id": "js-trn-courtyard",
+      "name": "한옥 마당 고운 황토",
+      "w": 4,
+      "h": 4,
+      "place": "ground",
+      "tags": ["조선", "한옥", "마당", "황토", "마사토", "지형"]
+    },
+    {
+      "id": "js-trn-stone-avenue",
+      "name": "국내성 화강암 석판 길",
+      "w": 4,
+      "h": 4,
+      "place": "ground",
+      "tags": ["조선", "국내성", "도성", "석판길", "화강암", "지형"]
+    },
+    {
+      "id": "js-trn-palace-court",
+      "name": "궁궐 박석 마당",
+      "w": 4,
+      "h": 4,
+      "place": "ground",
+      "tags": ["조선", "궁궐", "박석", "조정", "마당", "지형"]
+    },
+    {
+      "id": "js-trn-rice-paddy",
+      "name": "조선 모 논",
+      "w": 4,
+      "h": 4,
+      "place": "ground",
+      "tags": ["조선", "논", "모내기", "수답", "농지", "지형"]
+    },
+    {
+      "id": "js-trn-crop-field",
+      "name": "조선 밭이랑",
+      "w": 4,
+      "h": 4,
+      "place": "ground",
+      "tags": ["조선", "밭", "밭이랑", "경작지", "농지", "지형"]
+    }
+  ]
+}

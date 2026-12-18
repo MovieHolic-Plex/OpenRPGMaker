@@ -1,0 +1,869 @@
+{
+  "note": "object-gate owner-waive manifest for owner-modern-urban-life-2026-12-14 (36 modern_city urban-life base/variant sprites + 108 4-frame animation tail PNGs = 144 items).",
+  "items": [
+    {
+      "png": "tiledata/modern-urban-life/ul_b01/pieces/mc-ul-tree-ginkgo-golden.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b01/pieces/mc-ul-tree-sakura-avenue.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b01/pieces/mc-ul-tree-zelkova-shade.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b01/pieces/mc-ul-planter-azalea-bloom.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b01/pieces/mc-ul-planter-boxwood-hedge.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b01/pieces/mc-ul-water-plaza-fountain.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-plaza-fountain"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b01/pieces/mc-ul-water-park-koi-pond.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-park-koi-pond"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b02/pieces/mc-ul-street-cafe-parasol.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b02/pieces/mc-ul-street-led-vending.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b02/pieces/mc-ul-street-ac-fan-unit.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-ac-fan-unit"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b02/pieces/mc-ul-street-pojang-lantern.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-pojang-lantern"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b02/pieces/mc-ul-street-banner-flag.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b02/pieces/mc-ul-street-steam-grate.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-steam-grate"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b02/pieces/mc-ul-street-bus-stop-led.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-bus-stop-led"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b03/pieces/mc-ul-street-crosswalk-signal.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-crosswalk-signal"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b03/pieces/mc-ul-park-drinking-fountain.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-drinking-fountain"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b03/pieces/mc-ul-park-pigeon-bench.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-pigeon-bench"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b03/pieces/mc-ul-decal-ginkgo-carpet.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-ginkgo-carpet"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b03/pieces/mc-ul-decal-sakura-puddle.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-sakura-puddle"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_b03/pieces/mc-ul-decal-clover-lawn.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-clover-lawn"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-tree-ginkgo-golden-v2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-tree-ginkgo-golden-v3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-tree-sakura-avenue-v2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-tree-sakura-avenue-v3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-tree-zelkova-shade-v2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-tree-zelkova-shade-v3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-planter-azalea-bloom-v2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v01/pieces/mc-ul-planter-azalea-bloom-v3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-planter-boxwood-hedge-v2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-planter-boxwood-hedge-v3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-street-cafe-parasol-v2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-street-cafe-parasol-v3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-street-led-vending-v2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-street-led-vending-v3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-street-banner-flag-v2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/ul_v02/pieces/mc-ul-street-banner-flag-v3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-clover-lawn/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-clover-lawn#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-clover-lawn/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-clover-lawn#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-clover-lawn/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-clover-lawn#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-ginkgo-carpet/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-ginkgo-carpet#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-ginkgo-carpet/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-ginkgo-carpet#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-ginkgo-carpet/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-ginkgo-carpet#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-sakura-puddle/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-sakura-puddle#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-sakura-puddle/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-sakura-puddle#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-decal-sakura-puddle/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-decal-sakura-puddle#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-park-drinking-fountain/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-drinking-fountain#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-park-drinking-fountain/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-drinking-fountain#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-park-drinking-fountain/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-drinking-fountain#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-park-pigeon-bench/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-pigeon-bench#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-park-pigeon-bench/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-pigeon-bench#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-park-pigeon-bench/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-park-pigeon-bench#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom-v2/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom-v2/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom-v2/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom-v3/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom-v3/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-azalea-bloom-v3/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-azalea-bloom-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge-v2/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge-v2/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge-v2/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge-v3/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge-v3/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-planter-boxwood-hedge-v3/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-planter-boxwood-hedge-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-ac-fan-unit/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-ac-fan-unit#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-ac-fan-unit/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-ac-fan-unit#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-ac-fan-unit/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-ac-fan-unit#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag-v2/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag-v2/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag-v2/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag-v3/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag-v3/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-banner-flag-v3/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-banner-flag-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-bus-stop-led/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-bus-stop-led#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-bus-stop-led/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-bus-stop-led#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-bus-stop-led/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-bus-stop-led#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol-v2/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol-v2/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol-v2/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol-v3/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol-v3/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-cafe-parasol-v3/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-cafe-parasol-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-crosswalk-signal/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-crosswalk-signal#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-crosswalk-signal/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-crosswalk-signal#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-crosswalk-signal/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-crosswalk-signal#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending-v2/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending-v2/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending-v2/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending-v3/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending-v3/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-led-vending-v3/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-led-vending-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-pojang-lantern/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-pojang-lantern#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-pojang-lantern/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-pojang-lantern#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-pojang-lantern/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-pojang-lantern#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-steam-grate/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-steam-grate#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-steam-grate/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-steam-grate#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-street-steam-grate/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-street-steam-grate#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden-v2/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden-v2/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden-v2/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden-v3/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden-v3/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-ginkgo-golden-v3/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-ginkgo-golden-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue-v2/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue-v2/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue-v2/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue-v3/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue-v3/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-sakura-avenue-v3/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-sakura-avenue-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade-v2/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v2#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade-v2/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v2#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade-v2/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v2#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade-v3/f1.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v3#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade-v3/f2.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v3#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-tree-zelkova-shade-v3/f3.png",
+      "kind": "organic",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-tree-zelkova-shade-v3#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-water-park-koi-pond/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-park-koi-pond#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-water-park-koi-pond/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-park-koi-pond#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-water-park-koi-pond/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-park-koi-pond#f3"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-water-plaza-fountain/f1.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-plaza-fountain#f1"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-water-plaza-fountain/f2.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-plaza-fountain#f2"
+    },
+    {
+      "png": "tiledata/modern-urban-life/animations/mc-ul-water-plaza-fountain/f3.png",
+      "kind": "other",
+      "chipset": "modern_city",
+      "label": "modern_city/urban_life/mc-ul-water-plaza-fountain#f3"
+    }
+  ]
+}

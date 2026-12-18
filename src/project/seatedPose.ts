@@ -25,11 +25,12 @@ export function isSeatedGraphic(graphic: Pick<EventPageGraphic, "pose"> | undefi
   return graphic?.pose === "seated";
 }
 
-const CHAIR_TAGS = new Set(["의자", "chair"]);
+const CHAIR_TAGS = new Set(["의자", "chair", "벤치", "bench", "걸상", "stool", "소파", "sofa", "방석", "cushion"]);
+const CHAIR_LABEL_RE = /(?:의자|벤치|걸상|스툴|소파|방석|좌석|chair|bench|stool|sofa|cushion)/iu;
 
-type TileMeta = { readonly tags?: readonly string[] } | undefined;
+type TileMeta = { readonly tags?: readonly string[]; readonly label?: string } | undefined;
 
-/** 이 칸 어느 층에든 「의자」 태그 타일이 있는가. */
+/** 이 칸 어느 층에든 「의자/벤치」 태그 또는 이름표 타일이 있는가. */
 export function cellHasChair(project: Pick<Project, "tilesets">, map: Pick<GameMap, "width" | "tilesetId" | "lowerTiles" | "upperTiles" | "lowerOverlayTiles" | "upperOverlayTiles">, x: number, y: number): boolean {
   const index = y * map.width + x;
   const meta = project.tilesets[map.tilesetId]?.tileMeta as unknown as readonly TileMeta[] | undefined;
@@ -37,6 +38,9 @@ export function cellHasChair(project: Pick<Project, "tilesets">, map: Pick<GameM
   const layers = [map.lowerTiles, map.lowerOverlayTiles, map.upperTiles, map.upperOverlayTiles] as readonly (ArrayLike<number> | undefined)[];
   return layers.some((layer) => {
     const tile = layer?.[index];
-    return typeof tile === "number" && tile >= 0 && (meta[tile]?.tags ?? []).some((tag) => CHAIR_TAGS.has(tag));
+    if (typeof tile !== "number" || tile < 0) return false;
+    const entry = meta[tile];
+    if (!entry) return false;
+    return (entry.tags ?? []).some((tag) => CHAIR_TAGS.has(tag)) || (typeof entry.label === "string" && CHAIR_LABEL_RE.test(entry.label));
   });
 }

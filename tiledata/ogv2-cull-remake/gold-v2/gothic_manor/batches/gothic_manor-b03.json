@@ -1,0 +1,266 @@
+{
+  "batchId": "gothic_manor-b03",
+  "tileset": "gothic_manor",
+  "paletteAbs": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/batches/gothic_manor-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/qa/gothic_manor-b03",
+  "items": [
+    {
+      "id": "gm-museum-bench",
+      "replacesKitId": "gm-museum-bench",
+      "name": "관람 의자(가죽 등받이 없는 긴 의자)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "의자",
+        "벤치",
+        "미술관"
+      ],
+      "desc": "짙은 초록 가죽 쿠션 긴 의자(넓은 윗면·단추), 짧은 놋쇠 다리.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-paint-cursed",
+      "replacesKitId": "gm-paint-cursed",
+      "name": "저주받은 초상(눈이 붉게 빛남, 3프레임)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "그림",
+        "초상화",
+        "공포"
+      ],
+      "desc": "귀족 남자 초상: 가끔 눈이 붉게 빛나고 고개가 살짝 돌아간다(평소·붉은 눈·돌린 고개).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-paint-landscape",
+      "replacesKitId": "gm-paint-landscape",
+      "name": "풍경화(폭풍 치는 고성)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "그림",
+        "풍경화",
+        "액자"
+      ],
+      "desc": "넓은 금 액자 풍경화: 달 뜬 폭풍 하늘 아래 언덕 위 검은 고성과 고사목.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-paint-portrait",
+      "replacesKitId": "gm-paint-portrait",
+      "name": "금 액자 초상화(귀부인)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "그림",
+        "초상화",
+        "액자"
+      ],
+      "desc": "북벽에 거는 두꺼운 금 액자 속 창백한 귀부인 초상(어두운 배경, 흰 깃). 벽에 그림자가 진다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-pew",
+      "replacesKitId": "gm-pew",
+      "name": "예배당 긴 의자",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "예배당",
+        "가구",
+        "장의자",
+        "예배당",
+        "의자"
+      ],
+      "desc": "어두운 오크 긴 의자: 등받이 윗면·앉는 판 윗면(넓게)·끝 첨두 판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-piano",
+      "replacesKitId": "gm-piano",
+      "name": "그랜드 피아노(열린 덮개)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 홀·복도",
+        "가구",
+        "피아노",
+        "음악",
+        "홀"
+      ],
+      "desc": "검은 그랜드 피아노: 위에서 보이는 곡선 몸통 윗면과 비스듬히 열린 덮개(속 금 현), 앞쪽 상아 건반, 의자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-planter",
+      "replacesKitId": "gm-planter",
+      "name": "큰 돌 화분(마른 덩굴)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "화분",
+        "정원"
+      ],
+      "desc": "넓은 돌 화분(위에서 보이는 흙 아가리)에 마른 덩굴.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-pot-shelf",
+      "replacesKitId": "gm-pot-shelf",
+      "name": "냄비 선반(구리 냄비·단지)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "부엌·식당",
+        "가구",
+        "선반",
+        "부엌",
+        "냄비"
+      ],
+      "desc": "벽에 붙인 나무 선반 장: 윗판, 칸마다 구리 냄비·흙 단지·병, 걸린 국자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-pumpkin-lantern",
+      "replacesKitId": "gm-pumpkin-lantern",
+      "name": "호박 등불(깜빡임 3프레임)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "호박",
+        "등불",
+        "애니메이션"
+      ],
+      "desc": "눈·입을 파낸 큰 호박 속에서 촛불이 깜빡인다(꼭지 윗면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-reeds-dead",
+      "replacesKitId": "gm-reeds-dead",
+      "name": "마른 갈대",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "갈대",
+        "물가"
+      ],
+      "desc": "연못가 마른 갈대 다발(누런 이삭).",
+      "source": "today-cull"
+    }
+  ]
+}

@@ -23,41 +23,19 @@ export function eventsOf(project: Project): Map<string, EventRef> {
 }
 
 /**
- * 시간 체계 달력과 따로 날짜를 세는 변수(J18): 잠자기(sleepUntilMorning)·하루 넘기기(advanceTime days)와 같은 명령 줄에서 +1 되거나,
- * 이름이 날짜 세기(일수·일차·날짜·day)인데 +1 되는 변수. onDayEnd 공통 이벤트 안의 카운트는 달력과 함께 가므로 뺀다.
+ * 시간 체계 달력과 따로 날짜를 세는 변수(J18): 명시적 role: 'day_counter' 메타데이터가 있고 +1 되는 변수만.
+ * onDayEnd 공통 이벤트 안의 카운트는 달력과 함께 가므로 뺀다.
  */
 export function dayCounterVariables(project: Project, onDayEnd?: string): { id: string; name: string; where: string }[] {
   const names = new Map((project.variables ?? []).map((v) => [v.id, v.name || v.id] as const));
+  const dayRoles = new Set((project.variables ?? []).filter((v) => (v as unknown as { role?: string }).role === "day_counter").map((v) => v.id));
+  if (!dayRoles.size) return [];
   const found = new Map<string, string>();
   const scan = (commands: unknown, where: string): void => {
-    const lists: unknown[][] = [];
-    const collect = (list: unknown): void => {
-      if (!Array.isArray(list)) return;
-      lists.push(list);
-      for (const raw of list) {
-        const c = obj(raw);
-        if (!c) continue;
-        for (const [key, child] of Object.entries(c)) {
-          if (key === "condition" || !Array.isArray(child)) continue;
-          if (child.some((x) => obj(x)?.kind)) collect(child);
-          else for (const x of child) { const o = obj(x); if (o) { collect(o.branch); collect(o.commands); } }
-        }
-      }
-    };
-    collect(commands);
-    for (const list of lists) {
-      const cmds = list.map(obj).filter((c): c is Obj => !!c);
-      const sleeps = cmds.some((c) => c.kind === "sleepUntilMorning" || (c.kind === "advanceTime" && Number(c.days ?? 0) > 0));
-      for (const c of cmds) {
-        if (c.kind !== "setVariable" || c.op !== "+=" || Number(c.value) !== 1 || typeof c.variableId !== "string") continue;
-        const name = names.get(c.variableId) ?? c.variableId;
-        // 날짜를 세는 이름만 본다(호감도·피로처럼 잠잘 때 같이 오르는 변수는 아니다). 영어는 낱말 경계(birthday·holiday·today 제외).
-        // 이름만으로 잡을 때는 「일수·일차·N일째」, 잠자기 줄과 함께면 「날짜·며칠」도 날짜 세기로 본다.
-        const label = `${name} ${c.variableId}`;
-        const dayName = /일수|일차|일째|(?:^|[^a-z])days?(?:_?(?:count|elapsed|passed|num))?(?![a-z])/iu.test(label);
-        if (dayName || (sleeps && /날짜|며칠/u.test(label))) if (!found.has(c.variableId)) found.set(c.variableId, where);
-      }
-    }
+    walkCommands(commands, (c) => {
+      if (c.kind !== "setVariable" || c.op !== "+=" || Number(c.value) !== 1 || typeof c.variableId !== "string") return;
+      if (dayRoles.has(c.variableId) && !found.has(c.variableId)) found.set(c.variableId, where);
+    });
   };
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) for (const page of (ev.pages ?? []) as unknown as Obj[]) scan(page.commands, `「${ev.name || ev.id}」`);
   for (const ce of project.commonEvents ?? []) {
@@ -154,8 +132,16 @@ export function readsOf(project: Project): { switches: Set<string>; variables: S
       }
     }
   }
-  const rest = JSON.stringify({ endings: project.endings ?? [], quests: project.quests ?? [] });
-  for (const m of rest.matchAll(/"(?:switchId|variableId)":"([^"]+)"/gu)) { switches.add(m[1]!); variables.add(m[1]!); }
+  const collectRefs = (node: unknown): void => {
+    if (Array.isArray(node)) { node.forEach(collectRefs); return; }
+    const o = obj(node);
+    if (!o) return;
+    if (typeof o.switchId === "string" && o.switchId) switches.add(o.switchId);
+    if (typeof o.variableId === "string" && o.variableId) variables.add(o.variableId);
+    for (const v of Object.values(o)) if (v && typeof v === "object") collectRefs(v);
+  };
+  collectRefs(project.endings ?? []);
+  collectRefs(project.quests ?? []);
   return { switches, variables, selfKeys };
 }
 
@@ -175,8 +161,15 @@ export function settersOf(project: Project): { switches: Map<string, string>; va
     }
   }
   // 엔딩·퀘스트 보상이 켜는 깃발도 켜는 쪽이다.
-  const rest = JSON.stringify({ endings: project.endings ?? [], quests: project.quests ?? [] });
-  for (const m of rest.matchAll(/"switchId":"([^"]+)"/gu)) switches.set(m[1]!, "퀘스트·엔딩");
+  const collectSwitches = (node: unknown): void => {
+    if (Array.isArray(node)) { node.forEach(collectSwitches); return; }
+    const o = obj(node);
+    if (!o) return;
+    if (typeof o.switchId === "string" && o.switchId) switches.set(o.switchId, "퀘스트·엔딩");
+    for (const v of Object.values(o)) if (v && typeof v === "object") collectSwitches(v);
+  };
+  collectSwitches(project.endings ?? []);
+  collectSwitches(project.quests ?? []);
   return { switches, variables, commons };
 }
 

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sn-f18-in-nordic-ale-bar-counter",
+    "name": "바이킹 미드홀 조각 가문비 술집 바 카운터",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "tavern",
+      "mead-hall",
+      "bar-counter",
+      "keg",
+      "drinking-horn"
+    ],
+    "description": "용비늘·마름모 매듭 부조와 황동 발걸이를 두른 가문비나무 술집 카운터 위에 꼭지 달린 참나무 벌꿀술 오크통, 흰 거품이 넘치는 뿔잔과 맥주잔, 훈제 통햄 쟁반, 따뜻한 밀랍 촛대를 올린 미드홀 주점 바."
+  },
+  {
+    "id": "sn-f18-in-wool-spinning-loom",
+    "name": "북유럽 추 달린 직립 양모 베틀과 털실 바구니",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "loom",
+      "weaving",
+      "wool",
+      "tapestry",
+      "oppstadvev"
+    ],
+    "description": "피오르 화강암 추 여섯 개로 날실을 팽팽히 당긴 북유럽 전통 직립 베틀(오프스타드베브)에 진홍·빙하청 눈꽃 기하학 양모 태피스트리를 짜고 옆에 삼색 양털 타래와 물레가락이 담긴 자작나무 바구니를 둔 방직 설비."
+  },
+  {
+    "id": "sn-f18-in-apothecary-frost-shelf",
+    "name": "설연꽃 약병·고래기름 플라스크 가문비 약제장",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "apothecary",
+      "cabinet",
+      "frost-lotus",
+      "whale-oil",
+      "scales"
+    ],
+    "description": "청록빛으로 은은히 발광하는 설연꽃 유리병, 호박빛 정제 고래기름 플라스크, 말린 솔가지·고산 약초 다발을 선반에 채우고 하단 작업대에 정밀 황동 양팔저울과 약재 서랍장을 갖춘 북방 약제사 진열장."
+  },
+  {
+    "id": "sn-f18-in-expedition-bunk-bed",
+    "name": "타탄 모직 담요·늑대 모피 설원 탐험대 이층침대",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "bunk-bed",
+      "outpost",
+      "plaid",
+      "fur-pelt",
+      "expedition"
+    ],
+    "description": "튼튼한 가문비 각재로 짠 전초기지 이층침대 상·하단에 진홍·남색 및 솔잎색 격자 무늬 양모 담요와 은회색 늑대·순록 모피를 덮고, 전면 사다리와 침대 밑 가죽 배낭·아이젠 방한화를 수납한 숙소 침상."
+  },
+  {
+    "id": "sn-f18-in-onsen-cedar-soaking-tub",
+    "name": "쇠테 두른 삼나무 온천 입욕통과 디딤 발판",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "onsen",
+      "soaking-tub",
+      "cedar",
+      "hot-spring",
+      "bath"
+    ],
+    "description": "단조 쇠테 두 줄로 단단히 조인 원형 삼나무 욕조 안에 김이 모락모락 피어오르는 하늘빛 지열 온천수와 주병·잔을 올린 띄움 쟁반을 채우고, 삼나무 오름 발판과 물바가지를 곁들인 북방 실내 온천탕."
+  },
+  {
+    "id": "sn-f18-in-viking-iron-strongbox",
+    "name": "은팔찌·금화·사파이어 성배 넘치는 바이킹 철제 보물궤",
+    "type": "furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "indoor",
+      "furniture",
+      "treasury",
+      "strongbox",
+      "sea-chest",
+      "viking",
+      "treasure"
+    ],
+    "description": "징 박힌 단조 철제 띠와 자물쇠 앞장식을 두른 메스테르뮈르 양식 참나무 바이킹 항해 보물궤 뚜껑이 열려 꼬임 은팔찌(바우그), 황금 주화 더미, 사파이어 황금 성배가 바깥까지 넘쳐흐르는 보물 상자."
+  }
+]

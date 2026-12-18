@@ -1,0 +1,4770 @@
+{
+  "packId": "world-obj-sky-island-si03",
+  "title": "하늘섬 SI03 — 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 하늘섬 RPG objects (부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태, 100 sprites)",
+  "description": "하늘섬 SI03 (부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sky_island",
+    "하늘섬",
+    "si03",
+    "3/4",
+    "object-gen-v2",
+    "부유섬",
+    "하늘숲",
+    "구름",
+    "꽃나무",
+    "부유",
+    "암석",
+    "폭포"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "si-w03-tre-gld",
+      "name": "황금빛 잎 천공 신목 거목",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "description": "황금빛 잎 천공 신목 거목 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Towering pale-barked celestial tree crowned with sunlit golden-amber clustered multi-lobed foliage clouds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "황금빛 잎 천공 신목 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-blm",
+      "name": "만개한 천공 연분홍 꽃나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "만개한 천공 연분홍 꽃나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Graceful twisted pale-wood sky-blossom tree bursting with layered pink-and-cream multi-lobed flower puffs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "만개한 천공 연분홍 꽃나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-slv",
+      "name": "은빛·하늘빛 잎 에테르 자작나무",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "은빛·하늘빛 잎 에테르 자작나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Slender luminous white-bark tree with clustered shimmering cyan-and-silver multi-lobed leaf crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "은빛·하늘빛 잎 에테르 자작나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-emr",
+      "name": "풍성한 하늘섬 에메랄드 거목",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "풍성한 하늘섬 에메랄드 거목 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Lush sunlit sky-island oak with gnarled roots and deep tiered emerald multi-lobed canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "풍성한 하늘섬 에메랄드 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-tws",
+      "name": "쌍둥이 벚꽃·황금잎 하늘나무",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "쌍둥이 벚꽃·황금잎 하늘나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Twin intertwined sky-trees blending clustered pink blossom clouds with bright emerald foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "쌍둥이 벚꽃·황금잎 하늘나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-sap",
+      "name": "빛나는 어린 에테르 묘목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빛나는 어린 에테르 묘목 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Young sky-island sapling with irregular clustered pale-teal and emerald leaf tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "빛나는 어린 에테르 묘목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-aet",
+      "name": "수정 열매 맺힌 천공 신수",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "description": "수정 열매 맺힌 천공 신수 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Ancient white-barked tree with clustered emerald crowns studded with glowing cyan fruit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "수정 열매 맺힌 천공 신수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-cli",
+      "name": "절벽 가장자리 기울어진 하늘나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "절벽 가장자리 기울어진 하늘나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Windswept leaning cliff-edge sky-tree with streaming multi-lobed sunlit foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "절벽 가장자리 기울어진 하늘나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-aut",
+      "name": "노을빛 단풍 천공 단풍나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "노을빛 단풍 천공 단풍나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Radiant sunset-orange and crimson sky-maple built from overlapping scalloped leaf clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "노을빛 단풍 천공 단풍나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-tre-hol",
+      "name": "속 빈 에테르 이끼 천공 고목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "속 빈 에테르 이끼 천공 고목 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Weathered hollow sky-tree trunk sprouting lush emerald moss and clustered side boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "속 빈 에테르 이끼 천공 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-wil",
+      "name": "바람에 흩날리는 하늘 버드나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "바람에 흩날리는 하늘 버드나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Graceful weeping sky-willow with cascading pale-teal and emerald multi-lobed leaf curtains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "바람에 흩날리는 하늘 버드나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-pin",
+      "name": "층상 구름수관 천공 소나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "층상 구름수관 천공 소나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sculptural wind-sculpted sky-pine with horizontal tiered emerald needle pads and pale bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "층상 구름수관 천공 소나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-cld",
+      "name": "솜사탕 구름잎 천공 솜나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "솜사탕 구름잎 천공 솜나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Whimsical sky-island cotton tree topped with billowy cream-and-powder-blue multi-lobed puffs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "솜사탕 구름잎 천공 솜나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-cyp",
+      "name": "길쭉한 천공 정원 사이프러스",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "길쭉한 천공 정원 사이프러스 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Slender spire-shaped sky-cypress composed of crisp dark-emerald tufted foliage tiers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "길쭉한 천공 정원 사이프러스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-plm",
+      "name": "부채잎 천공 바람 야자수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "부채잎 천공 바람 야자수 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Curved slender sky-palm crowned with arching pale-emerald feathery frond sprays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "부채잎 천공 바람 야자수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-hed",
+      "name": "꽃 핀 하늘섬 생울타리 조각",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃 핀 하늘섬 생울타리 조각 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Lush irregular flowering emerald garden hedge studded with tiny sky-blue and pink blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "꽃 핀 하늘섬 생울타리 조각"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-bsh",
+      "name": "황금 열매 달린 구름 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 열매 달린 구름 관목 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Clustered round sky-meadow shrub dotted with bright golden sun-berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "황금 열매 달린 구름 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-ros",
+      "name": "파란 장미 피어난 덩굴 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파란 장미 피어난 덩굴 관목 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Leafy emerald bush blooming with radiant cyan-blue celestial roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "파란 장미 피어난 덩굴 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-top",
+      "name": "날개 모양으로 깎은 정원 토피어리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 모양으로 깎은 정원 토피어리 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Ornamental manicured emerald shrub sculpted into twin rising wings inside a marble pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "날개 모양으로 깎은 정원 토피어리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-flr-bmb",
+      "name": "하늘빛 마디 천공 대나무 군락",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "하늘빛 마디 천공 대나무 군락 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Slender clustered pale-teal sky-bamboo stalks topped with airy feathery leaf sprays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "하늘빛 마디 천공 대나무 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-dln",
+      "name": "거대 부유 민들레 솜털 군락",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 부유 민들레 솜털 군락 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Oversized sunlit giant sky-dandelions with fluffy cream seed puffs drifting upward.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "거대 부유 민들레 솜털 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-flw",
+      "name": "발광 하늘빛 클로버 꽃밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 하늘빛 클로버 꽃밭 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Lush patch of glowing cyan sky-blossoms and bright emerald clover tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "발광 하늘빛 클로버 꽃밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-cld",
+      "name": "구름 솜뭉치 초원 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "구름 솜뭉치 초원 덤불 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Soft cottony white cloud-tuft plants blooming with tiny golden star flowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "구름 솜뭉치 초원 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-msh",
+      "name": "하늘빛 발광 구름 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘빛 발광 구름 버섯 군락 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Cluster of translucent sky-blue and cream luminescent meadow mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "하늘빛 발광 구름 버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-lil",
+      "name": "순백 천공 나리꽃 다발",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "순백 천공 나리꽃 다발 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Tall graceful white-and-gold trumpet sky-lilies rising from slender green blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "순백 천공 나리꽃 다발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-ltn",
+      "name": "빛나는 등불열매 덩굴 덤불",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빛나는 등불열매 덩굴 덤불 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Arching vine shrub suspending glowing golden-amber lantern-shaped sky-fruits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "빛나는 등불열매 덩굴 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-frn",
+      "name": "은빛 이슬 맺힌 천공 고사리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은빛 이슬 맺힌 천공 고사리 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Delicate frosted blue-green radiating sky-ferns glistening with tiny dewdrops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "은빛 이슬 맺힌 천공 고사리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-spg",
+      "name": "부유 포자 피어오르는 꽃봉오리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부유 포자 피어오르는 꽃봉오리 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Cupped pink-and-gold sky-bloom releasing tiny bright glowing pollen motes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "부유 포자 피어오르는 꽃봉오리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-hyd",
+      "name": "파스텔 하늘색 수국 꽃덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파스텔 하늘색 수국 꽃덤불 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Rich mound of clustered sky-blue and pastel-pink hydrangea flower spheres.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "파스텔 하늘색 수국 꽃덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-bot-grs",
+      "name": "바람에 눕는 은빛 억새풀 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바람에 눕는 은빛 억새풀 군락 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Swaying plumes of sunlit silver-cream highland sky-grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "바람에 눕는 은빛 억새풀 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-flt",
+      "name": "공중 부유 미니 하늘섬 바위",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "공중 부유 미니 하늘섬 바위 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Levitation rock islet capped with emerald grass, trailing vines, and glowing blue crystal beneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "공중 부유 미니 하늘섬 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-cry",
+      "name": "에테르 수정 박힌 백색 바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 수정 박힌 백색 바위 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sunlit pale limestone boulder studded with protruding glowing cyan levitation crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "에테르 수정 박힌 백색 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-stp",
+      "name": "공중 뜬 부유 징검 바위 3종",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공중 뜬 부유 징검 바위 3종 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Three staggered small moss-topped stone disks hovering softly above faint blue sparkles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "공중 뜬 부유 징검 바위 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-arc",
+      "name": "천연 구름바위 하늘 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천연 구름바위 하늘 아치 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Wind-carved pale limestone natural arch draped in emerald grass and trailing flowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "천연 구름바위 하늘 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-spi",
+      "name": "뾰족한 백색 구름바위 첨탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "뾰족한 백색 구름바위 첨탑 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sculpted pale-cream weathered sky-rock pinnacle wrapped in wind-carved flutes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "뾰족한 백색 구름바위 첨탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-clt",
+      "name": "이끼·꽃 덮인 하늘 바위군",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼·꽃 덮인 하늘 바위군 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Cluster of sunlit pale grey-cream boulders accented with emerald moss and tiny blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "이끼·꽃 덮인 하늘 바위군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-chn",
+      "name": "쇠사슬로 묶어둔 부유 암석",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "쇠사슬로 묶어둔 부유 암석 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Hovering crystal-veined rock tethered safely to the ground by heavy forged iron chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "쇠사슬로 묶어둔 부유 암석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-bnc",
+      "name": "이끼 낀 평평한 하늘 바위 턱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 평평한 하늘 바위 턱 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Broad sun-warmed pale stone outcrop overlooking the cloud horizon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "이끼 낀 평평한 하늘 바위 턱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-orb",
+      "name": "작은 부유 자갈 맴도는 자석석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "작은 부유 자갈 맴도는 자석석 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Crackling blue-veined lodestone boulder surrounded by tiny orbiting pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "작은 부유 자갈 맴도는 자석석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-rck-hol",
+      "name": "바람 구멍 뚫린 기암 괴석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바람 구멍 뚫린 기암 괴석 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Curved porous wind-eroded white limestone monolith framing the blue sky.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "바람 구멍 뚫린 기암 괴석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-fll",
+      "name": "구름 속으로 떨어지는 하늘폭포",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "구름 속으로 떨어지는 하늘폭포 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Mossy pale-stone cliff waterfall cascading frothy cyan water into billowing white mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "구름 속으로 떨어지는 하늘폭포"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-pol",
+      "name": "구름 비치는 맑은 천공 옹달샘",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "구름 비치는 맑은 천공 옹달샘 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Natural pale-stone sky-spring brimming with luminous azure water and sunlit lilies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "구름 비치는 맑은 천공 옹달샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-rnb",
+      "name": "무지개 뜬 수정 폭포 바위",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "무지개 뜬 수정 폭포 바위 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sparkling miniature sky-cascade framed by a delicate pastel rainbow mist arc.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "무지개 뜬 수정 폭포 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-stp",
+      "name": "맑은 하늘 개울 징검돌 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "맑은 하늘 개울 징검돌 열 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Four smooth sun-bleached stepping stones across shallow sparkling cyan water.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "맑은 하늘 개울 징검돌 열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-wat-lot",
+      "name": "하늘 연못 분홍·청색 수련군",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘 연못 분홍·청색 수련군 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Broad emerald waterlily pads crowned with pink and pale-blue lotus blossoms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "하늘 연못 분홍·청색 수련군"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-wat-red",
+      "name": "수변 하늘 갈대·창포 군락",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수변 하늘 갈대·창포 군락 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Slender emerald marsh reeds studded with bright golden-yellow iris blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "수변 하늘 갈대·창포 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-spg",
+      "name": "바위 틈 솟아오르는 에테르 샘",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바위 틈 솟아오르는 에테르 샘 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Crystal-rimmed limestone spring bubbling gently with glowing turquoise sky-water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "바위 틈 솟아오르는 에테르 샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-mos",
+      "name": "물보라 젖은 이끼 수변 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물보라 젖은 이끼 수변 바위 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Glistening pale-stone riverbank rocks blanketed in bright lush green moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "물보라 젖은 이끼 수변 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-log",
+      "name": "꽃 핀 이끼 낀 개울 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "꽃 핀 이끼 낀 개울 통나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Fallen pale birch trunk bridging shallow water with tiny mushrooms and blue flowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "꽃 핀 이끼 낀 개울 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-wat-cld",
+      "name": "절벽 끝 피어오르는 흰 구름 뭉치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "절벽 끝 피어오르는 흰 구름 뭉치 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Billowing sunlit white-and-powder-blue cumulus cloud bank hugging island edge.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "절벽 끝 피어오르는 흰 구름 뭉치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-nst-grf",
+      "name": "거대 그리핀 나뭇가지·황금 둥지",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 그리핀 나뭇가지·황금 둥지 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Massive woven branch-and-feather griffin aerie cradling three cream-and-gold speckled eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "거대 그리핀 나뭇가지·황금 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-egg",
+      "name": "빛나는 천공새 청록 알 둥지",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빛나는 천공새 청록 알 둥지 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Soft mossy twig nest holding four luminous sky-blue spotted bird eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "빛나는 천공새 청록 알 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-prc",
+      "name": "천공 길들인 그리핀 횃대 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천공 길들인 그리핀 횃대 기둥 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Stout leather-wrapped cedar perch stand fitted with brass feed dish and tether ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "천공 길들인 그리핀 횃대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-tot",
+      "name": "황금·창공 깃털 바람 토템",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "황금·창공 깃털 바람 토템 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Carved pale-wood tribal sky-totem adorned with sweeping azure and gold feathers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "황금·창공 깃털 바람 토템"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-fdr",
+      "name": "백대리석 천공새 모이통 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "백대리석 천공새 모이통 기둥 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Ornate miniature marble dovecote feeder stocked with golden grain and tiny perches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "백대리석 천공새 모이통 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-hs1",
+      "name": "나무 위 소형 천공새집 3연속",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "나무 위 소형 천공새집 3연속 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Charming stacked pastel-blue-roofed wooden sky-birdhouses mounted on a cedar post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "나무 위 소형 천공새집 3연속"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-fth",
+      "name": "떨어진 거대 순백 날개깃 다발",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "떨어진 거대 순백 날개깃 다발 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Cluster of oversized glistening white-and-gold griffin plumes resting on grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "떨어진 거대 순백 날개깃 다발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-cag",
+      "name": "황금 돔 천공 전서구 새장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 돔 천공 전서구 새장 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Tall ornate brass dome aviary cage on marble stand with open perch door.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "황금 돔 천공 전서구 새장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-shl",
+      "name": "깨진 거대 천공알 껍질 무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 거대 천공알 껍질 무더기 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Hatched sky-blue-and-cream speckled giant eggshell halves amid soft moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "깨진 거대 천공알 껍질 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-nst-arc",
+      "name": "깃털·리본 장식 하피 둥지 아치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "깃털·리본 장식 하피 둥지 아치 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Twisted sun-bleached branch archway decorated with hanging feathers and shiny shells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "깃털·리본 장식 하피 둥지 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-wht",
+      "name": "황금빛 하늘 밀밭 이삭 묶음",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금빛 하늘 밀밭 이삭 묶음 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Dense golden sunlit sky-wheat patch rippling gently beside low stone edging.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "황금빛 하늘 밀밭 이삭 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-tre",
+      "name": "황금 복숭아 열린 과수원 나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 복숭아 열린 과수원 나무 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Compact orchard tree with clustered emerald foliage heavy with glowing golden sky-peaches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "황금 복숭아 열린 과수원 나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-tre2",
+      "name": "하늘 베리 덩굴 목제 시렁틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "하늘 베리 덩굴 목제 시렁틀 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Wooden garden trellis draped with lush vines bearing clusters of bright azure sky-berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "하늘 베리 덩굴 목제 시렁틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-box",
+      "name": "백색 목제 하늘 텃밭 화단상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "백색 목제 하늘 텃밭 화단상자 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Raised cream-wood planter bed neatly rows of crisp sky-lettuce and pale carrots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "백색 목제 하늘 텃밭 화단상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-scr",
+      "name": "날개 모자 쓴 하늘섬 허수아비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 모자 쓴 하늘섬 허수아비 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Cheerful straw-stuffed sky-farm scarecrow wearing a blue scarf and feathered sunhat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "날개 모자 쓴 하늘섬 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-hay",
+      "name": "황금 짚단 묶음과 갈퀴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 짚단 묶음과 갈퀴 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sunlit golden straw bales leaning against a wooden pitchfork and harvest basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "황금 짚단 묶음과 갈퀴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-ghs",
+      "name": "유리·황동 소형 하늘 온실상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리·황동 소형 하늘 온실상자 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Miniature brass-framed glass cold-frame greenhouse sheltering exotic glowing sky-herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "유리·황동 소형 하늘 온실상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-bkt",
+      "name": "수확한 황금 과실 나무 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수확한 황금 과실 나무 바구니 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Pair of woven harvest baskets overflowing with golden cloud-peaches and sky-apples.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "수확한 황금 과실 나무 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-bee",
+      "name": "파스텔 하늘색 목제 양봉 벌통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파스텔 하늘색 목제 양봉 벌통 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Tiered cream-and-azure wooden sky-apiary hive surrounded by tiny blooming clover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "파스텔 하늘색 목제 양봉 벌통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-frm-whl",
+      "name": "개울 옆 소형 목제 물레방아",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "개울 옆 소형 목제 물레방아 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Charming cedar-and-brass waterwheel churning sparkling cyan sky-stream foam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "개울 옆 소형 목제 물레방아"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-rop",
+      "name": "절벽 잇는 로프·널빤지 현수교",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "절벽 잇는 로프·널빤지 현수교 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Swaying cedar-plank sky-suspension bridge strung with cream hemp cables and blue pennants.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "절벽 잇는 로프·널빤지 현수교"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-dkk",
+      "name": "절벽 돌출 목제 구름 전망대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "절벽 돌출 목제 구름 전망대 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Cantilevered cedar observation balcony jutting over the clouds with brass rail and spyglass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "절벽 돌출 목제 구름 전망대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-pav",
+      "name": "천막 지붕 절벽 바람 쉼터",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "천막 지붕 절벽 바람 쉼터 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Breezy four-post wooden lookout gazebo topped with billowing white-and-blue canvas sail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "천막 지붕 절벽 바람 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-swg",
+      "name": "꽃덩굴 감긴 하늘나무 그네",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "꽃덩굴 감긴 하늘나무 그네 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Charming timber swing frame hung with flower-twined ropes overlooking the sky.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "꽃덩굴 감긴 하늘나무 그네"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-pic",
+      "name": "구름 초원 목제 피크닉 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구름 초원 목제 피크닉 탁자 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sunlit cedar picnic table with attached benches, checkered blue cloth, and fruit basket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "구름 초원 목제 피크닉 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-cmp",
+      "name": "절벽 야영 하늘색 삼각 텐트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "절벽 야영 하늘색 삼각 텐트 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Bright sky-blue and cream traveler's A-frame tent beside a small stone lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "절벽 야영 하늘색 삼각 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-fen",
+      "name": "백색 목제 하늘 초원 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "백색 목제 하늘 초원 울타리 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Clean whitewashed wooden sky-meadow fence trimmed with trailing sky-blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "백색 목제 하늘 초원 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-lad",
+      "name": "부유섬 상하 연결 밧줄 사다리",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "부유섬 상하 연결 밧줄 사다리 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sturdy timber-and-hemp rope ladder anchored to a brass cliff cleat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "부유섬 상하 연결 밧줄 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-bnc",
+      "name": "절벽 전망 둥근 통나무 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "절벽 전망 둥근 통나무 벤치 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Weathered pale-cedar scenic bench flanked by potted sky-lilies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "절벽 전망 둥근 통나무 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-brg-zip",
+      "name": "섬 사이 도르래 집라인 지주",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "섬 사이 도르래 집라인 지주 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Braced timber-and-brass aerial cable stanchion with pulley trolley ready to glide.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "섬 사이 도르래 집라인 지주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-flt",
+      "name": "부유석 원석 발광 하늘 광맥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부유석 원석 발광 하늘 광맥 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Pale sky-rock seam pulsing with buoyant glowing cyan floatstone crystal veins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "부유석 원석 발광 하늘 광맥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-gld",
+      "name": "태양석 황금 광맥 바위 노두",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "태양석 황금 광맥 바위 노두 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Sunlit limestone boulder veined with radiant golden-amber sunstone crystal clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "태양석 황금 광맥 바위 노두"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-crt",
+      "name": "에테르 수정 가득한 황동 광차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "에테르 수정 가득한 황동 광차 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Brass-trimmed timber sky-mine cart heaped high with glowing cyan crystal chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "에테르 수정 가득한 황동 광차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-drl",
+      "name": "풍력·태엽 부유석 시추 리그",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "풍력·태엽 부유석 시추 리그 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Brass tripod quarry drill rig extracting glowing sky-crystal cores from pale rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "풍력·태엽 부유석 시추 리그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-ent",
+      "name": "수정 빛나는 하늘 광산 갱도문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "수정 빛나는 하늘 광산 갱도문 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Timber-and-marble sky-quarry tunnel entrance lit by glowing crystal lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "수정 빛나는 하늘 광산 갱도문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-pck",
+      "name": "수정 채굴 곡괭이·망치 공구대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수정 채굴 곡괭이·망치 공구대 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Wooden quarry tool rack holding steel picks, stone chisels, and brass lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "수정 채굴 곡괭이·망치 공구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-cag",
+      "name": "부유석 인양 황동 도르래 엘리베이터",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "부유석 인양 황동 도르래 엘리베이터 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Open brass-and-wood mine hoist cage suspended on taut cable beside a crank wheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "부유석 인양 황동 도르래 엘리베이터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-stk",
+      "name": "잘라낸 백대리석 석재 블록더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잘라낸 백대리석 석재 블록더미 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Freshly quarried crisp white-marble building blocks strapped on wooden skids.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "잘라낸 백대리석 석재 블록더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-cut",
+      "name": "대리석·수정 절단 원형 톱대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석·수정 절단 원형 톱대 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Brass-geared quarry cutting bench slicing a pale marble slab with water trough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "대리석·수정 절단 원형 톱대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-min-lmp",
+      "name": "수정 동굴 발광 랜턴 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "수정 동굴 발광 랜턴 기둥 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Slender brass-and-wood mine stanchion suspending a bright cyan crystal lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "수정 동굴 발광 랜턴 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w03-dec-cld",
+      "name": "바닥 깔린 부드러운 흰 구름 안개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 깔린 부드러운 흰 구름 안개 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Flat wispy white-and-powder-blue cloud vapor drifting gently over meadow grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "바닥 깔린 부드러운 흰 구름 안개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-fth",
+      "name": "초원 위 떨어진 하얀 깃털 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "초원 위 떨어진 하얀 깃털 산포 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Delicate scatter of gleaming white and golden sky-bird feathers on turf.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "초원 위 떨어진 하얀 깃털 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-ptl",
+      "name": "바람에 날린 분홍 꽃잎 카펫",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바람에 날린 분홍 꽃잎 카펫 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Airy scatter of pastel pink and cream blossom petals across grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "바람에 날린 분홍 꽃잎 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-clv",
+      "name": "하늘빛 작은 꽃·클로버 잔디패치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "하늘빛 작은 꽃·클로버 잔디패치 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Flat emerald clover patch speckled with tiny sky-blue and white meadow daisies.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "하늘빛 작은 꽃·클로버 잔디패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-pdl",
+      "name": "푸른 하늘 비치는 맑은 물웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 하늘 비치는 맑은 물웅덩이 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Crystal-clear reflective rainwater puddle mirroring bright sky-blue and white clouds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "푸른 하늘 비치는 맑은 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-pbl",
+      "name": "백색 자갈·수정 조각 오솔길",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "백색 자갈·수정 조각 오솔길 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Flat stepping scatter of smooth white limestone pebbles and tiny cyan chips.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "백색 자갈·수정 조각 오솔길"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-pol",
+      "name": "빛나는 황금 꽃가루 반짝임 패치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빛나는 황금 꽃가루 반짝임 패치 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Subtle shimmering golden-and-cyan fairy pollen motes resting on meadow turf.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "빛나는 황금 꽃가루 반짝임 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-shd",
+      "name": "공중 부유섬 둥근 구름 그림자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공중 부유섬 둥근 구름 그림자 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Soft cool slate-blue circular ground shadow cast beneath a hovering rock.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "공중 부유섬 둥근 구름 그림자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-grs",
+      "name": "바람결에 누운 연두 잔디 다발",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바람결에 누운 연두 잔디 다발 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Flat sunlit windswept emerald grass tuft decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "바람결에 누운 연두 잔디 다발"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "si-w03-dec-rnb",
+      "name": "이슬 맺힌 무지개빛 풀밭 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이슬 맺힌 무지개빛 풀밭 자국 (하늘섬 · 부유섬 하늘숲·구름 꽃나무·부유 암석·폭포·운해 생태) — Glistening pastel-tinted morning dew sheen across bright sky-meadow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si03_aether_flora_cloud_wild",
+        "부유섬",
+        "하늘숲",
+        "구름",
+        "꽃나무",
+        "부유",
+        "암석",
+        "폭포",
+        "운해",
+        "생태",
+        "이슬 맺힌 무지개빛 풀밭 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

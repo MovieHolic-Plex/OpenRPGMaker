@@ -80,6 +80,7 @@ export function framedArt(node: HTMLElement, image: HTMLElement | null | undefin
 export const ENEMY_MOTION_RECORD_IDS: ReadonlySet<string> = new Set(["enemy_fs_wolf", "enemy_fs_boar"]);
 
 export function enemyMotionAllowed(node: HTMLElement): boolean {
+  if (node.closest<HTMLElement>(".battle-scene")?.dataset.battlePresentation === "onField") return true;
   return ENEMY_MOTION_RECORD_IDS.has(node.dataset.recordId ?? "");
 }
 

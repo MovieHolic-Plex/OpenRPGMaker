@@ -31,11 +31,13 @@ export function formatMaterialLabelHint(tileset: TilesetDef | undefined): string
   const preferredFound = preferred
     .map((id) => groups.find((group) => group.id === id))
     .filter((group): group is NonNullable<typeof group> => group != null && !isBagGroupId(group.id));
+  const PROP_ID_TOKENS = ["tree", "bush", "flower", "fence", "path", "water", "road", "box"] as const;
   const propish = groups.filter((group) => {
     if (isBagGroupId(group.id) || isBagMaterialQuery(group.name)) return false;
+    const idLow = group.id.toLowerCase();
     return (
       group.role === "prop" || group.role === "terrain" || group.role === "water" || group.role === "fence"
-      || /tree|bush|flower|fence|path|water|road|box/i.test(group.id)
+      || PROP_ID_TOKENS.some((tok) => idLow.includes(tok))
     );
   });
   const ordered = [

@@ -6,13 +6,13 @@ import { isAssistantEndpointReady } from '@/ai/assistantEndpoint';
 import { interviewBrief } from './helpers/gameDesignBrief';
 import { configureProjectInterviewBootPreparation } from '@/editor/projectInterviewBootPreparation';
 import type { Project } from '@/project/types';
-vi.mock('@/project/store', () => ({store:{getCurrent:vi.fn(),getProjectIdentity:vi.fn(),update:vi.fn(),replace:vi.fn(),flush:vi.fn()}}));
+vi.mock('@/project/store', () => ({store:{getCurrent:vi.fn(),getProjectIdentity:vi.fn(),update:vi.fn(),replace:vi.fn(),flush:vi.fn(),subscribe:vi.fn(()=>()=>{}),subscribeAutoSave:vi.fn(()=>{})},hasChangedWorkingEventDraft:vi.fn(()=>false)}));
 vi.mock('@/editor/aiBootIntent', () => ({setPendingAiBootIntent:vi.fn(),applyPendingAiBootIntent:vi.fn(),peekAiAssistantDraft:vi.fn()}));
 vi.mock('@/ai/assistantEndpoint', () => ({resolveSurfaceAiConfig:vi.fn(()=>({})),isAssistantEndpointReady:vi.fn(()=>true)}));
 vi.mock('@/editor/panels/aiConnectionStatus', () => ({getAiConnectionStatus:vi.fn(()=>({})),refreshAiConnectionStatus:vi.fn(async()=>{}),AI_CONNECTION_STATUS_CHANGED_EVENT:'oprn:ai-connection-status-changed'}));
 // 시작 경로가 뼈대 그림 준비(preparePlayableSegmentAssets)와 전용 하네스 초안(seedAuthoringHarnessOnly)을 부른다.
 vi.mock('@/project/playableSegment', () => ({seedAuthoringHarnessOnly:vi.fn(()=>null),preparePlayableSegmentAssets:vi.fn(async()=>{})}));
-vi.mock('@/util/toast', () => ({toast:vi.fn()}));
+vi.mock('@/util/toast', () => ({toast:vi.fn(),dismissToastsByKey:vi.fn()}));
 let project: Project;
 let scope = 0;
 beforeEach(()=>{

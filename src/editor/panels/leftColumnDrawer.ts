@@ -7,7 +7,7 @@ export const LEFT_DRAWER_EVENT = "oprn:left-drawer";
 export const LEFT_COLUMN_TOGGLE_EVENT = "oprn:left-column-toggle";
 export const LEFT_INSPECT_EVENT = "oprn:left-inspect";
 
-export const LEFT_DRAWERS = ["props", "progress", "links", "workshop", "store"] as const;
+export const LEFT_DRAWERS = ["props", "progress", "links", "store"] as const;
 export type LeftDrawerId = (typeof LEFT_DRAWERS)[number];
 
 export function isLeftDrawerId(value: unknown): value is LeftDrawerId {

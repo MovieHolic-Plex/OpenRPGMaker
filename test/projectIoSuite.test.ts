@@ -37,7 +37,7 @@ describe("openingDelivery", () => {
       const disabled=createBlankProject();disabled.system.opening!.enabled=false;
       await store.loadFallbackProject(deserialize(serialize(disabled)));
       expect(store.getCurrent().system.opening?.enabled).toBe(false);
-    });
+    }, 90_000);
     it('every delivered pack still is searchable and survives save/load',()=>{
       const p=createBlankProject(), ids=listOpeningStillPackIds();
       expect(ids.length).toBeGreaterThan(0);

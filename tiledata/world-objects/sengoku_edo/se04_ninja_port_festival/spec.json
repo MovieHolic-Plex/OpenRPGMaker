@@ -1,0 +1,1564 @@
+{
+  "packId": "world-obj-sengoku-edo-se04",
+  "title": "전국·에도 SE04 — 전국·에도 닌자·남만항·마쓰리 (40종)",
+  "summary": "Carbon Medium 1-pass 3/4 전국·에도 RPG objects (전국·에도 닌자·남만항·마쓰리, 40 sprites)",
+  "description": "전국·에도 SE04 (전국·에도 닌자·남만항·마쓰리), 40 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sengoku_edo",
+    "전국·에도",
+    "se04",
+    "3/4",
+    "object-gen-v2",
+    "전국",
+    "에도",
+    "닌자",
+    "남만항",
+    "마쓰리"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "se-w04-nin-door",
+      "name": "회전하는 비밀 벽체(돈덴가에시) 목재 패널",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "회전하는 비밀 벽체(돈덴가에시) 목재 패널 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Subtly pivoted dark-cedar ninja hidden revolving wall panel with concealed finger groove.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "회전하는 비밀 벽체(돈덴가에시) 목재 패널"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-rack",
+      "name": "수리검·쿠나이·연막탄·마름쇠 암기 벽면 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수리검·쿠나이·연막탄·마름쇠 암기 벽면 랙 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Shadowy wooden shinobi armory board displaying throwing stars, kunai knives, and caltrops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "수리검·쿠나이·연막탄·마름쇠 암기 벽면 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-gear",
+      "name": "갈고리 밧줄(카기나와)·수상 보행구 장비함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갈고리 밧줄(카기나와)·수상 보행구 장비함 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Open dark-lacquered shinobi gear chest with iron grappling hook, coil rope, and dark cowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "갈고리 밧줄(카기나와)·수상 보행구 장비함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-herb",
+      "name": "독초·연막 화약 조제 은신처 약연·약병 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "독초·연막 화약 조제 은신처 약연·약병 탁자 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Dim wooden alchemy bench lined with bamboo smoke-bomb tubes, mortar, and sealed vials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "독초·연막 화약 조제 은신처 약연·약병 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-map",
+      "name": "성곽 침투 설계도·암호문 놓인 비밀 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성곽 침투 설계도·암호문 놓인 비밀 책상 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Low dark desk spread with a detailed castle-keep floorplan, brush, and cipher scroll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "성곽 침투 설계도·암호문 놓인 비밀 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-targ",
+      "name": "수리검 꽂힌 짚단·나무 표적판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수리검 꽂힌 짚단·나무 표적판 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Scarred timber throwing target pierced cleanly by gleaming steel shuriken and kunai.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "수리검 꽂힌 짚단·나무 표적판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-hook",
+      "name": "천장 다락방 올라가는 접이식 줄사다리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천장 다락방 올라가는 접이식 줄사다리 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Compact wooden-rung rope ladder anchored beside a dark ceiling trapdoor hatch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "천장 다락방 올라가는 접이식 줄사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-lamp",
+      "name": "빛 차단 덮개 달린 닌자용 강도 등불(간도)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "빛 차단 덮개 달린 닌자용 강도 등불(간도) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Directional hooded tin-and-wood ninja dark-lantern casting a focused narrow golden beam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "빛 차단 덮개 달린 닌자용 강도 등불(간도)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-suit",
+      "name": "검은 닌자 복장·복면 걸린 은신처 옷걸이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "검은 닌자 복장·복면 걸린 은신처 옷걸이 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Simple dark timber stand draped with navy-black shinobi garb and mesh armguards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "검은 닌자 복장·복면 걸린 은신처 옷걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-nin-trap",
+      "name": "바닥 비밀 함정문·휘파람 마루(우구이스바리)(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 비밀 함정문·휘파람 마루(우구이스바리)(바닥) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Walkable dark wood floorboards featuring a recessed concealed ninja floor hatch seam.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "바닥 비밀 함정문·휘파람 마루(우구이스바리)(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w04-prt-ship",
+      "name": "붉은 돛·목재 갑판 주인선(무역선) 선미 구간",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 돛·목재 갑판 주인선(무역선) 선미 구간 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Ornate Edo red-seal trade ship hull section with carved timber rail and furled crimson sail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "붉은 돛·목재 갑판 주인선(무역선) 선미 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-can",
+      "name": "해안 포대 청동 남만 대포·포탄 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해안 포대 청동 남만 대포·포탄 더미 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Heavy wheeled bronze coastal defense cannon flanked by stacked dark-iron cannonballs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "해안 포대 청동 남만 대포·포탄 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-crgo",
+      "name": "네덜란드 유리병·비단·향신료 남만 무역 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네덜란드 유리병·비단·향신료 남만 무역 상자 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Stamped foreign wooden trade crates beside blown glass wine bottles and velvet bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "네덜란드 유리병·비단·향신료 남만 무역 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-desk",
+      "name": "남만 무역관 지구의·망원경·항해도 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "남만 무역관 지구의·망원경·항해도 책상 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Scholarly rangaku desk holding a brass telescope, painted globe, and nautical chart.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "남만 무역관 지구의·망원경·항해도 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-case",
+      "name": "기계식 시계·유리 잔 전시 남만 진귀품 장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "기계식 시계·유리 잔 전시 남만 진귀품 장 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Glass-fronted cedar display cabinet showcasing brass clocks, lenses, and foreign curios.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "기계식 시계·유리 잔 전시 남만 진귀품 장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-anc",
+      "name": "부두 쇠사슬 감긴 대형 철제 닻·계선주",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부두 쇠사슬 감긴 대형 철제 닻·계선주 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Heavy forged-iron ship anchor resting against a salt-worn wooden dock bollard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "부두 쇠사슬 감긴 대형 철제 닻·계선주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-bar",
+      "name": "향신료·포도주 담은 유럽식 오크 술통 3개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "향신료·포도주 담은 유럽식 오크 술통 3개 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Cluster of iron-hooped oak foreign trade barrels branded with merchant shipping marks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "향신료·포도주 담은 유럽식 오크 술통 3개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-lnt",
+      "name": "항구 방파제 대형 석조 등대(도묘다이)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "항구 방파제 대형 석조 등대(도묘다이) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Weathered coastal granite Edo lighthouse pillar glowing bright amber above a tiled cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "항구 방파제 대형 석조 등대(도묘다이)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-sign",
+      "name": "데지마 항만 출입 통제 다국어 목판 표지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "데지마 항만 출입 통제 다국어 목판 표지 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Roofed wooden harbor noticeboard posted with official port inspection rules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "데지마 항만 출입 통제 다국어 목판 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-prt-deck",
+      "name": "항구 젖은 방파제 화강암 블록·밧줄(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "항구 젖은 방파제 화강암 블록·밧줄(바닥) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Walkable damp coastal stone quay slabs with coiled weathered ship rope.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "항구 젖은 방파제 화강암 블록·밧줄(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w04-fst-miko",
+      "name": "황금 봉황 장식 화려한 축제 미코시(신가마)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 봉황 장식 화려한 축제 미코시(신가마) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Ornate black-and-gold lacquered portable festival shrine topped with a gleaming golden phoenix.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "황금 봉황 장식 화려한 축제 미코시(신가마)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-fish",
+      "name": "물 담긴 나무 수조 금붕어 뜨기(킹교스쿠이) 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "물 담긴 나무 수조 금붕어 뜨기(킹교스쿠이) 노점 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Festive striped-awning street stall with shallow tank gleaming with tiny bright-orange goldfish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "물 담긴 나무 수조 금붕어 뜨기(킹교스쿠이) 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-tako",
+      "name": "철판 타코야키·야키소바 축제 야타이 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "철판 타코야키·야키소바 축제 야타이 노점 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Warmly lit festival food booth with sizzling cast-iron griddle and red hanging lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "철판 타코야키·야키소바 축제 야타이 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-yag",
+      "name": "본오도리 축제 중앙 야구라 북탑(소형)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "본오도리 축제 중앙 야구라 북탑(소형) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Red-and-white cloth-wrapped timber festival dance tower crowned with a taiko drum and lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "본오도리 축제 중앙 야구라 북탑(소형)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-lnt",
+      "name": "축제 거리 가로지르는 붉은 제등 아치 줄",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 거리 가로지르는 붉은 제등 아치 줄 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Twin bamboo festival poles strung high with glowing crimson-and-white paper lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "축제 거리 가로지르는 붉은 제등 아치 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-ring",
+      "name": "인형·과자 노리는 축제 고리 던지기 게임 노점",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "인형·과자 노리는 축제 고리 던지기 게임 노점 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Lively timber carnival booth arranged with prize toys, masks, and braided throwing rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "인형·과자 노리는 축제 고리 던지기 게임 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-ice",
+      "name": "얼음 빙수(카키고리)·시럽 병 여름 노점",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 빙수(카키고리)·시럽 병 여름 노점 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Cool blue-bannered summer festival stall with ice block shaver and red-green syrup flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "얼음 빙수(카키고리)·시럽 병 여름 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-fire",
+      "name": "불꽃놀이 통·화약 대나무 발사관 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "불꽃놀이 통·화약 대나무 발사관 거치대 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Bundled timber festival fireworks launch tubes resting beside paper-wrapped star shells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "불꽃놀이 통·화약 대나무 발사관 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-flag",
+      "name": "'제(祭)' 붉은 축제 깃발·북 장식 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "'제(祭)' 붉은 축제 깃발·북 장식 기둥 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Festive crimson festival banner post accented with red-and-white twisted cloth cords.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "'제(祭)' 붉은 축제 깃발·북 장식 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-fst-conf",
+      "name": "축제 광장 흩어진 색종이·제등 빛 반사(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "축제 광장 흩어진 색종이·제등 빛 반사(바닥) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Walkable festive stone plaza scattered with colorful paper confetti and warm lantern glow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "축제 광장 흩어진 색종이·제등 빛 반사(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "se-w04-man-koi",
+      "name": "잉어 깃발(고이노보리) 펄럭이는 단오 장대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "잉어 깃발(고이노보리) 펄럭이는 단오 장대 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Tall bamboo pole flying vibrant crimson, indigo, and gold cloth carp streamers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "잉어 깃발(고이노보리) 펄럭이는 단오 장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-kado",
+      "name": "새해 현관 대나무·소나무 장식 카도마쓰 한 쌍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "새해 현관 대나무·소나무 장식 카도마쓰 한 쌍 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Festive New Year pair of cut-bamboo and pine-bough kadomatsu entrance arrangements.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "새해 현관 대나무·소나무 장식 카도마쓰 한 쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-tana",
+      "name": "오색 소원 종이 매단 칠석 대나무(다나바타)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "오색 소원 종이 매단 칠석 대나무(다나바타) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Graceful potted bamboo branch fluttering with colorful paper tanzaku wish strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "오색 소원 종이 매단 칠석 대나무(다나바타)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-moon",
+      "name": "달맞이 억새·경단 올린 툇마루 쓰키미 상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "달맞이 억새·경단 올린 툇마루 쓰키미 상 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Low wooden veranda stand holding a pyramid of white moon-viewing dumplings and pampas grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "달맞이 억새·경단 올린 툇마루 쓰키미 상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-bell",
+      "name": "저택 현관 청동 징·나무 방문 알림대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "저택 현관 청동 징·나무 방문 알림대 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Polished bronze visitor gong suspended in a lacquered samurai entryway frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "저택 현관 청동 징·나무 방문 알림대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-umbr",
+      "name": "손님용 기름종이 우산 꽂힌 도자기 우산통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "손님용 기름종이 우산 꽂힌 도자기 우산통 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Tall blue-and-white porcelain hall jar holding folded red and indigo paper umbrellas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "손님용 기름종이 우산 꽂힌 도자기 우산통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-scr",
+      "name": "금박 가문 문장 입구 대형 츠이타테(단폭 병풍)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "금박 가문 문장 입구 대형 츠이타테(단폭 병풍) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Single-panel dark-lacquered entryway standing screen painted with golden autumn maple.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "금박 가문 문장 입구 대형 츠이타테(단폭 병풍)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-chst",
+      "name": "혼수품 보관 금장식 흑칠 나가모치(긴 궤짝)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "혼수품 보관 금장식 흑칠 나가모치(긴 궤짝) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Long glossy black-lacquered dowry chest fitted with ornate brass cloud clasps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "혼수품 보관 금장식 흑칠 나가모치(긴 궤짝)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-lamp",
+      "name": "저택 마당 지붕 달린 목재 대형 정원등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "저택 마당 지붕 달린 목재 대형 정원등 (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Crafted cypress courtyard pedestal lantern with curved tiled cap and warm glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "저택 마당 지붕 달린 목재 대형 정원등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "se-w04-man-tile",
+      "name": "저택 정원 검은 자갈·화강암 경계석(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "저택 정원 검은 자갈·화강암 경계석(바닥) (전국·에도 · 전국·에도 닌자·남만항·마쓰리) — Walkable raked dark-slate courtyard gravel bordered cleanly by pale granite edging.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sengoku_edo",
+        "전국·에도",
+        "se04_ninja_port_festival",
+        "전국",
+        "에도",
+        "닌자",
+        "남만항",
+        "마쓰리",
+        "저택 정원 검은 자갈·화강암 경계석(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

@@ -449,7 +449,7 @@ describe("aiV2BuilderCover", () => {
       // 구성기 방에 온 칸 배치: 다음 호출은 실제 값이 찬 호출 하나(뼈대 place_object({"mapId":…}) 가 아니다).
       const refused = await t.call("edit_place", { patch: { mapId: house.id, addAnchors: [{ what: "촌장의 책상", near: { x: 4, y: 5 } }] }, todoId: "house" });
       expect(refused.ok).toBe(false);
-      expect(refused.body).toContain(`draw_object({"object":{"what":"촌장의 책상","mapId":"${house.id}","at":{"x":4,"y":5}}})`);
+      expect(refused.body).toContain(`find_pieces({"query":"촌장의 책상","mapId":"${house.id}"})`);
       expect(refused.body).not.toContain("[Next call]");
       // 그 거절은 house 항목의 것이다 — 다른 항목(deco)의 막힘을 되돌리지 않는다.
       const blocked = await t.call("todo", { op: "block", task: "deco", reason: "광장에 놓을 그림이 없다" });

@@ -466,7 +466,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
   const moodSummaryText = el("span", { class: "fmh-mood-summary", dataset: { testid: "floating-mood-summary" }, text: "" });
   const previewToggleBtn = el("button", {
     class: "fmh-mood-chip",
-    attrs: { type: "button", title: "에디터 캔버스 위 실시간 분위기·입자 미리보기 켜기/끄기", "aria-pressed": "true" },
+    attrs: { type: "button", title: "에디터 캔버스 위 실시간 분위기·입자 미리보기 켜기/끄기", "aria-pressed": String(isEditorMoodPreviewEnabled()) },
     dataset: { testid: "fmh-mood-preview-toggle" },
     text: "👁 미리보기",
     on: {
@@ -513,9 +513,9 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
     class: "fmh-mood-tabs",
     attrs: { role: "tablist", "aria-label": "분위기 카테고리" },
     children: [
-      makeMoodTab("combo", "✨ 시네마틱 (7)"),
-      makeMoodTab("postfx", "🎬 필름 톤 (10)"),
-      makeMoodTab("scene", "🍃 장르·입자 (30+)"),
+      makeMoodTab("combo", `✨ 시네마틱 (${COMBO_CARD_META.length})`),
+      makeMoodTab("postfx", `🎬 필름 톤 (${POSTFX_CARD_ORDER.length})`),
+      makeMoodTab("scene", `🍃 장르·입자 (${ATMOSPHERE_SCENES.length}+)`),
     ],
   });
 

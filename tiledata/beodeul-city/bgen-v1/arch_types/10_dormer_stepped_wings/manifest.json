@@ -1,0 +1,75 @@
+{
+  "slug": "10_dormer_stepped_wings",
+  "title": "쌍둥이 벽체 도머 · T자 단차 날개",
+  "partsCount": 32,
+  "unique2LayerTiles": 126,
+  "pvErrors": 0,
+  "houses": [
+    {
+      "id": "house_01_twin_wall_dormers",
+      "name": "쌍둥이 처마관통 벽체 도머 타운하우스 (12×6)",
+      "file": "house_01_twin_wall_dormers.png",
+      "widthTiles": 12,
+      "heightTiles": 6,
+      "lowerOnlyCells": 27,
+      "upperOnlyCells": 18,
+      "dualLayerCells": 27,
+      "fallbackCompositeCells": 1,
+      "pixelDiffVsFlat": 0,
+      "buildingDark0Ratio": 0.0,
+      "doorEvent": {
+        "x": 5,
+        "y": 4,
+        "w": 2,
+        "h": 2,
+        "cavityPart": "cavity_arch_2x2",
+        "doorStrip": "door_arch_iron_strip",
+        "doorClosedPart": "door_arch_iron_f0"
+      }
+    },
+    {
+      "id": "house_02_t_stepped_wings",
+      "name": "T자 고저 단차 3블록 길드하우스 (12×8)",
+      "file": "house_02_t_stepped_wings.png",
+      "widthTiles": 12,
+      "heightTiles": 8,
+      "lowerOnlyCells": 35,
+      "upperOnlyCells": 18,
+      "dualLayerCells": 19,
+      "fallbackCompositeCells": 3,
+      "pixelDiffVsFlat": 0,
+      "buildingDark0Ratio": 0.0,
+      "doorEvent": {
+        "x": 5,
+        "y": 6,
+        "w": 2,
+        "h": 2,
+        "cavityPart": "cavity_double_2x2",
+        "doorStrip": "door_tavern_double_strip",
+        "doorClosedPart": "door_tavern_double_f0"
+      }
+    },
+    {
+      "id": "house_03_asym_vestibule",
+      "name": "비대칭 좌편향 현관 박공 · 우측 단차 별채 저택 (10×9)",
+      "file": "house_03_asym_vestibule.png",
+      "widthTiles": 10,
+      "heightTiles": 9,
+      "lowerOnlyCells": 34,
+      "upperOnlyCells": 24,
+      "dualLayerCells": 13,
+      "fallbackCompositeCells": 4,
+      "pixelDiffVsFlat": 0,
+      "buildingDark0Ratio": 0.0,
+      "doorEvent": {
+        "x": 1,
+        "y": 7,
+        "w": 2,
+        "h": 2,
+        "cavityPart": "cavity_arch_2x2",
+        "doorStrip": "door_arch_iron_strip",
+        "doorClosedPart": "door_arch_iron_f0"
+      }
+    }
+  ]
+}

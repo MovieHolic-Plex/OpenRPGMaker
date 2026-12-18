@@ -108,7 +108,6 @@ export function renderMonsterSpeciesTab(host: HTMLElement, rerender: () => void)
   const toolbar = listToolbar([
     {
       label: "+ 추가",
-      kind: "primary",
       testid: "db-monster-species-add",
       title: "새 종족을 만듭니다",
       onClick: () => addSpecies(rerender),

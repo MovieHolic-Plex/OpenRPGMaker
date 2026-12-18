@@ -1,0 +1,88 @@
+[
+  {
+    "id": "pr-f18-bld-meat-smokehouse",
+    "name": "부족 고기 훈제·어물 건조장",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 2,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (뼈갈비 구이·연기 소용돌이 원시 픽토그램 명판 내장)"
+    },
+    "tags": [
+      "prehistoric",
+      "smokehouse",
+      "meat",
+      "fish",
+      "drying-rack",
+      "thatch",
+      "building"
+    ],
+    "description": "돌 굴뚝 연통에서 연기가 피어오르는 그을린 통나무·야자초가지붕과 붉은 훈제 뒷다리살·건어물 건조대, 뼈갈비 구이·연기 소용돌이 원시 픽토그램 명판을 갖춘 부족 고기 훈제장."
+  },
+  {
+    "id": "pr-f18-bld-treehouse-watch-hut",
+    "name": "밀림 고상 망루 오두막",
+    "type": "building",
+    "w": 6,
+    "h": 7,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "treehouse",
+      "watchtower",
+      "stilt-hut",
+      "jungle",
+      "horn",
+      "building"
+    ],
+    "description": "덩굴로 단단히 결속한 거목 기둥과 통나무·대나무 마루 데크, 양치류 초가지붕과 상아 뿔나팔 경보기, 남향 밧줄 사다리 출입구를 갖춘 밀림 고상 망루 오두막."
+  },
+  {
+    "id": "pr-f18-bld-clay-pottery-kiln-hut",
+    "name": "적토 토기 가마·바구니 공방",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 2,
+      "w": 2,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (채문 적토 항아리 원시 픽토그램 명판 내장)"
+    },
+    "tags": [
+      "prehistoric",
+      "pottery",
+      "kiln",
+      "terracotta",
+      "basketry",
+      "workshop",
+      "building"
+    ],
+    "description": "햇볕에 구운 적토 흙벽돌·갈대 초가 작업장과 우측 벌집형 테라코타 소성 가마, 물레·바구니 진열대와 채문 토기 항아리 원시 픽토그램 명판을 갖춘 토기 공방."
+  },
+  {
+    "id": "pr-f18-bld-stone-dolmen-dwelling",
+    "name": "거석 고인돌·이끼 잔디 혈거 움집",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "dolmen",
+      "megalith",
+      "dwelling",
+      "moss",
+      "granite",
+      "building"
+    ],
+    "description": "짙은 에메랄드 이끼와 양치식물이 자라난 거대한 평평한 화강암 덮개돌 지붕과 나선 암각화 고인돌 기둥, 가죽 휘장 출입문 너머로 모닥불 온기가 비치는 거석 혈거 움집."
+  }
+]

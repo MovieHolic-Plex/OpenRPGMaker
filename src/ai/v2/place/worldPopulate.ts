@@ -17,7 +17,48 @@ type Cell = { readonly x: number; readonly y: number };
 const foeCount = (cells: number): number => (cells >= 1200 ? 3 : cells >= 280 ? 2 : 1);
 /** 보이는 적이 주인공을 알아채는 거리(칸) — 곁을 지나가면 덤비고, 멀리 돌아가면 피할 수 있다. */
 const NOTICE_RANGE = 3;
-const WORLD_FOE = (mapId: string) => new RegExp(`^ev_${mapId}_wfoe(\\d+)$`, "u");
+const isDigits = (s: string): boolean => s.length > 0 && [...s].every((c) => c >= "0" && c <= "9");
+
+function worldFoeIndex(mapId: string, eventId: string): number | undefined {
+  const prefix = `ev_${mapId}_wfoe`;
+  if (!eventId.startsWith(prefix)) return undefined;
+  const tail = eventId.slice(prefix.length);
+  return isDigits(tail) ? Number(tail) : undefined;
+}
+
+function findBattleTroopId(node: unknown): string | undefined {
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      const hit = findBattleTroopId(item);
+      if (hit) return hit;
+    }
+    return undefined;
+  }
+  if (!node || typeof node !== "object") return undefined;
+  const rec = node as Record<string, unknown>;
+  if (typeof rec.troopId === "string" && rec.troopId) return rec.troopId;
+  for (const val of Object.values(rec)) {
+    if (val && typeof val === "object") {
+      const hit = findBattleTroopId(val);
+      if (hit) return hit;
+    }
+  }
+  return undefined;
+}
+
+function collectChangeItemIds(node: unknown, out: string[] = []): string[] {
+  if (Array.isArray(node)) {
+    for (const item of node) collectChangeItemIds(item, out);
+    return out;
+  }
+  if (!node || typeof node !== "object") return out;
+  const rec = node as Record<string, unknown>;
+  if (rec.kind === "changeItem" && typeof rec.itemId === "string" && rec.itemId) out.push(rec.itemId);
+  for (const val of Object.values(rec)) {
+    if (val && typeof val === "object") collectChangeItemIds(val, out);
+  }
+  return out;
+}
 
 /**
  * 한 맵에 적·상자를 둔다. 둔 것이 있으면 한 줄(없으면 undefined). entrance = 그 맵에 들어오는 칸(없으면 가장 큰 걸음 덩이).
@@ -87,7 +128,7 @@ export function clearFoesFromStoryWays(run: BuildRun, onGap?: (line: string) => 
   for (const mapId of Object.keys(run.ctx.project.maps)) {
     const project = run.ctx.project;
     const map = project.maps[mapId]!;
-    const foes = map.events.flatMap((e) => { const m = WORLD_FOE(mapId).exec(e.id); return m ? [{ ev: e, n: Number(m[1]) }] : []; });
+    const foes = map.events.flatMap((e) => { const n = worldFoeIndex(mapId, e.id); return n !== undefined ? [{ ev: e, n }] : []; });
     const things = foes.length ? storyThings(project, mapId) : [];
     if (!things.length) continue;
     const room = isBossRoom(project, mapId);
@@ -96,8 +137,7 @@ export function clearFoesFromStoryWays(run: BuildRun, onGap?: (line: string) => 
     const way = room ? undefined : storyLanes(project, mapId, things);
     const off = foes.filter(({ ev }) => room || watchesLane(map, way!, ev, NOTICE_RANGE));
     if (!off.length) continue;
-    const troopOf = (ev: (typeof foes)[number]["ev"]) => /"troopId":"([^"]+)"/u.exec(JSON.stringify(ev.pages ?? []))?.[1];
-    const keep = new Map(off.flatMap(({ ev, n }) => { const id = troopOf(ev); return id ? [[n, id] as const] : []; }));
+    const keep = new Map(off.flatMap(({ ev, n }) => { const id = findBattleTroopId(ev.pages ?? []); return id ? [[n, id] as const] : []; }));
     // 걷힌 것만 센다 — 걷기가 거절된 적은 제자리에 그대로 있다(«다른 자리로» 라고 적지 않는다).
     const gone = off.filter(({ ev }) => run.call("remove_event", { mapId, eventId: ev.id }).ok);
     if (!gone.length) continue;
@@ -118,7 +158,7 @@ export function restockOffThemePlaces(run: BuildRun, onGap?: (line: string) => v
     const project = run.ctx.project;
     const map = project.maps[mapId]!;
     if (!placeThemeOf(project, mapId)?.kind?.danger) continue;
-    const foes = map.events.filter((e) => WORLD_FOE(mapId).test(e.id));
+    const foes = map.events.filter((e) => worldFoeIndex(mapId, e.id) !== undefined);
     const chest = map.events.find((e) => e.id === `ev_${mapId}_wchest`);
     if (!foes.length && !chest) continue;
     const spriteOf = (troopId: string): string => {
@@ -127,9 +167,8 @@ export function restockOffThemePlaces(run: BuildRun, onGap?: (line: string) => v
       return String((lead as { monsterResourceId?: string } | undefined)?.monsterResourceId ?? "");
     };
     const themed = new Set(themeFieldTroops(project, mapId).troopIds.map(spriteOf));
-    const troopOf = (ev: (typeof foes)[number]) => /"troopId":"([^"]+)"/u.exec(JSON.stringify(ev.pages ?? []))?.[1] ?? "";
-    const offFoes = themed.size ? foes.filter((ev) => !themed.has(spriteOf(troopOf(ev)))) : [];
-    const junk = !!chest && [...JSON.stringify(chest.pages ?? []).matchAll(/"kind":"changeItem","itemId":"([^"]+)"/gu)].some((m) => project.database.items.find((i) => i.id === m[1])?.type === "normalGoods");
+    const offFoes = themed.size ? foes.filter((ev) => !themed.has(spriteOf(findBattleTroopId(ev.pages ?? []) ?? ""))) : [];
+    const junk = !!chest && collectChangeItemIds(chest.pages ?? []).some((itemId) => project.database.items.find((i) => i.id === itemId)?.type === "normalGoods");
     if (!offFoes.length && !junk) continue;
     for (const ev of [...offFoes, ...(junk ? [chest!] : [])]) run.call("remove_event", { mapId, eventId: ev.id });
     const salt = [...mapId].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 9973;

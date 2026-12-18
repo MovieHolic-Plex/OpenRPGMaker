@@ -32,7 +32,103 @@ const STONE_FAMILY: Readonly<Record<string, string>> = {
 };
 const STONE_FAMILY_KO: Readonly<Record<string, string>> = { grey: "회색 판석 가족", dark: "감옥·젖은 돌 가족(1배에서 갈색 벽돌·흙)", polished: "대리석 가족(궁전)" };
 
+/** 현대 도시 창문 시간대 분류 — 같은 건물 안에 낮 창문과 밤 창문을 섞지 않는다(Law 3). */
+const WINDOW_TIME_BUCKET: Readonly<Record<string, "day" | "sunset" | "night">> = {
+  "mci-window-curtain": "day",
+  "mci-window-blind": "day",
+  "mci-window-day-park": "day",
+  "mci-window-sakura": "day",
+  "mci-window-sunset": "sunset",
+  "mci-window-city": "night",
+  "mci-window-rain-night": "night",
+  "mci-window-snow-night": "night",
+};
+const WINDOW_BUCKET_KO: Readonly<Record<"day" | "sunset" | "night", string>> = {
+  day: "낮 창문",
+  sunset: "노을 창문",
+  night: "야경/밤 창문",
+};
+
 export interface CompositionLint { readonly errors: string[]; readonly warnings: string[]; readonly bareFloor?: number }
+
+/**
+ * 현대 도시(`modern_city`) 전용 구성 검사(Law 3 창밖 시간대 통일 · Law 9 수직 아치 하단 문설주 · Law 11 현관 턱 기물 돌출).
+ * 2026-12-08 블라인드 적대적 VQA 14라운드에서 검증된 결함만 경고로 돌려준다.
+ */
+export function modernInteriorCompositionLint(
+  input: HandInteriorInput,
+  spec: HandInteriorSpec,
+  options?: { composed?: boolean },
+): CompositionLint {
+  const warnings: string[] = [];
+  const objects = input.objects ?? [];
+  const plan = input.plan;
+  const H = plan.length, W = plan[0]?.length ?? 0;
+  const inner = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H && plan[y]![x] !== "#";
+
+  // Law 3: 창밖 시간대 혼용 (구성기·직접 평면 모두 검사)
+  const winBuckets = new Map<"day" | "sunset" | "night", string[]>();
+  for (const o of objects) {
+    const bucket = WINDOW_TIME_BUCKET[o.id];
+    if (!bucket) continue;
+    winBuckets.set(bucket, [...(winBuckets.get(bucket) ?? []), `${o.id}@(${o.x},${o.y})`]);
+  }
+  if (winBuckets.size > 1) {
+    const summary = [...winBuckets].map(([b, list]) => `${WINDOW_BUCKET_KO[b]}: ${list.slice(0, 4).join(", ")}`).join(" / ");
+    warnings.push(`창밖 시간대가 섞였다 — ${summary}. 한 건물의 모든 외벽 창문은 같은 시간대·날씨(낮·노을·비 오는 밤·눈 오는 밤 중 하나)로 통일한다`);
+  }
+
+  // Law 9·11 은 모델이 직접 짠 plan 에만 적용한다(사전 조립된 rooms·layout 구성기는 의도된 단차 연결 통로를 가진다).
+  if (options?.composed) return { errors: [], warnings };
+
+  // Law 9: 수직 칸막이 아치 하단 솔리드('#') 문설주 누락 — 아치 바로 위(1~4칸)에 1칸 세로 칸막이가 있고,
+  // 아치 아래쪽 남쪽 외곽 모서리가 단차로 꺾여 하단 테두리 몰딩이 끊기는 경우만 정밀 감지한다.
+  const openBottomArchCols: string[] = [];
+  for (let x = 2; x < W - 2; x++) {
+    for (let y = 3; y < H - 1; y++) {
+      if (plan[y]![x] !== "." || !inner(x - 1, y) || !inner(x + 1, y) || plan[y + 1]?.[x] !== "#") continue;
+      const steppedBottomCorner = plan[y + 1]?.[x - 1] !== "#" || plan[y + 1]?.[x + 1] !== "#";
+      if (!steppedBottomCorner) continue;
+      let hasClosePartition = false;
+      for (let d = 1; d <= 4 && y - d >= 1; d++) {
+        if (plan[y - d]![x] === "#" && inner(x - 1, y - d) && inner(x + 1, y - d)) { hasClosePartition = true; break; }
+      }
+      if (hasClosePartition) {
+        openBottomArchCols.push(`(${x},${y})`);
+        break;
+      }
+    }
+  }
+  if (openBottomArchCols.length) {
+    warnings.push(`수직 칸막이 아치가 하단 문설주('#') 없이 남쪽 외벽에 바로 닿았다 ${openBottomArchCols.slice(0, 4).join(" ")} — 32-bit 천장 오토타일러 하단 테두리가 끊긴다. 아치 통로 아래에 최소 1줄 이상 솔리드 '#' 문설주를 남긴다`);
+  }
+
+  // Law 11: 현관 턱 위 기물 돌출
+  if (H >= 4) {
+    const lipXs = new Set<number>();
+    for (let x = 1; x < W - 1; x++) {
+      if (plan[H - 2]![x] !== "#" && plan[H - 1]![x] === "#" && (plan[H - 1]![x - 1] !== "#" || plan[H - 1]![x + 1] !== "#")) {
+        lipXs.add(x);
+      }
+    }
+    if (lipXs.size) {
+      const lipHits: string[] = [];
+      for (const o of objects) {
+        const so = spec.objects[o.id];
+        if (!so || so.kind === "hang" || so.kind === "flat") continue;
+        const bottomY = o.y + Math.max(1, so.h) - 1;
+        if (bottomY !== H - 3) continue;
+        for (let dx = 0; dx < Math.max(1, so.w); dx++) {
+          if (lipXs.has(o.x + dx)) { lipHits.push(`${so.ko}(${o.id})@(${o.x},${o.y})`); break; }
+        }
+      }
+      if (lipHits.length) {
+        warnings.push(`현관 턱 바로 위에 남쪽 벽('#') 등받이 없이 기물이 놓였다 — ${lipHits.slice(0, 4).join(", ")}. 현관을 출구 폭과 같은 2칸으로 좁히거나 기물을 남쪽 '#' 벽 바로 앞 칸으로 옮긴다`);
+      }
+    }
+  }
+  return { errors: [], warnings };
+}
 
 export function handInteriorCompositionLint(project: Project, map: GameMap, input: HandInteriorInput, spec: HandInteriorSpec, options: { composed: boolean }): CompositionLint {
   const errors: string[] = [];
@@ -148,6 +244,9 @@ export function handInteriorCompositionLint(project: Project, map: GameMap, inpu
     const riser = objects.some((o) => /^dais (riser|steps) stone/u.test(o.id) && o.y === bottom && o.x >= d.x && o.x < d.x + d.w);
     if (!riser) warnings.push(`돌 단 @(${d.x},${d.y}) ${d.w}×${d.h} 에 앞 턱이 없다 — 1배에서 높이 없는 바닥 무늬로 읽힌다. 맨 아랫줄(y=${bottom})에 objects 로 dais riser stone L(x=${d.x}) · dais riser stone(가운데 칸마다) · dais riser stone R(x=${d.x + d.w - 1}) 을 찍고, 오르는 곳 두 칸은 dais steps stone(2칸) 으로 바꾼다(빌더가 단 위에 얹는다)`);
   }
+
+  // ⑨~⑪ 공통 Law 3·9·11 검사
+  warnings.push(...modernInteriorCompositionLint(input, spec, options).warnings);
 
   // ④ 빈 바닥 — 구성기(layout program·rooms 견본) 맵은 복도·동선의 빈칸이 쓰임이라 묻지 않는다.
   //    자는 bareFloor.ts(1배 화면에서 사람이 세는 빈 덩이) — 옛 3×3 이웃 자는 조수 판을 9~21% 로, 검수자는 25~30% 로 봤다.

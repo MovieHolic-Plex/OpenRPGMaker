@@ -1,0 +1,434 @@
+[
+  {
+    "id": "abi-ogv2-cathedral-high-altar-gold",
+    "name": "황금 태양 성유물함 대성당 주성단",
+    "desc": "백색과 금빛 비단 제단보를 드리우고 태양 성광기와 쌍촛대를 올린 대리석 주성단",
+    "w": 4,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "read",
+      "heal"
+    ],
+    "tags": [
+      "성당",
+      "주성단",
+      "성유물함",
+      "대리석",
+      "촛대",
+      "신전"
+    ]
+  },
+  {
+    "id": "abi-ogv2-cathedral-pipe-organ-grand",
+    "name": "황금 파이프 열 대성당 파이프오르간",
+    "desc": "대칭을 이루는 황동·은빛 파이프 열과 이단 상아 건반을 갖춘 참나무 대성당 오르간",
+    "w": 4,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "wall",
+    "gate_kind": "structure",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "성당",
+      "파이프오르간",
+      "오르간",
+      "악기",
+      "성가대",
+      "참나무"
+    ]
+  },
+  {
+    "id": "abi-ogv2-goddess-wings-marble-statue",
+    "name": "성배 받든 날개 여신 백대리석상",
+    "desc": "팔각 대리석 기단 위에서 빛나는 황금 성배를 두 손으로 받쳐 든 날개 여신 조각상",
+    "w": 2,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "heal",
+      "save"
+    ],
+    "tags": [
+      "성당",
+      "여신상",
+      "석상",
+      "대리석",
+      "성배",
+      "신전"
+    ]
+  },
+  {
+    "id": "abi-ogv2-carved-oak-church-pew",
+    "name": "백합 조각 옆판 성당 참나무 신도석",
+    "desc": "백합 문양을 조각한 참나무 옆판과 진홍 벨벳 좌석 방석을 갖춘 성당 긴 신도석",
+    "w": 3,
+    "total_h": 1,
+    "h": 1,
+    "up": 0,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "chair",
+    "category_ko": "의자",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "성당",
+      "신도석",
+      "긴의자",
+      "참나무",
+      "의자",
+      "예배당"
+    ]
+  },
+  {
+    "id": "abi-ogv2-holy-water-marble-font",
+    "name": "조개 조각 대리석 성당 성수반",
+    "desc": "세로 홈 기둥 위에 황금 테두리와 맑은 푸른 성수를 담은 조개 모양 대리석 성수반",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "heal"
+    ],
+    "tags": [
+      "성당",
+      "성수반",
+      "성수",
+      "대리석",
+      "정화",
+      "예배당"
+    ]
+  },
+  {
+    "id": "abi-ogv2-confessional-carved-booth",
+    "name": "격자 창과 벨벳 커튼 참나무 고해소",
+    "desc": "나무 격자 창문과 진홍 벨벳 커튼, 십자 첨탑 지붕을 갖춘 이칸식 참나무 고해소",
+    "w": 2,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "open"
+    ],
+    "tags": [
+      "성당",
+      "고해소",
+      "참나무",
+      "벨벳커튼",
+      "예배당",
+      "성소"
+    ]
+  },
+  {
+    "id": "abi-ogv2-votive-candle-tier-stand",
+    "name": "봉헌 촛불 가득한 연철 계단식 촛대",
+    "desc": "모래 받침 위 삼단 연철 선반마다 따뜻한 봉헌 밀랍초 불빛이 가득 켜진 성소 촛대",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "lighting",
+    "category_ko": "조명",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "성당",
+      "봉헌촛대",
+      "촛대",
+      "조명",
+      "촛불",
+      "기도"
+    ]
+  },
+  {
+    "id": "abi-ogv2-sacred-flame-gold-brazier",
+    "name": "순백 성화 타오르는 황금 성소 화로",
+    "desc": "세 발 달린 도금 청동 화로 위에서 순백과 황금빛 성화가 타오르는 신전 성화대",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "lighting",
+    "category_ko": "조명",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "성당",
+      "성화대",
+      "화로",
+      "조명",
+      "황금",
+      "신전"
+    ]
+  },
+  {
+    "id": "abi-ogv2-reliquary-glass-shrine",
+    "name": "성자의 왕관 안치된 유리 성유물함",
+    "desc": "석조 기단 위 황동·수정 유리관 속 진홍 베개에 보석 왕관을 모신 고딕 성유물함",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "성당",
+      "성유물함",
+      "왕관",
+      "유리관",
+      "성소",
+      "유물"
+    ]
+  },
+  {
+    "id": "abi-ogv2-temple-sun-mosaic-medallion",
+    "name": "황금과 청금석 태양 신전 모자이크",
+    "desc": "청금석과 상아색 돌조각 바탕에 팔각 황금 태양별을 상감한 원형 대리석 바닥 문양",
+    "w": 3,
+    "total_h": 3,
+    "h": 3,
+    "up": 0,
+    "kind": "flat",
+    "gate_kind": "other",
+    "category": "rug",
+    "category_ko": "깔개",
+    "use": [
+      "walk"
+    ],
+    "tags": [
+      "성당",
+      "모자이크",
+      "태양문양",
+      "바닥장식",
+      "신전",
+      "청금석"
+    ]
+  },
+  {
+    "id": "abi-ogv2-monastery-scriptorium-desk",
+    "name": "채색 필사본과 잉크 수도원 필사대",
+    "desc": "금박 채색 필사본과 안료 단지, 깃펜 및 작은 걸상을 갖춘 경사진 참나무 필사대",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "desk",
+    "category_ko": "책상",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "수도원",
+      "필사대",
+      "책상",
+      "필사본",
+      "서재",
+      "깃펜"
+    ]
+  },
+  {
+    "id": "abi-ogv2-ancient-chronicle-globe-stand",
+    "name": "고대 대륙 해도 목재 지구본 거치대",
+    "desc": "호두나무 사각 받침대와 황동 자오선 고리 안에 양피지빛 고대 대륙을 그린 지구본",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "library",
+    "category_ko": "서재",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "서재",
+      "지구본",
+      "고대지도",
+      "수도원",
+      "도서관",
+      "거치대"
+    ]
+  },
+  {
+    "id": "abi-ogv2-sanctuary-bell-rope-frame",
+    "name": "청동 대종 매달린 종탑 목조 가구",
+    "desc": "두꺼운 대각 버팀목 목조 틀에 주조 청동 대종과 땋은 당김 밧줄을 매단 종탑 가구",
+    "w": 2,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "floor",
+    "gate_kind": "structure",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "switch"
+    ],
+    "tags": [
+      "성당",
+      "종탑",
+      "청동종",
+      "대종",
+      "밧줄",
+      "목조틀"
+    ]
+  },
+  {
+    "id": "abi-ogv2-healing-spring-lily-basin",
+    "name": "빛나는 수련 핀 신전 치유 수반",
+    "desc": "황금 모서리 장식 백대리석 계단 수조에 청록 치유수와 흰 수련이 떠 있는 성소 수반",
+    "w": 3,
+    "total_h": 2,
+    "h": 2,
+    "up": 0,
+    "kind": "floor",
+    "gate_kind": "structure",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "heal"
+    ],
+    "tags": [
+      "성당",
+      "치유수반",
+      "수련",
+      "대리석",
+      "신전",
+      "성소"
+    ]
+  },
+  {
+    "id": "abi-ogv2-knight-tomb-effigy-white",
+    "name": "성검 품은 성기사 백대리석 석관",
+    "desc": "방패 부조 석관 뚜껑 위에 장검을 가슴에 품고 누운 갑옷 성기사상을 조각한 대리석관",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "성당",
+      "석관",
+      "성기사",
+      "백대리석",
+      "성검",
+      "기념비"
+    ]
+  },
+  {
+    "id": "abi-ogv2-stained-triptych-arch-window",
+    "name": "성녀와 천사 삼연 아치 색유리 대창",
+    "desc": "후광 두른 황금 성녀와 청색·홍옥빛 천사 날개가 빛나는 고딕 삼연 아치 스테인드글라스",
+    "w": 3,
+    "total_h": 3,
+    "h": 0,
+    "up": 48,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "window",
+    "category_ko": "창문",
+    "use": [],
+    "tags": [
+      "성당",
+      "색유리창",
+      "스테인드글라스",
+      "창문",
+      "아치창",
+      "대성당"
+    ]
+  },
+  {
+    "id": "abi-ogv2-incense-censer-pillar-pair",
+    "name": "은빛 향연 피어오르는 쌍둥이 향로기둥",
+    "desc": "조각된 짧은 돌기둥 한 쌍 위에 타공 황동 향로와 은백색 향연이 피어오르는 성소 기둥",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "성당",
+      "향로",
+      "향로기둥",
+      "조명",
+      "신전",
+      "성소"
+    ]
+  },
+  {
+    "id": "abi-ogv2-bishop-gilded-lectern-eagle",
+    "name": "황금 독수리 날개 성전 대주교 강단",
+    "desc": "날개를 활짝 편 도금 황동 독수리 받침 위에 진홍 표지 성경과 금빛 책갈피를 얹은 강단",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "chapel",
+    "category_ko": "성당",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "성당",
+      "독수리강단",
+      "강단",
+      "성경",
+      "예배당",
+      "황금"
+    ]
+  }
+]

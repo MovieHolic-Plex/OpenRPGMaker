@@ -53,7 +53,7 @@ export type StageStep =
   | { readonly do: "fade"; readonly direction: "in" | "out"; readonly ms?: number }
   /** 분위기 — 화면 색조(밤·노을·피)·날씨·영화식 띠·카메라. 배우와 상관없이 그 시각에 걸린다. */
   | { readonly do: "tint"; readonly tintColor: string; readonly ms?: number }
-  | { readonly do: "weather"; readonly weather: "none" | "rain" | "storm" | "snow" | "fog"; readonly intensity?: number; readonly ms?: number }
+  | { readonly do: "weather"; readonly weather: "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals"; readonly intensity?: number; readonly ms?: number }
   | { readonly do: "letterbox"; readonly show: boolean; readonly ms?: number }
   | { readonly do: "camera"; readonly mode: "pan" | "follow" | "fixed" | "return"; readonly x?: number; readonly y?: number; readonly zoom?: number; readonly ms?: number }
   | { readonly do: "expect"; readonly touching: readonly [string, string]; readonly min?: number };

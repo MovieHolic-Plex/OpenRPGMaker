@@ -12,11 +12,21 @@
  */
 import type Phaser from "phaser";
 import type { BattleTransition } from "@/player/battleTransition";
+import { CHARACTER_FOOTPRINT_AXIS_MAX } from "@/project/footprint";
 
 /** 캔버스 비율 좌표. fx/fy = 캔버스 왼쪽 위 기준 0..1, 발끝(스프라이트 원점 0.5,1). */
 export interface OnFieldPoint {
   readonly fx: number;
   readonly fy: number;
+}
+
+export interface OnFieldAnchorOptions {
+  /** 보행 가능 타일 판정(주면 파티 발도 산개가 벽·물·장애물을 피한다). */
+  readonly canStandTile?: (tileX: number, tileY: number) => boolean;
+  /** 주인공이 서 있는 타일 좌표(canStandTile 과 짝). */
+  readonly originTile?: { readonly x: number; readonly y: number };
+  /** 심볼 이벤트 발자국 높이(칸). displayHeight 가 없는 환경에서도 3×3·3×9·10×10 원형 크기를 보존한다. */
+  readonly enemyFootprintHeight?: number;
 }
 
 export interface OnFieldAnchors {
@@ -32,12 +42,21 @@ export interface OnFieldAnchors {
   /** 주인공 등 뒤 방향의 한 칸 걸음(캔버스 비율) — 동료 스프라이트가 없는 파티원이 서는 줄. */
   readonly behindFx?: number;
   readonly behindFy?: number;
+  /** 필드 심볼의 실제 세로 타일 체급(3×3=3, 3×9=9, 10×10=10). 미지정이면 기본 1.5칸. */
+  readonly enemySpriteTiles?: number;
+  /** 보행 가능 타일 검증기 + 기준점(산개 시 벽·장애물 회피). */
+  readonly canStandTile?: (tileX: number, tileY: number) => boolean;
+  readonly originTile?: { readonly x: number; readonly y: number };
+  readonly facing?: "down" | "left" | "right" | "up";
 }
 
 /** 적 트룹 좌표(0..320 × 0..160 전투장 단위) → 필드 칸: 24단위 = 한 칸. 트룹의 적 간격(보통 40~60단위)이 필드에서 2칸 안팎으로 벌어진다. */
 export const ON_FIELD_UNITS_PER_TILE = 24;
 
-type FieldSprite = Pick<Phaser.GameObjects.Sprite, "x" | "y" | "alpha" | "setAlpha" | "active">;
+type FieldSprite = Pick<Phaser.GameObjects.Sprite, "x" | "y" | "alpha" | "setAlpha" | "active"> & {
+  readonly displayHeight?: number;
+  readonly height?: number;
+};
 
 export interface OnFieldScene {
   readonly player?: FieldSprite;
@@ -55,11 +74,25 @@ const FACING_STEP: Readonly<Record<"down" | "left" | "right" | "up", readonly [n
 /** 심볼 이벤트가 없을 때 적이 서는 거리(칸) — 주인공 정면. */
 const FALLBACK_ENEMY_TILES = 3;
 
+/** 라이브 Phaser 캔버스가 전투 호스트(playStage) 안에 살아 있으면 정지 스냅샷 없이 투명 무대로 직결한다. */
+export function isLiveOnFieldCanvas(host: HTMLElement | null | undefined, canvas: HTMLElement | null | undefined): boolean {
+  return Boolean(host && canvas && host.contains(canvas));
+}
+
+function measureEnemySpriteTiles(owner: FieldSprite | undefined, tileSize: number, fallbackTiles?: number): number | undefined {
+  const pxHeight = owner?.displayHeight ?? owner?.height;
+  const fromSprite = typeof pxHeight === "number" && pxHeight > 0 && tileSize > 0 ? pxHeight / tileSize : undefined;
+  const raw = Math.max(fromSprite ?? 0, fallbackTiles ?? 0);
+  if (!(raw > 0)) return undefined;
+  return Math.max(1.5, Math.min(CHARACTER_FOOTPRINT_AXIS_MAX, Number(raw.toFixed(2))));
+}
+
 export function computeOnFieldAnchors(
   scene: OnFieldScene,
   canvas: HTMLElement | undefined,
   ownerEventId: string | undefined,
   tileSize: number,
+  options?: OnFieldAnchorOptions,
 ): OnFieldAnchors | undefined {
   const view = scene.cameras?.main?.worldView;
   const player = scene.player;
@@ -72,7 +105,19 @@ export function computeOnFieldAnchors(
     : toPoint(player.x + dx * tileSize * FALLBACK_ENEMY_TILES, player.y + dy * tileSize * FALLBACK_ENEMY_TILES);
   const party = [toPoint(player.x, player.y), ...[...(scene.followerSprites?.values() ?? [])].map((sprite) => toPoint(sprite.x, sprite.y))];
   const tileFx = tileSize / view.width, tileFy = tileSize / view.height;
-  return { canvas, enemy, party, tileFx, tileFy, behindFx: -dx * tileFx, behindFy: -dy * tileFy };
+  const enemySpriteTiles = measureEnemySpriteTiles(owner, tileSize, options?.enemyFootprintHeight);
+  return {
+    canvas,
+    enemy,
+    party,
+    tileFx,
+    tileFy,
+    behindFx: -dx * tileFx,
+    behindFy: -dy * tileFy,
+    ...(enemySpriteTiles !== undefined ? { enemySpriteTiles } : {}),
+    ...(options?.canStandTile ? { canStandTile: options.canStandTile } : {}),
+    ...(options?.originTile ? { originTile: options.originTile, facing: scene.facing ?? "down" } : {}),
+  };
 }
 
 /**
@@ -173,20 +218,86 @@ export function onFieldEnemyPoint(
 }
 
 /**
- * 아군 i 의 자리 — 필드에 선 주인공·동료 스프라이트 자리가 정본. 파티가 필드에 보이는 동료보다 많으면(활성 파티 3명인데
- * 동료 표시 1명 등) 나머지는 마지막 스프라이트 등 뒤로 한 칸씩, 좌우로 반 칸씩 엇갈려 선다 — 한 점에 겹치지 않는다.
+ * 지형 통행을 고려해 동료 slot 의 발도 산개 타일 오프셋(dx, dy)을 찾는다.
+ * 등 뒤 좌·우 대각선 삼각 진형을 우선 탐색하고, 막혀 있으면 반경 3칸 BFS 나선에서 가장 가까운 보행 가능 칸을 고른다.
+ */
+function findPassableFanOutOffset(
+  anchors: OnFieldAnchors,
+  occupiedTiles: ReadonlySet<string>,
+  slot: number,
+): { readonly dx: number; readonly dy: number } | undefined {
+  const canStand = anchors.canStandTile;
+  const origin = anchors.originTile;
+  if (!canStand || !origin) return undefined;
+  const [fdx, fdy] = FACING_STEP[anchors.facing ?? "down"];
+  const bdx = -fdx, bdy = -fdy;
+  // 등 뒤 방향에 수직인 좌·우 측면 단위 벡터
+  const sdx = bdy !== 0 ? 1 : 0;
+  const sdy = bdx !== 0 ? 1 : 0;
+  const sideSign = slot % 2 === 1 ? 1 : -1;
+  const rank = Math.ceil(slot / 2);
+
+  const preferred: Array<readonly [number, number]> = [
+    [bdx * rank + sdx * sideSign, bdy * rank + sdy * sideSign],
+    [bdx * rank - sdx * sideSign, bdy * rank - sdy * sideSign],
+    [sdx * sideSign * rank, sdy * sideSign * rank],
+    [bdx * rank, bdy * rank],
+  ];
+  for (let r = 1; r <= 3; r += 1) {
+    for (let dy = -r; dy <= r; dy += 1) {
+      for (let dx = -r; dx <= r; dx += 1) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === r) preferred.push([dx, dy]);
+      }
+    }
+  }
+  for (const [dx, dy] of preferred) {
+    if (dx === 0 && dy === 0) continue;
+    const tx = origin.x + dx, ty = origin.y + dy;
+    const key = `${tx},${ty}`;
+    if (occupiedTiles.has(key)) continue;
+    if (canStand(tx, ty)) return { dx, dy };
+  }
+  return undefined;
+}
+
+/**
+ * 아군 i 의 자리 — 필드에 선 주인공·동료 스프라이트 자리가 정본. 파티가 필드에 보이는 동료보다 많거나
+ * 걸음을 멈춰 앞 사람과 포개져 있으면, 지형 통행 검증(canStandTile)이 있을 때는 보행 가능한 삼각 산개 타일로,
+ * 없을 때는 등 뒤로 한 칸씩 좌우 엇갈린 대형 칸으로 보낸다 — 한 점에 겹치거나 벽 속에 박히지 않는다.
  */
 export function onFieldPartyPoint(anchors: OnFieldAnchors, index: number): OnFieldPoint {
-  // 앞 사람부터 차례로 정한다: 필드 스프라이트 자리가 앞 사람과 반 칸 안으로 겹치면(걸음을 멈춘 동료는 주인공 칸에 포개진다)
-  // 그 자리 대신 대형 칸으로 보낸다.
   const placed: OnFieldPoint[] = [];
+  const occupiedTiles = new Set<string>();
+  if (anchors.originTile) occupiedTiles.add(`${anchors.originTile.x},${anchors.originTile.y}`);
   const near = (a: OnFieldPoint, b: OnFieldPoint): boolean =>
     Math.abs(a.fx - b.fx) < anchors.tileFx * 0.5 && Math.abs(a.fy - b.fy) < anchors.tileFy * 0.5;
   for (let i = 0; i <= index; i += 1) {
     const known = anchors.party[i];
-    if (known && !placed.some((entry) => near(entry, known))) { placed.push(known); continue; }
+    if (known && !placed.some((entry) => near(entry, known))) {
+      if (anchors.originTile && anchors.party[0] && anchors.tileFx > 0 && anchors.tileFy > 0) {
+        const tx = anchors.originTile.x + Math.round((known.fx - anchors.party[0].fx) / anchors.tileFx);
+        const ty = anchors.originTile.y + Math.round((known.fy - anchors.party[0].fy) / anchors.tileFy);
+        if (!anchors.canStandTile || i === 0 || anchors.canStandTile(tx, ty)) {
+          occupiedTiles.add(`${tx},${ty}`);
+          placed.push(known);
+          continue;
+        }
+      } else {
+        placed.push(known);
+        continue;
+      }
+    }
     const base = placed[0] ?? anchors.party[0] ?? anchors.enemy;
     const slot = Math.max(1, placed.length);
+    const passableOffset = findPassableFanOutOffset(anchors, occupiedTiles, slot);
+    if (passableOffset && anchors.originTile) {
+      occupiedTiles.add(`${anchors.originTile.x + passableOffset.dx},${anchors.originTile.y + passableOffset.dy}`);
+      placed.push({
+        fx: base.fx + passableOffset.dx * anchors.tileFx,
+        fy: base.fy + passableOffset.dy * anchors.tileFy,
+      });
+      continue;
+    }
     const bx = anchors.behindFx ?? anchors.tileFx, by = anchors.behindFy ?? 0;
     // 등 뒤가 가로면 세로로, 세로면 가로로 엇갈린다: 1번 뒤-왼쪽, 2번 뒤-오른쪽, 3번 두 칸 뒤 …
     const rank = Math.ceil(slot / 2);

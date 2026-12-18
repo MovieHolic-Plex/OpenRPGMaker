@@ -234,11 +234,11 @@ describe("C6 tool boundaries", () => {
   });
 });
 
-describe("C8 request words", () => {
-  it.each(["미술관 갤러리 호러 게임 만들어 줘", "make a horror gallery game", "저장 칸을 5개로", "ギャラリーを舞台にしたホラー"])("does not match %s", (text) => {
+describe("C8 structured game-system tool triggers (no NL regex hijacking)", () => {
+  it.each(["미술관 갤러리 호러 게임 만들어 줘", "make a horror gallery game", "저장 칸을 5개로", "ギャラリーを舞台にしたホラー", "CG 갤러리 화면 추가해 줘"])("does not hijack free-form prose: %s", (text) => {
     expect(GAME_SYSTEM_REQUEST_PATTERN.test(text)).toBe(false);
   });
-  it.each(["CG 갤러리 화면 추가해 줘", "갤러리 화면에 엔딩 회상", "add a CG gallery", "gallery screen with locked slots", "저장 칸 카드에 마지막 대사", "CGギャラリーを付けて", "엔딩 목록 만들어 줘"])("matches %s", (text) => {
+  it.each(["set_vn_extras 로 CG 갤러리 설정", "set_vn_look 적용", "set_dialogue_system 활성화", "read_game_systems 확인", "configure_field_menu 호출"])("matches explicit game-system tool name: %s", (text) => {
     expect(GAME_SYSTEM_REQUEST_PATTERN.test(text)).toBe(true);
   });
 });

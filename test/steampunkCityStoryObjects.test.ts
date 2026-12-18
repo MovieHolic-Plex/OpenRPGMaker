@@ -12,6 +12,7 @@ import { STEAMPUNK_CITY_ID, createSteampunkCityTileset } from "@/project/default
 import { existingMatches } from "@/editor/tools/objectGenTool";
 import { isPassable } from "@/project/collision";
 import { tilesetSurface } from "@/project/tilesetSurface";
+import { resolveLatestKitId } from "@/project/kitAutoResolve";
 import { runTool } from "@/editor/tools";
 import type { Project, StructureKitDef, TilesetDef } from "@/project/types";
 import spec from "../tiledata/steampunk-city/objects/spec.json";
@@ -126,9 +127,10 @@ describe("steampunk_city 이야기 기물", () => {
       expect(runTool(ctx, "create_map", { id: "er", name: "기관실", width, height, tilesetId: STEAMPUNK_CITY_ID }).ok).toBe(true);
       expect(runTool(ctx, "compose_steampunk_city_map", { mapId: "er", style: "engine-room", seed }).ok).toBe(true);
       const map = ctx.project.maps.er!, ts = ctx.project.tilesets[STEAMPUNK_CITY_ID]!;
-      /** 그 키트가 통째로 찍힌 왼쪽 위 칸들. */
+      /** 그 키트(대체 승격 포함)가 통째로 찍힌 왼쪽 위 칸들. */
       const placed = (id: string) => {
-        const kit = (ts.structureKits ?? []).find((k) => k.id === id)!;
+        const resolvedId = resolveLatestKitId(ts, id);
+        const kit = (ts.structureKits ?? []).find((k) => k.id === resolvedId)!;
         const first = kit.rows[0]!.upperTiles![0]!;
         const out: { x: number; y: number }[] = [];
         map.upperTiles.forEach((tile, i) => {

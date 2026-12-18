@@ -231,8 +231,8 @@ function crossFormula(design: DungeonDesign | undefined): boolean {
  * side = 부모에서 본 이 장소의 방향 → 입구는 그 반대 쪽. exits 는 설계가 입구 쪽·입구 방 자리를 모두 비웠을 때만.
  */
 export function arrivalEntrance<T extends { name: string; exits?: readonly string[]; dungeonDesign?: DungeonDesign }>(spec: T, side?: string): { spec: T; note?: string } {
-  // exits 는 스키마 칸을 다 채우는 모델(terra)이 습관으로 ["south"] 를 넣는다 — 설계가 입구 쪽도 입구 방 자리도 말하지 않았을 때만 쓴다.
-  const entRoom = (spec.dungeonDesign?.rooms ?? []).find((r) => /^entrance$|입구/u.test(String(r.role ?? "")));
+  const isEntranceRole = (role: unknown): boolean => { const s = String(role ?? "").trim().toLowerCase(); return s === "entrance" || s === "입구"; };
+  const entRoom = (spec.dungeonDesign?.rooms ?? []).find((r) => isEntranceRole(r.role));
   const silent = !spec.dungeonDesign?.entrance && !entRoom?.at;
   const want = side && OPP[side] ? OPP[side] : silent && spec.exits?.length === 1 && OPP[spec.exits[0]!] ? spec.exits[0]! : undefined;
   if (!want || !spec.dungeonDesign) return { spec };
@@ -240,7 +240,7 @@ export function arrivalEntrance<T extends { name: string; exits?: readonly strin
   if (said === want) return { spec };
   const note = said ? `고침: 「${spec.name}」 입구를 ${said} 대신 ${want}(${KO_SIDE[want]}쪽)로 — ${side ? `부모 장소에서 ${side} 쪽으로 이어져 들어오는 길이 ${KO_SIDE[want]}쪽이다` : `명세 exits 가 ${want}`}.` : undefined;
   // 입구 방 at 이 반대쪽 끝이면 입구 쪽과 맞지 않아 normalize 가 at 을 따른다 — at 을 지우고 쪽을 따르게 한다.
-  const rooms = (spec.dungeonDesign.rooms ?? []).map((r) => (/^entrance$|입구/u.test(String(r.role ?? "")) && said && said !== want ? { ...r, at: undefined } : r));
+  const rooms = (spec.dungeonDesign.rooms ?? []).map((r) => (isEntranceRole(r.role) && said && said !== want ? { ...r, at: undefined } : r));
   return { spec: { ...spec, dungeonDesign: { ...spec.dungeonDesign, entrance: want, rooms } }, ...(note ? { note } : {}) };
 }
 

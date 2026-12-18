@@ -226,6 +226,8 @@ function commandReferences(command: Command, collection: CommandReferenceCollect
       return command.options.some((option) => conditionReferencesDatabase(option.showWhen, collection, id) || conditionReferencesDatabase(option.enableWhen, collection, id) || commandListReferences(option.branch, collection, id)) || commandListReferences(command.cancelBranch ?? [], collection, id);
     case "fork":
       return conditionReferencesDatabase(command.condition, collection, id) || commandListReferences(command.then, collection, id) || commandListReferences(command.else ?? [], collection, id);
+    case "chance":
+      return command.branches.some((branch) => commandListReferences(branch.then, collection, id));
     case "loop":
       return commandListReferences(command.body, collection, id);
     case "shop":
@@ -375,6 +377,9 @@ function commandReferencesSwitchVariable(command: Command, kind: "switch" | "var
       return presentItemBranchLists(command).some((branch) => commandListReferencesSwitchVariable(branch, kind, id));
     case "fork":
       return conditionReferencesSwitchVariable(command.condition, kind, id) || commandListReferencesSwitchVariable(command.then, kind, id) || commandListReferencesSwitchVariable(command.else ?? [], kind, id);
+    case "chance":
+      return (kind === "variable" && command.resultVariableId === id)
+        || command.branches.some((branch) => commandListReferencesSwitchVariable(branch.then, kind, id));
     case "loop":
       return commandListReferencesSwitchVariable(command.body, kind, id);
     case "shop":

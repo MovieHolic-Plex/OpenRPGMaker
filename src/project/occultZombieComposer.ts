@@ -79,6 +79,12 @@ export interface OccultZombiePalette {
 }
 
 const BUILDING_KO: Readonly<Record<string, string>> = {
+  "oz-bgen-quarantine-trauma-hospital": "격리 권역응급의료센터 본관",
+  "oz-bgen-barricaded-high-school": "봉쇄된 한국 고등학교 본관",
+  "oz-bgen-civil-defense-bunker": "방재청사 지하방공호 통제소",
+  "oz-bgen-skybridge-apartments": "격리 주상복합 트윈 오피스텔",
+  "oz-bgen-sealed-police-precinct": "바리케이드 지방경찰청 기동대",
+  "oz-bgen-virology-clock-institute": "구시가지 전염병 연구원",
   "oz-bld-abandoned-hospital": "폐쇄된 세광병원 본관",
   "oz-bld-shaman-shrine": "천지신당 무당 점집",
   "oz-bld-looted-mart": "약탈당한 우리마트",
@@ -86,7 +92,6 @@ const BUILDING_KO: Readonly<Record<string, string>> = {
   "oz-bld-military-checkpoint": "군 방역 격리구역 검문소",
   "oz-bld-subway-shelter-entrance": "지하철 대피소 계단 입구",
   "oz-bld-decon-medical-tent": "야전 제독 방역 에어텐트",
-  "oz-bld-sealed-ancestral-祠": "금줄 봉인 산속 폐사당",
 };
 
 export function occultZombiePaletteFromTileset(
@@ -242,6 +247,7 @@ class Stage {
   readonly buildings: OccultZombiePlacedBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly rng: () => number;
+  readonly flipX: boolean;
 
   constructor(
     w: number,
@@ -258,6 +264,15 @@ class Stage {
     this.occupied = new Array<boolean>(w * h).fill(false);
     this.keepClear = new Array<boolean>(w * h).fill(false);
     this.rng = mulberry32(seed);
+    this.flipX = seed !== 1 && this.rng() < 0.5;
+  }
+
+  mx(x: number, w = 1): number {
+    return this.flipX ? this.W - x - w : x;
+  }
+
+  mapCell(pt: OccultZombieCell): OccultZombieCell {
+    return { x: this.mx(pt.x, 1), y: pt.y };
   }
 
   inBounds(x: number, y: number): boolean {
@@ -269,11 +284,12 @@ class Stage {
   }
 
   fillSurface(x0: number, y0: number, w: number, h: number, kind: SurfaceKind): void {
+    const sx0 = this.mx(x0, w);
     for (let dy = 0; dy < h; dy++) {
       const y = y0 + dy;
       if (y < 0 || y >= this.H) continue;
       for (let dx = 0; dx < w; dx++) {
-        const x = x0 + dx;
+        const x = sx0 + dx;
         if (x < 0 || x >= this.W) continue;
         this.surface[this.idx(x, y)] = kind;
       }
@@ -281,9 +297,10 @@ class Stage {
   }
 
   reserveClear(x0: number, y0: number, w: number, h: number): void {
+    const sx0 = this.mx(x0, w);
     for (let dy = 0; dy < h; dy++) {
       for (let dx = 0; dx < w; dx++) {
-        const x = x0 + dx;
+        const x = sx0 + dx;
         const y = y0 + dy;
         if (this.inBounds(x, y)) {
           this.keepClear[this.idx(x, y)] = true;
@@ -394,10 +411,9 @@ class Stage {
   }
 
   /**
-   * Stamp a structureKit respecting BOTH `rows[ry].tiles[rx]` (lower) AND `rows[ry].upperTiles[rx]` (upper)
-   * with strict 2D bounding-box collision prevention.
+   * Stamp a structureKit at raw board coordinates (no flip applied).
    */
-  stampKit(
+  private stampKitRaw(
     kitId: string,
     x: number,
     y: number,
@@ -456,8 +472,8 @@ class Stage {
           access.push({ x: cx, y: cy + 1 });
           this.keepClear[this.idx(cx, cy + 1)] = true;
         }
-        if (this.inBounds(cx, cy + 2)) {
-          this.keepClear[this.idx(cx, cy + 2)] = true;
+        for (let py = cy + 1; py <= y + k.height + 1; py++) {
+          if (this.inBounds(cx, py)) this.keepClear[this.idx(cx, py)] = true;
         }
       }
       this.buildings.push({
@@ -475,6 +491,35 @@ class Stage {
   }
 
   /**
+   * Stamp a structureKit respecting BOTH `rows[ry].tiles[rx]` (lower) AND `rows[ry].upperTiles[rx]` (upper)
+   * with strict 2D bounding-box collision prevention and optional stage mirror.
+   */
+  stampKit(
+    kitId: string,
+    x: number,
+    y: number,
+    opts?: { asBuilding?: boolean; allowKeepClear?: boolean; pad?: number; recordProp?: boolean },
+  ): boolean {
+    const k = this.pal.kit(kitId);
+    if (!k) return false;
+    return this.stampKitRaw(kitId, this.mx(x, k.width), y, opts);
+  }
+
+  stampBuildingChoice(
+    candidates: readonly string[],
+    x: number,
+    y: number,
+    shifts: readonly [number, number][] = [[0, 0], [-1, 0], [1, 0], [-2, 0], [0, -1], [0, 1]],
+  ): string | undefined {
+    for (const id of candidates) {
+      for (const [sx, sy] of shifts) {
+        if (this.stampKit(id, x + sx, y + sy, { asBuilding: true })) return id;
+      }
+    }
+    return undefined;
+  }
+
+  /**
    * Stamp full 4x3 indoor wall kits (`oz-in-wall-hospital` or `oz-in-wall-shrine`) across a `0 mod 4` span
    * so horizontal wall runs never slice emergency exit signs, talismans, scrolls, or taenghwa paintings.
    */
@@ -485,7 +530,8 @@ class Stage {
       throw new Error(`Indoor wall span (${wallKitId}) must be a multiple of 4 tiles, got ${spanWidth}`);
     }
 
-    for (let cx = x0; cx < x0 + spanWidth; cx += 4) {
+    const sx0 = this.mx(x0, spanWidth);
+    for (let cx = sx0; cx < sx0 + spanWidth; cx += 4) {
       for (let ry = 0; ry < 3; ry++) {
         for (let rx = 0; rx < 4; rx++) {
           const gx = cx + rx;
@@ -550,21 +596,22 @@ class Stage {
   ): boolean {
     const k = this.pal.kit(kitId);
     if (!k) return false;
-    if (!this.canPlace(x, y, k.width, k.height, { pad: opts?.pad ?? 0 })) return false;
+    const px = this.mx(x, k.width);
+    if (!this.canPlace(px, y, k.width, k.height, { pad: opts?.pad ?? 0 })) return false;
 
     const prevLo: { i: number; v: number }[] = [];
     const prevUp: { i: number; v: number }[] = [];
     const prevOcc: { i: number; v: boolean }[] = [];
     for (let ry = 0; ry < k.height; ry++) {
       for (let rx = 0; rx < k.width; rx++) {
-        const i = this.idx(x + rx, y + ry);
+        const i = this.idx(px + rx, y + ry);
         prevLo.push({ i, v: this.lower[i]! });
         prevUp.push({ i, v: this.upper[i]! });
         prevOcc.push({ i, v: this.occupied[i]! });
       }
     }
 
-    const ok = this.stampKit(kitId, x, y, { pad: opts?.pad ?? 0 });
+    const ok = this.stampKitRaw(kitId, px, y, { pad: opts?.pad ?? 0 });
     if (!ok) return false;
 
     const seen = this.reachableFrom(start);
@@ -586,13 +633,16 @@ class Stage {
 // ============================================================================
 function composeQuarantineDistrict(pal: OccultZombiePalette, W: number, H: number, seed: number): OccultZombieResult {
   const st = new Stage(W, H, pal, seed, "asphalt");
-  const jitter = seed % 2;
+  const jitter = seed === 1 ? 1 : Math.floor(st.rng() * 3);
+  const shiftX = seed === 1 ? 0 : Math.floor(st.rng() * 5) - 2;
+  const shiftY = seed === 1 ? 0 : Math.floor(st.rng() * 3) - 1;
+  const swapSouth = seed !== 1 && st.rng() < 0.5;
 
   // Main N-S Quarantine Boulevard (6 tiles wide) & E-W Cross Avenue (5 tiles wide)
-  const rdX0 = Math.floor(W * 0.44); // 22 on W=50
+  const rdX0 = Math.floor(W * 0.44) + shiftX; // 22 on W=50
   const rdW = 6;
   const rdX1 = rdX0 + rdW - 1; // 27 on W=50
-  const rdY0 = Math.floor(H * 0.45); // 18 on H=40
+  const rdY0 = Math.floor(H * 0.45) + shiftY; // 18 on H=40
   const rdH = 5;
   const rdY1 = rdY0 + rdH - 1; // 22 on H=40
 
@@ -631,54 +681,58 @@ function composeQuarantineDistrict(pal: OccultZombiePalette, W: number, H: numbe
   st.bakeGroundLayer();
 
   // Central Player Start at the Main Quarantine Crossroads
-  const start: OccultZombieCell = { x: rdX0 + 4, y: rdY0 + 2 }; // (26, 20)
-  st.reserveClear(start.x - 1, start.y - 1, 3, 3);
+  const startLogical: OccultZombieCell = { x: rdX0 + 4, y: rdY0 + 2 }; // (26, 20)
+  st.reserveClear(startLogical.x - 1, startLogical.y - 1, 3, 3);
   // Keep primary arterial spines walkable from north/south/east/west
   st.reserveClear(rdX0 + 4, 0, 2, H); // Clear 2-tile N-S checkpoint lane (x=26..27)
   st.reserveClear(0, rdY0 + 2, W, 2); // Clear 2-tile E-W avenue lane (y=20..21)
+  const start = st.mapCell(startLogical);
 
-  // --- Stamp Major Landmarks & Buildings ---
-  // 1. NW: Boarded-up Sekwang Hospital (`oz-bld-abandoned-hospital`, 9x9)
-  const hospX = nwX + 4 + jitter;
+  // --- Stamp Major Landmarks & Buildings (building-gen modular compounds first, compact fallbacks) ---
+  const hospX = nwX + 2 + jitter;
   const hospY = nwY + 1;
-  st.stampKit("oz-bld-abandoned-hospital", hospX, hospY, { asBuilding: true });
+  st.stampBuildingChoice(["oz-bgen-quarantine-trauma-hospital"], hospX, hospY);
 
-  // 2. NE West: Looted Uri-Mart (`oz-bld-looted-mart`, 7x6)
   const martX = neX + 1;
-  const martY = neY + 2;
-  st.stampKit("oz-bld-looted-mart", martX, martY, { asBuilding: true });
-
-  // 3. NE East: Talisman-Sealed Red-Brick Villa #1 (`oz-bld-old-redbrick-villa`, 6x7)
-  const villa1X = neX + alleySplitW + 4; // 41
+  const martY = neY + 1;
+  const placedNeCompound = st.stampBuildingChoice(["oz-bgen-skybridge-apartments"], martX + 1, martY);
+  const villa1X = neX + alleySplitW + 4;
   const villa1Y = neY + 1 + jitter;
-  st.stampKit("oz-bld-old-redbrick-villa", villa1X, villa1Y, { asBuilding: true });
+  if (!placedNeCompound) {
+    st.stampKit("oz-f18-bld-shuttered-convenience", martX, martY + 1, { asBuilding: true });
+    st.stampKit("oz-bld-old-redbrick-villa", villa1X, villa1Y, { asBuilding: true });
+  }
 
-  // 4. SW West: Talisman-Sealed Red-Brick Villa #2 (`oz-bld-old-redbrick-villa`, 6x7)
   const villa2X = swX + 1;
   const villa2Y = swY + 1;
-  st.stampKit("oz-bld-old-redbrick-villa", villa2X, villa2Y, { asBuilding: true });
-
-  // 5. SW East: Sandbagged Subway Shelter Entrance (`oz-bld-subway-shelter-entrance`, 5x5)
   const subX = swX + 11 + jitter;
   const subY = swY + 1;
-  st.stampKit("oz-bld-subway-shelter-entrance", subX, subY, { asBuilding: true });
+  const swChoices = swapSouth
+    ? ["oz-bgen-sealed-police-precinct", "oz-bgen-civil-defense-bunker"]
+    : ["oz-bgen-barricaded-high-school"];
+  if (!st.stampBuildingChoice(swChoices, villa2X + 1, villa2Y)) {
+    st.stampKit("oz-bld-old-redbrick-villa", villa2X, villa2Y, { asBuilding: true });
+    st.stampKit("oz-bld-subway-shelter-entrance", subX, subY, { asBuilding: true });
+  }
 
-  // 6. SE West: Military Quarantine Checkpoint (`oz-bld-military-checkpoint`, 7x5)
   const milX = seX + 1;
   const milY = seY + 1;
-  st.stampKit("oz-bld-military-checkpoint", milX, milY, { asBuilding: true });
-
-  // 7. SE East: Yellow Decon Medical Air-Tent (`oz-bld-decon-medical-tent`, 6x5)
   const tentX = seX + 10 + jitter;
   const tentY = seY + 1;
-  st.stampKit("oz-bld-decon-medical-tent", tentX, tentY, { asBuilding: true });
+  const seChoices = swapSouth
+    ? ["oz-bgen-barricaded-high-school", "oz-bgen-civil-defense-bunker"]
+    : ["oz-bgen-sealed-police-precinct", "oz-bgen-civil-defense-bunker"];
+  if (!st.stampBuildingChoice(seChoices, milX + 1, milY)) {
+    st.stampKit("oz-f18-bld-barricaded-police-box", milX, milY, { asBuilding: true });
+    st.stampKit("oz-f18-bld-fire-rescue-station", tentX, tentY, { asBuilding: true });
+  }
 
   const mustReach: OccultZombieCell[] = [
     ...st.buildings.flatMap((b) => b.access),
-    { x: rdX0 + 4, y: 1 },
-    { x: rdX0 + 4, y: H - 2 },
-    { x: 1, y: rdY0 + 2 },
-    { x: W - 2, y: rdY0 + 2 },
+    st.mapCell({ x: rdX0 + 4, y: 1 }),
+    st.mapCell({ x: rdX0 + 4, y: H - 2 }),
+    st.mapCell({ x: 1, y: rdY0 + 2 }),
+    st.mapCell({ x: W - 2, y: rdY0 + 2 }),
   ];
 
   // --- Stamp Seamless Perimeter Fences, Jersey Razor-Wire Cordons, Vehicles & Props ---
@@ -752,8 +806,13 @@ function composeShamanCursedVillage(pal: OccultZombiePalette, W: number, H: numb
   // overlaid with organic stepped `earth` (`oz-at-earth-on-asphalt` -> `oz-ter-shrine-earth`) shrine grounds
   // and `canal` (`oz-at-canal-on-asphalt`) stagnant drainage ditches!
   const st = new Stage(W, H, pal, seed, "asphalt");
-  const midX = Math.floor(W / 2); // 24 on W=48
-  const jitter = seed % 2;
+  const midShift = seed === 1 ? 0 : Math.floor(st.rng() * 5) - 2;
+  const midX = Math.floor(W / 2) + midShift; // 24 on W=48
+  const jitter = seed === 1 ? 1 : Math.floor(st.rng() * 3);
+  const swapNorthBuildings = seed !== 1 && st.rng() < 0.5;
+  const swapMidBuildings = seed !== 1 && st.rng() < 0.5;
+  const eastLaneY = seed === 1 ? 24 : 22 + Math.floor(st.rng() * 4);
+  const dangsanY = seed === 1 ? 12 : 11 + Math.floor(st.rng() * 3);
 
   // Fill sacred mountain sanctuary with `earth`, then sculpt organic mountain slate roads & stagnant drainage gullies
   st.fillSurface(2, 2, W - 4, H - 10, "earth");
@@ -765,8 +824,8 @@ function composeShamanCursedVillage(pal: OccultZombiePalette, W: number, H: numb
   // South approach mountain road (`asphalt`) leading into the village Jangseung gate (`y = H - 14 .. H - 1`)
   st.fillSurface(midX - 3, H - 13, 6, 13, "asphalt");
 
-  // Winding asphalt lane along East Village Edge below the old red-brick villa (`x = W - 12 .. W - 1, y = 24 .. H - 1`)
-  st.fillSurface(W - 12, 24, 12, H - 24, "asphalt");
+  // Winding asphalt lane along East Village Edge below the old red-brick villa (`x = W - 12 .. W - 1, y = eastLaneY .. H - 1`)
+  st.fillSurface(W - 12, eastLaneY, 12, H - eastLaneY, "asphalt");
 
   // West stagnant gully culvert bed (`x = 1..6, y = 14..H-1`)
   st.fillSurface(1, 14, 5, H - 14, "asphalt");
@@ -783,42 +842,50 @@ function composeShamanCursedVillage(pal: OccultZombiePalette, W: number, H: numb
   st.bakeGroundLayer();
 
   // Player Start on the South Approach Road between the Jangseung Totem Gate
-  const start: OccultZombieCell = { x: midX, y: H - 5 };
-  // Reserve narrow walkable arteries AROUND (not through!) the central Dangsan ritual mound
+  const startLogical: OccultZombieCell = { x: midX, y: H - 5 };
+  // Reserve narrow walkable arteries AROUND (not through!) the central Dangsan ritual mound,
+  // giving the wide bunker side extra clearance so all 4 buildings always land cleanly.
   st.reserveClear(midX - 1, H - 14, 2, 13);
-  st.reserveClear(midX - 8, 13, 1, 12);
-  st.reserveClear(midX + 8, 13, 1, 12);
+  st.reserveClear(swapMidBuildings ? midX - 8 : midX - 6, 13, 1, 12);
+  st.reserveClear(swapMidBuildings ? midX + 6 : midX + 8, 13, 1, 12);
+  const start = st.mapCell(startLogical);
 
   // --- Stamp K-Occult Buildings ---
-  // 1. NW Shrine Terrace: `천지신당` Shaman Divination & Exorcism House (`oz-bld-shaman-shrine`, 6x6)
-  const shamanX = 10 + jitter;
+  const shamanX = 8 + jitter;
   const shamanY = 3;
-  st.stampKit("oz-bld-shaman-shrine", shamanX, shamanY, { asBuilding: true });
+  const ancX = W - 16 - jitter;
+  const ancY = 2;
+  if (swapNorthBuildings) {
+    st.stampBuildingChoice(["oz-bgen-virology-clock-institute", "oz-bld-shaman-shrine"], shamanX - 1, ancY);
+    st.stampKit("oz-bld-shaman-shrine", ancX + 1, shamanY, { asBuilding: true });
+  } else {
+    st.stampKit("oz-bld-shaman-shrine", shamanX, shamanY, { asBuilding: true });
+    st.stampBuildingChoice(["oz-bgen-virology-clock-institute", "oz-bld-shaman-shrine"], ancX - 2, ancY);
+  }
 
-  // 2. NE Forbidden Ridge: Talisman-Sealed Ancestral Shrine (`oz-bld-sealed-ancestral-祠`, 5x5)
-  const ancX = W - 16 - jitter; // 31..32 on W=48
-  const ancY = 3;
-  st.stampKit("oz-bld-sealed-ancestral-祠", ancX, ancY, { asBuilding: true });
-
-  // 3. East Village Edge: Talisman-Sealed Old Red-Brick Villa (`oz-bld-old-redbrick-villa`, 6x7)
-  const villaX = W - 10; // 38 on W=48
+  const villaX = W - 10;
   const villaY = 15;
-  st.stampKit("oz-bld-old-redbrick-villa", villaX, villaY, { asBuilding: true });
-
-  // 4. SW Shrine Ridge: Secondary Sealed Mountain Spirit Shrine (`oz-bld-sealed-ancestral-祠`, 5x5)
-  st.stampKit("oz-bld-sealed-ancestral-祠", 7, 16, { asBuilding: true });
+  const bunkerShifts: readonly [number, number][] = [
+    [0, 0], [1, 0], [-1, 0], [2, 0], [-2, 0], [0, 1], [0, -1], [0, 2], [-3, 0], [3, 0],
+  ];
+  if (swapMidBuildings) {
+    st.stampKit("oz-bld-old-redbrick-villa", 6, villaY, { asBuilding: true });
+    st.stampBuildingChoice(["oz-bgen-civil-defense-bunker", "oz-bld-subway-shelter-entrance"], W - 15, villaY, bunkerShifts);
+  } else {
+    st.stampKit("oz-bld-old-redbrick-villa", villaX, villaY, { asBuilding: true });
+    st.stampBuildingChoice(["oz-bgen-civil-defense-bunker", "oz-bld-subway-shelter-entrance"], 6, 15, bunkerShifts);
+  }
 
   const mustReach: OccultZombieCell[] = [
     ...st.buildings.flatMap((b) => b.access),
-    { x: midX, y: H - 2 },
-    { x: midX, y: 11 },
+    st.mapCell({ x: midX, y: H - 2 }),
+    st.mapCell({ x: midX, y: 11 }),
   ];
 
   // --- Stamp Giant Sacred Dangsan Trees, Gut Ritual Tables, Jangseung Totems, Cursed Wells & Bamboo Flags ---
   // HERO CENTERPIECE: Giant Sacred Dangsan Tree with 5-color Obangsaek ribbons (`oz-tree-sacred-dangsan`, 3x4)
   // + Outdoor Gut Exorcism Ritual Table (`oz-prop-exorcism-ritual-table`, 4x2) right before it!
   const dangsanX = midX - 1; // 23..25
-  const dangsanY = 12; // 12..15
   st.stampSafeProp("oz-tree-sacred-dangsan", dangsanX, dangsanY, start, mustReach);
   st.stampSafeProp("oz-prop-exorcism-ritual-table", midX - 2, dangsanY + 5, start, mustReach);
 
@@ -866,7 +933,8 @@ function composeShamanCursedVillage(pal: OccultZombiePalette, W: number, H: numb
 // ============================================================================
 function composeHospitalShrineInterior(pal: OccultZombiePalette, W: number, H: number, seed: number): OccultZombieResult {
   const st = new Stage(W, H, pal, seed, "void");
-  const jitter = seed % 2;
+  const jitter = seed === 1 ? 1 : Math.floor(st.rng() * 3);
+  const shiftMidY = seed === 1 ? 0 : Math.floor(st.rng() * 3) - 1;
 
   // Architectural Multi-Wing Layout (default W=44, H=34):
   // - Symmetric outer void border: x=0 and x=43 on W=44, y=0 and y=H-1
@@ -882,7 +950,7 @@ function composeHospitalShrineInterior(pal: OccultZombiePalette, W: number, H: n
   const splitX = westX0 + westW; // 21 on W=44 (x = 21..22)
   const eastX0 = splitX + 2; // 23 on W=44 (x = 23..42)
 
-  const midWallY = Math.floor((H - 2) / 2); // 16 on H=34 (3-row partition wall at y=16..18)
+  const midWallY = Math.floor((H - 2) / 2) + shiftMidY; // 16 on H=34 (3-row partition wall at y=16..18)
   const roomBottomY = H - 2; // 32 on H=34 (floor runs y=4..15 and y=19..32)
 
   // Paint West Wing (`ward` = `oz-ter-ward-tile`) & East Wing (`wood` = `oz-ter-shrine-wood`)
@@ -929,16 +997,17 @@ function composeHospitalShrineInterior(pal: OccultZombiePalette, W: number, H: n
   st.reserveClear(splitX - 1, lowerPassY, 4, 2);
 
   // Start inside the South Emergency Ward Triage Hallway
-  const start: OccultZombieCell = { x: westDoorX + 1, y: lowerPassY };
-  st.reserveClear(start.x - 1, start.y - 1, 3, 3);
+  const startLogical: OccultZombieCell = { x: westDoorX + 1, y: lowerPassY };
+  st.reserveClear(startLogical.x - 1, startLogical.y - 1, 3, 3);
+  const start = st.mapCell(startLogical);
 
   const mustReach: OccultZombieCell[] = [
-    { x: westX0 + 2, y: 13 }, // NW Operating Room
-    { x: splitX - 2, y: upperPassY }, // NW Morgue -> Secret Sanctum door
-    { x: eastX0 + 2, y: upperPassY }, // NE Shaman Sanctum
-    { x: westDoorX + 1, y: midWallY + 3 }, // SW Hospital Ward
-    { x: eastDoorX + 1, y: midWallY + 3 }, // SE Survivor Shelter
-    { x: eastX0 + eastW - 3, y: roomBottomY - 1 }, // SE Shelter Corner
+    st.mapCell({ x: westX0 + 2, y: Math.min(13, midWallY - 1) }), // NW Operating Room
+    st.mapCell({ x: splitX - 2, y: upperPassY }), // NW Morgue -> Secret Sanctum door
+    st.mapCell({ x: eastX0 + 2, y: upperPassY }), // NE Shaman Sanctum
+    st.mapCell({ x: westDoorX + 1, y: midWallY + 3 }), // SW Hospital Ward
+    st.mapCell({ x: eastDoorX + 1, y: midWallY + 3 }), // SE Survivor Shelter
+    st.mapCell({ x: eastX0 + eastW - 3, y: roomBottomY - 1 }), // SE Shelter Corner
   ];
 
   // ==========================================================================

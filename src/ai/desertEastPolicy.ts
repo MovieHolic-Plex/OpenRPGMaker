@@ -15,19 +15,13 @@ export function isDesertEastTilesetDef(tileset: Pick<TilesetDef, "image"> | unde
   return tileset?.image.type === "bundled" && tileset.image.id === DESERT_EAST_TEXTURE;
 }
 
-/** 칩셋을 이름으로 부른 식별자. */
-const NAMES_DESERT_EAST_RE = /desert[_-]?east|oprn-desert-east|사막\s*·?\s*동양풍\s*(?:칩셋|타일셋)?/iu;
-/** 사막·동양풍 풍경 낱말. */
-const DESERT_EAST_RE = /사막|오아시스|바자르|바자|수크|피라미드|스핑크스|오벨리스크|지구라트|아라비(?:아|안)|페르시아|실크\s*로드|비단길|대상\s*(?:숙소|행렬)|카라반|캐러밴|낙타|술탄|칼리프|파라오|이집트|메소포타미아|사막\s*궁전|모래\s*(?:마을|도시|왕국)|함맘|\b(?:desert(?!\s*island)|oasis|bazaar|souk|pyramid|sphinx|ziggurat|arabian|silk\s*road|caravan(?:serai)?|sultan|pharaoh)\b/iu;
-/** 버들항 로마풍 사막을 가리키는 말 — 버들항이 이긴다. */
-const BEODEUL_DESERT_RE = /로마(?:풍|식)?|버들항|beodeul|지중해/iu;
-
 export function namesDesertEastTileset(text: string | undefined): boolean {
-  return !!text && NAMES_DESERT_EAST_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("desert_east") || low.includes("desert-east") || low.includes("oprn-desert-east");
 }
-/** 사막·동양풍 장소를 말한 문장인가(로마풍·버들항 사막 제외). */
+/** 사막·동양풍 칩셋 식별자 일치 판정 — 자연어 키워드 정규식 제거. */
 export function describesDesertEast(text: string | undefined): boolean {
-  return !!text && DESERT_EAST_RE.test(text) && !BEODEUL_DESERT_RE.test(text);
+  return namesDesertEastTileset(text);
 }
 export function hasDesertEastTileset(project: Pick<Project, "tilesets">): boolean {
   const def = project.tilesets[DESERT_EAST_TILESET_ID];
@@ -39,48 +33,32 @@ export interface DesertEastTarget {
   readonly lived?: boolean;
   /** 실내(찻집·가게·알현실·묘실·목욕탕·여관) 요청. */
   readonly indoor?: boolean;
-  /** 야외 용도 추정(문장 낱말) — 노트에 kind 로 권한다. */
+  /** 야외 용도 — 노트에 kind 로 권한다. */
   readonly kinds?: readonly string[];
   /** 야외 요청이 함께 말한 실내(묘실·찻집 …). */
   readonly rooms?: readonly string[];
 }
 
-const DUNGEON_RE = /던전|dungeon|미궁|지하\s*\d+\s*층/iu;
-const INDOOR_RE = /찻집|다방|가게\s*안|상점\s*안|알현실|왕좌|옥좌|묘실|무덤\s*(?:안|내부)|피라미드\s*(?:안|내부|속)|내부|실내|목욕탕|함맘|여관\s*방|객실|방\s*안|interior|tomb\s*chamber|tea\s*house|hammam/iu;
-const OUTDOOR_RE = /마을|거리|시장|바자르|오아시스|유적|도시|성벽|궁전\s*(?:마당|정원)|야영|대상\s*숙소|town|village|street|ruins/iu;
+const DESERT_OUTDOORS = ["oasis", "bazaar", "palace", "pyramid", "caravanserai"] as const;
+const DESERT_ROOMS = ["teahouse", "shop", "palace_hall", "tomb", "hammam", "inn"] as const;
 
-/** 문장 → 야외 kind 추정(여러 개면 모두). */
 export function desertKindsFor(text: string): string[] {
-  const out: string[] = [];
-  if (/오아시스|oasis|마을|village/iu.test(text)) out.push("oasis");
-  if (/바자르|바자|수크|시장|장터|bazaar|souk|market/iu.test(text)) out.push("bazaar");
-  if (/궁전|술탄|칼리프|왕궁|palace|sultan/iu.test(text)) out.push("palace");
-  if (/피라미드|스핑크스|오벨리스크|유적|파라오|pyramid|ruins|sphinx|tomb/iu.test(text)) out.push("pyramid");
-  if (/대상\s*숙소|카라반|캐러밴|caravan/iu.test(text)) out.push("caravanserai");
-  return out.length ? out : ["oasis"];
+  const low = text.toLowerCase();
+  const out = DESERT_OUTDOORS.filter((k) => low.includes(k));
+  return out.length ? [...out] : ["oasis"];
 }
 
-/** 문장 → 실내 kind 추정. */
 export function desertRoomKindsFor(text: string): string[] {
-  const out: string[] = [];
-  if (/찻집|다방|tea/iu.test(text)) out.push("teahouse");
-  if (/가게|상점|shop/iu.test(text)) out.push("shop");
-  if (/알현실|왕좌|옥좌|궁전\s*(?:안|내부)|throne/iu.test(text)) out.push("palace_hall");
-  if (/묘실|무덤|피라미드|tomb/iu.test(text)) out.push("tomb");
-  if (/목욕탕|함맘|hammam|bath/iu.test(text)) out.push("hammam");
-  if (/여관|객실|inn/iu.test(text)) out.push("inn");
-  return out;
+  const low = text.toLowerCase();
+  return DESERT_ROOMS.filter((k) => low.includes(k));
 }
 
 /**
- * 이 요청이 사막·동양풍 칩셋 작업인가.
- *  - 대상 맵이 이미 desert_east 이면 그 맵.
- *  - 아니면 «시공 생성» 요청이 칩셋 이름이나 사막·오아시스·바자르·피라미드·아라비안 낱말을 말했을 때 새 맵 — 프로젝트에 칩셋이 있을 때만.
- * 호출자는 jp_city·고딕·캠퍼스가 잡았으면 부르지 않는다. 버들항(로마풍) 사막을 가리키면 null.
+ * 이 요청이 사막·동양풍 칩셋 작업인가 — 대상 맵이 desert_east 이거나 LLM 의도 선언이 compose_desert_east_* / desert_east 식별자를 가리킬 때.
  */
 export function desertEastTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
-  intent: Pick<IntentDeclaration, "mode" | "space" | "source">,
+  intent: Pick<IntentDeclaration, "mode" | "space" | "source"> & { readonly tools?: readonly string[] },
   requestText: string | undefined,
   mapId: string | null | undefined,
   lived: boolean,
@@ -91,16 +69,11 @@ export function desertEastTargetFor(
   const map = mapId ? project.maps[mapId] : undefined;
   if (map && isDesertEastTilesetDef(project.tilesets[map.tilesetId])) return { mapId: map.id, lived, kinds: desertKindsFor(text) };
   if (intent.mode !== "create") return null;
-  if (!NAMES_DESERT_EAST_RE.test(text) && !describesDesertEast(text)) return null;
-  // 「사막 피라미드 던전」은 던전 시공기(author_dungeon type pyramid — 여러 방·함정·보스)의 일이다. 칩셋 이름을 직접 부르지 않았으면 비켜 준다
-  // (dt r2 pyramid-a: 사막·파라오 낱말에 잡혀 desert_east 묘실 한 칸 방으로 지어졌다).
-  if (!NAMES_DESERT_EAST_RE.test(text) && DUNGEON_RE.test(text)) return null;
+  const pickedTool = intent.tools?.some((t) => t === "compose_desert_east_map" || t === "compose_desert_east_room") === true;
+  if (!pickedTool && !namesDesertEastTileset(text)) return null;
   const rooms = desertRoomKindsFor(text);
-  const indoorish = INDOOR_RE.test(text);
-  // «피라미드 유적과 내부»처럼 야외 낱말이 함께 있으면 야외부터(실내는 rooms 로 노트에 붙는다).
-  const outdoorish = OUTDOOR_RE.test(text);
-  if (!outdoorish && (intent.space === "interior" || (indoorish && intent.space !== "outdoor"))) return { indoor: true, kinds: rooms };
-  return { kinds: desertKindsFor(text), rooms: indoorish ? rooms : [] };
+  if (intent.space === "interior" || intent.tools?.includes("compose_desert_east_room")) return { indoor: true, kinds: rooms };
+  return { kinds: desertKindsFor(text), rooms };
 }
 
 export function scopeUsesDesertEast(project: Pick<Project, "tilesets" | "maps">, mapIds: readonly string[]): boolean {

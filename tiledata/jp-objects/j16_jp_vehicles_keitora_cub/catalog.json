@@ -1,0 +1,882 @@
+{
+  "code": "J16",
+  "slug": "j16_jp_vehicles_keitora_cub",
+  "nameKo": "차량·경트럭·파토카·택시·슈퍼커브",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j16_b01": {
+      "title": "경트럭(케이토라)·배달밴·박스카 (10)",
+      "items": [
+        {
+          "id": "jp-j16-keitora-white-sd",
+          "nameKo": "하얀 일본 경트럭(케이토라) 측면",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Iconic white Japanese kei-truck (keitora) mini pickup side-3/4 view with flat cab, drop-side bed and spare wheel underneath. NO people."
+        },
+        {
+          "id": "jp-j16-keitora-white-ns",
+          "nameKo": "하얀 일본 경트럭(케이토라) 정면",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic white Japanese kei-truck (keitora) front-3/4 nose view with round headlights, yellow kei license plate and flat windshield. NO people."
+        },
+        {
+          "id": "jp-j16-keitora-veg-sd",
+          "nameKo": "귤·배추 상자 가득 실은 경트럭",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Rural white Japanese kei-truck loaded high with orange plastic mikan crates, green cabbages and a blue cargo tarp. NO people."
+        },
+        {
+          "id": "jp-j16-keitora-farm-sd",
+          "nameKo": "볏짚·농기구 실은 시골 경트럭",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Weathered farm kei-truck carrying stacked golden rice-straw bales, bamboo poles and a small red cultivator in its open bed. NO people."
+        },
+        {
+          "id": "jp-j16-keitora-dump-sd",
+          "nameKo": "자갈 실은 소형 덤프 경트럭",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Compact rural construction white-and-grey kei dump truck carrying grey crushed gravel and an orange shovel in its steel bed. NO people."
+        },
+        {
+          "id": "jp-j16-keiban-courier-sd",
+          "nameKo": "은색·초록 일본 택배 경밴(케이반)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Classic boxy silver-and-green Japanese parcel-delivery kei-van (keiban) with sliding side door and roof cargo rack. NO people."
+        },
+        {
+          "id": "jp-j16-keiban-bakery-sd",
+          "nameKo": "크림·민트 이동식 빵·커피 케이반",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Retro pastel-cream and mint Japanese mobile bakery and coffee kei-van with open flip-up serving hatch and striped awning. NO people."
+        },
+        {
+          "id": "jp-j16-keicar-boxy-yl",
+          "nameKo": "노란 일본 경차 박스카(N-BOX풍)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute boxy yellow Japanese tall-wagon kei-car with large square windows, sliding door line and yellow kei license plates. NO people."
+        },
+        {
+          "id": "jp-j16-keicar-boxy-mn",
+          "nameKo": "민트·흰지붕 일본 경차 박스카",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute boxy pastel-mint Japanese compact kei-car side-3/4 view with crisp white contrast roof and tidy city wheels. NO people."
+        },
+        {
+          "id": "jp-j16-keicar-nose-pk",
+          "nameKo": "파스텔핑크 경차 정면 주차",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "urbanClass": "car-nose",
+          "brief": "Compact pastel-pink Japanese city kei-car parked facing forward with round chrome headlights and yellow front plate. NO people."
+        }
+      ]
+    },
+    "j16_b02": {
+      "title": "파토카(경찰차)·구급차·소방차·관공차 (10)",
+      "items": [
+        {
+          "id": "jp-j16-patocar-sd",
+          "nameKo": "일본 흑백 경찰차(파토카) 측면",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Iconic Japanese black-and-white panda-livery police cruiser (patocar) sedan with glowing crimson rooftop lightbar and gold crest. NO people."
+        },
+        {
+          "id": "jp-j16-patocar-ns",
+          "nameKo": "일본 흑백 경찰차(파토카) 정면",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Japanese black-and-white police patrol car facing forward with red V-shaped roof strobe bar and white bumper. NO people."
+        },
+        {
+          "id": "jp-j16-mini-patocar-sd",
+          "nameKo": "동네 파출소(교번) 경차 미니 파토카",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute compact Japanese neighborhood koban mini police kei-car in black-and-white panda paint with red rooftop beacon. NO people."
+        },
+        {
+          "id": "jp-j16-ambulance-jp-sd",
+          "nameKo": "일본 빨간줄 흰색 구급차 측면",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic crisp white Japanese high-roof ambulance van with bold crimson horizontal stripe, roof lightbars and rear double doors. NO people."
+        },
+        {
+          "id": "jp-j16-ambulance-jp-ns",
+          "nameKo": "일본 흰색 구급차 정면",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White Japanese municipal emergency ambulance front-3/4 nose view with red stripe, siren grilles and crimson roof beacons. NO people."
+        },
+        {
+          "id": "jp-j16-firetruck-jp-sd",
+          "nameKo": "일본 빨간 펌프 소방차 측면",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright crimson Japanese neighborhood pumper fire truck with chrome front bumper, rolled hoses, ladder rack and flashing red roof beacons. NO people."
+        },
+        {
+          "id": "jp-j16-firetruck-mini",
+          "nameKo": "골목용 소형 의용소방대 경트럭",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Compact narrow-alley Japanese town volunteer fire-brigade red kei-truck carrying portable water pump and coiled hoses. NO people."
+        },
+        {
+          "id": "jp-j16-postvan-red-sd",
+          "nameKo": "일본우정 빨간 우편배달 경밴",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Bright red Japanese Japan Post mail-delivery kei-van marked with crisp white postal stripe and roof rack. NO people."
+        },
+        {
+          "id": "jp-j16-roadpatrol-yl",
+          "nameKo": "노란 도로순찰차와 지붕 LED 전광판",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Bright yellow-and-white Japanese highway and municipal road-patrol SUV equipped with roof amber LED arrow board. NO people."
+        },
+        {
+          "id": "jp-j16-police-bike-wh",
+          "nameKo": "일본 흰색 경찰 오토바이(시로바이)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gleaming white Japanese traffic-police patrol motorcycle (shirobai) with tall fairing, red patrol flashers and side panniers. NO people."
+        }
+      ]
+    },
+    "j16_b03": {
+      "title": "일본 택시·도심 세단·미니밴·버스 (10)",
+      "items": [
+        {
+          "id": "jp-j16-taxi-black-sd",
+          "nameKo": "도쿄 검정 크라운 택시 측면",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Classic glossy black Tokyo Crown Comfort Japanese taxi sedan with glowing rooftop lantern sign, green license plate and fender mirrors. NO people."
+        },
+        {
+          "id": "jp-j16-taxi-green-sd",
+          "nameKo": "도쿄 노랑·초록 레트로 택시",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Iconic bright yellow-and-green Tokyo retro Japanese taxi sedan with checkered belt stripe and glowing roof andon sign. NO people."
+        },
+        {
+          "id": "jp-j16-taxi-jpn-ns",
+          "nameKo": "남색 JPN 택시 정면 주차",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Deep-indigo modern tall-roof Tokyo JPN Taxi front-3/4 view with round retro headlights, glowing roof sign and green plate. NO people."
+        },
+        {
+          "id": "jp-j16-city-bus-jp-sd",
+          "nameKo": "일본 크림·초록 시내 노선버스 측면",
+          "w": 6,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic cream-and-green Japanese municipal route city bus side-3/4 view with orange front LED destination sign and wide folding doors. NO people."
+        },
+        {
+          "id": "jp-j16-city-bus-jp-ns",
+          "nameKo": "일본 시내 노선버스 정면",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Cream-and-green Japanese city route bus facing forward with wide panoramic windshield, orange LED route display and side mirrors. NO people."
+        },
+        {
+          "id": "jp-j16-comm-bus-mini",
+          "nameKo": "동네 순환 파스텔 미니 커뮤니티버스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cute pastel-blue and cream Japanese neighborhood community micro-bus with rounded front and low boarding step. NO people."
+        },
+        {
+          "id": "jp-j16-sedan-silver-sd",
+          "nameKo": "은색 일본 컴팩트 패밀리 세단",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Clean everyday silver Japanese compact family sedan parked neatly in 3/4 side view. NO people."
+        },
+        {
+          "id": "jp-j16-minivan-white-sd",
+          "nameKo": "펄화이트 일본 대형 미니밴(알파드풍)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Sleek pearl-white Japanese luxury family minivan with tall chrome grille, tinted rear glass and sliding side door. NO people."
+        },
+        {
+          "id": "jp-j16-hatchback-red-sd",
+          "nameKo": "빨간 도심형 컴팩트 해치백",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact glossy crimson Japanese city hatchback parked in 3/4 side view with tidy alloy wheels. NO people."
+        },
+        {
+          "id": "jp-j16-sedan-navy-ns",
+          "nameKo": "남색 중형 세단 정면 주차",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tidy dark-navy Japanese mid-size sedan parked nose-forward with crisp headlights and white registration plate. NO people."
+        }
+      ]
+    },
+    "j16_b04": {
+      "title": "일본 클래식카·JDM 스포츠카·캠핑밴 (10)",
+      "items": [
+        {
+          "id": "jp-j16-jdm-ae86-panda",
+          "nameKo": "80년대 흑백 판다 투톤 고갯길 해치백",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Iconic 1980s white-over-black two-tone Japanese mountain-pass hatchback coupe with pop-up headlight lines and dark alloy wheels. NO people."
+        },
+        {
+          "id": "jp-j16-jdm-gtr-sky-bl",
+          "nameKo": "딥블루 90년대 JDM 터보 스포츠 쿠페",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Legendary deep bayside-blue Japanese twin-turbo JDM sports coupe with rear GT wing, aggressive grille and bronze wheels. NO people."
+        },
+        {
+          "id": "jp-j16-jdm-rx7-yellow",
+          "nameKo": "노란 90년대 로터리 스포츠 쿠페",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Sleek vibrant yellow 1990s Japanese rotary sports coupe with curved roofline, rear spoiler and low aerodynamic stance. NO people."
+        },
+        {
+          "id": "jp-j16-jdm-nsx-red-sd",
+          "nameKo": "빨강·검정지붕 90년대 미드십 슈퍼카",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Iconic crimson-and-black-roof 1990s Japanese mid-engine supercar coupe with low wedge nose and integrated rear wing. NO people."
+        },
+        {
+          "id": "jp-j16-retro-datsun-gn",
+          "nameKo": "70년대 딥그린 빈티지 패스트백 쿠페",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Classic 1970s dark-green Japanese vintage fastback coupe with long sculpted hood, chrome bumpers and fender-mounted mirrors. NO people."
+        },
+        {
+          "id": "jp-j16-showa-3wheel-tr",
+          "nameKo": "쇼와 레트로 민트색 삼륜 경트럭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Nostalgic 1960s Showa mint-blue Japanese three-wheeled micro-truck with round single headlight and canvas cargo top. NO people."
+        },
+        {
+          "id": "jp-j16-keivan-camper-j",
+          "nameKo": "팝업 텐트 일본 경차 미니 캠핑카",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming beige-and-cream Japanese micro-camper kei-van with popped roof tent, side awning and folded camp table. NO people."
+        },
+        {
+          "id": "jp-j16-jdm-touge-ns",
+          "nameKo": "흑백 판다 스포츠 쿠페 정면",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic panda two-tone 1980s Japanese mountain-pass sports coupe facing forward with yellow fog lamps and popped headlights. NO people."
+        },
+        {
+          "id": "jp-j16-classic-wagon-w",
+          "nameKo": "우드트림 빈티지 왜건과 서핑보드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Vintage cream-and-woodgrain 1980s Japanese boxy station wagon topped with a chrome roof rack and colorful surfboards. NO people."
+        },
+        {
+          "id": "jp-j16-sport-coupe-wh",
+          "nameKo": "화이트 스트리트 튜너 스포츠 해치백",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Crisp championship-white Japanese street-tuner sports hatchback with crimson emblem, rear wing and sporty dark rims. NO people."
+        }
+      ]
+    },
+    "j16_b05": {
+      "title": "슈퍼커브·스쿠터·마마차리·자전거 (10)",
+      "items": [
+        {
+          "id": "jp-j16-supercub-green",
+          "nameKo": "초록·크림 클래식 슈퍼커브 50",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iconic dark-green and cream Japanese Super Cub 50cc moped with front wire basket, leg shield and chrome rear carrier. NO people."
+        },
+        {
+          "id": "jp-j16-supercub-red-p",
+          "nameKo": "빨간 우체국 우편배달 슈퍼커브",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic bright-red Japan Post mail-carrier Super Cub motorcycle fitted with heavy red front and rear postal delivery pannier boxes. NO people."
+        },
+        {
+          "id": "jp-j16-supercub-blue",
+          "nameKo": "하늘색·크림 레트로 슈퍼커브",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Nostalgic sky-blue and cream Japanese retro Super Cub moped parked on its center stand with round chrome headlight. NO people."
+        },
+        {
+          "id": "jp-j16-scooter-retro-c",
+          "nameKo": "크림색 50cc 레트로 원동기 스쿠터",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute pastel-cream Japanese 50cc retro city scooter with brown leather saddle and round chrome mirror. NO people."
+        },
+        {
+          "id": "jp-j16-delivery-3wheel",
+          "nameKo": "지붕 달린 삼륜 배달 스쿠터(자이로)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Iconic white Japanese three-wheeled canopy delivery scooter with windshield roof and large rear food delivery box. NO people."
+        },
+        {
+          "id": "jp-j16-mamachari-cream",
+          "nameKo": "크림색 동네 바구니 자전거(마마차리)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Classic cream Japanese step-through neighborhood mamachari bicycle with brown front shopping basket, bell and rear rack. NO people."
+        },
+        {
+          "id": "jp-j16-mamachari-child",
+          "nameKo": "유아안장 달린 전동 마마차리 자전거",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern navy-blue Japanese electric-assist mamachari bicycle fitted with both front and rear child safety seats. NO people."
+        },
+        {
+          "id": "jp-j16-school-bike-sv",
+          "nameKo": "은색 일본 중고생 통학 자전거",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp silver Japanese high-school commuter bicycle with wire front book-basket, stainless fenders and rear kickstand. NO people."
+        },
+        {
+          "id": "jp-j16-road-bike-jp-r",
+          "nameKo": "빨간·검정 카본 로드바이크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek crimson-and-black Japanese carbon racing road bicycle with drop handlebars leaning against a low curb stand. NO people."
+        },
+        {
+          "id": "jp-j16-kickboard-luup",
+          "nameKo": "도심 공유 전동 킥보드 2대 주차",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of sleek teal-and-black modern Tokyo shared electric kick-scooters parked neatly on a painted sidewalk dock strip. NO people."
+        }
+      ]
+    },
+    "j16_b06": {
+      "title": "물류 트럭·택배차·쓰레기차·공사차량 (10)",
+      "items": [
+        {
+          "id": "jp-j16-courier-truck-j",
+          "nameKo": "크림·초록 일본 2톤 택배 탑차",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic cream-and-green Japanese 2-ton parcel-delivery box truck with tall aluminum cargo box and side access door. NO people."
+        },
+        {
+          "id": "jp-j16-konbini-truck-j",
+          "nameKo": "콘비니 물류 냉장 배송 탑차",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white refrigerated Japanese convenience-store supply box truck with tri-color accent stripe and roof cooling unit. NO people."
+        },
+        {
+          "id": "jp-j16-garbage-truck-b",
+          "nameKo": "하늘색 동네 쓰레기 수거차(패커차)",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic sky-blue and white Japanese municipal neighborhood garbage-compactor packer truck with rear loading hopper. NO people."
+        },
+        {
+          "id": "jp-j16-dekotora-chrome",
+          "nameKo": "화려한 크롬·조명 일본 데코토라 트럭",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dazzling Japanese retro chrome-and-neon dekotora art truck glowing with colorful rooftop marker lights and painted wave mural box. NO people."
+        },
+        {
+          "id": "jp-j16-dump-truck-jp",
+          "nameKo": "하늘색 일본 4톤 건설 덤프트럭",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy sky-blue Japanese 4-ton construction dump truck loaded with grey gravel and chrome safety bumper. NO people."
+        },
+        {
+          "id": "jp-j16-mini-excavator",
+          "nameKo": "노란 골목 공사용 미니 굴착기(윰보)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact bright-yellow Japanese street-work mini hydraulic excavator with rubber tracks, folded boom and digging bucket. NO people."
+        },
+        {
+          "id": "jp-j16-forklift-wh-jp",
+          "nameKo": "주황색 창고용 지게차와 팔레트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact orange-and-grey Japanese warehouse counterbalanced forklift carrying a wrapped wooden pallet of cardboard boxes. NO people."
+        },
+        {
+          "id": "jp-j16-tow-truck-jp",
+          "nameKo": "흰·파랑 도로 긴급출동 견인차(JAF풍)",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white-and-blue Japanese roadside assistance flatbed tow truck with amber roof lightbar and rear loading ramp. NO people."
+        },
+        {
+          "id": "jp-j16-tanker-fuel-jp",
+          "nameKo": "빨간·은색 동네 등유 배달 탱크로리",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shiny red-and-silver Japanese neighborhood heating-kerosene delivery mini-tanker truck with side hose reel. NO people."
+        },
+        {
+          "id": "jp-j16-tractor-red-jp",
+          "nameKo": "빨간 일본 논밭 소형 트랙터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Classic bright-red Japanese compact rice-paddy farm tractor with chunky muddy rear wheels, sun canopy and rear rotary tiller. NO people."
+        }
+      ]
+    },
+    "j16_b07": {
+      "title": "자동차 정비소·바이크샵·타이어·차고 (10)",
+      "items": [
+        {
+          "id": "jp-j16-garage-car-lift",
+          "nameKo": "동네 정비소 파란 2주식 차량 리프트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Japanese neighborhood auto-repair shop twin-post bright-blue hydraulic car lift stand with tool tray and overhead safety bar. NO people."
+        },
+        {
+          "id": "jp-j16-tire-rack-stack",
+          "nameKo": "정비소 타이어·알로이휠 적재 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall metal auto-shop tire display rack loaded with black rubber passenger-car and kei-truck tires plus alloy rims."
+        },
+        {
+          "id": "jp-j16-tool-chest-red",
+          "nameKo": "빨간 이동식 정비 공구함과 렌치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy glossy crimson Japanese mechanic rolling multi-drawer tool cabinet topped with wrenches, socket set and shop rag."
+        },
+        {
+          "id": "jp-j16-air-compressor",
+          "nameKo": "정비소 파란 에어콤프레셔와 호스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Blue horizontal-tank workshop air compressor beside a coiled orange pneumatic air hose and impact wrench."
+        },
+        {
+          "id": "jp-j16-oil-drum-stand",
+          "nameKo": "정비소 200L 엔진오일 드럼통 2개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of colorful blue and red 200L Japanese garage motor-oil steel drums with hand pump and drip catch pan."
+        },
+        {
+          "id": "jp-j16-bike-repair-std",
+          "nameKo": "동네 자전거포 목조 공구벽과 작업대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy Japanese neighborhood bicycle-shop wooden pegboard workbench hung with spare bike tires, gears, pump and wrenches."
+        },
+        {
+          "id": "jp-j16-car-battery-chg",
+          "nameKo": "차량 배터리 충전기 카트와 점프선",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact rolling red-and-black garage car-battery charger cart with heavy red and black jumper clamps and spare battery."
+        },
+        {
+          "id": "jp-j16-garage-shutter",
+          "nameKo": "반쯤 열린 동네 정비소 철제 셔터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered corrugated-steel Japanese street-level auto-repair garage rolling shutter raised halfway revealing dark tool shelves inside."
+        },
+        {
+          "id": "jp-j16-used-car-flags",
+          "nameKo": "중고차 매장 삼각 만국기와 가격 스탠드",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Festive overhead triangle pennant string and bright yellow price-card stand from a Japanese roadside used-car lot."
+        },
+        {
+          "id": "jp-j16-oil-stain-floor",
+          "nameKo": "정비소 바닥 오일 자국과 타이어 흔적",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a concrete auto-garage floor with dark weathered motor-oil drip stains and chalk tire marks."
+        }
+      ]
+    },
+    "j16_b08": {
+      "title": "도로 공사·교통 신호·고속도로·톨게이트 (10)",
+      "items": [
+        {
+          "id": "jp-j16-traffic-light-h",
+          "nameKo": "일본 가로형 3색 교통신호등",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic horizontal Japanese 3-lens traffic signal head (green, yellow, red) mounted on a sleek galvanized cantilever arm."
+        },
+        {
+          "id": "jp-j16-ped-signal-jp",
+          "nameKo": "일본 횡단보도 보행자 신호등 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall Japanese street-corner pedestrian crossing signal pole showing glowing green walk silhouette and crosswalk push-button box."
+        },
+        {
+          "id": "jp-j16-etc-toll-arch",
+          "nameKo": "일본 고속도로 보라색 ETC 톨게이트 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic purple-and-white Japanese expressway ETC automated toll-gate gantry arch with glowing ETC display and raised barrier. Open walkthrough, NO people."
+        },
+        {
+          "id": "jp-j16-roadwork-barric",
+          "nameKo": "일본 개구리·토끼 도로공사 바리케이드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cute iconic Japanese street-construction animal-shaped safety barricades (green frog and yellow bunny) holding striped cross-bars and amber blinkers."
+        },
+        {
+          "id": "jp-j16-roadwork-sign-j",
+          "nameKo": "일본 공사중 인사하는 안전 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright yellow Japanese roadside A-frame construction warning board with hard-hat apologetic-sign pictogram and flashing beacon."
+        },
+        {
+          "id": "jp-j16-led-arrow-board",
+          "nameKo": "야간 도로공사 태양광 LED 화살표판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Trailer-mounted Japanese night roadwork solar LED directional arrow signboard glowing crisp amber chevrons."
+        },
+        {
+          "id": "jp-j16-highway-sign-gr",
+          "nameKo": "일본 고속도로 초록색 IC 안내 표지판",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic dark-green Japanese expressway overhead exit gantry signboard with crisp white arrows and interchange badge."
+        },
+        {
+          "id": "jp-j16-speed-radar-orb",
+          "nameKo": "고속도로 과속 단속 카메라(오비스)",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall silver Japanese expressway automated speed-camera enforcement pole with twin dark sensor housings."
+        },
+        {
+          "id": "jp-j16-road-stop-mark",
+          "nameKo": "일본 도로 바닥 '止まれ' 정지선 표시",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of bold white Japanese asphalt road marking above a thick white stop bar."
+        },
+        {
+          "id": "jp-j16-road-zebra-jp",
+          "nameKo": "일본 아스팔트 횡단보도 흰 줄무늬",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of crisp white Japanese pedestrian crosswalk zebra stripes painted across weathered dark asphalt."
+        }
+      ]
+    },
+    "j16_b09": {
+      "title": "주차 타워·세차장·드라이브스루·어선 (10)",
+      "items": [
+        {
+          "id": "jp-j16-mech-park-gate",
+          "nameKo": "도심 기계식 입체주차장 입구와 턴테이블",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Japanese urban mechanical multi-story parking-tower entrance with glowing green IN indicator, turntable and folding gate. NO people."
+        },
+        {
+          "id": "jp-j16-carport-roof-jp",
+          "nameKo": "일본 주택 마당 알루미늄 카포트 지붕",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean silver aluminum Japanese suburban residential single-carport canopy frame with translucent polycarbonate curved roof."
+        },
+        {
+          "id": "jp-j16-coin-wash-bay",
+          "nameKo": "셀프 코인 세차장 고압분사기 키오스크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Japanese self-service coin car-wash pressure-washer control kiosk with hanging high-pressure foam wand and coin slot."
+        },
+        {
+          "id": "jp-j16-highway-pa-sign",
+          "nameKo": "고속도로 휴게소(SA/PA) 안내 표지판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm green-and-brown Japanese expressway Service Area entrance monument sign with coffee-cup and restroom pictograms."
+        },
+        {
+          "id": "jp-j16-drivethru-menu",
+          "nameKo": "도로변 패스트푸드 드라이브스루 메뉴판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated Japanese roadside fast-food drive-thru order menu board with speaker grille and small rain awning."
+        },
+        {
+          "id": "jp-j16-ev-charger-jp",
+          "nameKo": "일본 CHAdeMO 전기차 급속 충전기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek white-and-cyan Japanese fast EV-charging pedestal with coiled thick black charging cable and green status light."
+        },
+        {
+          "id": "jp-j16-fishing-boat-jp",
+          "nameKo": "일본 흰·파랑 연안 소형 어선(교센)",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic white-and-blue Japanese coastal fiberglass fishing boat with wheelhouse cabin, green netting and mast flags. NO people."
+        },
+        {
+          "id": "jp-j16-ferry-ramp-gate",
+          "nameKo": "섬 연락선 페리 승선장 게이트 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Maritime blue-and-white Japanese island-ferry boarding dock ramp arch with lifebuoy ring and amber warning beacon. NO people."
+        },
+        {
+          "id": "jp-j16-bike-cage-rack",
+          "nameKo": "보도변 유료 자전거 앞바퀴 잠금 거치대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of tidy white-painted Japanese sidewalk bicycle parking slots with metal front-wheel clamps and blue P sign."
+        },
+        {
+          "id": "jp-j16-asphalt-tire-sk",
+          "nameKo": "고갯길 아스팔트 타이어 스키드마크",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of dramatic curved dark tire skid marks and faded yellow centerline on Japanese mountain touge asphalt."
+        }
+      ]
+    },
+    "j16_b10": {
+      "title": "차량·바이크·도로 마이크로소품 (10)",
+      "items": [
+        {
+          "id": "jp-j16-wakaba-shoshin",
+          "nameKo": "초보운전 와카바 마크·고령자 마크·차키",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Iconic Japanese green-and-yellow beginner driver wakaba magnet mark beside a four-leaf senior driver mark and key fob."
+        },
+        {
+          "id": "jp-j16-helmet-gloves-m",
+          "nameKo": "레트로 바이크 헬멧·고글·가죽장갑",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Glossy white Japanese retro open-face moped helmet with goggles resting beside brown leather riding gloves."
+        },
+        {
+          "id": "jp-j16-plate-kei-white",
+          "nameKo": "노란 경차 번호판·흰 일반 번호판",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Pair of authentic Japanese vehicle license plates, one bright yellow kei-car plate and one white passenger plate."
+        },
+        {
+          "id": "jp-j16-gas-jerry-funnel",
+          "nameKo": "빨간 철제 휴대 연료통·깔때기·렌치",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact red steel emergency gasoline jerrycan beside a silver wrench set and orange plastic funnel."
+        },
+        {
+          "id": "jp-j16-spare-tire-jack",
+          "nameKo": "스페어 타이어·빨간 잭·삼각대",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Black rubber spare car tire lying beside a red scissor car jack and folded orange warning triangle."
+        },
+        {
+          "id": "jp-j16-bicycle-lock-pm",
+          "nameKo": "자전거 체인 자물쇠·휴대 펌프·후미등",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Coiled blue bicycle chain lock beside a compact silver hand tire pump and red clip-on tail light."
+        },
+        {
+          "id": "jp-j16-car-wash-bucket",
+          "nameKo": "세차 거품 양동이·스펀지·타이어 스프레이",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Blue plastic car-wash bucket filled with soapy suds, yellow sponge, microfiber cloth and tire-shine spray."
+        },
+        {
+          "id": "jp-j16-road-flare-cone",
+          "nameKo": "빨간 비상 발염통·안전 삼각대·유도봉",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Japanese emergency red road flare tube, reflective safety triangle and glowing red traffic wand baton."
+        },
+        {
+          "id": "jp-j16-dashcam-etc-box",
+          "nameKo": "ETC 단말기·IC카드·블랙박스",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact Japanese ETC toll card reader with blue IC card beside a tiny dashboard camera and air freshener."
+        },
+        {
+          "id": "jp-j16-tire-chock-oil",
+          "nameKo": "노란 타이어 고임목·1L 오일캔·걸레",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Pair of yellow rubber truck wheel chocks beside a metallic 1L motor-oil can and shop rag."
+        }
+      ]
+    }
+  }
+}

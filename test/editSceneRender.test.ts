@@ -10,6 +10,7 @@ import {
   renderVisibleEditSceneTiles,
   renderEventLayerClickFeedback,
 } from "@/editor/editSceneRender";
+import { applyEditTileLayerPresentation, LAYER_DIM_TINT } from "@/editor/editSceneViewChrome";
 import { planEditSceneRenderForStoreChange } from "@/editor/editSceneRenderPlan";
 import { resetCullableTiles, syncTileCulling } from "@/player/playSceneTileCulling";
 import { createBlankProject, DEFAULT_EASYRPG_CHARSET_ID } from "@/project/defaults";
@@ -998,5 +999,32 @@ describe("새 층 — 에디터 그리기", () => {
     const { lower, upper } = renderOneCell({});
     expect(lower).toHaveLength(1);
     expect(upper).toHaveLength(1);
+  });
+
+  it("비활성 레이어에서도 칩셋 원색을 변색시키는 틴트를 씌우지 않는다", () => {
+    expect(LAYER_DIM_TINT).toBe(0xffffff);
+
+    const lowerActive = renderOneCell({}, "lower");
+    expect(lowerActive.upper[0]?.tint).toBeUndefined();
+    expect(lowerActive.lower[0]?.tint).toBeUndefined();
+
+    const upperActive = renderOneCell({}, "upper");
+    expect(upperActive.lower[0]?.tint).toBeUndefined();
+    expect(upperActive.upper[0]?.tint).toBeUndefined();
+
+    let cleared = 0;
+    const tintedTile = {
+      setAlpha() { return this; },
+      setTint() { return this; },
+      clearTint() { cleared += 1; return this; },
+      isTinted: true,
+    };
+    const index: EditSceneTileIndex = new Map([
+      ["lower:0,0", [tintedTile as unknown as Phaser.GameObjects.GameObject]],
+      ["upper:0,0", [tintedTile as unknown as Phaser.GameObjects.GameObject]],
+    ]);
+    applyEditTileLayerPresentation(index, "lower");
+    applyEditTileLayerPresentation(index, "upper");
+    expect(cleared).toBe(4);
   });
 });

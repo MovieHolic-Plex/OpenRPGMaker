@@ -1,0 +1,1493 @@
+{
+  "schema": "oprn-building-gen-v2-pack/1",
+  "packSlug": "rooftop-penthouse-v2",
+  "title": "School Rooftop Stairwell & Utility Penthouse Kit (True 2-Layer building-gen-v2)",
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "gates": {
+    "pv": 0,
+    "av": 0,
+    "pureBlackPx": 0,
+    "maxDark0Ratio": 0.28,
+    "maxBotLum": 95.0,
+    "pixelDiff": 0,
+    "diagonalRoofSlantPx": 0
+  },
+  "lowerPartsCount": 8,
+  "upperPartsCount": 5,
+  "newPartsCount": 13,
+  "typesCount": 3,
+  "unique2LayerTiles": 27,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "parts": [
+    {
+      "id": "mc-rfp2-roof-l",
+      "file": "parts/mc-rfp2-roof-l.png",
+      "layer": "lower",
+      "role": "roof_left",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 419,
+      "uniqueColors": 16,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "6c49a253afde24daae615d782136f78b2d817b1aa92ecadc7f55ca45ba14c231"
+    },
+    {
+      "id": "mc-rfp2-roof-mA",
+      "file": "parts/mc-rfp2-roof-mA.png",
+      "layer": "lower",
+      "role": "roof_mid",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 448,
+      "uniqueColors": 16,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "77ae22ee463e0fc84dc6721128e45d00ad3ac95612ab61fda80ac1fa5500403a"
+    },
+    {
+      "id": "mc-rfp2-roof-mB",
+      "file": "parts/mc-rfp2-roof-mB.png",
+      "layer": "lower",
+      "role": "roof_mid",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 448,
+      "uniqueColors": 15,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "5e536696d16f19bc2277febbfedba0f8d4f2cd4e245429f9038cd3ec15b6942c"
+    },
+    {
+      "id": "mc-rfp2-roof-r",
+      "file": "parts/mc-rfp2-roof-r.png",
+      "layer": "lower",
+      "role": "roof_right",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 434,
+      "uniqueColors": 19,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "49137f9d1e12017d2ebd8d39e935fc45d61ac119a3bd020395d3eae5c99d6647"
+    },
+    {
+      "id": "mc-rfp2-wall-l",
+      "file": "parts/mc-rfp2-wall-l.png",
+      "layer": "lower",
+      "role": "wall_left",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 420,
+      "uniqueColors": 14,
+      "dark0Ratio": 0.0,
+      "botLum4": 64.71,
+      "pixelSha256": "51f85a93058928e4ff0712a7c2ae31bb121b07646b369dd57409230b1a638f29"
+    },
+    {
+      "id": "mc-rfp2-wall-mA",
+      "file": "parts/mc-rfp2-wall-mA.png",
+      "layer": "lower",
+      "role": "wall_mid",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 512,
+      "uniqueColors": 14,
+      "dark0Ratio": 0.0,
+      "botLum4": 64.72,
+      "pixelSha256": "bd7cf96a164f12d57558adab7c797b447efaa5e6fa2dee0a7a65b1d92f0f7853"
+    },
+    {
+      "id": "mc-rfp2-wall-mB",
+      "file": "parts/mc-rfp2-wall-mB.png",
+      "layer": "lower",
+      "role": "wall_mid",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 512,
+      "uniqueColors": 15,
+      "dark0Ratio": 0.0,
+      "botLum4": 63.79,
+      "pixelSha256": "c7ffe4c2e1b335f8500af728842b697e0f5d7ac7be598e383bc751af62571232"
+    },
+    {
+      "id": "mc-rfp2-wall-r",
+      "file": "parts/mc-rfp2-wall-r.png",
+      "layer": "lower",
+      "role": "wall_right",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 502,
+      "uniqueColors": 20,
+      "dark0Ratio": 0.0,
+      "botLum4": 60.4,
+      "pixelSha256": "2b75813bdb44b0a36d9fa08c0e6e153345a6c36cd3fba16d5b7d5f642778d2d5"
+    },
+    {
+      "id": "mc-rfp2-ov-turbine",
+      "file": "parts/mc-rfp2-ov-turbine.png",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 163,
+      "uniqueColors": 15,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "e107c4f2efc9ba32d8a58751b970915d56a42ae2307b2ed183830b59f0874a4a"
+    },
+    {
+      "id": "mc-rfp2-ov-louver",
+      "file": "parts/mc-rfp2-ov-louver.png",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 169,
+      "uniqueColors": 10,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "9a68790752b93ef51daeb43f7dc58644355bcbe835fa0e5b170aaa73b707b430"
+    },
+    {
+      "id": "mc-rfp2-ov-door",
+      "file": "parts/mc-rfp2-ov-door.png",
+      "layer": "upper",
+      "role": "door_cavity",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 314,
+      "uniqueColors": 28,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "073022a0bf05f538dcad8ea68de9052f2241ccc9da1ff65ccb4f4e66f662f40d"
+    },
+    {
+      "id": "mc-rfp2-ov-window",
+      "file": "parts/mc-rfp2-ov-window.png",
+      "layer": "upper",
+      "role": "window",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 116,
+      "uniqueColors": 14,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "55daa29ea230032a131d35fe03029f02dfcdfb24783a62dc2cd2c779761c9e7f"
+    },
+    {
+      "id": "mc-rfp2-ov-ladder",
+      "file": "parts/mc-rfp2-ov-ladder.png",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 1,
+      "heightTiles": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "opaquePx": 245,
+      "uniqueColors": 9,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "7d8840988842862f909d1ba0f4987d041f1f8480d0f71b9ad540fb1c7b312179"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "mc-rfp2-compact-4x4",
+      "slug": "compact-4x4",
+      "name": "옥상 조립식 2-Layer 소형 계단실 옥탑 (4×4)",
+      "width": 4,
+      "height": 4,
+      "tier": "small",
+      "cat": "campus",
+      "lowerFile": "assembled/compact-4x4/lower.png",
+      "upperFile": "assembled/compact-4x4/upper.png",
+      "flatFile": "assembled/compact-4x4/flat.png",
+      "stamps": [
+        {
+          "part": "mc-rfp2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-r",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-r",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 1,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-door",
+          "x": 1,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 2,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-ladder",
+          "x": 3,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "upperTiles": [
+            -1,
+            2,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            5,
+            6,
+            8,
+            9
+          ],
+          "upperTiles": [
+            -1,
+            7,
+            -1,
+            10
+          ]
+        },
+        {
+          "tiles": [
+            11,
+            12,
+            14,
+            16
+          ],
+          "upperTiles": [
+            -1,
+            13,
+            15,
+            17
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            19,
+            21,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            20,
+            22,
+            24
+          ]
+        }
+      ],
+      "lowerOnlyCells": 7,
+      "upperOnlyCells": 0,
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "botLum4Lower": 63.36,
+      "botLum4Flat": 63.48,
+      "botLum2Flat": 47.93,
+      "lowerSha256": "4794c7ebd7576e81cee1044d3347dae822fdd69549dbd0e3137ce674eaf22622",
+      "upperSha256": "2db9c836a000bbe1d29bcce45d9501ba93b06ecad66caa1e1dabc20985ddbc66",
+      "flatSha256": "148b0fd94a11ae16da5334445837787852ff29566d210ffee220270850a9700e",
+      "door": {
+        "dx": 1,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 3,
+          "w": 1,
+          "h": 1,
+          "note": "옥상 계단실 방화문 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-rfp2-standard-5x4",
+      "slug": "standard-5x4",
+      "name": "옥상 조립식 2-Layer 표준 계단실 옥탑 (5×4)",
+      "width": 5,
+      "height": 4,
+      "tier": "small",
+      "cat": "campus",
+      "lowerFile": "assembled/standard-5x4/lower.png",
+      "upperFile": "assembled/standard-5x4/upper.png",
+      "flatFile": "assembled/standard-5x4/flat.png",
+      "stamps": [
+        {
+          "part": "mc-rfp2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-r",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-r",
+          "x": 4,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 1,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 1,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-door",
+          "x": 2,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-window",
+          "x": 3,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-ladder",
+          "x": 4,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            3,
+            1,
+            4
+          ],
+          "upperTiles": [
+            -1,
+            2,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            5,
+            6,
+            8,
+            6,
+            9
+          ],
+          "upperTiles": [
+            -1,
+            7,
+            -1,
+            -1,
+            10
+          ]
+        },
+        {
+          "tiles": [
+            11,
+            14,
+            12,
+            14,
+            16
+          ],
+          "upperTiles": [
+            -1,
+            15,
+            13,
+            25,
+            17
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            21,
+            19,
+            21,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            22,
+            20,
+            26,
+            24
+          ]
+        }
+      ],
+      "lowerOnlyCells": 9,
+      "upperOnlyCells": 0,
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "botLum4Lower": 63.45,
+      "botLum4Flat": 63.54,
+      "botLum2Flat": 47.96,
+      "lowerSha256": "f79d2620b0da5fab401de53e3240f785099465cfaee9892bccafc766b3569c5e",
+      "upperSha256": "fbacdcc93138bd65ec789ad52b28332f874b34f9760120bc5101bf05a70e49d1",
+      "flatSha256": "aefb2db7d856b7f72f8e4447d1391cb4d1f8bd7f6ef773e3877b24083d6cb9fe",
+      "door": {
+        "dx": 2,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 3,
+          "w": 1,
+          "h": 1,
+          "note": "옥상 계단실 방화문 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-rfp2-utility-7x4",
+      "slug": "utility-7x4",
+      "name": "옥상 조립식 2-Layer 대형 기계실·계단실 옥탑 (7×4)",
+      "width": 7,
+      "height": 4,
+      "tier": "medium",
+      "cat": "campus",
+      "lowerFile": "assembled/utility-7x4/lower.png",
+      "upperFile": "assembled/utility-7x4/upper.png",
+      "flatFile": "assembled/utility-7x4/flat.png",
+      "stamps": [
+        {
+          "part": "mc-rfp2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 5,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-r",
+          "x": 6,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 4,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 5,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-r",
+          "x": 6,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 1,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 4,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 1,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-door",
+          "x": 2,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-window",
+          "x": 3,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 5,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-ladder",
+          "x": 6,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            4
+          ],
+          "upperTiles": [
+            -1,
+            2,
+            -1,
+            -1,
+            2,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            5,
+            6,
+            8,
+            6,
+            8,
+            6,
+            9
+          ],
+          "upperTiles": [
+            -1,
+            7,
+            -1,
+            -1,
+            7,
+            -1,
+            10
+          ]
+        },
+        {
+          "tiles": [
+            11,
+            14,
+            12,
+            14,
+            12,
+            14,
+            16
+          ],
+          "upperTiles": [
+            -1,
+            15,
+            13,
+            25,
+            -1,
+            15,
+            17
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            21,
+            19,
+            21,
+            19,
+            21,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            22,
+            20,
+            26,
+            -1,
+            22,
+            24
+          ]
+        }
+      ],
+      "lowerOnlyCells": 13,
+      "upperOnlyCells": 0,
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "botLum4Lower": 63.68,
+      "botLum4Flat": 63.75,
+      "botLum2Flat": 48.0,
+      "lowerSha256": "6b713b6d1b24aa266a94d28f235750d1a637cccebbc2bc31b4037e03b25c32fe",
+      "upperSha256": "f76e25e46f195dfeede1a177a627a74262544a3082eb7f4531592e46c4bee332",
+      "flatSha256": "00eec50f45cbd0e40f14ebef943d4a6dbc898a68d0f327300e2842b7c4547d8e",
+      "door": {
+        "dx": 2,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 3,
+          "w": 1,
+          "h": 1,
+          "note": "옥상 계단실 방화문 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 4
+        }
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "mc-rfp2-compact-4x4",
+      "slug": "compact-4x4",
+      "name": "옥상 조립식 2-Layer 소형 계단실 옥탑 (4×4)",
+      "width": 4,
+      "height": 4,
+      "tier": "small",
+      "cat": "campus",
+      "lowerFile": "assembled/compact-4x4/lower.png",
+      "upperFile": "assembled/compact-4x4/upper.png",
+      "flatFile": "assembled/compact-4x4/flat.png",
+      "stamps": [
+        {
+          "part": "mc-rfp2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-r",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-r",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 1,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-door",
+          "x": 1,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 2,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-ladder",
+          "x": 3,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "upperTiles": [
+            -1,
+            2,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            5,
+            6,
+            8,
+            9
+          ],
+          "upperTiles": [
+            -1,
+            7,
+            -1,
+            10
+          ]
+        },
+        {
+          "tiles": [
+            11,
+            12,
+            14,
+            16
+          ],
+          "upperTiles": [
+            -1,
+            13,
+            15,
+            17
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            19,
+            21,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            20,
+            22,
+            24
+          ]
+        }
+      ],
+      "lowerOnlyCells": 7,
+      "upperOnlyCells": 0,
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "botLum4Lower": 63.36,
+      "botLum4Flat": 63.48,
+      "botLum2Flat": 47.93,
+      "lowerSha256": "4794c7ebd7576e81cee1044d3347dae822fdd69549dbd0e3137ce674eaf22622",
+      "upperSha256": "2db9c836a000bbe1d29bcce45d9501ba93b06ecad66caa1e1dabc20985ddbc66",
+      "flatSha256": "148b0fd94a11ae16da5334445837787852ff29566d210ffee220270850a9700e",
+      "door": {
+        "dx": 1,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 3,
+          "w": 1,
+          "h": 1,
+          "note": "옥상 계단실 방화문 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-rfp2-standard-5x4",
+      "slug": "standard-5x4",
+      "name": "옥상 조립식 2-Layer 표준 계단실 옥탑 (5×4)",
+      "width": 5,
+      "height": 4,
+      "tier": "small",
+      "cat": "campus",
+      "lowerFile": "assembled/standard-5x4/lower.png",
+      "upperFile": "assembled/standard-5x4/upper.png",
+      "flatFile": "assembled/standard-5x4/flat.png",
+      "stamps": [
+        {
+          "part": "mc-rfp2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-r",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-r",
+          "x": 4,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 1,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 1,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-door",
+          "x": 2,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-window",
+          "x": 3,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-ladder",
+          "x": 4,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            3,
+            1,
+            4
+          ],
+          "upperTiles": [
+            -1,
+            2,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            5,
+            6,
+            8,
+            6,
+            9
+          ],
+          "upperTiles": [
+            -1,
+            7,
+            -1,
+            -1,
+            10
+          ]
+        },
+        {
+          "tiles": [
+            11,
+            14,
+            12,
+            14,
+            16
+          ],
+          "upperTiles": [
+            -1,
+            15,
+            13,
+            25,
+            17
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            21,
+            19,
+            21,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            22,
+            20,
+            26,
+            24
+          ]
+        }
+      ],
+      "lowerOnlyCells": 9,
+      "upperOnlyCells": 0,
+      "dualCells": 11,
+      "pixelDiff": 0,
+      "botLum4Lower": 63.45,
+      "botLum4Flat": 63.54,
+      "botLum2Flat": 47.96,
+      "lowerSha256": "f79d2620b0da5fab401de53e3240f785099465cfaee9892bccafc766b3569c5e",
+      "upperSha256": "fbacdcc93138bd65ec789ad52b28332f874b34f9760120bc5101bf05a70e49d1",
+      "flatSha256": "aefb2db7d856b7f72f8e4447d1391cb4d1f8bd7f6ef773e3877b24083d6cb9fe",
+      "door": {
+        "dx": 2,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 3,
+          "w": 1,
+          "h": 1,
+          "note": "옥상 계단실 방화문 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-rfp2-utility-7x4",
+      "slug": "utility-7x4",
+      "name": "옥상 조립식 2-Layer 대형 기계실·계단실 옥탑 (7×4)",
+      "width": 7,
+      "height": 4,
+      "tier": "medium",
+      "cat": "campus",
+      "lowerFile": "assembled/utility-7x4/lower.png",
+      "upperFile": "assembled/utility-7x4/upper.png",
+      "flatFile": "assembled/utility-7x4/flat.png",
+      "stamps": [
+        {
+          "part": "mc-rfp2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mA",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-mB",
+          "x": 5,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-roof-r",
+          "x": 6,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mA",
+          "x": 4,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-mB",
+          "x": 5,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-wall-r",
+          "x": 6,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 1,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-turbine",
+          "x": 4,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 1,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-door",
+          "x": 2,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-window",
+          "x": 3,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-louver",
+          "x": 5,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-rfp2-ov-ladder",
+          "x": 6,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            4
+          ],
+          "upperTiles": [
+            -1,
+            2,
+            -1,
+            -1,
+            2,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            5,
+            6,
+            8,
+            6,
+            8,
+            6,
+            9
+          ],
+          "upperTiles": [
+            -1,
+            7,
+            -1,
+            -1,
+            7,
+            -1,
+            10
+          ]
+        },
+        {
+          "tiles": [
+            11,
+            14,
+            12,
+            14,
+            12,
+            14,
+            16
+          ],
+          "upperTiles": [
+            -1,
+            15,
+            13,
+            25,
+            -1,
+            15,
+            17
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            21,
+            19,
+            21,
+            19,
+            21,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            22,
+            20,
+            26,
+            -1,
+            22,
+            24
+          ]
+        }
+      ],
+      "lowerOnlyCells": 13,
+      "upperOnlyCells": 0,
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "botLum4Lower": 63.68,
+      "botLum4Flat": 63.75,
+      "botLum2Flat": 48.0,
+      "lowerSha256": "6b713b6d1b24aa266a94d28f235750d1a637cccebbc2bc31b4037e03b25c32fe",
+      "upperSha256": "f76e25e46f195dfeede1a177a627a74262544a3082eb7f4531592e46c4bee332",
+      "flatSha256": "00eec50f45cbd0e40f14ebef943d4a6dbc898a68d0f327300e2842b7c4547d8e",
+      "door": {
+        "dx": 2,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 3,
+          "w": 1,
+          "h": 1,
+          "note": "옥상 계단실 방화문 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 4
+        }
+      ]
+    }
+  ]
+}

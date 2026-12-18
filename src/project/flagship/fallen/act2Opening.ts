@@ -1439,6 +1439,7 @@ function forestEdgeChase(project: Project, exec: Exec, mapId: string, bramChip: 
       .filter((c) => Math.abs(c.x - (gapL + gapR) / 2) >= 1.5 && (want === gapL ? c.x <= gapL + 1 : c.x >= gapR - 1))
             .sort((a, b) => Math.abs(a.x - want) + Math.abs(a.y - edgeY) * 3 - (Math.abs(b.x - want) + Math.abs(b.y - edgeY) * 3));
     const why: string[] = [];
+    let placedThisSide = false;
     for (const at of cands.slice(0, 14)) {
       // 길섶 덤불·고사리(걸을 수 있는 3층 장식)가 길돌 두 칸에 있으면 도장이 거절한다 — 걷어 낸다. 나무(못 걷는 칸)는 그대로.
       const m = M(project, mapId);
@@ -1449,9 +1450,9 @@ function forestEdgeChase(project: Project, exec: Exec, mapId: string, bramChip: 
         const ps = t >= 0 ? ts?.passability[t] : undefined;
         if (t >= 0 && (!ps || ps.up || ps.down || ps.left || ps.right) && !(ts?.tileMeta?.[t]?.tags ?? []).includes("tree")) m.upperTiles[i] = -1;
       }
-      try { exec(project, "stamp_object", { objectId: "kit:beodeul_city/bd-pick-dungeon-theme-waystone", mapId, x: at.x, y: at.y - 1 }); stones.push(at); break; } catch (e) { why.push(`(${at.x},${at.y}) ${String((e as Error).message).slice(0, 120)}`); }
+      try { exec(project, "stamp_object", { objectId: "kit:beodeul_city/bd-pick-dungeon-theme-waystone", mapId, x: at.x, y: at.y - 1 }); stones.push(at); placedThisSide = true; break; } catch (e) { why.push(`(${at.x},${at.y}) ${String((e as Error).message).slice(0, 120)}`); }
     }
-    if (why.length) console.warn(`[fallen-star act2] 길돌(${want}) 거절: ${why.slice(0, 3).join(" | ")}`);
+    if (!placedThisSide && why.length) console.warn(`[fallen-star act2] 길돌(${want}) 거절: ${why.slice(0, 3).join(" | ")}`);
   }
   if (stones.length < 2) throw new Error(`[fallen-star act2] 숲 어귀 길돌이 ${stones.length}개만 섰다 — 틈 ${gapL}~${gapR}@${edgeY}, 줄 ${[edgeY, edgeY + 1, edgeY + 2].map((y) => row(y).map((c) => c.x).join(".")).join(" / ")}`);
   // ── 순찰병 넷 ───────────────────────────────────────────────────────
@@ -3005,10 +3006,10 @@ function iceLake(project: Project, exec: Exec): void {
   {
     const lake = M(project, FS2_ICE_LAKE_ID);
     const sun = [] as { id: string; at: { x: number; y: number }; radius: number; intensity: number; color: string }[];
-    for (let y = 0, i = 0; y <= lake.height; y += 8, i += 1) sun.push({ id: `lake_low_sun_${i}`, at: { x: -10, y }, radius: lake.width * 0.7, intensity: 0.4, color: "#ff7a2a" });
+    for (let y = 4, i = 0; y <= lake.height; y += 8, i += 1) sun.push({ id: `lake_low_sun_${i}`, at: { x: 2, y }, radius: 7.5, intensity: 0.45, color: "#ff7a2a" });
     exec(project, "set_scene_mood", { mapId: FS2_ICE_LAKE_ID, applyMode: "map", weather: { kind: "snow", intensity: 0.25 }, lighting: {
-      ambient: 0.88, color: "#5e4a8c", blend: "multiply", vignette: 0.5,
-      sources: [...sun, { id: "player", at: { kind: "player" }, radius: 1.6, intensity: 0.3, color: "#ffc890" }],
+      ambient: 0.55, color: "#5e4a8c", blend: "multiply", vignette: 0.45,
+      sources: [...sun, { id: "player", at: { kind: "player" }, radius: 3.4, intensity: 0.38, color: "#ffc890" }],
     } });
   }
   requireReach(project, FS2_ICE_LAKE_ID, ICE_SPOTS.entry, {

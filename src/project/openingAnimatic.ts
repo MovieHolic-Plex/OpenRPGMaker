@@ -89,6 +89,36 @@ export type AnimaticPath = {
 export type AnimaticBoil = { fps?: number; px?: number; seed?: number };
 /** Sticker / standee border drawn around an image or shape layer. */
 export type AnimaticOutline = { color: string; width: number };
+export type AnimaticFontPreset = 'sans' | 'serif' | 'mono';
+export type AnimaticWritingMode = 'horizontal' | 'vertical' | 'auto';
+export type AnimaticTextReveal = 'none' | 'typewriter' | 'glyph-fade';
+export type AnimaticTextBackdrop = 'none' | 'wash' | 'paper-strip' | 'frosted-pill';
+export type AnimaticTypography = {
+  fontSize?: number;
+  weight?: number;
+  align?: 'left' | 'center' | 'right';
+  typewriterMs?: number;
+  style?: 'cinematic' | 'ink' | 'neon';
+  font?: AnimaticFontPreset;
+  writingMode?: AnimaticWritingMode;
+  reveal?: AnimaticTextReveal;
+  glyphStepMs?: number;
+  glyphFadeMs?: number;
+  glyphDriftPx?: number;
+  letterSpacing?: number;
+  columnGap?: number;
+  haloColor?: string;
+  /** Optional readability backing behind text over busy art ('none' default, 'wash' soft mist, 'paper-strip' editorial band, 'frosted-pill' rounded veil). */
+  backdrop?: AnimaticTextBackdrop;
+  backdropColor?: string;
+  backdropOpacity?: number;
+  /** Optional explicit backdrop unroll/bloom duration in ms (80..6000). Defaults to auto-syncing ahead of the text reveal span. */
+  backdropRevealMs?: number;
+  /** Optional edge feather softness 0..1 (0 = crisp edge, 0.5 = default washi feather, 1 = wide airy watercolor mist). */
+  backdropFeather?: number;
+  /** Optional backdrop margin/size scale multiplier 0.4..2.0 (default 1.0). */
+  backdropPadding?: number;
+};
 export type AnimaticLayer = {
   id: string;
   kind: AnimaticLayerKind;
@@ -111,7 +141,7 @@ export type AnimaticLayer = {
   sampling?: 'nearest' | 'linear';
   crop?: { x: number; y: number; width: number; height: number };
   sheet?: { frameWidth: number; frameHeight: number; columns: number; count: number; fps: number; loop?: boolean };
-  typography?: { fontSize?: number; weight?: number; align?: 'left' | 'center' | 'right'; typewriterMs?: number; style?: 'cinematic' | 'ink' | 'neon' };
+  typography?: AnimaticTypography;
   /**
    * 'meteors' = shooting stars: each particle streaks diagonally (down-left by default, angle = rotation of the layer)
    * for a short burst, then waits its turn again. speed = streak px/s (default 260), size = head thickness.
@@ -310,7 +340,14 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
       for (const k of (l.keys as AnimaticTracks | undefined)?.frame ?? []) if (k.value >= Number(s.count)) throw Error(p + ': frame key exceeds sheet count');
     } else if ((l.keys as AnimaticTracks | undefined)?.frame) throw Error(p + ': frame keys require a sprite sheet');
     if (l.typography !== undefined) {
-      const t = object(l.typography, p + '.typography'); fields(t, ['fontSize', 'weight', 'align', 'typewriterMs', 'style'], p + '.typography');
+      const t = object(l.typography, p + '.typography');
+      fields(t, [
+        'fontSize', 'weight', 'align', 'typewriterMs', 'style',
+        'font', 'writingMode', 'reveal', 'glyphStepMs', 'glyphFadeMs',
+        'glyphDriftPx', 'letterSpacing', 'columnGap', 'haloColor',
+        'backdrop', 'backdropColor', 'backdropOpacity',
+        'backdropRevealMs', 'backdropFeather', 'backdropPadding',
+      ], p + '.typography');
       if (t.fontSize !== undefined) number(t.fontSize, p + '.fontSize', 8, 300);
       if (t.weight !== undefined) {
         if (t.weight === 'normal' || t.weight === 'regular') t.weight = 400;
@@ -321,7 +358,22 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
       }
       option(t.align, ['left', 'center', 'right'], p + '.align');
       option(t.style, ['cinematic', 'ink', 'neon'], p + '.style');
+      option(t.font, ['sans', 'serif', 'mono'], p + '.font');
+      option(t.writingMode, ['horizontal', 'vertical', 'auto'], p + '.writingMode');
+      option(t.reveal, ['none', 'typewriter', 'glyph-fade'], p + '.reveal');
+      option(t.backdrop, ['none', 'wash', 'paper-strip', 'frosted-pill'], p + '.backdrop');
       if (t.typewriterMs !== undefined) number(t.typewriterMs, p + '.typewriterMs', 0, durationMs, true);
+      if (t.glyphStepMs !== undefined) number(t.glyphStepMs, p + '.glyphStepMs', 20, 1500, true);
+      if (t.glyphFadeMs !== undefined) number(t.glyphFadeMs, p + '.glyphFadeMs', 20, 3000, true);
+      if (t.glyphDriftPx !== undefined) number(t.glyphDriftPx, p + '.glyphDriftPx', 0, 40);
+      if (t.letterSpacing !== undefined) number(t.letterSpacing, p + '.letterSpacing', -4, 48);
+      if (t.columnGap !== undefined) number(t.columnGap, p + '.columnGap', 8, 240);
+      color(t.haloColor, p + '.haloColor');
+      color(t.backdropColor, p + '.backdropColor');
+      if (t.backdropOpacity !== undefined) number(t.backdropOpacity, p + '.backdropOpacity', 0, 1);
+      if (t.backdropRevealMs !== undefined) number(t.backdropRevealMs, p + '.backdropRevealMs', 80, 6000, true);
+      if (t.backdropFeather !== undefined) number(t.backdropFeather, p + '.backdropFeather', 0, 1);
+      if (t.backdropPadding !== undefined) number(t.backdropPadding, p + '.backdropPadding', 0.4, 2.0);
     }
     if (l.kind === 'particles') {
       const q = object(l.particles, p + '.particles'); fields(q, ['preset', 'count', 'seed', 'speed', 'size'], p + '.particles');
@@ -570,6 +622,27 @@ export function animaticCueVolume(c: AnimaticAudioCue, t: number): number {
   return Math.max(0, fade) * (c.volume ?? 1);
 }
 
+const CJK_SCRIPT_RE = /[\u3040-\u30ff\u31f0-\u31ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uac00-\ud7af]/u;
+const LETTER_CHAR_RE = /\p{L}/u;
+
+/**
+ * Resolves whether a text layer should lay out in vertical right-to-left columns.
+ * 'auto' chooses vertical for CJK-dominant text (Korean, Japanese, Chinese) and
+ * clean horizontal editorial layout for Latin, Cyrillic, Arabic, and other scripts.
+ */
+export function shouldUseVerticalWriting(text: string, writingMode?: AnimaticWritingMode): boolean {
+  if (writingMode === 'vertical') return true;
+  if (!writingMode || writingMode === 'horizontal') return false;
+  let letters = 0;
+  let cjk = 0;
+  for (const ch of text) {
+    if (!LETTER_CHAR_RE.test(ch)) continue;
+    letters++;
+    if (CJK_SCRIPT_RE.test(ch)) cjk++;
+  }
+  return cjk > 0 && cjk / Math.max(1, letters) >= 0.35;
+}
+
 /** Scale every authored time together. Reject collapsed keys rather than corrupting a shot. */
 export function retimeOpeningAnimatic(composition: OpeningAnimatic, fromMs: number, toMs: number): OpeningAnimatic {
   number(toMs, 'durationMs', 1, 120000, true);
@@ -579,6 +652,9 @@ export function retimeOpeningAnimatic(composition: OpeningAnimatic, fromMs: numb
     if (l.endMs !== undefined) l.endMs = scale(l.endMs);
     for (const track of Object.values(l.keys ?? {})) for (const k of track) k.atMs = scale(k.atMs);
     if (l.typography?.typewriterMs !== undefined) l.typography.typewriterMs = scale(l.typography.typewriterMs);
+    if (l.typography?.glyphStepMs !== undefined) l.typography.glyphStepMs = Math.max(20, Math.min(1500, scale(l.typography.glyphStepMs)));
+    if (l.typography?.glyphFadeMs !== undefined) l.typography.glyphFadeMs = Math.max(20, Math.min(3000, scale(l.typography.glyphFadeMs)));
+    if (l.typography?.backdropRevealMs !== undefined) l.typography.backdropRevealMs = Math.max(80, Math.min(6000, scale(l.typography.backdropRevealMs)));
     if (l.caption) {
       for (const cue of l.caption.cues) { cue.atMs = scale(cue.atMs); if (cue.typewriterMs !== undefined) cue.typewriterMs = scale(cue.typewriterMs); }
       if (l.caption.fadeOutMs !== undefined) l.caption.fadeOutMs = scale(l.caption.fadeOutMs);

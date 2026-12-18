@@ -755,18 +755,28 @@
 
 
 /* 세계 개요 탭 구조 (2026-09-22 v2) — 한 장 스프레드를 문서/조수 전달 두 탭으로 나눈다.
-   탭 스트립은 DB 공용 db-ws-section-tab 문법을 그대로 쓰고, 아래는 이 탭의 리듬 보정만 담는다. */
-.world-document-workspace .db-ws-section-tabs {
+   탭 스트립은 DB 공용 db-ws-section-tab 문법을 그대로 쓰고, 스크롤 시 본문 텍스트가 비치지 않도록 불투명 전폭 헤더로 고정한다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .world-document-workspace .db-ws-section-tabs {
   position: sticky;
   top: 0;
-  z-index: 2;
-  background: var(--db-studio-surface);
-  padding: 0 8px;
+  z-index: 4;
+  display: flex;
+  align-self: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 4px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--db-studio-border-subtle);
+  background: var(--db-studio-canvas);
+  isolation: isolate;
 }
 .world-document-workspace .world-canon-tab-body {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 10px;
-  padding: 10px 4px 16px;
+  padding: 12px 4px 16px;
 }
 .world-document-workspace .world-canon-ai-panel { gap: 8px; }
 .world-document-workspace .world-canon-ai-lead {
@@ -1280,6 +1290,15 @@
 .world-document-workspace .world-edit-fields .world-edit-input { min-height: 30px; padding: 4px 10px; font-size: 13px; }
 .world-document-workspace .world-wiki-actions { gap: 6px; flex-wrap: nowrap; }
 .world-document-workspace .world-wiki-actions .btn.small, .world-document-workspace .world-wiki-actions .world-lock-button { min-height: 26px; }
+.database-modal-backdrop .database-modal-window .database-modal-body .world-document-workspace .btn.small {
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-default);
+  color: var(--text-1);
+}
+.database-modal-backdrop .database-modal-window .database-modal-body .world-document-workspace .btn.small:hover {
+  background: var(--bg-hover);
+  border-color: var(--db-studio-border-strong);
+}
 .world-document-workspace .world-wiki-view.empty { padding: 24px; }
 
 /* 접근성: 화면에는 없고 보조기술에만 읽히는 글 */

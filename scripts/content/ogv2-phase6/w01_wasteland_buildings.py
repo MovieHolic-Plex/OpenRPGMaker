@@ -271,75 +271,150 @@ def build_vault_blastdoor() -> Path:
 
 def build_hydro_dome() -> Path:
     cv = Canvas(96, 80)
-    # 1. Bolted Concrete & Rusted Scrap Foundation Ring
-    cv.ellipse(48, 59, 42, 15, C("concrete", 2), INK)
-    cv.ellipse(48, 56, 42, 14, C("kuro", 1), INK)
+    cx = 48.0
+    rx_base = 42.0
+    rx_dome = 40.0
+
+    # 1. Solid 3/4 Curved Reinforced Concrete & Rusted Steel Planter Retaining Base (zero void gap!)
+    for x in range(6, 91):
+        dx = x - cx
+        if abs(dx) > rx_base:
+            continue
+        nx = dx / rx_base
+        sq = math.sqrt(max(0.0, 1.0 - nx * nx))
+        yt = int(round(47.0 + 11.0 * sq))
+        yb = int(round(59.0 + 15.0 * sq))
+        u = (nx + 1.0) * 0.5
+        rib_b = abs(int(round(dx))) in (18, 30, 38)
+        for y in range(yt, min(79, yb + 1)):
+            if y == yb:
+                col = INK
+            elif y == yb - 1:
+                col = C("asphalt", 1) if u < 0.6 else C("kuro", 1)
+            elif y == yt:
+                col = C("steel", 5) if u < 0.55 else C("steel", 2)
+            elif y == yt + 1:
+                col = C("cha", 5) if ((x // 3) % 2 == 0 and u < 0.72) else C("steel", 1)
+            elif rib_b:
+                col = C("steel", 4) if u < 0.5 else C("steel", 1)
+            else:
+                c_idx = 4 if u < 0.25 else (3 if u < 0.58 else (2 if u < 0.82 else 1))
+                col = C("concrete", c_idx)
+            cv.dot(x, y, col)
+
+    # 2. 3D Spherical Geodesic Glass Dome + Curved Lush Hydroponic Crop Tiers + Warm Grow-Lamps
+    #    Keep top corners (x<16 or x>=80 at y<16) strictly transparent so tile footprint stays identical (28 cells)!
     for x in range(8, 89):
-        yb = int(round(59 + 15 * math.sqrt(max(0.0, 1.0 - ((x - 48) / 42.0) ** 2))))
-        yt = int(round(55 + 13 * math.sqrt(max(0.0, 1.0 - ((x - 48) / 42.0) ** 2))))
-        for y in range(yt, yb):
-            cv.dot(x, y, C("concrete", 3 if x < 48 else 2))
-        cv.dot(x, yb, INK)
-    for x in range(14, 84, 8):
-        cv.dot(x, 66, C("cha", 3))
-
-    # 2. Geodesic Glass Dome Interior: Glowing Crop Rows & Amber Grow-Lamps
-    for y in range(8, 59):
-        dy = (y - 44) / 36.0 if y < 44 else (y - 44) / 16.0
-        span = 40 * math.sqrt(max(0.0, 1.0 - min(1.0, dy * dy)))
-        x0, x1 = int(round(48 - span)), int(round(48 + span))
-        for x in range(x0, x1 + 1):
-            nx = (x - 48) / 40.0
-            d = math.hypot(nx, (y - 34) / 28.0)
-            g_idx = 4 if (x + y < 76 and d < 0.75) else (3 if d < 0.85 else 1)
+        dx = x - cx
+        if abs(dx) > rx_dome:
+            continue
+        nx = dx / rx_dome
+        sq_x = math.sqrt(max(0.0, 1.0 - nx * nx))
+        y_top_d = 6.0 + 38.0 * (1.0 - sq_x)
+        y_eq_d = 46.5 + 10.8 * sq_x
+        for y in range(max(6, int(math.ceil(y_top_d))), int(math.floor(y_eq_d)) + 1):
+            if y < 16 and (x < 16 or x >= 80):
+                continue
+            t_v = max(0.0, min(1.0, (y - y_top_d) / max(1.0, y_eq_d - y_top_d)))
+            theta = t_v * (math.pi * 0.5)
+            phi = math.asin(max(-1.0, min(1.0, nx)))
+            sx_n = math.sin(theta) * math.sin(phi)
+            sy_n = -math.cos(theta) * 0.78 + math.sin(theta) * math.cos(phi) * 0.34
+            sz_n = math.sin(theta) * math.cos(phi) * 0.85 + math.cos(theta) * 0.48
+            ndotl = max(0.0, min(1.0, (-0.56 * sx_n - 0.50 * sy_n + 0.66 * sz_n + 0.22) / 1.18))
+            g_idx = 5 if ndotl > 0.78 else (4 if ndotl > 0.56 else (3 if ndotl > 0.36 else (2 if ndotl > 0.18 else 1)))
             cv.dot(x, y, C("glass", g_idx))
-    # 3 tiers of lush hydroponic green crop troughs inside the dome
-    for ry, xr in ((33, 28), (42, 34), (51, 36)):
-        cv.box(48 - xr, ry + 3, 48 + xr, ry + 6, C("steel", 2), C("steel", 4), C("steel", 0))
-        for x in range(48 - xr + 2, 48 + xr - 1):
-            n = hnoise(x, ry, 31)
+
+    # 3 Curved 3/4 Hydroponic Crop Planter Tiers inside the glass dome (following elliptical depth!)
+    for base_y, half_w, seed_t in ((31, 25, 17), (39, 32, 31), (47, 36, 47)):
+        for x in range(int(cx - half_w), int(cx + half_w) + 1):
+            nx_t = (x - cx) / max(1.0, half_w)
+            sag_c = int(round(4.5 * math.sqrt(max(0.0, 1.0 - nx_t * nx_t))))
+            ty = base_y + sag_c
+            # Galvanized hydroponic nutrient trough
+            cv.dot(x, ty + 2, C("steel", 4 if nx_t < 0.2 else 2))
+            cv.dot(x, ty + 3, C("steel", 2 if nx_t < 0.2 else 1))
+            # Lush green foliage + occasional warm ripe tomato/pepper dots
+            n = hnoise(x, base_y, seed_t)
             h_leaf = 3 + (n % 3)
-            for ly in range(ry + 3 - h_leaf, ry + 3):
-                cv.dot(x, ly, C("foliage", 6 if ly == ry + 3 - h_leaf else (5 if (n & 1) else 3)))
-    # Hanging amber grow-lamps & warm light halos
-    for lx in (28, 48, 68):
-        cv.vline(lx, 14, 21, C("steel", 1))
-        cv.rect(lx - 5, 21, lx + 5, 23, C("orange", 4))
-        cv.hline(lx - 4, lx + 4, 22, C("yellow", 5))
-        for gx in range(lx - 6, lx + 7):
-            for gy in range(24, 30):
+            for ly in range(ty + 2 - h_leaf, ty + 2):
+                if ly == ty + 2 - h_leaf and (n % 9 == 0):
+                    cv.dot(x, ly, C("orange", 5) if (n & 1) else C("aka", 5))
+                else:
+                    f_i = 6 if (ly == ty + 2 - h_leaf and nx_t < 0.35) else (5 if (n & 1) else (4 if nx_t < 0.3 else 3))
+                    cv.dot(x, ly, C("foliage", f_i))
+
+    # Overhead warm amber grow-lamp bars & soft dithering glow
+    for lx, ly0 in ((29, 20), (48, 17), (67, 21)):
+        cv.vline(lx, ly0 - 5, ly0, C("steel", 2))
+        cv.rect(lx - 4, ly0, lx + 4, ly0 + 1, C("orange", 4))
+        cv.hline(lx - 3, lx + 3, ly0, C("yellow", 5))
+        for gx in range(lx - 4, lx + 5):
+            for gy in range(ly0 + 2, ly0 + 5):
                 if (gx + gy) % 2 == 0:
-                    cv.dot(gx, gy, C("yellow", 4 if gy < 27 else 3))
+                    cv.dot(gx, gy, C("yellow", 4 if gy == ly0 + 2 else 3))
 
-    # 3. Geodesic Strut Lattice, Salvaged Rust Patches & Top Ventilator Ring
-    cv.poly([(19, 25), (31, 21), (34, 31), (21, 34)], C("cha", 4), INK)
-    cv.poly([(64, 27), (76, 31), (73, 40), (61, 37)], C("orange", 2), INK)
-    lat_y = [10, 20, 32, 45, 57]
-    for ry in lat_y:
-        span = int(40 * math.sqrt(max(0.0, 1.0 - ((ry - 44) / (36.0 if ry < 44 else 16.0)) ** 2)))
-        cv.hline(48 - span, 48 + span, ry, C("steel", 4 if ry < 30 else 2))
-    for k in (-30, -15, 0, 15, 30):
-        pts = []
-        for y in range(9, 58, 4):
-            s = math.sqrt(max(0.0, 1.0 - ((y - 44) / (36.0 if y < 44 else 16.0)) ** 2))
-            pts.append((int(round(48 + k * s * 1.15)), y))
-        for i in range(len(pts) - 1):
-            cv.line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], C("steel", 1))
-    # Outer dome outline & apex vent cap
-    for y in range(8, 59):
-        dy = (y - 44) / 36.0 if y < 44 else (y - 44) / 16.0
-        span = int(round(40 * math.sqrt(max(0.0, 1.0 - min(1.0, dy * dy)))))
-        cv.dot(48 - span, y, INK)
-        cv.dot(48 + span, y, INK)
-    cv.ellipse(48, 10, 11, 4, C("steel", 4), INK)
-    cv.ellipse(48, 7, 6, 2, C("cha", 4), INK)
-    # Side nutrient barrel
-    cv.box(4, 48, 14, 67, C("teal", 2), C("teal", 4), C("teal", 0))
-    cv.ellipse(9, 48, 5, 2, C("teal", 4), INK)
+    # 3. True 3/4 Curved Elliptical Geodesic Strut Lattice + Sphere-Conforming Salvage Facets (NO flat brown squares!)
+    for x in range(8, 89):
+        dx = x - cx
+        if abs(dx) > rx_dome:
+            continue
+        nx = dx / rx_dome
+        sq_x = math.sqrt(max(0.0, 1.0 - nx * nx))
+        y_top_d = 6.0 + 38.0 * (1.0 - sq_x)
+        y_eq_d = 46.5 + 10.8 * sq_x
+        y0_i = max(6, int(math.ceil(y_top_d)))
+        y1_i = int(math.floor(y_eq_d))
+        for y in range(y0_i, y1_i + 1):
+            if y < 16 and (x < 16 or x >= 80):
+                continue
+            t_v = max(0.0, min(1.0, (y - y_top_d) / max(1.0, y_eq_d - y_top_d)))
+            phi = math.asin(max(-1.0, min(1.0, nx)))
+            u_lat = t_v * 3.0
+            lat_i = int(math.floor(u_lat))
+            f_lat = u_lat - lat_i
+            u_lon = (phi / math.pi + 0.5) * 6.0
+            f1 = (u_lon + u_lat * 0.62) % 1.0
+            f2 = (u_lon - u_lat * 0.62) % 1.0
+            is_ring = (lat_i > 0 and f_lat < 0.08) or (t_v > 0.95)
+            is_strut = (f1 < 0.055 or f1 > 0.945) or (f2 < 0.055 or f2 > 0.945)
+            is_strut_hi = ((0.055 <= f1 < 0.095) or (0.055 <= f2 < 0.095)) and (dx < 8 and t_v < 0.72)
 
-    # 4. Protruding 3/4 Airlock Vestibule & Ribbed Tarp Door (dx=2..3 => x=32..63)
-    cv.corrugated_roof(33, 45, 62, 54, "steel", 7)
-    cv.box(34, 54, 61, 77, C("steel", 2), C("steel", 4), C("steel", 0))
+            # Subtle triangular metal repair facet integrated INTO one geodesic triangle on upper-left & mid-right
+            tri_a = int(math.floor(u_lon + u_lat * 0.62))
+            tri_b = int(math.floor(u_lon - u_lat * 0.62))
+            is_patch_l = (lat_i == 1 and tri_a == 2 and tri_b == 1 and f1 < 0.92 and f2 < 0.92)
+            is_patch_r = (lat_i == 1 and tri_a == 5 and tri_b == 4 and f1 < 0.92 and f2 < 0.92)
+
+            if y == y0_i or abs(dx) >= rx_dome - 1.0:
+                cv.dot(x, y, INK)
+            elif is_ring or is_strut:
+                cv.dot(x, y, C("steel", 2 if (dx < 0 and t_v < 0.65) else 1))
+            elif is_strut_hi:
+                cv.dot(x, y, C("steel", 5))
+            elif is_patch_l:
+                cv.dot(x, y, C("cha", 5 if (x + y) % 4 != 0 else 4))
+            elif is_patch_r:
+                cv.dot(x, y, C("cha", 3 if (x + y) % 4 != 0 else 2))
+            elif dx < -12 and -28 < dx and 0.22 < t_v < 0.48 and abs(f1 - 0.32) < 0.07:
+                # Crisp diagonal glass specular glint on sunlit upper-left dome
+                cv.dot(x, y, C("glass", 6))
+
+    # 3/4 Elliptical Apex Ventilator Cupola Ring (`cx=48, y=4..11`, stays strictly inside x=35..61 so (0,0)/(5,0) stay clear!)
+    cv.ellipse(48, 8, 12, 4, C("steel", 4), INK)
+    cv.ellipse(48, 7, 7, 2, C("kuro", 1), C("steel", 2))
+    cv.hline(43, 53, 5, C("cha", 5))
+
+    # Left External Pressurized Nutrient Tank & Pipe Manifold (`x=3..14, y=47..68`)
+    cv.box(3, 49, 13, 67, C("teal", 2), C("teal", 4), INK)
+    cv.ellipse(8, 49, 5, 2, C("teal", 5), INK)
+    cv.hline(4, 12, 56, C("steel", 4))
+    cv.hline(4, 12, 62, C("steel", 3))
+    cv.rect(13, 53, 16, 55, C("steel", 3))
+
+    # 4. Protruding 3/4 Steel Airlock Vestibule & Double Greenhouse Door (`dx=2..3 => x=32..63`)
+    cv.corrugated_roof(32, 44, 63, 53, "steel", 7)
+    cv.box(33, 53, 62, 77, C("steel", 2), C("steel", 4), INK)
     cv.rect(38, 57, 57, 74, C("straw", 2))
     for y in range(58, 74):
         shade = 3 if (y % 3 == 0) else (1 if (y % 3 == 1) else 2)
@@ -348,8 +423,9 @@ def build_hydro_dome() -> Path:
     cv.vline(48, 57, 74, C("yellow", 3))
     cv.box(41, 60, 45, 65, C("glass", 4), C("glass", 6), C("glass", 1))
     cv.box(50, 60, 54, 65, C("glass", 4), C("glass", 6), C("glass", 1))
-    cv.rect(45, 43, 50, 46, C("orange", 4))
-    cv.hazard(35, 75, 60, 77, 4)
+    cv.rect(45, 42, 50, 45, C("orange", 4))
+    cv.hline(46, 49, 43, C("yellow", 5))
+    cv.hazard(34, 75, 61, 77, 4)
     return cv.save("wl-ogv2-bld-hydro-dome.png")
 
 

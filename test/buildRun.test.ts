@@ -236,7 +236,7 @@ describe("tilesetLook", () => {
 
     it("마을 짓기: 조수 실행이 첫 버들항 맵을 지으면 겉모습이 타일셋에 적히고, 바닥 재질만 고른 게임은 바닥 칸 번호·통행이 같은 게임의 원래 모습 판과 같다", () => {
       // 풀밭 얼룩(meadow)은 고른 게임으로 — 얼룩은 2층 덧그림이라 1층 칸 번호·통행이 그대로여야 한다(숲 구성 stand 는 나무 자리를 바꾸니 뺀다).
-      const key = keyWhere((look) => !!look?.surface && !look.trees && !look.woods && !look.houses && !look.plaza && !look.stand && !!look.meadow && !!tilesetLookGround(TS, look));
+      const key = keyWhere((look) => !!look?.surface && !look.trees && !look.woods && !look.plaza && !look.stand && !!look.meadow && !!tilesetLookGround(TS, look));
       const looked = village(key);
       expect(village(undefined).project.tilesets[TS]!.look).toBeUndefined();
       const look = looked.project.tilesets[TS]!.look!;
@@ -251,8 +251,8 @@ describe("tilesetLook", () => {
       // 그 게임의 새 종류 기물이 놓여(editor/tools/beodeulObjectSets.ts) 막힌 칸과 그 뒤 나무 자리도 다르다.
       expect([b.width, b.height]).toEqual([a.width, a.height]);
       // 한 칸 폭 나루의 징검돌(물 + 3층 돌, editor/tools/beodeulWater.ts stoneBeodeulFords)도 같은 열쇠의 두 판에 똑같이 놓인다 — 징검돌 자체는 beodeulWater.test 가 본다.
-      // 같은 게임의 원래 모습 판에도 절벽 모습은 적어 둔다 — 절벽 모습(cliff)은 단 높이와 절벽 줄 굽이를 정해 땅 자체를 바꾼다.
-      const sameGame = village(key, 4242, { textureKey: table.texture, cliff: look.cliff! });
+      // 같은 게임의 원래 모습 판에도 절벽 모습과 집 벌은 적어 둔다 — 절벽 모습(cliff)은 단 높이·굽이를, 집 벌(houses)은 지붕 무리 선택을 정한다.
+      const sameGame = village(key, 4242, { textureKey: table.texture, cliff: look.cliff!, ...(look.houses ? { houses: look.houses } : {}) });
       const c = sameGame.project.maps[sameGame.mapId]!;
       expect(Array.from(b.lowerTiles)).toEqual(Array.from(c.lowerTiles));
       for (let y = 0; y < c.height; y += 1) for (let x = 0; x < c.width; x += 1) expect(isPassable(looked.project, b, x, y)).toBe(isPassable(sameGame.project, c, x, y));

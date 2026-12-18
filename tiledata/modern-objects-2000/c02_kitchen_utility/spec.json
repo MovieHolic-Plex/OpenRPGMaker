@@ -1,0 +1,2783 @@
+{
+  "packId": "mo2k-c02-kitchen-utility",
+  "title": "현대 오브젝트 2000 C02 — 현대 주방·다용도실 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (현대 주방·다용도실, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C02 (현대 주방·다용도실), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c02",
+    "3/4",
+    "object-gen-v2",
+    "실내",
+    "주방",
+    "가전",
+    "다용도실"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c02-fridge-bespoke-4d",
+      "name": "비스포크 4도어 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비스포크 4도어 냉장고 (현대 주방·다용도실 · c02_b01) — Modern Korean 4-door matte pastel-cream & sage Bespoke refrigerator with crisp horizontal top plane and recessed vertical handles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "비스포크 4도어 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fridge-stainless-2d",
+      "name": "스테인리스 양문형 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스테인리스 양문형 냉장고 (현대 주방·다용도실 · c02_b01) — Brushed silver side-by-side fridge with ice/water dispenser alcove, cyan LED temp display, and clean 5px top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "스테인리스 양문형 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fridge-retro-mint",
+      "name": "레트로 민트 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "레트로 민트 냉장고 (현대 주방·다용도실 · c02_b01) — Rounded-corner 1950s retro mint-teal refrigerator with chrome bar handles and small magnetic notes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "레트로 민트 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fridge-single-sm",
+      "name": "원룸 소형 2도어 냉장고",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원룸 소형 2도어 냉장고 (현대 주방·다용도실 · c02_b01) — Compact matte-white 2-door studio apartment refrigerator with colorful magnets and top microwave space",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "원룸 소형 2도어 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fridge-kimchi-stand",
+      "name": "스탠드형 김치냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스탠드형 김치냉장고 (현대 주방·다용도실 · c02_b01) — Sleek metallic-champagne Korean 3-zone standing kimchi refrigerator with bottom drawers and crisp status bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "스탠드형 김치냉장고"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fridge-kimchi-lid",
+      "name": "뚜껑형 김치냉장고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "뚜껑형 김치냉장고 (현대 주방·다용도실 · c02_b01) — Classic Korean top-opening dual-lid kimchi freezer chest with bright 7px top lids and control strip",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "뚜껑형 김치냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fridge-mini-bar",
+      "name": "미니 큐브 냉장고",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "미니 큐브 냉장고 (현대 주방·다용도실 · c02_b01) — Glossy crimson mini cube fridge with clean 4px top, chrome handle, and small drink can resting on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "미니 큐브 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-freezer-chest-home",
+      "name": "가정용 대용량 냉동고",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가정용 대용량 냉동고 (현대 주방·다용도실 · c02_b01) — Clean white deep-freeze horizontal chest freezer with hinged 7px top lid and front lock dial",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "가정용 대용량 냉동고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fridge-french-wood",
+      "name": "빌트인 우드 냉장고장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빌트인 우드 냉장고장 (현대 주방·다용도실 · c02_b01) — Integrated warm-oak paneled built-in kitchen refrigerator with brass handles and upper cabinet transoms",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "빌트인 우드 냉장고장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-water-purifier-std",
+      "name": "스탠드 냉온정수기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "스탠드 냉온정수기 (현대 주방·다용도실 · c02_b01) — Modern slim silver-and-white tankless hot/cold water purifier with stainless drip tray and red/blue tap LEDs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "스탠드 냉온정수기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-sink-counter-oak",
+      "name": "원목 상판 주방 싱크대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 상판 주방 싱크대 (현대 주방·다용도실 · c02_b02) — Modern kitchen sink counter with deep stainless basin, swan-neck faucet, dish soap bottle, and white shaker cabinets below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "원목 상판 주방 싱크대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-sink-double-bowl",
+      "name": "대형 더블볼 싱크대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 더블볼 싱크대 (현대 주방·다용도실 · c02_b02) — Wide dark-slate kitchen counter with dual stainless sink bowls, drying rack with plates, and clean under-sink doors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "대형 더블볼 싱크대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-island-marble-3x2",
+      "name": "대리석 아일랜드 조리대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 아일랜드 조리대 (현대 주방·다용도실 · c02_b02) — Luxury kitchen island with thick veined cream-marble 8px top, wooden cutting board, chef knife, herb pot, and navy base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "대리석 아일랜드 조리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-island-bar-stools",
+      "name": "아일랜드 바 & 스툴 세트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "아일랜드 바 & 스툴 세트 (현대 주방·다용도실 · c02_b02) — Long oak-top kitchen breakfast island with 3 matching black-steel bar stools tucked in front and fruit bowl on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "아일랜드 바 & 스툴 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-prep-counter-wood",
+      "name": "도마·조리 준비 카운터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도마·조리 준비 카운터 (현대 주방·다용도실 · c02_b02) — Warm butcher-block kitchen prep counter with fresh chopped carrots, ceramic mixing bowl, and lower drawer storage",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "도마·조리 준비 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-counter-corner-l",
+      "name": "L자형 코너 주방 하부장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "L자형 코너 주방 하부장 (현대 주방·다용도실 · c02_b02) — Modular white-and-walnut L-corner kitchen base cabinet with toaster and ceramic utensil crock on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "L자형 코너 주방 하부장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-butcher-block-cart",
+      "name": "이동식 우드 조리 트롤리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이동식 우드 조리 트롤리 (현대 주방·다용도실 · c02_b02) — Rolling thick-oak butcher-block kitchen island cart with towel bar, slatted wine shelf, and metal casters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "이동식 우드 조리 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-dish-rack-counter",
+      "name": "식기 건조대 카운터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식기 건조대 카운터 (현대 주방·다용도실 · c02_b02) — Compact kitchen counter topped with a 2-tier stainless dish drying rack loaded with clean white plates and mugs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "식기 건조대 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-kitchen-peninsula",
+      "name": "미니 홈바 주방 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미니 홈바 주방 카운터 (현대 주방·다용도실 · c02_b02) — Modern slate-and-oak kitchen peninsula counter with pendant snack tray, olive oil bottles, and wine glasses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "미니 홈바 주방 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-sink-utility-laundry",
+      "name": "다용도실 애벌빨래 싱크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "다용도실 애벌빨래 싱크 (현대 주방·다용도실 · c02_b02) — Deep utilitarian white ceramic laundry washbasin cabinet with wall-style high faucet and detergent bottles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "다용도실 애벌빨래 싱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-stove-gas-4b",
+      "name": "4구 가스레인지 오븐",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "4구 가스레인지 오븐 (현대 주방·다용도실 · c02_b03) — Stainless steel 4-burner gas range with cast-iron grates, bubbling soup pot on burner, knobs, and windowed oven below",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "4구 가스레인지 오븐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-stove-induction-3b",
+      "name": "3구 화이트 인덕션 조리대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "3구 화이트 인덕션 조리대 (현대 주방·다용도실 · c02_b03) — Sleek flush black-glass 3-zone induction cooktop set in white counter with glowing red heat ring and frying pan",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "3구 화이트 인덕션 조리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-oven-built-in-tall",
+      "name": "빌트인 광파오븐 수납장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빌트인 광파오븐 수납장 (현대 주방·다용도실 · c02_b03) — Tall dark-wood kitchen appliance tower housing an eye-level stainless wall oven with glowing warm interior",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "빌트인 광파오븐 수납장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-range-hood-chimney",
+      "name": "침니형 스테인리스 후드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "침니형 스테인리스 후드 (현대 주방·다용도실 · c02_b03) — Wall-mounted brushed-steel inverted-T chimney range hood with bright under-hood task light strip",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "침니형 스테인리스 후드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-range-hood-island",
+      "name": "아일랜드 블랙 박스 후드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아일랜드 블랙 박스 후드 (현대 주방·다용도실 · c02_b03) — Sleek matte-black ceiling-hung kitchen island range hood with glowing amber LED strip",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "아일랜드 블랙 박스 후드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-microwave-cabinet",
+      "name": "전자레인지 전용 수납장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전자레인지 전용 수납장 (현대 주방·다용도실 · c02_b03) — Oak-and-white kitchen appliance cabinet with open middle niche holding a retro cream microwave and top coffee maker",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "전자레인지 전용 수납장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-airfryer-counter",
+      "name": "대용량 에어프라이어 선반",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "대용량 에어프라이어 선반 (현대 주방·다용도실 · c02_b03) — Compact kitchen stand topped with a sleek matte-black digital basket air fryer with glowing LED timer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "대용량 에어프라이어 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-dishwasher-built",
+      "name": "빌트인 식기세척기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빌트인 식기세척기 (현대 주방·다용도실 · c02_b03) — Integrated stainless dishwasher under white quartz counter with subtle top control strip and blue cycle LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "빌트인 식기세척기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-pizza-oven-home",
+      "name": "가정용 미니 화덕 오븐",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가정용 미니 화덕 오븐 (현대 주방·다용도실 · c02_b03) — Countertop matte-black domed electric home pizza oven with glowing orange baking mouth and wooden peel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "가정용 미니 화덕 오븐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-gas-burner-portable",
+      "name": "부르스타·전골 조리대",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "부르스타·전골 조리대 (현대 주방·다용도실 · c02_b03) — Compact table portable butane gas stove with bubbling Korean ceramic ttukbaegi pot on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "부르스타·전골 조리대"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-rice-cooker-kr",
+      "name": "압력 전기밥솥 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "압력 전기밥솥 스탠드 (현대 주방·다용도실 · c02_b04) — Kitchen appliance stand with sleek metallic-red-and-black Korean IH pressure rice cooker on slide-out shelf",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "압력 전기밥솥 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-espresso-home",
+      "name": "가정용 반자동 에스프레소",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "가정용 반자동 에스프레소 (현대 주방·다용도실 · c02_b04) — Chrome-and-cream home espresso machine with portafilter, pressure gauge, and small white demitasse cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "가정용 반자동 에스프레소"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-toaster-retro",
+      "name": "레트로 2구 토스터기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "레트로 2구 토스터기 (현대 주방·다용도실 · c02_b04) — Pastel-cream rounded 2-slot pop-up toaster with golden toast slices peeking out the top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "레트로 2구 토스터기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-kettle-gooseneck",
+      "name": "드립용 구즈넥 전기포트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "드립용 구즈넥 전기포트 (현대 주방·다용도실 · c02_b04) — Matte-black electric gooseneck pour-over kettle on digital temperature base beside ceramic dripper",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "드립용 구즈넥 전기포트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-blender-smoothie",
+      "name": "초고속 블렌더 믹서기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "초고속 블렌더 믹서기 (현대 주방·다용도실 · c02_b04) — Heavy-duty kitchen countertop blender with clear pitcher filled with bright mango-orange smoothie",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "초고속 블렌더 믹서기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-stand-mixer-red",
+      "name": "레드 스탠드 반죽 믹서",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "레드 스탠드 반죽 믹서 (현대 주방·다용도실 · c02_b04) — Iconic glossy crimson planetary stand mixer with brushed stainless mixing bowl and whisk",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "레드 스탠드 반죽 믹서"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-balmuda-toaster",
+      "name": "스팀 미니 오븐토스터",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "스팀 미니 오븐토스터 (현대 주방·다용도실 · c02_b04) — Minimalist matte-black Japanese steam toaster oven with glowing warm interior glass door and knobs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "스팀 미니 오븐토스터"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-food-processor",
+      "name": "멀티 푸드프로세서",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "멀티 푸드프로세서 (현대 주방·다용도실 · c02_b04) — Compact white-and-steel food processor with clear chopping bowl and herb garnish",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "멀티 푸드프로세서"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-waffle-maker",
+      "name": "와플·샌드위치 메이커",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "와플·샌드위치 메이커 (현대 주방·다용도실 · c02_b04) — Mint-green clamshell waffle iron with golden waffle grid peeking out and ready LED",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "와플·샌드위치 메이커"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-soda-maker",
+      "name": "탄산수 제조기 스테이션",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "탄산수 제조기 스테이션 (현대 주방·다용도실 · c02_b04) — Sleek vertical matte-white sparkling water carbonator with clear bubbling bottle attached",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "탄산수 제조기 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-pantry-cabinet-open",
+      "name": "오픈형 식자재 팬트리장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오픈형 식자재 팬트리장 (현대 주방·다용도실 · c02_b05) — Tall wooden pantry shelf stocked with glass pasta jars, cereal boxes, olive oil bottles, and woven baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "오픈형 식자재 팬트리장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-pantry-doors-white",
+      "name": "화이트 양문 팬트리장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "화이트 양문 팬트리장 (현대 주방·다용도실 · c02_b05) — Tall clean cream-white pantry cupboard with louvered upper doors and brass handles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "화이트 양문 팬트리장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-upper-cab-glass",
+      "name": "유리문 주방 상부장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리문 주방 상부장 (현대 주방·다용도실 · c02_b05) — Wall-mounted oak-and-glass kitchen upper cabinet displaying stacked white bowls, mugs, and tea tins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "유리문 주방 상부장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-upper-cab-plain",
+      "name": "모던 무광 화이트 상부장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모던 무광 화이트 상부장 (현대 주방·다용도실 · c02_b05) — Sleek handleless matte-white wall-mounted kitchen upper cabinet with warm under-cabinet LED strip",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "모던 무광 화이트 상부장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-spice-rack-wall",
+      "name": "벽걸이 향신료·조리도구 랙",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "벽걸이 향신료·조리도구 랙 (현대 주방·다용도실 · c02_b05) — Slim oak kitchen wall rail with colorful glass spice jars above and hanging ladle, whisk, and spatula",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "벽걸이 향신료·조리도구 랙"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-baker-rack-steel",
+      "name": "스틸 베이커스 주방 선반",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스틸 베이커스 주방 선반 (현대 주방·다용도실 · c02_b05) — Open black-iron and oak kitchen baker's rack holding cast-iron Dutch oven, bread box, and mixing bowls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "스틸 베이커스 주방 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-wine-rack-tall",
+      "name": "원목 18병 와인 랙",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "원목 18병 와인 랙 (현대 주방·다용도실 · c02_b05) — Slatted walnut vertical wine rack filled with emerald and amber wine bottles with cork ends visible",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "원목 18병 와인 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-plate-hutch-wood",
+      "name": "컨트리 원목 그릇장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "컨트리 원목 그릇장 (현대 주방·다용도실 · c02_b05) — Warm pine country kitchen dresser with open plate-display upper shelves and closed lower cupboards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "컨트리 원목 그릇장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-rolling-pantry-cart",
+      "name": "3단 메쉬 야채 트롤리",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "3단 메쉬 야채 트롤리 (현대 주방·다용도실 · c02_b05) — Rolling 3-tier sage-green steel mesh kitchen trolley filled with potatoes, onions, oranges, and snacks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "3단 메쉬 야채 트롤리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-knife-block-set",
+      "name": "원목 식도 블록 & 도마",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "원목 식도 블록 & 도마 (현대 주방·다용도실 · c02_b05) — Angled walnut countertop knife block with steel chef knives beside an upright wooden cutting board",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "원목 식도 블록 & 도마"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-pot-dutch-oven",
+      "name": "주물 냄비 & 스튜",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "주물 냄비 & 스튜 (현대 주방·다용도실 · c02_b06) — Vibrant orange-red enameled cast-iron Dutch oven pot with elliptical lid and brass knob",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "주물 냄비 & 스튜"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-pot-stack-copper",
+      "name": "구리 냄비·프라이팬 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "구리 냄비·프라이팬 세트 (현대 주방·다용도실 · c02_b06) — Stacked shiny copper saucepans and cast-iron skillet neatly arranged on a trivet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "구리 냄비·프라이팬 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-bread-box-wood",
+      "name": "원목 롤탑 브레드박스",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "원목 롤탑 브레드박스 (현대 주방·다용도실 · c02_b06) — Warm beechwood roll-top countertop bread box with golden baguette peeking out",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "원목 롤탑 브레드박스"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-fruit-basket-2tier",
+      "name": "2단 와이어 과일 바구니",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "2단 와이어 과일 바구니 (현대 주방·다용도실 · c02_b06) — Two-tier matte-black wire fruit basket piled with red apples, yellow bananas, and oranges",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "2단 와이어 과일 바구니"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-coffee-drip-bar",
+      "name": "핸드드립 커피 트레이",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "핸드드립 커피 트레이 (현대 주방·다용도실 · c02_b06) — Wooden tray with glass coffee server, V60 ceramic dripper, bean canister, and coffee scale",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "핸드드립 커피 트레이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-cutting-board-meal",
+      "name": "요리 재료 손질 도마",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "요리 재료 손질 도마 (현대 주방·다용도실 · c02_b06) — Thick oak cutting board with sliced tomatoes, green herbs, garlic, and chef's knife",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "요리 재료 손질 도마"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-cake-stand-dome",
+      "name": "유리 돔 케이크 스탠드",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "유리 돔 케이크 스탠드 (현대 주방·다용도실 · c02_b06) — Pedestal ceramic cake stand covered by a glass cloche dome protecting a strawberry shortcake",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "유리 돔 케이크 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-kimchi-jars-set",
+      "name": "반찬통 & 유리 밀폐용기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "반찬통 & 유리 밀폐용기 (현대 주방·다용도실 · c02_b06) — Neat stack of clear glass lock-lid containers filled with red kimchi, pickled radish, and side dishes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "반찬통 & 유리 밀폐용기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-tea-kettle-enamel",
+      "name": "법랑 주전자 & 머그",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "법랑 주전자 & 머그 (현대 주방·다용도실 · c02_b06) — Classic sky-blue enameled whistling kettle with wooden handle beside two stacked ceramic mugs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "법랑 주전자 & 머그"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-dish-stack-tower",
+      "name": "정돈된 세라믹 접시 탑",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "정돈된 세라믹 접시 탑 (현대 주방·다용도실 · c02_b06) — Clean stack of handmade cream ceramic dinner plates, soup bowls, and wooden chopstick rest",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "정돈된 세라믹 접시 탑"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-washer-tower-kr",
+      "name": "워시타워 세탁·건조기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "워시타워 세탁·건조기 (현대 주방·다용도실 · c02_b07) — Modern Korean stacked matte-cream & forest-green WashTower washer-dryer with dual circular dark glass doors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "워시타워 세탁·건조기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-washer-front-load",
+      "name": "드럼 세탁기(단독)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "드럼 세탁기(단독) (현대 주방·다용도실 · c02_b07) — Sleek white front-load drum washing machine with chrome-rimmed round glass porthole, detergent drawer, and clean 6px top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "드럼 세탁기(단독)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-dryer-heatpump",
+      "name": "히트펌프 의류건조기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "히트펌프 의류건조기 (현대 주방·다용도실 · c02_b07) — Matte-silver front-load clothes dryer with dark tinted circular door, digital dial, and folded towel basket on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "히트펌프 의류건조기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-washer-top-load",
+      "name": "통돌이 전자동 세탁기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "통돌이 전자동 세탁기 (현대 주방·다용도실 · c02_b07) — Classic Korean top-loading washing machine with translucent smoked-glass top lid and rear control panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "통돌이 전자동 세탁기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-styler-clothing",
+      "name": "의류관리기 스타일러",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "의류관리기 스타일러 (현대 주방·다용도실 · c02_b07) — Tall sleek mirror-bronze Korean garment steam care closet (Styler) with vertical glowing touch bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "의류관리기 스타일러"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-laundry-counter-cab",
+      "name": "세탁실 폴딩 카운터장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "세탁실 폴딩 카운터장 (현대 주방·다용도실 · c02_b07) — Laundry room folding counter over cabinets with neatly folded pastel towel stacks and detergent jugs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "세탁실 폴딩 카운터장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-boiler-wall-kr",
+      "name": "벽걸이 가스 보일러",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽걸이 가스 보일러 (현대 주방·다용도실 · c02_b07) — Korean residential white rectangular wall-mounted gas combi boiler with copper pipes underneath and small LCD",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "벽걸이 가스 보일러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-shoe-dryer-cab",
+      "name": "신발 살균 건조기장",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "신발 살균 건조기장 (현대 주방·다용도실 · c02_b07) — Compact modern matte-white shoe care sterilizer cabinet with glass front showing sneakers inside",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "신발 살균 건조기장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-steamer-garment",
+      "name": "스탠드 스팀 다리미",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "스탠드 스팀 다리미 (현대 주방·다용도실 · c02_b07) — Upright telescopic garment steamer on wheeled base with hanging shirt and gentle white steam puff",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "스탠드 스팀 다리미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-ironing-board-set",
+      "name": "접이식 다림질판 & 다리미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 다림질판 & 다리미 (현대 주방·다용도실 · c02_b07) — Striped-fabric padded ironing board on slim X-frame metal legs with cordless steam iron resting on end",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "접이식 다림질판 & 다리미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-drying-rack-wing",
+      "name": "날개형 빨래 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "날개형 빨래 건조대 (현대 주방·다용도실 · c02_b08) — Open stainless folding wing-type clothes drying rack draped with crisp white shirts, jeans, and socks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "날개형 빨래 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-drying-rack-tower",
+      "name": "3단 타워 빨래 건조대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "3단 타워 빨래 건조대 (현대 주방·다용도실 · c02_b08) — Tall vertical folding laundry drying rack hung with colorful bath towels and small garments",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "3단 타워 빨래 건조대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-laundry-hamper-2bin",
+      "name": "2칸 분리 빨래 바구니",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "2칸 분리 빨래 바구니 (현대 주방·다용도실 · c02_b08) — Dual-compartment bamboo-and-canvas laundry sorter hamper with clothes peeking from light/dark bins",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "2칸 분리 빨래 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-laundry-basket-full",
+      "name": "빨래 가득한 세탁 바구니",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "빨래 가득한 세탁 바구니 (현대 주방·다용도실 · c02_b08) — Round perforated cream plastic laundry basket overflowing with freshly washed folded towels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "빨래 가득한 세탁 바구니"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-vac-cordless-stand",
+      "name": "무선 청소기 거치대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "무선 청소기 거치대 (현대 주방·다용도실 · c02_b08) — Sleek metallic cordless stick vacuum docked vertically on a clean white floor charging stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "무선 청소기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-broom-mop-stand",
+      "name": "빗자루·밀대 청소 거치대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "빗자루·밀대 청소 거치대 (현대 주방·다용도실 · c02_b08) — Compact utility corner stand holding a wooden broom, dustpan, microfiber flat mop, and feather duster",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "빗자루·밀대 청소 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-mop-bucket-wringer",
+      "name": "회전 물걸레 버킷 세트",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "회전 물걸레 버킷 세트 (현대 주방·다용도실 · c02_b08) — Two-tone blue-and-white spin mop bucket with vertical mop handle resting in wringer basket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "회전 물걸레 버킷 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-detergent-shelf",
+      "name": "세탁 세제·섬유유연제 선반",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "세탁 세제·섬유유연제 선반 (현대 주방·다용도실 · c02_b08) — Slim 3-tier white rolling gap cart packed with blue detergent jugs, softener bottles, and laundry pods",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "세탁 세제·섬유유연제 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-step-stool-folding",
+      "name": "접이식 2단 주방 사다리",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 2단 주방 사다리 (현대 주방·다용도실 · c02_b08) — Clean white-and-oak 2-step folding household step stool with non-slip treads and A-frame depth",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "접이식 2단 주방 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-utility-broom-cab",
+      "name": "다용도실 청소도구 수납장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "다용도실 청소도구 수납장 (현대 주방·다용도실 · c02_b08) — Tall matte-grey utility broom closet with half-open door revealing vacuum, shelves, and paper towel rolls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "다용도실 청소도구 수납장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-recycle-bin-3way",
+      "name": "3구 가정용 분리수거함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "3구 가정용 분리수거함 (현대 주방·다용도실 · c02_b09) — Clean matte-white 3-compartment recycling station with color-coded lids (plastic/paper/can) and icons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "3구 가정용 분리수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-food-waste-proc",
+      "name": "가정용 음식물처리기",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "가정용 음식물처리기 (현대 주방·다용도실 · c02_b09) — Sleek compact cream-and-silver countertop/floor kitchen food waste dehydrator with top lid",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "가정용 음식물처리기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-trash-pedal-tall",
+      "name": "페달형 대형 주방 휴지통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "페달형 대형 주방 휴지통 (현대 주방·다용도실 · c02_b09) — Tall matte-black step-on kitchen trash can with stainless foot pedal and crisp lid",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "페달형 대형 주방 휴지통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-rice-bin-dispenser",
+      "name": "계량형 쌀통 수납함",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "계량형 쌀통 수납함 (현대 주방·다용도실 · c02_b09) — Compact cream countertop rice storage dispenser with clear grain level window and measuring cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "계량형 쌀통 수납함"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-water-bottle-pack",
+      "name": "생수 2L 묶음 & 음료 박스",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "생수 2L 묶음 & 음료 박스 (현대 주방·다용도실 · c02_b09) — Shrink-wrapped 6-pack of clear blue 2L bottled water stacked beside a cardboard ramen box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "생수 2L 묶음 & 음료 박스"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-storage-bins-stack",
+      "name": "다용도실 리빙박스 3단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "다용도실 리빙박스 3단 (현대 주방·다용도실 · c02_b09) — Three stacked translucent-and-beige lidded plastic storage totes neatly labeled for pantry stock",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "다용도실 리빙박스 3단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-wire-shelf-pantry",
+      "name": "4단 메탈 크롬 팬트리 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "4단 메탈 크롬 팬트리 랙 (현대 주방·다용도실 · c02_b09) — Open chrome steel wire utility rack holding canned goods, paper towel packs, bottled water, and pots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "4단 메탈 크롬 팬트리 랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-compost-caddy",
+      "name": "미니 음식물 캐디 통",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "미니 음식물 캐디 통 (현대 주방·다용도실 · c02_b09) — Small mint-green ceramic countertop compost bin with charcoal-filter lid and wire handle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "미니 음식물 캐디 통"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-cooler-box-home",
+      "name": "캠핑·장보기 아이스박스",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "캠핑·장보기 아이스박스 (현대 주방·다용도실 · c02_b09) — Sturdy sage-and-white hard-shell insulated cooler box with heavy latches and folding handle",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "캠핑·장보기 아이스박스"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-grocery-tote-cart",
+      "name": "접이식 장보기 카트",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 장보기 카트 (현대 주방·다용도실 · c02_b09) — Foldable charcoal rolling grocery crate cart filled with fresh green scallions, milk carton, and bread",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "접이식 장보기 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-veranda-herb-rack",
+      "name": "베란다 허브 화분 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "베란다 허브 화분 선반 (현대 주방·다용도실 · c02_b10) — 2-tier wooden balcony herb rack overflowing with lush basil, rosemary, and mint terracotta pots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "베란다 허브 화분 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-hydroponic-grower",
+      "name": "가정용 LED 식물재배기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가정용 LED 식물재배기 (현대 주방·다용도실 · c02_b10) — Modern matte-white indoor hydroponic kitchen garden with bright grow light illuminating fresh green lettuce",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "가정용 LED 식물재배기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-veranda-bench-box",
+      "name": "베란다 수납 우드 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "베란다 수납 우드 벤치 (현대 주방·다용도실 · c02_b10) — Warm cedar balcony storage bench with hinged 6px top plank, outdoor cushion, and watering can beside it",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "베란다 수납 우드 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-veranda-bistro-set",
+      "name": "베란다 티타임 미니세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "베란다 티타임 미니세트 (현대 주방·다용도실 · c02_b10) — Compact round folding cafe table with two slim slatted bistro chairs and iced coffee on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "베란다 티타임 미니세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-kitchen-cart-narrow",
+      "name": "틈새 4단 주방 수납카트",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "틈새 4단 주방 수납카트 (현대 주방·다용도실 · c02_b10) — Ultra-slim white rolling kitchen gap trolley stocked with soy sauce, sesame oil, spices, and foil",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "틈새 4단 주방 수납카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-sink-mat-board",
+      "name": "주방 매트 & 풋레스트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "주방 매트 & 풋레스트 (현대 주방·다용도실 · c02_b10) — Flat floor-layer cushioned geometric beige-and-terracotta anti-fatigue kitchen floor mat",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "주방 매트 & 풋레스트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-coffee-capsule-rack",
+      "name": "캡슐 커피 타워 & 머그트리",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "캡슐 커피 타워 & 머그트리 (현대 주방·다용도실 · c02_b10) — Rotating chrome capsule rack filled with colorful espresso pods next to a wooden 4-mug tree",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "캡슐 커피 타워 & 머그트리"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-dish-towel-rack",
+      "name": "행주 건조대 & 고무장갑",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "행주 건조대 & 고무장갑 (현대 주방·다용도실 · c02_b10) — Small stainless countertop bar rack draping checkered dish towels and a pair of pink kitchen gloves",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "행주 건조대 & 고무장갑"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-air-fryer-oven",
+      "name": "스텐 올인원 에어프라이어",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "스텐 올인원 에어프라이어 (현대 주방·다용도실 · c02_b10) — Brushed stainless steel countertop rotisserie air-fryer oven with clear door and warm interior",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "스텐 올인원 에어프라이어"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c02-kitchen-scale-bowl",
+      "name": "디지털 주방저울 & 베이킹",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "디지털 주방저울 & 베이킹 (현대 주방·다용도실 · c02_b10) — Sleek white digital kitchen scale topped with stainless bowl, flour jar, and wooden rolling pin",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c02_kitchen_utility",
+        "실내",
+        "주방",
+        "가전",
+        "다용도실",
+        "디지털 주방저울 & 베이킹"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

@@ -49,9 +49,10 @@ export function drawHudWidget(node: HTMLElement, widget: HudWidget, reading: Hud
       node.append(flower);
     } else if (widget.shape === "hearts") {
       const hearts = hudNode("hud-hearts");
-      for (let i = 0; i < 5; i++) {
+      const heartCount = max >= 1 && max <= 5 ? max : 5;
+      for (let i = 0; i < heartCount; i++) {
         const heart = hudNode("hud-heart"), fill = hudNode("hud-heart-fill");
-        fill.style.width = `${Math.max(0, Math.min(1, ratio * 5 - i)) * 100}%`; heart.append(fill); hearts.append(heart);
+        fill.style.width = `${Math.max(0, Math.min(1, ratio * heartCount - i)) * 100}%`; heart.append(fill); hearts.append(heart);
       }
       node.append(hearts);
     } else if (widget.shape !== "number") {

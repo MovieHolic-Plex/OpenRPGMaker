@@ -252,7 +252,6 @@ describe("대기 화면 설정은 없다", () => {
     const menu = findByTestId(panel, "ai-command-menu")!;
     expect(findByTestId(menu, "ai-command-temperature-quiet-gold")).toBeNull();
     findByTestId(menu, "ai-command-menu-settings")!.click();
-    findByTestId(panel, "ai-assistant-settings-model")!.click();
     const modal = document.querySelector("[data-testid='ai-settings-modal']") as unknown as FakeElement | null;
     expect(modal).not.toBeNull();
     expect(findByTestId(modal!, "ai-settings-section-temperature")).toBeNull();

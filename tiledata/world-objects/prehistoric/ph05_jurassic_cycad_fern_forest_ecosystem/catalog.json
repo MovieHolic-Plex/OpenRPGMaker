@@ -1,0 +1,478 @@
+{
+  "code": "PH05",
+  "slug": "ph05_jurassic_cycad_fern_forest_ecosystem",
+  "nameKo": "선사 시대 쥬라기 나무고사리·거대 소철·호박수지 세쿼이아·온천 원시림 생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "batches": {
+    "ph05_b01": {
+      "title": "PH05 ph05_b01 (8 items)",
+      "items": [
+        {
+          "id": "ph-w05-elder-geyser-sequoia",
+          "nameKo": "온천폭포 품은 태고 세쿼이아거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Colossal 3/4 primeval redwood trunk bridging a steaming turquoise hot-spring waterfall over volcanic rock."
+        },
+        {
+          "id": "ph-w05-elder-amber-nest-tree",
+          "nameKo": "호박수지·익룡둥지 태고대목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Massive 3/4 ancient canopy tree oozing glowing golden amber resin with a dinosaur egg nest in its lower fork."
+        },
+        {
+          "id": "ph-w05-grove-jurassic-treeferns",
+          "nameKo": "쥬라기 나무고사리 밀림군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense 3/4 primeval stand of 4 tall scaly-trunked tree ferns with radiating emerald frond crowns."
+        },
+        {
+          "id": "ph-w05-arch-dino-rib-vines",
+          "nameKo": "거대 화석갈비뼈·덩굴 생목아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 prehistoric archway of colossal bleached megafauna ribs overgrown by living jungle vines & ferns."
+        },
+        {
+          "id": "ph-w05-tree-giant-treefern",
+          "nameKo": "고생대 거대 나무고사리",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Iconic 3/4 Jurassic tree fern with fibrous brown trunk and wide arching emerald frond rosette."
+        },
+        {
+          "id": "ph-w05-tree-king-cycad",
+          "nameKo": "태고 왕소철(Cycad) 나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Chunky 3/4 pineapple-textured cycad trunk crowned with stiff dark-green fronds and central golden cone."
+        },
+        {
+          "id": "ph-w05-tree-araucaria-monkey",
+          "nameKo": "원시 아라우카리아 침엽수",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall 3/4 Jurassic monkey-puzzle conifer with whorl-tiered spiky green boughs."
+        },
+        {
+          "id": "ph-w05-tree-primeval-ginkgo",
+          "nameKo": "고생대 원시 은행나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 ancient golden-green ginkgo biloba tree with fissured dark bark."
+        }
+      ]
+    },
+    "ph05_b02": {
+      "title": "PH05 ph05_b02 (8 items)",
+      "items": [
+        {
+          "id": "ph-w05-tree-swamp-cypress",
+          "nameKo": "석탄기 늪지 부벽뿌리수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 buttress-rooted swamp tree standing in shallow blue marsh water with hanging moss."
+        },
+        {
+          "id": "ph-w05-tree-volcanic-palm",
+          "nameKo": "화산지대 원시 야자수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 robust prehistoric fan-palm gripping dark basalt rock."
+        },
+        {
+          "id": "ph-w05-tree-amber-resin-pine",
+          "nameKo": "황금 호박수지 원시송",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 thick-barked conifer dripping bright yellow-orange amber tears."
+        },
+        {
+          "id": "ph-w05-tree-charred-lava-snag",
+          "nameKo": "용암 그을린 원시 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 blackened volcanic deadwood snag glowing with faint orange ember cracks at base."
+        },
+        {
+          "id": "ph-w05-bush-giant-horsetail",
+          "nameKo": "석탄기 거대 속새(칼라미테스) 수풀",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "3/4 jointed emerald prehistoric horsetail stalks rising from damp moss."
+        },
+        {
+          "id": "ph-w05-bush-rafflesia-giant",
+          "nameKo": "거대 식충 라플레시아 꽃덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 massive spotted crimson-red 5-petal jungle flower nestled in broad green leaves."
+        },
+        {
+          "id": "ph-w05-fern-jurassic-fronds",
+          "nameKo": "쥬라기 대엽 양치수풀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 oversized lush green prehistoric fern thicket."
+        },
+        {
+          "id": "ph-w05-bush-cycad-rosette",
+          "nameKo": "어린 소철·가시덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 low spiky green cycad rosette with orange seed core."
+        }
+      ]
+    },
+    "ph05_b03": {
+      "title": "PH05 ph05_b03 (8 items)",
+      "items": [
+        {
+          "id": "ph-w05-rock-ammonite-fossil",
+          "nameKo": "암모나이트 화석 박힌 암반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 mossy limestone boulder displaying a sculpted spiral cream ammonite shell fossil."
+        },
+        {
+          "id": "ph-w05-log-giant-millipede-hollow",
+          "nameKo": "이끼·양치 덮인 태고 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive 3/4 fallen primeval tree trunk covered in ferns and amber bracket fungi."
+        },
+        {
+          "id": "ph-w05-stump-petrified-crystal",
+          "nameKo": "규화목(석화) 보석 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mineralized stone tree stump gleaming with agate-red and teal crystal rings."
+        },
+        {
+          "id": "ph-w05-water-geyser-hotspring",
+          "nameKo": "화산 비취 간헐천 온천웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 basalt-rimmed bubbling turquoise mineral pool with warm mineral terraces."
+        },
+        {
+          "id": "ph-w05-water-swamp-lily-pool",
+          "nameKo": "원시 수련 늪지 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy jungle waterhole with rippling blue water and giant lilypads."
+        },
+        {
+          "id": "ph-w05-craft-tribal-torch-totem",
+          "nameKo": "원시 부족 뼈장식 횃불기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 timber-and-bone totem post burning with vivid flickering orange-yellow fire."
+        },
+        {
+          "id": "ph-w05-craft-flint-campfire",
+          "nameKo": "수렵 야영 돌화덕 모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 volcanic-stone ring campfire with dancing orange-gold flames."
+        },
+        {
+          "id": "ph-w05-fungi-spore-biolum",
+          "nameKo": "태고 야광 포자버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 glowing teal-and-green prehistoric umbrella mushrooms."
+        }
+      ]
+    },
+    "ph05_b04": {
+      "title": "PH05 ph05_b04 (8 items)",
+      "items": [
+        {
+          "id": "ph-w05-craft-primeval-hive-rock",
+          "nameKo": "바위틈 원시 야생꿀 벌집",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 golden wild honeycomb built under a rock overhang with orbiting giant bees."
+        },
+        {
+          "id": "ph-w05-fauna-amber-firefly-reeds",
+          "nameKo": "반딧불 원시 늪갈대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 marsh reeds hovered by bright yellow prehistoric fireflies."
+        },
+        {
+          "id": "ph-w05-rock-obsidian-outcrop",
+          "nameKo": "흑요석 날카로운 화산바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 glossy dark slate-and-blue obsidian shard outcrop with moss."
+        },
+        {
+          "id": "ph-w05-flora-dino-footprint-mud",
+          "nameKo": "공룡 발자국·양치 바닥데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 three-toed dinosaur track depression decal filled with blue rainwater & moss.",
+          "decal": true
+        },
+        {
+          "id": "ph-w05-flora-fern-frond-mat",
+          "nameKo": "거대 고사리잎 낙엽 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 scattered green-and-ochre fallen fern fronds decal.",
+          "decal": true
+        },
+        {
+          "id": "ph-w05-water-hotspring-puddle",
+          "nameKo": "온천수 고인 청록 물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 turquoise mineral puddle decal rimmed with pale travertine stone.",
+          "decal": true
+        },
+        {
+          "id": "ph-w05-flora-amber-pebble-mat",
+          "nameKo": "호박원석·이끼 자갈 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 mossy pebbles glinting with golden amber nuggets decal.",
+          "decal": true
+        },
+        {
+          "id": "ph-w05-flora-primeval-moss-mat",
+          "nameKo": "태고 융단 이끼 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 thick lush emerald moss cushion carpet decal.",
+          "decal": true
+        }
+      ]
+    },
+    "ph05_v01": {
+      "title": "PH05 Variants A (12 items)",
+      "items": [
+        {
+          "id": "ph-w05-tree-giant-treefern-v2",
+          "nameKo": "고생대 거대 나무고사리 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-giant-treefern",
+          "variantScope": "site",
+          "basePng": "ph05_b01/pieces/ph-w05-tree-giant-treefern.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-tree-giant-treefern (Iconic 3/4 Jurassic tree fern with fibrous brown trunk and wide arching emerald frond rosette.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-tree-giant-treefern-v3",
+          "nameKo": "고생대 거대 나무고사리 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-giant-treefern",
+          "variantScope": "site",
+          "basePng": "ph05_b01/pieces/ph-w05-tree-giant-treefern.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-tree-giant-treefern (Iconic 3/4 Jurassic tree fern with fibrous brown trunk and wide arching emerald frond rosette.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-tree-king-cycad-v2",
+          "nameKo": "태고 왕소철(Cycad) 나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-king-cycad",
+          "variantScope": "site",
+          "basePng": "ph05_b01/pieces/ph-w05-tree-king-cycad.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-tree-king-cycad (Chunky 3/4 pineapple-textured cycad trunk crowned with stiff dark-green fronds and central golden cone.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-tree-king-cycad-v3",
+          "nameKo": "태고 왕소철(Cycad) 나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-king-cycad",
+          "variantScope": "site",
+          "basePng": "ph05_b01/pieces/ph-w05-tree-king-cycad.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-tree-king-cycad (Chunky 3/4 pineapple-textured cycad trunk crowned with stiff dark-green fronds and central golden cone.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-tree-araucaria-monkey-v2",
+          "nameKo": "원시 아라우카리아 침엽수 (개체변형 B)",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-araucaria-monkey",
+          "variantScope": "site",
+          "basePng": "ph05_b01/pieces/ph-w05-tree-araucaria-monkey.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-tree-araucaria-monkey (Tall 3/4 Jurassic monkey-puzzle conifer with whorl-tiered spiky green boughs.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-tree-araucaria-monkey-v3",
+          "nameKo": "원시 아라우카리아 침엽수 (개체변형 C)",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-araucaria-monkey",
+          "variantScope": "site",
+          "basePng": "ph05_b01/pieces/ph-w05-tree-araucaria-monkey.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-tree-araucaria-monkey (Tall 3/4 Jurassic monkey-puzzle conifer with whorl-tiered spiky green boughs.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-tree-swamp-cypress-v2",
+          "nameKo": "석탄기 늪지 부벽뿌리수 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-swamp-cypress",
+          "variantScope": "site",
+          "basePng": "ph05_b02/pieces/ph-w05-tree-swamp-cypress.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-tree-swamp-cypress (3/4 buttress-rooted swamp tree standing in shallow blue marsh water with hanging moss.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-tree-swamp-cypress-v3",
+          "nameKo": "석탄기 늪지 부벽뿌리수 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "ph-w05-tree-swamp-cypress",
+          "variantScope": "site",
+          "basePng": "ph05_b02/pieces/ph-w05-tree-swamp-cypress.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-tree-swamp-cypress (3/4 buttress-rooted swamp tree standing in shallow blue marsh water with hanging moss.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-bush-giant-horsetail-v2",
+          "nameKo": "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 B)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "ph-w05-bush-giant-horsetail",
+          "variantScope": "site",
+          "basePng": "ph05_b02/pieces/ph-w05-bush-giant-horsetail.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-bush-giant-horsetail (3/4 jointed emerald prehistoric horsetail stalks rising from damp moss.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-bush-giant-horsetail-v3",
+          "nameKo": "석탄기 거대 속새(칼라미테스) 수풀 (개체변형 C)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "variantOf": "ph-w05-bush-giant-horsetail",
+          "variantScope": "site",
+          "basePng": "ph05_b02/pieces/ph-w05-bush-giant-horsetail.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-bush-giant-horsetail (3/4 jointed emerald prehistoric horsetail stalks rising from damp moss.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-fern-jurassic-fronds-v2",
+          "nameKo": "쥬라기 대엽 양치수풀 (개체변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "ph-w05-fern-jurassic-fronds",
+          "variantScope": "site",
+          "basePng": "ph05_b02/pieces/ph-w05-fern-jurassic-fronds.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-fern-jurassic-fronds (3/4 oversized lush green prehistoric fern thicket.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-fern-jurassic-fronds-v3",
+          "nameKo": "쥬라기 대엽 양치수풀 (개체변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "ph-w05-fern-jurassic-fronds",
+          "variantScope": "site",
+          "basePng": "ph05_b02/pieces/ph-w05-fern-jurassic-fronds.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-fern-jurassic-fronds (3/4 oversized lush green prehistoric fern thicket.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "ph05_v02": {
+      "title": "PH05 Variants B (4 items)",
+      "items": [
+        {
+          "id": "ph-w05-rock-ammonite-fossil-v2",
+          "nameKo": "암모나이트 화석 박힌 암반 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "ph-w05-rock-ammonite-fossil",
+          "variantScope": "site",
+          "basePng": "ph05_b03/pieces/ph-w05-rock-ammonite-fossil.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-rock-ammonite-fossil (3/4 mossy limestone boulder displaying a sculpted spiral cream ammonite shell fossil.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-rock-ammonite-fossil-v3",
+          "nameKo": "암모나이트 화석 박힌 암반 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "ph-w05-rock-ammonite-fossil",
+          "variantScope": "site",
+          "basePng": "ph05_b03/pieces/ph-w05-rock-ammonite-fossil.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-rock-ammonite-fossil (3/4 mossy limestone boulder displaying a sculpted spiral cream ammonite shell fossil.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "ph-w05-flora-fern-frond-mat-v2",
+          "nameKo": "거대 고사리잎 낙엽 매트 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "ph-w05-flora-fern-frond-mat",
+          "variantScope": "site",
+          "basePng": "ph05_b04/pieces/ph-w05-flora-fern-frond-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of ph-w05-flora-fern-frond-mat (Walkable 3/4 scattered green-and-ochre fallen fern fronds decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "ph-w05-flora-fern-frond-mat-v3",
+          "nameKo": "거대 고사리잎 낙엽 매트 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "ph-w05-flora-fern-frond-mat",
+          "variantScope": "site",
+          "basePng": "ph05_b04/pieces/ph-w05-flora-fern-frond-mat.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of ph-w05-flora-fern-frond-mat (Walkable 3/4 scattered green-and-ochre fallen fern fronds decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

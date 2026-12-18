@@ -1,0 +1,536 @@
+{
+  "kit": "hyrule-castle",
+  "theme": "wild_frontier",
+  "palette": "fable-city.json",
+  "tileSize": 16,
+  "unique_tiles_16x16": 94,
+  "parts": [
+    {
+      "id": "roof_cobalt_l",
+      "file": "parts/roof_cobalt_l.png",
+      "role": "roof_left",
+      "width": 2,
+      "height": 3,
+      "width_tiles": 2,
+      "height_tiles": 3,
+      "widthPx": 32,
+      "heightPx": 48,
+      "description": "3/4 royal cobalt-blue diamond-slate pitched hip roof West end with gilded hip spine & ridge crest"
+    },
+    {
+      "id": "roof_cobalt_mA",
+      "file": "parts/roof_cobalt_mA.png",
+      "role": "roof_mid",
+      "width": 1,
+      "height": 3,
+      "width_tiles": 1,
+      "height_tiles": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "description": "Seamless royal cobalt-blue diamond-slate pitched roof mid bay A with gilded gold ridge crest"
+    },
+    {
+      "id": "roof_cobalt_mB",
+      "file": "parts/roof_cobalt_mB.png",
+      "role": "roof_mid",
+      "width": 1,
+      "height": 3,
+      "width_tiles": 1,
+      "height_tiles": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "description": "Seamless royal cobalt-blue slate pitched roof mid bay B with gilded Gothic lucarne dormer"
+    },
+    {
+      "id": "roof_cobalt_r",
+      "file": "parts/roof_cobalt_r.png",
+      "role": "roof_right",
+      "width": 2,
+      "height": 3,
+      "width_tiles": 2,
+      "height_tiles": 3,
+      "widthPx": 32,
+      "heightPx": 48,
+      "description": "3/4 royal cobalt-blue diamond-slate pitched hip roof East end with shaded side facet & gilded spine"
+    },
+    {
+      "id": "roof_wing_shadow",
+      "file": "parts/roof_wing_shadow.png",
+      "role": "prop_addon",
+      "width": 2,
+      "height": 3,
+      "width_tiles": 2,
+      "height_tiles": 3,
+      "widthPx": 32,
+      "heightPx": 48,
+      "description": "3px ramp-preserved upper-over-lower cobalt roof overlap drop shadow"
+    },
+    {
+      "id": "spire_needle_cobalt",
+      "file": "parts/spire_needle_cobalt.png",
+      "role": "crown",
+      "width": 1,
+      "height": 3,
+      "width_tiles": 1,
+      "height_tiles": 3,
+      "widthPx": 16,
+      "heightPx": 48,
+      "description": "Slender pointed royal cobalt-blue & gilded gold Hyrule Castle needle spire turret finial"
+    },
+    {
+      "id": "spire_conical_cobalt",
+      "file": "parts/spire_conical_cobalt.png",
+      "role": "tower_top",
+      "width": 4,
+      "height": 3,
+      "width_tiles": 4,
+      "height_tiles": 3,
+      "widthPx": 64,
+      "heightPx": 48,
+      "description": "Conical gilded cobalt-blue Princess's Observatory spire roof & sunlit clerestory drum (P7 radial_34)"
+    },
+    {
+      "id": "watchtower_mansard_cap",
+      "file": "parts/watchtower_mansard_cap.png",
+      "role": "tower_top",
+      "width": 3,
+      "height": 2,
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "Crenellated blue-capped castle watchtower mansard roof & machicolation gallery (P7 pavilion_34)"
+    },
+    {
+      "id": "gable_cathedral_rose",
+      "file": "parts/gable_cathedral_rose.png",
+      "role": "gable_front",
+      "width": 3,
+      "height": 3,
+      "width_tiles": 3,
+      "height_tiles": 3,
+      "widthPx": 48,
+      "heightPx": 48,
+      "description": "Raised gilded central Hyrule Castle cathedral gable with glowing stained-glass Rose Window"
+    },
+    {
+      "id": "rampart_parapet_l",
+      "file": "parts/rampart_parapet_l.png",
+      "role": "band_left",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "Left 3/4 crenellated pale-limestone castle rampart parapet & machicolation corbels (2px West inset)"
+    },
+    {
+      "id": "rampart_parapet_m",
+      "file": "parts/rampart_parapet_m.png",
+      "role": "band_mid",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "0-inset repeatable 3/4 crenellated limestone castle rampart parapet & machicolations (P3)"
+    },
+    {
+      "id": "rampart_parapet_r",
+      "file": "parts/rampart_parapet_r.png",
+      "role": "band_right",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "Right 3/4 crenellated pale-limestone castle rampart parapet & machicolation corbels (2px East inset)"
+    },
+    {
+      "id": "frieze_heraldic_crest",
+      "file": "parts/frieze_heraldic_crest.png",
+      "role": "prop_addon",
+      "width": 3,
+      "height": 1,
+      "width_tiles": 3,
+      "height_tiles": 1,
+      "widthPx": 48,
+      "heightPx": 16,
+      "description": "Royal Hylian Wing-Crest & Triforce gilded gold-and-cobalt heraldic castle entablature frieze"
+    },
+    {
+      "id": "balcony_stone_arched",
+      "file": "parts/balcony_stone_arched.png",
+      "role": "prop_addon",
+      "width": 2,
+      "height": 1,
+      "width_tiles": 2,
+      "height_tiles": 1,
+      "widthPx": 32,
+      "heightPx": 16,
+      "description": "Projecting 3/4 carved pale-limestone & gold arched study balustrade balcony with corbel brackets"
+    },
+    {
+      "id": "wall_buttress_l",
+      "file": "parts/wall_buttress_l.png",
+      "role": "wall_left",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "Sunlit pale-limestone West corner castle wall & heavy stepped chamfered buttress pier (2px inset, P8)"
+    },
+    {
+      "id": "wall_limestone_mA",
+      "file": "parts/wall_limestone_mA.png",
+      "role": "wall_mid",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "0-inset sunlit pale-limestone castle ashlar wall bay A with gilded sapphire Hylian shield relief (P3/P8)"
+    },
+    {
+      "id": "wall_lancet_stained",
+      "file": "parts/wall_lancet_stained.png",
+      "role": "wall_mid",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "0-inset sunlit pale-limestone castle ashlar wall bay B with glowing stained-glass Gothic lancet window (P3/P8)"
+    },
+    {
+      "id": "wall_buttress_r",
+      "file": "parts/wall_buttress_r.png",
+      "role": "wall_right",
+      "width": 1,
+      "height": 2,
+      "width_tiles": 1,
+      "height_tiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "description": "Shaded pale-limestone East corner castle wall & heavy stepped chamfered buttress pier (2px inset, P8)"
+    },
+    {
+      "id": "grand_portal_portcullis",
+      "file": "parts/grand_portal_portcullis.png",
+      "role": "grand_portal",
+      "width": 5,
+      "height": 3,
+      "width_tiles": 5,
+      "height_tiles": 3,
+      "widthPx": 80,
+      "heightPx": 48,
+      "description": "Vaulted grand royal portcullis gatehouse & sanctum archway (28x32px dark Hero opening, banners & torches)"
+    },
+    {
+      "id": "royal_portal_arch",
+      "file": "parts/royal_portal_arch.png",
+      "role": "portal",
+      "width": 3,
+      "height": 2,
+      "width_tiles": 3,
+      "height_tiles": 2,
+      "widthPx": 48,
+      "heightPx": 32,
+      "description": "Carved royal sunlit-limestone & gold Gothic castle portal (24x28px clear dark Hero arch & torches)"
+    },
+    {
+      "id": "stair_royal_marble",
+      "file": "parts/stair_royal_marble.png",
+      "role": "terrace_stair",
+      "width": 3,
+      "height": 1,
+      "width_tiles": 3,
+      "height_tiles": 1,
+      "widthPx": 48,
+      "heightPx": 16,
+      "description": "Sweeping royal white-marble staircase with cobalt-gold carpet runner & gilded newel balustrades (C6/P8)"
+    },
+    {
+      "id": "plinth_castle_terrace_l",
+      "file": "parts/plinth_castle_terrace_l.png",
+      "role": "band_left",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "Left 1x1 sunlit pale-limestone castle terrace retaining plinth (2px West inset, sunlit quoins & P8 base)"
+    },
+    {
+      "id": "plinth_castle_terrace_mid",
+      "file": "parts/plinth_castle_terrace_mid.png",
+      "role": "band_mid",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "0-inset repeatable 1x1 sunlit pale-limestone castle terrace retaining plinth (P3/P8)"
+    },
+    {
+      "id": "plinth_castle_terrace_r",
+      "file": "parts/plinth_castle_terrace_r.png",
+      "role": "band_right",
+      "width": 1,
+      "height": 1,
+      "width_tiles": 1,
+      "height_tiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "description": "Right 1x1 sunlit pale-limestone castle terrace retaining plinth (2px East inset, shaded quoins & P8 base)"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "hyrule-castle-sanctum",
+      "slug": "hyrule-castle-sanctum",
+      "name": "Hyrule Castle Royal Sanctum",
+      "label": "하이랄 성 중앙 왕궁 대성소 (11×9)",
+      "width": 11,
+      "height": 9,
+      "width_tiles": 11,
+      "height_tiles": 9,
+      "widthPx": 176,
+      "heightPx": 144,
+      "door_tile": [
+        5,
+        7
+      ],
+      "door": [
+        5,
+        7,
+        1
+      ],
+      "file": "assembled/hyrule-castle-sanctum.png",
+      "topology": "terrace_acropolis",
+      "openCellRatio": 0.212,
+      "parts_used": [
+        "rampart_parapet_l",
+        "wall_buttress_l",
+        "rampart_parapet_r",
+        "wall_buttress_r",
+        "wall_limestone_mA",
+        "wall_lancet_stained",
+        "roof_cobalt_l",
+        "roof_cobalt_mA",
+        "roof_cobalt_mB",
+        "roof_cobalt_r",
+        "spire_needle_cobalt",
+        "roof_wing_shadow",
+        "gable_cathedral_rose",
+        "frieze_heraldic_crest",
+        "grand_portal_portcullis",
+        "plinth_castle_terrace_l",
+        "plinth_castle_terrace_mid",
+        "plinth_castle_terrace_r",
+        "stair_royal_marble"
+      ],
+      "unique_tiles_16x16": 62,
+      "tags": [
+        "hyrule-castle",
+        "sanctum",
+        "royal",
+        "cathedral",
+        "spire",
+        "rose-window",
+        "landmark",
+        "building"
+      ],
+      "description": "Iconic soaring central Hyrule Castle Sanctum with twin flanking cobalt needle spires, raised gilded central cathedral gable with stained-glass rose window, stepped castle buttress wings, vaulted grand royal portcullis portal, continuous 11-column limestone terrace plinths & sweeping royal marble steps."
+    },
+    {
+      "id": "hyrule-castle-gatehouse",
+      "slug": "hyrule-castle-gatehouse",
+      "name": "Hyrule Castle Royal Barbican Gatehouse",
+      "label": "하이랄 성 왕실 바비칸 정문 성루 (9×7)",
+      "width": 9,
+      "height": 7,
+      "width_tiles": 9,
+      "height_tiles": 7,
+      "widthPx": 144,
+      "heightPx": 112,
+      "door_tile": [
+        4,
+        5
+      ],
+      "door": [
+        4,
+        5,
+        1
+      ],
+      "file": "assembled/hyrule-castle-gatehouse.png",
+      "topology": "courtyard_u",
+      "openCellRatio": 0.143,
+      "parts_used": [
+        "wall_buttress_l",
+        "wall_lancet_stained",
+        "wall_limestone_mA",
+        "wall_buttress_r",
+        "watchtower_mansard_cap",
+        "rampart_parapet_m",
+        "grand_portal_portcullis",
+        "frieze_heraldic_crest",
+        "plinth_castle_terrace_l",
+        "plinth_castle_terrace_mid",
+        "plinth_castle_terrace_r",
+        "stair_royal_marble"
+      ],
+      "unique_tiles_16x16": 36,
+      "tags": [
+        "hyrule-castle",
+        "gatehouse",
+        "barbican",
+        "portcullis",
+        "watchtower",
+        "royal",
+        "landmark",
+        "building"
+      ],
+      "description": "Monumental castle entrance barbican with twin crenellated blue-capped watchtowers, crenellated royal golden Hylian crest bridge over a towering Hero-passable vaulted portcullis arch, and solid grounded buttress terrace plinths across all 9 columns."
+    },
+    {
+      "id": "hyrule-castle-bastion-wing",
+      "slug": "hyrule-castle-bastion-wing",
+      "name": "Hyrule Castle Royal Bastion & Guard Hall",
+      "label": "하이랄 성 비대칭 성벽 보루와 근위병청 (7×6)",
+      "width": 7,
+      "height": 6,
+      "width_tiles": 7,
+      "height_tiles": 6,
+      "widthPx": 112,
+      "heightPx": 96,
+      "door_tile": [
+        2,
+        4
+      ],
+      "door": [
+        2,
+        4,
+        1
+      ],
+      "file": "assembled/hyrule-castle-bastion-wing.png",
+      "topology": "asymmetric_tower_l",
+      "openCellRatio": 0.214,
+      "parts_used": [
+        "rampart_parapet_m",
+        "rampart_parapet_r",
+        "wall_lancet_stained",
+        "wall_buttress_r",
+        "roof_cobalt_l",
+        "roof_cobalt_r",
+        "spire_needle_cobalt",
+        "wall_buttress_l",
+        "royal_portal_arch",
+        "plinth_castle_terrace_l",
+        "plinth_castle_terrace_mid",
+        "plinth_castle_terrace_r",
+        "stair_royal_marble"
+      ],
+      "unique_tiles_16x16": 32,
+      "tags": [
+        "hyrule-castle",
+        "bastion",
+        "rampart",
+        "guard-hall",
+        "turret",
+        "royal",
+        "building"
+      ],
+      "description": "Asymmetric stepped royal rampart & guard hall with soaring West corner cobalt spire turret cleanly overlapping a stepped East cobalt roof & crenellated battlement walk, stained-glass lancet windows, grounded plinths & wide royal Gothic portal."
+    },
+    {
+      "id": "hyrule-castle-observatory",
+      "slug": "hyrule-castle-observatory",
+      "name": "Princess's Royal Study & Observatory Spire",
+      "label": "왕녀의 연구실 첨탑 천문대 (6×7)",
+      "width": 6,
+      "height": 7,
+      "width_tiles": 6,
+      "height_tiles": 7,
+      "widthPx": 96,
+      "heightPx": 112,
+      "door_tile": [
+        2,
+        5
+      ],
+      "door": [
+        2,
+        5,
+        1
+      ],
+      "file": "assembled/hyrule-castle-observatory.png",
+      "topology": "cruciform_portico",
+      "openCellRatio": 0.214,
+      "parts_used": [
+        "rampart_parapet_l",
+        "wall_buttress_l",
+        "rampart_parapet_r",
+        "wall_buttress_r",
+        "wall_limestone_mA",
+        "royal_portal_arch",
+        "wall_lancet_stained",
+        "balcony_stone_arched",
+        "spire_conical_cobalt",
+        "plinth_castle_terrace_l",
+        "plinth_castle_terrace_mid",
+        "plinth_castle_terrace_r",
+        "stair_royal_marble"
+      ],
+      "unique_tiles_16x16": 35,
+      "tags": [
+        "hyrule-castle",
+        "observatory",
+        "princess-study",
+        "spire",
+        "tower",
+        "balcony",
+        "royal",
+        "building"
+      ],
+      "description": "Tall noble Princess's royal study & research spire tower crowned with a conical gilded cobalt-blue slate roof & clerestory drum, projecting 3/4 arched stone balcony, glowing stained-glass lancets, stepped buttress battlements, continuous grounded terrace plinth & arched royal Gothic portal."
+    }
+  ],
+  "deduplication": {
+    "totalGridCells": 246,
+    "nonEmpty16x16Cells": 210,
+    "unique16x16Tiles": 94,
+    "dedupSavedCells": 116,
+    "dedupSavingsPct": 55.2,
+    "perBuilding": {
+      "hyrule-castle-sanctum": {
+        "gridCells": 99,
+        "nonEmptyCells": 81,
+        "uniqueCellsWithinBuilding": 62
+      },
+      "hyrule-castle-gatehouse": {
+        "gridCells": 63,
+        "nonEmptyCells": 57,
+        "uniqueCellsWithinBuilding": 36
+      },
+      "hyrule-castle-bastion-wing": {
+        "gridCells": 42,
+        "nonEmptyCells": 36,
+        "uniqueCellsWithinBuilding": 32
+      },
+      "hyrule-castle-observatory": {
+        "gridCells": 42,
+        "nonEmptyCells": 36,
+        "uniqueCellsWithinBuilding": 35
+      }
+    }
+  }
+}

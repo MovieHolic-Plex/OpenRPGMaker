@@ -10,6 +10,7 @@ import type { CheckResult } from "../todo/types";
 import { layoutReviewRounds, REVIEWS_TAG } from "../place/layoutReview";
 import { t, liveCmds, isAuto, evLabel, mapAt, q, choose, Scope, has, mapInScope, scopeNote, mapNamed, allMapNames, isResult, mapReach, transfersOut } from "./todoCheckFacts";
 import { isComposedLayoutMap } from "@/project/mapNamedLocations";
+import { roomSpecOf } from "@/editor/handInterior/builder";
 import { WORLDS } from "../place/world";
 
 // ───────────── 실내 구역·방 그래프 ─────────────
@@ -25,8 +26,6 @@ const DESIGN_AREA = "design-area";
 const ROOM_TAG = "hand-layout-room";
 
 const GRAPH_TAG = "room-graph";
-
-const SEAT = /chair|stool|bench|sofa|armchair|cushion|방석|의자/iu;
 
 const REASON_KINDS = new Set(["text", "showText", "showChoices", "choice", "changeItem", "presentItem", "battleProcessing", "transfer", "shop", "shopProcessing", "inputNumber", "callCommonEvent"]);
 
@@ -110,12 +109,17 @@ function zoneVerdict(map: GameMap, reach: Uint8Array | undefined, z: Loc, reason
 }
 
 /** 방 이름표의 놓인 기물 기록으로 반복을 본다. */
-function repetitionProblems(rooms: readonly Loc[]): string[] {
+function repetitionProblems(project: Project, m: GameMap, rooms: readonly Loc[]): string[] {
   const out: string[] = [];
+  const spec = roomSpecOf(project.tilesets[m.tilesetId]);
+  const isSeat = (id: string) => {
+    const obj = spec?.objects[id] as ({ category?: string; isSeat?: boolean } | undefined);
+    return obj?.isSeat === true || obj?.category === "seating";
+  };
   for (const r of rooms) {
     const objs = tagVal(r, "objs");
     if (objs) {
-      const counts = objs.split(";").map((p) => { const i = p.lastIndexOf("*"); return [p.slice(0, i), Number(p.slice(i + 1))] as const; }).filter(([id, n]) => id && n > 0 && !SEAT.test(id));
+      const counts = objs.split(";").map((p) => { const i = p.lastIndexOf("*"); return [p.slice(0, i), Number(p.slice(i + 1))] as const; }).filter(([id, n]) => id && n > 0 && !isSeat(id));
       const total = counts.reduce((a, [, n]) => a + n, 0);
       const top = counts.sort((a, b) => b[1] - a[1])[0];
       if (top && top[1] >= 5 && top[1] / total > 0.35) out.push(t(`방 ${locName(r)}: 같은 기물 ${top[0]} 가 ${top[1]}/${total}개 — 같은 줄 반복으로 보인다. 구역마다 다른 물건으로 나눈다`, `room ${locName(r)}: the same part ${top[0]} is ${top[1]} of ${total} — reads as a repeated row. Give each zone different things`));
@@ -165,7 +169,7 @@ function roomZonesOf(project: Project, m: GameMap, min: number): CheckResult {
     problems.push(...v.problems);
   }
   if (!reach) problems.push(t("이 맵에 들어오는 칸·시작점이 없어 걸어 볼 수 없다 — 문(create_transfer_pair)으로 잇는다", "this map has no entry cell or start point, so walking cannot be checked — link it with a door (create_transfer_pair)"));
-  problems.push(...repetitionProblems(rooms));
+  problems.push(...repetitionProblems(project, m, rooms));
   const head = `${mapAt(m)} ${t("구역", "zones")} ${groups.length}: ${lines.join(" / ")}`;
   if (problems.length) return { pass: false, detail: `${head} — ${t("걸린 것", "problems")}: ${problems.slice(0, 5).join(" / ")}`, evidence: { mapId: m.id } };
   return { pass: true, detail: head, evidence: { mapId: m.id } };
@@ -227,13 +231,18 @@ interface GraphDeclJson { rooms: { id: string; name: string; role?: string; stai
  * 왜(2026-10-31 bbox 이식 측정): 감방 쇠창살 문 칸은 타일 통행이 막혀 «선언한 연결이 막혔다 — 문 앞 가구를 옮겨라»가 떴고,
  * 모델이 쇠창살 문을 모두 떼어 감방이 트인 방이 됐다. 칸 배치 검사(interiorWalls)는 이미 문짝을 지나갈 수 있는 문으로 본다.
  */
-function layoutDoorCells(m: GameMap): Set<number> {
+function layoutDoorCells(project: Project, m: GameMap): Set<number> {
   const out = new Set<number>();
   const loc = (m.locations ?? []).find((l) => (l.tags ?? []).includes(LAYOUT_TAG) && (l.tags ?? []).includes("decl"));
   if (!loc?.note) return out;
+  const spec = roomSpecOf(project.tilesets[m.tilesetId]);
   try {
-    const d = JSON.parse(loc.note) as { objects?: { id: string; x: number; y: number }[] };
-    for (const o of d.objects ?? []) if (/\b(door|gate)\b/u.test(o.id) && o.x >= 0 && o.y >= 0 && o.x < m.width && o.y < m.height) out.add(o.y * m.width + o.x);
+    const d = JSON.parse(loc.note) as { objects?: { id: string; x: number; y: number; kind?: string; isDoor?: boolean }[] };
+    for (const o of d.objects ?? []) {
+      const specKind = spec?.objects[o.id]?.kind;
+      const isDoor = o.isDoor === true || o.kind === "door" || o.kind === "sidedoor" || specKind === "door" || specKind === "sidedoor";
+      if (isDoor && o.x >= 0 && o.y >= 0 && o.x < m.width && o.y < m.height) out.add(o.y * m.width + o.x);
+    }
   } catch { /* 선언이 깨졌으면 문짝 없음 */ }
   return out;
 }
@@ -297,7 +306,7 @@ function roomGraphOf(project: Project, m: GameMap): CheckResult {
       `${mapAt(m)}: no room graph was declared — to build the interior as rooms, give each zone id, x, y, design (w, h) and landmark, plus connections:[{a, b, type:"door"|"open"}] and entrance, in make_place/edit_place`), evidence: { mapId: m.id } };
   }
   const roomLocs = new Map(locs.filter((l) => (l.tags ?? []).includes(GRAPH_TAG) && tagVal(l, "room")).map((l) => [tagVal(l, "room")!, l] as const));
-  const doors = layoutDoorCells(m);
+  const doors = layoutDoorCells(project, m);
   const reach = reachThroughDoors(project, m, mapReach(project, m), doors);
   const problems: string[] = [];
   const built = decl.rooms.filter((r) => roomLocs.has(r.id));
@@ -362,7 +371,7 @@ function layoutBuiltOf(project: Project, m: GameMap): CheckResult {
   if (unmet.length) problems.push(t(`요청 물건이 안 보인다: ${unmet.map((r) => `${q(r.ask)}(${r.why ?? ""})`).join(", ")}`, `requested items not shown: ${unmet.map((r) => `${q(r.ask)} (${r.why ?? "unmet"})`).join(", ")} — place a standing piece for each with review_layout`));
   if (!decl.landmark) problems.push(t("랜드마크가 없다", "no landmark"));
   else {
-    const reach = reachThroughDoors(project, m, mapReach(project, m), layoutDoorCells(m));
+    const reach = reachThroughDoors(project, m, mapReach(project, m), layoutDoorCells(project, m));
     const lm = decl.landmark;
     if (reach && !ringReached(m, reach, [lm.x, lm.y, lm.w, Math.max(1, lm.h)])) problems.push(t(`랜드마크 ${lm.id}(${lm.x},${lm.y}) 둘레에 걸어 닿지 못한다`, `landmark ${lm.id} at (${lm.x},${lm.y}) has no walkable cell next to it`));
   }

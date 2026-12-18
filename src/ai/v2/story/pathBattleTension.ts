@@ -239,7 +239,7 @@ const SHELL_ATTACK_ONLY_WORTH = 0.3;
 /** 길 사본의 처음 값(원본 DB 의 적·기술) — 껍질은 늘 여기서부터 찾는다(다시 돌려도 같은 값, 고친 값 위에 또 쌓이지 않는다). */
 export interface BossOrigin { readonly stats: (enemy: EnemyRecord) => Stats | undefined; readonly power: (skill: Project["database"]["skills"][number]) => number | undefined }
 /** 길 사본의 피해 기술(`skill_path_*`) — 한 대를 올리고 내릴 때 위력도 같은 비율로 움직인다(능력치만 올리면 제 위력으로 치는 기술은 절반만 따라온다). */
-const PATH_SKILL = /^skill_path_/u;
+const PATH_SKILL_PREFIX = "skill_path_";
 
 /** 그 능력치의 적이 영웅에게 주는 가장 센 한 대 — 행동표의 피해 기술마다 (위력 + 능력/2 − 방어/2) × 타수, 평타(skill_attack)는 공격력이 위력이다. 식을 가진 기술은 세지 않는다. */
 function hardestHit(project: Project, enemy: EnemyRecord, stats: Stats, hero: { readonly defense: number; readonly mind: number }): number {
@@ -277,7 +277,7 @@ export function raiseBossTension(project: Project, troopId: string, party: BossP
   const heal = potion && hero ? potion.hpRecovery.flat + hero.maxHp * potion.hpRecovery.percentMax / 100 : 0;
   let hitCap = Infinity;
   const skillIds = new Set(enemies.flatMap((e) => [...(e.actions ?? []).map((a) => a.skillId), ...(e.skillIds ?? [])]));
-  const skills = project.database.skills.filter((k) => skillIds.has(k.id) && PATH_SKILL.test(k.id) && k.effect.kind === "damage" && k.power > 0);
+  const skills = project.database.skills.filter((k) => skillIds.has(k.id) && k.id.startsWith(PATH_SKILL_PREFIX) && k.effect.kind === "damage" && k.power > 0);
   const before = { attackOnly, sensible, stats: enemies.map((e) => ({ ...e.stats })), powers: skills.map((k) => k.power) };
   // 들어올 때의 «공격만» — 내려가며 찾을 레벨마다(줄에 전·후를 같은 레벨로 적는다).
   const cameIn = new Map<number, AttackOnly>([[guard, attackOnly]]);

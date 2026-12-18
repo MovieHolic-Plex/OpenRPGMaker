@@ -1,0 +1,109 @@
+[
+  {
+    "id": "pr-f18-in-hide-backstrap-loom",
+    "name": "사슴뿔 추 수직 유목 적토 식물섬유 베틀",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "furniture",
+      "indoor",
+      "weaving",
+      "loom",
+      "textile",
+      "craft"
+    ],
+    "description": "Y자 갈래 유목 기둥과 가로 들보에 팽팽히 건 식물섬유 날실 아래 사슴뿔·구멍 뚫린 석기 베틀추를 매달고, 적토·황토 기하학 문양 직물과 뼈 북, 실타래 바구니를 갖춘 동굴 직조 베틀."
+  },
+  {
+    "id": "pr-f18-in-pottery-shaping-bench",
+    "name": "돌 물레 적토 암포라·안료 단지 토기 성형 작업대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "furniture",
+      "indoor",
+      "pottery",
+      "workbench",
+      "amphora",
+      "craft"
+    ],
+    "description": "거친 석회암 기둥과 통나무 상판 위 회전 돌 물레에 젖은 적토 테쌓기 암포라를 성형 중이며, 점토 코일 반죽·조개껍데기 긁개·적토/황토/백토 안료 단지와 하단 건조 선반을 갖춘 토기 작업대."
+  },
+  {
+    "id": "pr-f18-in-skull-chandelier-rack",
+    "name": "엘크 사슴뿔 링 수지 해골 등잔 천장 샹들리에",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": true,
+    "tags": [
+      "prehistoric",
+      "furniture",
+      "indoor",
+      "chandelier",
+      "lighting",
+      "antler",
+      "skull-lamp",
+      "hanging"
+    ],
+    "description": "꼰 힘줄 밧줄로 동굴 천장에 매단 거대 엘크 사슴뿔 원형 테두리 둘레에 동물 기름 불꽃이 타오르는 다섯 개의 해골 수지 등잔과 호박·상어이빨 주술 장식을 매단 천장 조명대."
+  },
+  {
+    "id": "pr-f18-in-bone-cradle-crib",
+    "name": "갈비뼈 흔들다리 양털·조개 딸랑이 갈대 아기 요람",
+    "type": "furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "furniture",
+      "indoor",
+      "cradle",
+      "crib",
+      "fleece",
+      "dwelling"
+    ],
+    "description": "둥글게 휜 거대 갈비뼈 흔들다리와 촘촘히 엮은 갈대 바구니 안에 포근한 흰 토끼·양털 침구와 적토 아기 담요를 깔고, 갈대 차양에 분홍 조개껍데기·호박 구슬 딸랑이를 매단 동굴 아기 요람."
+  },
+  {
+    "id": "pr-f18-in-trophy-shield-mount",
+    "name": "트리케라톱스 프릴 뼈 방패·교차 흑요석 도끼 벽장식",
+    "type": "furniture",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "prehistoric",
+      "furniture",
+      "indoor",
+      "trophy",
+      "triceratops",
+      "shield",
+      "obsidian-axe",
+      "wall-mounted"
+    ],
+    "description": "팔각 철목 벽걸이 명패 위로 예리한 양날 흑요석 전투 도끼 한 쌍을 교차시키고, 세 개의 뿔과 적토 문양 가죽 창이 박힌 거대 트리케라톱스 두개골 프릴 방패를 건 사냥 전리품 벽장식."
+  },
+  {
+    "id": "pr-f18-in-amber-treasure-coffer",
+    "name": "매머드 상아 테 철목 황금 호박·진주·상어이빨 보물함",
+    "type": "furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "furniture",
+      "indoor",
+      "treasure-chest",
+      "coffer",
+      "amber",
+      "ivory",
+      "hoard"
+    ],
+    "description": "조각된 매머드 상아 띠와 해골 걸쇠로 보강한 철목 궤짝 뚜껑을 활짝 열어 투명한 황금 호박 원석·진주·비취 구슬이 가득 넘치고 붉은 힘줄 상어이빨 목걸이가 흘러내린 부족 보물 상자."
+  }
+]

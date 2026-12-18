@@ -42,6 +42,52 @@ import { planReliefDoodad } from "./reliefDoodads";
 import { planQuickHouseDrag, quickHouseOptions } from "./quickHouse";
 import { drawQuickHousePreview } from "./quickHousePreview";
 
+type EventOccupancyIndex = {
+  readonly length: number;
+  readonly anchors: ReadonlySet<string>;
+  readonly passageCells: ReadonlySet<string>;
+};
+const eventOccupancyCache = new WeakMap<readonly unknown[], EventOccupancyIndex>();
+
+function eventOccupancyForMap(events: GameMap["events"]): EventOccupancyIndex {
+  let cached = eventOccupancyCache.get(events);
+  if (!cached || cached.length !== events.length) {
+    const anchors = new Set<string>();
+    const passageCells = new Set<string>();
+    for (let i = 0; i < events.length; i += 1) {
+      const event = events[i]!;
+      anchors.add(`${event.x},${event.y}`);
+      const efp = normalizeCharacterFootprint(event.pages?.[0]?.footprint);
+      const epr = normalizePassRows(event.pages?.[0]?.passRows, efp.height);
+      const rect = passageBounds(event.x, event.y, efp, epr);
+      for (let py = rect.top; py <= rect.bottom; py += 1) {
+        for (let px = rect.left; px <= rect.right; px += 1) {
+          passageCells.add(`${px},${py}`);
+        }
+      }
+    }
+    cached = { length: events.length, anchors, passageCells };
+    eventOccupancyCache.set(events, cached);
+  }
+  return cached;
+}
+
+function isInteractivePropCellOccupied(
+  events: GameMap["events"],
+  centerX: number,
+  centerY: number,
+  passRect: { readonly left: number; readonly right: number; readonly top: number; readonly bottom: number },
+): boolean {
+  const index = eventOccupancyForMap(events);
+  if (index.anchors.has(`${centerX},${centerY}`)) return true;
+  for (let py = passRect.top; py <= passRect.bottom; py += 1) {
+    for (let px = passRect.left; px <= passRect.right; px += 1) {
+      if (index.passageCells.has(`${px},${py}`)) return true;
+    }
+  }
+  return false;
+}
+
 function announceReliefDoodadHover(detail: ReliefDoodadHoverDetail): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new CustomEvent<ReliefDoodadHoverDetail>(RELIEF_DOODAD_HOVER_EVENT, { detail }));
@@ -255,12 +301,7 @@ export function renderHoverTilePreview(spec: HoverPreviewSpec): void {
     const bodyRect = footprintBounds(spec.centerX, spec.centerY, fp);
     const passRect = passageBounds(spec.centerX, spec.centerY, fp, passRows);
     const outOfBounds = passRect.left < 0 || passRect.right >= map.width || passRect.top < 0 || passRect.bottom >= map.height;
-    const occupied = outOfBounds || map.events.some((event) => {
-      if (event.x === spec.centerX && event.y === spec.centerY) return true;
-      const efp = normalizeCharacterFootprint(event.pages?.[0]?.footprint);
-      const epr = normalizePassRows(event.pages?.[0]?.passRows, efp.height);
-      return rectsOverlap(passRect, passageBounds(event.x, event.y, efp, epr));
-    });
+    const occupied = outOfBounds || isInteractivePropCellOccupied(map.events, spec.centerX, spec.centerY, passRect);
     const liftPx = (lift ? cellLift(lift, spec.centerX, spec.centerY) : 0) * tileSize;
     const textureKey = interactivePropSpriteId(prop.id);
     const frame = interactivePropFrameName(0);

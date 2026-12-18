@@ -50,6 +50,13 @@ upsert_combo_tech({id:"sk_combo_frost",name:"빙결참",actorIds:["actor_hero","
 add_battle_guest({troopId:"tr_boss",actorId:"actor_guardian",atEnemyHpPercent:50,tactic:"healFirst"})
 ```
 
+### 레시피 C — 크로노식 심리스 현장 커맨드 전투 & 다부위 필드 보스전
+```ts
+author_field_command_scene({mapId:"map_ruins",preset:"terrainPhysics",boss:{enemyId:"enemy_lich_frost",name:"리치 대군주",giant3x3:true,chargeTitle:"심연 냉기 파동",chargeLocks:["fire","lightning","arcane"],counterBreakerElement:"fire"},waterTrench:true,coverPillars:true,equipPartyKit:true})
+list_field_skill_catalog({category:"dual-combo"})
+upsert_field_skill({templateId:"dual_x_strike",comboActorIds:["actor_hero","actor_ninja"],learnActorId:"actor_hero"})
+```
+
 ## 5. 하지 말 것
 
 - `upsert_troop` `battleEventPages` 직접 입력(`use-battle-page-tool`)·`author_boss_phases` `atHpPercent` 오름차순/중복 금지.

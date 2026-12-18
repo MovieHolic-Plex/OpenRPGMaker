@@ -1,0 +1,107 @@
+[
+  {
+    "id": "pr-f18-prop-roasting-spit-fire",
+    "name": "원시 부족 강돌 화덕 통고기 바비큐 구이대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "camp",
+      "bonfire",
+      "roasting-spit",
+      "feast",
+      "meat"
+    ],
+    "description": "강돌 화덕 위 붉게 달아오른 숯불과 참나무 장작 불꽃 위로 거대한 원시 맹수 통다리 구이를 Y자 나무 지지대와 뼈 손잡이 꼬챙이에 꿰어 굽는 부족 연회 화로."
+  },
+  {
+    "id": "pr-f18-prop-hide-stretching-frame",
+    "name": "검치호 가죽 무두질 A형 통나무 건조틀",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "camp",
+      "tanning-rack",
+      "hide",
+      "pelt",
+      "hunting"
+    ],
+    "description": "힘줄 끈으로 단단히 결속한 A형 어린나무 건조틀에 점박이 검치호 모피를 팽팽히 펼쳐 말리고, 표주박 기름병과 흑요석 가죽 긁개를 곁들인 무두질 작업대."
+  },
+  {
+    "id": "pr-f18-prop-spear-club-rack",
+    "name": "흑요석 창·턱뼈 곤봉·가죽방패 사냥 무기 거치대",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "camp",
+      "weapon-rack",
+      "spear",
+      "club",
+      "shield",
+      "hunting"
+    ],
+    "description": "유목과 매머드 갈비뼈로 짠 무기 거치대에 예리한 흑요석 사냥창 4자루, 이빨 박힌 맹수 턱뼈 전투 곤봉, 현무암 철퇴, 적토 문양 생가죽 방패를 세워 둔 사냥꾼 무기고."
+  },
+  {
+    "id": "pr-f18-prop-totem-pole-triad",
+    "name": "익룡·검치호·매머드 적토 조각 부족 삼단 토템폴",
+    "type": "prop",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "camp",
+      "totem-pole",
+      "ritual",
+      "mammoth",
+      "pterodactyl",
+      "torch"
+    ],
+    "description": "현무암 제단석 위에 매머드 상아 기단·포효하는 검치호 얼굴·날개를 활짝 편 익룡 정령을 층층이 조각하고 적토 안료로 채색한 뒤 양옆에 타오르는 뼈 횃불을 세운 부족 수호 토템폴."
+  },
+  {
+    "id": "pr-f18-prop-flint-knapping-anvil",
+    "name": "현무암 모루 흑요석 석기 타제 작업석",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "camp",
+      "knapping",
+      "obsidian",
+      "flint",
+      "anvil",
+      "craft"
+    ],
+    "description": "생가죽 파편 받침 위에 놓인 주상절리 현무암 모루석과 유리질 광택의 흑요석 몸돌, 사슴뿔 망치, 완성된 화살촉을 담은 풀엮음 바구니로 구성된 석기 제작소."
+  },
+  {
+    "id": "pr-f18-prop-mammoth-war-drum",
+    "name": "매머드 상아 걸이 거대 통나무 부족 전쟁 북",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "camp",
+      "war-drum",
+      "mammoth-tusk",
+      "ritual",
+      "percussion"
+    ],
+    "description": "웅장하게 휘어진 탈색 매머드 상아 한 쌍에 힘줄 줄로 매달아 고정하고 적토 태양 문양을 그린 팽팽한 생가죽 울림판과 뼈 북채 한 쌍을 갖춘 거대 통나무 부족 전쟁 북."
+  }
+]

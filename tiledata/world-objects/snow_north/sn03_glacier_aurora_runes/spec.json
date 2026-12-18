@@ -1,0 +1,4520 @@
+{
+  "packId": "world-obj-snow-north-sn03",
+  "title": "북방 설원 SN03 — 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 북방 설원 RPG objects (빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전, 100 sprites)",
+  "description": "북방 설원 SN03 (빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "snow_north",
+    "북방 설원",
+    "sn03",
+    "3/4",
+    "object-gen-v2",
+    "빙하",
+    "수정",
+    "동굴",
+    "오로라",
+    "룬",
+    "유적",
+    "서리"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/snow-north.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sn-w03-run-mon",
+      "name": "거대 오로라 청록 발광 룬석비",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 오로라 청록 발광 룬석비 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Tall weathered Nordic granite monolith etched with glowing cyan-emerald aurora runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "거대 오로라 청록 발광 룬석비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-arc",
+      "name": "발광 룬 새긴 고대 돌관문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "발광 룬 새긴 고대 돌관문 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Monumental snow-dusted Nordic stone portal archway pulsing with teal runic carvings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "발광 룬 새긴 고대 돌관문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-tri",
+      "name": "삼각 배치 작은 룬 선돌군",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각 배치 작은 룬 선돌군 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Cluster of three staggered frosted standing stones inscribed with luminous blue runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "삼각 배치 작은 룬 선돌군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-brk",
+      "name": "반쯤 부러진 고대 룬 석주",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "반쯤 부러진 고대 룬 석주 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Shattered ancient rune pillar resting beside its snow-covered top segment glowing faintly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "반쯤 부러진 고대 룬 석주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-way",
+      "name": "오로라 길잡이 룬 등대석",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오로라 길잡이 룬 등대석 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Carved frost-stone beacon obelisk topped with a hovering pale-cyan aurora crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "오로라 길잡이 룬 등대석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-tbl",
+      "name": "고대 노르드 룬 해석 돌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 노르드 룬 해석 돌판 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Slanted snow-rimmed limestone lectern slab carved with intricate glowing Norse script.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "고대 노르드 룬 해석 돌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-bnd",
+      "name": "결계 유지 쌍둥이 룬 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "결계 유지 쌍둥이 룬 기둥 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Pair of narrow carved granite obelisks linked by faint shimmering cyan energy sparks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "결계 유지 쌍둥이 룬 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-ser",
+      "name": "요르문간드 뱀 문양 룬 원반비",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "요르문간드 뱀 문양 룬 원반비 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Circular carved stone stele framed by a biting serpent knotwork ring glowing teal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "요르문간드 뱀 문양 룬 원반비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-brz",
+      "name": "푸른 오로라 불꽃 룬 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "푸른 오로라 불꽃 룬 화로 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Ancient carved stone pedestal brazier burning with cold luminous cyan-blue spirit fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "푸른 오로라 불꽃 룬 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-run-wll",
+      "name": "벽면 부착 고대 룬 석판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "벽면 부착 고대 룬 석판 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Rectangular frost-etched granite tablet inlaid with glowing Elder Futhark runes.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "벽면 부착 고대 룬 석판"
+      ],
+      "block": []
+    },
+    {
+      "id": "sn-w03-cry-spr",
+      "name": "거대 오로라 청빙 수정 첨탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "거대 오로라 청빙 수정 첨탑 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Towering multifaceted translucent cyan-blue ice crystal spire radiating bright specular highlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "거대 오로라 청빙 수정 첨탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-clt",
+      "name": "반짝이는 빙정 수정 군락",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "반짝이는 빙정 수정 군락 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Tight bouquet of sharp hexagonal pale-cyan and white frost crystals bursting from rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "반짝이는 빙정 수정 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-pil",
+      "name": "신전 지지 얼음 수정 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "신전 지지 얼음 수정 기둥 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Fluted crystalline glacial pillar capped with carved snow-stone capital and frost rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "신전 지지 얼음 수정 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-arc",
+      "name": "빙정 수정으로 엮은 신전 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "빙정 수정으로 엮은 신전 아치 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Ornate curved archway of fused turquoise ice crystals framing a shimmering frost threshold.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "빙정 수정으로 엮은 신전 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-orb",
+      "name": "공중 부유 오로라 빙정 구체",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공중 부유 오로라 빙정 구체 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Carved frost pedestal suspending a radiant faceted ice sphere ringed by tiny crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "공중 부유 오로라 빙정 구체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-flw",
+      "name": "거대 서리 결정 얼음 꽃",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 서리 결정 얼음 꽃 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Delicate geometric six-petaled crystalline frost lotus blooming on dark stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "거대 서리 결정 얼음 꽃"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-wal",
+      "name": "날카로운 빙정 수정 방벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "날카로운 빙정 수정 방벽 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Jagged barricade row of angled translucent blue ice shards jutting upward.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "날카로운 빙정 수정 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-chd",
+      "name": "수정 조각 흩어진 빙하 노두",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수정 조각 흩어진 빙하 노두 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Frosted granite rock seam sparkling with embedded cyan ice-crystal veins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "수정 조각 흩어진 빙하 노두"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-mir",
+      "name": "고대 서리 거울 빙정 석비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고대 서리 거울 빙정 석비 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Tall carved ice-rimmed mirror frame holding a gleaming pale-blue reflective surface.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "고대 서리 거울 빙정 석비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cry-ltn",
+      "name": "얼음 수정 봉인 등불 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "얼음 수정 봉인 등불 기둥 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Slender forged-iron and ice pole holding a glowing pale-teal crystal shard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼음 수정 봉인 등불 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-gnt",
+      "name": "거대 서리 거인 전사 석상",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "거대 서리 거인 전사 석상 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Colossal snow-draped frost-giant statue leaning on a massive ice-crusted battleaxe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "거대 서리 거인 전사 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-val",
+      "name": "날개 달린 발키리 빙설 석상",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "날개 달린 발키리 빙설 석상 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Graceful frosted granite statue of a winged Nordic Valkyrie holding upright spear and shield.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "날개 달린 발키리 빙설 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-wlf",
+      "name": "포효하는 펜리르 늑대 석상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "포효하는 펜리르 늑대 석상 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Angular carved Nordic stone wolf statue dusted with snow and glowing cyan eyes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "포효하는 펜리르 늑대 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-thr",
+      "name": "빙결 수정 여왕의 얼음 왕좌",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "빙결 수정 여왕의 얼음 왕좌 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Regal high-backed throne sculpted from jagged translucent blue glacier crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "빙결 수정 여왕의 얼음 왕좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-kng",
+      "name": "눈 쌓인 고대 북방왕 흉상비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 고대 북방왕 흉상비 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Weathered bearded king stone bust perched atop a rune-inscribed granite plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "눈 쌓인 고대 북방왕 흉상비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-rav",
+      "name": "오딘의 쌍둥이 까마귀 석상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오딘의 쌍둥이 까마귀 석상 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Carved dark basalt perch displaying twin perched Nordic ravens dusted with frost.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "오딘의 쌍둥이 까마귀 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-br1",
+      "name": "설원 빙하 곰 수호 석상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "설원 빙하 곰 수호 석상 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Rearing carved polar-bear granite guardian statue encrusted with icicles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "설원 빙하 곰 수호 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-hd1",
+      "name": "쓰러진 서리 거인 거대 석상머리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 서리 거인 거대 석상머리 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Half-buried colossal bearded stone giant head tilted sideways in deep snowdrift.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "쓰러진 서리 거인 거대 석상머리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-drg",
+      "name": "빙결 드래곤 조각 기둥 머리",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "빙결 드래곤 조각 기둥 머리 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Weathered carved Nordic ice-dragon pedestal statue crowned with frost spikes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "빙결 드래곤 조각 기둥 머리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-stt-ped",
+      "name": "빈 룬 조각 영웅 석상 받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빈 룬 조각 영웅 석상 받침대 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Square snow-dusted granite monument plinth etched with knotwork bands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "빈 룬 조각 영웅 석상 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-alt",
+      "name": "오로라 성좌 관측 원형 제단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오로라 성좌 관측 원형 제단 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Wide circular stone astronomical altar inlaid with glowing cyan starlines and gold rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "오로라 성좌 관측 원형 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-arm",
+      "name": "황동·빙정 북극성 혼천의",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황동·빙정 북극성 혼천의 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Intricate ringed brass-and-crystal Nordic armillary sphere mounted on a frosted stone base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "황동·빙정 북극성 혼천의"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-rng",
+      "name": "거대 빙결 봉인 석조 고리문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 빙결 봉인 석조 고리문 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Standing circular granite portal ring etched with luminous teal aurora glyphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "거대 빙결 봉인 석조 고리문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-cmp",
+      "name": "바닥 매립 노르드 빙정 나침반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바닥 매립 노르드 빙정 나침반 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Large carved stone compass rose inlaid with glowing frost-cyan cardinal pointers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "바닥 매립 노르드 빙정 나침반"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-ast-sun",
+      "name": "극야 해시계 화강암 단상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "극야 해시계 화강암 단상 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Snow-dusted circular stone sundial with forged iron gnomon and rune hour marks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "극야 해시계 화강암 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-bwl",
+      "name": "별빛 비치는 빙정 점술 수반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별빛 비치는 빙정 점술 수반 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Fluted frosted stone basin brimming with shimmering starlit liquid cyan water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "별빛 비치는 빙정 점술 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-obe",
+      "name": "북극성 지시 사각 수정 오벨리스크",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "북극성 지시 사각 수정 오벨리스크 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Sharp tapering granite obelisk capped with a glowing golden-cyan polar star pyramid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "북극성 지시 사각 수정 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-chk",
+      "name": "고대 천문 성도 석조 독서대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 천문 성도 석조 독서대 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Carved stone podium displaying an open frost-inlaid star chart tablet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "고대 천문 성도 석조 독서대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-cnd",
+      "name": "오로라 빛 모으는 삼각 프리즘대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오로라 빛 모으는 삼각 프리즘대 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Three-pronged stone cradle elevating a brilliant triangular glacial crystal prism.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "오로라 빛 모으는 삼각 프리즘대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-ast-fnt",
+      "name": "얼지 않는 오로라 축복의 샘",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "얼지 않는 오로라 축복의 샘 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Carved octagonal temple fountain pouring luminous teal-emerald enchanted spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼지 않는 오로라 축복의 샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-stm",
+      "name": "날카로운 청빙 얼음 석순군",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "날카로운 청빙 얼음 석순군 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Cluster of shimmering upward-pointing pale-cyan ice stalagmites on cavern rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "날카로운 청빙 얼음 석순군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-pil",
+      "name": "동굴 천장 이은 거대 빙주",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "동굴 천장 이은 거대 빙주 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Massive hourglass-shaped fused translucent glacial ice column gleaming with light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "동굴 천장 이은 거대 빙주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-rln",
+      "name": "조각된 빙결 신전 얼음 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "조각된 빙결 신전 얼음 난간 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Ornate balustrade of carved snow-granite and crystalline blue ice balusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "조각된 빙결 신전 얼음 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-str",
+      "name": "눈·얼음 덮인 신전 돌계단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "눈·얼음 덮인 신전 돌계단 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Wide frosted granite temple stair treads edged with sparkling icicles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "눈·얼음 덮인 신전 돌계단"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-cav-dor",
+      "name": "고대 빙결 신전 이중 석문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고대 빙결 신전 이중 석문 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Monumental frost-sealed Nordic double stone doors embossed with glowing rune circles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "고대 빙결 신전 이중 석문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-brz",
+      "name": "동굴 벽면 빙결 횃불 브래킷",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 벽면 빙결 횃불 브래킷 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Wrought-iron cavern sconce burning with a crisp icy-cyan witchlight flame.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "동굴 벽면 빙결 횃불 브래킷"
+      ],
+      "block": []
+    },
+    {
+      "id": "sn-w03-cav-fnt",
+      "name": "동굴 벽 빙폭 고드름 커튼",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "동굴 벽 빙폭 고드름 커튼 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Tiered translucent blue icicle drapery frozen solidly down dark cavern rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "동굴 벽 빙폭 고드름 커튼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-pol",
+      "name": "발광 빙하수 지하 동굴 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 빙하수 지하 동굴 웅덩이 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Luminous shallow teal subterranean cavern pool ringed with sparkling frost crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "발광 빙하수 지하 동굴 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-msh",
+      "name": "동굴 발광 서리 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동굴 발광 서리 버섯 군락 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Cluster of glowing pale-cyan translucent winter cavern mushrooms on dark stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "동굴 발광 서리 버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-cav-chn",
+      "name": "얼어붙은 거대 철사슬 고정말뚝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼어붙은 거대 철사슬 고정말뚝 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Heavy frost-rimed iron anchor ring and thick chain disappearing into solid ice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼어붙은 거대 철사슬 고정말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-swd",
+      "name": "얼음 기둥 속 봉인된 룬 대검",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "얼음 기둥 속 봉인된 룬 대검 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Translucent blue glacier block encasing an ornate glowing Norse greatsword upright inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼음 기둥 속 봉인된 룬 대검"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-chs",
+      "name": "서리 낀 고대 룬 보물 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 낀 고대 룬 보물 상자 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Heavy frost-crusted iron-and-blue-gold Nordic treasure chest sealed with glowing clasp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "서리 낀 고대 룬 보물 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-rib",
+      "name": "빙하 속 거대 얼음룡 갈비뼈",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "빙하 속 거대 얼음룡 갈비뼈 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Massive pale fossilized frost-wyrm ribcage bursting dramatically out of solid blue ice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "빙하 속 거대 얼음룡 갈비뼈"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-skl",
+      "name": "얼음에 반묻힌 거대 괴수 두개골",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "얼음에 반묻힌 거대 괴수 두개골 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Horned ancient ice-beast skull encrusted with translucent blue frost crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼음에 반묻힌 거대 괴수 두개골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-knt",
+      "name": "빙결 봉인된 고대 바이킹 갑주",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빙결 봉인된 고대 바이킹 갑주 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Tall block of clear turquoise ice holding the silhouette of an ancient frozen warrior.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "빙결 봉인된 고대 바이킹 갑주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-crn",
+      "name": "수정 유리함 속 북방 왕관",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수정 유리함 속 북방 왕관 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Frosted granite pedestal displaying a golden-and-ice Nordic crown under crystal dome.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "수정 유리함 속 북방 왕관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-shd",
+      "name": "얼음 덩이에 박힌 전설의 방패",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 덩이에 박힌 전설의 방패 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Ornate steel-and-sapphire round shield embedded diagonally in a jagged ice mound.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼음 덩이에 박힌 전설의 방패"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-urn",
+      "name": "고대 노르드 청동 유골 단지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 노르드 청동 유골 단지 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Frost-rimmed patinated bronze Nordic funerary urn embossed with knotwork.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "고대 노르드 청동 유골 단지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-gem",
+      "name": "얼음 바위 속 거대 심장 보석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 바위 속 거대 심장 보석 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Radiant faceted cyan-blue frost-heart gem nested inside cracked dark glacier rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼음 바위 속 거대 심장 보석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-frz-glt",
+      "name": "얼음에 갇힌 고대 황금 뿔잔들",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음에 갇힌 고대 황금 뿔잔들 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Glinting hoard of frost-sealed gold coins, goblets, and armbands beneath clear ice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "얼음에 갇힌 고대 황금 뿔잔들"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-alt",
+      "name": "세이드르 무녀 예언 돌제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "세이드르 무녀 예언 돌제단 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Fur-draped dark slate altar set with bone rune tiles, white candles, and smoking bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "세이드르 무녀 예언 돌제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-stf",
+      "name": "순록 뿔·깃털 주술 지팡이대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "순록 뿔·깃털 주술 지팡이대 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Carved birch stand holding tall antler-crowned Nordic seer staffs hung with charms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "순록 뿔·깃털 주술 지팡이대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-drm",
+      "name": "태양·순록 그림 북방 주술북",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "태양·순록 그림 북방 주술북 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Oval reindeer-hide shaman frame drum painted with red ochre solar symbols on stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "태양·순록 그림 북방 주술북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-pot",
+      "name": "서리 약초 끓이는 주술 솥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 약초 끓이는 주술 솥 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Suspended iron pot bubbling with glowing pale-teal frost elixir over pale embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "서리 약초 끓이는 주술 솥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-tot",
+      "name": "까마귀·늑대 조각 주술 토템",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "까마귀·늑대 조각 주술 토템 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Tall snow-dusted carved cedar spirit pole topped with antler crown and hanging feathers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "까마귀·늑대 조각 주술 토템"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-run",
+      "name": "모피 위 펼친 뼈 룬 점술판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모피 위 펼친 뼈 룬 점술판 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Flat pale sheepskin cloth spread with scattered ivory rune stones and crystal pendant.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "모피 위 펼친 뼈 룬 점술판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-sei-hrb",
+      "name": "건조 약초·버섯 매단 주술틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "건조 약초·버섯 매단 주술틀 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Birch pole frame hung with dried snow-herbs, rowan berries, and small bone amulets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "건조 약초·버섯 매단 주술틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-inc",
+      "name": "사슴뿔 받침 영혼 향로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사슴뿔 받침 영혼 향로 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Interlocked bleached antlers cradling a steaming bronze censer with cyan smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "사슴뿔 받침 영혼 향로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-shf",
+      "name": "룬 두루마리·영약 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "룬 두루마리·영약 선반 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Dark wooden seer cabinet stocked with glowing blue vials, skulls, and birch scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "룬 두루마리·영약 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-sei-cir",
+      "name": "눈 위 붉은 안료 주술 의식원",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 위 붉은 안료 주술 의식원 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Flat painted crimson ochre ritual ring edged with tiny frost candles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "눈 위 붉은 안료 주술 의식원"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-grv-shp",
+      "name": "노르드 돌배 형태 전사 매장지",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "노르드 돌배 형태 전사 매장지 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Boat-shaped ring of upright snow-dusted standing stones outlining an ancient Viking grave.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "노르드 돌배 형태 전사 매장지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-mnd",
+      "name": "눈 덮인 바이킹 영웅 봉분",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 덮인 바이킹 영웅 봉분 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Grass-and-snow covered burial barrow crowned with a weathered standing rune stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "눈 덮인 바이킹 영웅 봉분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-shd",
+      "name": "칼 꽂힌 방패·투구 전사 묘비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "칼 꽂힌 방패·투구 전사 묘비 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Snow-dusted grave mound marked by an upright iron broadsword, cracked shield, and helm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "칼 꽂힌 방패·투구 전사 묘비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-stn",
+      "name": "이끼·눈 낀 노르드 룬 묘비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼·눈 낀 노르드 룬 묘비 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Arched weathered granite headstone carved with Norse cross knotwork and snow cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "이끼·눈 낀 노르드 룬 묘비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-brz",
+      "name": "영령 추모 영원한 불꽃 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "영령 추모 영원한 불꽃 화로 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Low stone memorial fire bowl flickering warmly in the dark snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "영령 추모 영원한 불꽃 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-sar",
+      "name": "조각된 북방 왕족 석관",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "조각된 북방 왕족 석관 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Heavy frosted granite sarcophagus bearing a carved recumbent sword relief on its lid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "조각된 북방 왕족 석관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-crn",
+      "name": "전사 추모 작은 돌탑·꽃다발",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전사 추모 작은 돌탑·꽃다발 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Small pile of memorial cobbles adorned with frost-rimmed evergreen sprigs and red ribbon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "전사 추모 작은 돌탑·꽃다발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-gat",
+      "name": "묘지 철제 서리 아치 출입문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "묘지 철제 서리 아치 출입문 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Tall wrought-iron Nordic cemetery gate framed by snow-capped granite pillars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "묘지 철제 서리 아치 출입문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-urn",
+      "name": "눈 쌓인 석조 납골당 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 석조 납골당 제단 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Small vaulted frosted stone columbarium niche holding memorial candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "눈 쌓인 석조 납골당 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-grv-ltn",
+      "name": "묘지 길목 서리 낀 철등불",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "묘지 길목 서리 낀 철등불 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Crooked wrought-iron cemetery lantern post emitting pale amber mist light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "묘지 길목 서리 낀 철등불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-mth",
+      "name": "은빛 미스릴 원석 광맥 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "은빛 미스릴 원석 광맥 바위 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Dark fjord rock outcrop gleaming with bright silvery-blue mithril ore seams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "은빛 미스릴 원석 광맥 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-cry",
+      "name": "푸른 빙정 광석 채굴 암맥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "푸른 빙정 광석 채굴 암맥 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Fractured basalt vein embedded with glowing cyan frost-crystal clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "푸른 빙정 광석 채굴 암맥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-crt",
+      "name": "광석 가득 눈 쌓인 목제 광차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광석 가득 눈 쌓인 목제 광차 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Iron-wheeled timber mine cart piled with silver ore chunks and frosted coal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "광석 가득 눈 쌓인 목제 광차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-ent",
+      "name": "눈 쌓인 설원 광산 갱도 입구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 설원 광산 갱도 입구 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Heavy timber-shored mine portal set into rocky snowbank with glowing lantern overhead.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "눈 쌓인 설원 광산 갱도 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-pck",
+      "name": "곡괭이·삽·랜턴 광부 공구대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "곡괭이·삽·랜턴 광부 공구대 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Wooden mine tool rack holding iron pickaxes, shovels, and brass oil lamps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "곡괭이·삽·랜턴 광부 공구대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-trk",
+      "name": "서리 낀 직선 광산 선로 조각",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 낀 직선 광산 선로 조각 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Short snow-dusted iron mine rail track laid over rough spruce sleepers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "서리 낀 직선 광산 선로 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-min-win",
+      "name": "광산 수직 갱도 도르래 권양기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "광산 수직 갱도 도르래 권양기 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Timber A-frame mine hoist drum suspending an iron ore bucket over a dark shaft.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "광산 수직 갱도 도르래 권양기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-keg",
+      "name": "방수 천 덮인 화약·폭약 통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "방수 천 덮인 화약·폭약 통 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Pair of banded wooden blasting-powder kegs stamped red beside coiled fuse.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "방수 천 덮인 화약·폭약 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-sm1",
+      "name": "소형 야외 광석 제련 용광로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "소형 야외 광석 제련 용광로 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Stout stone-and-brick field smelter furnace glowing orange through lower slag vent.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "소형 야외 광석 제련 용광로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-min-lmp",
+      "name": "갱도 입구 삼각 랜턴 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "갱도 입구 삼각 랜턴 기둥 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Braced timber mine signpost hanging a bright golden brass miner's lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "갱도 입구 삼각 랜턴 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-w03-dec-rng",
+      "name": "발광 청록 오로라 룬 마법진",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "발광 청록 오로라 룬 마법진 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Flat glowing cyan-emerald concentric Norse runic magic circle etched onto ice.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "발광 청록 오로라 룬 마법진"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-flw",
+      "name": "바닥에 핀 투명 서리꽃 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥에 핀 투명 서리꽃 군락 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Delicate crystalline white-and-cyan frost flower patterns blooming on stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "바닥에 핀 투명 서리꽃 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-shd",
+      "name": "깨진 빙정 수정 파편 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 빙정 수정 파편 산포 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Sparkling scatter of translucent blue crystal shards over dark slate.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "깨진 빙정 수정 파편 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-run",
+      "name": "바닥 새겨진 단일 대형 룬 문자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 새겨진 단일 대형 룬 문자 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Single radiant cyan Elder Futhark rune carved cleanly into granite floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "바닥 새겨진 단일 대형 룬 문자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-crk",
+      "name": "오로라 빛 새어 나오는 빙판 균열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오로라 빛 새어 나오는 빙판 균열 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Jagged ice fissure glowing faintly emerald-cyan from deep below.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "오로라 빛 새어 나오는 빙판 균열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-aur",
+      "name": "오로라 결정 가루 반짝임 패치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오로라 결정 가루 반짝임 패치 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Fine iridescent teal and pale-gold frost dust glittering across snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "오로라 결정 가루 반짝임 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-slb",
+      "name": "이끼·서리 낀 고대 타일 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼·서리 낀 고대 타일 잔해 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Broken weathered rune-carved temple floor flagstones emerging from snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "이끼·서리 낀 고대 타일 잔해"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-cnd",
+      "name": "눈 위 원형 봉인 촛불 무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 위 원형 봉인 촛불 무리 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Small flat ring of tiny flickering beeswax vigil candles melted into snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "눈 위 원형 봉인 촛불 무리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-sig",
+      "name": "서리 거인 발자국 함몰 자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 거인 발자국 함몰 자국 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Enormous frost-crusted giant footprint stamped deeply into cracked stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "서리 거인 발자국 함몰 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sn-w03-dec-icp",
+      "name": "반짝이는 얇은 블랙아이스 패치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "반짝이는 얇은 블랙아이스 패치 (북방 설원 · 빙하 수정 동굴·오로라 룬 유적·서리 거인 석상·빙결 신전) — Slick glossy dark-blue thin ice sheen across cobblestone path.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "snow_north",
+        "북방 설원",
+        "sn03_glacier_aurora_runes",
+        "빙하",
+        "수정",
+        "동굴",
+        "오로라",
+        "룬",
+        "유적",
+        "서리",
+        "거인",
+        "석상",
+        "빙결",
+        "신전",
+        "반짝이는 얇은 블랙아이스 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

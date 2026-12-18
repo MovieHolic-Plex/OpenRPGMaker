@@ -72,6 +72,15 @@ export class TilesetReferenceEvidence {
   }
   /** 타일을 직접 고르는 도구만 막는다(TILESET_REFERENCE_TILE_CHOOSERS). 빈 맵 생성·결정론 파이프라인은 문서를 읽어도 결과가 같다. */
   beforeWrite(project: Project, name: string, args: Record<string, unknown>): ToolResult | null {
+    // 공방(author_pixel_art)에서 방금 직접 그린 workshop:* 물체나 이미 타일셋에 등록된 workshop 킷을 stamp_tileset_object 로 찍을 때는 번들 참고문서 선행 읽기를 요구하지 않는다.
+    if (name === "stamp_tileset_object" && typeof args.objectId === "string") {
+      const oid = args.objectId.trim();
+      if (oid.startsWith("workshop:")) return null;
+      const mapId = typeof args.mapId === "string" ? args.mapId : undefined;
+      const ts = mapId && project.maps[mapId] ? project.tilesets[project.maps[mapId]!.tilesetId] : undefined;
+      const kit = ts?.structureKits?.find((k) => k.id === oid || k.name === oid);
+      if (kit?.learnedFrom === "workshop") return null;
+    }
     const stampSource = terrainStampSource(project, name, args);
     if (!TILESET_REFERENCE_TILE_CHOOSERS.has(name) && !stampSource) return null;
     const ids = new Set<string>();
@@ -110,7 +119,11 @@ export class TilesetReferenceEvidence {
         ? groups.filter(g => this.groupFullyRead(id, owner.id, g)) : [];
       const group = args.referencePurpose === undefined && groups.length === 1 ? groups[0]
         : fullyRead.length === 1 ? fullyRead[0] : groups.find(g => g.id === args.referencePurpose);
-      if (!group) { missing.push(`${id}: referencePurpose에 용도 ID 지정 (${groups.map(g => `${g.id}=${g.name}`).join(", ")})`); continue; }
+      if (!group) {
+        missing.push(`${id}: referencePurpose에 용도 ID 지정 (${groups.map(g => `${g.id}=${g.name}`).join(", ")})`);
+        for (const candidate of groups) bundles.add(`read_tileset_reference({tilesetId:"${id}", categoryId:"${candidate.id}"})`);
+        continue;
+      }
       const packet: Packet = { tilesetId: id, ownerId: owner.id, categoryId: group.id, revision: referenceRevision(group) };
       const base = key(packet);
       const before = missing.length;

@@ -1,0 +1,33 @@
+{
+  "world": "hunter_gate",
+  "dry": false,
+  "categories": [
+    "hg05_mana_rift_forest_ecosystem"
+  ],
+  "gate": {
+    "bundle_open": 219,
+    "owner_waiver": {
+      "batch": "owner-hunter-gate-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 219
+    }
+  },
+  "kits_before": 531,
+  "kits_after": 603,
+  "kits_added": 72,
+  "variants_added": 12,
+  "animation_strips_added": 418,
+  "tileGroups_added": 1,
+  "tiles_before": 6394,
+  "tiles_after": 8293,
+  "cells_baked": 1899,
+  "sheet_size_before": [
+    768,
+    2144
+  ],
+  "sheet_size_after": [
+    768,
+    2768
+  ],
+  "prior_tiles_changed": 0
+}

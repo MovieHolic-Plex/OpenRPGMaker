@@ -41,7 +41,7 @@ describe("resolveInstalled", () => {
     expect(resolveInstalled(p, "codex")).toBeNull();
     touch(join(modules, "@openai", "codex", "bin", "codex.js"));
     const found = resolveInstalled(p, "codex");
-    expect(AGENT_PACKAGES.codex.packages).toEqual(["@agentclientprotocol/codex-acp@2.12.1"]);
+    expect(AGENT_PACKAGES.codex.packages).toEqual(["@agentclientprotocol/codex-acp@2.14.1"]);
     expect(found?.adapter.command).toBe("/app/OPRN Studio.exe");
     expect(found?.adapter.env.ELECTRON_RUN_AS_NODE).toBe("1");
     expect(found?.cli.args).toEqual([join(modules, "@openai", "codex", "bin", "codex.js")]);

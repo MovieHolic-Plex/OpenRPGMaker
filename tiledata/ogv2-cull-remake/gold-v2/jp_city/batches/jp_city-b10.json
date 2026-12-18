@@ -1,0 +1,251 @@
+{
+  "batchId": "jp_city-b10",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b10.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b10",
+  "items": [
+    {
+      "id": "jp-in-kr-sofa-se",
+      "replacesKitId": "jp-in-kr-sofa-se",
+      "replacesSpecId": "kr-sofa-se",
+      "name": "노래방 소파 모서리(남동)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "노래방 방",
+        "소파",
+        "파티룸"
+      ],
+      "desc": "ㄷ자 빨강 소파의 남동 모서리 한 칸 — 동쪽 등받이 띠가 남쪽 등받이와 만나 꺾이고, 남쪽에 등받이 뒷면이 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-kr-sofa-sw",
+      "replacesKitId": "jp-in-kr-sofa-sw",
+      "replacesSpecId": "kr-sofa-sw",
+      "name": "노래방 소파 모서리(남서)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "노래방 방",
+        "소파",
+        "파티룸"
+      ],
+      "desc": "ㄷ자 빨강 소파의 남서 모서리 한 칸 — 서쪽 등받이 띠가 남쪽 등받이와 만나 꺾이고, 남쪽에 등받이 뒷면이 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-kr-sofa-w",
+      "replacesKitId": "jp-in-kr-sofa-w",
+      "replacesSpecId": "kr-sofa-w",
+      "name": "노래방 소파 조각(서향 — 동쪽 줄)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "노래방 방",
+        "소파",
+        "파티룸"
+      ],
+      "desc": "빨강 비닐 노래방 소파의 한 칸 — 서쪽(탁자)을 보고 앉는다. 위에서 본 동쪽 등받이 띠와 좌판, 위아래로 이음새 없이 이어진다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-kr-front-register",
+      "replacesKitId": "jp-in-kr-front-register",
+      "replacesSpecId": "kr-front-register",
+      "name": "프런트 레지(단말·마이크 바구니)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "프런트",
+        "레지",
+        "접수",
+        "만화 카페"
+      ],
+      "desc": "프런트 카운터 위의 계산 단말 칸 — 세운 화면(하늘빛, 글자 없음)과 돈통, 옆에 대여 마이크 두 개가 든 바구니. 아래는 프런트 카운터 몸통. 직원이 북쪽에서 손님을 마주 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-kr-mic-stand",
+      "replacesKitId": "jp-in-kr-mic-stand",
+      "replacesSpecId": "kr-mic-stand",
+      "name": "마이크 스탠드",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "노래방 방",
+        "마이크",
+        "파티룸"
+      ],
+      "desc": "은색 마이크 스탠드 — 둥근 무거운 받침 위로 가는 봉, 꼭대기에 기울어진 무선 마이크(둥근 망 머리), 받침에 감긴 검은 줄. 노래하는 자리에 하나.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-kr-mirror-ball",
+      "replacesKitId": "jp-in-kr-mirror-ball",
+      "name": "미러볼",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "노래방 방",
+        "파티룸",
+        "조명"
+      ],
+      "desc": "천장 띠에서 사슬로 매단 미러볼 — 은빛 작은 거울 조각 격자와 반짝이, 둘레 벽에 청록·노랑 빛 점이 흩어진다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-kr-pc-desk",
+      "replacesKitId": "jp-in-kr-pc-desk",
+      "replacesSpecId": "kr-pc-desk",
+      "name": "PC 책상",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "만화 카페",
+        "漫画喫茶",
+        "넷카페",
+        "오픈석",
+        "PC"
+      ],
+      "desc": "밝은 나무 PC 책상 한 칸 — 상판 뒤쪽에 하늘빛 화면 모니터(글자 없음)와 받침, 앞에 흰 키보드·마우스, 양옆 칸막이 낮은 판. 가로로 이어 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-kr-manga-island",
+      "replacesKitId": "jp-in-kr-manga-island",
+      "replacesSpecId": "kr-manga-island",
+      "name": "만화책 양면 서가",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "만화 카페",
+        "漫画喫茶",
+        "넷카페",
+        "서가",
+        "만화"
+      ],
+      "desc": "바닥에 홀로 선 양면 만화책 서가 2칸 — 위에서 반대쪽 책 머리가 보이는 윗면, 남쪽 면 4단에 빽빽한 책등, 아래 받침. 줄지어 놓아 서가 통로를 만든다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-laundry-rack",
+      "replacesKitId": "jp-in-laundry-rack",
+      "name": "빨래 건조대",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "침실",
+        "베란다",
+        "탈의실"
+      ],
+      "desc": "접이식 빨래 건조대(2×1칸) — 가로 봉에 셔츠·수건이 널려 있다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-mc-railing",
+      "replacesKitId": "jp-in-mc-railing",
+      "replacesSpecId": "mc-railing",
+      "name": "외복도 난간(허리벽 + 철 난간)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "맨션",
+        "외복도",
+        "난간"
+      ],
+      "desc": "외복도 바깥 가장자리 — 안쪽 배수 홈(어두운 줄과 철망 점), 콘크리트 허리벽 윗갓과 앞면, 그 위 철 난간 막대 사이로 하늘빛이 보인다. 막힘, 한 줄로 이어 붙인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

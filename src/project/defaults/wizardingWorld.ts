@@ -26,7 +26,8 @@ export const WIZARDING_WORLD_TILES_PER_ROW: number = sheet.tilesPerRow;
 export const WIZARDING_WORLD_PREFIX = "wz-";
 const REFERENCES = references as unknown as TilesetReferenceCategory[];
 
-const isOwned = (id: string): boolean => id.startsWith(WIZARDING_WORLD_PREFIX);
+const REF34_OWNED_KITS = new Set(["mansion-grand-l", "townhouse-twin-u", "lodge-porch-cruciform", "inn-corner-annex"]);
+const isOwned = (id: string): boolean => id.startsWith(WIZARDING_WORLD_PREFIX) || REF34_OWNED_KITS.has(id);
 
 /** 새 사본이 들고 태어나는 참고문서 — 정의 JSON 없이 만든다(로드가 저장본에서 뺀 번들 참고문서를 되돌릴 때 쓴다, installReferenceOwners.ts). */
 export function wizardingWorldBundledReferenceDocuments(): TilesetReferenceCategory[] {

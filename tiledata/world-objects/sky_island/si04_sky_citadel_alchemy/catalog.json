@@ -1,0 +1,264 @@
+{
+  "code": "SI04",
+  "slug": "si04_sky_citadel_alchemy",
+  "nameKo": "천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단",
+  "count": 30,
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "batches": {
+    "si04_b01": {
+      "title": "에테르 연금 공방·부유석 정제기·증류 플라스크·수정로 (10)",
+      "items": [
+        {
+          "id": "si-w04-alc-ref",
+          "nameKo": "에테르 결정 정제 황동 증류탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall gleaming brass-and-glass alchemical column distilling luminous cyan liquid aether."
+        },
+        {
+          "id": "si-w04-alc-tbl",
+          "nameKo": "유리 플라스크 천공 연금 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "White-marble alchemy bench crowded with coiled glass retorts, glowing cyan vials, and scales."
+        },
+        {
+          "id": "si-w04-alc-frn",
+          "nameKo": "태양석 용해 백색 수정 용광로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Domed white-ceramic and brass furnace glowing vibrant cyan-gold through crystal sight glass."
+        },
+        {
+          "id": "si-w04-alc-shf",
+          "nameKo": "에테르 영약·광물 유리 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall cream-and-gold apothecary cabinet lined with luminous sky-blue, gold, and rose flasks."
+        },
+        {
+          "id": "si-w04-alc-vat",
+          "nameKo": "구름 정수 발효 유리 수조",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cylindrical brass-capped glass vat bubbling with swirling translucent sky-blue essence."
+        },
+        {
+          "id": "si-w04-alc-mrt",
+          "nameKo": "대리석 연금 절구·황금 저울대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished white-marble mortar crushing cyan crystal dust beside a delicate brass balance."
+        },
+        {
+          "id": "si-w04-alc-gen",
+          "nameKo": "소형 부유장 발생기 황동 코일",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spinning copper-ring levitation coil suspending a shimmering sky-blue crystal core."
+        },
+        {
+          "id": "si-w04-alc-crt",
+          "nameKo": "완성 에테르 영약 궤짝 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Padded wooden crate packed neatly with corked glowing azure crystal vials."
+        },
+        {
+          "id": "si-w04-alc-chr",
+          "nameKo": "연금술사 회전 황동 실험 의자",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact brass-framed drafting stool with azure leather seat."
+        },
+        {
+          "id": "si-w04-alc-brd",
+          "nameKo": "에테르 변환 도식 칠판·이젤",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark-navy slate blackboard on cedar easel chalked with celestial alchemy circles."
+        }
+      ]
+    },
+    "si04_b02": {
+      "title": "천공 귀족 백대리석 정원·파고라·티테이블·분재 화분 (10)",
+      "items": [
+        {
+          "id": "si-w04-grd-prg",
+          "nameKo": "백대리석 꽃덩굴 정원 파고라",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Airy white-marble garden pergola trellised with lush emerald vines and pink sky-roses."
+        },
+        {
+          "id": "si-w04-grd-tea",
+          "nameKo": "귀족 정원 다과용 백색 티테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Delicate white-and-gold garden table set with fine azure porcelain tea service and pastries."
+        },
+        {
+          "id": "si-w04-grd-bnc",
+          "nameKo": "곡선 백대리석 장미 정원 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved classical white-marble garden bench framed by blooming sky-blue flower pots."
+        },
+        {
+          "id": "si-w04-grd-bon",
+          "nameKo": "대리석 받침 천공 구름 분재",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Miniature wind-swept flowering sky-tree cultivated in a gilded azure ceramic bowl."
+        },
+        {
+          "id": "si-w04-grd-urn",
+          "nameKo": "백조 조각 대리석 대형 꽃화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculpted white-marble swan planter overflowing with pastel pink and cyan blossoms."
+        },
+        {
+          "id": "si-w04-grd-lnt",
+          "nameKo": "정원 오솔길 황금 유리 등불",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Delicate gilded-brass garden lamp post topped with a frosted crystal blossom globe."
+        },
+        {
+          "id": "si-w04-grd-tre",
+          "nameKo": "아치형 장미 덩굴 정원 시렁",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-painted filigree iron garden trellis bursting with sky-blue and cream roses."
+        },
+        {
+          "id": "si-w04-grd-fnt",
+          "nameKo": "작은 천사 조각 정원 벽분수",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming white-marble courtyard wall fountain trickling clear turquoise water."
+        },
+        {
+          "id": "si-w04-grd-chs",
+          "nameKo": "정원 야외 대리석 체스 탁자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved white-and-navy checkered marble garden chess table with tiny gold pieces."
+        },
+        {
+          "id": "si-w04-grd-swg",
+          "nameKo": "귀족 정원 흰 천막 흔들의자",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cushioned white-wood garden swing bench shaded by a fringed powder-blue canopy."
+        }
+      ]
+    },
+    "si04_b03": {
+      "title": "천공 비행기사단 무기고·날개 갑주·창 기수대·훈련 허수아비 (10)",
+      "items": [
+        {
+          "id": "si-w04-knt-arm",
+          "nameKo": "백은·황금 날개 비행기사 갑주대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Marble stand displaying gleaming silver-white plate armor with gilded wing pauldrons and azure cape."
+        },
+        {
+          "id": "si-w04-knt-lnc",
+          "nameKo": "천공 기창·마창 6자루 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate blue-and-gold timber rack holding spiraling jousting sky-lances and feathered pennons."
+        },
+        {
+          "id": "si-w04-knt-dum",
+          "nameKo": "회전 팔 달린 기사단 훈련 인형",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Padded wooden quintain training dummy painted with azure crest and swinging shield arm."
+        },
+        {
+          "id": "si-w04-knt-tgt",
+          "nameKo": "궁수·석궁 천공 과녁 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Woven straw archery target painted in blue-and-gold concentric rings on tripod."
+        },
+        {
+          "id": "si-w04-knt-sad",
+          "nameKo": "그리핀·페가수스 황금 안장대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Padded cedar saddle horse draped with an ornate azure-and-gold winged-mount riding saddle."
+        },
+        {
+          "id": "si-w04-knt-shd",
+          "nameKo": "날개 문장 기사단 방패 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Marble-and-brass shield rack displaying three gleaming white-and-gold heraldic kite shields."
+        },
+        {
+          "id": "si-w04-knt-trp",
+          "nameKo": "기사단 마상대회 황금 우승 트로피",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet-draped marble stand showcasing a winged golden tournament chalice."
+        },
+        {
+          "id": "si-w04-knt-bnr",
+          "nameKo": "비행기사단 사열 쌍둥이 깃발대",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Matched gilded lance poles flying crisp white-and-azure winged knighthood standards."
+        },
+        {
+          "id": "si-w04-knt-chs",
+          "nameKo": "기사단 무구·마구 보관 대궤짝",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy azure-lacquered and brass-bound armory chest stacked with folded cloaks and reins."
+        },
+        {
+          "id": "si-w04-knt-map",
+          "nameKo": "천공 방위 작전 지휘 탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broad white-marble war-room table bearing floating-island tactical models and golden markers."
+        }
+      ]
+    }
+  }
+}

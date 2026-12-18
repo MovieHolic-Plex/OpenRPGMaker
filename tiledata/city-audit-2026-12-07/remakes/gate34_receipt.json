@@ -1,0 +1,346 @@
+{
+  "schema": "oprn-ogv2-gate34-receipt/1",
+  "date": "2026-12-07",
+  "judgeModel": "gemini-4-hydrogen",
+  "judgeThoughtLevel": "medium",
+  "referenceGuides": [
+    "harness-data/object-gate/view34-guide.png",
+    "harness-data/object-gate/view34-pairs.png"
+  ],
+  "summary": {
+    "total": 36,
+    "pass": 36,
+    "fail": 0,
+    "byRound": {
+      "v1": 7,
+      "v2": 26,
+      "v3": 3
+    }
+  },
+  "items": {
+    "cp-ogv2-in-biomonitor-console": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "dc24476c439033a51ba83d01e8b46b448d3bb1aadeafdd05646d856237d5a377",
+      "main_top_rows": 5,
+      "front_face_rows": 15,
+      "reason": "Vertical sides; upper monitor hood has a 5px top plane + front edge + eave shadow, and lower desk has a 5px top surface (keyboard/trackball) + front edge + eave shadow above the lower cabinet front.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-biomonitor-console.png"
+    },
+    "cp-ogv2-in-club-speaker-stack": {
+      "verdict": "PASS",
+      "round": "v3",
+      "pixelSha256": "c873b893a9235754a6bb642f35cd016b77c1580648ec254ac817d0cf61b67132",
+      "main_top_rows": 5,
+      "front_face_rows": 8,
+      "reason": "All 3 stacked tiers show clean horizontal rectangular top planes with 1px bright front edges and eave shadows: top amp top y=2..6 (5 rows) + eave y=7 + front LED meter moved cleanly to front face y=8..11; middle cabinet top y=13..17 (5 rows) + eave y=18..19 + front y=20..28; bottom sub top y=30..34 (5 rows) + eave y=35..36 + front y=37..44. Outer silhouettes are strictly vertical with no trapezoid or isometric side faces.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-club-speaker-stack.png"
+    },
+    "cp-ogv2-in-cyberarm-display-case": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "8b6bd93ce35d0285e34e30d5b39b70b85d07a18efcdb4cbac068f19f1042fd62",
+      "main_top_rows": 6,
+      "front_face_rows": 32,
+      "reason": "Vertical sides with 6px top plane (y=4..9 including front edge), clear dark eave shadow (y=10..11), and 32px front display face with cyberarm exhibits and lower panels.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-cyberarm-display-case.png"
+    },
+    "cp-ogv2-in-exec-leather-desk": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "f78220b552da0a076f7935193f62bb51ede99b5e2ea2cc520aae3e4efb06263c",
+      "main_top_rows": 9,
+      "front_face_rows": 9,
+      "reason": "Vertical sides; deep 9px desk top surface (y=8..16) with blotter/papers/lamp, bright gold front edge (y=17), dark eave shadow (y=18), and clear drawer/leather front face below.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-exec-leather-desk.png"
+    },
+    "cp-ogv2-in-netrunner-recliner": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "ecede40ae91b0fa98ebef44c9d933ca4b58d103f6c5b40fbde66632f46781fff",
+      "main_top_rows": 5,
+      "front_face_rows": 10,
+      "reason": "Vertical sides; headrest (4-5px), backrest top (4px), armrests (4px), and seat cushion (5px) all have >=4px top planes with front edges and eave shadows.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-netrunner-recliner.png"
+    },
+    "cp-ogv2-in-prototype-cyber-stasis-vat": {
+      "verdict": "PASS",
+      "round": "v1",
+      "pixelSha256": "165e469d96a1eeb9d66a49405fde4a5a11066592cc27db722dac6d7de36ce4a1",
+      "main_top_rows": 5,
+      "front_face_rows": 34,
+      "reason": "원통형 상단 캡이 5px 타원 윗면(중앙 해치 포함)과 곡선 앞테두리·LED 칼라로 명확히 표현되고 좌우 파이프가 수직인 올바른 3/4 정사영",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-prototype-cyber-stasis-vat.png"
+    },
+    "cp-ogv2-in-smart-glass-partition": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "37f1cdaa17021a7e0b1b2f6fe837053ca0377d918343d53f7186d1965244f2f1",
+      "main_top_rows": 4,
+      "front_face_rows": 21,
+      "reason": "Vertical sides; top cap has a 4px top plane (3px gray top + 1px front edge highlight at y=4..7), dark eave shadow at y=8, and 21px front face with three smart-glass panels.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-smart-glass-partition.png"
+    },
+    "cp-ogv2-in-surgical-cyber-chair": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "ebb36c6329b25d1e511112a22e7f077c6d7e5a646795db6bf158b08a74022c80",
+      "main_top_rows": 6,
+      "front_face_rows": 10,
+      "reason": "Vertical sides with no trapezoid/iso side faces; headrest (5px), backrest/shoulder pads (4px), seat cushion (6px), and footrest (4px) all show >=4px top planes with front edge highlights and eave shadows.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r01_cp_med/pieces/cp-ogv2-in-surgical-cyber-chair.png"
+    },
+    "cp-ogv2-in-triple-monitor-rig": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "ae76c49ecbc39bc65e14efb91c14034f51522f08b8f6a44a0266ad9dad0919aa",
+      "main_top_rows": 6,
+      "front_face_rows": 14,
+      "reason": "Vertical sides; all three monitor housings show >=4px top planes + front edges + eave shadows above their screens, and the desk shows a 6px top surface + front edge + eave shadow above the legs/drawers.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r02_cp_club_exec/pieces/cp-ogv2-in-triple-monitor-rig.png"
+    },
+    "jp-ogv2-in-cs-scaffold": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "941063c9aae7ca29a7523a9cd8807f356ffb6a57e5597c57be20647f78ab3e79",
+      "main_top_rows": 4,
+      "front_face_rows": 20,
+      "reason": "좌우 외곽이 수직이며, 상단 작업 발판 윗면이 4px(y=3~6 타공 발판 + y=7 밝은 앞모서리선, y=8~9 전면 두께/그림자)이고 하부 X자 가새와 다리 정면이 3/4 정사영으로 명확함.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-cs-scaffold.png"
+    },
+    "jp-ogv2-in-fd-water-jug": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "1797206ee94c6bfd9b311ef63708d229d6aa6f087a2b4852027b8be1e33f8411",
+      "main_top_rows": 4,
+      "front_face_rows": 14,
+      "reason": "좌우 외곽이 수직이며, 정수기 본체 상판이 4px(y=13~15 상면 + y=16 밝은 앞모서리선)이고 y=17 처마 그림자와 정면(급수구·하부 수납부)이 명확함. 상단 물통도 3/4 타원 윗면(y=2~4)과 원통 몸체를 갖춤.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-fd-water-jug.png"
+    },
+    "jp-ogv2-in-fr-gyu-pot": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "613e7554d248aa3492ed308c9e7384174714ecb4f563f9e7aeb5800f63702d86",
+      "main_top_rows": 4,
+      "front_face_rows": 14,
+      "reason": "좌우 외곽이 수직이며, 상단 솥의 타원형 입구(y=3~7, 약 5px)와 조리대 상판(y=13~15 상면 + y=16 앞모서리선, y=17 처마 그림자) 및 전면 다이얼/다리 구조가 3/4 정사영 기준을 충족함.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-fr-gyu-pot.png"
+    },
+    "jp-ogv2-in-fr-soup-bar": {
+      "verdict": "PASS",
+      "round": "v1",
+      "pixelSha256": "2779f2fdd1c8ad6ff0a8fa22633f987969e3c768b9378f6a8ec27b3b71275c97",
+      "main_top_rows": 5,
+      "front_face_rows": 11,
+      "reason": "상단 유리 캐노피와 수프 웰 카운터 상판(5px)의 3/4 윗면, 1px 앞모서리, 처마 그림자 및 수직 앞면이 모두 일관됩니다.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-fr-soup-bar.png"
+    },
+    "jp-ogv2-in-h2-irori": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "a9c1f68d93c4f540e0c7da0d22d868f3e4f03478726e2be9bdf3d3460d8262a7",
+      "main_top_rows": 10,
+      "front_face_rows": 2,
+      "reason": "1x1 화로(이로리)의 화덕 입구와 나무 테두리 윗면(y=3..12)이 충분히 보이고 앞모서리선·정면(y=13..14) 및 수직 외곽이 명확한 3/4 정사영.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-h2-irori.png"
+    },
+    "jp-ogv2-in-hs-ultrasound": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "55d0bad7b323d33c74bd0a014e239fdbcf7cb26b98061a4904354b1843f726d1",
+      "main_top_rows": 4,
+      "front_face_rows": 16,
+      "reason": "좌우 외곽이 수직이며, 상단 모니터 윗면 4px(y=3~6 + y=7 앞모서리선)과 조작부 콘솔 상판 4px(y=15~18 + y=19 앞모서리선, y=20 처마 그림자) 및 하부 카트 정면이 모두 3/4 정사영으로 명확함.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-hs-ultrasound.png"
+    },
+    "jp-ogv2-in-ikebana": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "b21dd0ca842a286c258c3f088c9d133ecc9aecb68d6e5ce5ddda28429bda7356",
+      "main_top_rows": 3,
+      "front_face_rows": 7,
+      "reason": "1x1 소형 화분 수반의 타원형 수면/입구 윗면이 3~4px(y=5..8)로 표현되고 둥근 정면 몸체와 하단 나무 받침대가 수직 대칭으로 명확함.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-ikebana.png"
+    },
+    "jp-ogv2-in-kamidana": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "fcf025121e06c509a3ec4d12266f4ca6c32c34b41cf8b8f9a42347d7e4d56697",
+      "main_top_rows": 4,
+      "front_face_rows": 5,
+      "reason": "선반 상판 4px(y=9..12)과 중앙 신단 지붕 윗면 4px(y=1..4), 앞모서리선 및 정면이 뚜렷하고 좌우 외곽이 수직인 3/4 정사영.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-kamidana.png"
+    },
+    "jp-ogv2-in-ox-shredder": {
+      "verdict": "PASS",
+      "round": "v1",
+      "pixelSha256": "b6251360b56bda5f74d6b3b15c62e216f69ed0b3c87d82f72dbc79bd9753b81b",
+      "main_top_rows": 5,
+      "front_face_rows": 12,
+      "reason": "파쇄기 본체 상단 윗면이 y=11~15 구간 5px로 확보되어 있고 1px 처마 그림자와 수직 앞면이 명확합니다.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-ox-shredder.png"
+    },
+    "jp-ogv2-in-ox-water-boiler": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "96553e1c1c32387c82975972c85cdf5c310cd2863808a496bcce87d7b0c768d6",
+      "main_top_rows": 5,
+      "front_face_rows": 12,
+      "reason": "좌우 외곽이 수직이고 사다리꼴/아이소 옆면이 없으며, 상단 온수기 본체 윗면이 4~5px(y=3~6 상면 + y=7 앞모서리선)과 어두운 처마 그림자, 정면 계기판·배관·하부 트레이가 3/4 정사영으로 명확함.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-ox-water-boiler.png"
+    },
+    "jp-ogv2-in-sx-xylophone": {
+      "verdict": "PASS",
+      "round": "v1",
+      "pixelSha256": "6fdcc8fa582c6d8717d2675dca209cb39b9b09fb6925d978c924e7eb9e9a4e51",
+      "main_top_rows": 8,
+      "front_face_rows": 13,
+      "reason": "음판과 나무 프레임 상단 윗면(8px), 앞모서리 레일과 처마 그림자, 수직 공명관 및 스탠드 다리가 3/4 시점을 정확히 만족합니다.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-sx-xylophone.png"
+    },
+    "jp-ogv2-in-tv-old": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "18fe7018a9f2df7334efeb56edf66191c204ab4427fbe1b23e41ebcb5622221c",
+      "main_top_rows": 5,
+      "front_face_rows": 7,
+      "reason": "1x1 구형 TV 캐비닛 상판 5px(y=2..6), 앞모서리선(y=7), 브라운관·다이얼 정면 7px(y=8..14)이 명확하고 사다리꼴 옆면 없음.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r05_jp_in_home_office/pieces/jp-ogv2-in-tv-old.png"
+    },
+    "jp-ogv2-in-wh-shop-window": {
+      "verdict": "PASS",
+      "round": "v1",
+      "pixelSha256": "8ef3dc7e41afd575eb95478b5e7930ef8db1570a15ba5135e74fd5fe6d568bec",
+      "main_top_rows": 5,
+      "front_face_rows": 20,
+      "reason": "상단 지붕/처마 윗면이 y=4~8 구간 5px 평행 직사각형이며 1px 앞모서리와 처마 그림자, 수직 좌우 모서리가 명확합니다.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r06_jp_in_shop_med/pieces/jp-ogv2-in-wh-shop-window.png"
+    },
+    "jp-ogv2-prop-mirror2": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "ef7db791c411af0a81e12302dfb42f16a37ebf59f602c47b6a34fcb2ff1ce9c1",
+      "main_top_rows": 4,
+      "front_face_rows": 10,
+      "reason": "양쪽 반사경 상단 노란 후드 윗면이 4px(y=5..8)로 뚜렷하고 처마선·거울 정면·수직 지주·받침대 상단 림이 명확한 3/4 정사영.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-prop-mirror2.png"
+    },
+    "jp-ogv2-prop-swing-lg": {
+      "verdict": "PASS",
+      "round": "v3",
+      "pixelSha256": "5eac08c3575a69c9f637d83970004720efc7aedb77de95ec67a429ddb9f2913e",
+      "main_top_rows": 5,
+      "front_face_rows": 3,
+      "reason": "Top beam shows a 4-row horizontal top plane at y=4..7 (with 1px bright front edge), front face y=8..10, and underside shadow y=11. Both swing seats show clean 5-row horizontal rectangular top planes at y=25..29 (including 1px bright front lip), front thickness y=30..31, and underside shadow y=32..33. A-frame legs, concrete foot blocks (y=41..44), and ground cast shadow (y=45..46) read cleanly in 3/4 orthographic view with no trapezoid or isometric skew.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-prop-swing-lg.png"
+    },
+    "jp-ogv2-prop-utility-pole": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "db158b614e536a11d0c1df80f5745c25ecc4f73ea1a0ccb65d295d86a2b9e70c",
+      "main_top_rows": 4,
+      "front_face_rows": 65,
+      "reason": "전주 상단 타원 캡 4px(y=3..7), 우측 변압기 원통 상단 타원 캡 4px(y=32..35)가 명확하고 기둥 좌우 외곽이 수직이며 사다리꼴·아이소 옆면 없음.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-prop-utility-pole.png"
+    },
+    "jp-ogv2-st-barrier": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "6bbaf187d7e495b22aa828b83b17b633e106b638ed23d64df9fa248b49785e40",
+      "main_top_rows": 5,
+      "front_face_rows": 15,
+      "reason": "노란 본체 상판 윗면 5px(y=7..11), 앞모서리선·그림자(y=12..13), 수직 정면 패널과 기단이 명확하며 사다리꼴·아이소 옆면 없음.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-barrier.png"
+    },
+    "jp-ogv2-st-cage": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "74c93f31e4ccd613161c47a39472f7ee052bc52f8fbf367f87354eb152f0f9a7",
+      "main_top_rows": 5,
+      "front_face_rows": 17,
+      "reason": "상단 메쉬 덮개 윗면 5px(y=4..8), 노란 앞테두리·그림자(y=9..11) 및 수직 정면 철망이 명확한 3/4 정사영.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-cage.png"
+    },
+    "jp-ogv2-st-cones": {
+      "verdict": "PASS",
+      "round": "v1",
+      "pixelSha256": "bca4354941d1ec03a1be27ec7695fc20b8b94f0121535c482b677b62c2f14a03",
+      "main_top_rows": 3,
+      "front_face_rows": 8,
+      "reason": "반사 띠의 아래쪽 곡률과 3~4px 깊이의 마름모꼴 바닥 받침으로 3/4 탑다운 원뿔 시점이 명확함.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-cones.png"
+    },
+    "jp-ogv2-st-gacha": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "9aae0a37fd0854f8f8fb9ec8f1ddcea5f024bccea0a9a40acb957e0b4fca8e28",
+      "main_top_rows": 6,
+      "front_face_rows": 20,
+      "reason": "Vertical sides; 6px orange top cap (y=2..7 including bright front edge) with dark eave shadow (y=8) above the two stacked capsule windows and coin dials.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-gacha.png"
+    },
+    "jp-ogv2-st-guard-mid": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "d677621726d67a35ea300aa1f345fc5d535b5a11ee7982e7ef72ea75c3d4c3eb",
+      "main_top_rows": 3,
+      "front_face_rows": 8,
+      "reason": "1x1 소형 가드레일의 상단 레일 윗면 3px(y=2..4), 앞모서리선(y=5) 및 수직 지주·하단 레일 정면이 명확하고 사다리꼴 옆면 없음.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-guard-mid.png"
+    },
+    "jp-ogv2-st-heater": {
+      "verdict": "PASS",
+      "round": "v1",
+      "pixelSha256": "f85bdc1d32e39ad1522965174ff3dcc0d7c9efd8a640c6e96e2a069112942c70",
+      "main_top_rows": 4,
+      "front_face_rows": 12,
+      "reason": "수직 좌우 모서리를 유지하면서 상단 윗면 4px, 1px 경계선, 정면 패널이 명확히 분리됨.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-heater.png"
+    },
+    "jp-ogv2-st-menucase": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "c9a95479b660aa138e2a2c8558e05a039239559102bf9347e4e97ba3ca253a60",
+      "main_top_rows": 5,
+      "front_face_rows": 21,
+      "reason": "Vertical sides; 5px top surface (y=2..7 including yellow front edge highlight) with dark eave shadow (y=8) above the glass food-sample display front.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-menucase.png"
+    },
+    "jp-ogv2-st-net-g": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "40f50e1577708f1ce7b531e03023cf155be2647bdcd20d696594db58123f372a",
+      "main_top_rows": 4,
+      "front_face_rows": 22,
+      "reason": "상단 녹색 지붕 윗면 4px(y=3..6), 처마선·그림자(y=7..8), 하단 콘크리트 기단 윗면 4px(y=21..24)이 명확하고 좌우 외곽이 수직임.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r04_jp_street_infra/pieces/jp-ogv2-st-net-g.png"
+    },
+    "jp-ogv2-st-signbox": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "db38f1cd0f53c68006616fb13fffb1044bac84cc7fca2dea59df4f49d866fc80",
+      "main_top_rows": 5,
+      "front_face_rows": 16,
+      "reason": "Vertical sides; 5px gray top surface (y=2..7 including bright front edge) with dark eave shadow (y=8) above the vertical sign front and pedestal base.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-signbox.png"
+    },
+    "jp-ogv2-st-swing-sm": {
+      "verdict": "PASS",
+      "round": "v3",
+      "pixelSha256": "2fa997cf063df1744508bcf4907eb1c51cb19c9e87b9feddfdd2c442805d45aa",
+      "main_top_rows": 4,
+      "front_face_rows": 2,
+      "reason": "Top beam has a genuine 3/4 rectangular top plane at y=2..5 (4 rows including 1px bright front lip), front face y=6..7, and underside shadow y=8. Swing seat clearly reads as a 3/4 horizontal rectangular plane at y=17..21 (5 rows including 1px bright front lip at y=21) with front thickness y=22 and underside shadow y=23..24. A-frame legs, stone bases (y=26..29), and ground shadow (y=29..30) read cleanly in 3/4 orthographic view with no isometric or 1-point distortion.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-swing-sm.png"
+    },
+    "jp-ogv2-st-yatai-tako": {
+      "verdict": "PASS",
+      "round": "v2",
+      "pixelSha256": "f209641e4c581e38a58abd6a3307ce45c1e6dd83bde925078bfae7b149393e40",
+      "main_top_rows": 10,
+      "front_face_rows": 13,
+      "reason": "Vertical sides; 10px sloped roof/awning top surface with front stripe edge and eave shadow, plus a 7px deep countertop with grill/bottles, front edge, eave shadow, and cart front with wheels.",
+      "png": "tiledata/city-audit-2026-12-07/remakes/r03_jp_street_hero/pieces/jp-ogv2-st-yatai-tako.png"
+    }
+  }
+}

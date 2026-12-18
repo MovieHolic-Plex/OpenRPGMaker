@@ -1,0 +1,93 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "sengoku_edo",
+  "totalPacks": 7,
+  "totalSprites": 444,
+  "totalTiles": 3387,
+  "packs": [
+    {
+      "category": "se01_castle_dojo_warfare",
+      "packId": "world-obj-sengoku-edo-se01",
+      "nameKo": "전국·에도 성곽·도장·전장",
+      "sprites": 100,
+      "tiles": 709,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se01_castle_dojo_warfare/dist-pack"
+    },
+    {
+      "category": "se02_jokamachi_inn_market",
+      "packId": "world-obj-sengoku-edo-se02",
+      "nameKo": "전국·에도 조카마치·상가·여관",
+      "sprites": 100,
+      "tiles": 724,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se02_jokamachi_inn_market/dist-pack"
+    },
+    {
+      "category": "se03_shrine_temple_garden",
+      "packId": "world-obj-sengoku-edo-se03",
+      "nameKo": "전국·에도 신사·고찰·정원·산촌",
+      "sprites": 100,
+      "tiles": 808,
+      "sheetSize": [
+        384,
+        544
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se03_shrine_temple_garden/dist-pack"
+    },
+    {
+      "category": "se04_ninja_port_festival",
+      "packId": "world-obj-sengoku-edo-se04",
+      "nameKo": "전국·에도 닌자·남만항·마쓰리",
+      "sprites": 40,
+      "tiles": 293,
+      "sheetSize": [
+        384,
+        208
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se04_ninja_port_festival/dist-pack"
+    },
+    {
+      "category": "se05_kabuki_onsen_samurai_craft",
+      "packId": "world-obj-sengoku-edo-se05",
+      "nameKo": "전국·에도 가부키 극장·온천 여관·도검 공방·다도 정원",
+      "sprites": 20,
+      "tiles": 151,
+      "sheetSize": [
+        384,
+        112
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/dist-pack"
+    },
+    {
+      "category": "se06_cedar_momiji_shrine_forest_ecosystem",
+      "packId": "world-obj-sengoku-edo-se06",
+      "nameKo": "전국·에도 천년 삼나무(스기)·단풍(모미지)·청죽·산간 신사림 생태계",
+      "sprites": 60,
+      "tiles": 555,
+      "sheetSize": [
+        384,
+        384
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se06_cedar_momiji_shrine_forest_ecosystem/dist-pack"
+    },
+    {
+      "category": "se07_jokamachi_lantern_onsen_town_life",
+      "packId": "world-obj-sengoku-edo-se07",
+      "nameKo": "전국·에도 조카마치 초롱·노보리 군기·노천온천·야타이 포장마차 거리생활",
+      "sprites": 24,
+      "tiles": 147,
+      "sheetSize": [
+        384,
+        112
+      ],
+      "distDir": "tiledata/world-objects/sengoku_edo/se07_jokamachi_lantern_onsen_town_life/dist-pack"
+    }
+  ]
+}

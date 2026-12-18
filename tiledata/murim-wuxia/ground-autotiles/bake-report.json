@@ -1,0 +1,16 @@
+{
+  "id": "murim_wuxia",
+  "count_before": 3709,
+  "count_after": 3709,
+  "added_cells": 0,
+  "sheet": [
+    768,
+    1248
+  ],
+  "autotiles": [
+    "mu-at-dirt-on-grass",
+    "mu-at-stone-on-grass",
+    "mu-at-water-on-grass"
+  ],
+  "total_autotiles": 3
+}

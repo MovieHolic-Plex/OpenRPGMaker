@@ -12,6 +12,7 @@ import { blankFillTileFor } from "@/project/defaults/defaultMaps";
 import { isJpCityTileset, JP_CITY_FAMILY, JP_CITY_ID } from "@/project/defaults/jpCity";
 import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
+import { makeStructurePlacement } from "@/project/structurePlacements";
 import type { GameMap, Project } from "@/project/types";
 import { claimStartIfBlank } from "./composerStart";
 import { requireMap } from "./mapHelpers";
@@ -141,6 +142,7 @@ export const COMPOSE_JP_REGION_TOOL: ToolDefinition = {
     const target = next.maps[mapId]!;
     target.lowerTiles.fill(blankFillTileFor(JP_CITY_ID, 0, next.tilesets[map.tilesetId]!));
     for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
+    delete target.structurePlacements;
     const kits = new Map((tileset.structureKits ?? []).map((k) => [k.id, { w: k.width, h: k.height }]));
     // 숲 구획: r3 오토타일이 있거나, 나무 composer(r4 활엽)가 있으면 paint_forest 로 칠한다. 대숲 등산로는 r4(활엽만)로 바꾸면 대숲이 사라지므로 r3 가 없을 땐 옛 키트(대숲·삼나무)로 둔다.
     const useForestAutotile = hasJpForestR3(tileset) || (hasJpForestR4(tileset) && region.id !== "bamboo_mountain_trail");
@@ -189,11 +191,26 @@ export const COMPOSE_JP_REGION_TOOL: ToolDefinition = {
             }
           }
           callTool(next, step.tool, step.args);
+          let movedToL4 = false;
           for (const [idx, prev] of saved) {
             const after = target.upperTiles[idx] ?? -1;
             if (after >= 0 && after !== prev) {
               target.upperTiles[idx] = prev;
               setLayerTileAt(target, 4, idx, after);
+              movedToL4 = true;
+            }
+          }
+          if (movedToL4) {
+            const pls = next.maps[mapId]!.structurePlacements;
+            if (pls?.length) {
+              const last = pls[pls.length - 1]!;
+              pls[pls.length - 1] = makeStructurePlacement(target, {
+                id: last.id,
+                kitId: last.kitId,
+                rect: { x: last.x, y: last.y, w: last.w, h: last.h },
+                before: last.before,
+                source: last.source,
+              });
             }
           }
           stamped++;

@@ -1,0 +1,859 @@
+{
+  "code": "J19",
+  "slug": "j19_jp_danchi_alley_rooftop",
+  "nameKo": "주택가·단지·골목·옥상",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j19_b01": {
+      "title": "일본 주택가 대문·담장·현관·우편함 (10)",
+      "items": [
+        {
+          "id": "jp-j19-house-block-wall",
+          "nameKo": "일본 주택가 콘크리트 블록 담장",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic grey Japanese residential concrete-block perimeter wall (blokkubei) with weathered top coping and moss base."
+        },
+        {
+          "id": "jp-j19-house-sliding-gt",
+          "nameKo": "주택가 미닫이 목재·알루미늄 대문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Japanese suburban house dark-wood-and-aluminum slatted sliding entry gate set between concrete gateposts."
+        },
+        {
+          "id": "jp-j19-house-intercom-p",
+          "nameKo": "문패·인터폰·우편함 일체형 기능문주",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim modern Japanese residential entry pillar combining family nameplate, camera intercom, porch light, and mail slot."
+        },
+        {
+          "id": "jp-j19-house-porch-roof",
+          "nameKo": "일본 주택 현관 기와 차양 캐노피",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Small dark-clay tiled Japanese residential front-door porch canopy roof supported by timber brackets."
+        },
+        {
+          "id": "jp-j19-house-hedge-trim",
+          "nameKo": "주택가 깔끔히 깎은 생울타리(이케가키)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Neatly trimmed lush green Japanese suburban privet hedge fence (ikegaki) bordered by low curb stones."
+        },
+        {
+          "id": "jp-j19-house-hose-reel",
+          "nameKo": "마당 수도꼭지와 파란 물호스 릴",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Japanese suburban yard concrete standpipe faucet paired with a coiled blue garden hose on a compact reel."
+        },
+        {
+          "id": "jp-j19-house-milk-box",
+          "nameKo": "대문 옆 레트로 우유배달함·신문함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Nostalgic white-and-blue wooden Japanese home milk-delivery box mounted on a low post beside a red newspaper tube."
+        },
+        {
+          "id": "jp-j19-house-entry-pots",
+          "nameKo": "현관 앞 2단 목재 화분 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two-tier cedar flower stand outside a Japanese house doorway filled with colorful geranium and pansy pots."
+        },
+        {
+          "id": "jp-j19-house-trash-cage",
+          "nameKo": "주택가 접이식 파란 쓰레기 분리수거함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Folding blue steel-mesh neighborhood Japanese household garbage cage containing neatly tied translucent trash bags."
+        },
+        {
+          "id": "jp-j19-house-gutter-dc",
+          "nameKo": "주택가 도로변 배수구 그레이팅(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a classic Japanese residential street concrete side ditch topped with steel grating slabs."
+        }
+      ]
+    },
+    "j19_b02": {
+      "title": "쇼와·헤이세이 단지(Danchi) 베란다·빨래·이불 (10)",
+      "items": [
+        {
+          "id": "jp-j19-danchi-futon-blc",
+          "nameKo": "이불 널린 단지(Danchi) 콘크리트 베란다",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic Japanese danchi apartment concrete balcony railing draped with two sunlit patterned futon mattresses airing out."
+        },
+        {
+          "id": "jp-j19-danchi-laundry-p",
+          "nameKo": "빨래 걸린 알루미늄 장대(모노호시)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Japanese balcony aluminum laundry drying pole stand hung with pastel T-shirts, white towels, and a round clothespin hanger."
+        },
+        {
+          "id": "jp-j19-danchi-planter-b",
+          "nameKo": "베란다 방울토마토·시소 텃밭 화분",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Balcony brown plastic planter boxes growing staked red cherry tomatoes and leafy green shiso herbs."
+        },
+        {
+          "id": "jp-j19-danchi-washer-od",
+          "nameKo": "베란다 야외용 통돌이 세탁기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact white top-loading Japanese washing machine placed outdoors on a danchi balcony with corrugated drain hose."
+        },
+        {
+          "id": "jp-j19-danchi-stair-flt",
+          "nameKo": "단지 중앙 공용 콘크리트 계단부",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Iconic open-front Showa danchi concrete stairwell landing with pale turquoise steel handrail and recessed steps."
+        },
+        {
+          "id": "jp-j19-danchi-mailbox-b",
+          "nameKo": "단지 1층 로비 은색 집합우편함 벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grid of brushed-steel Japanese danchi apartment lobby collective mailboxes with tiny paper name labels."
+        },
+        {
+          "id": "jp-j19-danchi-num-sign",
+          "nameKo": "단지 외벽 대형 '5号棟' 동 번호판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered off-white concrete danchi wall panel painted with bold dark-green building number signage."
+        },
+        {
+          "id": "jp-j19-danchi-bike-shed",
+          "nameKo": "단지 공용 초록 지붕 자전거 보관소",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated dark-green roofed Japanese danchi communal bicycle parking shelter with steel wheel racks."
+        },
+        {
+          "id": "jp-j19-danchi-notice-bd",
+          "nameKo": "단지 자치회 지붕 달린 공고 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass-fronted wooden danchi residents-association notice board under a pitched mini-roof pinned with flyers."
+        },
+        {
+          "id": "jp-j19-danchi-sand-dc",
+          "nameKo": "단지 중정 모래놀이터 테두리(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a sunken concrete-rimmed danchi courtyard sandpit with a plastic shovel and bucket."
+        }
+      ]
+    },
+    "j19_b03": {
+      "title": "일본 좁은 골목(Roji) 화분·계량기·실외기·길고양이 (10)",
+      "items": [
+        {
+          "id": "jp-j19-roji-pot-cluster",
+          "nameKo": "골목 벽면 빼곡한 화분 군락(로지 가든)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dense charming Japanese back-alley cluster of mismatched terracotta pots, blooming hydrangeas, and trailing ivy."
+        },
+        {
+          "id": "jp-j19-roji-rain-barrel",
+          "nameKo": "골목 처마 밑 파란 빗물받이 드럼통",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Blue plastic Japanese back-alley rainwater collection barrel catching a grey PVC downspout pipe with wooden ladle."
+        },
+        {
+          "id": "jp-j19-roji-meter-rack",
+          "nameKo": "골목 벽면 가스·수도 계량기 배관함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of grey Japanese residential LP-gas meters, steel piping, and white gas cylinders chained neatly against an alley wall."
+        },
+        {
+          "id": "jp-j19-roji-ac-double",
+          "nameKo": "골목 2단 적재 에어컨 실외기·배관",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Two weathered cream air-conditioner outdoor condenser units stacked on a steel rack with taped insulated tubing."
+        },
+        {
+          "id": "jp-j19-roji-crate-stack",
+          "nameKo": "골목 쌓아둔 파란·노란 플라스틱 상자",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tidy stack of blue and yellow Japanese commercial milk and sake delivery crates tucked beside a back-alley wall."
+        },
+        {
+          "id": "jp-j19-roji-neko-bottle",
+          "nameKo": "골목 고양이 접근방지 물 페트병 줄",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Quirky Japanese residential alley row of clear water-filled PET bottles lined along a wall base (neko-yoke)."
+        },
+        {
+          "id": "jp-j19-roji-cat-house",
+          "nameKo": "골목 길고양이 골판지 쉼터·사료그릇",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Taped cardboard box shelter lined with a folded towel and two small ceramic kibble-and-water bowls in a quiet alley."
+        },
+        {
+          "id": "jp-j19-roji-lean-shed",
+          "nameKo": "골목 좁은 양철 처마 창고(물건 적치)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Narrow corrugated-tin Japanese back-alley lean-to storage nook holding brooms, folded ladder, and buckets."
+        },
+        {
+          "id": "jp-j19-roji-wood-lamp",
+          "nameKo": "골목 옛 목재 전신주와 갓등 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender Showa-era dark timber utility pole in a narrow alley topped with an enameled curved reflector streetlamp."
+        },
+        {
+          "id": "jp-j19-roji-drain-dc",
+          "nameKo": "좁은 골목 젖은 돌바닥 배수로(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of narrow mossy Japanese back-alley flagstones with a narrow central stone rainwater channel."
+        }
+      ]
+    },
+    "j19_b04": {
+      "title": "2층 목조 아파트(Apato) 외부 계단·복도·현관 (10)",
+      "items": [
+        {
+          "id": "jp-j19-apato-steel-str",
+          "nameKo": "일본 2층 아파트 외부 철제 계단",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Classic Japanese two-story wooden apato exterior painted-steel staircase with open risers and blue-grey pipe railings."
+        },
+        {
+          "id": "jp-j19-apato-corridor-d",
+          "nameKo": "아파트 복도 철제 현관문·우유투입구",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Painted mint-steel Japanese apato front door with frosted transom window, door number plate, and built-in mail slot."
+        },
+        {
+          "id": "jp-j19-apato-post-row",
+          "nameKo": "아파트 계단 밑 벽걸이 우편함 열",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of six small galvanized-steel Japanese apato mailboxes mounted on a timber post under the exterior stairs."
+        },
+        {
+          "id": "jp-j19-apato-shoe-cab",
+          "nameKo": "좁은 현관 목재 신발장·열쇠 트레이",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact light-wood Japanese apartment genkan shoe cabinet topped with a ceramic key dish and small potted succulent."
+        },
+        {
+          "id": "jp-j19-apato-umb-stand",
+          "nameKo": "아파트 복도 비닐우산 꽂힌 우산꽂이",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slim black wire umbrella stand outside an apartment door holding clear vinyl and navy folding umbrellas."
+        },
+        {
+          "id": "jp-j19-apato-parcel-bx",
+          "nameKo": "아파트 1층 무인 택배보관함(타쿠하이)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern dark-grey Japanese apartment entrance automated parcel delivery locker unit with keypad display."
+        },
+        {
+          "id": "jp-j19-apato-cor-rail",
+          "nameKo": "아파트 2층 개방 복도 철제 난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open-air second-floor Japanese apartment walkway steel bar railing segment with bottom concrete curb."
+        },
+        {
+          "id": "jp-j19-apato-shared-sk",
+          "nameKo": "오래된 아파트 공용 복도 세면대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vintage tiled Japanese boarding-house communal hallway sink with brass faucet, soap bar, and wall mirror."
+        },
+        {
+          "id": "jp-j19-apato-fire-ext",
+          "nameKo": "아파트 복도 소화기 거치대·게시판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red cylindrical Japanese apartment corridor fire extinguisher in a white steel stand beside a wall rules sign."
+        },
+        {
+          "id": "jp-j19-apato-mat-dc",
+          "nameKo": "현관 앞 코코넛 섬유 도어매트(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a woven brown coir apartment welcome mat and paired indoor slippers at a doorway."
+        }
+      ]
+    },
+    "j19_b05": {
+      "title": "일본 원룸·자취방(One-room) 가구·생활 소품 (10)",
+      "items": [
+        {
+          "id": "jp-j19-room-low-table",
+          "nameKo": "자취방 접이식 좌식 테이블·노트북",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm light-oak Japanese one-room folding low table holding an open silver laptop, ceramic mug, and notebook."
+        },
+        {
+          "id": "jp-j19-room-futon-bed",
+          "nameKo": "원룸 바닥에 편 단정한 1인용 이불",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Neatly laid single Japanese floor futon with crisp white sheet, navy quilt duvet, and plump pillow."
+        },
+        {
+          "id": "jp-j19-room-mini-fridg",
+          "nameKo": "자취방 2단 소형 냉장고+전자레인지",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact white two-door Japanese apartment mini-refrigerator topped with a white microwave oven and kettle."
+        },
+        {
+          "id": "jp-j19-room-kitchenet",
+          "nameKo": "원룸 1구 인덕션 미니 스테인리스 주방",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact Japanese one-room stainless-steel kitchenette unit with single burner, tiny sink, dish drainer, and upper shelf."
+        },
+        {
+          "id": "jp-j19-room-zaisu-set",
+          "nameKo": "등받이 좌식의자(자이스)와 방석 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy quilted beige Japanese legless floor chair (zaisu) angled beside a square indigo cotton cushion."
+        },
+        {
+          "id": "jp-j19-room-manga-shf",
+          "nameKo": "만화책·피규어 가득한 흰 책장",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall white MDF Japanese apartment bookcase packed neatly with colorful tankobon manga volumes and boxed collectibles."
+        },
+        {
+          "id": "jp-j19-room-indoor-rk",
+          "nameKo": "자취방 실내 접이식 빨래 건조대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact stainless-steel X-frame indoor laundry rack draped with socks, dress shirt, and bath towel."
+        },
+        {
+          "id": "jp-j19-room-study-dsk",
+          "nameKo": "원룸 컴팩트 책상·스탠드·벽달력",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact birch student desk in a Japanese apartment with clip lamp, stacked textbooks, and hanging wall calendar."
+        },
+        {
+          "id": "jp-j19-room-tv-consol",
+          "nameKo": "원룸 낮은 TV 선반·게임기·스피커",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Low walnut Japanese apartment TV console holding a flat-screen television, retro game console, and two controllers."
+        },
+        {
+          "id": "jp-j19-room-rug-dc",
+          "nameKo": "원룸 베이지 사각 러그 매트(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a soft woven cream-and-sage geometric floor rug for a cozy Japanese one-room apartment."
+        }
+      ]
+    },
+    "j19_b06": {
+      "title": "주택가·빌딩 옥상(Rooftop) 물탱크·철망·환기탑 (10)",
+      "items": [
+        {
+          "id": "jp-j19-roof-water-tnk",
+          "nameKo": "옥상 고가 FRP 사각 물탱크·사다리",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Iconic Japanese building rooftop elevated pale-grey fiberglass panel water tank on steel legs with side access ladder."
+        },
+        {
+          "id": "jp-j19-roof-chain-fnc",
+          "nameKo": "옥상 가장자리 높은 철망 안전펜스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall galvanized chain-link Japanese rooftop perimeter safety fence mounted on a concrete parapet wall."
+        },
+        {
+          "id": "jp-j19-roof-hatch-dr",
+          "nameKo": "옥상 계단실 출입문(펜트하우스 도어)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Boxy concrete rooftop stairwell access penthouse with weathered blue-grey heavy steel exit door and small light."
+        },
+        {
+          "id": "jp-j19-roof-vent-duct",
+          "nameKo": "옥상 은색 환기 덕트·회전 벤틸레이터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Galvanized sheet-metal rooftop exhaust duct run terminating in two spinning mushroom turbine roof ventilators."
+        },
+        {
+          "id": "jp-j19-roof-ac-bank",
+          "nameKo": "옥상 대형 3연속 공조 실외기 뱅크",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial row of three large top-discharge commercial HVAC rooftop condenser units on steel vibration rails."
+        },
+        {
+          "id": "jp-j19-roof-antenna-m",
+          "nameKo": "옥상 TV 야기 안테나·위성 접시 마스트",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall steel tripod rooftop mast mounting a classic Japanese fishbone TV Yagi antenna and white BS satellite dish."
+        },
+        {
+          "id": "jp-j19-roof-solar-pnl",
+          "nameKo": "옥상 경사형 태양광 발전 패널 열",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Array of dark navy-blue gridded photovoltaic solar panels tilted on aluminum rooftop mounting frames."
+        },
+        {
+          "id": "jp-j19-roof-beacon-rd",
+          "nameKo": "옥상 피뢰침·적색 항공장애등 지주",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender galvanized rooftop lightning-rod mast topped with a glowing crimson glass aviation obstruction beacon."
+        },
+        {
+          "id": "jp-j19-roof-parapet-c",
+          "nameKo": "옥상 콘크리트 난간벽·우수 배수관",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered concrete rooftop parapet wall segment topped with aluminum coping cap and vertical rainwater drain pipe."
+        },
+        {
+          "id": "jp-j19-roof-puddle-dc",
+          "nameKo": "옥상 방수 바닥 균열·빗물 웅덩이(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of green-grey rooftop waterproof coating with a crisp sky-reflecting rainwater puddle."
+        }
+      ]
+    },
+    "j19_b07": {
+      "title": "옥상 휴식·노을 벤치·옥상 텃밭·빨래터 (10)",
+      "items": [
+        {
+          "id": "jp-j19-roof-sunset-bn",
+          "nameKo": "옥상 노을 감상용 나무 슬랫 벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered warm-cedar rooftop park bench with dark cast-iron armrests facing the city skyline."
+        },
+        {
+          "id": "jp-j19-roof-veg-bed",
+          "nameKo": "옥상 목재 텃밭 상자(가지·토마토)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Raised wooden rooftop urban garden bed lush with staked tomato vines, purple eggplants, and leafy greens."
+        },
+        {
+          "id": "jp-j19-roof-deck-chr",
+          "nameKo": "옥상 접이식 비치체어·줄무늬 파라솔",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Canvas striped folding rooftop lounge chair shaded by a tilted cream-and-navy patio parasol."
+        },
+        {
+          "id": "jp-j19-roof-sheet-ln",
+          "nameKo": "옥상 바람에 펄럭이는 흰 시트 빨래줄",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steel rooftop clothesline posts strung with billowing crisp white bedsheets catching the afternoon breeze."
+        },
+        {
+          "id": "jp-j19-roof-vending-b",
+          "nameKo": "옥상 휴게코너 빈티지 파란 음료 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slightly sun-faded blue Japanese beverage vending machine tucked into a building rooftop break area."
+        },
+        {
+          "id": "jp-j19-roof-flower-bd",
+          "nameKo": "옥상 콘크리트 화단(코스모스·메리골드)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Long grey concrete rooftop planter box overflowing with bright orange marigolds and breezy pink cosmos."
+        },
+        {
+          "id": "jp-j19-roof-locker-cb",
+          "nameKo": "옥상 공구·청소용 철제 보관 캐비닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered beige steel outdoor rooftop storage locker with louvered vents and a brass padlock."
+        },
+        {
+          "id": "jp-j19-roof-picnic-tb",
+          "nameKo": "옥상 접이식 피크닉 테이블·캔음료",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact folding aluminum rooftop picnic table with attached stools holding two soda cans and a thermos."
+        },
+        {
+          "id": "jp-j19-roof-bbq-grill",
+          "nameKo": "옥상 소형 바비큐 그릴·숯 양동이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Portable charcoal BBQ grill stand on a rooftop terrace beside a steel bucket of charcoal and long tongs."
+        },
+        {
+          "id": "jp-j19-roof-drain-dc",
+          "nameKo": "옥상 바닥 배수홈·철제 트렌치(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a recessed rooftop concrete drainage channel fitted with a metal sump strainer."
+        }
+      ]
+    },
+    "j19_b08": {
+      "title": "일본 교외 단독주택 마당·차고·처마·창고 (10)",
+      "items": [
+        {
+          "id": "jp-j19-yard-steel-shd",
+          "nameKo": "마당 조립식 철제 창고(이나바 물치)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Japanese suburban corrugated-steel garden storage shed (Inaba monooki) with sliding dual doors."
+        },
+        {
+          "id": "jp-j19-yard-bike-cvr",
+          "nameKo": "주택 처마 밑 방수커버 씌운 자전거",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Suburban Japanese bicycle parked under a small translucent carport canopy, draped neatly in a silver rain cover."
+        },
+        {
+          "id": "jp-j19-yard-engawa-wn",
+          "nameKo": "단독주택 툇마루 미닫이 유리창(사시)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide aluminum-framed Japanese suburban living-room sliding glass patio window opening onto a narrow wooden veranda step."
+        },
+        {
+          "id": "jp-j19-yard-doghouse",
+          "nameKo": "마당 빨간 지붕 목재 개집(빈 집·밥그릇)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy wooden Japanese suburban doghouse with sloped red shingle roof, arched entrance, and empty steel food bowl."
+        },
+        {
+          "id": "jp-j19-yard-birdbath",
+          "nameKo": "작은 정원 돌 수반·미니 석등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Moss-flecked carved stone garden birdbath beside a compact traditional Japanese garden lantern."
+        },
+        {
+          "id": "jp-j19-yard-util-sink",
+          "nameKo": "마당 야외 콘크리트 세면대(타치스이센)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Japanese suburban outdoor tiled garden washbasin with low brass tap, scrub brush, and watering can."
+        },
+        {
+          "id": "jp-j19-yard-trellis-v",
+          "nameKo": "마당 덩굴식물 목재 격자 트렐리스",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cream-painted wooden garden lattice trellis twined with lush green climbing vines and white blossoms."
+        },
+        {
+          "id": "jp-j19-yard-patio-set",
+          "nameKo": "정원 철제 티테이블·접이식 의자 2개",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small round white wrought-iron patio tea table flanked by two matching folding garden chairs with teapot."
+        },
+        {
+          "id": "jp-j19-yard-tool-rack",
+          "nameKo": "마당 정원용품 거치대·손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden garden rack holding a rake, pruning shears, soil bags, and a bright-blue steel wheelbarrow."
+        },
+        {
+          "id": "jp-j19-yard-brick-dc",
+          "nameKo": "주택 마당 붉은 벽돌 정원길(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of warm terracotta-brick garden stepping stones set into trimmed green suburban lawn."
+        }
+      ]
+    },
+    "j19_b09": {
+      "title": "주택가 공터(Akichi)·동네 놀이터·하천 둑길 (10)",
+      "items": [
+        {
+          "id": "jp-j19-akichi-pipes-3",
+          "nameKo": "일본 공터(아키치) 3단 콘크리트 토관",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic anime Japanese vacant-lot pyramid of three giant grey concrete drainage pipes (dokkan) resting on weeds."
+        },
+        {
+          "id": "jp-j19-park-eleph-sld",
+          "nameKo": "동네 공원 노란 코끼리 미끄럼틀",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Retro Japanese neighborhood park painted-steel yellow slide with rear ladder and curved side rails."
+        },
+        {
+          "id": "jp-j19-park-swing-2",
+          "nameKo": "동네 공원 2인용 철제 그네",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic teal-and-yellow Japanese neighborhood playground A-frame steel swing set with two empty plank seats."
+        },
+        {
+          "id": "jp-j19-park-jungle-gm",
+          "nameKo": "동네 공원 파란 철제 정글짐",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cubic painted blue-and-red steel pipe playground jungle gym structure in a quiet Japanese neighborhood park."
+        },
+        {
+          "id": "jp-j19-park-fountain",
+          "nameKo": "공원 콘크리트 음수대·손씻기 수도",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic Japanese neighborhood park tiled concrete drinking fountain pillar with silver bubbler and lower hand faucet."
+        },
+        {
+          "id": "jp-j19-river-emb-str",
+          "nameKo": "하천 둑길(도테) 잔디 콘크리트 계단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Japanese riverside grassy embankment (dote) concrete staircase descending cleanly with a central steel handrail."
+        },
+        {
+          "id": "jp-j19-river-guard-m",
+          "nameKo": "하천 둑길 흰 가드레일·거리 표지주",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "White-painted Japanese riverside cycling-path steel rail paired with a kilometer distance marker post."
+        },
+        {
+          "id": "jp-j19-akichi-fence-w",
+          "nameKo": "공터 '출입금지' 목재 말뚝·쇠사슬 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered timber posts linked by a sagging rusty chain and small white-and-red Japanese keep-out placard."
+        },
+        {
+          "id": "jp-j19-park-clock-tw",
+          "nameKo": "동네 공원 원형 시계탑 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender green-painted Japanese neighborhood park clock tower pole topped with a round white analog clock face."
+        },
+        {
+          "id": "jp-j19-park-chalk-dc",
+          "nameKo": "공원 흙바닥 분필 땅따먹기 낙서(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of packed neighborhood park dirt scrawled with cheerful pastel chalk hopscotch squares."
+        }
+      ]
+    },
+    "j19_b10": {
+      "title": "주택가·단지·골목·옥상 소품 마이크로프롭 (10)",
+      "items": [
+        {
+          "id": "jp-j19-watering-can",
+          "nameKo": "초록 물뿌리개와 작은 꽃삽",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop pair of a pastel-green Japanese plastic garden watering can and small wooden-handled trowel."
+        },
+        {
+          "id": "jp-j19-cat-bowls-pr",
+          "nameKo": "길고양이 사료·물 도자기 그릇 쌍",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop pair of two tiny ceramic bowls filled with cat kibble and clear water on a folded paper mat."
+        },
+        {
+          "id": "jp-j19-laundry-bsk-p",
+          "nameKo": "빨래바구니와 알록달록 빨래집게",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a small sky-blue plastic laundry basket holding folded towels and colorful clothespins."
+        },
+        {
+          "id": "jp-j19-milk-carrier",
+          "nameKo": "빨간 철제 바구니 유리 우유병 3개",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of three nostalgic Japanese glass milk bottles with paper caps nestled in a red wire carrier."
+        },
+        {
+          "id": "jp-j19-futon-beater",
+          "nameKo": "등나무 이불털이개(후톤타타키)·슬리퍼",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a traditional woven rattan Japanese futon beater beside a pair of balcony vinyl slippers."
+        },
+        {
+          "id": "jp-j19-paper-bundle",
+          "nameKo": "끈으로 십자 묶은 신문지·골판지 묶음",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a neat recycling stack of Japanese newspapers and flattened cardboard tied crosswise with white twine."
+        },
+        {
+          "id": "jp-j19-katori-buta-s",
+          "nameKo": "도자기 돼지 모기향(카토리부타)·부채",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a classic white ceramic pig-shaped Japanese mosquito-coil holder puffing green coil beside a uchiwa fan."
+        },
+        {
+          "id": "jp-j19-roof-padlock",
+          "nameKo": "옥상 쇠자물쇠·열쇠고리·분필",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a heavy brass rooftop padlock, silver keychain, and small red soda can on concrete."
+        },
+        {
+          "id": "jp-j19-cactus-pot-s",
+          "nameKo": "창틀 미니 선인장·나팔꽃 화분 쌍",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop pair of a tiny terracotta windowsill cactus pot and a small blue morning-glory cup."
+        },
+        {
+          "id": "jp-j19-meter-wrench",
+          "nameKo": "배관 스패너·절연테이프·손전등",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop utility kit of a steel pipe wrench, roll of black electrical tape, and compact flashlight."
+        }
+      ]
+    }
+  }
+}

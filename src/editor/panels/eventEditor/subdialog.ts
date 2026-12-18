@@ -14,6 +14,12 @@ type EventSubdialogOptions = {
 };
 
 export function openEventSubdialog(options: EventSubdialogOptions): void {
+  // 페이지 추가 등의 안내 토스트가 새로 연 서브다이얼로그 헤더 위에 떠 있지 않게 즉시 정리한다.
+  if (typeof document !== "undefined") {
+    for (const stale of document.querySelectorAll<HTMLElement>(".toast.info.show")) {
+      stale.classList.remove("show");
+    }
+  }
   const returnFocus = document.activeElement instanceof HTMLElement
     ? document.activeElement
     : null;

@@ -233,7 +233,6 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
         else {
           await page.getByTestId("ai-command-menu-toggle").click();
           await page.getByTestId("ai-command-menu-settings").click();
-          await page.getByTestId("ai-assistant-settings-model").click();
         }
         await expect(page.getByTestId("ai-settings-modal")).toBeVisible();
         expect(await page.getByTestId("ai-settings-section-temperature").count()).toBe(0);
@@ -242,15 +241,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       }
     });
 
-    test("F9 empty export gives visible feedback", async ({ page }) => {
-      await page.getByTestId("ai-command-menu-toggle").click();
-      await page.getByTestId("ai-command-menu-settings").click();
-      await page.getByTestId("ai-command-menu-advanced").evaluate((node) => { (node as HTMLDetailsElement).open = true; });
-      await page.getByTestId("ai-command-menu-export").click();
-      await expect(page.locator(".toast")).toBeVisible();
-    });
-
-    test("F1 F9 long conversation keeps menu reachable and export functional", async ({ page }) => {
+    test("F1 long conversation keeps menu reachable and new chat + thread restore functional", async ({ page }) => {
       const sentinel = "UI-FIX-TRANSCRIPT-END";
       await page.route("**/v1/chat/completions", async (route) => {
         const request = route.request().postDataJSON();
@@ -282,17 +273,6 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       const box = await geometry(page.getByTestId("ai-command-menu"));
       expect(box.y).toBeGreaterThanOrEqual(0);
       expect(box.bottom).toBeLessThanOrEqual(viewport.height);
-      await page.getByTestId("ai-command-menu-settings").click();
-      await page.getByTestId("ai-command-menu-advanced").evaluate((node) => { (node as HTMLDetailsElement).open = true; });
-      const [download] = await Promise.all([
-        page.waitForEvent("download"),
-        page.getByTestId("ai-command-menu-export").click(),
-      ]);
-      expect(download.suggestedFilename()).toBe("ai-session-audit.json");
-      expect(await download.failure()).toBeNull();
-      await download.delete();
-      // 메뉴 항목(내보내기)을 누르면 메뉴가 닫힌다 — 「새 대화」 도 ⋯ 메뉴 안이므로 다시 연다(버튼 줄이기 2회차).
-      await page.getByTestId("ai-command-menu-toggle").click();
       await page.getByTestId("ai-new-chat").click();
       // 이전 스레드는 왼쪽 열 맵 줄의 대화 개수 배지 팝오버에서 고른다(방향 B).
       if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {

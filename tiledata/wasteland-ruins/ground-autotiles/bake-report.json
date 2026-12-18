@@ -1,0 +1,16 @@
+{
+  "id": "wasteland_ruins",
+  "count_before": 5253,
+  "count_after": 5253,
+  "added_cells": 0,
+  "sheet": [
+    768,
+    1760
+  ],
+  "autotiles": [
+    "wl-at-slab-on-dirt",
+    "wl-at-tarmac-on-dirt",
+    "wl-at-sludge-on-dirt"
+  ],
+  "total_autotiles": 4
+}

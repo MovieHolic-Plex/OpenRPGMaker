@@ -1,0 +1,42 @@
+[
+  {
+    "id": "wl-f18-bld-rig-garage-workshop",
+    "name": "고철 차량 정비고·연료고",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": { "dx": 2, "dy": 2, "w": 3, "h": 1 },
+    "tags": ["건물", "정비고", "차고", "간판"],
+    "description": "체인 호이스트와 타이어 더미·피스톤 기어 스패너 픽토그램 현판을 갖춘 황무지 차량 정비소."
+  },
+  {
+    "id": "wl-f18-bld-gun-ammo-armory",
+    "name": "정착지 탄약·총포 무기고",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": { "dx": 1, "dy": 3, "w": 4, "h": 1 },
+    "tags": ["건물", "무기고", "총포상", "간판"],
+    "description": "모래주머니 옥상 흉벽과 장갑 셔터·소총 방패 탄피 픽토그램 현판을 갖춘 정착지 무기고."
+  },
+  {
+    "id": "wl-f18-bld-mutant-bio-research-pod",
+    "name": "돌연변이 생물 격리 연구돔",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": { "dx": 2, "dy": 3, "w": 3, "h": 1 },
+    "tags": ["건물", "연구소", "바이오", "간판"],
+    "description": "발광 시안 변이 덩굴이 감긴 구시대 생물 격리 돔과 생물재해·플라스크 픽토그램 현판."
+  },
+  {
+    "id": "wl-f18-bld-water-purifier-pump-house",
+    "name": "정착지 정수 급수탑 펌프실",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": { "dx": 1, "dy": 3, "w": 4, "h": 1 },
+    "tags": ["건물", "정수장", "펌프실", "간판"],
+    "description": "옥상 리벳 저수조와 동관 밸브 배관·물방울 밸브 픽토그램 현판을 갖춘 정수 펌프실."
+  }
+]

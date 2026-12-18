@@ -1,0 +1,6307 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "무림 강호 MU06 — 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품 (24종)",
+  "summary": "Carbon Medium 1-pass 3/4 무림 강호 RPG objects (무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품, 24 sprites)",
+  "description": "무림 강호 MU06 (무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품), 24 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "murim_wuxia",
+    "무림 강호",
+    "mu06",
+    "3/4",
+    "object-gen-v2",
+    "무림",
+    "강호",
+    "객잔",
+    "주홍등롱",
+    "검로",
+    "화덕",
+    "운하"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_world-obj-murim-wuxia-mu06": {
+        "id": "tex_world-obj-murim-wuxia-mu06",
+        "name": "world-obj-murim-wuxia-mu06.png",
+        "kind": "tileset",
+        "blob": "a5b55b0ddd9d4365a6e911e496491eb7b22022ac16f536b798ab35e95934e81c",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 96,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 139
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_world-obj-murim-wuxia-mu06": {
+        "id": "ts_world-obj-murim-wuxia-mu06",
+        "name": "무림 강호 MU06 — 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품 (24종)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_world-obj-murim-wuxia-mu06"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 139,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (1,1)",
+            "description": "Part of kit mu-mu06-inn-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (2,1)",
+            "description": "Part of kit mu-mu06-inn-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (1,2)",
+            "description": "Part of kit mu-mu06-inn-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (2,2)",
+            "description": "Part of kit mu-mu06-inn-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (1,3)",
+            "description": "Part of kit mu-mu06-inn-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (2,3)",
+            "description": "Part of kit mu-mu06-inn-lantern-post. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (1,1)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (2,1)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (1,2)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (2,2)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (1,3)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (2,3)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (1,4)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (2,4)",
+            "description": "Part of kit mu-mu06-sect-banner-pole. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (1,1)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (2,1)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (1,2)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (2,2)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (1,1)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (2,1)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (1,2)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (2,2)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (1,1)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (2,1)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (1,2)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (2,2)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (3,2)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (1,3)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (2,3)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "명검 주조 청벽돌 대장간 화덕 (3,3)",
+            "description": "Part of kit mu-mu06-sword-forge-hearth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "명검 주조 청벽돌 대장간 화덕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 오르는 죽제 딤섬·차 행상 수레 (1,1)",
+            "description": "Part of kit mu-mu06-bamboo-dimsum-fire-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "김 오르는 죽제 딤섬·차 행상 수레"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 오르는 죽제 딤섬·차 행상 수레 (2,1)",
+            "description": "Part of kit mu-mu06-bamboo-dimsum-fire-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "김 오르는 죽제 딤섬·차 행상 수레"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 오르는 죽제 딤섬·차 행상 수레 (3,1)",
+            "description": "Part of kit mu-mu06-bamboo-dimsum-fire-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "김 오르는 죽제 딤섬·차 행상 수레"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 오르는 죽제 딤섬·차 행상 수레 (1,2)",
+            "description": "Part of kit mu-mu06-bamboo-dimsum-fire-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "김 오르는 죽제 딤섬·차 행상 수레"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 오르는 죽제 딤섬·차 행상 수레 (2,2)",
+            "description": "Part of kit mu-mu06-bamboo-dimsum-fire-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "김 오르는 죽제 딤섬·차 행상 수레"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "김 오르는 죽제 딤섬·차 행상 수레 (3,2)",
+            "description": "Part of kit mu-mu06-bamboo-dimsum-fire-cart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "김 오르는 죽제 딤섬·차 행상 수레"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (1,1)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (2,1)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (3,1)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (4,1)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (1,2)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (2,2)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (3,2)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 운하 계류 목조 삼판선 (4,2)",
+            "description": "Part of kit mu-mu06-canal-sampan-boat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 운하 계류 목조 삼판선"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 용두 토수 석조 수반 (1,1)",
+            "description": "Part of kit mu-mu06-dragon-water-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 용두 토수 석조 수반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 용두 토수 석조 수반 (2,1)",
+            "description": "Part of kit mu-mu06-dragon-water-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 용두 토수 석조 수반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 용두 토수 석조 수반 (3,1)",
+            "description": "Part of kit mu-mu06-dragon-water-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 용두 토수 석조 수반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 용두 토수 석조 수반 (1,2)",
+            "description": "Part of kit mu-mu06-dragon-water-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 용두 토수 석조 수반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 용두 토수 석조 수반 (2,2)",
+            "description": "Part of kit mu-mu06-dragon-water-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 용두 토수 석조 수반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 용두 토수 석조 수반 (3,2)",
+            "description": "Part of kit mu-mu06-dragon-water-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 용두 토수 석조 수반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 묵서 주황(酒幌) 현수 간판대 (1,1)",
+            "description": "Part of kit mu-mu06-inn-calligraphy-banner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 묵서 주황(酒幌) 현수 간판대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 묵서 주황(酒幌) 현수 간판대 (2,1)",
+            "description": "Part of kit mu-mu06-inn-calligraphy-banner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 묵서 주황(酒幌) 현수 간판대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 묵서 주황(酒幌) 현수 간판대 (1,2)",
+            "description": "Part of kit mu-mu06-inn-calligraphy-banner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 묵서 주황(酒幌) 현수 간판대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 묵서 주황(酒幌) 현수 간판대 (2,2)",
+            "description": "Part of kit mu-mu06-inn-calligraphy-banner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 묵서 주황(酒幌) 현수 간판대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 묵서 주황(酒幌) 현수 간판대 (1,3)",
+            "description": "Part of kit mu-mu06-inn-calligraphy-banner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 묵서 주황(酒幌) 현수 간판대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 묵서 주황(酒幌) 현수 간판대 (2,3)",
+            "description": "Part of kit mu-mu06-inn-calligraphy-banner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 묵서 주황(酒幌) 현수 간판대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (1,1)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (2,1)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (3,1)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (1,2)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (2,2)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (3,2)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (1,3)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (2,3)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연무장 청동 징·북 타악 거치대 (3,3)",
+            "description": "Part of kit mu-mu06-martial-gong-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "연무장 청동 징·북 타악 거치대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (1,1)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (2,1)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (1,2)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (2,2)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (3,2)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (1,3)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (2,3)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "약재방 백초 건조 채반 약장 (3,3)",
+            "description": "Part of kit mu-mu06-herbalist-drying-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "약재방 백초 건조 채반 약장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 청자 연꽃 빗물 수항아리 (1,1)",
+            "description": "Part of kit mu-mu06-courtyard-lotus-rainjar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 청자 연꽃 빗물 수항아리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 청자 연꽃 빗물 수항아리 (2,1)",
+            "description": "Part of kit mu-mu06-courtyard-lotus-rainjar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 청자 연꽃 빗물 수항아리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 청자 연꽃 빗물 수항아리 (1,2)",
+            "description": "Part of kit mu-mu06-courtyard-lotus-rainjar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 청자 연꽃 빗물 수항아리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "중정 청자 연꽃 빗물 수항아리 (2,2)",
+            "description": "Part of kit mu-mu06-courtyard-lotus-rainjar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "중정 청자 연꽃 빗물 수항아리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산문 삼족 청동 향로 정(鼎) (1,1)",
+            "description": "Part of kit mu-mu06-bronze-incense-censer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "산문 삼족 청동 향로 정(鼎)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산문 삼족 청동 향로 정(鼎) (2,1)",
+            "description": "Part of kit mu-mu06-bronze-incense-censer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "산문 삼족 청동 향로 정(鼎)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산문 삼족 청동 향로 정(鼎) (1,2)",
+            "description": "Part of kit mu-mu06-bronze-incense-censer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "산문 삼족 청동 향로 정(鼎)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "산문 삼족 청동 향로 정(鼎) (2,2)",
+            "description": "Part of kit mu-mu06-bronze-incense-censer. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "산문 삼족 청동 향로 정(鼎)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청석길 홍매화 낙화 고인 웅덩이 (1,1)",
+            "description": "Part of kit mu-mu06-decal-plum-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청석길 홍매화 낙화 고인 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청석길 홍매화 낙화 고인 웅덩이 (2,1)",
+            "description": "Part of kit mu-mu06-decal-plum-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청석길 홍매화 낙화 고인 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청석길 홍매화 낙화 고인 웅덩이 (1,2)",
+            "description": "Part of kit mu-mu06-decal-plum-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청석길 홍매화 낙화 고인 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청석길 홍매화 낙화 고인 웅덩이 (2,2)",
+            "description": "Part of kit mu-mu06-decal-plum-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청석길 홍매화 낙화 고인 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 홍단 폭죽 종이꽃 카펫 (1,1)",
+            "description": "Part of kit mu-mu06-decal-festive-cracker-mat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 홍단 폭죽 종이꽃 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 홍단 폭죽 종이꽃 카펫 (2,1)",
+            "description": "Part of kit mu-mu06-decal-festive-cracker-mat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 홍단 폭죽 종이꽃 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 홍단 폭죽 종이꽃 카펫 (1,2)",
+            "description": "Part of kit mu-mu06-decal-festive-cracker-mat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 홍단 폭죽 종이꽃 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "객잔 홍단 폭죽 종이꽃 카펫 (2,2)",
+            "description": "Part of kit mu-mu06-decal-festive-cracker-mat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "객잔 홍단 폭죽 종이꽃 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청죽 격자 울타리·석주 등롱 (1,1)",
+            "description": "Part of kit mu-mu06-fence-lantern-segment. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청죽 격자 울타리·석주 등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청죽 격자 울타리·석주 등롱 (2,1)",
+            "description": "Part of kit mu-mu06-fence-lantern-segment. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청죽 격자 울타리·석주 등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청죽 격자 울타리·석주 등롱 (3,1)",
+            "description": "Part of kit mu-mu06-fence-lantern-segment. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청죽 격자 울타리·석주 등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청죽 격자 울타리·석주 등롱 (1,2)",
+            "description": "Part of kit mu-mu06-fence-lantern-segment. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청죽 격자 울타리·석주 등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청죽 격자 울타리·석주 등롱 (2,2)",
+            "description": "Part of kit mu-mu06-fence-lantern-segment. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청죽 격자 울타리·석주 등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청죽 격자 울타리·석주 등롱 (3,2)",
+            "description": "Part of kit mu-mu06-fence-lantern-segment. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "청죽 격자 울타리·석주 등롱"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (1,1)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (2,1)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (1,2)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (2,2)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (1,3)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (2,3)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (1,1)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (2,1)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (1,2)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (2,2)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (1,3)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (2,3)",
+            "description": "Part of kit mu-mu06-inn-lantern-post-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (1,1)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (2,1)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (1,2)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (2,2)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (1,3)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (2,3)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (1,4)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 B) (2,4)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (1,1)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (2,1)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (1,2)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (2,2)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (1,3)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (2,3)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (1,4)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정파 문파 자수 군기 깃대 (개체변형 C) (2,4)",
+            "description": "Part of kit mu-mu06-sect-banner-pole-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "정파 문파 자수 군기 깃대 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B) (1,1)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B) (2,1)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B) (1,2)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B) (2,2)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C) (1,1)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C) (2,1)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C) (1,2)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C) (2,2)",
+            "description": "Part of kit mu-mu06-winejar-crate-stack-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 B) (1,1)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 B) (2,1)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 B) (1,2)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 B) (2,2)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 B)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 C) (1,1)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 C) (2,1)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 C) (1,2)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "강남 다관 청화백자 매화 화분 (개체변형 C) (2,2)",
+            "description": "Part of kit mu-mu06-teahouse-plum-planter-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu06_jianghu_lantern_forge_town_life",
+              "무림",
+              "강호",
+              "객잔",
+              "주홍등롱",
+              "검로",
+              "화덕",
+              "운하",
+              "삼판선",
+              "약재상",
+              "생활소품",
+              "강남 다관 청화백자 매화 화분 (개체변형 C)"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "mu-mu06-inn-lantern-post",
+            "kind": "section",
+            "name": "강호 객잔 주홍 비단등롱 기둥",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강호 객잔 주홍 비단등롱 기둥 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 carved stone plinth and darkwood cross-arm post suspending a swaying vermilion silk Jianghu inn lantern with warm glowing amber flame.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "강호 객잔 주홍 비단등롱 기둥"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-sect-banner-pole",
+            "kind": "section",
+            "name": "정파 문파 자수 군기 깃대",
+            "width": 2,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "정파 문파 자수 군기 깃대 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 granite pedestal and tall lacquered timber pole flying an embroidered crimson-and-gold orthodox martial sect banner with jade tassels.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "정파 문파 자수 군기 깃대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-winejar-crate-stack",
+            "kind": "section",
+            "name": "소흥주 봉인 술독·죽제 화물상자 더미",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "소흥주 봉인 술독·죽제 화물상자 더미 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 cluster of red-cloth sealed terracotta Shaoxing wine jars stacked beside strapped woven bamboo cargo crates.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "소흥주 봉인 술독·죽제 화물상자 더미"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-teahouse-plum-planter",
+            "kind": "section",
+            "name": "강남 다관 청화백자 매화 화분",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강남 다관 청화백자 매화 화분 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 blue-and-white Jiangnan porcelain courtyard planter brimming with blooming crimson plum and pink peony blossoms.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "강남 다관 청화백자 매화 화분"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-sword-forge-hearth",
+            "kind": "section",
+            "name": "명검 주조 청벽돌 대장간 화덕",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25,
+                  26
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28,
+                  29
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "명검 주조 청벽돌 대장간 화덕 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 blue-brick and granite Wuxia swordsmith furnace hearth with roaring orange-amber coal fire, side bellows, and glowing blade.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "명검 주조 청벽돌 대장간 화덕"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-bamboo-dimsum-fire-cart",
+            "kind": "section",
+            "name": "김 오르는 죽제 딤섬·차 행상 수레",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31,
+                  32
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34,
+                  35
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "김 오르는 죽제 딤섬·차 행상 수레 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 wheeled darkwood street-vendor cart with stacked bamboo dimsum steamers over a glowing charcoal fire-box and copper tea kettle.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "김 오르는 죽제 딤섬·차 행상 수레"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-canal-sampan-boat",
+            "kind": "section",
+            "name": "강남 운하 계류 목조 삼판선",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37,
+                  38,
+                  39
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  40,
+                  41,
+                  42,
+                  43
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강남 운하 계류 목조 삼판선 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 moored wooden Jiangnan canal sampan boat with woven arched canopy, coiled mooring rope, and oar over rippling azure-teal water.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "강남 운하 계류 목조 삼판선"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-dragon-water-basin",
+            "kind": "section",
+            "name": "중정 용두 토수 석조 수반",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  44,
+                  45,
+                  46
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  47,
+                  48,
+                  49
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "중정 용두 토수 석조 수반 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 carved granite dragon-head water spout pouring sparkling azure water into an octagonal stone courtyard basin.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "중정 용두 토수 석조 수반"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-inn-calligraphy-banner",
+            "kind": "section",
+            "name": "객잔 묵서 주황(酒幌) 현수 간판대",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  50,
+                  51
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  52,
+                  53
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  54,
+                  55
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "객잔 묵서 주황(酒幌) 현수 간판대 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 darkwood gallows sign-frame suspending a cream-and-vermilion cloth inn calligraphy banner sign with crimson tassels.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "객잔 묵서 주황(酒幌) 현수 간판대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-martial-gong-rack",
+            "kind": "section",
+            "name": "연무장 청동 징·북 타악 거치대",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  57,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60,
+                  61
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  62,
+                  63,
+                  64
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "연무장 청동 징·북 타악 거치대 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 lacquered vermilion-and-darkwood martial courtyard rack suspending a hammered bronze gong, side war-drum, and mallet.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "연무장 청동 징·북 타악 거치대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-herbalist-drying-cabinet",
+            "kind": "section",
+            "name": "약재방 백초 건조 채반 약장",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  65,
+                  66,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  67,
+                  68,
+                  69
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  70,
+                  71,
+                  72
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "약재방 백초 건조 채반 약장 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 multi-drawer cedar apothecary herbalist cabinet with tilted woven drying trays of ginseng roots, red wolfberries, and medicinal leaves.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "약재방 백초 건조 채반 약장"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-courtyard-lotus-rainjar",
+            "kind": "section",
+            "name": "중정 청자 연꽃 빗물 수항아리",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  76
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "중정 청자 연꽃 빗물 수항아리 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 wide celadon-glazed courtyard rainwater jar holding clear azure water, floating jade lotus pads, and a blooming pink lotus.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "중정 청자 연꽃 빗물 수항아리"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-bronze-incense-censer",
+            "kind": "section",
+            "name": "산문 삼족 청동 향로 정(鼎)",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  80
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "산문 삼족 청동 향로 정(鼎) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 ornate tripod bronze courtyard incense censer on carved stone plinth with glowing orange ember vents and pierced finial lid.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "산문 삼족 청동 향로 정(鼎)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-decal-plum-puddle",
+            "kind": "section",
+            "name": "청석길 홍매화 낙화 고인 웅덩이",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  81,
+                  82
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  83,
+                  84
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청석길 홍매화 낙화 고인 웅덩이 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Walkable 3/4 wet cobblestone courtyard puddle decal with rippling azure rainwater and floating crimson-pink plum petals.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "청석길 홍매화 낙화 고인 웅덩이"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-decal-festive-cracker-mat",
+            "kind": "section",
+            "name": "객잔 홍단 폭죽 종이꽃 카펫",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  85,
+                  86
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  87,
+                  88
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "객잔 홍단 폭죽 종이꽃 카펫 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Walkable 3/4 festive vermilion carpet runner and scattered red-and-gold paper firecracker confetti on flagstone.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "객잔 홍단 폭죽 종이꽃 카펫"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-fence-lantern-segment",
+            "kind": "section",
+            "name": "청죽 격자 울타리·석주 등롱",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  89,
+                  90,
+                  91
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93,
+                  94
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청죽 격자 울타리·석주 등롱 (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — 3/4 woven green-bamboo lattice courtyard fence anchored by granite end-posts with a warm glowing amber post-lantern.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "청죽 격자 울타리·석주 등롱"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-inn-lantern-post-v2",
+            "kind": "section",
+            "name": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  95,
+                  96
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  98
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  99,
+                  100
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-inn-lantern-post (twin tiered palace lanterns with gold lattice frame) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-inn-lantern-post-v3",
+            "kind": "section",
+            "name": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  102
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  103,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  105,
+                  106
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-inn-lantern-post (hexagonal eave-roofed gourd lantern with jade tassel) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-sect-banner-pole-v2",
+            "kind": "section",
+            "name": "정파 문파 자수 군기 깃대 (개체변형 B)",
+            "width": 2,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  107,
+                  108
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  109,
+                  110
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  111,
+                  112
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  113,
+                  114
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "정파 문파 자수 군기 깃대 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-sect-banner-pole (azure-and-cream righteous sword-sect swallowtail banner) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "정파 문파 자수 군기 깃대 (개체변형 B)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-sect-banner-pole-v3",
+            "kind": "section",
+            "name": "정파 문파 자수 군기 깃대 (개체변형 C)",
+            "width": 2,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  115,
+                  116
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  117,
+                  118
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  119,
+                  120
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  121,
+                  122
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "정파 문파 자수 군기 깃대 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-sect-banner-pole (jade-and-gold bamboo-clan tiered streamer banner) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "정파 문파 자수 군기 깃대 (개체변형 C)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-winejar-crate-stack-v2",
+            "kind": "section",
+            "name": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  124
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  125,
+                  126
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-winejar-crate-stack (tall rope-netted celadon wine jar beside double stacked tea crates) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-winejar-crate-stack-v3",
+            "kind": "section",
+            "name": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  127,
+                  128
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  129,
+                  130
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-winejar-crate-stack (trio of red-paper sealed clay jars on timber pallet with coiled rope) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-teahouse-plum-planter-v2",
+            "kind": "section",
+            "name": "강남 다관 청화백자 매화 화분 (개체변형 B)",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  131,
+                  132
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  133,
+                  134
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강남 다관 청화백자 매화 화분 (개체변형 B) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v2 of mu-mu06-teahouse-plum-planter (octagonal celadon bowl with crooked bonsai plum and jade moss) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "강남 다관 청화백자 매화 화분 (개체변형 B)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-mu06-teahouse-plum-planter-v3",
+            "kind": "section",
+            "name": "강남 다관 청화백자 매화 화분 (개체변형 C)",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  135,
+                  136
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  137,
+                  138
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "강남 다관 청화백자 매화 화분 (개체변형 C) (무림 강호 · 무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품) — Distinct non-mirrored sibling variant -v3 of mu-mu06-teahouse-plum-planter (carved darkwood stand holding rectangular porcelain trough of pink peach & white orchids) matching occupied 16x16 cell mask.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu06_jianghu_lantern_forge_town_life",
+                "무림",
+                "강호",
+                "객잔",
+                "주홍등롱",
+                "검로",
+                "화덕",
+                "운하",
+                "삼판선",
+                "약재상",
+                "생활소품",
+                "강남 다관 청화백자 매화 화분 (개체변형 C)"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "a9ac294d01c1f82be23e5ff797567e396518fb65a7faa262caf9830c7d5456b1"
+  ],
+  "blobs": [
+    {
+      "sha256": "a5b55b0ddd9d4365a6e911e496491eb7b22022ac16f536b798ab35e95934e81c",
+      "mime": "image/png",
+      "bytes": 16957
+    },
+    {
+      "sha256": "a9ac294d01c1f82be23e5ff797567e396518fb65a7faa262caf9830c7d5456b1",
+      "mime": "image/png",
+      "bytes": 21184
+    }
+  ]
+}

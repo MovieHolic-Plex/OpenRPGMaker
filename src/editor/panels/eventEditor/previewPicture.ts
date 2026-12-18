@@ -34,7 +34,7 @@ export function previewPicture(cmd: Extract<Command, { kind: "showPicture" }>): 
     frame.append(
       el("span", {
         class: "ecp-picture-missing-label",
-        text: cmd.resourceId?.trim() ? humanizePictureCaption(cmd.resourceId) : pictureSlotCaption(cmd.pictureId),
+        text: cmd.resourceId?.trim() ? humanizePictureCaption(cmd.resourceId) : "그림을 선택하세요",
       })
     );
     frame.append(

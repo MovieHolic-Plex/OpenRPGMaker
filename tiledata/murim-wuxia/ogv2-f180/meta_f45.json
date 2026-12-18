@@ -1,0 +1,92 @@
+[
+  {
+    "id": "mu-f18-bld-orthodox-master-hall",
+    "name": "명문정파 장문인 대전",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "building",
+      "orthodox",
+      "master-hall",
+      "palace",
+      "sect"
+    ],
+    "description": "비첨이 치솟은 중층 청기와 팔작지붕과 황금 치미·단청 두공, 주칠 열주와 백옥 월대 난간, 교차 쌍검·운연화 픽토그램 대현판을 갖춘 명문정파 장문인 대전"
+  },
+  {
+    "id": "mu-f18-bld-divine-sword-forge",
+    "name": "강호 신병단조방 주검각",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "building",
+      "forge",
+      "smithy",
+      "swordsmith",
+      "furnace"
+    ],
+    "description": "중후한 흑기와 지붕과 진홍빛 화염이 타오르는 석조 고로 용광로 굴뚝, 김이 피어오르는 야외 담금질 수조와 명검 거치대, 화염신검·철모루 픽토그램 현판을 갖춘 신병단조방"
+  },
+  {
+    "id": "mu-f18-bld-jianghu-money-house",
+    "name": "강호 휘주 전장 표호",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "building",
+      "bank",
+      "money-house",
+      "huizhou",
+      "vault"
+    ],
+    "description": "3단 계단식 마두장 방화벽과 정갈한 강남 백회벽, 철격자 금고창과 한 쌍의 청동 수호 사자상, 방공동전·백은 원보 픽토그램 현판을 갖춘 강호 전장·표호"
+  },
+  {
+    "id": "mu-f18-bld-bamboo-hermit-cottage",
+    "name": "은거 고수 죽림초당",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "building",
+      "hermitage",
+      "bamboo",
+      "cottage",
+      "tea"
+    ],
+    "description": "청죽 수풀에 둘러싸인 억새 초가·청기와 용마루 지붕과 청죽 서까래, 청자 격자 원창과 처마 밑 조롱박, 석조 다탁 툇마루와 남향 죽세공 사립문을 갖춘 은거 고수의 죽림초당"
+  }
+]

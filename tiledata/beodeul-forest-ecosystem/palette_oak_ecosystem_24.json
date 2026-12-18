@@ -1,0 +1,21 @@
+{
+  "name": "beodeul-oak-ecosystem-24",
+  "description": "100% native tiledata/beodeul-stands 24-color forest ecosystem palette (6 foliage/moss + 4 bark + 5 mossy slate rock + 6 muted fungi/berries/blooms/honey + 3 forest spring water)",
+  "colors": [
+    "#94b353", "#587937", "#366324", "#254d2c", "#133120", "#071d1b",
+    "#967042", "#70502e", "#4c3620", "#2e2016",
+    "#d9d2be", "#b4c8b0", "#929491", "#6f7c78", "#2b3934",
+    "#fff0c0", "#dc9f5c", "#a25a30", "#8c2a24", "#7a92c0", "#524cb1",
+    "#80b0dc", "#5088c4", "#1c4a44"
+  ],
+  "ramps": {
+    "foliage": ["#071d1b", "#133120", "#254d2c", "#366324", "#587937", "#94b353"],
+    "moss":    ["#071d1b", "#133120", "#254d2c", "#366324", "#587937", "#94b353"],
+    "bark":    ["#2e2016", "#4c3620", "#70502e", "#967042"],
+    "wood":    ["#2e2016", "#4c3620", "#70502e", "#967042"],
+    "stone":   ["#2b3934", "#6f7c78", "#929491", "#b4c8b0", "#d9d2be"],
+    "fungi":   ["#8c2a24", "#a25a30", "#dc9f5c", "#fff0c0"],
+    "bloom":   ["#1c4a44", "#524cb1", "#7a92c0", "#fff0c0"],
+    "water":   ["#1c4a44", "#5088c4", "#80b0dc", "#fff0c0"]
+  }
+}

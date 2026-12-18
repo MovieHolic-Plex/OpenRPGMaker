@@ -877,4 +877,26 @@ describe("piAgent mapBundle", () => {
       if (p.textKey) expect(baselineKeys.has(p.textKey)).toBe(false);
     }
   });
+
+  it("조수 내부 장부(assistantTodo) 변경은 mapBundleSpill·mergeMapBundles 에서 범위 밖 spill 로 보고하지 않는다", () => {
+    const base = seed();
+    const withTodoOnly = clone(base);
+    (withTodoOnly as Project & { assistantTodo?: unknown }).assistantTodo = {
+      version: 1,
+      task: "조난자 이벤트",
+      at: 1,
+      items: [],
+      memory: { resume: { key: "run-1", task: "조난자 이벤트", applied: [] } },
+    };
+    expect(mapBundleSpill(base, withTodoOnly, ["map_east"])).toEqual([]);
+    const mergedNoOp = mergeMapBundles(base, [{ mapIds: ["map_east"], project: withTodoOnly, base }]);
+    expect(mergedNoOp.spills).toEqual([]);
+    expect(changedProjectKeys(base, mergedNoOp.project)).toEqual([]);
+
+    // 실제 범위 밖 편집(map_west)은 여전히 spill 로 잡되 assistantTodo 는 끼워 넣지 않는다.
+    const withSpillAndTodo = clone(withTodoOnly);
+    withSpillAndTodo.maps.map_west!.name = "범위 밖 수정";
+    const mergedWithSpill = mergeMapBundles(base, [{ mapIds: ["map_east"], project: withSpillAndTodo, base }]);
+    expect(mergedWithSpill.spills).toEqual([{ mapIds: ["map_east"], keys: ["maps.map_west"] }]);
+  });
 });

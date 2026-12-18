@@ -149,6 +149,30 @@ export function showNameEntry(host: HTMLElement, request: NameEntryRequest): Pro
       }
     };
 
+    const syncGridVisibleRows = (): void => {
+      gridEl.style.maxHeight = "";
+      const firstRow = gridEl.querySelector<HTMLElement>(".name-entry-row");
+      if (!firstRow) return;
+      const rowHeight = firstRow.offsetHeight;
+      const availHeight = gridEl.clientHeight;
+      if (rowHeight <= 0 || availHeight <= 0) return;
+      const styles = typeof window !== "undefined" && typeof window.getComputedStyle === "function"
+        ? window.getComputedStyle(gridEl)
+        : null;
+      const padTop = Number.parseFloat(styles?.paddingTop ?? "0") || 0;
+      const padBottom = Number.parseFloat(styles?.paddingBottom ?? "0") || 0;
+      const borderTop = Number.parseFloat(styles?.borderTopWidth ?? "0") || 0;
+      const borderBottom = Number.parseFloat(styles?.borderBottomWidth ?? "0") || 0;
+      const rowGap = Number.parseFloat(styles?.rowGap ?? styles?.gap ?? "0") || 0;
+      const chromeHeight = padTop + padBottom + borderTop + borderBottom;
+      const totalRows = pageById(pageId).rows.length;
+      const innerAvail = availHeight - padTop - padBottom;
+      const fitRows = Math.max(1, Math.min(totalRows, Math.floor((innerAvail + rowGap) / (rowHeight + rowGap))));
+      if (fitRows >= totalRows) return;
+      const snappedHeight = Math.ceil(chromeHeight + fitRows * rowHeight + Math.max(0, fitRows - 1) * rowGap);
+      gridEl.style.maxHeight = `${snappedHeight}px`;
+    };
+
     const renderGrid = (): void => {
       clearChildren(gridEl);
       const page = pageById(pageId);
@@ -177,6 +201,7 @@ export function showNameEntry(host: HTMLElement, request: NameEntryRequest): Pro
         });
         gridEl.append(rowEl);
       });
+      syncGridVisibleRows();
     };
 
     const highlight = (): void => {
@@ -240,6 +265,7 @@ export function showNameEntry(host: HTMLElement, request: NameEntryRequest): Pro
       typingInput.focus();
     };
 
+    let resizeObserver: ResizeObserver | null = null;
     const finish = (): void => {
       if (finishing) return;
       finishing = true;
@@ -247,6 +273,8 @@ export function showNameEntry(host: HTMLElement, request: NameEntryRequest): Pro
       // 빈 이름이면 기존 이름을 유지한다(RM2K3 동작).
       const result = clampName(value.trim().length > 0 ? value : request.currentName, maxLength);
       const close = (): void => {
+        resizeObserver?.disconnect();
+        resizeObserver = null;
         stopShowcase();
         overlay.remove();
         resolve(result);
@@ -368,6 +396,11 @@ export function showNameEntry(host: HTMLElement, request: NameEntryRequest): Pro
     );
     if (request.showcase) stopShowcase = mountShowcaseStage(overlay, request.showcase.hero, reduced);
     host.append(overlay);
+    syncGridVisibleRows();
+    if (typeof ResizeObserver === "function") {
+      resizeObserver = new ResizeObserver(() => syncGridVisibleRows());
+      resizeObserver.observe(overlay);
+    }
     document.addEventListener("keydown", onKey, true);
     focusInput();
   });

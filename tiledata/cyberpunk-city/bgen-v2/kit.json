@@ -1,0 +1,1257 @@
+{
+  "kitId": "cyberpunk-city-bgen-v2",
+  "title": "사이버펑크 시티(cyberpunk_city) 평옥상 조립형 중소형(S·M) 스트리트 건축 키트 v2",
+  "summary": "구룡 라멘 블록·리퍼닥 시술소·24시 콘비니·사이버 전당포·넷러너 카페·드론 정비고·신스 BD 바·메디마트 8종 + 31종 평옥상 모듈 부품",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "cyberpunk",
+    "neon",
+    "flat-roof",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "cp2_deck_nw",
+      "name": "사이버 평옥상 파라펫 북서",
+      "file": "cp2_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_n",
+      "name": "사이버 평옥상 파라펫 북측",
+      "file": "cp2_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_ne",
+      "name": "사이버 평옥상 파라펫 북동",
+      "file": "cp2_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_w",
+      "name": "사이버 평옥상 파라펫 서측",
+      "file": "cp2_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_c",
+      "name": "사이버 평옥상 기계 데크 중앙",
+      "file": "cp2_deck_c.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_e",
+      "name": "사이버 평옥상 파라펫 동측",
+      "file": "cp2_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_sw",
+      "name": "사이버 평옥상 네온 파라펫 남서",
+      "file": "cp2_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_s",
+      "name": "사이버 평옥상 네온 파라펫 남측",
+      "file": "cp2_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_deck_se",
+      "name": "사이버 평옥상 네온 파라펫 남동",
+      "file": "cp2_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_wall_kowloon_l",
+      "name": "구룡 풍화 콘크리트 외벽 좌측",
+      "file": "cp2_wall_kowloon_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_wall_kowloon_mA",
+      "name": "구룡 풍화 콘크리트 외벽 중앙",
+      "file": "cp2_wall_kowloon_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_wall_kowloon_r",
+      "name": "구룡 풍화 콘크리트 외벽 우측",
+      "file": "cp2_wall_kowloon_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_wall_megacorp_l",
+      "name": "메가코프 커튼월 유리 외벽 좌측",
+      "file": "cp2_wall_megacorp_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_wall_megacorp_mA",
+      "name": "메가코프 커튼월 유리 외벽 중앙",
+      "file": "cp2_wall_megacorp_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_wall_megacorp_r",
+      "name": "메가코프 커튼월 유리 외벽 우측",
+      "file": "cp2_wall_megacorp_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_wall_1f_l",
+      "name": "사이버 1층 장갑 상가 외벽 좌측",
+      "file": "cp2_wall_1f_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp2_wall_1f_mA",
+      "name": "사이버 1층 장갑 상가 외벽 중앙",
+      "file": "cp2_wall_1f_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp2_wall_1f_r",
+      "name": "사이버 1층 장갑 상가 외벽 우측",
+      "file": "cp2_wall_1f_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp2_band_neon_l",
+      "name": "시안·마젠타 네온 층간 파사드 좌측",
+      "file": "cp2_band_neon_l.png",
+      "role": "band_left",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_band_neon_m",
+      "name": "시안·마젠타 네온 층간 파사드 중앙",
+      "file": "cp2_band_neon_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_band_neon_r",
+      "name": "시안·마젠타 네온 층간 파사드 우측",
+      "file": "cp2_band_neon_r.png",
+      "role": "band_right",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp2_portal_megacorp_3w",
+      "name": "메가코프 슬라이딩 보안 유리 포털 3x2",
+      "file": "cp2_portal_megacorp_3w.png",
+      "role": "portal",
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "cp2_canopy_neon_4w",
+      "name": "시안·마젠타 네온 상가 캐노피 포털 4x3",
+      "file": "cp2_canopy_neon_4w.png",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3
+    },
+    {
+      "id": "cp2_arcade_garage_3w",
+      "name": "드론·임플란트 정비 아머드 가라지 셔터 3x2",
+      "file": "cp2_arcade_garage_3w.png",
+      "role": "arcade_bay",
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "cp2_win_ramen_store",
+      "name": "심야 네온 라멘·콘비니 발광 쇼윈도 2x2",
+      "file": "cp2_win_ramen_store.png",
+      "role": "window",
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "cp2_win_cyber_display",
+      "name": "사이버테크 홀로그램 진열 유리창 1x2",
+      "file": "cp2_win_cyber_display.png",
+      "role": "window",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_roof_billboard_3w",
+      "name": "옥상 철골 네온 홀로 빌보드 간판 3x2",
+      "file": "cp2_roof_billboard_3w.png",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "cp2_roof_penthouse_2w",
+      "name": "옥상 장갑 설비실·통신 안테나 타워 2x2",
+      "file": "cp2_roof_penthouse_2w.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "cp2_roof_hvac_2w",
+      "name": "옥상 산업용 듀얼팬 HVAC 냉각기 2x1",
+      "file": "cp2_roof_hvac_2w.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "cp2_prop_blade_sign",
+      "name": "시안·마젠타 수직 네온 블레이드 간판 1x2",
+      "file": "cp2_prop_blade_sign.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp2_prop_ac_cables",
+      "name": "외벽 실외기·냉각케이블 덕트 소품 1x2",
+      "file": "cp2_prop_ac_cables.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2
+    }
+  ],
+  "compounds": [
+    {
+      "id": "cp-bgen-kowloon-ramen-block",
+      "name": "구룡 네온 심야 라멘 블록",
+      "topology": "canopy_annex",
+      "tier": "small",
+      "w": 5,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "심야 라멘",
+        "en": "CYBER RAMEN",
+        "ja": "電脳ラーメン",
+        "zh": "霓虹拉面"
+      },
+      "description": "평옥상 HVAC 냉각기·수직 네온 블레이드 간판과 1층 발광 라멘 쇼윈도·네온 캐노피를 갖춘 5×7 구룡 심야 라멘 상가 블록.",
+      "tags": [
+        "cyberpunk",
+        "ramen",
+        "kowloon",
+        "shophouse",
+        "small"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_penthouse_2w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp2_roof_hvac_2w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp2_wall_kowloon_l",
+          "mids": [
+            "cp2_wall_kowloon_mA"
+          ],
+          "right": "cp2_wall_kowloon_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_canopy_neon_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp2_prop_blade_sign",
+          "x": 4,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-ripperdoc-parlor",
+      "name": "시안 네온 뒷골목 리퍼닥 시술소",
+      "topology": "canopy_annex",
+      "tier": "small",
+      "w": 6,
+      "h": 6,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "리퍼닥 시술소",
+        "en": "RIPPERDOC",
+        "ja": "リパードク",
+        "zh": "义体诊所"
+      },
+      "description": "옥상 장갑 설비실·안테나와 시안 네온 띠장, 슬라이딩 보안 유리문·홀로그램 진열창을 갖춘 6×6 뒷골목 리퍼닥 시술소.",
+      "tags": [
+        "cyberpunk",
+        "ripperdoc",
+        "clinic",
+        "alley",
+        "small"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_penthouse_2w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cp2_wall_megacorp_l",
+          "mids": [
+            "cp2_wall_megacorp_mA"
+          ],
+          "right": "cp2_wall_megacorp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_portal_megacorp_3w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "cp2_win_cyber_display",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp2_prop_ac_cables",
+          "x": 0,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-neon-konbini-24h",
+      "name": "24시 네온 사이버 편의점 콘비니",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 6,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "24시 콘비니",
+        "en": "24H KONBINI",
+        "ja": "電脳コンビニ",
+        "zh": "24时便利店"
+      },
+      "description": "옥상 대형 네온 홀로 빌보드와 커튼월 상층부, 4칸 발광 캐노피 입구·쇼윈도가 이어진 6×7 24시 사이버 편의점.",
+      "tags": [
+        "cyberpunk",
+        "konbini",
+        "convenience",
+        "shop",
+        "small"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_billboard_3w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "cp2_wall_megacorp_l",
+          "mids": [
+            "cp2_wall_megacorp_mA"
+          ],
+          "right": "cp2_wall_megacorp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_canopy_neon_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cp2_win_ramen_store",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp2_prop_blade_sign",
+          "x": 5,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-cyber-pawnshop",
+      "name": "구룡 3층 사이버 전당포·칩숍",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 6,
+      "h": 7,
+      "door": {
+        "dx": 1,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "사이버 전당포",
+        "en": "CHIP PAWN",
+        "ja": "電脳質屋",
+        "zh": "赛博当铺"
+      },
+      "description": "우측 단차 콘크리트 설비 타워와 옥상 HVAC·수직 블레이드 간판, 1층 보안 유리 입구·칩 진열창을 갖춘 6×7 전당포.",
+      "tags": [
+        "cyberpunk",
+        "pawnshop",
+        "chips",
+        "kowloon",
+        "medium"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_hvac_2w",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "cp2_wall_kowloon_l",
+          "mids": [
+            "cp2_wall_kowloon_mA"
+          ],
+          "right": "cp2_wall_kowloon_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_mA"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_penthouse_2w",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 3,
+          "w": 2,
+          "left": "cp2_wall_kowloon_mA",
+          "mids": [
+            "cp2_wall_kowloon_mA"
+          ],
+          "right": "cp2_wall_kowloon_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "left": "cp2_wall_1f_mA",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_portal_megacorp_3w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cp2_win_cyber_display",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp2_prop_blade_sign",
+          "x": 3,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-netrunner-cafe",
+      "name": "넷러너 사이버덱 카페·PC방",
+      "topology": "canopy_annex",
+      "tier": "medium",
+      "w": 7,
+      "h": 7,
+      "door": {
+        "dx": 2,
+        "dy": 6,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "넷러너 카페",
+        "en": "NET CAFE",
+        "ja": "ネットカフェ",
+        "zh": "黑客网咖"
+      },
+      "description": "옥상 대형 네온 홀로 빌보드와 2층 메가코프 커튼월 유리, 시안·마젠타 네온 파사드 띠장과 중앙 보안 포털을 갖춘 7×7 넷카페.",
+      "tags": [
+        "cyberpunk",
+        "netrunner",
+        "cafe",
+        "pcbang",
+        "medium"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_billboard_3w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "left": "cp2_wall_megacorp_l",
+          "mids": [
+            "cp2_wall_megacorp_mA"
+          ],
+          "right": "cp2_wall_megacorp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "cp2_band_neon_l",
+          "mids": [
+            "cp2_band_neon_m"
+          ],
+          "right": "cp2_band_neon_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_portal_megacorp_3w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp2_win_cyber_display",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp2_win_cyber_display",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "cp2_prop_ac_cables",
+          "x": 6,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-drone-repair-garage",
+      "name": "드론·임플란트 정비 가라지 공방",
+      "topology": "arcade_hall",
+      "tier": "medium",
+      "w": 8,
+      "h": 7,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 4,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "드론 정비고",
+        "en": "DRONE GARAGE",
+        "ja": "ドローン整備",
+        "zh": "无人机车库"
+      },
+      "description": "평옥상 듀얼 HVAC·통신 설비실과 좌측 아머드 롤업 셔터 정비 베이, 우측 보안 출입 포털을 결합한 8×7 산업형 정비 공방.",
+      "tags": [
+        "cyberpunk",
+        "garage",
+        "drone",
+        "workshop",
+        "medium"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_hvac_2w",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp2_roof_penthouse_2w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "cp2_wall_kowloon_l",
+          "mids": [
+            "cp2_wall_kowloon_mA"
+          ],
+          "right": "cp2_wall_kowloon_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_arcade_garage_3w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cp2_portal_megacorp_3w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cp2_prop_ac_cables",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp2_prop_blade_sign",
+          "x": 7,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-synth-bd-bar",
+      "name": "신스웨이브 브레인댄스 네온 바",
+      "topology": "asymmetric_tower_l",
+      "tier": "medium",
+      "w": 7,
+      "h": 8,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "신스 BD 바",
+        "en": "SYNTH BAR",
+        "ja": "シンセバー",
+        "zh": "合成酒吧"
+      },
+      "description": "좌측 3층 비대칭 글래스 타워와 옥상 네온 빌보드, 층간 마젠타·시안 발광 띠장과 4칸 네온 클럽 캐노피 입구를 갖춘 7×8 나이트 바.",
+      "tags": [
+        "cyberpunk",
+        "bar",
+        "braindance",
+        "nightclub",
+        "medium"
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_penthouse_2w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "left": "cp2_wall_megacorp_l",
+          "mids": [
+            "cp2_wall_megacorp_mA"
+          ],
+          "right": "cp2_wall_megacorp_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "cp2_band_neon_l",
+          "mids": [
+            "cp2_band_neon_m"
+          ],
+          "right": "cp2_band_neon_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_mA"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_roof_billboard_3w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 4,
+          "left": "cp2_wall_megacorp_mA",
+          "mids": [
+            "cp2_wall_megacorp_mA"
+          ],
+          "right": "cp2_wall_megacorp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 4,
+          "left": "cp2_wall_1f_mA",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_canopy_neon_4w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "cp2_prop_blade_sign",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "cp2_prop_blade_sign",
+          "x": 6,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-corp-medimart",
+      "name": "메가코프 스트리트 메디마트 중정관",
+      "topology": "courtyard_u",
+      "tier": "medium",
+      "w": 8,
+      "h": 8,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 3,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "메디마트",
+        "en": "MEDI-MART",
+        "ja": "メディマート",
+        "zh": "医疗商城"
+      },
+      "description": "ㄷ자 평옥상 메가코프 커튼월 좌우 윙이 중앙 후퇴 보안 유리 포털과 전면 광장을 감싸는 8×8 메디마트 중정관.",
+      "tags": [
+        "cyberpunk",
+        "megacorp",
+        "medimart",
+        "courtyard",
+        "medium"
+      ],
+      "passableCells": [
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 2,
+          "h": 5,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 1,
+          "w": 2,
+          "h": 5,
+          "nw": "cp2_deck_nw",
+          "n": "cp2_deck_n",
+          "ne": "cp2_deck_ne",
+          "w_edge": "cp2_deck_w",
+          "center": "cp2_deck_c",
+          "e_edge": "cp2_deck_e",
+          "sw": "cp2_deck_sw",
+          "s": "cp2_deck_s",
+          "se": "cp2_deck_se"
+        },
+        {
+          "part": "cp2_deck_n",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "cp2_deck_n",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "cp2_deck_c",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "cp2_deck_c",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "cp2_roof_billboard_3w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 4,
+          "left": "cp2_wall_megacorp_mA",
+          "mids": [
+            "cp2_wall_megacorp_mA"
+          ],
+          "right": "cp2_wall_megacorp_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 4,
+          "left": "cp2_wall_1f_mA",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_mA"
+        },
+        {
+          "part": "cp2_portal_megacorp_3w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 2,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 2,
+          "left": "cp2_wall_1f_l",
+          "mids": [
+            "cp2_wall_1f_mA"
+          ],
+          "right": "cp2_wall_1f_r"
+        },
+        {
+          "part": "cp2_win_cyber_display",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cp2_win_cyber_display",
+          "x": 7,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

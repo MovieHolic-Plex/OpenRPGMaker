@@ -1,0 +1,4594 @@
+{
+  "packId": "world-obj-prehistoric-ph02",
+  "title": "선사 시대 PH02 — 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 선사 시대 RPG objects (쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지, 100 sprites)",
+  "description": "선사 시대 PH02 (쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "prehistoric",
+    "선사 시대",
+    "ph02",
+    "3/4",
+    "object-gen-v2",
+    "쥐라기",
+    "원시",
+    "밀림",
+    "거대",
+    "양치",
+    "소철",
+    "고대"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/prehistoric.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "ph-w02-tre-ara",
+      "name": "거대 아라우카리아 공룡소나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "거대 아라우카리아 공룡소나무 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Towering ancient araucaria pine with tiered umbrella-like clustered multi-lobed foliage crowns and scaly bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 아라우카리아 공룡소나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-seq",
+      "name": "태고 거대 메타세쿼이아 고목",
+      "w": 4,
+      "h": 6,
+      "type": "prop",
+      "description": "태고 거대 메타세쿼이아 고목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Massive fluted reddish-bark dawn redwood rising into layered emerald needle clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "태고 거대 메타세쿼이아 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-gnk",
+      "name": "황금잎 고대 원시 은행나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "황금잎 고대 원시 은행나무 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Broad primordial ginkgo tree with gnarled trunk and glowing golden-yellow lobed leaf clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "황금잎 고대 원시 은행나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-wol",
+      "name": "울레미 원시 침엽수",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "울레미 원시 침엽수 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tall slender prehistoric wollemi pine with bubbly dark trunk and tiered fern-like needle sprays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "울레미 원시 침엽수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-pod",
+      "name": "이끼 드리운 나한송 고목",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "이끼 드리운 나한송 고목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Twisted mossy podocarp conifer with hanging pale lichen tendrils and rich deep-green canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "이끼 드리운 나한송 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-cyp",
+      "name": "늪지 거대 낙우송 고목",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "늪지 거대 낙우송 고목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Buttress-rooted prehistoric bald cypress with knobby knees and feathery emerald foliage tiers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "늪지 거대 낙우송 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-yng",
+      "name": "어린 아라우카리아 묘목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "어린 아라우카리아 묘목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Young conical prehistoric conifer sapling with bright emerald clustered whorls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "어린 아라우카리아 묘목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-twg",
+      "name": "쌍둥이 줄기 고대 소나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "쌍둥이 줄기 고대 소나무 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Twin-trunked ancient conifer sharing dense overlapping emerald needle clouds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "쌍둥이 줄기 고대 소나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-ded",
+      "name": "벼락 맞은 백골 고대 거목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "벼락 맞은 백골 고대 거목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Bleached splintered prehistoric deadwood snag wrapped in creeping emerald moss and vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "벼락 맞은 백골 고대 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-tre-aut",
+      "name": "단풍 든 원시 메타세쿼이아",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "단풍 든 원시 메타세쿼이아 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Rust-orange and amber autumn prehistoric redwood with richly textured multi-lobed canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "단풍 든 원시 메타세쿼이아"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-gnt",
+      "name": "거대 딕소니아 나무고사리",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 딕소니아 나무고사리 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Thick fibrous dark trunk crowned by radiating layered arching emerald fern fronds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 딕소니아 나무고사리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-cyc",
+      "name": "황금 구과 대형 선사 소철",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "황금 구과 대형 선사 소철 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Armored pineapple-textured cycad trunk topped with stiff emerald fronds and golden central cone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "황금 구과 대형 선사 소철"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-dbl",
+      "name": "쌍두 소철나무 군락",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쌍두 소철나무 군락 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Forked twin-crown prehistoric cycad rising from mossy soil with pale fern fiddleheads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "쌍두 소철나무 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-plm",
+      "name": "태고 부채잎 원시 야자",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "태고 부채잎 원시 야자 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Curved ringed prehistoric palm supporting broad pleated fan-shaped leaf clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "태고 부채잎 원시 야자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-ben",
+      "name": "꽃 피는 베네티테스 소철",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "꽃 피는 베네티테스 소철 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Ancient bennettitalean cycad with amber flower-like cones nestled inside dark fern plumes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "꽃 피는 베네티테스 소철"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-clm",
+      "name": "거대 왕고사리 밀림 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 왕고사리 밀림 덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Lush dense mound of layered arching prehistoric bracken and coiled fiddlehead shoots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 왕고사리 밀림 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-sil",
+      "name": "은빛 잎 선사 양치나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은빛 잎 선사 양치나무 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tall slender tree-fern displaying blue-green frosted fronds with dark midribs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "은빛 잎 선사 양치나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-fid",
+      "name": "거대 태엽 고사리 새순 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 태엽 고사리 새순 군락 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Cluster of thick spiraling giant fern fiddleheads emerging from dark humus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 태엽 고사리 새순 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-low",
+      "name": "땅바닥 퍼진 양치 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "땅바닥 퍼진 양치 덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Low spreading rosette of prehistoric sword-ferns and small glossy emerald leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "땅바닥 퍼진 양치 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frn-can",
+      "name": "양치·덩굴 뒤엉킨 밀림 기둥",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "양치·덩굴 뒤엉킨 밀림 기둥 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Overgrown jungle tree-fern column wrapped in broad-leaf creepers and hanging moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "양치·덩굴 뒤엉킨 밀림 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-raf",
+      "name": "거대 진홍 라플레시아 꽃",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 진홍 라플레시아 꽃 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Massive five-petaled crimson spotted prehistoric corpse-flower resting on damp jungle floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 진홍 라플레시아 꽃"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-ptc",
+      "name": "거대 벌레잡이통풀 군락",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 벌레잡이통풀 군락 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Cluster of hanging crimson-rimmed giant pitcher traps overflowing with sweet nectar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 벌레잡이통풀 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-fly",
+      "name": "거대 톱니 파리지옥 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 톱니 파리지옥 덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Menacing cluster of oversized snap-jaw crimson-lined prehistoric flytrap heads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 톱니 파리지옥 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-sun",
+      "name": "이슬 맺힌 거대 끈끈이주걱",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이슬 맺힌 거대 끈끈이주걱 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Rosette of red-tipped sticky tentacles glistening with translucent amber dewdrop beads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "이슬 맺힌 거대 끈끈이주걱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-gnt",
+      "name": "거대 태고 포자 우산버섯",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 태고 포자 우산버섯 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Towering prehistoric giant mushroom with thick pale stalk and spotted teal-emerald cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 태고 포자 우산버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-clt",
+      "name": "발광 청록 버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 청록 버섯 군락 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tight cluster of bioluminescent cyan-teal shelf and cap mushrooms on dark bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "발광 청록 버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-puf",
+      "name": "거대 황금 포자 주머니버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 황금 포자 주머니버섯 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Bulbous cracked ochre puffball fungi venting soft pale spore puffs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 황금 포자 주머니버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-red",
+      "name": "진홍 반점 맹독 버섯 무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 반점 맹독 버섯 무리 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Bright red-and-cream spotted giant toadstools clustered amid dark emerald moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "진홍 반점 맹독 버섯 무리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-shf",
+      "name": "고목 선반버섯 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고목 선반버섯 기둥 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Mossy stump layered with overlapping orange-and-cream fan-shaped bracket fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "고목 선반버섯 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-msh-flw",
+      "name": "거대 태고 목련 원시꽃 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 태고 목련 원시꽃 덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Early Cretaceous magnolia shrub bearing oversized creamy-pink cup blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 태고 목련 원시꽃 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-cal",
+      "name": "거대 칼라미테스 속새 숲",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 칼라미테스 속새 숲 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tall segmented prehistoric horsetail reeds with radiating whorled needle rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 칼라미테스 속새 숲"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-mng",
+      "name": "버팀뿌리 태고 맹그로브 나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "버팀뿌리 태고 맹그로브 나무 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Arching stilt-rooted prehistoric swamp tree supporting a lush multi-lobed canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "버팀뿌리 태고 맹그로브 나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-cat",
+      "name": "거대 늪지 부들 갈대덤불",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 늪지 부들 갈대덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Dense stand of tall marsh reeds crowned with dark velvety brown cattail spikes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 늪지 부들 갈대덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-pad",
+      "name": "거대 빅토리아 원시 수련잎",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 빅토리아 원시 수련잎 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Broad upturned-rim giant lily pads floating with a pale pink prehistoric water blossom.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 빅토리아 원시 수련잎"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-swp-mos",
+      "name": "이끼 덮인 늪지 진흙 둔덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 덮인 늪지 진흙 둔덕 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Soggy hummock of dark peat mud blanketed in emerald cushion moss and tiny ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "이끼 덮인 늪지 진흙 둔덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-lep",
+      "name": "인목 비늘줄기 고대 석송수",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "인목 비늘줄기 고대 석송수 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Diamond-barked Carboniferous scale-tree splitting into forked mossy foliage crowns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "인목 비늘줄기 고대 석송수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-kne",
+      "name": "늪지 침엽수 호흡뿌리 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "늪지 침엽수 호흡뿌리 군락 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Cluster of knobby conical wooden cypress knees emerging from dark mire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "늪지 침엽수 호흡뿌리 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-rsh",
+      "name": "습지 골풀·수초 다발",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "습지 골풀·수초 다발 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Splayed clumps of bright emerald sedge grass and marsh reeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "습지 골풀·수초 다발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-swp-bog",
+      "name": "기포 올라오는 늪지 진흙 구덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기포 올라오는 늪지 진흙 구덩이 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Murky olive-teal bog puddle rippling with pale methane bubbles and floating reeds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "기포 올라오는 늪지 진흙 구덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-swp-log",
+      "name": "늪에 반쯤 잠긴 이끼 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "늪에 반쯤 잠긴 이끼 통나무 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Waterlogged mossy trunk protruding from dark mud with bracket fungi and tiny sprouts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "늪에 반쯤 잠긴 이끼 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-hol",
+      "name": "속 빈 거대 쓰러진 레드우드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "속 빈 거대 쓰러진 레드우드 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Massive hollow fallen redwood log draped with emerald moss, ferns, and pale mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "속 빈 거대 쓰러진 레드우드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-arc",
+      "name": "밀림 천연 뿌리·덩굴 아치",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "밀림 천연 뿌리·덩굴 아치 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Twisted living banyan-like roots arching high to form a mossy natural jungle gateway.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "밀림 천연 뿌리·덩굴 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-brg",
+      "name": "계곡 가로지른 쓰러진 고목 다리",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "계곡 가로지른 쓰러진 고목 다리 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Long weathered fallen conifer trunk serving as a mossy natural log bridge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "계곡 가로지른 쓰러진 고목 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-stp",
+      "name": "거대 고목 뿌리 그루터기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 고목 뿌리 그루터기 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Enormous flared ancient tree stump ringed by buttress roots and fern tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 고목 뿌리 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-pil",
+      "name": "쓰러진 통나무·가지 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 통나무·가지 무더기 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tangled windfall pile of snapped prehistoric branches, bark plates, and moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "쓰러진 통나무·가지 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-vin",
+      "name": "커튼처럼 늘어진 밀림 덩굴벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "커튼처럼 늘어진 밀림 덩굴벽 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Thick hanging liana curtains with broad leaves and knotted jungle vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "커튼처럼 늘어진 밀림 덩굴벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-rot",
+      "name": "버섯 핀 썩은 고목 토막",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버섯 핀 썩은 고목 토막 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Crumbling dark cedar log encrusted with golden shelf mushrooms and bright lichen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "버섯 핀 썩은 고목 토막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-rut",
+      "name": "땅 위 뻗은 거대 뿌리 줄기",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "땅 위 뻗은 거대 뿌리 줄기 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Thick gnarled mossy surface root snaking across jungle floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "땅 위 뻗은 거대 뿌리 줄기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-log-cnv",
+      "name": "쓰러진 나무 속 천연 은신처",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "쓰러진 나무 속 천연 은신처 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Giant uprooted root-ball and leaning trunk forming a shaded mossy hollow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "쓰러진 나무 속 천연 은신처"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-log-brc",
+      "name": "바위 감싼 교살 덩굴 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바위 감싼 교살 덩굴 기둥 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Mossy basalt boulder tightly caged by thick woody climbing prehistoric vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "바위 감싼 교살 덩굴 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-bry",
+      "name": "진홍 태고 야생 열매 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "진홍 태고 야생 열매 덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Dense leafy prehistoric shrub speckled with bright crimson berry clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "진홍 태고 야생 열매 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-gld",
+      "name": "황금 과실 달린 소철 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 과실 달린 소철 관목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Low glossy-leaved bush carrying glowing golden-orange prehistoric fruits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "황금 과실 달린 소철 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-rot",
+      "name": "거대 식용 야생 뿌리 덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 식용 야생 뿌리 덩이 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Broad-leaved wild tuber plant with bulbous ochre roots peeking above rich soil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 식용 야생 뿌리 덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-sap",
+      "name": "황금 수액 흐르는 원시 고목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 수액 흐르는 원시 고목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Thick ancient conifer oozing glistening golden-amber resin streams down scarred bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "황금 수액 흐르는 원시 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-hrb",
+      "name": "향기로운 태고 약초 꽃밭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "향기로운 태고 약초 꽃밭 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Patch of broad emerald medicinal leaves dotted with pale teal-and-yellow blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "향기로운 태고 약초 꽃밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-nut",
+      "name": "거대 솔방울·견과 떨어진 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 솔방울·견과 떨어진 덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Low fern edge scattered with oversized woody araucaria cones and edible nuts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 솔방울·견과 떨어진 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-ban",
+      "name": "거대 야생 바나나형 광엽초",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 야생 바나나형 광엽초 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Cluster of towering paddle-shaped prehistoric banana-like leaves with hanging fruit stalk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 야생 바나나형 광엽초"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-msh",
+      "name": "식용 황금 꾀꼬리버섯 무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식용 황금 꾀꼬리버섯 무리 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tidy patch of warm golden-orange fluted chanterelle mushrooms in soft moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "식용 황금 꾀꼬리버섯 무리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-hny",
+      "name": "고목 속 야생 원시 벌집",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고목 속 야생 원시 벌집 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Split mossy tree trunk housing dripping golden honeycomb combs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "고목 속 야생 원시 벌집"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-frg-bmb",
+      "name": "단단한 원시 마디줄기 숲",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "단단한 원시 마디줄기 숲 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tight stand of thick pale-green jointed prehistoric reed stalks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "단단한 원시 마디줄기 숲"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-big",
+      "name": "거대 용각류 진흙 알 둥지",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 용각류 진흙 알 둥지 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Wide circular mound of packed clay and ferns cradling six large speckled sauropod eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 용각류 진흙 알 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-rap",
+      "name": "수각류 깃털·가지 공룡 둥지",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수각류 깃털·가지 공룡 둥지 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Twisted twig-and-fern bowl nest holding four elongated teal-speckled raptor eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "수각류 깃털·가지 공룡 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-htc",
+      "name": "부화 중인 깨진 공룡알 둥지",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부화 중인 깨진 공룡알 둥지 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Mossy fern nest with half-cracked cream eggshells and fresh claw prints around the rim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "부화 중인 깨진 공룡알 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-ptr",
+      "name": "절벽 위 익룡 나뭇가지 둥지",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "절벽 위 익룡 나뭇가지 둥지 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Rugged rocky perch crowned with woven branches, pale feathers, and spotted pterosaur eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "절벽 위 익룡 나뭇가지 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-mnd",
+      "name": "발효 낙엽 공룡 부화 둔덕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발효 낙엽 공룡 부화 둔덕 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Steaming compost-mound incubator nest packed with warm rotting ferns and buried eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "발효 낙엽 공룡 부화 둔덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-shl",
+      "name": "깨진 거대 공룡알 껍질 무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 거대 공룡알 껍질 무더기 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Scatter of jagged bleached-and-speckled hatched eggshell halves on mossy dirt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "깨진 거대 공룡알 껍질 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-den",
+      "name": "바위 밑 육식공룡 은신 굴",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "바위 밑 육식공룡 은신 굴 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Low mossy basalt overhang shadowed inside with scattered gnawed bones outside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "바위 밑 육식공룡 은신 굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-rub",
+      "name": "초식공룡 등 긁는 거대 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "초식공룡 등 긁는 거대 바위 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Smoothly polished granite boulder surrounded by shed scales and trampled fern shoots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "초식공룡 등 긁는 거대 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-nst-wal",
+      "name": "공룡 진흙 목욕 웅덩이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공룡 진흙 목욕 웅덩이 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Wide sunken mud-wallow puddle ringed by giant three-toed dinosaur footprints.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "공룡 진흙 목욕 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-nst-cch",
+      "name": "육식공룡 먹이 숨김 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "육식공룡 먹이 숨김 덤불 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Crushed fern hollow partly covering giant bleached ribs and mossy stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "육식공룡 먹이 숨김 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-fll",
+      "name": "이끼 절벽 작은 폭포 바위",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "이끼 절벽 작은 폭포 바위 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tiered mossy basalt rockfall cascading foamy cyan-white spring water into a basin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "이끼 절벽 작은 폭포 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-pol",
+      "name": "맑은 에메랄드 밀림 옹달샘",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "맑은 에메랄드 밀림 옹달샘 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Natural stone-rimmed jungle spring brimming with translucent teal water and pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "맑은 에메랄드 밀림 옹달샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-stp",
+      "name": "이끼 낀 계곡 징검돌 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 계곡 징검돌 열 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Four flat mossy stepping stones arranged across damp shallow stream bed.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "이끼 낀 계곡 징검돌 열"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-wat-mos",
+      "name": "물보라 젖은 이끼 바위군",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물보라 젖은 이끼 바위군 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Dark glistening river boulders draped in lush emerald moss and tiny water ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "물보라 젖은 이끼 바위군"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-dri",
+      "name": "계곡 표류 유목·자갈 무더기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "계곡 표류 유목·자갈 무더기 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Bleached tangled driftwood limbs jammed against smooth pale river cobbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "계곡 표류 유목·자갈 무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-spg",
+      "name": "바위 틈 솟아오르는 약수샘",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바위 틈 솟아오르는 약수샘 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Mossy rock cleft pouring a crisp sparkling rivulet into a fern-lined hollow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "바위 틈 솟아오르는 약수샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-rck",
+      "name": "계곡물 깎인 아치 돌다리",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "계곡물 깎인 아치 돌다리 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Water-carved natural limestone arch draped with wet moss and hanging ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "계곡물 깎인 아치 돌다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-snd",
+      "name": "강가 자갈·조개 모래톱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강가 자갈·조개 모래톱 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Low riverbank gravel bar dotted with smooth pebbles and freshwater shells.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "강가 자갈·조개 모래톱"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-wat-plt",
+      "name": "수변 갈대·물양치 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수변 갈대·물양치 군락 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Tight streamside clump of glossy broad water-plantain leaves and reeds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "수변 갈대·물양치 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-wat-bsh",
+      "name": "물가 늘어진 태고 버들관목",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "물가 늘어진 태고 버들관목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Drooping prehistoric streamside willow shrub with trailing emerald leaf curtains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "물가 늘어진 태고 버들관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-ant",
+      "name": "거대 태고 흰개미 흙탑",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 태고 흰개미 흙탑 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Sculpted fluted terracotta-ochre giant prehistoric termite mound studded with vent holes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 태고 흰개미 흙탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-coc",
+      "name": "나무에 매달린 거대 번데기집",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "나무에 매달린 거대 번데기집 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Gnarled mossy limb suspending oversized silken amber prehistoric insect cocoons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "나무에 매달린 거대 번데기집"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-web",
+      "name": "거대 원시 거미줄 덤불 굴",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 원시 거미줄 덤불 굴 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Twin mossy trunks bridged by thick glistening concentric giant spider-silk webs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 원시 거미줄 덤불 굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-hiv",
+      "name": "절벽 틈 거대 고대 말벌집",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "절벽 틈 거대 고대 말벌집 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Layered papery grey-ochre giant hornet hive anchored to a dark mossy rock ledge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "절벽 틈 거대 고대 말벌집"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-amb",
+      "name": "호박 보석 품은 고대 수지목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "호박 보석 품은 고대 수지목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Ancient redwood trunk encrusted with glowing translucent golden amber resin nodules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "호박 보석 품은 고대 수지목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-mol",
+      "name": "거대 잠자리·지네 탈피각 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 잠자리·지네 탈피각 더미 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Translucent amber-brown shed exoskeleton of a giant prehistoric arthropod on moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 잠자리·지네 탈피각 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-bur",
+      "name": "거대 갑충 땅속 굴 입구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 갑충 땅속 굴 입구 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Funnel-shaped dark earthen burrow rimmed with excavated red clay pellets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 갑충 땅속 굴 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-trp",
+      "name": "땅속 개미귀신 모래 함정",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "땅속 개미귀신 모래 함정 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Conical sunken ochre sand funnel pit surrounded by scattered dry leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "땅속 개미귀신 모래 함정"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-bug-lgt",
+      "name": "발광 반딧불 이끼 고목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 반딧불 이끼 고목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Hollow mossy stump shimmering with tiny pale-teal bioluminescent glowworm threads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "발광 반딧불 이끼 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-bug-rot",
+      "name": "거대 곤충이 파먹은 벌집 고목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 곤충이 파먹은 벌집 고목 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Fallen timber riddled with oversized smooth beetle tunnels and pale sawdust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 곤충이 파먹은 벌집 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "ph-w02-dec-tr3",
+      "name": "거대 삼지 육식공룡 발자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 삼지 육식공룡 발자국 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Deep muddy three-toed theropod dinosaur footprint stamped into dark jungle earth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 삼지 육식공룡 발자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-sau",
+      "name": "거대 용각류 둥근 발자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 용각류 둥근 발자국 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Massive circular mud-rimmed sauropod footprint filled with rainwater.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "거대 용각류 둥근 발자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-fer",
+      "name": "밀림 바닥 양치 잎 데칼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "밀림 바닥 양치 잎 데칼 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Flat scatter of fallen emerald fern fronds and tiny forest clover.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "밀림 바닥 양치 잎 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-lvs",
+      "name": "황금 은행잎 낙엽 깔개",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 은행잎 낙엽 깔개 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Warm scatter of fan-shaped golden ginkgo leaves across dark soil.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "황금 은행잎 낙엽 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-mos",
+      "name": "바닥 퍼진 에메랄드 이끼 패치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 퍼진 에메랄드 이끼 패치 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Soft irregular carpet of velvety prehistoric forest moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "바닥 퍼진 에메랄드 이끼 패치"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-vin",
+      "name": "땅 기는 두꺼운 밀림 덩굴",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "땅 기는 두꺼운 밀림 덩굴 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Twisted woody ground vine creeping horizontally with small emerald leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "땅 기는 두꺼운 밀림 덩굴"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-flw",
+      "name": "원시 야생화 작은 꽃무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "원시 야생화 작은 꽃무리 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Low ground tuft of tiny pale-yellow and crimson prehistoric wildflowers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "원시 야생화 작은 꽃무리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-brn",
+      "name": "부러진 나뭇가지·솔방울 산포",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "부러진 나뭇가지·솔방울 산포 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Natural forest-floor debris of fallen conifer cones, bark chips, and twigs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "부러진 나뭇가지·솔방울 산포"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-pth",
+      "name": "짐승 지나간 진흙 오솔길 자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "짐승 지나간 진흙 오솔길 자국 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Worn packed-mud wildlife track with crushed fern edges.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "짐승 지나간 진흙 오솔길 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "ph-w02-dec-pdl",
+      "name": "빗물 고인 얕은 밀림 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빗물 고인 얕은 밀림 웅덩이 (선사 시대 · 쥐라기 원시 밀림·거대 양치·소철·고대 침엽수·습지) — Reflective shallow rainwater puddle rimmed with mud and floating moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "prehistoric",
+        "선사 시대",
+        "ph02_jurassic_flora_jungle",
+        "쥐라기",
+        "원시",
+        "밀림",
+        "거대",
+        "양치",
+        "소철",
+        "고대",
+        "침엽수",
+        "습지",
+        "빗물 고인 얕은 밀림 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

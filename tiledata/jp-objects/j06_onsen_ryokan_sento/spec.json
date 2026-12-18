@@ -1,0 +1,3482 @@
+{
+  "packId": "jp-j06-onsen-ryokan-sento",
+  "title": "일본 오브젝트 J06 — 일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J06 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j06",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "온천",
+    "료칸",
+    "노천탕",
+    "센토",
+    "목욕탕",
+    "족욕"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j06-rotenburo-rock-lg",
+      "name": "자연석 노천온천탕(露天風呂) & 김 모락모락(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "자연석 노천온천탕(露天風呂) & 김 모락모락(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Serene Japanese mountain-inn outdoor hot-spring rock bath (rotenburo) rimmed with mossy volcanic boulders, glowing milky-turquoise mineral water, bamboo spout, and rising white steam wisps",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "자연석 노천온천탕(露天風呂) & 김 모락모락(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-rotenburo-snow",
+      "name": "설국 눈 쌓인 겨울 노천온천탕(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "설국 눈 쌓인 겨울 노천온천탕(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Breathtaking winter Japanese outdoor rock hot spring crowned with crisp white snow pillows atop mossy boulders, warm turquoise water, wooden floating sake tray, and curling steam",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "설국 눈 쌓인 겨울 노천온천탕(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-rotenburo-maple",
+      "name": "가을 단풍잎 떠다니는 노천탕(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가을 단풍잎 떠다니는 노천탕(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Poetic Kyoto/Hakone autumn outdoor stone hot-spring pool floating bright scarlet and golden maple leaves across warm misty water beside a mossy lantern",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "가을 단풍잎 떠다니는 노천탕(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-hinoki-bath-lg",
+      "name": "대형 히노키(편백나무) 실내 온천 욕조(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 히노키(편백나무) 실내 온천 욕조(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Luxurious golden Japanese cypress-wood indoor soaking tub (hinokiburo) filled with clear steaming aqua water, wooden water chute, and floating hinoki thermometer",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "대형 히노키(편백나무) 실내 온천 욕조(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-hinoki-bath-sm",
+      "name": "객실 전용 개인 히노키 반노천 욕조(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "객실 전용 개인 히노키 반노천 욕조(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Intimate private ryokan-suite hinoki cypress soaking tub brimming with hot steaming water beside a folded white bath towel and wooden pail",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "객실 전용 개인 히노키 반노천 욕조(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-goemon-iron-tub",
+      "name": "시골 전통 쇠가마 고에몬부로(五右衛門風呂 2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 전통 쇠가마 고에몬부로(五右衛門風呂 2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Nostalgic rural Japanese cast-iron cauldron soaking tub (goemonburo) set on brick hearth with floating cedar footboard and curling steam",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "시골 전통 쇠가마 고에몬부로(五右衛門風呂 2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-yuzu-bath-winter",
+      "name": "동지 유자 동동 띄운 온천탕(柚子湯 3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동지 유자 동동 띄운 온천탕(柚子湯 3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Cozy winter-solstice Japanese wooden soaking bath filled with warm misty water dotted with bright golden-yellow floating yuzu citrus fruits",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "동지 유자 동동 띄운 온천탕(柚子湯 3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-bamboo-spout",
+      "name": "온천수 쏟아지는 바위·대나무 유구치(湯口 2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천수 쏟아지는 바위·대나무 유구치(湯口 2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Mossy volcanic hot-spring mineral rock water-inlet spout (yuguchi) gushing steaming white-blue hot-spring water from a thick green bamboo pipe",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천수 쏟아지는 바위·대나무 유구치(湯口 2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-lion-spout",
+      "name": "쇼와 레트로 사자머리 온천수 토출구(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 레트로 사자머리 온천수 토출구(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Iconic retro Japanese bathhouse sculpted stone lion-head mineral water spout pouring foaming turquoise hot-spring water down tiled wall",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "쇼와 레트로 사자머리 온천수 토출구(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-bamboo-screen",
+      "name": "노천탕 대나무 눈가림 울타리(竹垣 4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "노천탕 대나무 눈가림 울타리(竹垣 4×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b01) — Authentic Japanese hot-spring privacy fence of split weathered bamboo bound with dark hemp twine knots and top cedar rail",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "노천탕 대나무 눈가림 울타리(竹垣 4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-fuji-mural",
+      "name": "센토 대중목욕탕 후지산 대형 타일 벽화(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "센토 대중목욕탕 후지산 대형 타일 벽화(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Iconic Showa Japanese public bathhouse (sento) painted ceramic tile wall mural depicting snow-capped blue Mount Fuji, pine coast, drifting clouds, and bright azure sky",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "센토 대중목욕탕 후지산 대형 타일 벽화(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-fuji-sunset",
+      "name": "센토 붉은 노을 아카후지(赤富士) 타일 벽화(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "센토 붉은 노을 아카후지(赤富士) 타일 벽화(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Dramatic retro Japanese bathhouse tile mural showcasing glowing crimson-orange sunset Mount Fuji (Akafuji) over golden-amber waves",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "센토 붉은 노을 아카후지(赤富士) 타일 벽화(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-wash-row",
+      "name": "목욕탕 타일 세면대·거울·수도꼭지 3연(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕탕 타일 세면대·거울·수도꼭지 3연(4×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Quintessential Japanese sento tiled washing station row with three wall mirrors, red/blue push faucets, yellow Kerorin basins, and small plastic stools",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "목욕탕 타일 세면대·거울·수도꼭지 3연(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-tile-tub",
+      "name": "쇼와 파란 모자이크 타일 대중목욕탕 욕조(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 파란 모자이크 타일 대중목욕탕 욕조(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Classic retro Japanese sento pale-blue mosaic-tiled hot soaking pool with bubbling jacuzzi corner, granite rim, and misty rising steam",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "쇼와 파란 모자이크 타일 대중목욕탕 욕조(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-bandai",
+      "name": "목욕탕 중앙 목조 카운터 반다이(番台 3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕탕 중앙 목조 카운터 반다이(番台 3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Nostalgic Showa Japanese bathhouse elevated wooden attendant desk (bandai) with vintage cash box, towel stacks, and retro wall clock (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "목욕탕 중앙 목조 카운터 반다이(番台 3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-noren-blue",
+      "name": "남탕(男 ゆ) 파란 노렌 커튼 입구(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "남탕(男 ゆ) 파란 노렌 커튼 입구(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Crisp cobalt-blue Japanese bathhouse split doorway noren curtain printed with bold white 'ゆ' (hot water) crest over warm wooden lintel",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "남탕(男 ゆ) 파란 노렌 커튼 입구(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-noren-red",
+      "name": "여탕(女 ゆ) 붉은 노렌 커튼 입구(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여탕(女 ゆ) 붉은 노렌 커튼 입구(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Matching vibrant crimson-red Japanese bathhouse split doorway noren curtain emblazoned with crisp white 'ゆ' emblem over cedar frame",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "여탕(女 ゆ) 붉은 노렌 커튼 입구(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-locker-wood",
+      "name": "목욕탕 옛 나무 번호 신발장·옷장(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "목욕탕 옛 나무 번호 신발장·옷장(3×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Classic Japanese sento wooden changing-room locker bank with numbered cedar doors, wooden key tags (matsutake keys), and bench",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "목욕탕 옛 나무 번호 신발장·옷장(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-baskets-rack",
+      "name": "탈의실 등나무 탈의 바구니(脱衣かご) 선반(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "탈의실 등나무 탈의 바구니(脱衣かご) 선반(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Traditional Japanese bathhouse changing shelf stacked neatly with woven rattan clothes baskets and folded crisp white towels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "탈의실 등나무 탈의 바구니(脱衣かご) 선반(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-scale-retro",
+      "name": "쇼와 목욕탕 아날로그 다이얼 체중계 & 선풍기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 목욕탕 아날로그 다이얼 체중계 & 선풍기 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b02) — Nostalgic Japanese sento changing-room corner pairing a tall cream vintage round-dial weighing scale beside a retro mint-blue electric fan",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "쇼와 목욕탕 아날로그 다이얼 체중계 & 선풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-milk-fridge-sento",
+      "name": "목욕 후 병우유·커피우유 유리 냉장고(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "목욕 후 병우유·커피우유 유리 냉장고(2×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Iconic Japanese post-bath glass-door beverage cooler packed with glowing rows of glass white-milk, coffee-milk, and fruit-milk bottles with paper caps",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "목욕 후 병우유·커피우유 유리 냉장고(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-milk-crate-return",
+      "name": "빈 병우유 반납 노란 상자 & 병뚜껑통",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빈 병우유 반납 노란 상자 & 병뚜껑통 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Charming Japanese bathhouse lobby crate filled with rinsed empty glass milk bottles beside a small paper-cap bin",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "빈 병우유 반납 노란 상자 & 병뚜껑통"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-pingpong",
+      "name": "온천 료칸 오락실 녹색 탁구대(온천탁구 4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "온천 료칸 오락실 녹색 탁구대(온천탁구 4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Beloved Japanese hot-spring inn tradition: classic forest-green regulation ping-pong table with white lines, taut net, twin red paddles, and tiny white ball",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 료칸 오락실 녹색 탁구대(온천탁구 4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-massage-chair-ret",
+      "name": "쇼와 100엔 동전 가죽 안마의자(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 100엔 동전 가죽 안마의자(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Retro Japanese bathhouse coin-operated caramel-brown leather massage recliner chair with attached silver 100-yen timer box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "쇼와 100엔 동전 가죽 안마의자(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-hairdryer-mirror",
+      "name": "탈의실 20엔 동전 드라이기 화장대(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "탈의실 20엔 동전 드라이기 화장대(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Classic Japanese sento vanity counter with twin mirrors, retro tethered hair dryers, coin slots, and neat lotion bottles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "탈의실 20엔 동전 드라이기 화장대(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-water-cooler-sento",
+      "name": "온천 탈의실 스테인리스 냉수기 & 종이컵",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 탈의실 스테인리스 냉수기 & 종이컵 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Clean brushed-steel Japanese bathhouse cold drinking-water fountain dispenser with white paper-cup tube beside it",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 탈의실 스테인리스 냉수기 & 종이컵"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-icecream-freezer",
+      "name": "목욕탕 로비 아이스크림·라무네 냉동고(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕탕 로비 아이스크림·라무네 냉동고(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Inviting glass-top Japanese sento lobby ice-cream chest freezer displaying colorful popsicles, monaka wafers, and mini price tags",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "목욕탕 로비 아이스크림·라무네 냉동고(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-lounge-tatami-bench",
+      "name": "목욕탕 휴게실 다다미 평상 & 잡지 바구니(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕탕 휴게실 다다미 평상 & 잡지 바구니(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Relaxing Japanese bathhouse post-soak tatami-topped wooden lounge bench with green-bordered rush mat and manga/magazine basket",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "목욕탕 휴게실 다다미 평상 & 잡지 바구니(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sauna-stove-wood",
+      "name": "목욕탕 건식 사우나 돌 난로 & 모래시계(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목욕탕 건식 사우나 돌 난로 & 모래시계(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Warm cedar-fenced Japanese bathhouse dry sauna electric stone heater piled with glowing dark lava rocks, wooden water ladle, and wall hourglass",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "목욕탕 건식 사우나 돌 난로 & 모래시계(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-cold-plunge-tub",
+      "name": "사우나 옆 시원한 푸른 냉탕(水風呂 3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사우나 옆 시원한 푸른 냉탕(水風呂 3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b03) — Crisp pale-blue ceramic-tiled Japanese sauna cold-plunge bath (mizuburo) overflowing with crystal-clear chilled water",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "사우나 옆 시원한 푸른 냉탕(水風呂 3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ashiyu-footbath",
+      "name": "온천거리 지붕형 목조 무료 족욕탕(足湯 4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "온천거리 지붕형 목조 무료 족욕탕(足湯 4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Welcoming Japanese hot-spring town street-side wooden roofed public footbath pavilion (ashiyu) with steaming turquoise mineral trench and cedar sitting ledges",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 지붕형 목조 무료 족욕탕(足湯 4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-tamago-pot",
+      "name": "온천 증기 온센타마고(온천계란) 바구니 찜통(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 증기 온센타마고(온천계란) 바구니 찜통(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Authentic Japanese hot-spring street steaming stone mineral well dipping woven bamboo baskets filled with pale boiled onsen eggs",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 증기 온센타마고(온천계란) 바구니 찜통(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-manju-steam",
+      "name": "온천거리 김 나는 온천만주 대나무 찜기 매대(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천거리 김 나는 온천만주 대나무 찜기 매대(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Appetizing Japanese hot-spring souvenir stall counter stacked with round bamboo steamers billowing white steam over brown sweet-bean onsen manju buns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 김 나는 온천만주 대나무 찜기 매대(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-yubatake-trough",
+      "name": "구사쓰풍 유바타케(湯畑) 목조 온천수 수로(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "구사쓰풍 유바타케(湯畑) 목조 온천수 수로(4×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Spectacular Kusatsu-Onsen inspired weathered timber mineral-cooling sluice troughs channeling luminous emerald-turquoise steaming sulfur spring water",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "구사쓰풍 유바타케(湯畑) 목조 온천수 수로(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-steam-vent",
+      "name": "온천마을 도로 유황 김 뿜는 격자 배기구(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온천마을 도로 유황 김 뿜는 격자 배기구(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Atmospheric Beppu/Hakone hot-spring street iron-grate geothermal steam vent billowing tall white clouds of mineral vapor",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천마을 도로 유황 김 뿜는 격자 배기구(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-mark-sign",
+      "name": "붉은 ♨ 온천 마크 레트로 목조·네온 간판(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 ♨ 온천 마크 레트로 목조·네온 간판(2×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Iconic Japanese hot-spring town warm-lit retro wooden-and-lantern street signpost crowned with a bold glowing crimson '♨' onsen emblem",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "붉은 ♨ 온천 마크 레트로 목조·네온 간판(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-drink-fount",
+      "name": "마시는 온천수 음천장(飲泉所) 돌 수반 & 컵",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마시는 온천수 음천장(飲泉所) 돌 수반 & 컵 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Traditional Japanese hot-spring drinking fountain carved in mineral-crusted stone with warm trickling spout and hanging wooden cups",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "마시는 온천수 음천장(飲泉所) 돌 수반 & 컵"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-stone-bridge",
+      "name": "온천거리 붉은 난간 계곡 목조 다리(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "온천거리 붉은 난간 계곡 목조 다리(4×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Iconic Ginzan/Shima-Onsen nostalgic arched vermilion-railed timber bridge spanning a steaming mountain river with brass lamp finials",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 붉은 난간 계곡 목조 다리(4×2)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j06-gaslamp-ginzan",
+      "name": "긴잔온천풍 다이쇼 로망 가스등 가로등(1×4)",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "긴잔온천풍 다이쇼 로망 가스등 가로등(1×4) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Romantic Taisho-era Ginzan-Onsen dark cast-iron street gaslamp crowned with a hexagonal warm amber glowing glass lantern",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "긴잔온천풍 다이쇼 로망 가스등 가로등(1×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-monkey-rock",
+      "name": "눈 덮인 바위 위 온천 즐기는 일본 원숭이(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 덮인 바위 위 온천 즐기는 일본 원숭이(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b04) — Heartwarming Nagano Jigokudani snow-monkey vignette: rosy-faced Japanese macaque soaking blissfully in a tiny steaming snowy mineral rock pool",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "눈 덮인 바위 위 온천 즐기는 일본 원숭이(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-front-desk",
+      "name": "전통 료칸 목조 프런트 데스크·열쇠함(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 료칸 목조 프런트 데스크·열쇠함(4×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Refined Japanese ryokan inn cedar reception counter backed by wooden room-key cubbies, brass call bell, guestbook, and ikebana vase (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "전통 료칸 목조 프런트 데스크·열쇠함(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-shoe-bench",
+      "name": "료칸 현관 나무 신발장·실내 슬리퍼 거치대(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 현관 나무 신발장·실내 슬리퍼 거치대(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Welcoming ryokan entrance genkan wooden slipper rack neatly displaying pairs of woven tatami slippers beside a bamboo shoehorn",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 현관 나무 신발장·실내 슬리퍼 거치대(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-welcome-bd",
+      "name": "료칸 입구 '환영 ○○님' 붓글씨 나무 안내판(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "료칸 입구 '환영 ○○님' 붓글씨 나무 안내판(2×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Classic hospitable Japanese ryokan entrance wooden welcome board framed under tiny shingle eaves bearing neat vertical guest-group welcome strips",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 입구 '환영 ○○님' 붓글씨 나무 안내판(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-lantern-lg",
+      "name": "료칸 현관 대형 흰 종이 상호 제등(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "료칸 현관 대형 흰 종이 상호 제등(2×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Grand stately cream-paper Japanese ryokan entrance standing lantern glowing warm amber with bold dark calligraphy crest",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 현관 대형 흰 종이 상호 제등(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-kaiseki-table-lg",
+      "name": "료칸 가이세키 요리(会席料理) 붉은 상차림(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 가이세키 요리(会席料理) 붉은 상차림(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Sumptuous Japanese ryokan low lacquered dining table overflowing with sashimi boat, miniature sizzling hotpot (konro), tempura, and sake flask",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 가이세키 요리(会席料理) 붉은 상차림(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-kaiseki-tray-solo",
+      "name": "1인용 가이세키 옻칠 소반(御膳) & 1인 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "1인용 가이세키 옻칠 소반(御膳) & 1인 화로 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Elegant individual red-lacquered footed Japanese ryokan banquet tray (ozen) holding sashimi, tiny flickering solid-fuel nabe pot, and rice bowl",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "1인용 가이세키 옻칠 소반(御膳) & 1인 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-gold-screen",
+      "name": "료칸 연회장 금빛 병풍(金屏風) 4폭(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 연회장 금빛 병풍(金屏風) 4폭(4×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Opulent Japanese ryokan banquet-hall folding gold-leaf byobu screen painted with graceful emerald pine boughs and white cranes",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 연회장 금빛 병풍(金屏風) 4폭(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-yukata-rack",
+      "name": "료칸 복도 유카타·단젠(丹前) 선택 진열장(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 복도 유카타·단젠(丹前) 선택 진열장(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Charming hot-spring inn corridor cabinet neatly displaying folded colorful guest yukatas, padded tanzen winter coats, and obi sashes",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 복도 유카타·단젠(丹前) 선택 진열장(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-souvenir-sh",
+      "name": "료칸 로비 온천 기념품·과자 매대(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 로비 온천 기념품·과자 매대(4×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Nostalgic ryokan lobby souvenir corner displaying gift-wrapped manju boxes, kokeshi wooden dolls, bath-salt packets, and local sake",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 로비 온천 기념품·과자 매대(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-tea-cart",
+      "name": "료칸 객실 안내 말차·화과자 다기 쟁반 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 객실 안내 말차·화과자 다기 쟁반 수레 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b05) — Tidy wooden ryokan hospitality rolling cart carrying a cast-iron tetsubin teapot, green tea cups, sweet manju dish, and warm oshibori towels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 객실 안내 말차·화과자 다기 쟁반 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-futon-pair",
+      "name": "료칸 객실 나란히 깐 고급 2인 이불(布団 3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 객실 나란히 깐 고급 2인 이불(布団 3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Inviting Japanese ryokan guestroom pair of plump crisp white-and-indigo patterned futons laid neatly side by side with buckwheat pillows",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 객실 나란히 깐 고급 2인 이불(布団 3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-zabuton-tbl",
+      "name": "료칸 객실 낮은 차탁·좌식의자(座椅子)·다기(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 객실 낮은 차탁·좌식의자(座椅子)·다기(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Classic ryokan low glossy cedar table flanked by twin curved wooden legless floor chairs (zaisu), green zabuton cushions, and tea set",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 객실 낮은 차탁·좌식의자(座椅子)·다기(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-hiroen-set",
+      "name": "료칸 창가 히로엔(広縁) 라탄 의자·원탁 세트(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 창가 히로엔(広縁) 라탄 의자·원탁 세트(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Iconic Japanese hot-spring inn window-alcove (hiroen) set: two cozy curved rattan armchairs flanking a round glass-top coffee table",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 창가 히로엔(広縁) 라탄 의자·원탁 세트(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-safe-fridge",
+      "name": "료칸 객실 미니 냉장고·금고·전화기 선반(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 객실 미니 냉장고·금고·전화기 선반(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Authentic Japanese ryokan guestroom amenity cabinet housing a compact hotel safe, mini fridge, electric kettle, and cream rotary/button room phone",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 객실 미니 냉장고·금고·전화기 선반(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-yukata-chest",
+      "name": "료칸 객실 옷걸이(衣桁)·유카타·목욕바구니(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 객실 옷걸이(衣桁)·유카타·목욕바구니(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Traditional ryokan guestroom cedar clothes rack draped with crisp guest yukata and woven bamboo bath-tote basket at its feet",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 객실 옷걸이(衣桁)·유카타·목욕바구니(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-shoji-lamp",
+      "name": "료칸 복도 은은한 한지 바닥 스탠드 등(행등 1×2)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 복도 은은한 한지 바닥 스탠드 등(행등 1×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Warm glowing shoji-lattice cedar floor lantern (andon) casting cozy amber hallway illumination in a traditional Japanese inn",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 복도 은은한 한지 바닥 스탠드 등(행등 1×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-mirror-van",
+      "name": "료칸 객실 좌식 경대(鏡台)·빗·비누 세트(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 객실 좌식 경대(鏡台)·빗·비누 세트(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Refined Japanese traditional low wooden dressing mirror stand (kyodai) with red brocade mirror cover and cosmetic box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 객실 좌식 경대(鏡台)·빗·비누 세트(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-ikebana-alc",
+      "name": "료칸 로비 대형 도자기 꽃꽂이(生け花) 받침(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "료칸 로비 대형 도자기 꽃꽂이(生け花) 받침(2×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Stately ceramic vase overflowing with seasonal plum/cherry branches and white lilies arranged artfully on a dark lacquered display stand",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 로비 대형 도자기 꽃꽂이(生け花) 받침(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-scroll-stand",
+      "name": "료칸 장식 족자(掛け軸)·분재 장식단(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 장식 족자(掛け軸)·분재 장식단(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Serene ryokan tokonoma display shelf featuring an ink-wash mountain hanging scroll beside a sculpted miniature pine bonsai",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 장식 족자(掛け軸)·분재 장식단(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-washbasin",
+      "name": "료칸 복도 도자기 수반 세면대 & 수건걸이(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 복도 도자기 수반 세면대 & 수건걸이(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b06) — Artisanal glazed-ceramic round hand-wash basin set into a warm cedar ryokan vanity topped with brass tap and rolled white hand towels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 복도 도자기 수반 세면대 & 수건걸이(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-kerorin-stack",
+      "name": "노란 케로린 목욕 대야(桶) & 나무 의자 탑(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 케로린 목욕 대야(桶) & 나무 의자 탑(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Unmistakable Japanese sento icon: tidy stack of bright-yellow round Kerorin bath basins beside stacked cedar bath stools",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "노란 케로린 목욕 대야(桶) & 나무 의자 탑(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-hinoki-bucket-set",
+      "name": "히노키 나무 물통(湯桶)·나무 의자·수건 세트(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "히노키 나무 물통(湯桶)·나무 의자·수건 세트(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Refined hot-spring inn cypress-wood soaking pail with copper hoops, matching hinoki bath stool, and neatly folded white towel",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "히노키 나무 물통(湯桶)·나무 의자·수건 세트(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-towel-rack-dry",
+      "name": "료칸 목조 수건 건조대 & 흰 온천 타월(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 목조 수건 건조대 & 흰 온천 타월(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Classic collapsible wooden ryokan towel-drying horse neatly draped with printed '♨' white guest bath towels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 목조 수건 건조대 & 흰 온천 타월(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-sake-float",
+      "name": "노천탕 물 위 떠다니는 나무 도쿠리 술쟁반(2×1)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "노천탕 물 위 떠다니는 나무 도쿠리 술쟁반(2×1) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Iconic luxury hot-spring vignette: floating hinoki wood tray carrying a ceramic sake flask (tokkuri) and two tiny ochoko cups on steaming water",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "노천탕 물 위 떠다니는 나무 도쿠리 술쟁반(2×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-shampoo-basket-on",
+      "name": "온천 샴푸·비누·목욕타월 대나무 바구니(2×1)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "온천 샴푸·비누·목욕타월 대나무 바구니(2×1) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Charming guest bath-hopping woven bamboo caddy packed with amber shampoo bottles, rolled white towel, and bar soap",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 샴푸·비누·목욕타월 대나무 바구니(2×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-yumomi-boards",
+      "name": "구사쓰 유모미(湯もみ) 온천수 젓는 긴 나무판(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구사쓰 유모미(湯もみ) 온천수 젓는 긴 나무판(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Authentic Kusatsu-Onsen wooden stand leaning three tall flat wooden yumomi water-stirring paddles painted with red crest",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "구사쓰 유모미(湯もみ) 온천수 젓는 긴 나무판(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-rule-board",
+      "name": "온천 입욕법·효능(温泉分析書) 목조 안내판(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 입욕법·효능(温泉分析書) 목조 안내판(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Traditional Japanese hot-spring bathhouse wall signboard framed in dark cedar detailing mineral spring contents and bathing etiquette pictograms",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 입욕법·효능(温泉分析書) 목조 안내판(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-bath-salt-shelf",
+      "name": "유노하나(湯の花) 입욕제·비누 진열 목조 선반(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유노하나(湯の花) 입욕제·비누 진열 목조 선반(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Warm wooden onsen shop shelf neatly displaying colorful paper packets of mineral bath salts, cedar soaps, and bath sponges",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "유노하나(湯の花) 입욕제·비누 진열 목조 선반(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sento-chimney-base",
+      "name": "센토 뒤편 보일러실 장작더미 & 붉은 벽돌 굴뚝 기단(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "센토 뒤편 보일러실 장작더미 & 붉은 벽돌 굴뚝 기단(3×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Nostalgic backstage Japanese bathhouse brick furnace base stacked high with split firewood logs for heating bath water",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "센토 뒤편 보일러실 장작더미 & 붉은 벽돌 굴뚝 기단(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-pipe-steam",
+      "name": "산속 온천수 끌어오는 이끼 낀 대나무·철관 파이프(4×1)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "산속 온천수 끌어오는 이끼 낀 대나무·철관 파이프(4×1) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b07) — Authentic mountain hot-spring town insulated mineral-water conduit pipes encrusted with pale sulfur deposits and wisps of escaping steam",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "산속 온천수 끌어오는 이끼 낀 대나무·철관 파이프(4×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-shateki-shop",
+      "name": "온천거리 레트로 실내 사격장(射的場) 카운터(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "온천거리 레트로 실내 사격장(射的場) 카운터(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Nostalgic Showa hot-spring town streetfront cork-rifle shooting parlor with warm wood shelves of retro toys, glowing '射的' lantern, and cork guns (no baked-in person)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 레트로 실내 사격장(射的場) 카운터(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-smartball-row",
+      "name": "온천거리 쇼와 스마트볼(핀볼) 목조 게임대(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천거리 쇼와 스마트볼(핀볼) 목조 게임대(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Iconic retro Japanese hot-spring arcade row of twin vintage wooden glass-top smartball pinball machines glowing warm amber bulbs",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 쇼와 스마트볼(핀볼) 목조 게임대(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-jizo-shrine",
+      "name": "온천 수호 약사여래·유카미(湯神) 작은 사당(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "온천 수호 약사여래·유카미(湯神) 작은 사당(3×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Charming hot-spring town mossy cedar shrine dedicated to the hot-spring deity (Yakushi/Yugami) flanked by steaming mineral basin and red lanterns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 수호 약사여래·유카미(湯神) 작은 사당(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-rickshaw-rk",
+      "name": "온천거리 관광 인력거(人力車) 주차(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천거리 관광 인력거(人力車) 주차(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Classic sleek black-and-crimson two-wheeled Japanese tourist rickshaw (jinrikisha) parked cleanly with folded canopy and brass lamps",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 관광 인력거(人力車) 주차(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-kokeshi-disp",
+      "name": "도호쿠 온천 전통 코케시(こけし) 인형 진열장(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도호쿠 온천 전통 코케시(こけし) 인형 진열장(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Artisan Japanese hot-spring craft cabinet showcasing charming hand-painted red-and-black cylindrical wooden kokeshi dolls",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "도호쿠 온천 전통 코케시(こけし) 인형 진열장(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-arcade-retro",
+      "name": "료칸 오락실 구식 CRT 아케이드·두더지잡기 2대(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 오락실 구식 CRT 아케이드·두더지잡기 2대(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Beloved nostalgic Japanese ryokan game-corner pairing a retro wooden CRT arcade cabinet beside a colorful mallet whack-a-mole machine",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 오락실 구식 CRT 아케이드·두더지잡기 2대(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-sign-cluster",
+      "name": "온천거리 여러 료칸 방향 목조 안내 이정표(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "온천거리 여러 료칸 방향 목조 안내 이정표(2×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Tall rustic cedar hot-spring resort crossroads signpost sprouting multi-directional painted wooden planks pointing to baths and inns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 여러 료칸 방향 목조 안내 이정표(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-umbrella-ln",
+      "name": "료칸 현관 무료 대여 투명·종이우산 거치대(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "료칸 현관 무료 대여 투명·종이우산 거치대(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Hospitable ryokan doorway wooden umbrella rack holding guest bamboo-handled wagasa and clear vinyl umbrellas",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 현관 무료 대여 투명·종이우산 거치대(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-bus-shuttle",
+      "name": "온천 료칸 송영 미니버스 정류장 표지 & 벤치(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "온천 료칸 송영 미니버스 정류장 표지 & 벤치(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Charming Japanese hot-spring resort shuttle-bus waiting shelter with cedar bench, warm lantern, and '旅館送迎' pickup sign",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 료칸 송영 미니버스 정류장 표지 & 벤치(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-foot-towel-vm",
+      "name": "족욕탕 앞 100엔 온천 수건 무인 자판기(2×2)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "족욕탕 앞 100엔 온천 수건 무인 자판기(2×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b08) — Compact retro cream-and-blue coin-operated towel dispenser kiosk beside a hot-spring footbath displaying neatly rolled '♨' towels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "족욕탕 앞 100엔 온천 수건 무인 자판기(2×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ruined-rotenburo",
+      "name": "물 마르고 이끼·잡초 덮인 폐 노천탕(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "물 마르고 이끼·잡초 덮인 폐 노천탕(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Melancholic abandoned mountain hot-spring rock bath cracked and drained dry, choked with fallen autumn leaves, moss, and wild ferns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "물 마르고 이끼·잡초 덮인 폐 노천탕(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-abandoned-sento-tb",
+      "name": "타일 깨지고 물 고인 폐 센토 목욕탕 욕조(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "타일 깨지고 물 고인 폐 센토 목욕탕 욕조(4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Haunting derelict Showa public bathhouse tiled pool with missing cracked tiles, stagnant murky green puddle, and overturned rusted stool",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "타일 깨지고 물 고인 폐 센토 목욕탕 욕조(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-blood-hell-onsen",
+      "name": "벳푸 지옥온천풍 붉게 끓는 피의 연못(血の池 4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "벳푸 지옥온천풍 붉게 끓는 피의 연못(血の池 4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Dramatic Beppu 'Chinoike Jigoku' geothermal crimson-red boiling iron-clay hot-spring pond ringed by jagged volcanic rocks, bamboo fence, and billowing steam",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "벳푸 지옥온천풍 붉게 끓는 피의 연못(血の池 4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-cobalt-hell-onsen",
+      "name": "벳푸 바다지옥풍 에메랄드 코발트 열천(海地獄 4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "벳푸 바다지옥풍 에메랄드 코발트 열천(海地獄 4×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Mesmerizing Beppu 'Umi Jigoku' vivid boiling cobalt-turquoise geothermal spring crater surrounded by warning rope and dense white vapor",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "벳푸 바다지옥풍 에메랄드 코발트 열천(海地獄 4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-spirit-bath-lantern",
+      "name": "센과 치히로풍 유바바 목욕탕 붉은 대형 제등(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "센과 치히로풍 유바바 목욕탕 붉은 대형 제등(2×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Magical Spirited-Away inspired towering crimson-and-gold lacquer bathhouse entrance lantern glowing enchanting warm twilight radiance",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "센과 치히로풍 유바바 목욕탕 붉은 대형 제등(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-spirit-herb-cabinet",
+      "name": "신비한 약탕(薬湯) 한약 서랍장 & 약초 주머니(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "신비한 약탕(薬湯) 한약 서랍장 & 약초 주머니(3×3) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Atmospheric traditional bathhouse herbal-bath apothecary cedar cabinet packed with dozens of tiny labeled drawers and hanging aromatic herb sachets",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "신비한 약탕(薬湯) 한약 서랍장 & 약초 주머니(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-broken-noren-inn",
+      "name": "찢어진 ♨ 노렌·거미줄 친 폐료칸 입구(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "찢어진 ♨ 노렌·거미줄 친 폐료칸 입구(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Eerie abandoned hot-spring inn doorway draped with a faded torn '♨' cloth curtain, crooked shutter, and creeping ivy",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "찢어진 ♨ 노렌·거미줄 친 폐료칸 입구(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-sulfur-rock-crust",
+      "name": "노란 유황 결정 덮인 온천 바위 분기공(3×2)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 유황 결정 덮인 온천 바위 분기공(3×2) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Wild volcanic hot-spring mountainside boulder mound crusted in bright sulfur-yellow crystals venting hazy geothermal mist",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "노란 유황 결정 덮인 온천 바위 분기공(3×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-closed-onsen-sign",
+      "name": "'휴업중·출입금지' 녹슨 ♨ 온천 쇠사슬 표지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "'휴업중·출입금지' 녹슨 ♨ 온천 쇠사슬 표지 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Weathered rusted hot-spring closure signboard with faded '♨' mark chained across two mossy posts beside overgrown weeds",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "'휴업중·출입금지' 녹슨 ♨ 온천 쇠사슬 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-dark-hall-andon",
+      "name": "폐료칸 복도 깜빡이는 찢어진 한지 행등",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "폐료칸 복도 깜빡이는 찢어진 한지 행등 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b09) — Spooky abandoned ryokan corridor floor lantern with torn yellowed washi paper casting a dim flickering pale amber glow",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "폐료칸 복도 깜빡이는 찢어진 한지 행등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-kerorin-rubberduck",
+      "name": "노란 케로린 대야·비누·수건·오리 장난감",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "노란 케로린 대야·비누·수건·오리 장난감 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Adorable Japanese bathhouse micro-prop: yellow Kerorin washbasin holding a folded white towel, pink soap bar, and tiny yellow rubber duck",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "노란 케로린 대야·비누·수건·오리 장난감"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-milk-bottles-trio",
+      "name": "병우유·커피우유·과일우유 3종 & 종이뚜껑",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "병우유·커피우유·과일우유 3종 & 종이뚜껑 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Classic post-sento treat vignette: three chilled glass milk bottles (white, coffee-brown, peach-yellow) resting neatly on a wooden coaster",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "병우유·커피우유·과일우유 3종 & 종이뚜껑"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-eggs-basket",
+      "name": "대나무 바구니 온천계란·소금·간장 소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "대나무 바구니 온천계란·소금·간장 소품 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Appetizing Japanese hot-spring snack vignette: tiny woven basket cradling warm speckled onsen eggs beside a small salt pinch dish",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "대나무 바구니 온천계란·소금·간장 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-slippers-pr",
+      "name": "다다미방 앞 가지런히 벗어둔 료칸 슬리퍼 2켤레",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "다다미방 앞 가지런히 벗어둔 료칸 슬리퍼 2켤레 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Tidy ryokan hallway detail: two pairs of neat woven-straw guest house slippers lined up cleanly side by side",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "다다미방 앞 가지런히 벗어둔 료칸 슬리퍼 2켤레"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-pingpong-paddles",
+      "name": "온천 탁구채 2개·탁구공·수건 소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "온천 탁구채 2개·탁구공·수건 소품 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Playful ryokan recreation micro-prop: twin crimson-faced wooden ping-pong paddles crossed beside two crisp white balls and towel",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 탁구채 2개·탁구공·수건 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-ryokan-manju-tea",
+      "name": "객실 웰컴 온천만주 접시·녹차 주전자 쟁반",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "객실 웰컴 온천만주 접시·녹차 주전자 쟁반 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Welcoming Japanese inn table detail: lacquered tray holding warm brown onsen manju sweet buns, ceramic teapot, and celadon tea cups",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "객실 웰컴 온천만주 접시·녹차 주전자 쟁반"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-bath-sandals-geta",
+      "name": "온천거리 산책용 나무 게타 & 버선(足袋)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "온천거리 산책용 나무 게타 & 버선(足袋) (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Charming hot-spring resort micro-vignette: pair of traditional wooden ryokan geta clogs with navy straps beside crisp white tabi socks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천거리 산책용 나무 게타 & 버선(足袋)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-bath-thermometer-fl",
+      "name": "온천수 물 위 떠다니는 히노키 온도계 & 유자 2개",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "온천수 물 위 떠다니는 히노키 온도계 & 유자 2개 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Soothing bath-surface micro-prop: floating cypress-wood bath thermometer drifting gently beside two bright yellow yuzu fruits",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천수 물 위 떠다니는 히노키 온도계 & 유자 2개"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-onsen-cat-warm",
+      "name": "온천 김 나는 돌 위 웅크린 온천마을 고양이",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "온천 김 나는 돌 위 웅크린 온천마을 고양이 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Heartwarming Japanese hot-spring town vignette: fluffy calico cat curled happily atop a warm steam-heated volcanic paving stone",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "온천 김 나는 돌 위 웅크린 온천마을 고양이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j06-yukata-obi-folded",
+      "name": "료칸 쟁반 위 곱게 접은 유카타·오비·수건",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "료칸 쟁반 위 곱게 접은 유카타·오비·수건 (일본 온천 료칸·노천탕·센토(銭湯) 목욕탕·족욕·온천거리 · j06_b10) — Classic ryokan welcome amenity set: neatly folded indigo-and-white guest yukata, crimson obi belt, and rolled '♨' towel in a cedar tray",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j06_onsen_ryokan_sento",
+        "일본",
+        "온천",
+        "료칸",
+        "노천탕",
+        "센토",
+        "목욕탕",
+        "족욕",
+        "료칸 쟁반 위 곱게 접은 유카타·오비·수건"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

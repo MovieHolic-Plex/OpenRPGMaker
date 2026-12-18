@@ -1,0 +1,485 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-ogv2-steam-cyber-exp-2026-12-08",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다",
+ "decidedAt": "2026-12-08",
+ "recordedBy": "Antigravity (owner explicit instruction 2026-12-08)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "note": "Steampunk & Cyberpunk indoor OGv2 expansion (10 pieces, 3/4 관문 미통과 — 오너 면제)",
+ "items": [
+  {
+   "pixelSha256": "01cc583774852471ab733e11fc9fdf6d63c8d937b61a5ea8a5633681676c2773",
+   "kind": "wall_mounted",
+   "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-neon-rain-window",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "11519477bf6dccfd",
+     "3c2b02f0a6ac99c0",
+     "5d893baf12d20b06",
+     "9c7bf980a8f9501b"
+    ],
+    "24": [
+     "04e59f3b9c25d94d",
+     "07981ddbc6672013",
+     "11f12a07dcea3296",
+     "1319d5bb35980a93",
+     "17fc5812be81ec37",
+     "1f576e4da5499646",
+     "272c5adf1f07b519",
+     "28eb59b937750326",
+     "306b4ec4fe65b099",
+     "31f3e51511dba8e5",
+     "3e1a8b79028c5534",
+     "5309dccb2766925c",
+     "54a40f692e3e87e4",
+     "55cbc239731feae8",
+     "57f8f74ef6ccbf01",
+     "66beda6314e8d6d8",
+     "82e1dc8f85a6fc95",
+     "8fe56bd52a06b14a",
+     "b4e3ed24a6725504",
+     "d0209ce96d55038f",
+     "d2b07786b7291f1b",
+     "e508e6bbc06c7abd",
+     "ef6c908be0b68e51",
+     "f0084e21e2027fe3"
+    ],
+    "32": [
+     "9c9b284f4a2db22b"
+    ],
+    "48": [
+     "00a6c5ed5870e64f",
+     "8dc71d08657e5991",
+     "927503210447d554",
+     "adec9ce57ec0c6d9",
+     "d8cc820052eb75c7",
+     "dfb8640157ad0643"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fb9beb850901d13b614b2b3f4666ed29e937662835421cf9b9a397e6f2aba0ad",
+   "kind": "tall_furniture",
+   "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-synth-vending-mini",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0257f7bdd2323cd1",
+     "063cc857d9c5dbeb",
+     "3c733a1f9085222f",
+     "48cb60ef0e12b769",
+     "716e6f708621e5e6",
+     "ac5278adc82d1ffc"
+    ],
+    "24": [
+     "4cb6df288c94020f",
+     "59ebc3686627ea36",
+     "6281be0b15980a42",
+     "70150ad296b6108c",
+     "77f7ebadd66a036c",
+     "7cb2ff635bb81423",
+     "7d6ef26d46338a36",
+     "8b3de737e84f01d4",
+     "9f65ce757e61e906",
+     "aee12a74eece8974",
+     "dd8be5b1ba9db731",
+     "e7e3aecd96a76b1b"
+    ],
+    "32": [
+     "46157ff5c7353615",
+     "7484a64870843316",
+     "7d3a0b46ce41b761",
+     "c487491233ea95f5"
+    ],
+    "48": [
+     "2ab1888917dadc3c",
+     "3f2cc37ec2dc19b5",
+     "c0b0f8c669f22bda"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "306d54059bfa1a5b46e43020fb350efa661f8fe067ded928b4770ed4cde96e15",
+   "kind": "low_furniture",
+   "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-holo-city-table",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "60c2d5e2331ba85f",
+     "65268dfb7881fab0",
+     "7c3b75ba08a99a6d",
+     "a8050cb0b478e2a7",
+     "b6f0d691fdcef2ab",
+     "b8d76d590ff5d178"
+    ],
+    "24": [
+     "0150cb2371de2e4d",
+     "20e6b0c607784a04",
+     "2278597e47121342",
+     "42ad50e07828cd98",
+     "77e71dec2d5ca41c",
+     "843d3c48476eb5c2",
+     "a434fa1450856021",
+     "fce6865a50cc5fbf"
+    ],
+    "32": [
+     "04378b37df5649b4",
+     "646428c92d47d1b1",
+     "8528aa1dd34b9bd7",
+     "8ca8a4f7d8388de4",
+     "b06928837ee7db07",
+     "c50c11e92a9018c3"
+    ],
+    "48": [
+     "0a6f8e75edaad56a",
+     "a78045683c630d5d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f19aa153aa5443198abcd462958f956fc810b418a238c55aac7f8ca1822c204b",
+   "kind": "low_furniture",
+   "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-drone-repair-bench",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1c2458cc58994f41",
+     "49ab8fe383511a0e",
+     "509389136ca37254",
+     "9f4ca30eb17d0570",
+     "b00df92242a22d0a",
+     "fd2f62430f11f755"
+    ],
+    "24": [
+     "08caad52fabd75c2",
+     "3e7990b2c95d6b24",
+     "5058dfc72a16d08a",
+     "68dfaf61dd7fe341",
+     "74df6714319c144c",
+     "8090253a4215a5a9",
+     "ab71305c8ce421b2",
+     "f82c856f65286c9c"
+    ],
+    "32": [
+     "0c86036da61375d6",
+     "39a99700693598f9",
+     "6882f11ca50c659a",
+     "8064a8ee66677a73",
+     "fa3091d946bb9833",
+     "fe9191948af10e41"
+    ],
+    "48": [
+     "10058baa5363ac73",
+     "c9ad5f4e0dd27fa7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a077ef6bc1ef7da3c0dee6e0325821106471a4de56401c757904c3943e92c74c",
+   "kind": "tall_furniture",
+   "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-cyber-koi-tank",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "38e01bd211550eac",
+     "3fc308cd8a5e0387",
+     "4fd935c9cd39904d",
+     "6bed3dc3bec4dbad",
+     "7d2a352165875f13",
+     "be2ee23e1d73776b",
+     "ccab6171fe70d250",
+     "f1d08d5f28e2a771",
+     "f52e6c8ea1b021a6"
+    ],
+    "24": [
+     "072cda492f2734ba",
+     "28f569625bc72b07",
+     "6115358a9cddf888",
+     "9869245bc2c5b962"
+    ],
+    "32": [
+     "0111d05fe9b667da",
+     "08c5a68859943663",
+     "0e20b0a116ebd030",
+     "0e7815aa986de513",
+     "1926889792666185",
+     "23d7e1640b8587e7",
+     "2635ae5cca43ad40",
+     "5444cf72296d0654",
+     "583d77143e4a940b",
+     "6353f5431ea7f249",
+     "649a032df56ca8f6",
+     "6b9481c0d1d2ad3d",
+     "6dba108bf30c8d62",
+     "7417f1897ce5eefc",
+     "74cf53fe4d2d55fb",
+     "a2837ecef28b59af",
+     "a52d2da0c828e11a",
+     "a938e31379199831",
+     "aa0062ee5eedb1f5",
+     "ab033a3fcb4417ae",
+     "ae4e6db382302a44",
+     "b1bb95dd91e229ed",
+     "d7554a861c0e0a68",
+     "e82276226822f306"
+    ],
+    "48": [
+     "5c8079221399dc12"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "96bc7921192e8be9f02bbd2aebdeef74f7153ee8f5d80ca89985344f3da5e512",
+   "kind": "wall_mounted",
+   "label": "cyberpunk_city/ogv2_in_exp/cp-ogv2-in-ramen-noren-shelf",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "650fd9c1d9092182",
+     "a1f50362d1bec8f3",
+     "b6dc704d04a50526",
+     "cc3a27de94bbba2b"
+    ],
+    "24": [
+     "097e2bb598d2cd9d",
+     "0c447c4ac80363f6",
+     "11b56af9cdbd4578",
+     "2b41e0f025d2496b",
+     "2f71dedab7abd577",
+     "31372dd91e7bdfa3",
+     "3f726f9148465f55",
+     "48a296086f7569ed",
+     "521397659db66688",
+     "5602a57a8d265a0e",
+     "69fba1ed960173d2",
+     "72920f8beabff075",
+     "7fad9c5a11fbe2e4",
+     "81a73c336565f8cc",
+     "87fa30c015e4219c",
+     "912b89c9590f66e2",
+     "92c0c72c06b80ac0",
+     "9b7e6053f3584342",
+     "a832adf33a86bfe8",
+     "b6faaccc6db6d3bb",
+     "dfb70db7b570ab06",
+     "f7f4551b3fec613f",
+     "fa5d1a0a1c915c63",
+     "fdb5fac5134e0b36"
+    ],
+    "32": [
+     "f3eec77eb39b303d"
+    ],
+    "48": [
+     "407fad86843ab323",
+     "43ced69d36c77f07",
+     "5ddbc2f6bbf9020d",
+     "6bd3a4a53cd4d90c",
+     "b828850702ddbddd",
+     "d2091caebef42c9a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "86fcca68b2a7a08770588f85a6ef5cc404a5609ee60e88c88df3d8bd62208121",
+   "kind": "wall_mounted",
+   "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-brass-arch-window",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "606d6e9b761be622",
+     "8640779f5ee9b832",
+     "99912b88ea7594bf",
+     "9adddd3afbb11b59"
+    ],
+    "24": [
+     "01558e4c2b6434b4",
+     "090f9100bb798f57",
+     "10d9e800cf3d38a2",
+     "1b4d08478cfd0932",
+     "2e97cb85b2d7875a",
+     "31bfc985fda30bd9",
+     "433efb9aebc71589",
+     "468157ed5db7d47e",
+     "4e66c28125e00ad4",
+     "6ebe4969e966e375",
+     "70f38b4bef0e5173",
+     "9c2161e77bc47b74",
+     "a0f406ae5e61f276",
+     "a5446e3630503447",
+     "ad296aad599bf790",
+     "b20202dfaebda710",
+     "b2ec37994421456e",
+     "bfe524461cd87995",
+     "c2418cdf8392e5e9",
+     "c8d62a555fe12ce8",
+     "d9f2f1ae301aaae6",
+     "ed2184c136c10707",
+     "f3e3530f89dcf24f",
+     "feb1f35ab7e8d7cb"
+    ],
+    "32": [
+     "c356f7dd2b046f2c"
+    ],
+    "48": [
+     "1d2988618020e631",
+     "705621a3c36a159e",
+     "7ce921a8e3c3c8da",
+     "9c2b954f4c26df97",
+     "a8f549dfe397bc61",
+     "e9a7971c1f4d0cb4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c6b312e0bb9fd443aeeac131f923feb8c61949dec6f4929d8c1d08871ffdb594",
+   "kind": "wall_mounted",
+   "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-porthole-sky-window",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "107ccbc72253ad53",
+     "4b46fc8923d56583",
+     "7309d4e562393555",
+     "fb74bd1bb6666b50"
+    ],
+    "24": [
+     "0b024baf05f4ca8f",
+     "0e0743f0116bb166",
+     "0e16ef47502f9d31",
+     "16b0590b4b418b12",
+     "214171bb411342ff",
+     "405b7ebb5b5a5c75",
+     "4d2d4f79d7357389",
+     "54a6bed2f5faaf01",
+     "933a9c5fed1ceace",
+     "960d098b61a4c1ce",
+     "af8971dc99108c7a",
+     "b96f82453dd9bc59",
+     "c2d830bd6017d861",
+     "c516505ece53b330",
+     "c735af6ccf47bd6c",
+     "cd8f294594cfda73",
+     "d82afd7efdb748bb",
+     "e11326d638bb2d76",
+     "e19160ef1f228d4f",
+     "e5dd3ea266842748",
+     "e91c021dbe5586af",
+     "eb097039820daaf7",
+     "ec05811ae65382c5",
+     "f20cc8ce219c2fa2"
+    ],
+    "32": [
+     "c26fa2aa80c2f259"
+    ],
+    "48": [
+     "6c4174f8d7c262f2",
+     "8f02f23a9fa6a815",
+     "8f9e60c55b6b9253",
+     "90fc6806c86ecb28",
+     "91c375abbddc9af0",
+     "f2c962a75423bc23"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0d5450aff728281b64030481267c150ab4afc82d6d6fd92d09a3cd87b7b9b3d4",
+   "kind": "low_furniture",
+   "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-steam-tea-samovar",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2b7063d0745cf7b3",
+     "4239c9e11148d396",
+     "f49b33bc7cca200d",
+     "ffb7fb2792d70428"
+    ],
+    "24": [
+     "02f298b0f8e0144a",
+     "3364521b809f3d40",
+     "383f584d0b7b0948",
+     "3be7f4b605936205",
+     "54a0bd5e3b3d8a23",
+     "5563f9a752e6805a",
+     "5a5d29a017ff3689",
+     "80e2299f3f89fe62",
+     "849047a3cae8f60b",
+     "8f20b3a6377617f9",
+     "aa3fb0e48055f05e",
+     "b8d8682e4b64239f",
+     "bd5166f49d6ffdf0",
+     "c12fefb2161038f8",
+     "d44b4893ee7981e8",
+     "d53ccc03d2edcc02",
+     "da0f3ae122255fb8",
+     "e4ddda4e93265cf5",
+     "e8df961350fdaf82",
+     "eafa9a9f6b5d576c",
+     "f9e9d55158b1d235"
+    ],
+    "32": [
+     "df47d65a33c49d10"
+    ],
+    "48": [
+     "219a10c147d27135",
+     "55f285f2c6c391da",
+     "5ee5da8bce715175",
+     "94567dd105409613",
+     "a9562766ceafab16",
+     "c8e9458b82199ed5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "225286aebfc22cb6eb56f42741f94568b4ce6fb26d4bae649761c491c1cab2c9",
+   "kind": "wall_mounted",
+   "label": "steampunk_city/ogv2_in_exp/sp-ogv2-in-gear-blueprint-board",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c18c42b019b2356",
+     "0dbb1fdc388dc958",
+     "19a33c26d7469fd1",
+     "4dae26b03703d50f",
+     "5795b8b3c4d56d86",
+     "d034e4768a530e54"
+    ],
+    "24": [
+     "2a21187f16bc4567",
+     "54cda80070c7cfad",
+     "9e21afe0a50fb9c6",
+     "c2bc1bded1a5a5f3",
+     "c4f25939755bee97",
+     "c85626ef7fa392c4",
+     "eb5b80461890d173",
+     "ff91e1266a88d646"
+    ],
+    "32": [
+     "1af85f627eb5e911",
+     "a172fd5761e34a6d",
+     "a4433751d5d43069",
+     "ae222cc6c0e83e8e",
+     "d75e8870a889960f",
+     "e7d56cdc8b272d75"
+    ],
+    "48": [
+     "12971957fda4075d",
+     "c215fdf06ac296e1"
+    ]
+   }
+  }
+ ]
+}

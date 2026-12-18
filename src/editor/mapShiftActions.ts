@@ -3,6 +3,7 @@ import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
 import { shiftMapDoors } from "@/project/mapDoorKinds";
 import { remapExtraLayers } from "@/project/mapLayers";
 import { shiftMapLocations } from "@/project/mapNamedLocations";
+import { structureRectFitsMap } from "@/project/structurePlacements";
 import { store } from "@/project/store";
 import type { GameMap, MapId, Project } from "@/project/types";
 
@@ -43,6 +44,13 @@ export function applyMapShift(project: Project, mapId: MapId, offset: MapShiftOf
   // 로케이션·문 정의도 내용과 같은 방향으로 민다 — 타일과 어긋나면 조건과 문 연출이 거짓말을 한다.
   shiftMapLocations(map, dx, dy);
   shiftMapDoors(map, dx, dy);
+  if (map.structurePlacements?.length) {
+    const shifted = map.structurePlacements
+      .map((placement) => ({ ...placement, x: placement.x + dx, y: placement.y + dy }))
+      .filter((placement) => structureRectFitsMap(placement, map));
+    if (shifted.length > 0) map.structurePlacements = shifted;
+    else delete map.structurePlacements;
+  }
   if (project.startMapId === mapId) {
     project.startPos = {
       x: clamp(project.startPos.x + dx, 0, map.width - 1),

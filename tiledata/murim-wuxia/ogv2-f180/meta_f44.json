@@ -1,0 +1,91 @@
+[
+  {
+    "id": "mu-f18-ter-bluestone-arena-pave",
+    "name": "강호 연무장 강남 청석 판석 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "terrain",
+      "bluestone",
+      "flagstone",
+      "arena",
+      "courtyard"
+    ],
+    "description": "차분한 청회색 강남 청화강암 판석을 16px 격자에 걸리지 않게 엇갈려 깔고 정교한 끌자국을 살린 무림 연무장 포석 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-ter-bamboo-grove-loam",
+    "name": "취죽림 비취 이끼·낙엽 흙바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "terrain",
+      "bamboo",
+      "moss",
+      "loam",
+      "forest"
+    ],
+    "description": "깊은 대숲 그늘 아래 촉촉한 비취빛 이끼 융단과 가늘고 뾰족한 푸른·마른 댓잎이 내려앉은 죽림 오솔길 흙바닥 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-ter-mountain-plank-trail",
+    "name": "절벽 잔도 대추·삼나무 널빤지 길",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "terrain",
+      "plank",
+      "boardwalk",
+      "mountain",
+      "cliff",
+      "wood"
+    ],
+    "description": "운무 서린 산악 절벽을 따라 무쇠 잔도 못으로 단단히 고정한 풍화 대추나무·삼나무 널빤지 잔도 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "mu-f18-ter-sect-lacquer-parquet",
+    "name": "명문 대청 자단 주칠 정자문 쪽마루",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "terrain",
+      "indoor",
+      "parquet",
+      "rosewood",
+      "lacquer",
+      "sect-hall"
+    ],
+    "description": "은은한 비단결 광택이 흐르는 자단목 정자문(井字紋) 쪽마루 교차점마다 진홍 주칠 장식을 박아 넣은 문파 대청 실내 마루 바닥"
+  },
+  {
+    "id": "mu-f18-ter-jade-lotus-pond",
+    "name": "강남 비취 연못 연잎 수면",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "murim-wuxia",
+      "terrain",
+      "water",
+      "pond",
+      "lotus",
+      "celadon",
+      "blocked"
+    ],
+    "description": "고요한 청자·비취빛 강남 연못 물결 위로 이슬 맺힌 푸른 연잎과 연분홍 연꽃 봉오리가 떠 있는 통행 불가 연못 수면"
+  }
+]

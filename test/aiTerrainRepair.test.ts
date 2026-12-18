@@ -212,6 +212,7 @@ describe("AI 기존 엉망 지형 감사·복구·오토타일 다듬기 (audit_
       where: "맵 «버들항 외곽»",
       what: "남쪽 절벽이 깨져 있고 물 위에 나무가 떠 있으며 직각 물가 이음매가 보입니다",
       severity: "blocker",
+      category: "terrain",
       target: { kind: "map", ref: "map_1" },
     });
     expect(fixHint).toContain("audit_terrain");

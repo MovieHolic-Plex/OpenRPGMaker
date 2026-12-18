@@ -1,0 +1,857 @@
+{
+  "category": "c10_hospital_clinic",
+  "nameKo": "병원·약국·클리닉",
+  "total": 100,
+  "batches": {
+    "c10_b01": {
+      "title": "입원실 병상·링거·모니터·간병 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-hosp-bed-std",
+          "nameKo": "입원실 전동 병원 침대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean modern adjustable hospital bed with pale-blue folded blanket, white pillow, chrome side rails, and head panel"
+        },
+        {
+          "id": "mo2k-c10-icu-bed-monitor",
+          "nameKo": "중환자실(ICU) 침대 & 생체모니터",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Intensive-care motorized bed flanked by a glowing green ECG vital-signs monitor and infusion pump tower"
+        },
+        {
+          "id": "mo2k-c10-iv-drip-stand",
+          "nameKo": "이동식 링거 수액 폴대(2백)",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Slim chrome 5-caster rolling hospital IV pole hanging two translucent saline & nutrient drip bags with tubing"
+        },
+        {
+          "id": "mo2k-c10-bedside-locker",
+          "nameKo": "병실 침대협탁 & 식사 오버테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm cream-and-wood hospital bedside cabinet with rolling meal overbed tray holding water carafe, cup, and fruit basket"
+        },
+        {
+          "id": "mo2k-c10-privacy-screen",
+          "nameKo": "병실 이동식 3단 커튼 파티션",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Three-panel folding rolling hospital privacy screen draped in calm pastel-mint and cream pleated fabric"
+        },
+        {
+          "id": "mo2k-c10-vitals-cart-mon",
+          "nameKo": "이동식 활력징후(ECG) 모니터 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling clinical vitals cart topped with a slim screen displaying crisp green heartbeat waveform, SpO2, and blood pressure"
+        },
+        {
+          "id": "mo2k-c10-oxygen-tank-cart",
+          "nameKo": "의료용 산소통 이동 카트",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact green-and-silver medical oxygen cylinder strapped onto a wheeled hand dolly with brass pressure gauge"
+        },
+        {
+          "id": "mo2k-c10-wheelchair-hosp",
+          "nameKo": "병원용 접이식 휠체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Crisp chrome-and-navy modern hospital wheelchair with spoked rear wheels, footrests, and push handles"
+        },
+        {
+          "id": "mo2k-c10-stretcher-gurney",
+          "nameKo": "응급실 이동식 환자 침대(스트레처)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled hospital transport gurney with padded teal mattress, foldable chrome rails, and lower oxygen-tank tray"
+        },
+        {
+          "id": "mo2k-c10-caregiver-sofa",
+          "nameKo": "입원실 보호자용 접이식 간이침대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact beige vinyl hospital-room caregiver sleeper sofa with folded plaid throw blanket and pillow"
+        }
+      ]
+    },
+    "c10_b02": {
+      "title": "진료실·내과·소아과·의사 책상 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-doctor-desk-exam",
+          "nameKo": "외래 진료실 의사 책상 & 듀얼모니터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white clinic doctor's desk with slim X-ray/EMR dual monitors, stethoscope, chart folder, and swivel chair"
+        },
+        {
+          "id": "mo2k-c10-exam-table-clin",
+          "nameKo": "진료실 진찰대 & 발판 스텝",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Padded sky-blue vinyl clinic examination couch with paper roll head strip, storage drawers, and steel step stool"
+        },
+        {
+          "id": "mo2k-c10-xray-lightbox",
+          "nameKo": "벽걸이 X-ray 필름 판독 뷰박스",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Backlit white medical X-ray illuminator wall panel displaying glowing monochrome chest ribcage & skull radiographs"
+        },
+        {
+          "id": "mo2k-c10-bp-monitor-auto",
+          "nameKo": "병원 복도 자동 혈압 측정기 대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clinical corridor sit-down automatic arm-cuff blood-pressure kiosk on a white desk with stool and receipt printer"
+        },
+        {
+          "id": "mo2k-c10-ultrasound-mach",
+          "nameKo": "초음파 진단기(소노) 이동 장비",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wheeled sleek white diagnostic ultrasound console with slim monitor displaying dark scan image, keyboard, and probe holders"
+        },
+        {
+          "id": "mo2k-c10-ent-unit-clinic",
+          "nameKo": "이비인후과 진료유닛 & 흡인기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean stainless-and-white ENT doctor workstation stocked with spray bottles, suction tubes, cotton jars, and examination stool"
+        },
+        {
+          "id": "mo2k-c10-eye-exam-slit",
+          "nameKo": "안과 세극등·시력굴절 검사대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ophthalmology motorized table holding an optical slit-lamp chin-rest microscope and glowing lens analyzer"
+        },
+        {
+          "id": "mo2k-c10-pediatric-scale",
+          "nameKo": "소아과 영유아 체중계 & 기린 키재기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cheerful pastel pediatric clinic counter with curved digital baby scale beside a playful yellow giraffe height chart"
+        },
+        {
+          "id": "mo2k-c10-med-supply-cab",
+          "nameKo": "진료실 유리문 의료기구·붕대장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall white clinical glass-front cabinet neatly lined with gauze rolls, syringes, disinfectant bottles, and kidney trays"
+        },
+        {
+          "id": "mo2k-c10-anatomy-poster-c",
+          "nameKo": "진료실 인체 근육·신경 해부도 액자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Framed clinical educational wall chart illustrating human anatomy & circulatory diagrams in crisp red/blue detail"
+        }
+      ]
+    },
+    "c10_b03": {
+      "title": "수술실·응급실·의료영상(MRI·CT) 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-mri-scanner-lg",
+          "nameKo": "영상의학과 대형 MRI·CT 스캐너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek futuristic white circular-bore hospital MRI/CT diagnostic scanner ring with sliding padded patient table and cyan accent LED"
+        },
+        {
+          "id": "mo2k-c10-operating-table",
+          "nameKo": "수술실 중앙 전동 수술대 & 무영등",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sterile articulated stainless-and-teal surgical operating table lit from above by a glowing multi-lens surgical shadowless lamp"
+        },
+        {
+          "id": "mo2k-c10-anesthesia-mach",
+          "nameKo": "수술실 전신마취기·인공호흡기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Hospital surgical anesthesia workstation with twin gas flowmeters, slim vital monitor, breathing bellows, and drawers"
+        },
+        {
+          "id": "mo2k-c10-crash-cart-er",
+          "nameKo": "응급실 빨간 코드블루 제세동 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic bright-crimson emergency medical crash cart topped with a biphasic defibrillator monitor and defibrillator paddles"
+        },
+        {
+          "id": "mo2k-c10-surgical-tray-st",
+          "nameKo": "수술실 스텐 기구상(메스·포셉)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling chrome surgical Mayo stand draped with sterile teal cloth neatly laying out scalpels, clamps, and gauze"
+        },
+        {
+          "id": "mo2k-c10-xray-c-arm-unit",
+          "nameKo": "이동식 C-Arm X선 촬영 장비",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Curved white-and-charcoal hospital mobile C-arm fluoroscopy X-ray machine on lockable heavy casters"
+        },
+        {
+          "id": "mo2k-c10-scrub-sink-or",
+          "nameKo": "수술실 앞 스텐 손소독 스크럽 싱크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Deep two-bay brushed stainless surgical scrub basin with tall gooseneck sensor faucets and betadine soap dispensers"
+        },
+        {
+          "id": "mo2k-c10-blood-bank-frz",
+          "nameKo": "응급실 혈액은행 전용 유리냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-red-trim medical blood-bank refrigerator displaying neatly racked crimson blood-plasma bags and temp LED"
+        },
+        {
+          "id": "mo2k-c10-autoclave-steril",
+          "nameKo": "중앙공급실 고압증기 멸균기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy brushed-steel hospital autoclave sterilizer chamber with pressure dial, digital cycle panel, and wrapped instrument packs"
+        },
+        {
+          "id": "mo2k-c10-biohazard-bin-er",
+          "nameKo": "의료폐기물 전용함 & 주사기 수거통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of bright yellow medical biohazard foot-pedal waste box and red sharps-disposal container on clinical stand"
+        }
+      ]
+    },
+    "c10_b04": {
+      "title": "치과·피부과·한의원·물리치료실 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-dental-chair-un",
+          "nameKo": "치과 진료용 유니트 체어",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reclined mint-teal modern dental treatment chair with overhead articulating lamp, cuspidor basin, and drill instrument arm"
+        },
+        {
+          "id": "mo2k-c10-dental-xray-pan",
+          "nameKo": "치과 파노라마 CT 촬영기",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Upright sleek white dental panoramic X-ray column with rotating C-head sensor arm and bite-block chin support"
+        },
+        {
+          "id": "mo2k-c10-dental-cabinet",
+          "nameKo": "치과 기구·치아모형 수납장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white dental clinic supply cabinet topped with an oversized tooth model, glove dispenser, and curing light"
+        },
+        {
+          "id": "mo2k-c10-derma-laser-dev",
+          "nameKo": "피부과 레이저 시술 장비 & 카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek white-and-gold dermatology aesthetic laser tower with articulated beam arm, touch screen, and protective goggles"
+        },
+        {
+          "id": "mo2k-c10-physio-bed-ir",
+          "nameKo": "물리치료실 적외선 치료기 & 베드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Physical-therapy treatment table paired with a glowing warm-red infrared heat lamp stand and hot-pack towel"
+        },
+        {
+          "id": "mo2k-c10-rehab-parallel-b",
+          "nameKo": "재활치료실 보행 평행봉",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Hospital rehabilitation wooden-deck gait training parallel bars with polished stainless adjustable handrails"
+        },
+        {
+          "id": "mo2k-c10-hanui-herb-cab",
+          "nameKo": "한의원 원목 약재 서랍장(약장)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional-meets-modern dark-wood Korean medicine clinic apothecary chest with dozens of labeled brass-pull herb drawers"
+        },
+        {
+          "id": "mo2k-c10-hanui-decoction",
+          "nameKo": "한의원 한약 탕전기 2구",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern stainless-and-glass Korean herbal medicine boiling extractor pair simmering amber herbal decoction"
+        },
+        {
+          "id": "mo2k-c10-acupuncture-cart",
+          "nameKo": "한의원 침·부항 치료 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling clinical trolley neatly arranged with clear cupping therapy jars, sterile acupuncture packs, and moxa box"
+        },
+        {
+          "id": "mo2k-c10-cryo-hotpack-un",
+          "nameKo": "물리치료실 온찜질기 & 전기치료기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless hospital hydrocollator hot-pack heating tank beside a rolling TENS electrotherapy stimulation console"
+        }
+      ]
+    },
+    "c10_b05": {
+      "title": "약국 조제실·처방카운터·일반약 매대 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-pharm-counter",
+          "nameKo": "약국 처방전 접수·복약지도 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bright clean green-and-white pharmacy dispensing counter with slim POS screen, paper medicine envelopes, and vitamin display"
+        },
+        {
+          "id": "mo2k-c10-pharm-pill-wall",
+          "nameKo": "약국 조제실 전문의약품 약품장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dense clinical pharmacy shelving packed with color-coded prescription pill bottles, ointment boxes, and labeled bins"
+        },
+        {
+          "id": "mo2k-c10-pharm-atc-mach",
+          "nameKo": "약국 자동 약포장기(ATC 머신)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern Korean pharmacy automated pill-pouch packaging machine with digital panel and continuous strip of white pill packets"
+        },
+        {
+          "id": "mo2k-c10-pharm-otc-shelf",
+          "nameKo": "약국 일반의약품·비타민·파스 매대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright illuminated pharmacy customer gondola stocked with yellow vitamin bottles, cold-syrup boxes, and pain-relief patches"
+        },
+        {
+          "id": "mo2k-c10-pharm-drink-cool",
+          "nameKo": "약국 피로회복제·자양강장제 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass-door pharmacy beverage cooler lined with amber glass tonic energy bottles and golden vitamin drinks"
+        },
+        {
+          "id": "mo2k-c10-pharm-worktable",
+          "nameKo": "조제실 약분배·계수 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white pharmacist compounding table with pill counting tray, mortar & pestle, electronic scale, and prescription slips"
+        },
+        {
+          "id": "mo2k-c10-pharm-cross-sign",
+          "nameKo": "약국 입구 그린 LED 십자 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Bright glowing emerald-green illuminated pharmacy cross sidewalk sign pedestal"
+        },
+        {
+          "id": "mo2k-c10-pharm-bandaid-rk",
+          "nameKo": "약국 마스크·밴드·구급함 진열대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact pharmacy impulse stand holding boxes of white KF94 masks, adhesive bandages, and compact first-aid kits"
+        },
+        {
+          "id": "mo2k-c10-pharm-wait-chair",
+          "nameKo": "약국 대기용 민트 3인 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean curved-frame mint-and-white 3-seat pharmacy waiting chair with small health-brochure side holder"
+        },
+        {
+          "id": "mo2k-c10-pharm-med-fridge",
+          "nameKo": "조제실 백신·인슐린 냉장보관고",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact medical-grade glass vaccine & insulin cold-storage fridge with digital 4C temperature gauge"
+        }
+      ]
+    },
+    "c10_b06": {
+      "title": "병원 로비·간호스테이션·접수수납 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-nurse-station-lg",
+          "nameKo": "병동 중앙 간호사 스테이션 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved white-and-oak hospital ward nurse station with dual slim patient-monitoring screens, binder rack, and call board"
+        },
+        {
+          "id": "mo2k-c10-hosp-reception",
+          "nameKo": "종합병원 로비 접수·수납 창구",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bright hospital main lobby registration counter with glass partition, slim POS screens, queue display, and brochure tray"
+        },
+        {
+          "id": "mo2k-c10-hosp-wait-bench4",
+          "nameKo": "병원 대기실 4인 연결 벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic hospital outpatient corridor 4-seat beam waiting bench in calm blue-grey vinyl with silver armrests"
+        },
+        {
+          "id": "mo2k-c10-hosp-kiosk-pay",
+          "nameKo": "병원 무인 수납·처방전 발급기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Modern white-and-teal hospital self-payment & prescription-print kiosk with slim touch display and card slot"
+        },
+        {
+          "id": "mo2k-c10-queue-tv-clinic",
+          "nameKo": "진료 대기순번 안내 대형 모니터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted slim hospital waiting-room display showing green/blue room numbers and patient queue ticket list"
+        },
+        {
+          "id": "mo2k-c10-med-chart-rack",
+          "nameKo": "간호사실 환자 차트 이동식 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling aluminum hospital ward chart trolley filled with color-tabbed patient medical clipboards and laptop"
+        },
+        {
+          "id": "mo2k-c10-med-dispense-crt",
+          "nameKo": "병동 투약 카트(서랍식 메드카트)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled blue-and-white multi-drawer nurse medication-dispensing cart with top pill cups and scanner"
+        },
+        {
+          "id": "mo2k-c10-sanitizer-stand",
+          "nameKo": "병원 입구 자동 손소독기 & 체온계",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sleek white hospital entrance contactless hand-sanitizer stand with facial thermal scanner screen on top"
+        },
+        {
+          "id": "mo2k-c10-hosp-dir-sign",
+          "nameKo": "종합병원 진료과 층별 안내판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Clean color-coded hospital directory pillar marking ER (red), Internal Med (blue), Pediatrics (yellow), and Pharmacy (green)"
+        },
+        {
+          "id": "mo2k-c10-linen-hamper-h",
+          "nameKo": "병동 세탁물·시트 수거 린넨카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wheeled tubular hospital housekeeping cart with heavy blue canvas linen hamper bag and folded clean white sheets"
+        }
+      ]
+    },
+    "c10_b07": {
+      "title": "임상병리실·채혈실·건강검진센터 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-blood-draw-chair",
+          "nameKo": "채혈실 채혈 의자 & 팔받침대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean padded phlebotomy blood-draw chair with wide adjustable armrest, tourniquet, and tray of color-capped blood vials"
+        },
+        {
+          "id": "mo2k-c10-hematology-analy",
+          "nameKo": "임상병리실 자동 혈액분석기 대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clinical pathology benchtop holding a boxy white automated blood-chemistry analyzer, slim monitor, and test-tube racks"
+        },
+        {
+          "id": "mo2k-c10-biosafety-cab",
+          "nameKo": "임상랩 생물안전작업대(클린벤치)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glowing white hospital biosafety laminar-flow hood with glass sash, blue UV glow, pipette stand, and culture plates"
+        },
+        {
+          "id": "mo2k-c10-specimen-fridge",
+          "nameKo": "검체 보관 초저온 냉동고(-80C)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy insulated white laboratory ultra-low medical specimen freezer with bolted handle and digital subzero display"
+        },
+        {
+          "id": "mo2k-c10-audiometry-booth",
+          "nameKo": "건강검진 청력검사 방음 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact soundproof clinic hearing-test booth with small window, interior stool, and hanging diagnostic headphones"
+        },
+        {
+          "id": "mo2k-c10-inbody-analyzer",
+          "nameKo": "검진센터 인바디 체성분 측정기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek white-and-silver clinical body-composition analyzer platform with hand electrode bars and slim screen"
+        },
+        {
+          "id": "mo2k-c10-endoscopy-tower",
+          "nameKo": "내시경 검사실 비디오 타워 카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall rolling hospital endoscopy rack carrying slim HD monitor, light processor, and coiled black scope cable"
+        },
+        {
+          "id": "mo2k-c10-dialysis-machine",
+          "nameKo": "인공신장실 혈액투석기 & 리클라이너",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Comfortable medical dialysis recliner chair beside a gleaming white-and-blue hemodialysis pump machine"
+        },
+        {
+          "id": "mo2k-c10-checkup-lockers",
+          "nameKo": "건강검진센터 탈의실 가운 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm light-wood and white health-checkup locker bank with folded pastel exam gowns and slipper cubbies"
+        },
+        {
+          "id": "mo2k-c10-specimen-passbox",
+          "nameKo": "채혈실 검체 전달 패스박스 창구",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clinical sample collection window counter with stainless pass-through tray holding numbered test-tube racks"
+        }
+      ]
+    },
+    "c10_b08": {
+      "title": "동물병원·수의클리닉·산부인과·신생아실 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-vet-exam-table",
+          "nameKo": "동물병원 스텐 반려동물 진찰대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed stainless veterinary examination table with built-in scale mat, treat jar, stethoscope, and paw chart"
+        },
+        {
+          "id": "mo2k-c10-vet-kennel-bank",
+          "nameKo": "동물병원 2단 입원 케이지장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean stainless-and-white 4-bay veterinary recovery kennel stack lined with cozy pastel blankets and water bowls"
+        },
+        {
+          "id": "mo2k-c10-vet-groom-tub",
+          "nameKo": "동물병원 약욕·미용 워시 욕조",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elevated stainless pet clinic bathing tub with handheld shower sprayer, pet shampoos, and rubber ramp"
+        },
+        {
+          "id": "mo2k-c10-vet-rx-food-shf",
+          "nameKo": "동물병원 처방식 사료·영양제 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean veterinary clinic display shelf neatly stocked with white-and-blue clinical prescription pet diet bags"
+        },
+        {
+          "id": "mo2k-c10-baby-incubator",
+          "nameKo": "신생아실 투명 인큐베이터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clear domed neonatal intensive-care infant incubator with warm soft glow, circular hand ports, and wheeled base"
+        },
+        {
+          "id": "mo2k-c10-baby-bassinet-row",
+          "nameKo": "산부인과 신생아 투명 요람 2대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of clear acrylic rolling hospital newborn nursery bassinets lined with soft pink & sky-blue swaddle blankets"
+        },
+        {
+          "id": "mo2k-c10-counseling-sofa",
+          "nameKo": "정신건강의학과 상담실 안락소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm reassuring therapy-office cream linen couch paired with tissue box, indoor ficus, and small wood coffee table"
+        },
+        {
+          "id": "mo2k-c10-counselor-chair",
+          "nameKo": "상담실 심리상담사 암체어 & 협탁",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy sage-green upholstered therapist armchair beside a wooden side table with clipboard, hourglass, and teacup"
+        },
+        {
+          "id": "mo2k-c10-optician-lens-tb",
+          "nameKo": "안경원·안과 검안 렌즈케이스 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Optical clinic wooden fitting desk displaying an open velvet trial-lens case, mirror, and frame trays"
+        },
+        {
+          "id": "mo2k-c10-pet-scale-floor",
+          "nameKo": "동물병원 대형견 바닥 체중계",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Low flat stainless-and-rubber veterinary walk-on dog weight scale with small digital wall readout"
+        }
+      ]
+    },
+    "c10_b09": {
+      "title": "응급구조·혈액원·격리실·방역 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-blood-donor-chr",
+          "nameKo": "헌혈의집 리클라이너 헌혈의자",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright red-and-white blood-donation center reclining lounge chair paired with compact blood-bag rocker scale"
+        },
+        {
+          "id": "mo2k-c10-triage-desk-er",
+          "nameKo": "응급실 중증도 분류(트리아지) 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Emergency-room entry triage counter with red 'ER TRIAGE' header, slim monitor, vitals cuff, and color wristband rack"
+        },
+        {
+          "id": "mo2k-c10-negative-press-un",
+          "nameKo": "음압격리실 이동식 헤파 음압기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-blue clinical HEPA negative-pressure air-scrubber tower with flexible exhaust duct and gauge panel"
+        },
+        {
+          "id": "mo2k-c10-ppe-station-rack",
+          "nameKo": "격리실 방호복·마스크·장갑 착의대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Hospital isolation-entry organizer cabinet stocked with blue nitrile gloves, face shields, yellow gowns, and N95 masks"
+        },
+        {
+          "id": "mo2k-c10-temp-tent-desk",
+          "nameKo": "선별진료소 검체 채취 아크릴 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Clean white-and-clear acrylic outdoor medical testing booth with built-in glove ports and specimen cooler box"
+        },
+        {
+          "id": "mo2k-c10-ambulance-bag-st",
+          "nameKo": "응급구조대 트라우마 백 & 척추고정판",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Bright orange EMS paramedic trauma backpack leaning beside a yellow rigid spine-board stretcher and neck collar"
+        },
+        {
+          "id": "mo2k-c10-organ-cooler-box",
+          "nameKo": "응급 혈액·장기 이송 쿨러박스",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Reinforced red-and-white insulated medical transport cooler stamped with red cross and digital cold-chain seal"
+        },
+        {
+          "id": "mo2k-c10-uv-disinfect-bot",
+          "nameKo": "병원 자율주행 UV-C 살균 로봇",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Modern cylindrical hospital autonomous UV-C disinfection robot glowing crisp violet-blue germicidal lamps on wheels"
+        },
+        {
+          "id": "mo2k-c10-er-curtain-bay",
+          "nameKo": "응급실 처치 베드 & 벽면 가스패널",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hospital ER trauma bay headboard unit mounting oxygen/suction wall ports over a crisp blue-curtained exam stretcher"
+        },
+        {
+          "id": "mo2k-c10-decon-shower-cab",
+          "nameKo": "응급실 이동식 제독·세척 샤워부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright yellow-and-white hospital emergency decontamination stall with translucent strip curtain and warning stripe"
+        }
+      ]
+    },
+    "c10_b10": {
+      "title": "병원 편의·소품·재활·구급 잡화 10종",
+      "items": [
+        {
+          "id": "mo2k-c10-crutches-walker",
+          "nameKo": "목발·보행기·지팡이 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Neat aluminum hospital mobility-aid grouping: folding 4-leg walker, pair of underarm crutches, and quad cane"
+        },
+        {
+          "id": "mo2k-c10-firstaid-kit-lg",
+          "nameKo": "대형 구급함 & 의료트레이 비네트",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Open white red-cross first-aid box surrounded by gauze bandages, antiseptic bottle, thermometer, and stethoscope"
+        },
+        {
+          "id": "mo2k-c10-flower-getwell",
+          "nameKo": "병문안 꽃바구니·과일바구니 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cheerful get-well hospital visitor gift grouping: woven fruit basket with apples/oranges beside a sunny flower bouquet"
+        },
+        {
+          "id": "mo2k-c10-hospital-meal-tr",
+          "nameKo": "환자식 보온 배식 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Insulated stainless-and-beige hospital ward meal-delivery trolley holding covered warm patient food trays"
+        },
+        {
+          "id": "mo2k-c10-wheelchair-park",
+          "nameKo": "병원 현관 대여용 휠체어 주차존",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of neatly parked blue hospital loaner wheelchairs beside a crisp blue wheelchair-borrow sign post"
+        },
+        {
+          "id": "mo2k-c10-med-waste-chute",
+          "nameKo": "병동 스테인리스 기구 세척대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact stainless hospital utility room sluice sink and drying rack for bedpans and stainless trays"
+        },
+        {
+          "id": "mo2k-c10-doctor-coat-rack",
+          "nameKo": "의사 가운·청진기 벽걸이 랙",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clinic staff wall coat rail hanging a crisp white doctor coat, teal scrubs top, and black stethoscope"
+        },
+        {
+          "id": "mo2k-c10-kids-play-clinic",
+          "nameKo": "소아과 대기실 키즈 놀이테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Colorful pediatric clinic waiting-room wooden bead-maze play table with two tiny yellow & sky-blue toddler stools"
+        },
+        {
+          "id": "mo2k-c10-hosp-pneumatic",
+          "nameKo": "종합병원 기송관(검체 에어슈트)",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Futuristic hospital wall pneumatic-tube dispatch station with clear cylindrical tube and arriving red sample capsule"
+        },
+        {
+          "id": "mo2k-c10-hosp-wall-cross",
+          "nameKo": "병원 벽면 응급·금연·진료안내 표지",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Clean hospital hallway signage cluster: glowing red cross plaque, no-smoking emblem, and quiet-zone notice"
+        }
+      ]
+    }
+  }
+}

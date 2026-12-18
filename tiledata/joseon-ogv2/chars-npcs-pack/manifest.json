@@ -1,0 +1,143 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "조선 핵심 NPC 8종",
+  "summary": "8 24x32 walking character chip(s) (3 frames x 4 directions), authored with char-gen-v2 (gemini-4-carbon)",
+  "description": "Generated and 2-stage QA-locked with char-gen-v2 0.2.0 (gemini-4-carbon).",
+  "tags": [
+    "joseon",
+    "hanbok",
+    "npc",
+    "korean",
+    "rpg"
+  ],
+  "kind": "character",
+  "license": "CC-BY-4.0",
+  "aiGenerated": true,
+  "credits": "char-gen-v2 (gemini-4-carbon); base proportions adapted from EasyRPG Project in compliance with CC-BY-4.0",
+  "content": {
+    "assets": {
+      "chargenv2_5b7d5cbc5f878d62": {
+        "id": "chargenv2_5b7d5cbc5f878d62",
+        "name": "조선 핵심 NPC 8종",
+        "kind": "charset",
+        "blob": "5b7d5cbc5f878d623e75a66a7389953b4de7e9d80b6339b6af4d029f39cce4c1",
+        "mime": "image/png",
+        "meta": {
+          "width": 288,
+          "height": 256
+        },
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        }
+      }
+    },
+    "tilesets": {},
+    "characters": [
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 0,
+        "label": "주막 주모",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "쪽머리 위에 미색 천 머리수건을 동여맨 푸근한 조선 주막 주모. 황토·연두빛 저고리에 짙은 남색 행주치마와 흰 앞치마 끈을 두른 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 1,
+        "label": "대장장이",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "짧은 흑발에 흰 천 머리띠를 두른 떡대 좋은 조선 대장장이. 소매를 걷은 짙은 갈색 무명 저고리 위에 두꺼운 적갈색 가죽 작업 앞치마와 튼튼한 짚신을 신은 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 2,
+        "label": "고구려 국왕",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "황금 장식이 달린 검은 익선관(왕관, 폭 15px 이내)과 단정한 수염의 고구려·조선 국왕. 진홍색 곤룡포 가슴에 금실 원형 흉배와 황금 옥대를 두른 위엄 있는 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 3,
+        "label": "성문 포졸",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "붉은 술이 달린 둥근 검은 전립(벙거지, 폭 16px 이내)을 쓴 조선 성문 포졸. 짙은 남색 소매 위에 적갈·흑청 구군복 쾌자와 붉은 전대를 동여맨 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 4,
+        "label": "양반 선비",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "폭 16px 이내의 단정한 검은 갓(양태+갓끈)을 쓴 조선 양반 선비. 미색·연하늘 도포 위에 짙은 남색 동정과 붉은 세조대 허리띠로 명도 대비를 준 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 5,
+        "label": "성황당 무당",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "붉은 꽃장식 머리띠를 두른 긴 흑발의 조선 성황당 무당·신수 사제. 노란 저고리 위에 진홍색 쾌자와 짙은 남색 치마, 오방색 허리끈을 두른 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 6,
+        "label": "산사 고승",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "깨끗한 민머리(따뜻한 피부 톤, 눈썹은 짙은 갈색)의 인자한 조선 산사 고승. 짙은 회갈색 장삼 위에 주황·적갈색 가사를 어깨에 사선으로 걸치고 나무 목염주를 건 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5b7d5cbc5f878d62",
+        "characterIndex": 7,
+        "label": "산적 두목",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "진홍색 머리두건과 덥수룩한 검은 수염의 덩치 큰 조선 산적 두목. 짙은 황갈색 모피 조끼 아래 먹색 무명 소매, 굵은 가죽 허리띠와 각반을 찬 2등신 RM2000 캐릭터"
+      }
+    ]
+  },
+  "previews": [
+    "da4a5c6203e4225d831e89b864accb1299ad3f4bb75492a1c4a114ae69302b6e"
+  ],
+  "blobs": [
+    {
+      "sha256": "5b7d5cbc5f878d623e75a66a7389953b4de7e9d80b6339b6af4d029f39cce4c1",
+      "mime": "image/png",
+      "bytes": 31693
+    },
+    {
+      "sha256": "da4a5c6203e4225d831e89b864accb1299ad3f4bb75492a1c4a114ae69302b6e",
+      "mime": "image/png",
+      "bytes": 8091
+    }
+  ]
+}

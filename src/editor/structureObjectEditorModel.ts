@@ -6,7 +6,7 @@
 
 import { structureKitSize } from "@/editor/harnessSuggestion/structureKitModel";
 import { paintTargetLayer } from "@/editor/tileActions";
-import { isCounterTile } from "@/project/counterTiles";
+import { isCounterTile, isTableOrDeskLabel, isTableOrDeskTile } from "@/project/counterTiles";
 import { TILE } from "@/project/defaults/constants";
 import { eventAtPoint } from "@/project/eventFootprintQuery";
 import {
@@ -65,6 +65,8 @@ export interface ObjectEditorCellInfo {
   readonly passageMark: PassageMark | null;
   readonly passability: PassFlag | null;
   readonly counter: boolean;
+  /** '테이블'·'탁자'·'책상' 기물 칸인지 여부(이 경우에만 너머 대화를 켤 수 있다). */
+  readonly counterAllowed: boolean;
   /** 같은 타일셋 안의 다른 킷 몇 개가 이 타일을 함께 쓰는지. 0이면 이 기물 전용 타일. */
   readonly sharedWithOtherKits: number;
   /** 이 칸을 덮는 기능 지점(부위) 목록. */
@@ -122,7 +124,10 @@ export function inspectObjectCell(
     : (paintTargetLayer(tileset, hasUpper ? "upper" : "lower", activeTile) as "lower" | "upper");
   const passageMark = hasTile ? passageMarkForTile(tileset, activeTile) : null;
   const passability = hasTile ? (tileset.passability[activeTile] ?? null) : null;
-  const counter = hasTile ? isCounterTile(tileset, activeTile) : false;
+  const counterAllowed = hasTile
+    ? (isTableOrDeskTile(tileset, activeTile) || isTableOrDeskLabel(kit.name))
+    : false;
+  const counter = counterAllowed && isCounterTile(tileset, activeTile);
   const sharedWithOtherKits = hasTile ? (otherKitUsage?.get(activeTile) ?? 0) : 0;
   const parts = (kit.parts ?? []).filter(
     (part) => dx >= part.dx && dx < part.dx + part.w && dy >= part.dy && dy < part.dy + part.h,
@@ -141,6 +146,7 @@ export function inspectObjectCell(
     passageMark,
     passability,
     counter,
+    counterAllowed,
     sharedWithOtherKits,
     parts,
   };

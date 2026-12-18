@@ -1,4 +1,5 @@
 import { branchEmptyActionLabel, eventCommandBranches } from "@/editor/eventCommandBranches";
+import { m2CommandById } from "@/project/eventCommands/m2Catalog";
 import type { Command } from "@/project/types";
 import { el } from "@/util/dom";
 import { commandCategoryVisual } from "./commandCategoryIcons";
@@ -100,7 +101,7 @@ function summarizeCommand(cmd: Command): CommandDigest {
     // 하드코딩 색표를 계산했는데 아무도 읽지 않는 죽은 값이었다.
     const visual = commandCategoryVisual(cmd);
     return {
-      title: kindLabel(cmd.kind),
+      title: commandTitleLabel(cmd),
       detail,
       category: visual.key,
       categoryLabel: visual.label,
@@ -133,6 +134,13 @@ function rawCommandPreview(cmd: Command): string {
   } catch {
     return "원시값을 읽지 못했습니다.";
   }
+}
+
+function commandTitleLabel(cmd: Command): string {
+  if (cmd.kind === "m2Command") {
+    return m2CommandById(cmd.commandId)?.label ?? kindLabel(cmd.kind);
+  }
+  return kindLabel(cmd.kind);
 }
 
 function kindLabel(kind: string): string {

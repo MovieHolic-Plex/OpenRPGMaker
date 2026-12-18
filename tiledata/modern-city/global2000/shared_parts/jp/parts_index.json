@@ -1,0 +1,1841 @@
+{
+  "region": "jp",
+  "prefix": "jp_",
+  "count": 121,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "families": {
+    "decks": [
+      "jp_deck_conc_cA",
+      "jp_deck_conc_cB",
+      "jp_deck_conc_nw",
+      "jp_deck_conc_n",
+      "jp_deck_conc_ne",
+      "jp_deck_conc_w",
+      "jp_deck_conc_e",
+      "jp_deck_conc_sw",
+      "jp_deck_conc_s",
+      "jp_deck_conc_se",
+      "jp_deck_metal_cA",
+      "jp_deck_metal_cB",
+      "jp_deck_metal_nw",
+      "jp_deck_metal_n",
+      "jp_deck_metal_ne",
+      "jp_deck_metal_w",
+      "jp_deck_metal_e",
+      "jp_deck_metal_sw",
+      "jp_deck_metal_s",
+      "jp_deck_metal_se",
+      "jp_deck_garden_cA",
+      "jp_deck_garden_cB",
+      "jp_deck_garden_nw",
+      "jp_deck_garden_n",
+      "jp_deck_garden_ne",
+      "jp_deck_garden_w",
+      "jp_deck_garden_e",
+      "jp_deck_garden_sw",
+      "jp_deck_garden_s",
+      "jp_deck_garden_se"
+    ],
+    "roofs": [
+      "jp_roof_kawara_ridge_l",
+      "jp_roof_kawara_ridge_m",
+      "jp_roof_kawara_ridge_r",
+      "jp_roof_kawara_slope_l",
+      "jp_roof_kawara_slope_mA",
+      "jp_roof_kawara_slope_mB",
+      "jp_roof_kawara_slope_r",
+      "jp_roof_kawara_eave_l",
+      "jp_roof_kawara_eave_m",
+      "jp_roof_kawara_eave_r",
+      "jp_roof_blue_ridge_l",
+      "jp_roof_blue_ridge_m",
+      "jp_roof_blue_ridge_r",
+      "jp_roof_blue_slope_l",
+      "jp_roof_blue_slope_mA",
+      "jp_roof_blue_slope_mB",
+      "jp_roof_blue_slope_r",
+      "jp_roof_blue_eave_l",
+      "jp_roof_blue_eave_m",
+      "jp_roof_blue_eave_r",
+      "jp_roof_copper_ridge_l",
+      "jp_roof_copper_ridge_m",
+      "jp_roof_copper_ridge_r",
+      "jp_roof_copper_slope_l",
+      "jp_roof_copper_slope_mA",
+      "jp_roof_copper_slope_mB",
+      "jp_roof_copper_slope_r",
+      "jp_roof_copper_eave_l",
+      "jp_roof_copper_eave_m",
+      "jp_roof_copper_eave_r"
+    ],
+    "walls": [
+      "jp_wall_tile_l",
+      "jp_wall_tile_mA",
+      "jp_wall_tile_mB",
+      "jp_wall_tile_r",
+      "jp_wall_tile_gf_l",
+      "jp_wall_tile_gf_m",
+      "jp_wall_tile_gf_r",
+      "jp_wall_machiya_l",
+      "jp_wall_machiya_mA",
+      "jp_wall_machiya_mB",
+      "jp_wall_machiya_r",
+      "jp_wall_machiya_gf_l",
+      "jp_wall_machiya_gf_m",
+      "jp_wall_machiya_gf_r",
+      "jp_wall_stucco_l",
+      "jp_wall_stucco_mA",
+      "jp_wall_stucco_mB",
+      "jp_wall_stucco_r",
+      "jp_wall_stucco_gf_l",
+      "jp_wall_stucco_gf_m",
+      "jp_wall_stucco_gf_r",
+      "jp_wall_glass_l",
+      "jp_wall_glass_mA",
+      "jp_wall_glass_mB",
+      "jp_wall_glass_r",
+      "jp_wall_glass_gf_l",
+      "jp_wall_glass_gf_m",
+      "jp_wall_glass_gf_r",
+      "jp_wall_brick_l",
+      "jp_wall_brick_mA",
+      "jp_wall_brick_mB",
+      "jp_wall_brick_r",
+      "jp_wall_brick_gf_l",
+      "jp_wall_brick_gf_m",
+      "jp_wall_brick_gf_r"
+    ],
+    "windows": [
+      "jp_win_shoji",
+      "jp_win_casement",
+      "jp_win_casement_lit",
+      "jp_win_ribbon",
+      "jp_win_balc",
+      "jp_win_shop_2x1",
+      "jp_win_lattice"
+    ],
+    "doors": [
+      "jp_door_sliding_1x1",
+      "jp_door_noren_2x1",
+      "jp_door_konbini_2x1",
+      "jp_door_shutter_2x1",
+      "jp_door_apt_1x1"
+    ],
+    "awnings": [
+      "jp_awning_red_2x1",
+      "jp_awning_navy_2x1",
+      "jp_awning_green_2x1"
+    ],
+    "signs": [
+      "jp_sign_neon_v_1x2",
+      "jp_sign_neon_v2_1x2",
+      "jp_sign_horiz_2x1"
+    ],
+    "props": [
+      "jp_prop_vending_1x1",
+      "jp_prop_lanterns_2x1",
+      "jp_prop_hvac",
+      "jp_prop_tank",
+      "jp_prop_penthouse_2x2",
+      "jp_prop_antenna",
+      "jp_prop_solar_2x1",
+      "jp_prop_billboard_2x1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "jp_deck_conc_cA",
+      "file": "jp_deck_conc_cA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_cB",
+      "file": "jp_deck_conc_cB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_nw",
+      "file": "jp_deck_conc_nw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_n",
+      "file": "jp_deck_conc_n.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_ne",
+      "file": "jp_deck_conc_ne.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_w",
+      "file": "jp_deck_conc_w.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_e",
+      "file": "jp_deck_conc_e.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_sw",
+      "file": "jp_deck_conc_sw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_s",
+      "file": "jp_deck_conc_s.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_conc_se",
+      "file": "jp_deck_conc_se.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese concrete commercial flat roof deck"
+    },
+    {
+      "id": "jp_deck_metal_cA",
+      "file": "jp_deck_metal_cA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_cB",
+      "file": "jp_deck_metal_cB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_nw",
+      "file": "jp_deck_metal_nw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_n",
+      "file": "jp_deck_metal_n.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_ne",
+      "file": "jp_deck_metal_ne.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_w",
+      "file": "jp_deck_metal_w.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_e",
+      "file": "jp_deck_metal_e.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_sw",
+      "file": "jp_deck_metal_sw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_s",
+      "file": "jp_deck_metal_s.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_metal_se",
+      "file": "jp_deck_metal_se.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese standing-seam steel roof deck"
+    },
+    {
+      "id": "jp_deck_garden_cA",
+      "file": "jp_deck_garden_cA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_cB",
+      "file": "jp_deck_garden_cB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_nw",
+      "file": "jp_deck_garden_nw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_n",
+      "file": "jp_deck_garden_n.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_ne",
+      "file": "jp_deck_garden_ne.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 255,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_w",
+      "file": "jp_deck_garden_w.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_e",
+      "file": "jp_deck_garden_e.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_sw",
+      "file": "jp_deck_garden_sw.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_s",
+      "file": "jp_deck_garden_s.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_deck_garden_se",
+      "file": "jp_deck_garden_se.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese okujou rooftop garden deck"
+    },
+    {
+      "id": "jp_roof_kawara_ridge_l",
+      "file": "jp_roof_kawara_ridge_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_ridge_m",
+      "file": "jp_roof_kawara_ridge_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_ridge_r",
+      "file": "jp_roof_kawara_ridge_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_slope_l",
+      "file": "jp_roof_kawara_slope_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_slope_mA",
+      "file": "jp_roof_kawara_slope_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_slope_mB",
+      "file": "jp_roof_kawara_slope_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_slope_r",
+      "file": "jp_roof_kawara_slope_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_eave_l",
+      "file": "jp_roof_kawara_eave_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_eave_m",
+      "file": "jp_roof_kawara_eave_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_kawara_eave_r",
+      "file": "jp_roof_kawara_eave_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese ibushi clay kawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_ridge_l",
+      "file": "jp_roof_blue_ridge_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_ridge_m",
+      "file": "jp_roof_blue_ridge_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_ridge_r",
+      "file": "jp_roof_blue_ridge_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_slope_l",
+      "file": "jp_roof_blue_slope_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_slope_mA",
+      "file": "jp_roof_blue_slope_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_slope_mB",
+      "file": "jp_roof_blue_slope_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_slope_r",
+      "file": "jp_roof_blue_slope_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_eave_l",
+      "file": "jp_roof_blue_eave_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_eave_m",
+      "file": "jp_roof_blue_eave_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_blue_eave_r",
+      "file": "jp_roof_blue_eave_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese glazed blue ao-gawara sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_ridge_l",
+      "file": "jp_roof_copper_ridge_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_ridge_m",
+      "file": "jp_roof_copper_ridge_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 224,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_ridge_r",
+      "file": "jp_roof_copper_ridge_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 214,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_slope_l",
+      "file": "jp_roof_copper_slope_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_slope_mA",
+      "file": "jp_roof_copper_slope_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_slope_mB",
+      "file": "jp_roof_copper_slope_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_slope_r",
+      "file": "jp_roof_copper_slope_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_eave_l",
+      "file": "jp_roof_copper_eave_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_eave_m",
+      "file": "jp_roof_copper_eave_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_roof_copper_eave_r",
+      "file": "jp_roof_copper_eave_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 240,
+      "dark0Ratio": 0.0,
+      "description": "Japanese patinated copper shrine/retro sloped roof"
+    },
+    {
+      "id": "jp_wall_tile_l",
+      "file": "jp_wall_tile_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial ceramic tile-grid wall"
+    },
+    {
+      "id": "jp_wall_tile_mA",
+      "file": "jp_wall_tile_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial ceramic tile-grid wall"
+    },
+    {
+      "id": "jp_wall_tile_mB",
+      "file": "jp_wall_tile_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial ceramic tile-grid wall"
+    },
+    {
+      "id": "jp_wall_tile_r",
+      "file": "jp_wall_tile_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial ceramic tile-grid wall"
+    },
+    {
+      "id": "jp_wall_tile_gf_l",
+      "file": "jp_wall_tile_gf_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial ceramic tile-grid wall"
+    },
+    {
+      "id": "jp_wall_tile_gf_m",
+      "file": "jp_wall_tile_gf_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial ceramic tile-grid wall"
+    },
+    {
+      "id": "jp_wall_tile_gf_r",
+      "file": "jp_wall_tile_gf_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial ceramic tile-grid wall"
+    },
+    {
+      "id": "jp_wall_machiya_l",
+      "file": "jp_wall_machiya_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0117,
+      "description": "Traditional Japanese machiya darkwood/cedar wall"
+    },
+    {
+      "id": "jp_wall_machiya_mA",
+      "file": "jp_wall_machiya_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese machiya darkwood/cedar wall"
+    },
+    {
+      "id": "jp_wall_machiya_mB",
+      "file": "jp_wall_machiya_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese machiya darkwood/cedar wall"
+    },
+    {
+      "id": "jp_wall_machiya_r",
+      "file": "jp_wall_machiya_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0117,
+      "description": "Traditional Japanese machiya darkwood/cedar wall"
+    },
+    {
+      "id": "jp_wall_machiya_gf_l",
+      "file": "jp_wall_machiya_gf_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Traditional Japanese machiya darkwood/cedar wall"
+    },
+    {
+      "id": "jp_wall_machiya_gf_m",
+      "file": "jp_wall_machiya_gf_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Traditional Japanese machiya darkwood/cedar wall"
+    },
+    {
+      "id": "jp_wall_machiya_gf_r",
+      "file": "jp_wall_machiya_gf_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0625,
+      "description": "Traditional Japanese machiya darkwood/cedar wall"
+    },
+    {
+      "id": "jp_wall_stucco_l",
+      "file": "jp_wall_stucco_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese suburban cream mortar stucco wall"
+    },
+    {
+      "id": "jp_wall_stucco_mA",
+      "file": "jp_wall_stucco_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese suburban cream mortar stucco wall"
+    },
+    {
+      "id": "jp_wall_stucco_mB",
+      "file": "jp_wall_stucco_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese suburban cream mortar stucco wall"
+    },
+    {
+      "id": "jp_wall_stucco_r",
+      "file": "jp_wall_stucco_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese suburban cream mortar stucco wall"
+    },
+    {
+      "id": "jp_wall_stucco_gf_l",
+      "file": "jp_wall_stucco_gf_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese suburban cream mortar stucco wall"
+    },
+    {
+      "id": "jp_wall_stucco_gf_m",
+      "file": "jp_wall_stucco_gf_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese suburban cream mortar stucco wall"
+    },
+    {
+      "id": "jp_wall_stucco_gf_r",
+      "file": "jp_wall_stucco_gf_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Japanese suburban cream mortar stucco wall"
+    },
+    {
+      "id": "jp_wall_glass_l",
+      "file": "jp_wall_glass_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo office tower curtain-glass wall"
+    },
+    {
+      "id": "jp_wall_glass_mA",
+      "file": "jp_wall_glass_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo office tower curtain-glass wall"
+    },
+    {
+      "id": "jp_wall_glass_mB",
+      "file": "jp_wall_glass_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo office tower curtain-glass wall"
+    },
+    {
+      "id": "jp_wall_glass_r",
+      "file": "jp_wall_glass_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo office tower curtain-glass wall"
+    },
+    {
+      "id": "jp_wall_glass_gf_l",
+      "file": "jp_wall_glass_gf_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo office tower curtain-glass wall"
+    },
+    {
+      "id": "jp_wall_glass_gf_m",
+      "file": "jp_wall_glass_gf_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo office tower curtain-glass wall"
+    },
+    {
+      "id": "jp_wall_glass_gf_r",
+      "file": "jp_wall_glass_gf_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo office tower curtain-glass wall"
+    },
+    {
+      "id": "jp_wall_brick_l",
+      "file": "jp_wall_brick_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Retro Meiji/Showa red brick and stone wall"
+    },
+    {
+      "id": "jp_wall_brick_mA",
+      "file": "jp_wall_brick_mA.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Retro Meiji/Showa red brick and stone wall"
+    },
+    {
+      "id": "jp_wall_brick_mB",
+      "file": "jp_wall_brick_mB.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Retro Meiji/Showa red brick and stone wall"
+    },
+    {
+      "id": "jp_wall_brick_r",
+      "file": "jp_wall_brick_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Retro Meiji/Showa red brick and stone wall"
+    },
+    {
+      "id": "jp_wall_brick_gf_l",
+      "file": "jp_wall_brick_gf_l.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Retro Meiji/Showa red brick and stone wall"
+    },
+    {
+      "id": "jp_wall_brick_gf_m",
+      "file": "jp_wall_brick_gf_m.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Retro Meiji/Showa red brick and stone wall"
+    },
+    {
+      "id": "jp_wall_brick_gf_r",
+      "file": "jp_wall_brick_gf_r.png",
+      "role": "structural",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 256,
+      "dark0Ratio": 0.0,
+      "description": "Retro Meiji/Showa red brick and stone wall"
+    },
+    {
+      "id": "jp_win_shoji",
+      "file": "jp_win_shoji.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 144,
+      "dark0Ratio": 0.2917,
+      "description": "Japanese shoji washi lattice window"
+    },
+    {
+      "id": "jp_win_casement",
+      "file": "jp_win_casement.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 124,
+      "dark0Ratio": 0.0,
+      "description": "Japanese aluminum-sash window"
+    },
+    {
+      "id": "jp_win_casement_lit",
+      "file": "jp_win_casement_lit.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 124,
+      "dark0Ratio": 0.0,
+      "description": "Lit Japanese evening window"
+    },
+    {
+      "id": "jp_win_ribbon",
+      "file": "jp_win_ribbon.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 176,
+      "dark0Ratio": 0.0,
+      "description": "Japanese commercial horizontal ribbon window"
+    },
+    {
+      "id": "jp_win_balc",
+      "file": "jp_win_balc.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 212,
+      "dark0Ratio": 0.0,
+      "description": "Japanese manshon apartment balcony window"
+    },
+    {
+      "id": "jp_win_shop_2x1",
+      "file": "jp_win_shop_2x1.png",
+      "role": "window",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 420,
+      "dark0Ratio": 0.0,
+      "description": "Japanese konbini/cafe 2x1 display window"
+    },
+    {
+      "id": "jp_win_lattice",
+      "file": "jp_win_lattice.png",
+      "role": "window",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 176,
+      "dark0Ratio": 0.2614,
+      "description": "Traditional machiya koushi wooden grille window"
+    },
+    {
+      "id": "jp_door_sliding_1x1",
+      "file": "jp_door_sliding_1x1.png",
+      "role": "door_cavity",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 204,
+      "dark0Ratio": 0.3039,
+      "description": "Traditional Japanese hikido sliding wood door"
+    },
+    {
+      "id": "jp_door_noren_2x1",
+      "file": "jp_door_noren_2x1.png",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 458,
+      "dark0Ratio": 0.19,
+      "description": "Japanese noren curtain shop entrance over sliding wood door"
+    },
+    {
+      "id": "jp_door_konbini_2x1",
+      "file": "jp_door_konbini_2x1.png",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 480,
+      "dark0Ratio": 0.0,
+      "description": "Japanese konbini automatic glass door with white/teal fascia"
+    },
+    {
+      "id": "jp_door_shutter_2x1",
+      "file": "jp_door_shutter_2x1.png",
+      "role": "door_cavity",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 460,
+      "dark0Ratio": 0.0,
+      "description": "Japanese shotengai roll-up steel shutter 2x1"
+    },
+    {
+      "id": "jp_door_apt_1x1",
+      "file": "jp_door_apt_1x1.png",
+      "role": "door_cavity",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 204,
+      "dark0Ratio": 0.0,
+      "description": "Japanese manshon/apartment steel entry door"
+    },
+    {
+      "id": "jp_awning_red_2x1",
+      "file": "jp_awning_red_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 268,
+      "dark0Ratio": 0.0,
+      "description": "Japanese red/white striped shop awning 2x1"
+    },
+    {
+      "id": "jp_awning_navy_2x1",
+      "file": "jp_awning_navy_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 268,
+      "dark0Ratio": 0.0,
+      "description": "Japanese navy/cream striped shop awning 2x1"
+    },
+    {
+      "id": "jp_awning_green_2x1",
+      "file": "jp_awning_green_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 268,
+      "dark0Ratio": 0.0,
+      "description": "Japanese green/white kissaten shop awning 2x1"
+    },
+    {
+      "id": "jp_sign_neon_v_1x2",
+      "file": "jp_sign_neon_v_1x2.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 318,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo vertical red/yellow neon blade sign 1x2"
+    },
+    {
+      "id": "jp_sign_neon_v2_1x2",
+      "file": "jp_sign_neon_v2_1x2.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 2,
+      "pxSize": [
+        16,
+        32
+      ],
+      "opaquePx": 318,
+      "dark0Ratio": 0.0,
+      "description": "Tokyo vertical blue/white neon blade sign 1x2"
+    },
+    {
+      "id": "jp_sign_horiz_2x1",
+      "file": "jp_sign_horiz_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 300,
+      "dark0Ratio": 0.0,
+      "description": "Japanese illuminated horizontal shopfront sign 2x1"
+    },
+    {
+      "id": "jp_prop_vending_1x1",
+      "file": "jp_prop_vending_1x1.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 180,
+      "dark0Ratio": 0.0,
+      "description": "Japanese beverage vending machine alcove 1x1"
+    },
+    {
+      "id": "jp_prop_lanterns_2x1",
+      "file": "jp_prop_lanterns_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 246,
+      "dark0Ratio": 0.2439,
+      "description": "Japanese glowing red chochin izakaya lanterns 2x1"
+    },
+    {
+      "id": "jp_prop_hvac",
+      "file": "jp_prop_hvac.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 126,
+      "dark0Ratio": 0.0,
+      "description": "Japanese rooftop/wall AC condenser unit (shitsugaiki)"
+    },
+    {
+      "id": "jp_prop_tank",
+      "file": "jp_prop_tank.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 118,
+      "dark0Ratio": 0.0,
+      "description": "Japanese elevated rooftop FRP water tank"
+    },
+    {
+      "id": "jp_prop_penthouse_2x2",
+      "file": "jp_prop_penthouse_2x2.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "pxSize": [
+        32,
+        32
+      ],
+      "opaquePx": 756,
+      "dark0Ratio": 0.0,
+      "description": "Japanese rooftop stair/elevator penthouse (touya) 2x2"
+    },
+    {
+      "id": "jp_prop_antenna",
+      "file": "jp_prop_antenna.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1,
+      "pxSize": [
+        16,
+        16
+      ],
+      "opaquePx": 70,
+      "dark0Ratio": 0.0,
+      "description": "Japanese grounded rooftop TV/cell antenna mast"
+    },
+    {
+      "id": "jp_prop_solar_2x1",
+      "file": "jp_prop_solar_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 308,
+      "dark0Ratio": 0.0,
+      "description": "Japanese rooftop solar panel array 2x1"
+    },
+    {
+      "id": "jp_prop_billboard_2x1",
+      "file": "jp_prop_billboard_2x1.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "pxSize": [
+        32,
+        16
+      ],
+      "opaquePx": 362,
+      "dark0Ratio": 0.0,
+      "description": "Japanese rooftop steel-framed billboard grounded on posts 2x1"
+    }
+  ]
+}

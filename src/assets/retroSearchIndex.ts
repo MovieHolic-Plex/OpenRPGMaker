@@ -52,6 +52,7 @@ const KEY_WORDS_KO: Readonly<Record<string, readonly string[]>> = {
   steal: ["훔치기"], heist: ["도둑질"], backstab: ["기습"], ambush: ["매복"], counter: ["반격"], parry: ["막기"], riposte: ["반격"], taunt: ["도발"],
   explosion: ["폭발"], impact: ["충격"], final: ["마지막", "최후"], grand: ["웅장한", "거대한"], mega: ["거대한"], titan: ["거인"], giant: ["거인"],
   festival: ["축제"], carnival: ["축제"], confetti: ["색종이"], music: ["음악"], notes: ["음표"], hymn: ["찬송"], requiem: ["진혼곡"], lullaby: ["자장가"], dance: ["춤"], waltz: ["왈츠"],
+  frieren: ["프리렌", "마법"], zoltraak: ["졸트라크", "마법", "광선"], hex: ["저주", "육각", "결계"], field: ["꽃밭", "창월초", "들판"],
 };
 
 /** 동작 이름(레코드 motion 값) → 한국어. 편집기 라벨과 같은 뜻이다. */

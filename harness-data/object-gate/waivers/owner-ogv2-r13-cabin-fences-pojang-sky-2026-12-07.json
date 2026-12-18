@@ -1,0 +1,595 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-ogv2-r13-cabin-fences-pojang-sky-2026-12-07",
+ "owner": "다시 게임 생성 및 적대적 QA , VQA 3회 반복해, 중간에 필요한 건 생성하라고",
+ "decidedAt": "2026-12-07",
+ "recordedBy": "coordinator (R13→R14 Carbon Medium object-gen-v2 12/12 pv=0 av=0 black=0)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "54881b828fca5c5e9ef9f90b8401aabbc130d778921bc4db0e901ef7e3f980dd",
+   "kind": "column",
+   "label": "ogv2_r13/pi-cabin-candelabra",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "10235e824256ba07",
+     "ae9fcb89809f8a88"
+    ],
+    "24": [
+     "11c33ae4a61232e6",
+     "175a36e617c46006",
+     "29801fce51fea382",
+     "3ad9dfea57c4ee2d",
+     "45b1522a893d2ac4",
+     "68f83eb886c31cd2",
+     "87e8e520b17e8beb",
+     "aac3bf3df5f32de6",
+     "bcb4b25c9a86efc1",
+     "c681c91b7df878f3",
+     "d02a5de98cd92601",
+     "d8dc286548cc809a"
+    ],
+    "32": [
+     "563f6d4bfc7f54e1",
+     "d8c8ec0dc3a517cd",
+     "fcbc1018fa2f9084"
+    ],
+    "48": [
+     "285848d87526c433",
+     "2977f05c3cb74948",
+     "468fa3ec561a8972",
+     "7fa143901819af9c",
+     "8411f9b0b6905035",
+     "a5c1a3d748d79dd4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "07f5d88c3d8a6f85b2898b84fbe11b41b81345f64240be79c9f75bf2e4e28d54",
+   "kind": "structure",
+   "label": "ogv2_r13/pi-cabin-door-arch",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3488ff31990f2d8a",
+     "3f6913a8990c1762",
+     "ab5e5f096ccade9d",
+     "f32199eb0841552d"
+    ],
+    "24": [
+     "044e8b8630dea491",
+     "09d374b16d51a180",
+     "0aeae8ffe6f20691",
+     "1a45967206f9f4a7",
+     "1d0284483134758a",
+     "1f78c8ebd62d0c02",
+     "39f877b538a3bc72",
+     "454c81ebea85cc02",
+     "4e571222443e8519",
+     "50e4a8b25e73de26",
+     "54b65727b4cff7a0",
+     "5fd1e36fe96555f1",
+     "7b9de98aee51b529",
+     "82463bc4319db913",
+     "882ea7e6308740f9",
+     "974aed86bd73481e",
+     "9b951dfc87a3c38b",
+     "a9fbcc7434fdceca",
+     "ab098cc6ba4095d2",
+     "afd7adcbb9055fe6",
+     "c05309f28ad20d4f",
+     "e5cd9ff6816add45",
+     "ed09292cc781e9ee",
+     "f56cdc4debabb5ef"
+    ],
+    "32": [
+     "7c3cc57d6f80944b"
+    ],
+    "48": [
+     "6fb3476c7412c82c",
+     "a361bdb674e1dc71",
+     "a510c23933b26b12",
+     "c3e56a0afaddaf25",
+     "de857fe18fde5c38",
+     "e7325bbe093aad22"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0c7e1771097f3fe8d82de375220ee3201ebc106366a489d088dbbac3e1fef66b",
+   "kind": "low_furniture",
+   "label": "ogv2_r13/pi-cabin-pistol-table",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "534a439654e3aeee",
+     "81f1fa524a365b9e",
+     "ac3ccd781d70141d",
+     "dc90d99540358f07"
+    ],
+    "24": [
+     "07617e7bd5fc9f04",
+     "0c6dc9fd8dbb7a70",
+     "0ca2cd353611be11",
+     "23ef89ec04dd0bcf",
+     "2610217a8c4f71b1",
+     "2cfd3cc829becf11",
+     "3176e7d68ad85f11",
+     "53bb62ee7e720d96",
+     "5e6e016c2a542e02",
+     "69725094ef9e8b55",
+     "7b56675bc231af82",
+     "7c1d43520fa93f41",
+     "7cdd14643558ff07",
+     "806c324235e37882",
+     "827c21367389b3ca",
+     "8b1add3ed0086712",
+     "8bb1de1e32bde69b",
+     "b1b27e251d677035",
+     "b3f40f15fd229029",
+     "b63445de9f8d54c9",
+     "da29895c2d27d705",
+     "e086a1f3d0f73fa5",
+     "f2cebd85189ac575",
+     "f6d02e28ea60d763"
+    ],
+    "32": [
+     "f0d40e9751aa73e5"
+    ],
+    "48": [
+     "003b49b6e8687780",
+     "248e22e6c2f16fcf",
+     "39826856a26b6974",
+     "39f785a65a87914d",
+     "bc1a26b3a6da6d3b",
+     "e3ed7f5ffdf12c33"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7df9ecbea0c3c5939dd184091621c6a7ae36c6da6bd797231e581270694595a0",
+   "kind": "tall_furniture",
+   "label": "ogv2_r13/pi-deck-notice-board",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6763cafb74514741",
+     "720efb08f03ca322",
+     "a0db033bde03598d",
+     "a3b3158de55df264"
+    ],
+    "24": [
+     "066412e63d83f247",
+     "33f84daaaff9317a",
+     "344b3f7adba22224",
+     "3680d7bebd623cde",
+     "3b633e188b0ca555",
+     "4051ed49dc49b2da",
+     "4dd12275a23bfd0c",
+     "502f2f8df4c14e4a",
+     "5320725bf975a7a1",
+     "58f00fde858dd184",
+     "835203e1844a4563",
+     "93a207b16a96c539",
+     "96ec794e30de29cb",
+     "9b7cf5940e3c66e4",
+     "a22ea8df83e96d27",
+     "a5db3c044b90991d",
+     "aad0d97405fa5031",
+     "b48afb88013463cf",
+     "b9e937be934302d3",
+     "cbb9d2cc201b8cff",
+     "d13a8e0c734bc6b9",
+     "ee80a742e38d4ce0",
+     "f126e451affc2ff5",
+     "f397d02c9113d14f"
+    ],
+    "32": [
+     "ae08f7f47e52ff91"
+    ],
+    "48": [
+     "0a8df3dc216f2c34",
+     "0bf9897386b1b009",
+     "1d337e201063e9ee",
+     "a1d083a0d890c024",
+     "ae58ac6b4cd8449c",
+     "db47873a2de1f0f0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "88d7c5b93c5a105ef3d053af857b6bc719a1c3e835507b434bf9e2a2d8aaad49",
+   "kind": "structure",
+   "label": "ogv2_r13/mc-roof-fence-w",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "96d5d6fc4b4e88b8",
+     "b3266d6bd4a36d85"
+    ],
+    "24": [
+     "29fad5f21bddb9ce",
+     "2e5245f4972dcf9f",
+     "2f2460e23d295375",
+     "35974635ee246fd6",
+     "3b401d90ec62c928",
+     "448f0854e0a35787",
+     "4bdf6a8b443d85b6",
+     "8ffac27e3d618c5a",
+     "96c50482c87b21cf",
+     "b656ec41fd7e52a4",
+     "b8bf67f319b624da",
+     "beda29b403444ed6"
+    ],
+    "32": [
+     "544b07ee6f5d7ea3",
+     "7eebecea15f4bf08",
+     "85c0bdc06808bf93"
+    ],
+    "48": [
+     "059451db6c014097",
+     "087cd03d7d6ba42d",
+     "1bca17a0ad794015",
+     "685f9d2953d6cfd6",
+     "d4a1d9c8bf9c5fa7",
+     "fa45d1137d8ad5a5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fe5235842ed82bb136714e3767ac9495f6149c812ca6a37628676b7df98f1ce4",
+   "kind": "structure",
+   "label": "ogv2_r13/mc-roof-fence-e",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "a9084e50d52ff8d4",
+     "bb680717f9199005"
+    ],
+    "24": [
+     "3c6955629dc73159",
+     "4c2766b5cec22887",
+     "5cab00f370865a7a",
+     "5d8108c01951a485",
+     "647653fc3b977382",
+     "6b80ccd2c8fb4419",
+     "84926873dea7ddd4",
+     "c934c16c73134470",
+     "db6095923a151f7e",
+     "e6543eb1b49d897c",
+     "f87ee42ecc031bbb",
+     "fbadf48532f3c091"
+    ],
+    "32": [
+     "2585120cc77dce68",
+     "46bf81d10c1057cd",
+     "82ab78fce78d8be6"
+    ],
+    "48": [
+     "3e03a8b7f81f8571",
+     "3f8ecd4af3cf8b5f",
+     "8095e8e55eb95c1d",
+     "b37d2795840f11e1",
+     "bc2efefd76aa1d65",
+     "ebe3869003fb5f98"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8f70a82882c935753f54df594465daf150606942c5742145fde628fdd8f98498",
+   "kind": "structure",
+   "label": "ogv2_r13/mc-roof-fence-n-1w",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "3a6903f2125dbe62",
+     "b1d0bc44b82973b6",
+     "d7bad2a71ce34a76"
+    ],
+    "24": [
+     "03d194f7b98db118",
+     "121f46fb73087280",
+     "3e2474ce1bb1a559",
+     "427dfc8cbc384c37",
+     "584c306aca91a4b4",
+     "fefcf872b56e63c1"
+    ],
+    "32": [
+     "026330f1cb10e08c",
+     "215d8c241cac0fd7",
+     "2422135a4f42f387",
+     "37351eb636f50cbc",
+     "69f27cf15b03a277",
+     "8217ef6165a76051",
+     "889dfb35246f8342",
+     "a56c47442a4f7307",
+     "ad018e3c8b53e0c8",
+     "c6ff3f1af384d6d1",
+     "cda93b0f05597ef4",
+     "fff0271814722dc6"
+    ],
+    "48": [
+     "14ed18845f5157f3",
+     "697ca5c0474c5bc1",
+     "7174fe688b35cd4c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a093d41ee293a7f8e0ddf1c8ae07caa9d23fdfc3bd4fcfb85ca6eaa5b99de9ae",
+   "kind": "structure",
+   "label": "ogv2_r13/mc-kr-pojangmacha-stall",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "33b8b08bf37a6f68",
+     "5264931748c1bd1e",
+     "74b5791438612e6e",
+     "89a9b5b1a8361556",
+     "955444bf4a069913",
+     "b3023ffc6ec4ef1e",
+     "c444d07827623a6f",
+     "cbca0736ab11609a",
+     "d11807c44c7762d8",
+     "d60c45fffe59bd3b",
+     "d9158b6288bcc899",
+     "fb570acc90d12b6f"
+    ],
+    "24": [
+     "11af18d527c162ff",
+     "334405503ac704ca",
+     "3ada50ba0d4e8024",
+     "48330c301c001950",
+     "54b504ab8c0fccaa",
+     "57c7b46fc16f109f",
+     "63ded9433000086c",
+     "6d782d715a4ce523",
+     "7aac56d345511973",
+     "8a4043842e44386d",
+     "8f266b544fa69f3d",
+     "90c57307f58165fa",
+     "a9b49b274f1ed107",
+     "ac99c63f3639998c",
+     "d40cddef1e1acc9d",
+     "d46e3e3fe1b7a0e1",
+     "d530f2ce90b1084f",
+     "eeb3d81bfe7210e3"
+    ],
+    "32": [
+     "264ff70776e87a29",
+     "7623827b812a670b",
+     "97613abb32964cfe",
+     "a11ebe613fb9b11b",
+     "be99d261e3cb0876",
+     "cdcbfa255369f3b8",
+     "e22896a6b9c652c8",
+     "ec42b887ff5b4f0b"
+    ],
+    "48": [
+     "402c9c4f2f643b3b",
+     "4e74fb6c4b73520e",
+     "974b64e677863945",
+     "cb6bc6c96922f212",
+     "d01819d577e4dc9e",
+     "d6c9a354765d8c50"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "181fe0e27b5a400726d61b80ae982e7b549d27ce08f0b7ae3f7883556d8d1a6e",
+   "kind": "structure",
+   "label": "ogv2_r13/si-sky-bridge-ew",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09097627157aaeff",
+     "cb7147c244d43f35",
+     "dbc62abdd7488167",
+     "e551f2e603e6b08b"
+    ],
+    "24": [
+     "02964f79cf05252b",
+     "0bbe625d6b895a37",
+     "1c36b98d7d11ae0c",
+     "27057d09c41c02ce",
+     "44a736c55c6e010c",
+     "48d2b9b4082da1e9",
+     "4b62a403a4de8f65",
+     "56ed4bf078ef2325",
+     "62a832e64e898753",
+     "65474db4054f7032",
+     "78a44a6d49bd0cff",
+     "87390e48a12c8769",
+     "93a2c5a3ff4dda6d",
+     "9a01620ac1d9589f",
+     "9e109119feb1f233",
+     "a48138eff7f670e5",
+     "a4d37d069e5bb7d6",
+     "addbf974721f8929",
+     "bd3a3350a019ef63",
+     "d16f8d65e8510137",
+     "d77da53210b9e464",
+     "dbf01781d092a608",
+     "f1bd61f2e7bff69a",
+     "fb35253cd8362206"
+    ],
+    "32": [
+     "00dbf4ca324aef79"
+    ],
+    "48": [
+     "1e77fe89fa874b18",
+     "39d3c86fa6c57c99",
+     "61ae2aa43c680499",
+     "6aa7101251dc80ee",
+     "ca178fcc122c87a1",
+     "e050b7ebe307c2ec"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "046a98a7636bebacf7a17221458022e2c5a2c0ffc64c2bd75a0986a8b61c68be",
+   "kind": "tall_furniture",
+   "label": "ogv2_r13/si-dock-notice-board",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "05752152541b4277",
+     "748c860f49bd78ee",
+     "c0e1f4414ca6c14b",
+     "d5d5d72a7477032d"
+    ],
+    "24": [
+     "050e94965b94ae4b",
+     "159dea27d0ec31f3",
+     "27736619398f3a2d",
+     "415a8a022f1624ee",
+     "4bbb1ff02b76d12d",
+     "58fa67346d19cf17",
+     "621d5bef19a7b8fd",
+     "66136c942f781122",
+     "6e61eb9e9ba1e7d3",
+     "7452857b2cafef9a",
+     "7b4b87143300b3dc",
+     "9574655f474c7afd",
+     "98323bd20375b796",
+     "9a3abc5c331efdb7",
+     "9cef9201a0410bf8",
+     "9fe8f801a2fdb17a",
+     "a19abd3d204d55ed",
+     "d6e5f5857db76ffc",
+     "d89cbecbae189d03",
+     "ec66730cbaaf6fc1",
+     "f053ba95eff434d5",
+     "f2b7d507deaac533",
+     "f3dc1be19f37ce6d",
+     "fd3b535ac987a123"
+    ],
+    "32": [
+     "81c59eb2ab64b938"
+    ],
+    "48": [
+     "4e2b5423b366516b",
+     "70dc7a42e567de04",
+     "82f27af41a476b3e",
+     "a2e08c4691da2bc9",
+     "b6c02a6c0b7d0cbc",
+     "bd926a0cb0db6475"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ad9f619fbc464a0dd3d17ca1855e68fa8ee314603bdb2308bbaa377acd06b96c",
+   "kind": "structure",
+   "label": "ogv2_r13/si-dock-pier-railing-ns",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4beea669dc4a7f17",
+     "7de8e999ddfc77c5"
+    ],
+    "24": [
+     "1aa02648a41af9bb",
+     "2513dedd1d993647",
+     "727751368a42c85b",
+     "7d8d7ce76e0394d7",
+     "8038bd6bc3b0921a",
+     "9f7784adfa1a6af9",
+     "c340050fdf7d7c62",
+     "c9ae377d6b0cb58a",
+     "cd608b2bc611200b",
+     "d4567c9ecac07dd0",
+     "ea96d8d8ce6170b9",
+     "eb2b7abfe6db8b5b"
+    ],
+    "32": [
+     "482529fae5e81022",
+     "517c222ec24024fd",
+     "a02fcecd126a90ce"
+    ],
+    "48": [
+     "115bcafd22097467",
+     "55c4d6544ba286f1",
+     "5fe560ff44f27009",
+     "6ce28dc7cccf31d4",
+     "88995478e80de255",
+     "f5b1a10447bce56f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0b7fee17bf2565109d53b5d2ca1c89577bc8707c5e23680df8d9754847870ac9",
+   "kind": "structure",
+   "label": "ogv2_r13/si-ruin-broken-arch",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "010e52b5d3d2def5",
+     "2b09976b875f4230",
+     "346f9103137dfd0f",
+     "3a869c1875928a52",
+     "697575e91b7b10aa",
+     "74994607e3368e5c",
+     "82fd6e2bcc3ff82e",
+     "af091114cdba56ff",
+     "bb7b9f1ba3b7bc9f",
+     "d0e17144289367f6",
+     "d79feab5ce4e9406",
+     "d7b9f2cf1549511a"
+    ],
+    "24": [
+     "0f9e908ffc3aae15",
+     "137a48da902870b2",
+     "4012501f214a30ca",
+     "4c5fb2fc82f063ac",
+     "60da04fddf2921fb",
+     "6719c097a49db118",
+     "67fd43b7a5347744",
+     "6d0c0bba949d038a",
+     "7182f41c93ae1fbf",
+     "7a2d0229e0d2fc22",
+     "9089056ee97b0f46",
+     "958ddb101dbda476",
+     "b05d67eed17bfd9e",
+     "c4c1b9777daa3363",
+     "de3ecefecb31e401",
+     "e27d4c77e87c9450",
+     "f50de60a31542b27"
+    ],
+    "32": [
+     "00ae757b1abf6f19",
+     "06212e3b93f17417",
+     "1d4a6b96d012416b",
+     "48d680219ce7c938",
+     "6a542a72b55d6d83",
+     "abae388286dd189b",
+     "de88e29f3c54a417",
+     "f32e97bced4ff81e"
+    ],
+    "48": [
+     "10f15bbb1fbdcbac",
+     "3cfa807ff48dde92",
+     "4e58be671128bc89",
+     "8eb66d2d80aada59",
+     "a42a32ec9c7427d8",
+     "b17e542c82880e59"
+    ]
+   }
+  }
+ ]
+}

@@ -9,7 +9,6 @@ import { isPassable } from "@/project/collision";
 import { STEAMPUNK_MIN_SIZE, type SteampunkOutdoorStyle } from "@/project/steampunkCityComposer";
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec, ZoneSpec } from "../../shared/types";
-import { hasLayout } from "./interiorLayoutBuild";
 import { stableHash } from "./joseon";
 import { placeStyleOf, presetLine, presetOf, unknownPreset, type PlacePreset } from "../placeStyles";
 
@@ -30,8 +29,8 @@ const DEFAULT_INDOOR: IndoorRoom = STEAMPUNK_ROOM_PRESETS[0]!;
 
 /** 야외 판(type village·street) — spec.preset. 없으면 상점가·광장. */
 export const STEAMPUNK_OUTDOOR_PRESETS: readonly OutdoorKind[] = [
-  { id: "street", about: "Victorian steam shopping avenue & clocktower plaza", style: "street", width: 50, height: 36, label: "빅토리아 증기 도시 상점가·광장" },
-  { id: "industrial", about: "sawtooth foundry district & steam rail station", style: "industrial", width: 52, height: 40, label: "톱니지붕 공장 지대·증기 철도역" },
+  { id: "street", about: "Victorian steam shopping avenue & clocktower plaza", style: "street", width: 52, height: 40, label: "빅토리아 증기 도시 상점가·광장" },
+  { id: "industrial", about: "sawtooth foundry district & steam rail station", style: "industrial", width: 54, height: 46, label: "톱니지붕 공장 지대·증기 철도역" },
   { id: "dock", about: "stone canal dock & airship mooring quay", style: "dock", width: 50, height: 38, label: "석조 운하 부두·비행정 계류장" },
 ];
 const DEFAULT_OUTDOOR: OutdoorKind = STEAMPUNK_OUTDOOR_PRESETS[0]!;
@@ -319,17 +318,17 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const STEAMPUNK_BUILDER: PlaceBuilder = {
   id: "steampunk",
+  // 자동 견본 복사 배제(2026-12-02): 실내(type:"interior"·"house")는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "steampunk"
-    && (spec.type === "interior" || spec.type === "village" || spec.type === "street" || spec.type === "house")
-    && !((spec.type === "interior" || spec.type === "house") && hasLayout(spec)),
+    && (spec.type === "village" || spec.type === "street"),
   build,
 };
 
 export const STEAMPUNK_PLACE_PROMPT =
   "[Victorian Steampunk style:steampunk] Put style:\"steampunk\" for Victorian steam-age cities, clockwork workshops, boiler/turbine halls, canal docks, or airship cabins (the code does not read names for this). "
-  + `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(STEAMPUNK_ROOM_PRESETS)} (default workshop). `
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)} (default street). `
-  + "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"steampunk\", tags:[…]}) to get steampunk_city floors, walls and described object ids, then pass spec.layout.";
+  + "★ Outdoor (type:\"village\"|\"street\"): DO NOT default to a static preset — omit spec.preset and author a unique layout in spec.villageCanvas using the steampunk_city terrain & kit catalog below (curved canals, diagonal avenues, plazas, foundries, clocktowers, bridges). "
+  + "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"steampunk\", tags:[…]}) to inspect steampunk_city floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. "
+  + `Built-in static presets (use ONLY if explicitly requested): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)}.`;
 
 export const STEAMPUNK_CARD = STEAMPUNK_PLACE_PROMPT;

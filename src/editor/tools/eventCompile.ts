@@ -16,6 +16,7 @@ import {
 } from "@/assets/giantAirshipCharsets";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { interactivePropFrameIndex, interactivePropFromSpriteId } from "@/project/interactiveProps";
+import { resolveNonCharsetObjectGraphic } from "./eventCompileObjectGraphic";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { npcGraphicCatalogIsFiltered, npcGraphicExampleLabels, npcGraphicMissNote, pickNpcGraphic, queryNpcGraphics, type NpcGraphicPickOptions } from "@/assets/charsetQuery";
 import { HARNESS_CHARACTER_PREFIX } from '@/project/sharedCharacters';
@@ -346,6 +347,8 @@ export function resolveGraphic(spec0: GraphicSpec | undefined, pick?: GraphicQue
         pattern: interactivePropFrameIndex(interactiveProp, typeof loose.pattern === "number" || typeof loose.pattern === "string" ? loose.pattern : undefined),
       };
     }
+    const objectGraphic = resolveNonCharsetObjectGraphic(trimmedKey, loose, activeProject);
+    if (objectGraphic) return objectGraphic;
   }
   if (textureKey === undefined) {
     throw new ToolError(
@@ -623,6 +626,16 @@ function normalizeCommand(raw: unknown, path: string, warnings: string[] | undef
     command.op = "=";
     warnings?.push(`SimplePage 정규화: ${path}.op 가 없어 = 로 채웠습니다.`);
   }
+  if (kind === "changeFace") {
+    if (typeof command.resourceId === "string" && command.resourceId.trim() && typeof command.appearanceId === "string" && typeof command.expression !== "string") {
+      const shadowed = command.appearanceId;
+      delete command.appearanceId;
+      warnings?.push(`SimplePage 정규화: ${path} 에 명시 resourceId("${command.resourceId.trim()}")가 있어 충돌하는 appearanceId("${shadowed}")를 제거했습니다.`);
+    }
+    if (command.flipHorizontally === undefined) {
+      command.flipHorizontally = false;
+    }
+  }
   return command as Command;
 }
 
@@ -635,7 +648,22 @@ function normalizeCommands(raw: unknown, path: string, warnings: string[] | unde
     `SimplePage 정규화: ${path} null을 빈 배열로 처리했습니다.`,
     warnings
   );
-  return values.map((value, index) => normalizeCommand(value, `${path}[${index}]`, warnings));
+  const out: Command[] = [];
+  values.forEach((value, index) => {
+    const cmd = normalizeCommand(value, `${path}[${index}]`, warnings) as RecordValue;
+    if (cmd.kind === "text") {
+      const inlineFace = [cmd.faceResourceId, cmd.portraitResourceId, cmd.face]
+        .find((v): v is string => typeof v === "string" && v.trim().length > 0)?.trim();
+      if (inlineFace) {
+        out.push({ kind: "changeFace", resourceId: inlineFace, position: "left", flipHorizontally: false } as Command);
+      }
+      for (const stray of ["faceResourceId", "portraitResourceId", "face", "portraitMode", "actorId"]) {
+        if (stray in cmd) delete cmd[stray];
+      }
+    }
+    out.push(cmd as Command);
+  });
+  return out;
 }
 
 function normalizeCondition(raw: unknown, path: string, warnings: string[] | undefined): EventPageCondition {

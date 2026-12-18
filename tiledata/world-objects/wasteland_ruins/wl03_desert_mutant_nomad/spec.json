@@ -1,0 +1,4014 @@
+{
+  "packId": "world-obj-wasteland-ruins-wl03",
+  "title": "폐허·황무지 WL03 — 사막 유목민·개조 차량·변이 둥지·위성 잔해 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 폐허·황무지 RPG objects (사막 유목민·개조 차량·변이 둥지·위성 잔해, 100 sprites)",
+  "description": "폐허·황무지 WL03 (사막 유목민·개조 차량·변이 둥지·위성 잔해), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wasteland_ruins",
+    "폐허·황무지",
+    "wl03",
+    "3/4",
+    "object-gen-v2",
+    "사막",
+    "유목민",
+    "개조",
+    "차량",
+    "변이",
+    "둥지",
+    "위성"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wl-w03-nom-tnt",
+      "name": "누더기 유목민 사막 텐트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "누더기 유목민 사막 텐트 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Patchwork canvas-and-tarp nomad shelter propped by scrap poles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "누더기 유목민 사막 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-nom-sld",
+      "name": "사막 화물 썰매·수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 화물 썰매·수레 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Heavy wooden cargo cart strapped with water jugs and rolled carpets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "사막 화물 썰매·수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-nom-awn",
+      "name": "천막 그늘막 차양",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천막 그늘막 차양 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Sun-bleached canvas shade canopy stretched over four steel stakes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "천막 그늘막 차양"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-nom-pot",
+      "name": "삼각대 야영 솥 화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "삼각대 야영 솥 화덕 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Iron tripod suspending a blackened cooking pot over glowing coals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "삼각대 야영 솥 화덕"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-nom-wtr",
+      "name": "가죽 물주머니 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "가죽 물주머니 거치대 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Wooden tripod rack hanging leather water skins and tin canteens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "가죽 물주머니 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-nom-bat",
+      "name": "휴대용 태양광 축전지함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "휴대용 태양광 축전지함 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Rugged metal camp battery box wired to a folded solar strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "휴대용 태양광 축전지함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-nom-wnd",
+      "name": "소형 풍력 충전기 폴",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "소형 풍력 충전기 폴 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Tall salvaged pipe mast topped with a three-blade camp turbine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "소형 풍력 충전기 폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-nom-bed",
+      "name": "말아놓은 침낭·배낭 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말아놓은 침낭·배낭 더미 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Stacked dusty canvas bedrolls, saddlebags, and rope coils.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "말아놓은 침낭·배낭 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-nom-lnt",
+      "name": "야영지 등불 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "야영지 등불 기둥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Crooked metal stake hanging a warm glowing oil storm lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "야영지 등불 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-nom-fir",
+      "name": "모닥불 돌무더기 화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "모닥불 돌무더기 화덕 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat ring of scorched stones and glowing campfire ash decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "모닥불 돌무더기 화덕"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-veh-rig",
+      "name": "장갑 개조 워 리그 트럭",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "장갑 개조 워 리그 트럭 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Armored scrap-plated heavy truck cab with cowcatcher ram and stacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "장갑 개조 워 리그 트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-veh-bug",
+      "name": "사막 정찰 개조 버기",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 정찰 개조 버기 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Open roll-cage dune buggy with chunky tires and rear spare wheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "사막 정찰 개조 버기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-veh-bik",
+      "name": "고철 삼륜 바이크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고철 삼륜 바이크 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Welded wasteland trike motorcycle with rusty exhaust and saddlebags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "고철 삼륜 바이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-veh-flb",
+      "name": "고철 운반 평판 트럭",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고철 운반 평판 트럭 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Weathered pickup truck bed piled with scrap steel and fuel drums.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "고철 운반 평판 트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-veh-tnk",
+      "name": "녹슨 유조차 탱크 트레일러",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 유조차 탱크 트레일러 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Cylindrical rusted tanker trailer chassis with hazard markings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "녹슨 유조차 탱크 트레일러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-veh-bus",
+      "name": "요새화된 폐버스 셸터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "요새화된 폐버스 셸터 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Armored rusted bus hull with welded steel window shutters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "요새화된 폐버스 셸터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-veh-whl",
+      "name": "예비 타이어 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "예비 타이어 거치대 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Steel rack holding oversized knobby off-road spare tires.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "예비 타이어 거치대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-veh-can",
+      "name": "차량용 연료통 랙",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "차량용 연료통 랙 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Welded frame holding red steel fuel jerrycans and funnel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "차량용 연료통 랙"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-veh-tur",
+      "name": "차량 지붕 포탑 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "차량 지붕 포탑 거치대 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Armored circular roof turret ring with salvaged twin barrels.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "차량 지붕 포탑 거치대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-veh-rut",
+      "name": "황무지 타이어 바퀴 자국",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "황무지 타이어 바퀴 자국 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat dusty parallel tire tracks on cracked wasteland earth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "황무지 타이어 바퀴 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-oas-spr",
+      "name": "황무지 오아시스 웅덩이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황무지 오아시스 웅덩이 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Small rocky desert spring basin ringed by scrub grass and stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "황무지 오아시스 웅덩이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-oas-tre",
+      "name": "뒤틀린 황야 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "뒤틀린 황야 고사목 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Gnarled sun-bleached desert tree with irregular multi-lobed sparse scrub canopy clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "뒤틀린 황야 고사목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-oas-rib",
+      "name": "거대 짐승 갈비뼈 화석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 짐승 갈비뼈 화석 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Sun-bleached curving giant beast ribcage half-buried in sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "거대 짐승 갈비뼈 화석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-oas-wml",
+      "name": "녹슨 양수 풍차 타워",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "녹슨 양수 풍차 타워 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Tall skeletal rusted windmill tower with battered metal fan blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "녹슨 양수 풍차 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-oas-trg",
+      "name": "나무 물구유 통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나무 물구유 통 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Weathered wooden livestock watering trough fed by a rusty pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "나무 물구유 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-oas-cac",
+      "name": "사막 선인장 군락",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 선인장 군락 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Cluster of ribbed dusty-green desert cacti with spiky arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "사막 선인장 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-oas-crn",
+      "name": "길잡이 돌무덤 케언",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "길잡이 돌무덤 케언 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Stacked sun-baked trail marker cairn wrapped in faded cloth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "길잡이 돌무덤 케언"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-oas-rck",
+      "name": "소금 껍질 황무지 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "소금 껍질 황무지 바위 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Layered eroded sandstone boulder dusted with pale alkali salt.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "소금 껍질 황무지 바위"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-oas-rds",
+      "name": "마른 갈대·덤불 떨기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마른 갈대·덤불 떨기 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Clump of dry ochre desert scrub grass and reeds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "마른 갈대·덤불 떨기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-oas-mud",
+      "name": "갈라진 마른 진흙 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갈라진 마른 진흙 바닥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat polygonal sun-cracked dry mudflat decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "갈라진 마른 진흙 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-mut-pod",
+      "name": "발광 변이 포자 낭종",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 변이 포자 낭종 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Bulbous organic spore pod pulsing with pale toxic green veins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "발광 변이 포자 낭종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-mut-gey",
+      "name": "산성 진흙 간헐천 분화구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산성 진흙 간헐천 분화구 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Crusted rocky vent bubbling with glowing green acid froth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "산성 진흙 간헐천 분화구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-mut-nst",
+      "name": "뼈와 점액 변이체 둥지",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "뼈와 점액 변이체 둥지 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Mound of bleached bones and dark organic resin forming a lair.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "뼈와 점액 변이체 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-mut-vin",
+      "name": "변이 가시 덩굴 덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "변이 가시 덩굴 덤불 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Twisted dark thorny mutant vines with toxic green tips.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "변이 가시 덩굴 덤불"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-mut-cys",
+      "name": "점액질 바이오 알 무더기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "점액질 바이오 알 무더기 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Cluster of translucent greenish mutant eggs nestled in slime.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "점액질 바이오 알 무더기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-mut-tre",
+      "name": "독성 고사목(변이 나무)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "독성 고사목(변이 나무) (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Corrupted dead tree with jagged branches and clustered glowing moss lobes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "독성 고사목(변이 나무)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-mut-cry",
+      "name": "방사능 결정체 바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "방사능 결정체 바위 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Jagged dark rock pierced by glowing yellow-green crystal shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "방사능 결정체 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-mut-hsk",
+      "name": "거대 갑충 탈피 껍질",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 갑충 탈피 껍질 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Hollow cracked chitin shell of a giant wasteland beetle.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "거대 갑충 탈피 껍질"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-mut-drm",
+      "name": "덩굴 감긴 독성 드럼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 감긴 독성 드럼 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Rusted hazard drum swallowed by mutant tendrils.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "덩굴 감긴 독성 드럼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-mut-slm",
+      "name": "독성 점액 늪 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "독성 점액 늪 바닥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat shimmering acidic green slime puddle decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "독성 점액 늪 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-pwr-sol",
+      "name": "대형 태양광 패널 어레이",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 태양광 패널 어레이 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Angled weathered photovoltaic solar array on steel strut frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "대형 태양광 패널 어레이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-trb",
+      "name": "고철 풍력 발전기 기둥",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "고철 풍력 발전기 기둥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Salvaged metal mast with three-blade generator nacelle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "고철 풍력 발전기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-bat",
+      "name": "축전지 뱅크 보관함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "축전지 뱅크 보관함 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Corrugated metal battery bank shed with thick red power cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "축전지 뱅크 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-pyl",
+      "name": "송전 분배 철탑",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "송전 분배 철탑 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Rusted lattice steel power pylon with ceramic insulators.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "송전 분배 철탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-rel",
+      "name": "전력 케이블 릴 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전력 케이블 릴 수레 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Wheeled steel reel dispensing armored black power cable.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "전력 케이블 릴 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-trf",
+      "name": "구리 코일 승압 변압기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구리 코일 승압 변압기 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Open-frame salvaged copper-coil transformer box on concrete pad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "구리 코일 승압 변압기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-mtr",
+      "name": "전압 계측 분전함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전압 계측 분전함 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Weathered steel junction box with analog voltmeter and switches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "전압 계측 분전함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-lad",
+      "name": "정비용 철제 작업 사다리",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "정비용 철제 작업 사다리 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Rolling steel maintenance step-ladder with handrail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "정비용 철제 작업 사다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-arc",
+      "name": "전선 지지 아치 게이트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전선 지지 아치 게이트 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Steel pipe gantry arching insulated cables across a path.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "전선 지지 아치 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-pwr-pad",
+      "name": "접지 콘크리트 패드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "접지 콘크리트 패드 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat cracked concrete equipment pad decal with anchor bolts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "접지 콘크리트 패드"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-frm-ghs",
+      "name": "패치 유리 간이 온실",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "패치 유리 간이 온실 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Rusted frame greenhouse patched with mismatched glass and plastic sheets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "패치 유리 간이 온실"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-frm-pen",
+      "name": "고철 목재 가축 울타리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "고철 목재 가축 울타리 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Scrap-timber and sheet-metal livestock pen fence with gate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "고철 목재 가축 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-frm-trg",
+      "name": "녹슨 사료 급여통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 사료 급여통 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Half-cut oil drum welded onto legs filled with dry grain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "녹슨 사료 급여통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-frm-pln",
+      "name": "타이어 화단 변이 작물",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "타이어 화단 변이 작물 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Row of halved tires planted with hardy wasteland root crops.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "타이어 화단 변이 작물"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-frm-scr",
+      "name": "방독면 고철 허수아비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방독면 고철 허수아비 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Cross-pole scarecrow wearing a tattered poncho and old gas mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "방독면 고철 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-frm-wel",
+      "name": "수동 펌프 우물가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "수동 펌프 우물가 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Stone-rimmed desert well with cast-iron hand pump and bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "수동 펌프 우물가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-frm-hay",
+      "name": "건초 더미·천막 창고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "건초 더미·천막 창고 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Stacked dry golden hay bales lashed under a weathered tarp.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "건초 더미·천막 창고"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-frm-cop",
+      "name": "철망 닭장 우리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철망 닭장 우리 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Scrap-wood and chicken-wire coop box with tiny ramp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "철망 닭장 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-frm-trnk",
+      "name": "종자 보관 철제 트렁크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "종자 보관 철제 트렁크 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Sealed airtight metal seed vault trunk with latch locks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "종자 보관 철제 트렁크"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-frm-sol",
+      "name": "메마른 밭고랑 흙바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "메마른 밭고랑 흙바닥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat dry furrowed soil patch decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "메마른 밭고랑 흙바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-sat-dsh",
+      "name": "추락한 대형 위성 안테나",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "추락한 대형 위성 안테나 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Scorched gold-foil satellite dish embedded at an angle in dirt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "추락한 대형 위성 안테나"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-cap",
+      "name": "그을린 귀환 우주 캡슐",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "그을린 귀환 우주 캡슐 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Charred conical re-entry capsule with heat shield and open hatch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "그을린 귀환 우주 캡슐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-wng",
+      "name": "부러진 태양전지 날개",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "부러진 태양전지 날개 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Shattered blue-black satellite solar wing panel half-buried.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "부러진 태양전지 날개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-hul",
+      "name": "티타늄 선체 파편 벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "티타늄 선체 파편 벽 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Curved scorched aerospace hull plating with stenciled serial digits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "티타늄 선체 파편 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-bcn",
+      "name": "점멸 비상 비콘 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "점멸 비상 비콘 기둥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Deployed telemetry beacon mast blinking a bright amber signal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "점멸 비상 비콘 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-rck",
+      "name": "운석 충돌구 바위 턱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "운석 충돌구 바위 턱 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Scorched upturned crater-rim boulders and melted glass slag.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "운석 충돌구 바위 턱"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-sat-thr",
+      "name": "녹아내린 로켓 노즐 벨",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "녹아내린 로켓 노즐 벨 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Large blackened aerospace thruster bell lying on its side.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "녹아내린 로켓 노즐 벨"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-rig",
+      "name": "잔해 인양 삼각 크레인",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "잔해 인양 삼각 크레인 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Salvager tripod hoist rig lifting a metallic satellite core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "잔해 인양 삼각 크레인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-tap",
+      "name": "방사선 통제 폴·테이프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방사선 통제 폴·테이프 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Pair of hazard stakes strung with tattered yellow caution tape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "방사선 통제 폴·테이프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-sat-crt",
+      "name": "추락 충격 그을음 흔적",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "추락 충격 그을음 흔적 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat scorched impact crater gouge decal on wasteland sand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "추락 충격 그을음 흔적"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-min-crt",
+      "name": "녹슨 철제 광차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 철제 광차 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Battered iron ore mine cart overflowing with jagged dark rocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "녹슨 철제 광차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-min-cht",
+      "name": "목재 광석 슈트 투입대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "목재 광석 슈트 투입대 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Timber-and-sheet-metal gravity ore chute supported on crossbeams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "목재 광석 슈트 투입대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-min-crs",
+      "name": "암석 파쇄기 기계",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "암석 파쇄기 기계 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Heavy rusted jaw-crusher quarry machine with flywheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "암석 파쇄기 기계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-min-dyn",
+      "name": "다이너마이트 발파 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "다이너마이트 발파 상자 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Stenciled wooden explosives crate with red blasting sticks and plunger.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "다이너마이트 발파 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-min-drl",
+      "name": "삼각대 착암기 드릴",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 착암기 드릴 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Pneumatic rock-drill rig mounted on a dusty steel tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "삼각대 착암기 드릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-min-tbl",
+      "name": "광석 선별 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광석 선별 작업대 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Slatted sorting bench holding rock samples, sledgehammer, and sieve.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "광석 선별 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-min-lnt",
+      "name": "갱도 등불 걸이 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "갱도 등불 걸이 기둥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Rough timber mine prop post with hanging brass carbide lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "갱도 등불 걸이 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-min-ore",
+      "name": "채굴 광석 바위 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "채굴 광석 바위 더미 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Heap of rough metallic ore boulders and gravel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "채굴 광석 바위 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-min-hst",
+      "name": "도르래 인양 프레임",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도르래 인양 프레임 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Timber A-frame shaft hoist with iron pulley wheel and bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "도르래 인양 프레임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-min-trk",
+      "name": "광산 침목 흙길 조각",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "광산 침목 흙길 조각 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat narrow-gauge mine rail sleepers in gravel decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "광산 침목 흙길 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-stm-bus",
+      "name": "모래 묻힌 벙커 버스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "모래 묻힌 벙커 버스 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Half-buried rusted bus shell converted into a sandstorm shelter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "모래 묻힌 벙커 버스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-stm-box",
+      "name": "모래주머니 감시 초소",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "모래주머니 감시 초소 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Sandbag-walled sheet-metal lookout box with narrow viewing slit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "모래주머니 감시 초소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-stm-anm",
+      "name": "풍속계 기상 관측 폴",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "풍속계 기상 관측 폴 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Steel mast fitted with spinning cup anemometer and wind vane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "풍속계 기상 관측 폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-stm-htc",
+      "name": "방풍 셔터 지하 해치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방풍 셔터 지하 해치 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Heavy angled steel storm cellar hatch bolted into concrete.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "방풍 셔터 지하 해치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-stm-flr",
+      "name": "신호탄 발사 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "신호탄 발사 거치대 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Iron tripod launcher rack loaded with orange signal flare tubes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "신호탄 발사 거치대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-stm-tet",
+      "name": "콘크리트 방벽 삼각뿔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘크리트 방벽 삼각뿔 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Weathered precast concrete anti-vehicle tetrahedron block.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "콘크리트 방벽 삼각뿔"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-stm-sgn",
+      "name": "황무지 방향 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황무지 방향 이정표 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Leaning timber post nailed with jagged painted directional arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "황무지 방향 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-stm-lck",
+      "name": "비상 보급 철제 보관함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비상 보급 철제 보관함 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Padlocked orange weatherproof emergency cache chest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "비상 보급 철제 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-stm-wnd",
+      "name": "천막 방풍 가림막 벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천막 방풍 가림막 벽 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Angled scrap-metal and canvas windbreak wall anchored by ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "천막 방풍 가림막 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-stm-snd",
+      "name": "바람에 날린 모래 언덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바람에 날린 모래 언덕 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat wind-rippled desert sand drift decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "바람에 날린 모래 언덕"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-clt-alt",
+      "name": "기어와 철골 종말 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "기어와 철골 종말 제단 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Ceremonial wasteland altar welded from giant gears, chains, and candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "기어와 철골 종말 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-crt",
+      "name": "고장난 모니터 성상탑",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고장난 모니터 성상탑 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Stacked dead CRT monitors wired into an eerie glowing totem shrine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "고장난 모니터 성상탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-cnd",
+      "name": "촛농 흐르는 드럼통 단",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "촛농 흐르는 드럼통 단 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Rusted drum covered in dripping wax candles and offerings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "촛농 흐르는 드럼통 단"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w03-clt-sta",
+      "name": "녹슨 구문명 동상 좌대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "녹슨 구문명 동상 좌대 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Weathered stone plinth holding a headless corroded bronze statue.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "녹슨 구문명 동상 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-chm",
+      "name": "쇠사슬·파이프 풍경 틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "쇠사슬·파이프 풍경 틀 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Scrap archway hanging clanging steel pipes and cogwheels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "쇠사슬·파이프 풍경 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-brd",
+      "name": "예언 낙서 함석 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "예언 낙서 함석 게시판 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Corrugated metal panel painted with stark apocalyptic symbols.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "예언 낙서 함석 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-rel",
+      "name": "유물 봉안 철망 케이지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유물 봉안 철망 케이지 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Padlocked wire pedestal enclosing a glowing pre-war tech core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "유물 봉안 철망 케이지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-brz",
+      "name": "성소 화로 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성소 화로 기둥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Tall welded iron brazier stand burning bright orange flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "성소 화로 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-bnc",
+      "name": "타이어·판자 예배 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "타이어·판자 예배 벤치 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Crude congregation bench made from planks over halved tires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "타이어·판자 예배 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w03-clt-cir",
+      "name": "분필 의식 마법진 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "분필 의식 마법진 바닥 (폐허·황무지 · 사막 유목민·개조 차량·변이 둥지·위성 잔해) — Flat chalk-drawn radial gear ritual symbol decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl03_desert_mutant_nomad",
+        "사막",
+        "유목민",
+        "개조",
+        "차량",
+        "변이",
+        "둥지",
+        "위성",
+        "잔해",
+        "분필 의식 마법진 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

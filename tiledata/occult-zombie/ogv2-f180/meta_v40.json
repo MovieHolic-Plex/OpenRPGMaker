@@ -1,0 +1,273 @@
+[
+  {
+    "id": "oz-f18-in-wall-school",
+    "name": "봉쇄 고교 녹색 하단·회벽 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "wall",
+      "seamless-h",
+      "school",
+      "classroom",
+      "hallway",
+      "structure"
+    ],
+    "description": "상단 크림색 회벽(교실 방송 스피커·무문자 원형 시계 실루엣)과 다크우드 허리몰딩, 한국 학교 특유의 차분한 세이지 그린 유성페인트 하단부 및 신발 자국 난 걸레받이를 갖춘 48x32 수평 심리스 내벽."
+  },
+  {
+    "id": "oz-f18-in-wall-subway",
+    "name": "지하철 대합실 회백 타일·노선띠 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "wall",
+      "seamless-h",
+      "subway",
+      "metro",
+      "concourse",
+      "structure"
+    ],
+    "description": "회백색 세라믹 지하철 타일 벽면 중앙에 무문자 청색·주황색 환승 노선 색띠와 원형 정차 노드, 상·하단 노출 강철 전선관 및 어두운 화강석 걸레받이를 두른 48x32 수평 심리스 대합실 내벽."
+  },
+  {
+    "id": "oz-f18-in-wall-mart",
+    "name": "할인마트·약국 청결 패널 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "wall",
+      "seamless-h",
+      "mart",
+      "pharmacy",
+      "slatwall",
+      "structure"
+    ],
+    "description": "오프화이트 상업용 슬랫월·모듈 청결 패널 상단과 에메랄드 그린·옐로 포인트 파시아 띠, 크롬 진열 후크 및 스테인리스 카트 범퍼 킥플레이트를 갖춘 48x32 수평 심리스 마트·약국 내벽."
+  },
+  {
+    "id": "oz-f18-in-wall-police",
+    "name": "파출소·상황실 청회색 방음 내벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "wall",
+      "seamless-h",
+      "police",
+      "substation",
+      "acoustic",
+      "structure"
+    ],
+    "description": "타공 청회색 흡음 상단 패널과 황동 방패 픽토그램 메달리온, 돌출 유기 황동 몰딩 아래 네이비 블루 웨인스코팅 하단부와 다크 슬레이트 걸레받이를 갖춘 48x32 수평 심리스 파출소·상황실 내벽."
+  },
+  {
+    "id": "oz-f18-in-icu-curtain-bed",
+    "name": "중환자실 커튼 격리 병상",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "icu",
+      "bed",
+      "curtain",
+      "quarantine",
+      "tall-furniture"
+    ],
+    "description": "상단 U자 알루미늄 레일에 걸린 민트그레이 격리 커튼이 반쯤 둘러싼 중환자실 병상으로, 구겨지고 혈흔이 배어든 시트와 미약한 파형이 남은 어두운 환자 모니터, 식염수·혈장팩 폴대가 함께 배치된 기물."
+  },
+  {
+    "id": "oz-f18-in-xray-lightboard",
+    "name": "폐병동 흉부 엑스레이 판독기",
+    "type": "wall_mounted",
+    "w": 3,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "xray",
+      "lightboard",
+      "radiograph",
+      "wall-mounted",
+      "hanging"
+    ],
+    "description": "깜빡이는 냉청색 형광 튜브 불빛 위에 감염 병변이 비치는 흉부 늑골·두개골·골절 전완부 엑스레이 필름 3장이 클립으로 고정된 무문자 벽걸이 판독기."
+  },
+  {
+    "id": "oz-f18-in-vaccine-centrifuge-bench",
+    "name": "백신·혈청 원심분리 실험대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "pathology",
+      "centrifuge",
+      "microscope",
+      "emerald-cross",
+      "low-furniture"
+    ],
+    "description": "브러시드 스테인리스 병리 실험대 위에 소형 원심분리기, 쌍안 현미경, 청록·호박색 혈청 시험관 랙, 에메랄드 녹색 십자(적색 0픽셀) 백신 바이오 키트가 놓인 3/4 실험대."
+  },
+  {
+    "id": "oz-f18-in-biohazard-autoclave",
+    "name": "감염 폐기물 고압 멸균기",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "autopsy",
+      "autoclave",
+      "biohazard",
+      "sterilizer",
+      "low-furniture"
+    ],
+    "description": "상단 성형 핸드휠과 원형 압력 게이지를 갖춘 원통형 스테인리스 고압 증기 멸균기와 발페달식 황색 감염성 폐기물 수거통 세트."
+  },
+  {
+    "id": "oz-f18-in-surgical-tray-cart",
+    "name": "방치된 수술 도구 트롤리",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "hospital",
+      "autopsy",
+      "surgical-cart",
+      "scalpel",
+      "trolley",
+      "low-furniture"
+    ],
+    "description": "청록 수술포 위에 메스·겸자·곡반(농반)·혈흔 묻은 거즈·갈색 소독약 병이 놓인 2단 바퀴형 스테인리스 수술 도구 트롤리."
+  },
+  {
+    "id": "oz-f18-in-spirit-bell-sword-rack",
+    "name": "무구 삼지창·신칼·방울 거치대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shaman",
+      "sanctum",
+      "trident",
+      "spirit-sword",
+      "ritual-bells",
+      "tall-furniture"
+    ],
+    "description": "조각된 흑단 무구 거치대에 북두칠성 별점이 새겨진 칠성검, 붉은 술 달린 철제 삼지창, 오방색 끈이 드리워진 유기 신령방울·신칼과 펼쳐진 무당 부채가 함께 거치된 신당 기물."
+  },
+  {
+    "id": "oz-f18-in-gut-ritual-straw-mat",
+    "name": "신당 화문석 굿판 돗자리",
+    "type": "ground_deco",
+    "w": 4,
+    "h": 3,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shaman",
+      "sanctum",
+      "hwamunseok",
+      "straw-mat",
+      "ground-deco"
+    ],
+    "description": "왕골 직조 결 위에 전통 다홍·쪽빛 계단형 마름모 화문석 기하 문양을 수놓고 굿판 점사 엽전과 흰 점쌀이 흩뿌려진 보행 가능 바닥 돗자리."
+  },
+  {
+    "id": "oz-f18-in-brass-candle-stand-pair",
+    "name": "신당 쌍학 유기 촛대 쌍",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shaman",
+      "sanctum",
+      "candlestick",
+      "brass",
+      "ritual-candle",
+      "low-furniture"
+    ],
+    "description": "날개 편 쌍학 줄기와 넓은 촛농 받침을 갖춘 전통 유기 촛대 한 쌍 위에 촛농이 흘러내리는 굵은 백초와 홍초가 타오르는 신당 촛대 세트."
+  },
+  {
+    "id": "oz-f18-in-memorial-incense-table",
+    "name": "위패·향로 제사상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shaman",
+      "sanctum",
+      "altar",
+      "incense-burner",
+      "memorial",
+      "low-furniture"
+    ],
+    "description": "귀솟음 옻칠 제사상과 붉은 비단 상보 위에 글자 없는 백목 위패틀, 연기가 피어오르는 삼족 유기 향로, 청자 화병의 백국화와 유기 제기가 정갈히 놓인 제사상."
+  },
+  {
+    "id": "oz-f18-in-folding-curse-screen",
+    "name": "십장생·부적 6폭 병풍",
+    "type": "tall_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shaman",
+      "sanctum",
+      "folding-screen",
+      "byeongpung",
+      "talisman",
+      "tall-furniture"
+    ],
+    "description": "소나무·단정학·청산·붉은 해·운문 십장생도가 그려진 지그재그 3/4 6폭 비단 병풍 위로 경첩과 화폭을 봉인한 무문자 주사 기하 부적들이 덕지덕지 붙은 신당 병풍."
+  },
+  {
+    "id": "oz-f18-in-divination-coin-cushion",
+    "name": "점사 동전 소반과 비단 방석",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "indoor",
+      "shaman",
+      "sanctum",
+      "soban",
+      "divination",
+      "silk-cushion",
+      "low-furniture"
+    ],
+    "description": "점사 엽전과 점쌀·작은 방울이 흩어진 팔각 옻칠 호족반 옆에 금사 자수와 네 귀퉁이 귀술이 달린 다홍 비단 방석을 함께 배치한 점사 자리 세트."
+  }
+]

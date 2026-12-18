@@ -1,0 +1,272 @@
+{
+  "batchId": "jp_city-b22",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b22.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b22",
+  "items": [
+    {
+      "id": "jp-in-wh-panel-board",
+      "replacesKitId": "jp-in-wh-panel-board",
+      "replacesSpecId": "wh-panel-board",
+      "name": "분전반(문 열림)",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "기계실",
+        "분전반"
+      ],
+      "desc": "벽에 선 회색 분전반 캐비닛, 문이 반쯤 열려 차단기 줄이 보인다. 빨간 표시등 하나만 켜졌고 노랑·검정 경고 띠(글자 없음).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-catwalk-ladder",
+      "replacesKitId": "jp-in-wh-catwalk-ladder",
+      "replacesSpecId": "wh-catwalk-ladder",
+      "name": "중이층 사다리",
+      "w": 1,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "항만 창고",
+        "倉庫",
+        "창고",
+        "던전",
+        "부두",
+        "사다리"
+      ],
+      "desc": "북쪽 벽을 타고 중이층으로 오르는 노란 쇠 사다리. 양 손잡이 레일과 가로 디딤봉, 위쪽 등받이 안전 울(둥근 테), 꼭대기는 어둠. 발칸은 걸을 수 있고 그 칸에서 올라간다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-forklift",
+      "replacesKitId": "jp-in-wh-forklift",
+      "replacesSpecId": "wh-forklift",
+      "name": "지게차(멈춤)",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "항만 창고",
+        "倉庫",
+        "창고",
+        "던전",
+        "부두",
+        "지게차"
+      ],
+      "desc": "멈춰 선 노란 지게차(포크가 남쪽). 위 쇠 지붕(안전 가드) 격자, 그 아래 검은 좌석과 핸들, 앞쪽 두 기둥 마스트와 바닥에 내려놓은 쇠 포크 두 갈래.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-mall-pillar",
+      "replacesKitId": "jp-in-wh-mall-pillar",
+      "replacesSpecId": "wh-mall-pillar",
+      "name": "지하상가 둥근 기둥",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "기둥",
+        "광장"
+      ],
+      "desc": "천장까지 닿는 둥근 석재 기둥(3m). 위 천장 쪽 테두리 고리, 몸통은 왼쪽이 밝고 오른쪽이 어두운 원통, 허리에 떨어진 벽보 자국, 아래 받침 고리. 지나갈 수 없다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-pipes",
+      "replacesKitId": "jp-in-wh-pipes",
+      "replacesSpecId": "wh-pipes",
+      "name": "세로 배관과 밸브",
+      "w": 1,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "항만 창고",
+        "倉庫"
+      ],
+      "desc": "바닥에서 천장으로 오르는 굵은 쇠 배관 두 줄. 허리에 빨간 핸들 밸브와 둥근 압력계(눈금만), 이음 고리, 밑동에 물이 샌 얼룩.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-shopfront-half",
+      "replacesKitId": "jp-in-wh-shopfront-half",
+      "replacesSpecId": "wh-shopfront-half",
+      "name": "반쯤 열린 가게 셔터",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "셔터",
+        "가게"
+      ],
+      "desc": "허리 높이까지만 내려온 가게 셔터 2칸. 셔터 아래 틈으로 캄캄한 가게 안의 쌓인 상자와 옷걸이 봉의 옷 몇 벌이 보인다(마네킹 없음). 조사하면 무언가 나온다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-wh-shopfront-shutter",
+      "replacesKitId": "jp-in-wh-shopfront-shutter",
+      "name": "가게 셔터(내림)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "셔터",
+        "가게"
+      ],
+      "desc": "문 닫은 지하상가 가게 앞의 회색 강철 셔터 2칸. 위에 셔터 박스(윗면이 보인다), 아래로 가로 골 살, 바닥 막대에 손잡이와 열쇠 구멍. 먼지와 녹 물때. 지나갈 수 없다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-wh-shopfront-shutter-b",
+      "replacesKitId": "jp-in-wh-shopfront-shutter-b",
+      "name": "가게 셔터(크림 칠, 내림)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "셔터",
+        "가게"
+      ],
+      "desc": "크림색 칠이 바랜 오래된 가게 셔터 2칸. 칠이 벗겨진 자리에 녹 점, 아래 막대에 손잡이. 지나갈 수 없다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-wh-escalator-down",
+      "replacesKitId": "jp-in-wh-escalator-down",
+      "name": "멈춘 에스컬레이터(아래로)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "에스컬레이터",
+        "エスカレーター"
+      ],
+      "desc": "바닥에 뚫린 내려가는 에스컬레이터 입구 2×2(멈춤). 북쪽으로 갈수록 어두워지는 쇠 디딤판, 양옆 유리 난간과 검은 고무 손잡이, 북쪽 끝 유리 칸막이. 윗줄은 막히고 아랫줄 빗살판 두 칸을 밟으면 아래층으로 내려",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-wh-escalator-stopped",
+      "replacesKitId": "jp-in-wh-escalator-stopped",
+      "name": "멈춘 에스컬레이터(위로)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "지하상가",
+        "地下街",
+        "던전",
+        "밤",
+        "에스컬레이터",
+        "エスカレーター"
+      ],
+      "desc": "전원이 끊겨 멈춘 오르는 에스컬레이터 2칸. 북쪽 벽 속 어둠으로 홈 파인 쇠 디딤판이 올라가고, 디딤판 양끝 노란 테, 양옆 유리 난간과 검은 고무 손잡이. 발판 두 칸(빗살판)은 걸을 수 있고 그 칸에서 위로 올",
+      "source": "today-cull"
+    }
+  ]
+}

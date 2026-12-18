@@ -5,6 +5,8 @@
 // 킷 id · 자리 · 찍기 전 타일)을 그대로 읽고 고친다. 그리기는 재시공(restampStructurePlacement)과 같은
 // 페인트 경로, 걷어내기는 날것 복원이라 구조물 킷 규약(structurePlacements.ts)을 벗어나지 않는다.
 
+import { setLayerTileAt } from "@/project/mapLayers";
+import { clearTileStack } from "@/project/mapOverlayTiles";
 import { paintTargetLayer, paintTilesBulk } from "@/editor/tileActions";
 import { structureKitUnitCells } from "@/editor/harnessSuggestion/structureKitModel";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
@@ -12,11 +14,13 @@ import { canEditMap, mapEditLockNotice } from "@/editor/mapEditLocks";
 import { editorState } from "@/editor/editorState";
 import { eraseStructurePlacement, findStructureKit } from "@/editor/structurePlacementActions";
 import {
+  appendAssembledStructurePlacement,
   captureStructureTiles,
   makeStructurePlacement,
   pushStructurePlacement,
   removeStructurePlacement,
   structurePlacementsOf,
+  structureRectFitsMap,
   structureTilesHash,
   type StructureRect,
 } from "@/project/structurePlacements";
@@ -28,6 +32,7 @@ import {
   restoreStructureCells,
   structureLayerCellKey,
   structureReorderPlan,
+  type StructureCellRef,
   type StructureReorderDirection,
 } from "@/project/structureObjectEdit";
 import { store } from "@/project/store";
@@ -49,9 +54,44 @@ function lookup(mapId: MapId, placementId: string): { placement: StructurePlacem
   return { placement, kit: findStructureKit(project.tilesets[map.tilesetId], placement.kitId) };
 }
 
+/** 인라인 조립 기물(`placement.tiles`)이 실제로 칠한 칸·층 목록. */
+function assembledCellRefs(placement: StructurePlacement): StructureCellRef[] {
+  const tiles = placement.tiles;
+  if (!tiles) return [];
+  const refs: StructureCellRef[] = [];
+  const mask = tiles.mask;
+  for (let dy = 0; dy < placement.h; dy += 1) {
+    for (let dx = 0; dx < placement.w; dx += 1) {
+      const i = dy * placement.w + dx;
+      if (mask && mask[i] !== 1) continue;
+      if ((tiles.lower[i] ?? -1) >= 0 || (tiles.lowerOverlay?.[i] ?? -1) >= 0) {
+        refs.push({ dx, dy, layer: "lower" });
+      }
+      if ((tiles.upper[i] ?? -1) >= 0 || (tiles.upperOverlay?.[i] ?? -1) >= 0) {
+        refs.push({ dx, dy, layer: "upper" });
+      }
+    }
+  }
+  return refs;
+}
+
+/** 배치 하나(고정 킷 또는 인라인 조립 기물)가 실제로 칠한 칸·층 목록. */
+function placementCellRefs(
+  mapId: MapId,
+  placement: StructurePlacement,
+  kit: SectionStructureKitDef | undefined,
+): StructureCellRef[] {
+  if (kit) return kitCellRefs(mapId, kit);
+  if (placement.tiles) return assembledCellRefs(placement);
+  return Array.from({ length: placement.w * placement.h }, (_, i) => [
+    { dx: i % placement.w, dy: Math.floor(i / placement.w), layer: "lower" as const },
+    { dx: i % placement.w, dy: Math.floor(i / placement.w), layer: "upper" as const },
+  ]).flat();
+}
+
 /**
  * 이 배치보다 나중에 찍힌 배치들이 **실제로 칠한** 칸·층. 그 칸은 지금 나중 기물의 그림이라 되돌리지 않는다.
- * 사각형 전체로 막으면 듬성한 킷의 빈 자리에 옮기려는 기물 조각이 남는다. 킷 정의가 없는 배치는 사각형 두 층 전체로 막는다.
+ * 사각형 전체로 막으면 듬성한 킷·비정형 조립 건물의 빈 자리에 옮기려는 기물 조각이 남는다.
  */
 function cellsPaintedByLaterPlacements(mapId: MapId, placementId: string): Set<string> {
   const project = store.getCurrent();
@@ -63,12 +103,7 @@ function cellsPaintedByLaterPlacements(mapId: MapId, placementId: string): Set<s
   if (start < 0) return out;
   for (const later of placements.slice(start + 1)) {
     const kit = findStructureKit(project.tilesets[map.tilesetId], later.kitId);
-    const cells = kit
-      ? kitCellRefs(mapId, kit)
-      : Array.from({ length: later.w * later.h }, (_, i) => [
-        { dx: i % later.w, dy: Math.floor(i / later.w), layer: "lower" as const },
-        { dx: i % later.w, dy: Math.floor(i / later.w), layer: "upper" as const },
-      ]).flat();
+    const cells = placementCellRefs(mapId, later, kit);
     for (const cell of cells) {
       const x = later.x + cell.dx;
       const y = later.y + cell.dy;
@@ -102,8 +137,77 @@ function paintKitAt(mapId: MapId, kit: SectionStructureKitDef, rect: StructureRe
   );
   const stamped = store.getCurrent().maps[mapId];
   if (!stamped) return null;
-  const made = makeStructurePlacement(stamped, { kitId: kit.id, rect, before, ...(base.id ? { id: base.id } : {}) });
+  const made = makeStructurePlacement(stamped, {
+    kitId: kit.id,
+    rect,
+    before,
+    ...(base.id ? { id: base.id } : {}),
+    ...(base.source ? { source: base.source } : {}),
+  });
   return { ...made, afterHash: structureTilesHash(captureStructureTiles(stamped, rect)) };
+}
+
+/** 인라인 조립 기물(`placement.tiles`)을 rect 자리에 날것 대입으로 찍고, 새 배치 레코드를 돌려준다. */
+function paintAssembledAt(
+  mapId: MapId,
+  sourcePlacement: StructurePlacement,
+  rect: StructureRect,
+  base: Partial<StructurePlacement> = {},
+): StructurePlacement | null {
+  const tiles = sourcePlacement.tiles;
+  const map = store.getCurrent().maps[mapId];
+  if (!map || !tiles) return null;
+  const before = captureStructureTiles(map, rect);
+  const mask = tiles.mask;
+  store.updateMap(mapId, (draft) => {
+    for (let dy = 0; dy < rect.h; dy += 1) {
+      for (let dx = 0; dx < rect.w; dx += 1) {
+        const cell = dy * rect.w + dx;
+        if (mask && mask[cell] !== 1) continue;
+        const x = rect.x + dx;
+        const y = rect.y + dy;
+        if (x < 0 || y < 0 || x >= draft.width || y >= draft.height) continue;
+        const idx = y * draft.width + x;
+        const lo = tiles.lower[cell] ?? -1;
+        const up = tiles.upper[cell] ?? -1;
+        const lo2 = tiles.lowerOverlay?.[cell] ?? -1;
+        const up2 = tiles.upperOverlay?.[cell] ?? -1;
+        if (lo >= 0) {
+          clearTileStack(draft, "lower", idx);
+          draft.lowerTiles[idx] = lo;
+        }
+        if (lo2 >= 0) setLayerTileAt(draft, 2, idx, lo2);
+        if (up >= 0) {
+          clearTileStack(draft, "upper", idx);
+          draft.upperTiles[idx] = up;
+        }
+        if (up2 >= 0) setLayerTileAt(draft, 4, idx, up2);
+      }
+    }
+  });
+  const stamped = store.getCurrent().maps[mapId];
+  if (!stamped) return null;
+  return makeStructurePlacement(stamped, {
+    kitId: sourcePlacement.kitId,
+    rect,
+    before,
+    ...(base.id ? { id: base.id } : {}),
+    ...(base.source ?? sourcePlacement.source ? { source: base.source ?? sourcePlacement.source } : {}),
+    ...(sourcePlacement.label ? { label: sourcePlacement.label } : {}),
+    tiles,
+  });
+}
+
+function paintPlacementAt(
+  mapId: MapId,
+  placement: StructurePlacement,
+  kit: SectionStructureKitDef | undefined,
+  rect: StructureRect,
+  base: Partial<StructurePlacement> = {},
+): StructurePlacement | null {
+  if (kit) return paintKitAt(mapId, kit, rect, base);
+  if (placement.tiles) return paintAssembledAt(mapId, placement, rect, base);
+  return null;
 }
 
 function guard(mapId: MapId): string | null {
@@ -118,17 +222,18 @@ export function moveStructureObject(mapId: MapId, placementId: string, dx: numbe
   const found = lookup(mapId, placementId);
   if (!found) return fail("기물을 찾지 못했습니다.");
   const { placement, kit } = found;
-  if (!kit) return fail("원본 기물 정의가 없어 옮길 수 없습니다. 「타일로 풀기」 뒤 칸 단위로 고치세요.");
+  if (!kit && !placement.tiles) return fail("원본 기물 정의가 없어 옮길 수 없습니다. 「타일로 풀기」 뒤 칸 단위로 고치세요.");
   const map = store.getCurrent().maps[mapId]!;
   const rect = movedStructureRect(map, placement, dx, dy);
   if (!rect) return fail("기물이 맵 밖으로 나갑니다.");
   recordProjectSnapshot("기물 옮기기", mapId, { kind: "map" });
   const skipLayerCells = cellsPaintedByLaterPlacements(mapId, placementId);
+  const refs = placementCellRefs(mapId, placement, kit);
   store.updateMap(mapId, (draft) => {
-    restoreStructureCells(draft, placement, kitCellRefs(mapId, kit), { skipLayerCells });
+    restoreStructureCells(draft, placement, refs, { skipLayerCells });
     removeStructurePlacement(draft, placementId);
   });
-  const next = paintKitAt(mapId, kit, rect, { id: placement.id });
+  const next = paintPlacementAt(mapId, placement, kit, rect, { id: placement.id, ...(placement.source ? { source: placement.source } : {}) });
   if (!next) return fail("기물을 옮기지 못했습니다.");
   store.updateMap(mapId, (draft) => pushStructurePlacement(draft, next));
   return { ok: true, placementId: next.id, message: "" };
@@ -141,12 +246,12 @@ export function duplicateStructureObject(mapId: MapId, placementId: string): Str
   const found = lookup(mapId, placementId);
   if (!found) return fail("기물을 찾지 못했습니다.");
   const { placement, kit } = found;
-  if (!kit) return fail("원본 기물 정의가 없어 복제할 수 없습니다.");
+  if (!kit && !placement.tiles) return fail("원본 기물 정의가 없어 복제할 수 없습니다.");
   const map = store.getCurrent().maps[mapId]!;
   const origin = duplicateStructureOrigin(map, placement);
   if (!origin) return fail("옆에 빈자리가 없어 복제하지 못했습니다.");
   recordProjectSnapshot("기물 복제", mapId, { kind: "map" });
-  const next = paintKitAt(mapId, kit, { x: origin.x, y: origin.y, w: placement.w, h: placement.h });
+  const next = paintPlacementAt(mapId, placement, kit, { x: origin.x, y: origin.y, w: placement.w, h: placement.h }, placement.source ? { source: placement.source } : {});
   if (!next) return fail("기물을 복제하지 못했습니다.");
   store.updateMap(mapId, (draft) => pushStructurePlacement(draft, next));
   return { ok: true, placementId: next.id, message: "복제했습니다." };
@@ -167,20 +272,20 @@ export function reorderStructureObject(mapId: MapId, placementId: string, direct
   const start = firstOrderDifference(placements.map((placement) => placement.id), order);
   const tileset = store.getCurrent().tilesets[map.tilesetId];
   const chain = placements.slice(start);
-  const kits = new Map<string, SectionStructureKitDef>();
+  const kits = new Map<string, SectionStructureKitDef | undefined>();
   for (const placement of chain) {
     const kit = findStructureKit(tileset, placement.kitId);
-    if (!kit) return fail("겹친 기물 중 원본 정의가 없는 것이 있어 순서를 바꿀 수 없습니다.");
+    if (!kit && !placement.tiles) return fail("겹친 기물 중 원본 정의가 없는 것이 있어 순서를 바꿀 수 없습니다.");
     kits.set(placement.id, kit);
   }
   recordProjectSnapshot(direction === "front" ? "기물 앞으로" : "기물 뒤로", mapId, { kind: "map" });
   store.updateMap(mapId, (draft) => {
-    for (const placement of [...chain].reverse()) restoreStructureCells(draft, placement, kitCellRefs(mapId, kits.get(placement.id)!));
+    for (const placement of [...chain].reverse()) restoreStructureCells(draft, placement, placementCellRefs(mapId, placement, kits.get(placement.id)));
   });
   const repainted = new Map<string, StructurePlacement>();
   for (const id of order.slice(start)) {
     const placement = chain.find((entry) => entry.id === id)!;
-    const next = paintKitAt(mapId, kits.get(id)!, { x: placement.x, y: placement.y, w: placement.w, h: placement.h }, { id });
+    const next = paintPlacementAt(mapId, placement, kits.get(id), { x: placement.x, y: placement.y, w: placement.w, h: placement.h }, { id, ...(placement.source ? { source: placement.source } : {}) });
     if (next) repainted.set(id, { ...placement, before: next.before, afterHash: next.afterHash, stampedAt: next.stampedAt });
   }
   store.updateMap(mapId, (draft) => {
@@ -217,4 +322,40 @@ export function selectedStructurePlacement(mapId: MapId | null): StructurePlacem
   if (!id || !mapId) return null;
   const map = store.getCurrent().maps[mapId];
   return map ? structurePlacementsOf(map).find((placement) => placement.id === id) ?? null : null;
+}
+
+/**
+ * 타일로 직접 조립한 사각 영역을 인라인 조립 기물(`tiles` + 선택적 `mask`)로 묶는다.
+ * `backgroundLower`를 주면 해당 바닥 타일과 같고 상위/덧층이 비어 있는 칸은 빈 모서리(`mask=0`)로 제외해
+ * ㄱ/ㄴ자 비정형 건물도 통째로 옮기거나 복제할 수 있게 한다.
+ */
+export function groupRegionAsStructureObject(
+  mapId: MapId,
+  rect: StructureRect,
+  options: { readonly label?: string; readonly backgroundLower?: number; readonly kitId?: string; readonly source?: "ai" } = {},
+): StructureObjectResult {
+  const locked = guard(mapId);
+  if (locked) return fail(locked);
+  const map = store.getCurrent().maps[mapId];
+  if (!map || !structureRectFitsMap(rect, map)) return fail("맵 범위 안의 영역을 선택하세요.");
+  const bg = options.backgroundLower ?? map.lowerTiles[0] ?? 0;
+  const count = rect.w * rect.h;
+  const before = {
+    lower: new Array<number>(count).fill(bg),
+    upper: new Array<number>(count).fill(-1),
+  };
+  recordProjectSnapshot("기물로 묶기", mapId, { kind: "map" });
+  let createdId: string | null = null;
+  store.updateMap(mapId, (draft) => {
+    const made = appendAssembledStructurePlacement(draft, {
+      kitId: options.kitId ?? "assembled:custom",
+      label: options.label ?? `조립 기물 (${rect.w}×${rect.h})`,
+      rect,
+      before,
+      ...(options.source ? { source: options.source } : {}),
+    });
+    createdId = made?.id ?? null;
+  });
+  if (!createdId) return fail("묶을 타일이 없는 빈 영역입니다.");
+  return { ok: true, placementId: createdId, message: "기물로 묶었습니다." };
 }

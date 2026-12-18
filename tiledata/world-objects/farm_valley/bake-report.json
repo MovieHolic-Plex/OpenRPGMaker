@@ -1,0 +1,34 @@
+{
+  "world": "farm_valley",
+  "dry": false,
+  "categories": [
+    "fm05_orchard_brook_meadow_forest_ecosystem",
+    "fm06_pastoral_windmill_hearth_town_life"
+  ],
+  "gate": {
+    "bundle_open": 255,
+    "owner_waiver": {
+      "batch": "owner-farm-valley-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 255
+    }
+  },
+  "kits_before": 544,
+  "kits_after": 628,
+  "kits_added": 84,
+  "variants_added": 28,
+  "animation_strips_added": 418,
+  "tileGroups_added": 2,
+  "tiles_before": 5808,
+  "tiles_after": 7707,
+  "cells_baked": 1899,
+  "sheet_size_before": [
+    768,
+    1936
+  ],
+  "sheet_size_after": [
+    768,
+    2576
+  ],
+  "prior_tiles_changed": 0
+}

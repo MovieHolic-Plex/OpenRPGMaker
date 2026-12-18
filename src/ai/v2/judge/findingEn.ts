@@ -13,7 +13,7 @@ const GAME: Readonly<Record<string, string>> = {
   "효과음": "[game sound-effects] The request asks for sound effects, but no cue has a sound. Whole style: set_game_audio{role:'sfx-style', style}. One cue: store_find_sound, then store_install, then set_game_audio{role:'se', cue, resourceId} (a sound already in the project: list_resources{kind:'se'}).",
   "음악/none-set": "[game music] The request asks for music/BGM, but no slot has a track. Set map, battle, boss, victory, title and ending tracks with set_game_audio (if no track fits: store_find_music, then store_install without asking). Only a short change inside a scene uses an add_event music beat {do:'music',action:'bgm',query:'festival'}.",
   "음악/chase-on-battle": "[game chase-music] The chase track was set on every battle (battle-default). Set it with set_game_audio role:'chase' (+mapIds) so it plays while the chaser is active, and put the battle track back. If there is no chaser, keep the track installed and say so in the report.",
-  "음악 다양성": "[game map-music-variety] At least three story maps all play the same track or are all silent. Pick tracks suited to each setting with recommend_bgm{scene, query}, then assign them with set_game_audio{role:'maps', mapIds, resourceId}.",
+  "음악 다양성": "[game map-music-variety] At least three story maps all play the same track or are all silent. Pick genre-cohesive tracks suited to each setting with store_find_music{scene, query, mood} + store_install (or recommend_bgm if store is unavailable), then assign them with set_game_audio{role:'maps', mapIds, resourceId}.",
   "상점": "[game shop] The request asks for a shop that buys and sells, but no changed event has a shop command (kind:'shop'). Attach one to the NPC with set_shop_stock, or on a time-of-day page add {kind:'shop',goods,allowSell:true} to the open-hours page.",
   "시간": "[game schedule] The request has a person whose place or action changes by time of day, but there is no schedule (set_npc_schedule) and no time-phase page ({kind:'timePhase'} condition). Turn on configure_time_system and set the day and night spots with set_npc_schedule.",
   "이동/duplicate-doors": "[game duplicate-doors] One map has several separate doors to the same destination map: a door added now duplicates one the builder already linked. Keep only the door at the requested spot and remove the others with remove_event (and their paired door on the other map).",
@@ -33,7 +33,7 @@ const GAME: Readonly<Record<string, string>> = {
   "연계기": "[game combo-tech] The request asks for a combo technique, but no new combo record exists (an ordinary skill does not appear under the Combo command). Create it with upsert_combo_tech{id:'skill_combo_...', name, actorIds:[two actors], mpCosts, scope, power}; if an actor is not in the party, add them with set_party.",
   "사람 자리": "[game npc-in-road] A person stands and talks in the middle of a road or rail track. Move them with move_event to a sidewalk, a shop door, beside a bench or a plaza; for a wandering person set movement to fixed or keep them on the sidewalk.",
   "길막": "[game blocked-exit] An event blocks the one-cell path to an exit, so the player cannot leave the map. Move it with move_event two or three cells away onto open floor, and change wandering to fixed.",
-  "카운터": "[game shop-counter] A shopkeeper is not behind the counter. Move them with move_event to the cell directly north of the counter, facing down, so the player talks across the counter.",
+  "카운터": "[game shop-counter] A shopkeeper is standing on the customer side in front of the desk/counter while a reachable owner spot exists behind it. Move them with move_event to the reachable spot north of the table/desk (or open counter), facing down (note: talking across furniture only works across explicit tables/desks).",
   "출입구/misplaced": "[game entrance-on-prop] An entrance (transfer) sits on a prop or furniture cell. Move it with move_event to the empty floor next to it (the cell in front of the stairs or door), or remove that prop with tile_erase.",
   "출입구/off-art": "[game entrance-off-door] A transfer event sits on empty floor beside a building's actual door instead of the door tile. Remove the misplaced transfer with remove_event and call create_transfer_pair directly on the building's real door tile.",
   "출입구/no-art": "[game entrance-no-art] An entrance to a dungeon or interior sits on bare ground with no door or cave-mouth art. Stamp a building/door/cave-mouth with stamp_object or relink create_transfer_pair onto an actual door tile. If no art exists, write 'no entrance art' in the report.",
@@ -72,10 +72,10 @@ const GAME: Readonly<Record<string, string>> = {
   "회상": "[game flashback] The request asks for a flashback shown on screen, but the changed event only tints the screen while a present-day character narrates. Stage it with add_event{kind:'cutscene',when:'talk',after:<person>,beats:[{do:'tint',tone:'sepia'},{do:'appear',who:<past person>},{do:'walk'},{do:'say',who:<past person>},{do:'vanish',who:<past person>},{do:'tint',tone:'clear'}]}.",
   "시계/night-by-tint": "[game clock-night] The time system is on and the HUD clock runs, but night is made only with a switch and a screen tint, so the clock still shows morning. Add {kind:'setTime',hour:24,minute:0} to the branch that turns to night and {kind:'setTime',hour:6,minute:0} to the one back to day, or turn the clock off with configure_time_system{enabled:false}.",
   "시계/double-day-count": "[game double-day-count] The time system's HUD calendar runs and days are also counted in a variable, so the on-screen date and the 'day N' in dialogue and endings drift apart. Use one: keep the variable and turn the calendar off with configure_time_system{enabled:false}, or delete the variable and count days with set_deadline_ending.",
-  "오프닝": "[game default-opening] A new game was made, but the project's default opening is still on, so the first screen tells an unrelated story. Replace it with a few scenes of this game's story using plan_opening/set_opening, or set_opening{enabled:false} if no opening is wanted.",
+  "오프닝": "[game default-opening] A new game was made, but the project's default opening is still on, so the first screen tells an unrelated story. Replace it with this game's opening using recommend_opening_engine -> compose_3d_opening, compose_opening, author_opening_stage, or make_opening_storybook (or set_opening{enabled:false} only if no opening is wanted).",
   "타이틀 모양": "[game title-style] The title screen's logoStyle and menuStyle are both empty, so it looks like every other game. Choose with set_title_screen{logoStyle:'gold'|'metal'|'stone'|'glow'|'plain', menuStyle:'window'|'plain', logoSubtitle} to fit the story.",
   "크기": "[game sprite-scale] An event graphic is drawn much larger than the party sprite; an enlarged chip looks like another resolution. Unless it is a boss, remove graphic.scale (or set it to 1) with patch_event_page; for a big body pick a boss graphic that has large art.",
-  "그림": "[game sprite-mismatch] An event's walking sprite does not match its name. Pick a matching cell with list_npc_graphics{query:<age, kind or clothing word>} and change graphic with patch_event_page; if none fits, keep the closest and call generate_walk_chip for that event.",
+  "그림": "[game sprite-mismatch] An event's walking sprite does not match its name. Pick the closest matching cell with list_npc_graphics{query:<age, kind or clothing word>} and change graphic with patch_event_page.",
   "얼굴": "[game face-mismatch] A dialogue face does not match the speaker's name. Choose a matching face from list_resources{kind:'faceset', query:<age or kind word>} and change changeFace; if none fits (doll, machine, ghost), clear it with changeFace resourceId:''. Do not borrow another character's face.",
   "타이틀": "[game title-backdrop] The title background shows a modern city skyline, but this game is not modern. Read the descriptions from list_resources{kind:'backdrop', query:<place or mood word>} and redo set_title_screen{backgroundResourceId, backgroundLayers:[]}; if nothing fits, use a plain sky without a city and say so in the report.",
   "주인공": "[game hero-sprite] The hero still uses the editor-default fantasy swordsman sprite, which does not fit this game. Read list_npc_graphics{query:<hero age, gender or outfit word>} and set upsert_actor{id, characterResourceId, characterIndex, faceResourceId}; with no battles, also clear weapon and shield in initialEquipment.",
@@ -94,11 +94,16 @@ const GAME: Readonly<Record<string, string>> = {
 /** 출하 차단 — 열쇠는 차단 id(와 갈래). */
 const SHIP: Readonly<Record<string, string>> = {
   "no-healing": "[ship no-healing] The game has battles but no way to recover HP, so lost HP stays lost and the boss becomes an endless game over. Call build_blueprint_path again (it adds a healing spring and 3 starting potions on the start map), or add an inn (recoverAll), sell potions (item_potion) with set_shop_stock, put place_chest{contents:{itemId:'item_potion'}} or place_savepoint{heal:true} before the boss, or give a companion skill_heal.",
-  "art-generation/title": "[ship art-generation] The title picture is an in-game map view although pictures can be generated. Make one with generate_art{target:\"title\", prompt:<a scene of this story>}. A map view is accepted only after generation failed with an error.",
+  "art-generation/title": "[ship art-generation] The title screen lacks bespoke generated key art although image generation is available. Generate one now with generate_art{target:\"title\", prompt:<a signature scene of this story>}. A map view is accepted only after generation failed twice with errors.",
   "art-generation/ending": "[ship art-generation] An ending picture is an in-game map view. Make one with generate_art{target:\"ending\", prompt:<the ending scene>}. A map view is accepted only after generation failed with an error.",
+  "art-generation/hero-portrait": "[ship art-generation] The protagonist still uses a generic bundled face/bust although image generation is available. Generate a bespoke 144px pixel-hd bust now with generate_character_appearance{name, description, slot:\"bust\", portraitStyle:\"pixel-hd\", actorIds:[heroActorId], replace:true}.",
+  "art-generation/battle-backdrop": "[ship art-generation] Battles still use only generic bundled biome backdrops although image generation is available. Generate a bespoke 320x180 side-view pixel-art backdrop for the boss/key fight with generate_battle_backdrop{mapId, troopId, target:\"troop\"} or generate_art{target:\"battleBackdrop\", mapId, troopId, prompt:<location and mood>}.",
+  "art-generation/gameover": "[ship art-generation] This game has combat, but the Game Over screen has no bespoke background art. Generate one now with generate_art{target:\"gameOver\", prompt:<atmospheric defeat scene>}.",
+  "art-generation/opening-art": "[ship art-generation] The opening is still only auto-assembled map crops (bp-open-*) or bare stock stills. Call recommend_opening_engine{genre, setting, mood} and build an opening fitting this story via compose_3d_opening (5 3D/2.5D engines), compose_opening (generate_art{target:\"opening\", referenceResourceId} + 60-technique/editorial/custom motion), author_opening_stage, or make_opening_storybook.",
+  "art-generation/event-cg": "[ship art-generation] This game has no bespoke story CG yet although image generation is available. Generate one with generate_art{target:\"cg\", prompt:<key scene>, referenceResourceId} and show it in a key event's picture command (keep any authored 3D/motion/stage/storybook opening intact; or generate target:\"opening\" for compose_opening / depth-mesh-25d / make_opening_storybook).",
   "requested-feature-missing/chaser": "[ship requested-feature-missing] The request asks for a chaser, but the game has none. Use make_chase_scene to add a chaser that patrols and chases on sight (pursuit, hidingSpots, killOnTouch).",
   "requested-feature-missing/darkness": "[ship requested-feature-missing] The request asks for darkness (lighting), but no map is dark. Darken the stage map with set_lighting_volume{mapId, ambient:0.8-0.9, sources:[{at:{kind:'player'}, radius:3-4}]}.",
-  "requested-feature-missing/hiding": "[ship requested-feature-missing] The request asks for hiding spots, but the game has none. Put visible furniture (locker, wardrobe, closet) on a cell with place_object or draw_object and make that cell a hiding spot with configure_object_behavior{kind:'hiding'} or make_chase_scene hidingSpots. An invisible spot on bare floor does not count.",
+  "requested-feature-missing/hiding": "[ship requested-feature-missing] The request asks for hiding spots, but the game has none. Put visible furniture (locker, wardrobe, closet) on a cell with place_object and make that cell a hiding spot with configure_object_behavior{kind:'hiding'} or make_chase_scene hidingSpots. An invisible spot on bare floor does not count.",
   "requested-feature-missing": "[ship requested-feature-missing] A feature the request asks for is missing from the game. Build it now with the matching tool (chaser: make_chase_scene; darkness: set_lighting_volume; hiding spots: configure_object_behavior{kind:'hiding'}).",
   "chaser-no-hiding": "[ship chaser-no-hiding] A map has a chaser but no hiding spot, so the player cannot escape. Make wardrobe, locker, bed or curtain cells hiding spots with make_chase_scene hidingSpots or configure_object_behavior{kind:'hiding'} (2-14 steps from the patrol route); if there is no such furniture, add one with place_object.",
   "blueprint-missing": "[ship blueprint-missing] This game has no blueprint. Write it with write_blueprint: the new player's goal in one line, the core path from start to ending (places, events, conditions) and the ending, using the names as built.",
@@ -129,14 +134,14 @@ const SHIP: Readonly<Record<string, string>> = {
   "romance-gap": "[ship romance-gap] A romance-game completeness check failed: default title or subtitle, title art that does not fit, scaffold text left over, endings not branched per love interest, an affection variable not bound to a character, a deadline without a fallback ending, or an opening that is only still slides. Fix that part with {tools}.",
   "assembly-time-mismatch": "[ship assembly-time-mismatch] The blueprint, the title subtitle and the first opening scene disagree about the starting time of day (for example night against morning). Rewrite the one that is off: set_title_screen{logoSubtitle} for the subtitle, or edit_opening{op:'update', sceneId, scene:<the whole scene, only narration changed>} for the opening scene (a flashback must say how long ago).",
   "title-name": "[ship title-name] The game title is still the editor default. Set this game's title with set_title_screen{title}.",
-  "title-image": "[ship title-image] The title picture is still the editor default. Pick a picture that fits this story with list_resources{kind:'backdrop',query:<backdrop word>} and set it with set_title_screen{backgroundResourceId}.",
+  "title-image": "[ship title-image] The title picture is still the editor default. Generate bespoke title key art with generate_art{target:\"title\", prompt:<this story's scene>}, or if image generation is unavailable pick a backdrop with list_resources{kind:'backdrop',query:<backdrop word>} and set set_title_screen{backgroundResourceId}.",
   "title-not-requested": "[ship title-not-requested] The blueprint has a game title but the title screen still shows a placeholder. Write the blueprint title with set_title_screen{title}.",
   "title-spoiler": "[ship title-spoiler] The game title gives away a puzzle answer. Remove the number from the title or change the title with set_title_screen{title}.",
-  "bundled-picture/title": "[ship bundled-picture] The title picture is a blank map view or an engine-bundled still, not this game's picture. Use the map view of a built place (map-view:<mapId>), a generated picture (generate_art) or an uploaded one with set_title_screen{backgroundResourceId}.",
-  "bundled-picture/ending": "[ship bundled-picture] An ending picture is a blank map view or an engine-bundled still, not this game's picture. Give define_ending presentation.backgroundResourceId the map view of a built place (map-view:<mapId>), a generated picture (generate_art) or an uploaded one.",
-  "opening": "[ship opening] The opening still has editor-default scenes. Replace them with this game's opening: a staged scene on the map with author_opening_stage{mapId, x, y, beats}, picture scenes with plan_opening and set_opening. Turning the opening off is not a fix.",
+  "bundled-picture/title": "[ship bundled-picture] The title picture is a blank map view or an engine-bundled still, not this game's picture. Generate bespoke title art with generate_art{target:\"title\", prompt:<scene>}, or if unavailable use a built map view / uploaded art via set_title_screen{backgroundResourceId}.",
+  "bundled-picture/ending": "[ship bundled-picture] An ending picture is a blank map view or an engine-bundled still, not this game's picture. Generate bespoke ending art with generate_art{target:\"ending\", prompt:<scene>}, or if unavailable set define_ending presentation.backgroundResourceId to a built map view / uploaded art.",
+  "opening": "[ship opening] The opening still has editor-default scenes. Replace them with this game's opening using recommend_opening_engine -> compose_3d_opening (3D/2.5D engines), compose_opening (2D 60-technique / editorial OP / custom layers), author_opening_stage{mapId, x, y, beats} (live map stage), or make_opening_storybook. Turning the opening off is not a fix.",
   "opening-music": "[ship opening-music] The opening music is still the editor default. Change it to a track with this game's mood (opening.musicResourceId).",
-  "opening-missing": "[ship opening-missing] This game has no opening (it is off or has fewer than two scenes), so New Game drops the player on the field with no introduction. Build it with plan_opening and set_opening (two or more scenes, this story from the first scene) and set {enabled:true}; a staged scene on the map with author_opening_stage also works.",
+  "opening-missing": "[ship opening-missing] This game has no opening (it is off or has fewer than two shots/scenes), so New Game drops the player on the field with no introduction. Call recommend_opening_engine and build an opening that fits this story via compose_3d_opening, compose_opening, author_opening_stage, or make_opening_storybook with {enabled:true}.",
   "opening-no-place": "[ship opening-no-place] The opening shows only generic backgrounds (sky, stars, clouds) and never this game's place. Show the place as a staged scene on the map with author_opening_stage{mapId, x, y, beats} (people walk and talk at a landmark spot), or pick a still of the place with list_opening_media{kind:'image', query:<place word>}; keep sky layers only behind place scenes.",
   "hud": "[ship hud] The field HUD is still the editor default (health hearts and numbers). Pick one that fits the genre with set_field_hud{theme:<genre>}, or turn it off with {off:true}.",
   "window-look": "[ship window-look] The dialogue window and menus still use the editor-default look. Pick one with write_blueprint{look} or set_project_settings{dialogue:{style}} (set_vn_look is romance/VN only).",
@@ -174,10 +179,54 @@ const PLAY_HONEST: Readonly<Record<string, string>> = {
 };
 
 const NON_ASCII = /[^\x20-\x7e]/u;
-/** 줄·증거에서 뽑는 대상 — 프로젝트 id(map_… · ev_… · sw_… …)와 칸 좌표. */
-const REF = /\b(?:map|ev|sw|var|actor|troop|enemy|skill|item|state|equip|ending|quest|class)_[A-Za-z0-9][\w-]*|\bmap-view:[\w-]+|\(\d+,\s?\d+\)/gu;
+const REF_PREFIXES = ["map_", "ev_", "sw_", "var_", "actor_", "troop_", "enemy_", "skill_", "item_", "state_", "equip_", "ending_", "quest_", "class_"] as const;
 const isId = (ref: string): boolean => !ref.startsWith("(") && !ref.startsWith("map-view:");
 const MAX_REFS = 6;
+const isAlnum = (c: string | undefined): boolean => !!c && ((c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9"));
+const isIdBody = (c: string | undefined): boolean => isAlnum(c) || c === "_" || c === "-";
+
+function extractRefs(text: string): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i]!;
+    if (ch === "(") {
+      let j = i + 1;
+      while (j < text.length && text[j]! >= "0" && text[j]! <= "9") j++;
+      if (j > i + 1 && text[j] === ",") {
+        j++;
+        if (text[j] === " ") j++;
+        const y0 = j;
+        while (j < text.length && text[j]! >= "0" && text[j]! <= "9") j++;
+        if (j > y0 && text[j] === ")") { out.push(text.slice(i, j + 1)); i = j + 1; continue; }
+      }
+    }
+    if (!isAlnum(text[i - 1]) && text[i - 1] !== "_") {
+      if (text.startsWith("map-view:", i)) {
+        let j = i + 9;
+        while (j < text.length && isIdBody(text[j])) j++;
+        if (j > i + 9) { out.push(text.slice(i, j)); i = j; continue; }
+      }
+      const pref = REF_PREFIXES.find((p) => text.startsWith(p, i));
+      if (pref && isAlnum(text[i + pref.length])) {
+        let j = i + pref.length + 1;
+        while (j < text.length && isIdBody(text[j])) j++;
+        out.push(text.slice(i, j));
+        i = j;
+        continue;
+      }
+    }
+    i++;
+  }
+  return out;
+}
+
+function replaceRefs(text: string, fn: (ref: string) => string): string {
+  let out = text;
+  const refs = [...new Set(extractRefs(text))].sort((a, b) => b.length - a.length);
+  for (const ref of refs) out = out.split(ref).join(fn(ref));
+  return out;
+}
 
 /** 프로젝트의 이름표 — id 로 저장된 이름(이벤트는 맵·칸까지)을 찾는다. */
 export interface RefNames {
@@ -220,28 +269,44 @@ function refsOf(f: Finding, body: string, names: RefNames | undefined): string {
   const out: string[] = [];
   const seen = (ref: string): boolean => body.includes(ref) || out.some((o) => o.includes(ref));
   const t = f.target, evidence = f.evidence?.trim() ?? "", text = `${f.ko} ${evidence}`;
+  const foundRefs = extractRefs(text);
   // 이벤트가 어느 맵 것인지 — 대상이 말하면 그 맵, 아니면 줄에 처음 나온 맵.
-  const mapId = t?.mapId ?? [...text.matchAll(REF)].map((m) => m[0]).find((ref) => ref.startsWith("map_"));
+  const mapId = t?.mapId ?? foundRefs.find((ref) => ref.startsWith("map_"));
   const addId = (id: string | undefined) => { if (id && !NON_ASCII.test(id) && !seen(id)) out.push(named(id, names, mapId)); };
   addId(t?.eventId); addId(t?.mapId);
   // ref 가 id 가 아니라 이름(자동 플레이의 막힌 단계)이면 이름으로.
   if (t?.ref && NON_ASCII.test(t.ref)) out.push(quoted(t.ref).trim()); else addId(t?.ref);
   if (t?.x !== undefined && t.y !== undefined && !seen(`(${t.x},${t.y})`)) out.push(`(${t.x},${t.y})`);
   // 증거가 ASCII 이고 id 말고도 뜻이 있으면(「counted=1 need=4」) 통째로 — 그 안의 id 에도 이름을 붙인다.
-  if (evidence && evidence.length <= 120 && !NON_ASCII.test(evidence) && /[A-Za-z0-9]/u.test(evidence.replace(REF, "")) && !seen(evidence)) {
-    out.push(evidence.replace(REF, (ref) => (isId(ref) && !seen(ref) ? named(ref, names, mapId) : ref)));
+  if (evidence && evidence.length <= 120 && !NON_ASCII.test(evidence) && /[A-Za-z0-9]/u.test(replaceRefs(evidence, () => "")) && !seen(evidence)) {
+    out.push(replaceRefs(evidence, (ref) => (isId(ref) && !seen(ref) ? named(ref, names, mapId) : ref)));
   }
-  for (const m of text.matchAll(REF)) {
+  for (const ref of foundRefs) {
     if (out.length >= MAX_REFS) break;
-    if (!seen(m[0])) out.push(isId(m[0]) ? named(m[0], names, mapId) : m[0]);
+    if (!seen(ref)) out.push(isId(ref) ? named(ref, names, mapId) : ref);
   }
   return out.slice(0, MAX_REFS).join(", ");
 }
 
 /** 규칙 하나가 여러 검사를 묶은 것(연애 완성도)은 표가 고치는 도구를 알 수 없다 — 한국어 줄이 이르는 도구 이름을 그대로 싣는다. */
-const TOOL_NAME = /(?<![\w-])[a-z]+(?:_[a-z]+)+(?![\w-])/gu;
 function namedTools(ko: string): string {
-  const names = [...new Set([...ko.matchAll(TOOL_NAME)].map((m) => m[0]).filter((n) => !n.match(REF)))].slice(0, 8);
+  const names: string[] = [];
+  const seen = new Set<string>();
+  const isLower = (c: string | undefined) => !!c && c >= "a" && c <= "z";
+  const isIdent = (c: string | undefined) => isLower(c) || c === "_";
+  let i = 0;
+  while (i < ko.length) {
+    if (!isLower(ko[i]) || isIdBody(ko[i - 1])) { i++; continue; }
+    let j = i;
+    while (j < ko.length && isIdent(ko[j])) j++;
+    const tok = ko.slice(i, j);
+    if (!isIdBody(ko[j]) && tok.includes("_") && !tok.endsWith("_") && !tok.includes("__") && !REF_PREFIXES.some((p) => tok.startsWith(p)) && !seen.has(tok)) {
+      seen.add(tok);
+      names.push(tok);
+      if (names.length >= 8) break;
+    }
+    i = j;
+  }
   return names.length ? names.join(", ") : "the tool that owns that part (set_title_screen, define_ending, plan_opening/set_opening)";
 }
 
@@ -251,10 +316,12 @@ function textOf(f: Finding): string | undefined {
   const table = f.judge === "game" ? GAME : f.judge === "ship" ? SHIP : undefined;
   if (!table) return undefined;
   // 출하 차단은 갈래를 증거 머리에서 읽는다(ShipBlocker 에는 갈래 칸이 없다): 요청 기능 = 「chaser: …」, 번들 그림 = 「titleScreen.…」 · 「endings[…]…」.
+  const ev = f.evidence ?? "";
+  const reqVariant = f.id === "requested-feature-missing" ? ev.split(":")[0]?.trim() || undefined : undefined;
   const variant = f.variant
-    ?? (f.id === "requested-feature-missing" ? /^[a-z]+/u.exec(f.evidence ?? "")?.[0] : undefined)
-    ?? (f.id === "bundled-picture" ? ((f.evidence ?? "").startsWith("titleScreen") ? "title" : "ending") : undefined)
-    ?? (f.id === "act-depth-min" && (f.evidence ?? "").startsWith("small") ? "small" : undefined);
+    ?? reqVariant
+    ?? (f.id === "bundled-picture" ? (ev.startsWith("titleScreen") ? "title" : "ending") : undefined)
+    ?? (f.id === "act-depth-min" && ev.startsWith("small") ? "small" : undefined);
   return (variant ? table[`${f.id}/${variant}`] : undefined) ?? table[f.id];
 }
 

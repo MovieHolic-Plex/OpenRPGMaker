@@ -160,8 +160,12 @@ describe("보스의 전투 이름과 그림 — 확인 빌드 r5", () => {
     expect(db.troops.find((t) => t.id === "troop_x_boss")!.name).toBe("깊은 곳의 마왕");
   });
 
-  it("사람인 적의 이름은 산적 그림을 가리킨다", () => {
-    expect(enemyArtFor(createBlankProject() as Project, "밀수꾼 두목")).toBe("enemy_bandit_mask");
+  it("enemyArtFor 는 명시 적 ID·정확한 DB 이름으로만 매칭하고 자연어 키워드로 추측하지 않는다", () => {
+    const project = createBlankProject() as Project;
+    expect(enemyArtFor(project, "enemy_bandit_mask")).toBe("enemy_bandit_mask");
+    expect(enemyArtFor(project, "bandit_mask")).toBe("enemy_bandit_mask");
+    expect(enemyArtFor(project, "복면 산적")).toBe("enemy_bandit_mask");
+    expect(enemyArtFor(project, "밀수꾼 두목")).toBeUndefined();
   });
 });
 
@@ -230,11 +234,17 @@ describe("장소 이름의 낱말과 문화권 — 확인 빌드 r5", () => {
 
 // 등대지기를 그린 서술 줄이 등대지기의 이름표와 얼굴 밑에 떴다.
 describe("사람 단계의 서술 줄 — 확인 빌드 r5", () => {
-  it("그 사람을 이름으로 부르며 시작하는 평서형 줄은 서술이다 — 그 사람의 말은 그대로 이름표를 단다", () => {
-    const [about, said, named] = sayAs(["등대지기는 어두운 등불 앞에서 고개를 떨구고 있다.", "이제 불을 켤 일만 남았소.", "등대지기는 나 하나뿐이오!"], "등대지기");
-    expect(about).toEqual({ kind: "text", body: "등대지기는 어두운 등불 앞에서 고개를 떨구고 있다." });
-    expect(said!.speaker).toBe("등대지기");
-    expect(named!.speaker).toBe("등대지기");
+  it("괄호로 시작하는 줄만 서술로 이름표를 떼고, 일반 대사 줄은 지정한 화자를 그대로 지킨다", () => {
+    const [about, fullwidth, said, prose] = sayAs([
+      "(등대지기는 어두운 등불 앞에서 고개를 떨구고 있다.)",
+      "（등불이 희미하게 흔들린다.）",
+      "이제 불을 켤 일만 남았소.",
+      "등대지기는 어두운 등불 앞에서 고개를 떨구고 있다.",
+    ], "등대지기");
+    expect(about).toEqual({ kind: "text", body: "(등대지기는 어두운 등불 앞에서 고개를 떨구고 있다.)" });
+    expect(fullwidth).toEqual({ kind: "text", body: "（등불이 희미하게 흔들린다.）" });
+    expect(said).toEqual({ kind: "text", speaker: "등대지기", body: "이제 불을 켤 일만 남았소." });
+    expect(prose).toEqual({ kind: "text", speaker: "등대지기", body: "등대지기는 어두운 등불 앞에서 고개를 떨구고 있다." });
   });
 });
 
@@ -268,10 +278,17 @@ describe("없는 그림의 이름은 고르지 않는다 — 확인 빌드 r5 �
     expect(ctx.project.maps[ctx.project.startMapId]!.events.some((e) => e.id === "ev_cat")).toBe(false);
   });
 
-  it("석상·통은 이름만으로 사람 칩을 받지 않는다 — 역할을 못 알아들은 이름은 전처럼 그냥 주민으로 선다", () => {
+  it("석상·통은 이름만으로 사람 칩을 받지 않는다 — 명시 칩이 없으면 중립 주민 칩으로 선다", () => {
     for (const name of ["고양이 석상", "나무 통", "기사 동상"]) expect(isPersonName(name), name).toBe(false);
     const project = createBlankProject() as Project;
-    const pick = pickPersonGraphic(project, project.maps[project.startMapId]!, "나디아", undefined, true)!;
-    expect(pick.query).toBe("villager");
+    const map = project.maps[project.startMapId]!;
+    const pick = pickPersonGraphic(project, map, "나디아", undefined, true)!;
+    expect(pick).toBeDefined();
+    expect(pick.textureKey).toBeTruthy();
+    expect(pick.query).toBe("나디아");
+    expect(pickPersonGraphic(project, map, undefined, undefined, true)!.query).toBe("villager");
+    const explicit = pickPersonGraphic(project, map, "나디아", "people1#3", true)!;
+    expect(explicit.textureKey).toBe("tex_easyrpg_charset_people1");
+    expect(explicit.characterIndex).toBe(3);
   });
 });

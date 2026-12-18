@@ -335,4 +335,59 @@ describe("AI assistant v2 tool exposure, pool & lockRegion invariants", () => {
       expect(objectCellByName(m2, map2, "표지판")?.cell.y).toBe(11);
     }
   });
+
+  it("exposes create_transfer_pair up front in edit turns and normalizes 4-way doorAt & common event schema aliases in preCheck", () => {
+    const project = createBlankProject() as Project;
+    const editExp = exposeWith(project, "출입구와 이벤트 수정", { scope: "edit" });
+    const editNames = editExp.tools.map((t) => t.name);
+    expect(editNames).toContain("create_transfer_pair");
+    expect(V2_UP_FRONT.has("lock_door")).toBe(true);
+
+    // 4-way adjacent doorAt (east door at (7,5), front at (6,5)) is kept untouched
+    const trCheck = preCheck("create_transfer_pair", getTool("create_transfer_pair")!.parameters, {
+      a: { mapId: project.startMapId, x: 6, y: 5, doorAt: { x: 7, y: 5 } },
+      b: { mapId: project.startMapId, x: 2, y: 2 },
+    }, project);
+    expect(trCheck.kind).toBe("ok");
+    if (trCheck.kind === "ok") {
+      expect((trCheck.args as { a: { x: number; y: number; doorAt?: { x: number; y: number } } }).a).toEqual({
+        mapId: project.startMapId, x: 6, y: 5, doorAt: { x: 7, y: 5 },
+      });
+    }
+
+    // Event schema alias normalization for GPT-6.2 Sol high
+    const evCheck = preCheck("upsert_event", getTool("upsert_event")!.parameters, {
+      mapId: project.startMapId,
+      event: {
+        id: "ev_norm",
+        x: 3,
+        y: 3,
+        pages: [{
+          trigger: "playerTouch",
+          animationType: "none",
+          conditions: [{ kind: "switch", id: "sw_1" }],
+          commands: [{ kind: "text", text: "문이 열렸다." }, { kind: "setSwitch", id: "sw_2", value: true }],
+        }],
+      },
+    }, project);
+    expect(evCheck.kind).toBe("ok");
+    if (evCheck.kind === "ok") {
+      const p0 = (evCheck.args as { event: { pages: Record<string, unknown>[] } }).event.pages[0]!;
+      expect(p0.trigger).toEqual({ kind: "playerTouch" });
+      expect(p0.animationType).toBe("fixedGraphic");
+      expect(p0.conditions).toEqual([{ kind: "switch", switchId: "sw_1", value: true }]);
+      expect(p0.commands).toEqual([{ kind: "text", body: "문이 열렸다." }, { kind: "setSwitch", switchId: "sw_2", value: true }]);
+    }
+
+    // Round-2 real-model GPT-6.2 Sol fixes: get_database_records alias, run_scene_test impassable start, non-charset enemy sprite reject
+    const dbCheck = preCheck("get_database_records", getTool("get_database_records")!.parameters, { kind: "items" }, project);
+    expect(dbCheck.kind).toBe("ok");
+    if (dbCheck.kind === "ok") expect((dbCheck.args as { collection?: string }).collection).toBe("items");
+
+    const badEnemyEv = preCheck("upsert_event", getTool("upsert_event")!.parameters, {
+      mapId: project.startMapId,
+      event: { id: "ev_bad_slime", x: 3, y: 3, pages: [{ graphic: { sprite: { type: "bundled", id: "generated-enemy-slime-blue" } } }] },
+    }, project);
+    expect(badEnemyEv.kind).toBe("reject");
+  });
 });

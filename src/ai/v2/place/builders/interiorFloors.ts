@@ -52,8 +52,7 @@ export function applyStamps(run: BuildRun, tilesetId: string, mapId: string, sta
 /** 장소 견본(천문대 등)으로 짓기. 요청 앵커 중 견본이 갖춘 것은 그대로, 없는 것은 평면 빈 자리에 더한다. */
 export function buildVenue(run: BuildRun, spec: PlaceSpec, venue: InteriorVenue, roomSpec: HandInteriorSpec, tilesetId: string, mapId: string | undefined, prev: InteriorState | undefined): PlaceBuildResult | undefined {
   const variant = typeof spec.hints?.variant === "number" ? spec.hints.variant : (spec.salt ?? 0) % 4;
-  const words = (spec.zones ?? []).flatMap((z) => z.anchors ?? []);
-  const withStairs = !!venue.stairs && ((spec.floors ?? 1) >= 2 || words.some((w) => /계단|stair|2층|위층/iu.test(w)) || (spec.zones ?? []).some((z) => z.floor === 2));
+  const withStairs = !!venue.stairs && ((spec.floors ?? 1) >= 2 || (spec.zones ?? []).some((z) => z.floor === 2));
   const vb = venue.build(variant, withStairs);
   let args: Record<string, unknown> = { tileset: tilesetId, mapId: prev?.mapId ?? mapId, name: spec.name, replace: (prev?.mapId ?? mapId) ? true : undefined, ...vb.args };
   let res = build(run, args);
@@ -64,8 +63,8 @@ export function buildVenue(run: BuildRun, spec: PlaceSpec, venue: InteriorVenue,
   const placed: { zone: string; what: string; id: string }[] = [];
   const missing: string[] = [];
   for (const zone of (spec.zones ?? []).filter((z) => (z.floor ?? 1) === 1)) for (const what of zone.anchors ?? []) {
-    if (venue.provides.some((re) => re.test(what))) { placed.push({ zone: venue.id, what, id: `(견본) ${what}` }); continue; }
     const part = findPart(roomSpec, what);
+    if (part && ((args.objects as Obj[]) ?? []).some((o) => o.id === part.id)) { placed.push({ zone: venue.id, what, id: `(견본) ${part.id}` }); continue; }
     if (!part) { missing.push(`${what} — 부품 사전에 없다`); continue; }
     const next = placeInVenue(run, roomSpec, args, part);
     if (next) { args = next; placed.push({ zone: venue.id, what, id: part.id }); } else missing.push(`${what} — 놓을 빈 자리가 없다`);
@@ -90,19 +89,20 @@ export function buildVenue(run: BuildRun, spec: PlaceSpec, venue: InteriorVenue,
   const state: InteriorState = { tilesetId, mapId: builtMapId, args, placed, stamps: vb.stamps, venue: venue.id, ...(upperMapId ? { upperMapId } : {}), ...(upperArgs ? { upperArgs } : {}) };
   return { ok: true, mapIds, ...(entrance ? { entrance: { mapId: builtMapId, ...entrance } } : {}),
     summary: `${spec.name}: 장소 견본 「${venue.id}」(검증된 제작자 구성${variant % 2 ? ", 좌우 뒤집음" : ""})으로 지었다 — 주인공 물건 ${placed.map((p) => p.what).join("·") || "없음"} — ${final.summary.slice(0, 160)}`,
-    warnings: [...notes, ...((final.data?.warnings as string[] | undefined) ?? []).filter((w) => !/허공|천장 띠|ㅁ자/u.test(w)).slice(0, 4)], missingArt: missing, calls: run.calls, state };
+    warnings: [...notes, ...((final.data?.warnings as string[] | undefined) ?? []).filter((w) => !w.includes("허공") && !w.includes("천장 띠") && !w.includes("ㅁ자")).slice(0, 4)], missingArt: missing, calls: run.calls, state };
 }
 
 /** 북쪽 뒷문: 맨 북쪽 바깥 벽 방의 벽면에 아치 문틀을 걸고, 그 아래 칸을 작은 뒷방 맵으로 잇는다(뒷방 남쪽 출구는 다시 이 문 앞으로).
  *  칩셋에 북벽 «문» 그림이 없어서 아치 문틀(round arch, 3칸)을 쓴다 — 계단·문 계약처럼 문 그림 + 그 아래 이동 칸 한 쌍이다. */
-export function addBackDoor(run: BuildRun, roomSpec: HandInteriorSpec, tilesetId: string, args: Record<string, unknown>, rb: Rebuild, mapId: string, name: string, prevBack: InteriorState["backDoor"], prefer: RegExp): { args: Record<string, unknown>; backDoor?: NonNullable<InteriorState["backDoor"]>; note: string } {
+export function addBackDoor(run: BuildRun, roomSpec: HandInteriorSpec, tilesetId: string, args: Record<string, unknown>, rb: Rebuild, mapId: string, name: string, prevBack: InteriorState["backDoor"], prefer: ReadonlySet<string> | RegExp): { args: Record<string, unknown>; backDoor?: NonNullable<InteriorState["backDoor"]>; note: string } {
   // 문 그림: 벽 발치에 서는 나무 문(locked door, 쇠띠 두른 나무 문 1칸) > 아치 문틀. 1배 견본 비교(2026-10-23): 둥근 문은 술통 뚜껑으로, 아치는 벽 속 장식으로 읽혔다.
   const arch = roomSpec.objects["locked door"] ? "locked door" : roomSpec.objects["round arch"] ? "round arch" : undefined;
   if (!arch) return { args, note: "북쪽 뒷문 — 칩셋에 벽에 거는 문·아치 그림이 없다" };
   const standing = roomSpec.objects[arch]!.kind !== "hang";
   const part = { id: arch, kind: roomSpec.objects[arch]!.kind, w: roomSpec.objects[arch]!.w, h: roomSpec.objects[arch]!.h };
   const top = Math.min(...rb.rooms.map((r) => r.y0));
-  const hosts = rb.rooms.filter((r) => r.y0 === top).sort((a, b) => Number(prefer.test(b.id)) - Number(prefer.test(a.id)) || (b.x1 - b.x0) - (a.x1 - a.x0));
+  const matchesPrefer = (id: string) => prefer instanceof RegExp ? prefer.test(id) : [...prefer].some((role) => id === role || id.startsWith(role));
+  const hosts = rb.rooms.filter((r) => r.y0 === top).sort((a, b) => Number(matchesPrefer(b.id)) - Number(matchesPrefer(a.id)) || (b.x1 - b.x0) - (a.x1 - a.x0));
   const hangUsed = new Set<string>();
   for (const o of rb.objects) { const d = roomSpec.objects[o.id.split(":")[0]!]; if (d?.kind === "hang") for (let i = 0; i < d.w; i++) hangUsed.add(`${o.x + i},${o.y}`); }
   // 뒷방(작은 창고) — 남쪽 출구가 이 문으로 돌아온다.
@@ -120,7 +120,7 @@ export function addBackDoor(run: BuildRun, roomSpec: HandInteriorSpec, tilesetId
       const blocks = new Set([`${doorX},${room.y0 + 2}`, `${doorX},${room.y0 + 3}`, `${doorX},${room.y0 + 4}`]);
       const victims = rb.objects.filter((o) => footprint(roomSpec, o).some((c) => blocks.has(c)) || (roomSpec.objects[o.id.split(":")[0]!]?.kind === "hang" && o.y === room.y0 && o.x <= x + part.w - 1 && x <= o.x + (roomSpec.objects[o.id.split(":")[0]!]?.w ?? 1) - 1));
       return { x, doorX, doorY, victims, cost: victims.length * 10 + Math.abs(doorX - cx) };
-    }).filter((r) => !r.victims.some((v) => /stairs|stairwell/u.test(v.id))).sort((a, b) => a.cost - b.cost);
+    }).filter((r) => !r.victims.some((v) => Boolean(roomSpec.objects[v.id.split(":")[0]!]?.stairs))).sort((a, b) => a.cost - b.cost);
     void hangUsed;
     for (const { x, doorX, doorY, victims } of ranked.slice(0, 6)) {
       const gone = new Set(victims.map((v) => `${v.id}@${v.x},${v.y}`));
@@ -147,9 +147,16 @@ export function addBackDoor(run: BuildRun, roomSpec: HandInteriorSpec, tilesetId
 }
 
 /** 위층 맵 이름 — 「저택 1층」이면 「저택 2층」(「저택 1층 2층」이 되지 않게). */
+const FIRST_FLOOR_SUFFIXES = ["1층", "일층", "1f", "1st floor"];
 function upperName(name: string): string {
-  return /\s*(1층|일층|1F|1st floor)\s*$/iu.test(name) ? name.replace(/\s*(1층|일층|1F|1st floor)\s*$/iu, " 2층") : `${name} 2층`;
+  const trimmed = name.trimEnd();
+  const low = trimmed.toLowerCase();
+  const hit = FIRST_FLOOR_SUFFIXES.find((s) => low.endsWith(s));
+  return hit ? `${trimmed.slice(0, -hit.length).trimEnd()} 2층` : `${name} 2층`;
 }
+
+const HUB_KINDS: ReadonlySet<string> = new Set(["corridor", "hall", "landing"]);
+const isHubKind = (k: string): boolean => HUB_KINDS.has(k) || k.startsWith("corridor") || k.startsWith("hall") || k.startsWith("landing");
 
 /** 위층: 올라가는 계단이 놓인 아래층(builtMapId)에 위층을 짓고 계단끼리 잇는다. 아래층에 붙일 이동(lowerLink)을 돌려준다. */
 export function buildUpperFloor(run: BuildRun, roomSpec: HandInteriorSpec, tilesetId: string, spec: PlaceSpec, builtMapId: string, stairsUp: { id: string; x: number; y: number; w: number }, prevUpper: string | undefined, missing: string[], notes: string[], placed: { zone: string; what: string; id: string }[]): { upperMapId?: string; upperArgs?: Record<string, unknown>; lowerLink?: Record<string, unknown> } {
@@ -164,14 +171,14 @@ export function buildUpperFloor(run: BuildRun, roomSpec: HandInteriorSpec, tiles
     const known = (k: string) => roomTemplates(tilesetId).some((t) => t.kind === k);
     let upKinds = upperZones.length ? upperZones.map((z) => resolveKind(tilesetId, z, notes, spec.name)) : ["inn_room", "inn_room", "corridor"].filter(known);
     // 위층에는 계단통을 놓을 복도·홀이 있어야 한다 — 방 하나(객실)만 달라고 해도 복도를 붙인다(2026-10-23 실조수: 객실 하나뿐이라 내려가는 계단 자리가 없었다).
-    if (!upKinds.some((k) => /corridor|hall|landing/u.test(k)) && known("corridor")) {
+    if (!upKinds.some(isHubKind) && known("corridor")) {
       // 방 하나 + 복도면 견본이 2칸 폭 복도를 골라 계단통이 안 들어간다 — 방을 둘 이상으로 채워 넓은 복도 견본을 받는다.
       while (upKinds.length < 2) upKinds = [...upKinds, upKinds[0] ?? "inn_room"];
       upKinds = [...upKinds, "corridor"];
     }
     const upBase: Record<string, unknown> = { tileset: tilesetId, ...(upperMapId ? { mapId: upperMapId, replace: true } : {}), name: upperName(spec.name),
       // 복도는 방 수에 맞춘 작은 계단참(방마다 4칸 + 1, 높이 5) — 견본 크기 그대로면 38칸짜리 빈 홀이 됐다.
-      layout: { rooms: (upKinds.length ? upKinds : ["bedroom"]).map((kind, i, all) => ({ id: `${kind}${i + 1}`, kind, ...(/corridor/u.test(kind) ? { w: Math.max(9, 4 * (all.length - 1) + 1), h: 5 } : {}) })) } };
+      layout: { rooms: (upKinds.length ? upKinds : ["bedroom"]).map((kind, i, all) => ({ id: `${kind}${i + 1}`, kind, ...(kind.includes("corridor") ? { w: Math.max(9, 4 * (all.length - 1) + 1), h: 5 } : {}) })) } };
     // 위층은 배치 후보 넷 중 맵 틀 안 검은 바깥이 가장 적은 것(방 넓이 ÷ 맵 넓이 최대) — 객실 둘 + 긴 복도가 ㄱ자로 앉아 왼쪽 위가 통째로 검었다(비평 major).
     // 위층 방도 모델 설계(zone.design)면 설계대로 — 객실 견본 둘 + 복도를 깔지 않는다(2026-10-29 «위층까지 모델이 설계»). 계단통을 놓을 복도·홀이 설계에 없으면 계단참 하나만 함수가 붙인다.
     const designedUp = tilesetId === HAND_INTERIOR_TILESET_ID && upperZones.some((z) => z.design && typeof z.design === "object");
@@ -183,7 +190,7 @@ export function buildUpperFloor(run: BuildRun, roomSpec: HandInteriorSpec, tiles
         return z.design && typeof z.design === "object" ? designedRoom(z, kind, n, z.design, roomSpec, notes) : { id: z.id ?? (n > 1 ? `${kind}${n}` : kind), kind, design: undefined };
       });
       // 계단통(3칸 폭)은 설계 방 가운데 넓은 방에 선다 — 설계 방이 모두 좁을 때만(바닥 24칸 미만) 계단참 복도를 붙인다(빈 복도가 맨바닥 덩이가 됐다).
-      const hub = droom.some((r) => /corridor|hall|landing/u.test(r.kind) || ((r as { w?: number }).w ?? 0) * (((r as { h?: number }).h ?? 2) - 2) >= 24);
+      const hub = droom.some((r) => isHubKind(r.kind) || ((r as { w?: number }).w ?? 0) * (((r as { h?: number }).h ?? 2) - 2) >= 24);
       const roomsUp = [...droom.map((r) => clean({ id: r.id, kind: r.kind, w: (r as { w?: number }).w, h: (r as { h?: number }).h, floor: (r as { floor?: string }).floor, wall: (r as { wall?: string }).wall, notches: (r as { notches?: unknown }).notches })),
         ...(hub || !known("corridor") ? [] : [{ id: "corridor", kind: "corridor", w: Math.max(9, 4 * droom.length + 1), h: 5 }])];
       const designsUp = Object.fromEntries(droom.filter((r) => r.design).map((r) => [r.id, r.design!] as const));
@@ -227,24 +234,29 @@ export function buildUpperFloor(run: BuildRun, roomSpec: HandInteriorSpec, tiles
       let urb = up.data?.rebuild as Rebuild;
       // 위층은 바깥으로 나가는 남쪽 문이 없다(계단으로만 오간다).
       let uargs: Record<string, unknown> = { ...argsFromRebuild({ tileset: tilesetId, mapId: upperMapId, name: upperName(spec.name) }, urb), exitWidth: 0, exit: { ...(urb.exit as object), width: 0 } };
-      urb = { ...urb, exit: uargs.exit, objects: urb.objects.filter((o) => !/doormat|door mat/u.test(o.id)) };
+      urb = { ...urb, exit: uargs.exit, objects: urb.objects.filter((o) => o.id !== "doormat" && o.id !== "door mat") };
       uargs = { ...uargs, objects: urb.objects };
       const down = findPart(roomSpec, "stairwell down");
-      const hubs = [...urb.rooms].sort((a, b) => Number(/corridor|hall/u.test(b.id)) - Number(/corridor|hall/u.test(a.id)) || (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0));
+      const hubs = [...urb.rooms].sort((a, b) => Number(isHubKind(b.id)) - Number(isHubKind(a.id)) || (b.x1 - b.x0) * (b.y1 - b.y0) - (a.x1 - a.x0) * (a.y1 - a.y0));
       let placedDown: ReturnType<typeof placeAnchor> | undefined;
       for (const hub of hubs) { placedDown = down ? placeAnchor(run, roomSpec, uargs, urb, hub.id, down, undefined, true, new Set(), openingColumns(urb, up.data)) : undefined; if (placedDown) break; }
       if (placedDown) {
         uargs = placedDown.args; urb = placedDown.rb;
         const d = urb.objects[urb.objects.length - 1]!;
-        // 계단통 바로 둘레(위 한 줄·양옆)의 견본 의자·벤치는 치운다 — 「계단 앞을 벤치가 막고 있다」(눈가림 2차).
-        const near = (o: Obj) => o !== d && o.x >= d.x - 1 && o.x <= d.x + 3 && o.y >= d.y - 1 && o.y <= d.y + 2 && /bench|chair|stool/u.test(o.id);
+        // 계단통 바로 둘레(위 한 줄·양옆)의 작은 바닥 좌석 소품은 치운다 — 「계단 앞을 벤치가 막고 있다」.
+        const near = (o: Obj) => {
+          if (o === d || o.x < d.x - 1 || o.x > d.x + 3 || o.y < d.y - 1 || o.y > d.y + 2) return false;
+          const base = o.id.split(":")[0]!;
+          const def = roomSpec.objects[base];
+          return def?.kind === "floor" && !def.stairs && (base.includes("bench") || base.includes("chair") || base.includes("stool"));
+        };
         if (urb.objects.some(near)) { urb = { ...urb, objects: urb.objects.filter((o) => !near(o)) }; uargs = { ...uargs, objects: urb.objects }; }
         // 위층 계단통 → 아래층 계단 앞, 아래층 계단 → 위층 계단통 앞. 칸은 도구의 계단 계약(fitStairTransfers)이 맞춘다.
         uargs = { ...uargs, links: [{ x: d.x + 1, y: d.y, toMapId: builtMapId, toX: stairsUp.x + 1, toY: stairsUp.y + 1, direction: "down" }] };
-        // 위층 구역의 주인공 물건(침대·옷장…) — 계단 낱말은 이미 계단통으로 놓았다.
+        // 위층 구역의 주인공 물건(침대·옷장…) — 계단 부품은 이미 계단통으로 놓았다.
         for (const zone of upperZones) for (const what of zone.anchors ?? []) {
-          if (/계단|stair/iu.test(what)) continue;
           const part = findPart(roomSpec, what);
+          if (part?.stairs) continue;
           if (!part) { missing.push(`${what}(위층) — 부품 사전에 없다`); continue; }
           const host = urb.rooms.find((r) => r.id.startsWith(resolveKind(tilesetId, zone, [], spec.name))) ?? urb.rooms[0]!;
           const done = placeAnchor(run, roomSpec, uargs, urb, host.id, part, undefined, true, new Set(), openingColumns(urb, up.data));

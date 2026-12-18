@@ -1,0 +1,1878 @@
+{
+  "packId": "world-obj-wizarding-world-w05",
+  "title": "마법 학교 W05 — 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 마법 학교 RPG objects (마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계, 48 sprites)",
+  "description": "마법 학교 W05 (마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wizarding_world",
+    "마법 학교",
+    "w05",
+    "3/4",
+    "object-gen-v2",
+    "마법",
+    "학교",
+    "금지된",
+    "마법림",
+    "룬",
+    "세계수",
+    "발광"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wz-w05-elder-rune-waterfall-oak",
+      "name": "은빛 마법폭포 룬 세계수",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "은빛 마법폭포 룬 세계수 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Monumental 3/4 ancient wizard oak carved with glowing cyan runes, overhanging a cascading silver-blue enchanted waterfall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "은빛 마법폭포 룬 세계수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-elder-owl-apiary-tree",
+      "name": "마법 양봉·올빼미 대참나무",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "마법 양봉·올빼미 대참나무 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Massive 3/4 hollow ancient oak with warm candlelit wizard study nook, hanging golden beehive, and glowing mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마법 양봉·올빼미 대참나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-grove-forbidden-firs",
+      "name": "금지된 숲 안개 전나무 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "금지된 숲 안개 전나무 군상 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Brooding 3/4 stand of 4 towering dark-teal enchanted firs with glowing blue spore moss at their roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "금지된 숲 안개 전나무 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-arch-rune-briar",
+      "name": "발광 룬·마법장미 생목아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "발광 룬·마법장미 생목아치 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Walkable 3/4 living archway of twisted oak boughs, glowing cyan rune stones, and pink-violet briar roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "발광 룬·마법장미 생목아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-ancient-rune-oak",
+      "name": "룬 각인 금지된 숲 참나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "룬 각인 금지된 숲 참나무 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Broad 3/4 emerald-and-teal canopy oak with glowing cyan arcane glyph etched into gnarled darkwood bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "룬 각인 금지된 숲 참나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-silver-unicorn-birch",
+      "name": "은빛 달빛 자작나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은빛 달빛 자작나무 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Luminous 3/4 white-barked enchanted birch with seafoam-and-mint shimmering leaf shelves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "은빛 달빛 자작나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-whomping-willow",
+      "name": "요동치는 마법 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "요동치는 마법 수양버들 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Muscular 3/4 knotted trunk with sweeping emerald-and-olive drooping willow curtains and root hollow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "요동치는 마법 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-amethyst-maple",
+      "name": "마력 자홍 단풍나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마력 자홍 단풍나무 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 multi-lobed crimson-and-pink enchanted autumn tree shedding glowing petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마력 자홍 단풍나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-starlight-spruce",
+      "name": "별빛 수정 침엽수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "별빛 수정 침엽수 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Tall 3/4 deep-teal spruce dusted with twinkling golden and cyan starlight motes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "별빛 수정 침엽수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-golden-dirigible-plum",
+      "name": "황금 마법열매 과수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "황금 마법열매 과수 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 crooked wizard orchard tree bearing floating-stem golden-orange glowing fruits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "황금 마법열매 과수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-twisted-wandwood",
+      "name": "지팡이목 비틀린 회화나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "지팡이목 비틀린 회화나무 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Spiral-grained 3/4 ancient wand-maker tree with tiered lush green Keyaki foliage pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "지팡이목 비틀린 회화나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-spiderweb-snag",
+      "name": "아크로맨툴라 거미줄 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "아크로맨툴라 거미줄 고사목 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 gnarled deadwood tree draped in thick white silk webs glinting with cyan magic dew.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "아크로맨툴라 거미줄 고사목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-bush-glow-toadstool-giant",
+      "name": "거대 발광 마법버섯 군락",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 발광 마법버섯 군락 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 cluster of oversized cyan-and-blue glowing wizard mushrooms over mossy roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "거대 발광 마법버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-bush-mandrake-trio",
+      "name": "맨드레이크 잎사귀 수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "맨드레이크 잎사귀 수풀 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 tufty purple-rimmed lush green magical herb rosettes in mossy forest soil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "맨드레이크 잎사귀 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-bush-moonflower-shrub",
+      "name": "달맞이 야광꽃 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "달맞이 야광꽃 관목 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 dark-emerald bush studded with luminous pale-blue and cream blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "달맞이 야광꽃 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-fern-arcane-fiddlehead",
+      "name": "마법 포자 양치수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 포자 양치수풀 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 curled teal-and-green fern fronds dusted with golden spore glints.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마법 포자 양치수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-rock-floating-rune-stone",
+      "name": "룬 각인 마력 바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "룬 각인 마력 바위 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 mossy granite boulder split by a glowing cyan arcane crystal fissure.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "룬 각인 마력 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-log-potion-mushroom",
+      "name": "마법약 버섯 이끼 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마법약 버섯 이끼 통나무 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Fallen 3/4 hollow oak log sprouting red, gold, and cyan potion mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마법약 버섯 이끼 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-stump-cauldron-nook",
+      "name": "약초꾼 그루터기·유리병",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "약초꾼 그루터기·유리병 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 wide mossy stump holding a glowing teal potion flask and open spellbook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "약초꾼 그루터기·유리병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-water-unicorn-spring",
+      "name": "은빛 유니콘 성소 샘물",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "은빛 유니콘 성소 샘물 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 carved moonstone forest basin brimming with shimmering azure-and-cyan spring water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "은빛 유니콘 성소 샘물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-water-potion-brook",
+      "name": "약초 계곡 맑은 시냇물",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약초 계곡 맑은 시냇물 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 mossy stone brook pool with rippling blue water and floating star-petals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "약초 계곡 맑은 시냇물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-ruin-floating-lantern-post",
+      "name": "마법 부유등롱 이정표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마법 부유등롱 이정표 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 wrought-iron & stone forest post with a warm flickering golden candle lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마법 부유등롱 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-craft-wizard-campfire",
+      "name": "금지된 숲 야영 마법모닥불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "금지된 숲 야영 마법모닥불 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 rune-stone campfire burning with warm flickering orange-and-gold flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "금지된 숲 야영 마법모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-fungi-fairy-ring-glow",
+      "name": "요정 고리 발광버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "요정 고리 발광버섯 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 ring of glowing cyan-teal mushrooms pulsing softly on dark moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "요정 고리 발광버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-fauna-firefly-reeds",
+      "name": "마법 반딧불 물가수초",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 반딧불 물가수초 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 forest reeds surrounded by hovering golden-yellow magic wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마법 반딧불 물가수초"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-craft-enchanted-beehive",
+      "name": "황금 마법꿀 벌통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황금 마법꿀 벌통 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 rustic wizard beehive dripping luminous golden honey with orbiting bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "황금 마법꿀 벌통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-ruin-ancient-sundial",
+      "name": "이끼 낀 고대 점성술 해시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 고대 점성술 해시계 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — 3/4 carved stone forest sundial pedestal overgrown with ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "이끼 낀 고대 점성술 해시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-flora-starflower-mat",
+      "name": "별빛 들꽃·이끼 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별빛 들꽃·이끼 매트 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Walkable 3/4 emerald moss carpet decal dotted with cyan and white starflowers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "별빛 들꽃·이끼 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w05-flora-amethyst-leaf-mat",
+      "name": "마법 단풍 낙엽 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마법 단풍 낙엽 카펫 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Walkable 3/4 scattered crimson, pink, and gold enchanted leaf drift decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마법 단풍 낙엽 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w05-water-mana-puddle",
+      "name": "은빛 이슬 고인 물웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "은빛 이슬 고인 물웅덩이 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Walkable 3/4 shimmering blue forest puddle decal with floating petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "은빛 이슬 고인 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w05-flora-rune-stepstones",
+      "name": "룬 각인 이끼 디딤돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "룬 각인 이끼 디딤돌 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Walkable 3/4 flat grey stone stepping slabs with faint cyan moss trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "룬 각인 이끼 디딤돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w05-flora-clover-shroom-mat",
+      "name": "토끼풀·꼬마버섯 바닥매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "토끼풀·꼬마버섯 바닥매트 (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Walkable 3/4 lush clover and tiny red/gold mushroom ground decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "토끼풀·꼬마버섯 바닥매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w05-tree-ancient-rune-oak-v2",
+      "name": "룬 각인 금지된 숲 참나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "룬 각인 금지된 숲 참나무 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-tree-ancient-rune-oak (Broad 3/4 emerald-and-teal canopy oak with glowing cyan arcane glyph etched into gnarled darkwood bark.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "룬 각인 금지된 숲 참나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-ancient-rune-oak-v3",
+      "name": "룬 각인 금지된 숲 참나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "룬 각인 금지된 숲 참나무 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-tree-ancient-rune-oak (Broad 3/4 emerald-and-teal canopy oak with glowing cyan arcane glyph etched into gnarled darkwood bark.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "룬 각인 금지된 숲 참나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-silver-unicorn-birch-v2",
+      "name": "은빛 달빛 자작나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은빛 달빛 자작나무 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-tree-silver-unicorn-birch (Luminous 3/4 white-barked enchanted birch with seafoam-and-mint shimmering leaf shelves.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "은빛 달빛 자작나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-silver-unicorn-birch-v3",
+      "name": "은빛 달빛 자작나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "은빛 달빛 자작나무 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-tree-silver-unicorn-birch (Luminous 3/4 white-barked enchanted birch with seafoam-and-mint shimmering leaf shelves.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "은빛 달빛 자작나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-whomping-willow-v2",
+      "name": "요동치는 마법 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "요동치는 마법 수양버들 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-tree-whomping-willow (Muscular 3/4 knotted trunk with sweeping emerald-and-olive drooping willow curtains and root hollow.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "요동치는 마법 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-whomping-willow-v3",
+      "name": "요동치는 마법 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "요동치는 마법 수양버들 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-tree-whomping-willow (Muscular 3/4 knotted trunk with sweeping emerald-and-olive drooping willow curtains and root hollow.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "요동치는 마법 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-amethyst-maple-v2",
+      "name": "마력 자홍 단풍나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마력 자홍 단풍나무 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-tree-amethyst-maple (3/4 multi-lobed crimson-and-pink enchanted autumn tree shedding glowing petals.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마력 자홍 단풍나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-amethyst-maple-v3",
+      "name": "마력 자홍 단풍나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마력 자홍 단풍나무 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-tree-amethyst-maple (3/4 multi-lobed crimson-and-pink enchanted autumn tree shedding glowing petals.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "마력 자홍 단풍나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-starlight-spruce-v2",
+      "name": "별빛 수정 침엽수 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "별빛 수정 침엽수 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-tree-starlight-spruce (Tall 3/4 deep-teal spruce dusted with twinkling golden and cyan starlight motes.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "별빛 수정 침엽수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-tree-starlight-spruce-v3",
+      "name": "별빛 수정 침엽수 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "별빛 수정 침엽수 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-tree-starlight-spruce (Tall 3/4 deep-teal spruce dusted with twinkling golden and cyan starlight motes.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "별빛 수정 침엽수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-bush-glow-toadstool-giant-v2",
+      "name": "거대 발광 마법버섯 군락 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 발광 마법버섯 군락 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-bush-glow-toadstool-giant (3/4 cluster of oversized cyan-and-blue glowing wizard mushrooms over mossy roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "거대 발광 마법버섯 군락 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-bush-glow-toadstool-giant-v3",
+      "name": "거대 발광 마법버섯 군락 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 발광 마법버섯 군락 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-bush-glow-toadstool-giant (3/4 cluster of oversized cyan-and-blue glowing wizard mushrooms over mossy roots.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "거대 발광 마법버섯 군락 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-rock-floating-rune-stone-v2",
+      "name": "룬 각인 마력 바위 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "룬 각인 마력 바위 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-rock-floating-rune-stone (3/4 mossy granite boulder split by a glowing cyan arcane crystal fissure.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "룬 각인 마력 바위 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-rock-floating-rune-stone-v3",
+      "name": "룬 각인 마력 바위 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "룬 각인 마력 바위 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-rock-floating-rune-stone (3/4 mossy granite boulder split by a glowing cyan arcane crystal fissure.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "룬 각인 마력 바위 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wz-w05-flora-starflower-mat-v2",
+      "name": "별빛 들꽃·이끼 매트 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별빛 들꽃·이끼 매트 (개체변형 B) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v2 of wz-w05-flora-starflower-mat (Walkable 3/4 emerald moss carpet decal dotted with cyan and white starflowers.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "별빛 들꽃·이끼 매트 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wz-w05-flora-starflower-mat-v3",
+      "name": "별빛 들꽃·이끼 매트 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "별빛 들꽃·이끼 매트 (개체변형 C) (마법 학교 · 마법 학교 금지된 마법림·룬 세계수·발광 거대버섯·은빛 샘 수림생태계) — Distinct non-mirrored sibling variant -v3 of wz-w05-flora-starflower-mat (Walkable 3/4 emerald moss carpet decal dotted with cyan and white starflowers.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wizarding_world",
+        "마법 학교",
+        "w05_forbidden_rune_fungi_forest_ecosystem",
+        "마법",
+        "학교",
+        "금지된",
+        "마법림",
+        "룬",
+        "세계수",
+        "발광",
+        "거대버섯",
+        "은빛",
+        "수림생태계",
+        "별빛 들꽃·이끼 매트 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

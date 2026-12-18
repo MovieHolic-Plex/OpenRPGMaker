@@ -18,8 +18,11 @@ export const safeDiff = (env: PiAssistantV2Env): string => {
   try { return summarizeProjectDiff(env.request.project, env.ctx.project); } catch (error) { return `(변경 요약 실패: ${error instanceof Error ? error.message : String(error)})`; }
 };
 
+/** 환경 변수(OPRN_V2_VQA=0)나 읽기 전용 실행이 아니면 화면 검수(VQA)가 켜져 있다. */
+export const vqaGloballyEnabled = (request: PiAgentRequest): boolean => process.env.OPRN_V2_VQA !== "0" && !request.readOnly;
+
 /**
- * 화면 검수 고리(src/ai/v2/judge/vqa.ts) — 게임 하나를 짓는 턴에만(게임 하나 요청, 또는 그 게임을 잇는 «계속»), 읽기 전용이 아닐 때만. 끄려면 OPRN_V2_VQA=0.
+ * 전체 게임 화면 검수 고리(src/ai/v2/judge/vqa.ts) — 게임 하나를 짓는 턴(게임 하나 요청, 또는 그 게임을 잇는 «계속»)이면서 읽기 전용이 아닐 때. 끄려면 OPRN_V2_VQA=0.
  * 사용자 규칙(2026-10-25): 최소 한 판, 결함 없는 판이 나오거나 3판을 돌 때까지. 그림 경로가 없는 실행은 «검수 못 함»으로 보고한다.
  */
-export const vqaEnabled = (request: PiAgentRequest): boolean => process.env.OPRN_V2_VQA !== "0" && !request.readOnly && buildsWholeGame(request.project, request.task);
+export const vqaEnabled = (request: PiAgentRequest): boolean => vqaGloballyEnabled(request) && buildsWholeGame(request.project, request.task);

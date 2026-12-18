@@ -270,7 +270,14 @@ const runSceneTestTool: ToolDefinition = {
     const { input: movedArgs, expanded } = expandRepeatedMoveSteps(adjacentArgs);
     const { input: args, fixes } = repairCommonSceneFields(movedArgs);
     const problem = sceneTestInputProblem(args);
-    if (problem || !isSceneTestInput(args)) throw new ToolError(`Malformed scene test input: ${problem}`, { code: "invalid-scene-test" });
+    if (problem || !isSceneTestInput(args)) {
+      const hasBattleResult = Array.isArray((args as { steps?: unknown[] })?.steps)
+        && (args as { steps: Array<{ kind?: unknown }> }).steps.some((s) => s?.kind === "battleResult");
+      const hint = hasBattleResult
+        ? " (hint: battleResult is not a step kind — battles run automatically inside interact; only queue {kind:'battleChoice', indices:[0]} BEFORE the interact that starts a battle with troop battle-page choices.)"
+        : "";
+      throw new ToolError(`Malformed scene test input: ${problem}${hint}`, { code: "invalid-scene-test" });
+    }
     const result = runSceneTest(project, args);
     const unwalkable = unwalkablePlacements(project, args);
     return {
@@ -343,6 +350,14 @@ function repairCommonSceneFields(input: unknown): { input: unknown; fixes: strin
         if (v && typeof v === "object" && typeof v.id === "string" && v.variableId === undefined) { step[k] = { variableId: v.id, value: v.value }; fixes.push(`steps[${i}] expect.${k}.id 를 variableId 로 옮겼다.`); }
       }
       if (typeof step.eventOnMap === "string") { step.eventOnMap = { eventId: step.eventOnMap, mapId }; fixes.push(`steps[${i}] expect.eventOnMap 문자열을 {eventId,mapId} 로 감쌌다.`); }
+    }
+    if (step.kind === "shopBuy" || step.kind === "buy") {
+      const oldKind = step.kind;
+      step.kind = "purchase";
+      fixes.push(`steps[${i}] kind:'${oldKind}' 를 kind:'purchase' 로 바꿨다(상점 구매 검증은 {kind:'purchase', eventId, itemId, count, unitPrice}).`);
+    }
+    if (step.kind === "battleChoice") {
+      for (const k of ["command", "target", "actorId", "action"]) if (k in step) { delete step[k]; fixes.push(`steps[${i}] battleChoice.${k} 는 없는 칸이라 뺐다(전투 이벤트 선택지 답은 index 또는 indices:[0,…] 만 쓴다).`); }
     }
     if (step.kind === "useItem") for (const k of ["actorId", "target", "actor"]) if (k in step) { delete step[k]; fixes.push(`steps[${i}] useItem.${k} 는 없는 칸이라 뺐다(아이템은 파티에 쓴다).`); }
     if (step.kind === "set") for (const k of ["hour", "minute", "time", "timePhase"]) if (k in step) { delete step[k]; fixes.push(`steps[${i}] set.${k} 는 시험기가 못 바꿔 뺐다(시간은 advanceDays 만 — 시간대 페이지는 정적 확인).`); }

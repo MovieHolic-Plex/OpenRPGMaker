@@ -1,0 +1,2884 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-wild-frontier-wave4-2026-12-09",
+  "owner": "누락과 버그는 고치고 다음 웨이브 진행해라 (야생의 대지 오픈월드 판타지 Wave 4: 조라·고론·겔드·리토 4대 지역 조립 건축·지형·난간·랜드마크)",
+  "decidedAt": "2026-12-09",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium + building-gen 조립식 + 독립 적대적 VQA 1-Cycle 통과) — 사용자 대화 직접 지시 (2026-12-09)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "Wild-Frontier Wave 4 확장 (조라·고론·겔드·리토 4대 지역 building-gen 조립식 90부품→16채 16x16 타일 중복제거 + 4종 지역 47-블롭 오토타일 + 4종 지역 16-마스크 난간/담장 + 32종 지역 랜드마크·온천·폭포·문화 프롭, 신규 410 PNG, fable-city.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "5ef2de2d95813f05a78a6a257d34ec4cd67e623679fd0731321195b1a26b6a31",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/gerudo-desert-sand_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4d43b4e8d4adb11f821f0fd18db9d6b9f158a261b6f8930c24d855055390c8fe",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/goron-ash-road_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0b3d13f3889c4a0e4d42f498c764cd6f6b839a74318d3d464ad26c80b51a3c57",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/rito-alpine-snow_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d9494f0ae179004b1f711a81e54da44c9d60f95a88574077aaaeb0da45284f8b",
+      "kind": "terrain",
+      "label": "wild_frontier/masters64/zora-silver-stone_master64",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "782a38a264dd4602c67c08a6f97a3434a34a2401f2dcf42c1daf8174c078271b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6b5bc5f0d39feeaa90c4a2868be06fe7fc75b07c666ed73abf2ddc0e9f327118",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c05185c4c792fc93ea8b60ecc58468af575cb909b1b4021d7b72934e977d01b6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c1c1ea5a3b506460762f4238d606a0932ff67d6efda67fe86ce2eb2a4384ce12",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5911bf8413ab8f7446f926d8f7d1d83d0abeb0c2118d95fb4e0a567a1520ee28",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "af22ea8d587ec532c85ab7ada2b175fe88b12fa3fd7051965ab4d6fb045a9a37",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2e29be4395c21bb3f5b790ff5d350735ea82325769e98e2f85295a89c09a3b04",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7bc90944f21f00d67ed6866bdc535835b1c997c9eae88cca4bd1cea41d9ba1cf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9a14c9d7d44fa2f216540772e75d0252c323a4313e5839a2ad90a71f374e7451",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8e8042076e6ce0abfbfabc9ee9bd1aa4115c91652c367aed2aa9b5d1761681c4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c4194de4d01ce3794e08536f2bfd9c5a3b475acae40f75ff82c41a272363409c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "695e3881968f53e8297e4f2695f5afe4795fdeaa3e141fe947deb81eadddb4a4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4009df664a69750f7d6d73892692c062811376f0fd01a551e20d015a7d721cd1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3960e9f32a937f8ccbeb403e48a44b52a6a86c46fdd977fc3826bb8fc99c75ad",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fbf865c85e6320f800b7353fd92fbf032613145c3697437e524b9ef4a7f96810",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f3ea94f935b65a524ffe6e0f5ba74607770fcf444a07967429c21b2dab6f7a09",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8c64921058b555a8f6aa1603a530bfcef84ccacb8fefa3f3a935a54517880f00",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b731f4cb2fd17891289e617830ccf1bdcb9369d5f75de0c3b435e88b7e9403ac",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c745e1ea9c116fc10f6f1e3fa1a3708deefde8b1f6f419b0588ad911253b3a73",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7c011d5a0c30c5be57451da126874ae5567629f4b91215a78f8f30ace9fb6265",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3b46517ad12b14afb7a8e62eda3daf997999c3f6f39328783e83c9c4bfb39cac",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "47518607318564541efb1c63d4ed67e84d27c84a497b7965371376edd11c613c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5d3198134fb78c31faeca7c9162941344582058d70b2ba30c897c5e65aed90d6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fa05e503325ac5f8b17ecaf76669c333f1c847385c97fa9285cdc0073c13e8b7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "15af2589e82022d7dd3843c7eb2101c69525b6befbfcb1ecd943081a31fb52e5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "972b31e79ea2f413fe21a37f9a90a1e2dba593f381f0c6b1616c64afb9ab10d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7eb8c4d00261b4ea69ad4f79db1bbe38937c350eb0c8df9a1eda065496cd92db",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e766213ae5344398ae0934e2168f7b48a367b281b72b870211da15aea2dff151",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4beb5ce82888c446f4c0e9a945890b3dbb0815dc229816420ca1a61b86b2fdfc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0c5007cdd6f518142dafbed2da1556b2fa62851c80f8ff940c6a01bb4296d8ab",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "45751785e89ce0a57fcd8d8519a01d80b349c8b9801eaf9e363d461416903793",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d52a177d84109a714b41f603f0b1ff1beee6d7aa1ece76fe3ca34d16fa85e433",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "761e363295dea5820a1d8f6643ee6473579bd35e8dbfa1dc0522bfb0eaf4f4fe",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5481975c9514f26b89dc6b90c000ee53389f689dd62cbb7cd67a078632040405",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7fc15d1334dfae279382a48faf5bfd79b6367f95661f6733af2e4e65696ecf60",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a747a4282f10e49e6eef86345ae67cb418e9534ab48e66949134f9514cbfd93e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9ae1693d76be0f097ee016037b94307375e40e0333a8afe765eaa0a1503def24",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "66c74e1292b4d421d507379e66e2ac89a608d99ef162693498ee480c8bcb232d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0f3b09eddd10c2ab0716aa4c7b0bf1e4383f1e5017e8fb337d9aea933b9858c6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ba89309377106cc82b17e4854546bd15778bf004616fff8663530c3b0588c663",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5f15fb4145b49fd0cb08ffd13876fe0b393f40a1783d94a397aa0c7fc018ee0b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9d4ffbcea93adfac29d03748de02ee3629e19a4e17b625597f64b0fb17182591",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "48f1a384d61c964dd1a62a08dbedeb4f817cc8190634db7f8b8e97831d13429a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "33ccbe85960cfe19a57179a6ff51a211e9961bb52c9b4f86311da529a596f133",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "70cec6585f5dca328b798e00cf85410bc2cdad2651d2b55e3eb324958d0c5e8c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e2a758f991a0be02af63c59e7fcc7cdbd0f6b887dcf0f334462242c589a116e5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "50a107b994a7301454fc5d3348468177b35596f2c93f012dee1110bd6b143d2e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "48fa977c16fed5a994dbe21abcbb9c548cf4fccdeee3a3ee018d47b2ece758a1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0c85ece7613ac3eac87d82450684958f820aec3062af01bc07524e4998d2b21b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "568a1a57db0522b9fa38b49958b4cdef714f503a114f07dfb67c70a00a179ee8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5821b3b7d63b8934a132a061940ff427b7dd14e96f33fc8b26f00f9f9307cc76",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/gerudo-desert-sand/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4f16d0e4b585cd61734e96119ea86b0f682418e4a860a256ea660865d32c190c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bf3a4ce0c202a75ee49bdf42b409c764838da5cee147c229fab37ba62ca11198",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f7ff27662e1ff60d6a9c8a1ca18734648241c6f44c20ac65e3183cdf1368d23e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "335544ba584a7717fadb5db110a4ce56aedd839cae516d7b4724d66caec8011d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "70fe6877bb9997c663ec6b527e349f1c490a3dfcbb00336a5a7556832586425a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bc552bd848b51295f4483d6471764a43aae62ca73cb65b41f7ac14e8f7e4d70b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3c6cad761784a3ef06f989f2203a060d6ad56ebd2a513fa0821234b48ce07ef9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cd8dff42b26fedc553f9db9d38c15543458966d9a6cbe2bb6dbc11b5fd3c6969",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3294faf43c7c4488c6e4252b18a9783b1e6d502c50da93ceec4ce8b6d467c825",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c9157c8580c0c1c906a111c7b61f95897e2947e2e08a85a67f75c60bb1c3c5b7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "02a463dd776d1b7f2581e9b2af37103c59a460c4fbe56c5b93fbdefd45fd0543",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bb4585c7edd807fbbb503151785a5052d2e9375db07e778104a42876c26abe07",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f112b56df8bf2db8cc410547206b60396dd9f2036aec9963d3b5e185d7dc8695",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9c00007ea3351901aa7c2c29d23789a06fd6c68d907b58b9ed387bebdce8578d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7e03f66ffe7add4a3ee1933a9689f42a73d141b12f292f17cec3d7e2dedd61b5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "87d6666143b85546fbadcced0abe272bdfefb9473949d12621adcd5345dba33f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "de77b358b07758f4d372b163dae97d14cb8b140d393e1fd5a0aa67db13167aad",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ad88bbb0356cd8276abd74ef16f407c6a44860bf8209c54b61d0cb76568748bd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3d239e63a97d9974d7d1517eee096e222281daf136ac8cfdae6aa8fdb2965741",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "138dc03385c79919ba7e82fd9e60faff310ef997fe39e9a2a2de9cea3b0ba96f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "114dc02417594261c448a38a9f8c16c96d3c91f55865666b3220ba324d2e8b0d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ff5e7e4ee11b207b475fd612898c941064971cbcce03b31013ed55c7e5cb4c7a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "04f540d9d9da5fcaa53e50c81b75ce731ff84770fe55ef1693ee2a48cf390756",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "57289e914bad59b124ed56c102206b11aa4caba7036dc787f13752c0c7dba404",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f4103448e584cd5c237162a6102694677530f82e2a4b15917965f83072d7baa2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "552059fe6eb404408fb9dc26a3a716a4989c046c653c5e6ecf34218d228c50f5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "05b24864bda3749d038919f3c2093952c1fdd21bab34255a351d729ce420e0f5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0b1d11b382772a6aea487091c69ec857d80b533f790c20d7a055ebb5cd36c4db",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7b382e55ca4efef60f475016a8f638558812da42330711b1002180ffe34d81e2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d770fb97f689c4d3663fcfd776ecd0edf2482f4dbe9b4bd7e50543366aef1018",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "34b9d339630020c788a8a63756d9403aba3d908fa7e5ee3f82b58b5610ff953d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "88a6f438112c603c90ecaf144ab69097ce617bffc79e75688c35ac178e81f11a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "496d753350468d3075519fe6d4217acbd11b1a5b8c7c2c4563c665271975aa9e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b6e02b9c91435ed86dff147fe1e38b767a789d9e22ec9c2c92f2ed1807ecdbda",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d0322b0094d90cec349f77d9ce311029fd6395d49e2ea78f8960cac6d432ec02",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9939fd1f4353aeb5c1706a12e5848ac3e907147964b5942cbe716a80c6c8207b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f4d20aeb2261172ecec72ce306942a872c8164b10d2099626fbc17c56c219eac",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c7f7c50f86f3b8d138e36171a06ba5993e01d98de2b41dc721c05b122840a165",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3f34b2b2bbd52deb08c3d11d2a0b141c0ce26e0726986e2ad403e5e7a157bf16",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bb1bb4b18cf5e048e5a3ebe576487d9b12c02def04d190b16efb710da83a017c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "07b317c5844d96242f056dc9d4964a145f2a3564b4da1038b1518d9d47084ac9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8ae4deb204de270e3a683d25cd5b28ab641269d9ded6f501891da8cd0a60e8d3",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "11dd0d7e430b612a66828241bab46459dbce3388cb33fc037c4078b13dd3356a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4a18c6fda485867fb7573847d7ae93fb3a845a8aed2d4ccb0b51cb06f911411b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4be3a69cfe0bf5dbb6be187dfcd1da39c48689db2bbeb74766eec4fb9a5baa24",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "73e029f99798f6573d8ac2f09fc2a2d07b9521e078ec651f95beaa2bc7e67843",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7d2dee52d9a17fbb3dfc878a794bdcfd377d403121cc7668ac4960bf24b5d84f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6173e309578fbd553c113862fe3b307b70b80eaebb86d9eed4f6ec3ee324d335",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3a3964b6e09560c88a8c030a3a673f68a39e8f5e3a073c8fba66f00515ef9df2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fb03ce68b63c8226789f7a666440ea45e1c130ea741a53584d7f0c02beeda34b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4aed3929cb2dce0643b0d83c00d85abdbaad2e92408947555dc86e7bc0b653e6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/goron-ash-road/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c957d8d8a5b48cf70fca5d9908ddd7b69062428543f8b31429df582fd8d7a4ba",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3e119c580a9fe43053b188ef0edd4e9766add6f4f5a7f263f7168fb10f9a2ee1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1228f48d6ac6ce64b5cd4a4e701243083583837369046069887cc99e995318b5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "130b1f98662decd0d0123d29cb08139ddb6d100680fcf085fa8afe7c7116f8e2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2e94f34018b8d5d4d04aa3db5695dec286cfdf454be8997d768fb7dd223e8e84",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "534b9b7a27a072b38d43a950084e8b3320497cbd390cd9cff9482fe1711055b1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "19db6ee6bfda983c57d76b3b7ef14de14d4933b932be16e16f708bcb19db969b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7543277b6bd01e8e589bd8a1ed8a35abc2c3b1348ef2f69aa59c665368d07bb8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "710de8b43e0bbe5c816cd9886782eb057d875ce5c8ce76a9b22b869109d6225d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "377e99dd1217ff75ea5b4fc9a35106171449c4e4074086f46219a85a75d1fdbd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "553c339041817651df0d3dfed3d943909be68b0399e4a930dda3d8c7e3d9c7fb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b83556169f1b7c53a85680eb74b6a286e56b33559b0f16812ad211bbfdb9798d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5fad4be0510150987e123a75a5b6bf4e57c8cc47260e27d4d9fc3b73277ec87a",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8d52f774b8dfc06f5c53e61ab68ad0eebd71681319ee192e4bb12caa0bba5f84",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8f1903d1627fbd5b21733f4e4b377be5a2509859b580fbb5eef16760a6ed708d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "442e81005add33eadf538565347f6283e1e8bffd1c5e5844183c98ecb1516245",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "71486caa656ae761f46f92b2b679b42922ad67b920adb9d53abdd6961c913455",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "23b13fd768275f09f8ab03956e96de3f62ee283d0fd553113dc8871c607a509d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b793f5ee68ceb906475db4b12940b00146328c71f17bfec40e59416b72c7030b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0fa3c2299d2cfe90898a683e8b657777e01b4170e4899cfeb8905a94f96c4eb8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9704acac000e8db46298c5d8944b0f2017ae805849ab33feb2dbe87a03d698ab",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "26b4fed55a9133b357d646b67ddc41134b02b80aae0aaadc2ed5f261a465676d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "67fec6572f507dbf16fef74286245b902c54107060653a69ec785192c1f1a670",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "81c9794cb6e8931e2f3fd5b9f42c2dd613eaec47ed23d7ceb7259a67a6c14dd9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5e71f6cecdd925a28f483de4ce1c26d19e3f72130c4716798c6030bccae0d8bf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aed417af51f6dece0c28692ef5aa1c12b07bd3854ffb05b0dd376b6e76d25d57",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "331f8b65f81bac27221385c8135d5bd7526f361b4a7fa8cb849ab2aa3e868669",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "583b2d7db2af502179e5fcffe961260db74e19050a9e921750586b520dadb488",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4ec1b9085aa7de819185868ed13dc5ebfbe33e59de5f7d567ef1cd5f1fc549d9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "96bb965fe0e6ec9ff083ebf5da23dfc7faab525dd2643969632e82cc8bdab281",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1a93b9d3e71a84b923f557a1cfb9a7af33cca40713b1bfba1dc2e49f918e4dc2",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b3c9ee306f7288aa5cd5efdea34cba92378382826e4adc391c704c7e11621b5c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "797e0b4e214050b703f512f8d8ea2d0b5d944bccb25651322e5daefb5122f1b4",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c07244a6b4e9dd4e42a7c40c94547b5089356eb03af9e4e77a0930229d5945e7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5a7a1632fb5840a29a6e611ed1358613e23be35b7f447711fddff31e47d5d5d5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "edb624b61cab48e777fcca22e94da409a7d0a390d4f43f3a9ed404736bbd9355",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "495ae59324000f25f9ed2792ec0f61da7d84c3a120679a37fb2b525c09bd899f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "702b9371c72baadea79be054b8a50635dd55e5e82bea040b44b59b48a9375b75",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "63aa231f59a16be2380de278597e8efdf040a4ff2a5ae91e3d7c859ec9065e9c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "466ec329ead3a9e879a8a47f29eb4a5ea6e279c9586d32e1fd5af79f5f595a70",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "215d81f093dddf0fedd9553a8261d46ea9cd653b28f89283a0d19447f72edd88",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4c35ec567404b8413f06cfea2e04e35d9704406e69905747087a1efba7426bce",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6303baa29307d8c4ed0b2c93d542a3a651b4d4e21e62604670e172f38f974114",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "009993089e56fc07d53d88cfb2dabf774f8d1bc99c2f905d0450ad2ea03240ea",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "93b53e7abaf348e0d6c48f5f31cf50774483338080865d8c2717866ce160bce1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "78e1cd06fd1727197a4c7e005a79a8540d0d66d5fdeb8a0d1e197cfe45487452",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "563624ec50b3ea3f1ed882919b4ad674a0a3b7751e1d594446492f7e191f1e71",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a57eb5b0216fba0d201bf09e654ae961bfacf8ec8ba5677cd16fbb543e7b7d1f",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2ce63412811385d5c0293da2087ab43e586f8ebeb8206387495f26572a419631",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "17a8f0ae0e2e325f44f6e025a450f4949e6a314e10d022c7b41109b73f24dbc7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e592a8e1de70e1f51482f51e20207c0f8751b684731d21e46d81b529ce7478cc",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/rito-alpine-snow/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cbab08b1654bac7c0a3421214325352e8c125a1bd9259a40ee57cd1a7bdaa623",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_000",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aa1c70132a740278f278600dfe593d7326c081271510ef09551c3c37dc95ddb5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_001",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "da837e2bd4ade6661f99624d669e6e9851fb8c93824b7ae3ac4a0435c4b8994b",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_002",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9136da9540341d1e36fd83e3c459042575df9075a33c46e35e261f1ffe059bd7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_003",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c5a46f557ac66abb51f0944bc50cec47172e9faf86a21905c874fe8f2f5fc7ea",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_004",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cb0ea431944c878b6729889180691dfa28fda802f0db5cbf58ff4c57db346c42",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_005",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "250fc51291fb270f91176332df1e1b1dd3e125fff66c1fc718bdf89ff7f8d0d9",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_006",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a104eddbcc62d70fcf28bcb328c0a3351a3199fc9def2e20a17f36e4f1ed1bbd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_007",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b91361a1fd411538c0d8c8b749287e5395e1278eda3b93cf97e9264001cb0df6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_008",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b66800de76a3c9bf0bdbffe3ea7acd404feb58f0ce5013c1c1a0d1ad1c879808",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_009",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "51ed930a4c4441c70d95548aa142e72227eba93a56c95fcf4c4da0b51471e963",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_010",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3db75bb4119f1ec34daceb1b975423f0c5f3bab2ae97ada904fffe5f163e570d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_011",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "16715e94f37f0393a224db490706a34d8cd5f3ed3275f9f1beada97e230b8fdf",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_012",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1de2254acb17c3f8ed7c250398bd5fa0b6ffec249bef8d5c8ec9d0e8ce02b6b1",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_013",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fc9ab8c3a4f3040a78dc2ca578bedd910d9512030e45537797a4c36ad5c29c4c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_014",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1902d4ae67a6bd565f93cd9eabbbf224feef62dfddbae500eb4b6ce569917a31",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_015",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "47418bb8cba6e54ee7b771fd16ef9320d14a54ea67a82665e83af544208f05b5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_019",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c69a1937598c1b95c2f7096dc68faa6368f4dabd13e6ddc191ce98a39b2e0941",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_023",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1b882ea9a4533bcfc923d2ced1037a0f11d4f4a7366d9457bf472c8cbc415970",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_027",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b701477a1321e99ce956004406096c0c8848023b902a8549fb9676dc55b93102",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_031",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e23a0d6ae85a71527a45d01c2710a95d48afa5623a77c234082d32279085e5eb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_038",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a9df5ec5a6e8a927a1ea9af166b8fe551c872b8fc8e3610e4d0826f50d47b45c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_039",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2f23e4373f63d8873ff5f5b3181664557eccec454e512b21ade7403f71180dae",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_046",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8074eb3294bcc563f827dc0f641386f0e24dc692e1229f195817399f4113e2e7",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_047",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "63f8504e922ab98b48e6ae1610ac8ce3deb15913a74d6f7e2a7fa85032e619c0",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_055",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "960450d85df928eaf8c979fffa8b78875c32870292c729dd94f71e8beee8d353",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_063",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "dc578349db0b353a837b35d42293a29b1c1fa6b6a9a81f06360819251443d604",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_076",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fb19b6c29714ec4cf5f3d02032b1a47d2b1c0abdedfbfb9a2d03304b551f21f5",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_077",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e437ab833dafe4657351fff34009ddf8a63eb55776ca5b565557feb0a5189a4d",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_078",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e5b18536393b3235ca6722d4b907b8a468420ef32704f6f38f133d9cecae3927",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_079",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2cfaeeef7876fa309e19170c4d8816c5ebb747a16b535427609386e2ed8fdf11",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_095",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e75d8472875ef9556c041043de512df618c6e922bba1498ae771077f78b62ede",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_110",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1e2baad255f78b6d3bd3ad870dd78f49fa8fd86dc2e2784e291c3c8a8bae692e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_111",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c7dc1139034a4a325a319c0e7bbc6302df5e03d8a627ed52970d75cff4177256",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_127",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5a5bdf795d13602941fab6266cfe6bcbd731264456ef39a6c5b867cd6339b9fd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_137",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2527d786fc15a4295d925c581e6f3008cd55bee11481bb9df8e7961a97663efd",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_139",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1468eb66faf065eb2a3bc5e58d57ee398840ae3bcc37f998a81018c96f9140be",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_141",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2102f5ae40c744a7ded876f889a1c74a92a9e4b5216c7dcd2476d571e1288d30",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_143",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5ee1a6c9983041d917f7d4d4e72943dd1b72489a9a9a206bd9c679b296b85e09",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_155",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f4f299344d244487fdda41a717a2d5245509f262f226fc8db6b79023d8e47478",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_159",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a6a231e8cbf063603d67523f022b47c99f563626cab0a2a7ffa206b6af28634c",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_175",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a05e1c26297f41cd3578e59b9aad9bb369935ffcd438cf9daf69bf17624f9c54",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_191",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "009444be6fa32e72bdeaf2e9fc830909c93288cf6cece7ed298386934626ac71",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_205",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "173fd55d19fd4e1824e7d5b46d1085dea47ec029458fe5d61c3ec87cbfdbb5b6",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_207",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "08d5d23b8c5c7ee326f02f5bc8697723bd53a6db75e7bc27479e2ce324a722bb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_223",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0e2f2cef6d97afc0cc0d421fbdf8cace8cfe8ec24568707f597cdaaeec0c282e",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_239",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4c2f66a307f5df185a6357ca7f36354935db7f1c496015268ee62fe49fe60bfa",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/m_255",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "acd7599082b8942a92a545e702882d4d137aef8fa63e47a45ec74eae72655363",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/v_1",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1c7dbea0a4e857f7a43200479219511ad6b1a06f3b465eced56bf6a76e1c5cdb",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/v_2",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cb50efd531a13bb8a2eb27b11c109e1e04a2b31351df94f8519304197c1c2595",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/v_3",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7fe7d3396ffd7c18d4d53b07b344b935abc396d2edfebff32cf96e4cb00133c8",
+      "kind": "terrain",
+      "label": "wild_frontier/terrain/zora-silver-stone/v_4",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8c78ab5d3eef5c639c93ea2b035cbd08f1e2a34e8f0e3c7e0729ed1734f2faed",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "310689cd5391ef80ff7a2934b51f650b9a4608ce84fde1fc7cfff3f14cfd57ca",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "effc4b52cd095ac7a5a1c34529a00403db253693885996e10148c3f573c7907f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "20f44dc5f1f4ac2fd5616519d8a712c5e5ecfc338ed75368973415057145be52",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "469d69a529346c2f75ae4853e263c0cca8d011326c2e4561724e0fd4a85898fe",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d2a1d8edf7f24a2aa6075fd2de1df6eaf92fbee3a7373755a341230f2dd6b6bc",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fc5a608de79ba276b5da9e06cec35ea7edb9a37df6ea39d2b8a76750c6a4be12",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f3fc33a91875e94181b51d1c458edc33438556cac242c9b6c3c8c20ab2a8425a",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d3bfd6e7a0caee04cb02744d6a4dba10ebbef9ea36cb8148501f7af0e1a50f5b",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d014bd688930c8d5bd523e2f5222a4d49af19e7677bc79f40e4c1954e66ae81f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "64ffe3bf5e5d0eca86a93128906a528e4b8af576e31318f9a1f950949ab60841",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "99121c2085ac6a088c0f8adff1ce15eff924d79ffea82fa60ab481c2fd417d29",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7c9d8463942a1285a48e233d89376149572ca70f8b13be4fd42f0e9cafe15880",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ecd58accac10f90f38801a6bd9eed931222d1b56d34b5fabf51d7da823624ad4",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f9dcfdd54abfc4f8484878bfc76f84db63654a0e31377e4e6036900f3931a231",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9b2534bdda32a7139a6eadcfe055cc53cc24f76b20e5a4c39c9da16e28de5ae1",
+      "kind": "structure",
+      "label": "wild_frontier/fences/zora-crystal-rail/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d542b8c7add0ac7a2512a4024b278401d40230dc099cf11e856a1e1487215ab7",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "641b3e6890bf2e8e3010b653b163ac88e7c3f825161209a91534894a02ddf2cb",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "188ab1c8e07dea548acb98587abf172e371044ccce3fa5fc731628f4f4982d08",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f2978f565596323d31dc784566bfd3d4c7a69789aa5a7eb7b4dce6bc0bd33ab4",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e76c729b7825ca8e3d3b38e229b8efb24cfca4a7c551c6a8cdddc75eb0366281",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a66c4bae27c012121d57cc34e0e7425714167ea515665b8c30d70544022d1a43",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cc8c2845c29d70b6251011c5a522f72f549415b2507baa56d62ba53f4640b3ab",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c4a9876a617b86646d7d70d414f9b9f7206fa8dac67cb5e9c7906664bd20851b",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "38aab6a41a101227b1e858efb7bdcd94610a842675067d2955296a6c0bde031b",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d0db32cc75f8bfe48c0f7c360738e9645902adb6ff39d591131fe2d1cb40aa4f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2943e6459ec39d47d4fa3c7d097ff53b34ad8824829c5eea2486bd8667f86117",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "eafecd57c748673cce1ca49d836eeb1c950055cdfae98e338bef5f02c21bd4d5",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f2b5ea16c4f392175155aa08c6a641ddc58f14ecd3c1f5359c393b5dd99ef003",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5cad9155e2fbf31fd2fe886605fce145578356f6709e1c678d0b1fe3a770c06f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cd5b0c51b7f65fe88d95b203fdfdb8263e8f6420d3518ec9793410e75178bff5",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4ac5bfa82f20b2c57a36da25d184abbac0199e15a2ac82d19bf771d220c940c8",
+      "kind": "structure",
+      "label": "wild_frontier/fences/goron-iron-chain-rail/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4319a823e4c0477fbcafe53e3e2f0595594a95c470bf2aa07218d0102fd3b622",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c73987ca8415f9c4fb8c43e7c20d6154dc9e3a81bc69be41e684519fa09b83ba",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "80d379a1bc71ce8cd97a594eef4c2d61797cf58da128a7686760674e31a6adb1",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "cd5ea558a589f5321a47f282b994eaeaff2f6b432cb813c948b9f100dc0b080f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b4047ed08615f7dbb07de9d8779241614d8644831735a81a637e23886dbab1bf",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "331058fa5a2e19581be319c5eb40c70b13cc2841100ff856a30bc687da11b589",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "610afc53449b85ac30ab165803e96691801d6ff854aa366f799a8eb3f3c4f27a",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c1b82304ec42dce88b00c257004e7226e8ff0df50b95891726718a6036521f96",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "872f19ce838900bf9916a9c8a449223ad5978184bef2b246a5981b8b2603810a",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8f6812da35374350daa9755002f0414c54c9a14c934eaedece220053cff23329",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6f9c9615b07057b5bc29064f8b9316db68964a33bfbb104999cfa326fdf77607",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1090dc68f9d7ed9200e637bb44d159ba989d0081019a15b526c6ce6061de1544",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9413f9f913f0f1fd033bba96a0bbf58ec2ab9aa70c12dc6711835fc03e65fbed",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "10758938ef15bb1f785c8f4771678bdf81999802fff91a10d4212760dd38ae1e",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ee10b166591526da0c641a201b9a253aae31bec362a641d5ed4128ae88ed1daa",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a605a3d1d7147b358751412b8e9184f90ea4790039953df6ee2f886653e37a0f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/gerudo-sandstone-wall/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ea5c8a3048611c68f60500625de7ee9a88e2f7b02dadabf5c0c637383585cd71",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_00",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7f81363397da98583d40343b6b7b71771ed9a24bf0051a03bf4a45d3b8e9c3a5",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_01",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "08934cd5bcfc5ede84c3306adb99b48a357709fbf034e45503b14aa29cf12787",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_02",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1ea655626491c12db1e1eeead0121e990c4294f880c9471e1678d4b9e78e086d",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_03",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ba437fb5c6c64b05a79d834f01b3f304b9579112df4b7cee59078d59236406dc",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_04",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8e4ee73d35636ea6668ae114078ae036d434e95bb3761406d33d0ae17a0e0d9f",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_05",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "485e0900553d9cc999000dfad05120771d2837f66e993ba7c0ad07d2681367dc",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_06",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fa03f6c298a71610e7b22d48a07e3f5f69e6130e023e643dffcaf1883d4c0466",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_07",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "aeb084e1966af1949cc1bf5c5e0791f26e077ca714082ee0063814bd1718e707",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_08",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8ce763ab35dc976dc639539957795afd211059f8c5a80a94c0339f16d148c323",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_09",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "36123c26588d0a8304bc66c5be8b677e7309a2dd7344bd2cab7abaf692401dd5",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_10",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9462606f55bffcd3ff75d44b7a3d160afbf588012e352ef489ae8d6bed39c664",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_11",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "c0569d0275f7d664efeaaa62cb4baf0dee4527aa7151b02561789f7031fd8d23",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_12",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "80816a78fe76ef408e57e78beb7dfbf7743738aca5f6ec3fb0d763302b9752f0",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_13",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d13792fcb15fbca8230f65b857e5cad110dd259c477b1c104d1ec3c4a984a509",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_14",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1d68cacccae78e7211dc9fdf4e3e775327ad2293249413a81e853c34034090b2",
+      "kind": "structure",
+      "label": "wild_frontier/fences/rito-wood-deck-rail/m_15",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "85897a534c1f31e17753623355247b84c76a72f5ef434156a8b089a14445fb3a",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/zora-champion-statue",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3b4e1df152e159655481e77b1873aa6ce99a8bf9206207be6e22c8966075f9ac",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/zora-waterfall-chute",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bc1a498650f2d10f4b7a0698a3c194d5cbf9b1dd6107ba36aa69bb3ff71d5c09",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/zora-coral-fountain",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8155e7ed71d78de10f6422cf1546ea3e4d920cc896c2b0e3b2992147e8c910ab",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/zora-luminous-lamp",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "230b05176ee408456bf19311a5bc42d775574f407ea49781e8ef90d8cb1714de",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/zora-market-stall",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0183fd1bdfcf7ec8cb9d91efd418b6d99aa94aa9d0983fc46d088c2d835fec18",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/zora-trident-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "18b0068f6b50de9697481598d0ee8ab9a2446615ea0adb3e88e778e2827367d4",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/zora-lotus-basin",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6c5369f154ab281e970d687a952410cd65e64bdc6fe1298521eea22574e58d1d",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/zora-stone-monument",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "12fde87801ffbc2a33101cc020851d86071105c17f9ad3d7162f47b0fc7e7661",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/goron-hero-monument",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "44ef6ddb90737d1c39dedcb5c9348c47e401dda87723b291573fa48082c67467",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/goron-hot-spring-pool",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c3c203267c9fd5b221c85f9a7423ecb154bf195bad4b099c0b6eb407cbc69614",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/goron-rock-roast-spit",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "57fa66d5eac0da93e3e6a7a354b6610b1f778adfda4c2a4ef1173ae9af7c9a54",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/goron-anvil-forge",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "075b73154f6312ed8af68ffd8ca0e95a6271d29de55a217cd2e1bdfd4b263a0a",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/goron-lava-bridge-span",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b287d56e83be5a2fb0d919c03dc9ae2a676a82cf5bdbe596039be7daa14f4a34",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/goron-ore-cart-crate",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9171e15d8a7d397c1e1b03b7332aa6a856a4c23221fad31bc953fafbcc6d65ed",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/goron-hammer-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bcd33ea562b7609ea007b119cad14678f4ee60d78f0de319d6d21fec8afcecba",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/goron-ember-brazier",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "afea7fa8e67d1ed8e7882142b7dacd3763cbb0bc28b8eb92ccf97c43f581c6bb",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/gerudo-oasis-fountain",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4b13339d658547e4697972a537f6f5ee038375351e79e610641fcf0be83ff8d0",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/gerudo-bazaar-silk-tent",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "63b1bcfd507cee246438170cc7b4d64f7c7e325a9d9be6530b52ff3657cff678",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/gerudo-sand-seal-pen",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "14f05ae462e51209c2fb8e8e15fdebf97287643fe208bba1b929744c3d2f8a8c",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/gerudo-sandstone-obelisk",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "477af91e2caafb661629031fb04e17be1f7c918206dc7a76ce16bd8f95cd85ab",
+      "kind": "organic",
+      "label": "wild_frontier/props/regional-tribes/gerudo-oasis-palm-cluster",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "57876306658512531b3a22190d33a622cd247f31a64b5db9cdb6dbf6d18a8194",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/gerudo-amphora-cluster",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "399394a64f7173c1b4d3735f1ad1b79abc1129d398be1eb16041c9c05f876b26",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/gerudo-aqueduct-trough",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7569604eaa6fe7e29115d22deb8aad1cebc818d5dffab1823531a84a94ae7f96",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/gerudo-banner-pole",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3c68bd8494a3d0ac80e9204eb30708d868c78281b48ce6ec7e0a30cc7eba0fce",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/rito-feather-totem",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3bbf0031c23df3cf98b25777922f9ddb7b8e3282ffb8220343d7ae2570f04355",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/rito-glider-launch-deck",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7b9432f8f1ee38d0069896e4a7e536a479cc34f5aa0bbc2fa07a9cbc47a5fd46",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/rito-alpine-brazier",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "711e82cf2def678a3a8cb9fa25624a09e8cc35abee651d16fafc023025e0dca2",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/rito-archery-targets",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "da0a8f7178e54e2c32adb5a29ba3a41db34fa4688d43f6f24f536db7befa1401",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/rito-wind-sail-banner",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b0df56536b92360d6508e1fbe4fa8de1d2d13d7671c35f1029939f95e4dadc25",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/rito-snow-pine-lantern",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c8de07354281a0673639c393fc7570eb09a06249544d86f295fc5d326f37a9dd",
+      "kind": "structure",
+      "label": "wild_frontier/props/regional-tribes/rito-rope-cliff-bridge",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4ad9901b4497bc4a6af7bb3c79a3562bd8e49c3ffa0df11a5489b6ece5a1b3d7",
+      "kind": "front_prop",
+      "label": "wild_frontier/props/regional-tribes/rito-fletching-bench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "59eab8caa5438befa1a20d2bdc024017d2204808900455673c4ae39641fadad9",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/aqueduct_deck_c",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f60f2538adc1b6fae1a6b025fea4dcd29beb18ff82dcbfd16d3e066676e8be2b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/awning_turquoise",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "333e1325a2398fea1db03c53ccb4e8d6193b9f52b73806c2ef2fc675255025e4",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/bazaar_display_bay",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ce39c9db5ef4457afd43765cc7b2f3d6760e9f830d71f52eb7baf8e7b4b1e0a5",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/canopy_wall_backing",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5294978aa38e0c5355ef87cc9dc12cfecffd7899603e87a25e5325d43db2faa2",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/grand_portal_palace",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2a87dd566e6f7e7dcb10ace1731dc7f6a496c702f3ef2d0e9b2b713443f1552e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/ogee_portal_bay",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7c9715c3c053a1fee088773db80ea175fa6494ba5cca4b0c284532977a14275b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_e",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bd68fb24e42d8496c5d3dcb9a2d6bd6a44484c4f4c891ba69630cd266d4dd848",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_n",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8fbc15729c232102f3cdcde0522c18dffba832c660600f5aad96d8d907ab24cb",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_ne",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b40559351cac1c88942d8d0f4f3ed06cbad814b0909cf889eef715078771345c",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_nw",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "6f1933a1815c427eed58d9678a1013266f3f2b0c96373320cd3fc67bcb5108ca",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_s",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e1d5cb633347882ba77ccbf1e286e27f731de9e4743784f8d37593f1fbcb357b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_se",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8725d59a13d56a896a36b03ae624631157058beedc7c236459e0230a83801d66",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_sw",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9e9036e76c898db8620a2c5fc3a22380f22a0c1276841e236cf235212d4f21b5",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/parapet_w",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "d2fbe9086bccb99fbb8592a2e3fc98e0ddb3872eb89cadb2ba90ae138ecde5c0",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/plinth_sandstone_terrace",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "567a6f8d30b21d2f5f668e8ce4f78743cae4bac56cdf4e50653e316496720d66",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/plinth_sandstone_terrace_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "854645dd9df6b85ccdb719ad78b69a42f9c83ab3a05f507930d044529c204c99",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/plinth_sandstone_terrace_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "45aad09c3c71c720f1e4085d1741ab70e43caa9a204cc36848cf870caae4916e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/sandstone_gold_pillar",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1be8963388894402b10c2519cbf1c63bf1e90073f2e7c90c7442ec9cb7763690",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/silk_arcade_canopy",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8a419f36ba07647b62af8e7076376ab0ef9f757ba72ace10bc6810e78f62648a",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/terrace_stair",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bf8150b73dcf9c75fe6c7100120f9e912f674723a65fc609fb7bb6c9cd4e0bae",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/wall_adobe_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "056f26da97c184b434419fe822519061f2d1e33bba124c4f2ced10c541113248",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/wall_adobe_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f6f9ba8d500b70249618e049a0d16fe803d9379aefd1a7d1f22c642af3cd0405",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/wall_adobe_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "745c54b5cc5486ddd1bde0ce9bb69c00f3faf27cfa2d2db3611e097ab8f6856a",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/parts/wall_adobe_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5f3ad5eef3358ed43056e7d1d0703955f2dbba2ecd2494ab9ec353f46f8f3031",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/assembled/gerudo-bazaar-arcade",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "d8ba3ed52a1fb1923341157b65b5e5a228c5a186253f9f06f72274abd07a6381",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/assembled/gerudo-oasis-canteen",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "45173b7fa3419639a3be07549600741828bdf5e9b35e5ffec7ad32c59793fa38",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/assembled/gerudo-palace-hall",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "9e7327a009afc258473b00a393277be7cd2cfca70abdaae7c0623f99b0a9f51e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/gerudo/assembled/gerudo-sandstone-house",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "bf7b5b80ca69ba51d98ddd0b6aa1c21e50b77b43e1ab7789ccc28daf88fc25e6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/canopy_iron_ribbed",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "16fae268f1299fd90c30e1e26cf8fd1a3f9d05b96d60d8c0b03b57e2cfe948f9",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/chimney_forge",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d3a8bb79b047a287ded3ed08da270f1e12a5de8b59e137d696fc80093aa331ca",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/crest_goron",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ddafdc6221e2b581d3cb02c9ae83a40066d9c7d82a17129a835aedc901dc0e1e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/dome_boss_crown",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ab568679934a923dc32ea3f6396669e0231541e38a3014cc685c50c4f4fe8a78",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/dome_dwelling_roof",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "61350c2f4677e11c01f570c87f5f8ba9c334ed765984044b24c0d285ec579f8b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/forge_hearth_bay",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7da3459e10940de1f0dcfcf9b330721f91f01635139d648a446d7d19a1b2b5da",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/hotspring_pool_deck",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "020c8dfa13c4d7b9a0771d4c4519af4a78f222f634e9bd2c4d64910613f23522",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/plinth_slag_terrace",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ae68c242e0b39ad52d6962d9bc9c04feb53da3eaa8c848388d987b09c87e6aaf",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/plinth_slag_terrace_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2fb8a04d7cc0bf3def813a89e920cc1e0db3bb46c0b5c48485d24a8f80166332",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/plinth_slag_terrace_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a1a72cff0160bd7ce734cd5aca12d77d1a677e949b0a102f75f3d8f0d0bac981",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/portal_rock_arch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a8471f5d07cd00566eba79737bf9f74a86f78b867101ee7302bac5c29c0db891",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/roof_dome_l",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cf5878c1fadc06a4ba71326467d63a7701c17fe1da8c0616c727d229d68b0c23",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/roof_dome_mA",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5150eb10f6ef8b381ac0efdab79f9ac635889cd5be475c469e06846fd34307b0",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/roof_dome_mB",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f846cb9210afab36fbc999010ec199004d3d8667f84ce2b5e9d893a4c7b319df",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/roof_dome_r",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ede1320aeee8ce9604202b494226b7a5a27573eae920b0054baa84fae597df25",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/stair_stone_broad",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "a85b7885bbb35cc1aaaa26cbcb4aee983165a132754891a983424fd300eb6a75",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/vent_magma",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "7b7188274dbae435979a64df5744d33b61ee2f211e42f2ba56c029b69bac4d90",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/wall_basalt_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0c1d2fb46cd8d6cd431a2fb1fc50a9bda19b5623825740434a76ea9fd6739912",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/wall_basalt_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8b6ee2cbfe036f7434fdf74012ce8a26d09a2c1d61890eb4cfc92fbe8a706718",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/wall_basalt_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "65d3ef5e16f91bdc2acb9f16b45c23ff57dbee36d3a26fbf305e36caca67589c",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/wall_basalt_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3545df13ced233f1c0bace39b5f063062d1d15be562dfe80b4150d478ee7923d",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/parts/window_porthole",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "124849dbe6cf5c571b2e5a5ba3b0c43b36215d4974d00a63542dfe6e7d6c6c7d",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/assembled/goron-chief-hall",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "a465128a6c35bb41efbc8ec874247db4178819244f743e3bf1e97cbaa27d8f86",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/assembled/goron-forge-smithy",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "200b24061a38dc1a4de6788fdf85c71fa43d9c8c08ee3668b5c5698a03c43db4",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/assembled/goron-hot-spring-inn",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "aaff532d09471d28b1d2d4b6abeff8b5431380936c2541b6117452cc7d1e5565",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/goron/assembled/goron-stone-dome-house",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "0d254ff30423ea57aeb25a7d21c0b24a233f35410e7ac2dad7aef3da8379b28e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/chimney_alpine",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8730b83730eae019f18da04738635e1bb5ee43345c1e87f1c4017b537cc2148f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/crown_wing_finial",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "20d7b2396687d96d325893fd1effe693b07ac7a6f98d30db8b8c21a9f15bc896",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/deck_cliff_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4460883b233a63e0d642e204d057162eb7b41f55bc3a80a2e58a64b0aa54e370",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/deck_cliff_m",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a5baa59889adea5a38c8c8a5708e4d5e68d782c3c39737e36b3f137e806d95ac",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/deck_cliff_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "51e077972a89e7965bc0356b76f0bfa1c2dea957130c8791f9ffea3e53f6d4f7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/gable_wind_front",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0be18eef6a07406e5613f23c8b31cfa13263b1a37e95ae5f4255703306b3173f",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/piloti_stilt_bay",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "903d1bbdf616657ad7d73b6941d5a4dd10425d4d69e55e1e8e36f6f792d9a24d",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/porch_column",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a370db58505313c3455b1af8866c9d5880cfcdea37bc4c693f457fe14c90f373",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/portal_rito_curtain",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "050e3355aa8d72a17e9cdd04be374927bf23d4cd501f9d61d3a0913bf074f384",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/roof_cedar_l",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ddd3573a688551742eb0227ef41b62398cfa1561aaf7340fac5abbd6ddb58f6b",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/roof_cedar_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "35bd17b8878d66d4479720d530819e391cc2bcdaaafe221405dca1fb408a2e85",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/roof_cedar_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6b5ec4e67a9ab8b4b9843ab59551f2b4a160f2426d6640295f6e11732774e710",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/roof_cedar_r",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "fc2e0d1ec1a5eab7c829692d125d0cd6ec7413c2d4e4d30c99ac99f51c9c72a7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/shop_fletching_canopy",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e5e67d3001d6f9257735854c05b78eb04a5916572148d00e3824f5b22728d406",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/stair_ramp_rito",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7f3b41d9207347b671fa9835d5b9c330e46255a2a52e69d519e0aeb972b3db77",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/wall_cedar_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c4cfbc85607fde53eddb122683355ab0fbf5d070b900df055029fb7b077fad56",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/wall_cedar_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4dcf35f9eb3546530469f348efeab1b9e533b3ffcd72de01dc8dab95dc35a337",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/wall_cedar_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e518b2bf030f9c7079ca13b661e1b3f580db1aa99c6c8c51619437209a02866a",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/wall_cedar_tapestry_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0ba37113c3c5ab8553f196669783289fbe3905566c57755206c519fd3eff626a",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/parts/window_round_rito",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0c3d3aefb581d78903d793b58721dd384c5ecaa3a488394bd4bf8ad8ef27609e",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/assembled/rito-cliff-cabin",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "b8c51d17cf38525b8c4fcaa90814400e0c7e94e2597c4cdb19ef1469353c6498",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/assembled/rito-elder-lodge",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "0227fc3d95f98886ceb601dc501bbcf355c03d8a15d8b9c2f6b56150a69c2061",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/assembled/rito-fletching-shop",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "2387d77b0c04cc09fefd7693dd7c7c733ee23559b6ce1bd26fcc41a3ee0681aa",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/rito/assembled/rito-inn-perch",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "6813afa2b1d3584b81555d39c25442e522f72b341c2b5825c200bdbec958c038",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/balcony_water_piloti",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "70081a2cfb26bd8d1eb12b80eed9ce04fc3b599925ac981fa8a426f228165106",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/crest_ridge_fin",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fb0a3ff2d6dae87f98c5fe7e67cdce35e35546ae99076818ea8441af61d1c602",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/curved_stone_stair",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "afdbdad4bfd195a9e5a8f88114f06ea84bd75672c177b1af8236b2a429f6b34d",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/dome_flashing_collar",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "8f7e0a4b86f47891989d192fde9c1b0f4f22a218c5bfd7b8f74cb736aca7a3f6",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/gable_arch_canopy",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1d5f2be098eee2bf3cb8baf21e66e42ed550afaaed368707a9adad3e6a151ce4",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/gable_valley",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "56dc8b57c0b81f5703ba2422c460b70b289dec465fb5529f6d32d8f834736599",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/grand_portal_sanctum",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c8740e8ae0733f3c9361a2a501f75697304df28635bc6d64d8761ef626b8e229",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/pavilion_open_arch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "596f975fe59eaa8b6aa8f008e9d8fb07e115f9aa28dcf4bbad6684f8c0688aa7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/roof_fin_l",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "afaf6dd5b745e3dcf0a482395d24a3e1f54e9aa01acd734b169f25a939979dac",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/roof_fin_mA",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "91481ed23b395be42332f8f93221dbe4a46bc62bbf2ee613687da712a7af6940",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/roof_fin_mB",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ef8106bdc3bfa203f630a81d2e65ac64a0d8553db0b548068ad4c13c9d07bea0",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/roof_fin_r",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6eca12fb9dccf2c60fe2e0f4f78b217880fa24bc30cedcf1806b732e2e9a22f7",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/roof_wing_shadow",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cdda3d804630114c365582cfb81c02942672c3b047ef918b0da693811b1a5c03",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/spire_crystal_finial",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5ee82913817a9d9be689367caeedd1fde8912f3b2145a7cb4e5d8c5bfb4a66d9",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/wall_pearl_l",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "865a3adc39c83b8e29ab97d308e84df9d38ad111e313346c80af62c1b6e4d48a",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/wall_pearl_mA",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cfb238a8d7b08abd599b2aafdceb678857584e441e271f4d4026263b3e08be78",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/wall_pearl_mB",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f39c5bc9eb8ac08210feb9387ef4c437aa6d58ff496c94c34db9a9abc2164222",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/wall_pearl_r",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f45cd145117ab9748d7414b623d574440742c65e3b9daf6b1cc6fd8f43e275ca",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/water_cascade_plinth",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "b9f588a4802da519ec03be059c7524e26863ab4a210bb2280560d34503308de5",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/water_cascade_plinth_l",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "3b66bd04927e78f347b4f0428eea73964b7b977de015693b6f0625736fd9fda2",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/water_cascade_plinth_r",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e0d3ee2319141a52b4b5c0ae3da81f8b4eb751553c6c79071b89004f130105d4",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/window_luminous_bay",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "f56faa359e0943514908ccbb0758e0662f10022c653f42204968da1c3f18eb6a",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/zora_column_piloti",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b197c1e5fd4c23677a76dc27b052381584d76e19f2b47408d85a3cf2cde2effd",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/parts/zora_fluted_dome",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7e36837631270144b869a684da51104e4b3ef580c30ec481be4a6609214c3344",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/assembled/zora-arch-pavilion",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "fbb99df3782aaf65f0f5d2314f1f8610a8943c6d40f6a5a0da323dc8bfcb0e74",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/assembled/zora-inn-plaza",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "27b8fabf2cddb5952462d420d8da95fa2b2d14bc3056b8605ab63451c9892e85",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/assembled/zora-palace-sanctum",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "8219d795a11c3c58d18196b3dd9f8e72e10940d89b537ed0a714950f8884f966",
+      "kind": "structure",
+      "label": "wild_frontier/buildings/zora/assembled/zora-shrine-gazebo",
+      "width": 80,
+      "height": 80
+    }
+  ]
+}

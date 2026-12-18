@@ -1,0 +1,120 @@
+[
+  {
+    "id": "pi-f18-bld-shipwreck-rum-tavern",
+    "name": "난파 갈레온 선체 럼주 선술집",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (거품 럼주 조끼·교차 커틀라스 해적 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "caribbean",
+      "building",
+      "tavern",
+      "inn",
+      "shipwreck",
+      "rum"
+    ],
+    "description": "뒤집힌 타르 칠 갈레온 선체 지붕과 야자 초가 처마, 황동 현창 다락창과 해골 풍향계, 진홍 범포 차양과 럼주 오크통 데크 및 거품 럼주잔·교차 커틀라스 픽토그램 현판을 갖춘 해적 선술집"
+  },
+  {
+    "id": "pi-f18-bld-governor-bastion-fort",
+    "name": "총독부 산호석 해군 요새 보루",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (주철 함포·왕관 닻 식민 해군 픽토그램 석판 명판 내장)"
+    },
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "colonial",
+      "building",
+      "fort",
+      "bastion",
+      "governor",
+      "cannon"
+    ],
+    "description": "눈부신 백색 산호 석회암 경사 성벽과 포안 총안 흉벽·모서리 감시초소 가리타, 붉은 스페인 기와 종탑 큐폴라와 주철 함포 포대, 왕관 닻·쌍함포 픽토그램 석판 명판을 갖춘 식민 총독 요새"
+  },
+  {
+    "id": "pi-f18-bld-smuggler-cove-warehouse",
+    "name": "밀수꾼 암초만 보트하우스 창고",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (황금 해골 금화·쌍갈고리 밀수꾼 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "smuggler",
+      "building",
+      "warehouse",
+      "boathouse",
+      "dock",
+      "contraband"
+    ],
+    "description": "해풍에 바랜 선박 티크 널지붕과 진홍 범포 보수 천막, 다락 도르래 기중기와 그물에 묶인 밀수 럼주·화약통 더미, 수로 철창 보트 슬립웨이와 해골 금화·갈고리 픽토그램 현판을 갖춘 밀수 창고"
+  },
+  {
+    "id": "pi-f18-bld-cartographer-compass-shop",
+    "name": "항해사 해도·나침반 공방 상점",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (8방위 나침반 장미·황동 육분의와 해도 두루마리 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "harbor",
+      "building",
+      "shop",
+      "cartographer",
+      "compass",
+      "navigator"
+    ],
+    "description": "청록 루버 덧창이 달린 순백 산호 회벽 상점과 청동 녹청 테두리 슬레이트 지붕, 회전 구리 혼천의·아스트롤라베 풍향계와 삼각대 망원경·지구본 쇼윈도, 나침반 장미·육분의 픽토그램 현판을 갖춘 항해 도구점"
+  },
+  {
+    "id": "pi-f18-bld-lagoon-voodoo-stilt-hut",
+    "name": "맹그로브 라군 수상 주술 오두막",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "lagoon",
+      "building",
+      "hut",
+      "voodoo",
+      "witch-hut",
+      "stilt"
+    ],
+    "description": "가파르게 엮은 야자수 잎 고깔지붕 처마마다 발광 청록 유리 부표 구슬이 매달리고, 바다거북 등껍질 방패 토템과 분홍 소라 고둥, 맹그로브 수상 말뚝과 중앙 목조 잔교 계단을 갖춘 신비로운 라군 주술 오두막"
+  }
+]

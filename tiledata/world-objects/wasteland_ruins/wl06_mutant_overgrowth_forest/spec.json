@@ -1,0 +1,2099 @@
+{
+  "packId": "world-obj-wasteland-ruins-wl06",
+  "title": "폐허·황무지 WL06 — 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계 (57종)",
+  "summary": "Carbon Medium 1-pass 3/4 폐허·황무지 RPG objects (폐허 잠식 변이림·백골 고사목·방사능 포자·생태계, 57 sprites)",
+  "description": "폐허·황무지 WL06 (폐허 잠식 변이림·백골 고사목·방사능 포자·생태계), 57 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wasteland_ruins",
+    "폐허·황무지",
+    "wl06",
+    "3/4",
+    "object-gen-v2",
+    "폐허",
+    "잠식",
+    "변이림",
+    "백골",
+    "고사목",
+    "방사능",
+    "포자"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wl-w06-tree-car-banyan",
+      "name": "폐차 삼킨 변이 반얀거목",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "폐차 삼킨 변이 반얀거목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Massive 3/4 mutant olive-sage banyan tree with thick aerial roots crushing a Type-C orthographic 3/4 rusted sedan wreck (clear horizontal roof & hood top planes) and amber shelf fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐차 삼킨 변이 반얀거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-rad-deadwood",
+      "name": "방사능 백골 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "방사능 백골 고사목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Bleached bone-pale 3/4 gnarled deadwood tree with chunky 3-4px twisted limbs, peeling dark bark base, and amber fungus brackets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "방사능 백골 고사목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-mutant-willow",
+      "name": "변이 포자 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "변이 포자 수양버들 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — 3/4 drooping olive-teal mutant willow canopy with thick swollen root buttresses and glowing yellow-green spore pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "변이 포자 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-rebar-oak",
+      "name": "철근 콘크리트 관통 참나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "철근 콘크리트 관통 참나무 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Resilient 3/4 wasteland oak bursting up through a cracked 3/4 concrete slab with bent rusted rebar rods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "철근 콘크리트 관통 참나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-scorched-pine",
+      "name": "잿빛 열선 그을린 소나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "잿빛 열선 그을린 소나무 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Asymmetric 3/4 blast-leaning pine with dusty sage-green needle pads on one side and charred darkwood ribs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "잿빛 열선 그을린 소나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-spore-acacia",
+      "name": "황무지 가시 우산수",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황무지 가시 우산수 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Flat-crowned 3/4 dryland mutant acacia with chunky thorny boughs and olive-moss canopy plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "황무지 가시 우산수"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-barrel-fig",
+      "name": "방사능 드럼통 기생 무화과",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "방사능 드럼통 기생 무화과 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — 3/4 twisted fig tree whose roots wrap a tilted 3/4 rusted hazard drum leaking pale green sludge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "방사능 드럼통 기생 무화과"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-ash-birch",
+      "name": "낙진 잿빛 자작나무",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "낙진 잿빛 자작나무 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Slender twin 3/4 pale-ash trunks with dark soot bands and sparse olive-mint foliage tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "낙진 잿빛 자작나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-twisted-joshua",
+      "name": "변이 사막 유카수",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "변이 사막 유카수 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Chunky 3/4 multi-armed wasteland Joshua tree with spiky olive-green crown rosettes and fibrous trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "변이 사막 유카수"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-scrub-olive",
+      "name": "폐허 야생 올리브나무",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "폐허 야생 올리브나무 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Gnarled 3/4 silvery-olive leaf clusters over knotted grey-brown bark and cracked asphalt chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐허 야생 올리브나무"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-sapling-tire",
+      "name": "폐타이어 관통 어린나무",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "폐타이어 관통 어린나무 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Young 3/4 green sapling growing straight out of a horizontal 3/4 rubber tire ring filled with soil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐타이어 관통 어린나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-grove-banyan-thicket",
+      "name": "폐허 잠식 변이림 군상",
+      "w": 6,
+      "h": 4,
+      "type": "prop",
+      "description": "폐허 잠식 변이림 군상 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Dense 3/4 three-tree mutant banyan and scrub-oak copse swallowing broken concrete blocks in deep root cages.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐허 잠식 변이림 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-grove-deadwood-stand",
+      "name": "백골 고사목 군락",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "백골 고사목 군락 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Staggered 3/4 group of bleached deadwood snags, thorny scrub bushes, and glowing amber fungus shelves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "백골 고사목 군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-arch-overpass-roots",
+      "name": "고가도로 잔해 생목 아치",
+      "w": 6,
+      "h": 5,
+      "type": "prop",
+      "description": "고가도로 잔해 생목 아치 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Two 3/4 mutant trees fused over a broken 3/4 concrete highway beam to form a walkable overgrown ruin archway.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "고가도로 잔해 생목 아치"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-grove-van-jungle",
+      "name": "승합차 삼킨 밀림 수풀",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "승합차 삼킨 밀림 수풀 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Type-C orthographic 3/4 rusted delivery van hull (flat horizontal roof top plane!) half-buried under mutant trees and vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "승합차 삼킨 밀림 수풀"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-elder-crater-tree",
+      "name": "폭심지 변이 공동 대거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "폭심지 변이 공동 대거목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Massive 3/4 hollow mutant elder tree with glowing green rad-sap pool inside its split root cavern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폭심지 변이 공동 대거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-grove-thorn-windbreak",
+      "name": "철조망 엉킨 방풍 가시림",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "철조망 엉킨 방풍 가시림 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Row of chunky 3/4 scrub trees and thorny bushes entangled with rusted steel fence posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "철조망 엉킨 방풍 가시림"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-grove-oasis-copse",
+      "name": "황무지 오아시스 수풀 군상",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "황무지 오아시스 수풀 군상 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Lush 3/4 cluster of hardy desert palms and olive shrubs around damp mossy rock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "황무지 오아시스 수풀 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-log-pipe-bridge",
+      "name": "고목·녹슨 배관 통나무 다리",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "고목·녹슨 배관 통나무 다리 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Fallen 3/4 tree trunk lashed parallel to a rusted steel pipe with mossy plank walk top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "고목·녹슨 배관 통나무 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-log-uprooted-slab",
+      "name": "아스팔트 들춘 도복 고목",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "아스팔트 들춘 도복 고목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Fallen 3/4 dead tree whose uplifted rootball still clutches tilted grey asphalt slabs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "아스팔트 들춘 도복 고목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-log-drum-nurse",
+      "name": "폐드럼통 버섯 숙주목",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐드럼통 버섯 숙주목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Rotting 3/4 log wedged against a rusted steel drum covered in moss and orange bracket fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐드럼통 버섯 숙주목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-stump-mutant-sprout",
+      "name": "변이 새순 고목 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "변이 새순 고목 그루터기 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Wide 3/4 charred tree stump sprouting vigorous bright-green mutant shoots and shelf mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "변이 새순 고목 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-log-charred-hollow",
+      "name": "속빈 탄화 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "속빈 탄화 통나무 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Hollow 3/4 blackened trunk section carpeted inside and atop with hardy sage moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "속빈 탄화 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-stump-bleached-sm",
+      "name": "백화 작은 그루터기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "백화 작은 그루터기 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Sun-bleached 3/4 bone-grey wood stump with dark root crevices.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "백화 작은 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-bramble-razor-wire",
+      "name": "철조망 변이 가시덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철조망 변이 가시덤불 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Chunky 3/4 olive-green thorn thicket woven through rusted coiled steel wire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "철조망 변이 가시덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-fern-mutant-giant",
+      "name": "거대 방사능 양치수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 방사능 양치수풀 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Broad 3/4 fleshy teal-and-lime mutant fern rosette with curled fiddlehead shoots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "거대 방사능 양치수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-bush-rad-berry",
+      "name": "호박빛 변이열매 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호박빛 변이열매 관목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) —  hardy 3/4 wasteland shrub dotted with bright orange-amber mutant berry clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "호박빛 변이열매 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-reeds-sludge-clump",
+      "name": "오염 습지 부들 갈대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오염 습지 부들 갈대 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Tall 3/4 olive reed stalks and dark seed heads growing out of cracked mud pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "오염 습지 부들 갈대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-flora-cracked-vines",
+      "name": "균열 아스팔트 덩굴 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "균열 아스팔트 덩굴 군락 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Walkable 3/4 creeping green ivy and dandelion tufts bursting from broken tarmac cracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "균열 아스팔트 덩굴 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w06-bush-tumble-thorn",
+      "name": "메마른 회전초 가시관목",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "메마른 회전초 가시관목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Dense 3/4 dry straw-and-olive thorny scrub clump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "메마른 회전초 가시관목"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-sprout-rad-weed",
+      "name": "폐허 억센 잡초 포기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "폐허 억센 잡초 포기 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Walkable 3/4 hardy green wasteland weed tuft.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐허 억센 잡초 포기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w06-fungi-amber-giant",
+      "name": "호박 포자 대왕버섯 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호박 포자 대왕버섯 군락 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Three chunky 3/4 bulbous amber-orange and cream mutant mushrooms on mossy rubble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "호박 포자 대왕버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-fungi-rad-ring",
+      "name": "발광 녹포자 버섯 고리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 녹포자 버섯 고리 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Walkable 3/4 ring of pale lime-green and cream mushrooms circling scorched earth.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "발광 녹포자 버섯 고리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w06-fungi-rust-coral",
+      "name": "산호형 변이 균사체 둔덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산호형 변이 균사체 둔덕 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Chunky 3/4 branching coral-pink and orange fungal tubers emerging from cracked stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "산호형 변이 균사체 둔덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-fungi-puff-cluster",
+      "name": "독성 포자 주머니 군락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "독성 포자 주머니 군락 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Pair of 3/4 swollen olive-yellow spore sacs on dark soil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "독성 포자 주머니 군락"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-fungi-cap-single",
+      "name": "폐허 얼룩 독버섯",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "폐허 얼룩 독버섯 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Single chunky 3/4 red-orange spotted wasteland toadstool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐허 얼룩 독버섯"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-rock-concrete-roots",
+      "name": "뿌리 얽힌 붕괴 콘크리트 암석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "뿌리 얽힌 붕괴 콘크리트 암석 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Stacked 3/4 weathered concrete blocks and natural boulder bound together by thick banyan roots and moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "뿌리 얽힌 붕괴 콘크리트 암석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-water-rad-spring",
+      "name": "이끼 정화 폐허 옹달샘",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 정화 폐허 옹달샘 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — 3/4 broken concrete-and-rock basin holding teal-green water filtered by lush moss rims.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "이끼 정화 폐허 옹달샘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-rock-mossy-jersey",
+      "name": "이끼 덮인 도로 방호벽 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 덮인 도로 방호벽 바위 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — 3/4 cracked concrete highway divider half-swallowed by forest moss and roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "이끼 덮인 도로 방호벽 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-rock-shale-outcrop",
+      "name": "황무지 층암 바위턱",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황무지 층암 바위턱 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Stepped 3/4 dusty slate rock outcrop with hardy scrub moss on top plane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "황무지 층암 바위턱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-water-scrap-stones",
+      "name": "폐콘크리트 습지 징검돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "폐콘크리트 습지 징검돌 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Walkable 3/4 flat concrete slabs and mossy stones set in shallow water.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐콘크리트 습지 징검돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w06-ruin-highway-sign",
+      "name": "덩굴 삼킨 옛 도로 표지판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 삼킨 옛 도로 표지판 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — 3/4 rusted green highway gantry post heavily draped in climbing ivy and tree branches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "덩굴 삼킨 옛 도로 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-ruin-hydrant-shrine",
+      "name": "이끼 낀 소화전·생존자 돌탑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 소화전·생존자 돌탑 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Stacked 3/4 stone cairn and rusted hydrant overgrown with ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "이끼 낀 소화전·생존자 돌탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-fauna-mutant-hive",
+      "name": "변이 말벌 고철 벌집목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "변이 말벌 고철 벌집목 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — 3/4 deadwood tree incorporating a rusted streetlamp arm and a huge ribbed paper-clay mutant wasp nest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "변이 말벌 고철 벌집목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-fauna-bone-nest",
+      "name": "황무지 괴조 고철 둥지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "황무지 괴조 고철 둥지 (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — 3/4 circular nest woven from thick branches, scrap ribs, and spotted eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "황무지 괴조 고철 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-car-banyan-v2",
+      "name": "폐차 삼킨 변이 반얀거목 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "폐차 삼킨 변이 반얀거목 (개체변형 B) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v2 of wl-w06-tree-car-banyan (Massive 3/4 mutant olive-sage banyan tree with thick aerial roots crushing a Type-C orthographic 3/4 rusted sedan wreck (clear horizontal roof & hood top planes) and amber shelf fungi.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐차 삼킨 변이 반얀거목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-car-banyan-v3",
+      "name": "폐차 삼킨 변이 반얀거목 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "폐차 삼킨 변이 반얀거목 (개체변형 C) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v3 of wl-w06-tree-car-banyan (Massive 3/4 mutant olive-sage banyan tree with thick aerial roots crushing a Type-C orthographic 3/4 rusted sedan wreck (clear horizontal roof & hood top planes) and amber shelf fungi.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "폐차 삼킨 변이 반얀거목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-mutant-willow-v2",
+      "name": "변이 포자 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "변이 포자 수양버들 (개체변형 B) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v2 of wl-w06-tree-mutant-willow (3/4 drooping olive-teal mutant willow canopy with thick swollen root buttresses and glowing yellow-green spore pods.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "변이 포자 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-mutant-willow-v3",
+      "name": "변이 포자 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "변이 포자 수양버들 (개체변형 C) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v3 of wl-w06-tree-mutant-willow (3/4 drooping olive-teal mutant willow canopy with thick swollen root buttresses and glowing yellow-green spore pods.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "변이 포자 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-rebar-oak-v2",
+      "name": "철근 콘크리트 관통 참나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "철근 콘크리트 관통 참나무 (개체변형 B) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v2 of wl-w06-tree-rebar-oak (Resilient 3/4 wasteland oak bursting up through a cracked 3/4 concrete slab with bent rusted rebar rods.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "철근 콘크리트 관통 참나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-rebar-oak-v3",
+      "name": "철근 콘크리트 관통 참나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "철근 콘크리트 관통 참나무 (개체변형 C) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v3 of wl-w06-tree-rebar-oak (Resilient 3/4 wasteland oak bursting up through a cracked 3/4 concrete slab with bent rusted rebar rods.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "철근 콘크리트 관통 참나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-scorched-pine-v2",
+      "name": "잿빛 열선 그을린 소나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "잿빛 열선 그을린 소나무 (개체변형 B) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v2 of wl-w06-tree-scorched-pine (Asymmetric 3/4 blast-leaning pine with dusty sage-green needle pads on one side and charred darkwood ribs.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "잿빛 열선 그을린 소나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-scorched-pine-v3",
+      "name": "잿빛 열선 그을린 소나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "잿빛 열선 그을린 소나무 (개체변형 C) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v3 of wl-w06-tree-scorched-pine (Asymmetric 3/4 blast-leaning pine with dusty sage-green needle pads on one side and charred darkwood ribs.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "잿빛 열선 그을린 소나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-spore-acacia-v2",
+      "name": "황무지 가시 우산수 (개체변형 B)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황무지 가시 우산수 (개체변형 B) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v2 of wl-w06-tree-spore-acacia (Flat-crowned 3/4 dryland mutant acacia with chunky thorny boughs and olive-moss canopy plates.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "황무지 가시 우산수 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-spore-acacia-v3",
+      "name": "황무지 가시 우산수 (개체변형 C)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "황무지 가시 우산수 (개체변형 C) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v3 of wl-w06-tree-spore-acacia (Flat-crowned 3/4 dryland mutant acacia with chunky thorny boughs and olive-moss canopy plates.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "황무지 가시 우산수 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-barrel-fig-v2",
+      "name": "방사능 드럼통 기생 무화과 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "방사능 드럼통 기생 무화과 (개체변형 B) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v2 of wl-w06-tree-barrel-fig (3/4 twisted fig tree whose roots wrap a tilted 3/4 rusted hazard drum leaking pale green sludge.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "방사능 드럼통 기생 무화과 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w06-tree-barrel-fig-v3",
+      "name": "방사능 드럼통 기생 무화과 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "방사능 드럼통 기생 무화과 (개체변형 C) (폐허·황무지 · 폐허 잠식 변이림·백골 고사목·방사능 포자·생태계) — Distinct non-mirrored sibling variant -v3 of wl-w06-tree-barrel-fig (3/4 twisted fig tree whose roots wrap a tilted 3/4 rusted hazard drum leaking pale green sludge.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl06_mutant_overgrowth_forest",
+        "폐허",
+        "잠식",
+        "변이림",
+        "백골",
+        "고사목",
+        "방사능",
+        "포자",
+        "생태계",
+        "방사능 드럼통 기생 무화과 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ]
+}

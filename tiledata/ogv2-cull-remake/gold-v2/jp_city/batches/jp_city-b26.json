@@ -1,0 +1,80 @@
+{
+  "batchId": "jp_city-b26",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b26.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b26",
+  "items": [
+    {
+      "id": "jp-subway-boarding-mark",
+      "replacesKitId": "jp-subway-boarding-mark",
+      "name": "승강장 승차 위치 표시(노란 삼각 + 점 2개, 바닥 칠)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "지하철",
+        "승강장",
+        "승차위치",
+        "바닥표시"
+      ],
+      "desc": "승강장 승차 위치 표시(노란 삼각 + 점 2개, 바닥 칠)",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-subway-tactile-warn",
+      "replacesKitId": "jp-subway-tactile-warn",
+      "name": "점형 경고 블록(칸 가득, 바닥 칠)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "지하철",
+        "역",
+        "점자블록",
+        "경고",
+        "바닥표시"
+      ],
+      "desc": "점형 경고 블록(칸 가득, 바닥 칠)",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-tram-wire-h",
+      "replacesKitId": "jp-tram-wire-h",
+      "name": "노면전차 가선(가로)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "노면전차",
+        "가선",
+        "전선",
+        "트롤리선",
+        "조가선",
+        "4층"
+      ],
+      "desc": "노면전차 가선(가로) — 궤도 키트 윗행 −2 행에 4층으로 둔다(동행·서행 궤도 두 줄 모두). 전차선은 궤도 윗행 29px 위 — jp-tram 팬터그래프 끝이 닿는 높이다. 2칸 반복. 먹 1px 전차선 + 그",
+      "source": "today-cull"
+    }
+  ]
+}

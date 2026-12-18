@@ -4,7 +4,8 @@ import { brushRelief, type ReliefBrushMode } from "@/project/relief/edit";
 import { commitReliefEdit } from "@/editor/reliefActions";
 import { TILE } from "@/project/defaults";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
-import { autotileEditTriggersGroup, autotileGroupLayer, autotileGroupLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
+import { autotileEditTriggersGroup, autotileGroupLayer, autotileGroupLayerNo, autotileGroupLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
+import { setLayerTileAt } from "@/project/mapLayers";
 // Autotile groups: RM-style — painting a group body (e.g. dirt 421, dark wall 366)
 // always reshapes edges/corners. Manual autoConnectMode does not suppress that.
 import { resolveForestCanopyReplacementExemptTileIds } from "@/editor/tools/forestComposition";
@@ -178,8 +179,15 @@ export function paintTilesBulk(
   // even when UI Manual is on (RM brush contract). Dirty-cell expansion follows.
   const shapeAutotile = !options.preservePattern
     && lowerEditsNeedAutotileShape(currentMap, tileset, edits, autoConnect);
-  const lowerGroups = shapeAutotile ? autotileGroupsForTileset(tileset).filter(group=>autotileGroupLayer(group)==='lower'
-    && edits.some(edit=>edit.layer==='lower'&&autotileEditTriggersGroup(group,tileAt(currentMap,'lower',edit.x,edit.y),edit.tile))) : [];
+  const allGroups = autotileGroupsForTileset(tileset);
+  const lowerOverlayMemberSet = new Set<number>();
+  for (const g of allGroups) {
+    if (g.layer === "lowerOverlay") for (const id of g.memberTileIds) lowerOverlayMemberSet.add(id);
+  }
+  const lowerGroups = shapeAutotile ? allGroups.filter(group => autotileGroupLayerNo(group) === 1
+    && edits.some(edit => edit.layer === 'lower' && !lowerOverlayMemberSet.has(edit.tile) && autotileEditTriggersGroup(group, tileAt(currentMap, 'lower', edit.x, edit.y), edit.tile))) : [];
+  const lowerOverlayGroups = shapeAutotile ? allGroups.filter(group => autotileGroupLayerNo(group) === 2
+    && edits.some(edit => edit.layer === 'lower' && autotileEditTriggersGroup(group, currentMap.lowerOverlayTiles?.[edit.y * currentMap.width + edit.x], edit.tile))) : [];
   // 바닥 위에 겹치는 투명 오토타일(울타리·주차선)은 상위 붓질에서 모양을 맞춘다.
   // Whole icon stamps keep their exact pixels, but replacing a forest still
   // changes the silhouettes of forest cells outside the stamped footprint.
@@ -187,19 +195,32 @@ export function paintTilesBulk(
     .filter(group => !options.preservePattern || group.id.startsWith('worldmap-brush-'));
   // 정확 배치는 나무 짝 보정도 지난다 — 안 그러면 y=0 밑동은 지워지고, 밑동 위 칸에는
   // 수관이 강제로 심겨 "고른 칸만 바꾼다"는 계약이 그 자리에서 깨진다(OPRN-OUT-017).
+  // repairTreePairsOnMap 은 combined_town 전용이다 — 비-combined_town(버들항 81,664칸 등)에서
+  // resolveForestCanopyReplacementExemptTileIds 를 먼저 평가해 수만 라벨을 훑는 낭비를 막는다.
   const repairTrees = !options.preservePattern && !exactPlacement
-    && !lowerTerrainOnly && editsNeedTreePairRepair(edits);
+    && !lowerTerrainOnly && Boolean(tileset && isCombinedTownTileset(tileset)) && editsNeedTreePairRepair(edits);
 
   store.updateMapTiles(mapId, (m) => {
     const lowerPoints: RoadPoint[] = [];
+    const lowerOverlayPoints: RoadPoint[] = [];
     for (const edit of edits) {
+      if (edit.layer === "lower" && lowerOverlayMemberSet.has(edit.tile)) {
+        if (inMap(m, edit.x, edit.y)) {
+          setLayerTileAt(m, 2, edit.y * m.width + edit.x, edit.tile);
+          lowerOverlayPoints.push({ x: edit.x, y: edit.y });
+        }
+        continue;
+      }
       setTileSafe(m, edit.layer, edit.x, edit.y, edit.tile);
       if (edit.layer === "lower") {
         lowerPoints.push({ x: edit.x, y: edit.y });
       }
     }
     if (lowerPoints.length > 0 && shapeAutotile) {
-      for(const group of lowerGroups)shapeAutotileGroupAround(m,group,lowerPoints);
+      for (const group of lowerGroups) shapeAutotileGroupAround(m, group, lowerPoints);
+    }
+    if (lowerOverlayPoints.length > 0 && shapeAutotile) {
+      for (const group of lowerOverlayGroups) shapeAutotileGroupAround(autotileGroupLayerView(m, group), group, lowerOverlayPoints);
     }
     if (upperGroups.length > 0) {
       const upperPoints = edits.filter((edit) => edit.layer === "upper").map((edit) => ({ x: edit.x, y: edit.y }));
@@ -360,10 +381,12 @@ export function eraseTilesBulk(
       });
     }
     for(const group of upperGroups)shapeAutotileGroupAround(autotileGroupLayerView(m,group),group,eraseEdits.filter(edit=>edit.layer==='upper'));
-    // 의도적으로 짝을 지운 뒤에는 수관을 다시 심지 않도록, 남은 고아 밑동만 정리
-    repairTreePairsOnMap(m, tileset, {
-      canopyReplacementExemptTileIds: resolveForestCanopyReplacementExemptTileIds(current, { storeProject: true }),
-    });
+    // 의도적으로 짝을 지운 뒤에는 수관을 다시 심지 않도록, 남은 고아 밑동만 정리 (combined_town 전용)
+    if (tileset && isCombinedTownTileset(tileset)) {
+      repairTreePairsOnMap(m, tileset, {
+        canopyReplacementExemptTileIds: resolveForestCanopyReplacementExemptTileIds(current, { storeProject: true }),
+      });
+    }
   }, {
     cells: writes.flatMap((write) => changedTileCellsForEdit(mapId, write.layer, [{ x: write.x, y: write.y }], shapeAutotile || upperGroups.length>0)),
   });
@@ -576,15 +599,26 @@ export function fillTile(mapId: MapId, layer: TileLayer, x: number, y: number, n
   const autoConnect = options.autoConnect ?? true;
   const groups = autotileGroupsForTileset(tileset);
   const shapeAutotile = fillPlan.layer === "lower" && (autoConnect || fillTriggers(currentMap, tileset, fillPlan, newTile, "lower"));
-  const lowerGroups = shapeAutotile ? fillGroups(currentMap, groups, fillPlan, newTile, "lower") : [];
+  const isLowerOverlayFill = fillPlan.layer === "lower"
+    && groups.some((g) => g.layer === "lowerOverlay" && g.memberTileIds.includes(newTile));
+  const lowerGroups = shapeAutotile
+    ? (isLowerOverlayFill
+      ? groups.filter((g) => g.layer === "lowerOverlay" && g.memberTileIds.includes(newTile))
+      : fillGroups(currentMap, groups.filter((g) => g.layer !== "lowerOverlay"), fillPlan, newTile, "lower"))
+    : [];
   const upperGroups = fillGroups(currentMap, groups, fillPlan, newTile, "upper");
   store.updateMapTiles(mapId, (m) => {
     if (!inMap(m, x, y)) return;
-    for (const point of fillPlan.points) setTileSafe(m, fillPlan.layer, point.x, point.y, newTile);
-    for (const group of lowerGroups) shapeAutotileGroupAround(m, group, fillPlan.points);
+    if (isLowerOverlayFill) {
+      for (const point of fillPlan.points) setLayerTileAt(m, 2, point.y * m.width + point.x, newTile);
+      for (const group of lowerGroups) shapeAutotileGroupAround(autotileGroupLayerView(m, group), group, fillPlan.points);
+    } else {
+      for (const point of fillPlan.points) setTileSafe(m, fillPlan.layer, point.x, point.y, newTile);
+      for (const group of lowerGroups) shapeAutotileGroupAround(m, group, fillPlan.points);
+    }
     for (const group of upperGroups) shapeAutotileGroupAround(autotileGroupLayerView(m, group), group, fillPlan.points);
-    // 하위 지형 채우기는 상위(수관 등)를 재작성하지 않는다.
-    if (fillPlan.layer === "upper" || !isLowerTerrainTile(tileset, newTile)) {
+    // 하위 지형 채우기는 상위(수관 등)를 재작성하지 않는다 (combined_town 전용).
+    if (tileset && isCombinedTownTileset(tileset) && (fillPlan.layer === "upper" || !isLowerTerrainTile(tileset, newTile))) {
       repairTreePairsOnMap(m, tileset, {
         canopyReplacementExemptTileIds: resolveForestCanopyReplacementExemptTileIds(current, { storeProject: true }),
       });
@@ -869,6 +903,9 @@ function collectTransferTargets(commands: readonly Command[], mapId: string, blo
       case "fork":
         collectTransferTargets(command.then, mapId, blocked);
         collectTransferTargets(command.else ?? [], mapId, blocked);
+        break;
+      case "chance":
+        for (const branch of command.branches) collectTransferTargets(branch.then, mapId, blocked);
         break;
       case "loop":
         collectTransferTargets(command.body, mapId, blocked);

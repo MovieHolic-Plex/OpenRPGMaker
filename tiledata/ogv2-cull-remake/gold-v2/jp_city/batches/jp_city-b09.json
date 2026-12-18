@@ -1,0 +1,253 @@
+{
+  "batchId": "jp_city-b09",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b09.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b09",
+  "items": [
+    {
+      "id": "jp-in-hs-vitals-monitor",
+      "replacesKitId": "jp-in-hs-vitals-monitor",
+      "name": "생체 정보 모니터 스탠드",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "처치실",
+        "병실",
+        "진찰실"
+      ],
+      "desc": "바퀴 달린 받침 기둥 위 생체 정보 모니터 — 흰 몸통 윗면, 검은 화면에 초록 파형 선과 노랑·하늘 색 덩이(숫자 없음), 가는 기둥, 다섯 갈래 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-hs-call-display",
+      "replacesKitId": "jp-in-hs-call-display",
+      "replacesSpecId": "hs-call-display",
+      "name": "진료 호출 화면",
+      "w": 2,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "대기실",
+        "呼出"
+      ],
+      "desc": "천장에서 쇠봉 둘로 내려온 검은 호출 번호판 — 주황·초록 점 칸이 줄지어 켜져 있다(숫자 모양 없이 색 덩이). 위 테 밝게, 아래 그늘.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-hs-dispense-table",
+      "replacesKitId": "jp-in-hs-dispense-table",
+      "replacesSpecId": "hs-dispense-table",
+      "name": "조제대",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "약국",
+        "調剤"
+      ],
+      "desc": "넓은 흰 조제대 — 윗면에 약포지 분포 기계(회색 상자·종이 롤), 작은 전자 저울, 알약 트레이, 갈색·흰 약병. 앞면 서랍.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ht-lobby-sofa-e",
+      "replacesKitId": "jp-in-ht-lobby-sofa-e",
+      "replacesSpecId": "ht-lobby-sofa-e",
+      "name": "로비 소파(동향)",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "비즈니스 호텔",
+        "호텔",
+        "ホテル",
+        "ビジネスホテル",
+        "여관",
+        "숙박"
+      ],
+      "desc": "붉은 갈색 가죽 2인 소파 옆모습(1×2). 동쪽을 보고 앉는다 — 단추 박은 등받이 세로 띠가 서쪽, 좌석 윗면이 길게 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ht-lobby-sofa-w",
+      "replacesKitId": "jp-in-ht-lobby-sofa-w",
+      "replacesSpecId": "ht-lobby-sofa-w",
+      "name": "로비 소파(서향)",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "비즈니스 호텔",
+        "호텔",
+        "ホテル",
+        "ビジネスホテル",
+        "여관",
+        "숙박"
+      ],
+      "desc": "붉은 갈색 가죽 2인 소파 옆모습(1×2). 서쪽을 보고 앉는다 — 단추 박은 등받이 세로 띠가 동쪽, 좌석 윗면이 길게 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ht-desk-tv",
+      "replacesKitId": "jp-in-ht-desk-tv",
+      "replacesSpecId": "ht-desk-tv",
+      "name": "좁은 책상과 벽걸이 TV",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "비즈니스 호텔",
+        "호텔",
+        "ホテル",
+        "ビジネスホテル",
+        "여관",
+        "숙박"
+      ],
+      "desc": "벽에 건 검은 평면 TV 아래 밝은 나무 좁은 책상 — 왼쪽 끝에 작은 스탠드, 책상 밑 오른쪽에 흰 소형 냉장고. 윗면 오른쪽에 탁상 물건을 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ht-elevator",
+      "replacesKitId": "jp-in-ht-elevator",
+      "name": "호텔 엘리베이터",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "비즈니스 호텔",
+        "호텔",
+        "ホテル",
+        "ビジネスホテル",
+        "여관",
+        "숙박"
+      ],
+      "desc": "짙은 호두나무 문틀에 샴페인 금빛 두 짝 문이 닫힌 호텔 엘리베이터. 위 어두운 띠에 층 표시 등(호박색 점, 숫자 없음), 아래 은빛 문턱. 발밑 칸은 막히고 바로 앞 칸이 타는 자리.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-kitchen-stove",
+      "replacesKitId": "jp-in-kitchen-stove",
+      "name": "가스대·후드",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "부엌",
+        "주방"
+      ],
+      "desc": "붙박이 주방의 2구 레인지. 윗면에 화구 두 개, 앞면은 오븐 문·다이얼, 위로 벽면에 후드와 굴뚝이 솟는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-kr-sofa-e",
+      "replacesKitId": "jp-in-kr-sofa-e",
+      "replacesSpecId": "kr-sofa-e",
+      "name": "노래방 소파 조각(동향 — 서쪽 줄)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "노래방 방",
+        "소파",
+        "파티룸"
+      ],
+      "desc": "빨강 비닐 노래방 소파의 한 칸 — 동쪽(탁자)을 보고 앉는다. 위에서 본 서쪽 등받이 띠와 좌판, 위아래로 이음새 없이 이어진다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-kr-sofa-n",
+      "replacesKitId": "jp-in-kr-sofa-n",
+      "replacesSpecId": "kr-sofa-n",
+      "name": "노래방 소파 조각(북향 — 남쪽 줄)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "노래방",
+        "カラオケ",
+        "노래방 방",
+        "소파",
+        "파티룸"
+      ],
+      "desc": "빨강 비닐 노래방 소파의 한 칸 — 북쪽(화면)을 보고 앉는다. 위에 좌판 윗면, 남쪽에 낮은 등받이 윗날과 등받이 뒷면. 가로로 이어 붙이면 이음새 없이 긴 소파가 된다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

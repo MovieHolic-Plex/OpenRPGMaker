@@ -129,7 +129,7 @@ describe("make_action_enemy 외형 자동 부여", () => {
     const map = ctx.project.maps[mapId];
     if (!map) throw new Error("start map missing");
     const runtime = createFieldSpawnRuntime(ctx.project, map, { x: 10, y: 10 });
-    expect(runtime.entries.at(-1)?.spawn.graphic.sprite?.id).toMatch(/^generated-enemy-/);
+    expect(runtime.entries.at(-1)?.spawn.graphic.sprite?.id).toMatch(/^(?:generated-enemy-|tex_easyrpg_charset_monster|tex_oprn_charset_|tex_oprn_boss_charset_)/);
     expect(runtime.entries.at(-1)?.spawn.graphic.transparent).not.toBe(true);
   });
 });

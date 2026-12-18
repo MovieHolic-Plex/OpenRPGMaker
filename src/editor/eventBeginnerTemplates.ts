@@ -33,11 +33,19 @@ export function buildEventBeginnerTemplate(
     case "talking-npc":
       return { command: { kind: "text", body: "안녕하세요." } };
     case "treasure-chest": {
-      const itemId = project.database.items.find((item) => item.id.trim())?.id;
-      if (!itemId) {
+      const items = project.database.items.filter((item) => item.id.trim()).slice(0, 2);
+      if (items.length === 0) {
         return { unavailableReason: "보물상자에서 줄 아이템이 없습니다. 데이터베이스에서 아이템을 먼저 추가하세요." };
       }
-      return { command: { kind: "changeItem", itemId, op: "+=", amount: 1 } };
+      const itemBranches = items.map((item) => ({
+        label: item.name.trim() || item.id,
+        weight: items.length === 1 ? 70 : 1,
+        then: [{ kind: "changeItem" as const, itemId: item.id, op: "+=" as const, amount: 1 }],
+      }));
+      const branches = items.length === 1
+        ? [...itemBranches, { label: "없음", weight: 30, then: [] as Command[] }]
+        : itemBranches;
+      return { command: { kind: "chance", branches } };
     }
     case "transfer": {
       const destination = transferDestination(project, mapId);

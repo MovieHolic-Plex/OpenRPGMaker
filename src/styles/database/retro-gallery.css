@@ -10,7 +10,7 @@
   width: var(--rt-size);
   height: var(--rt-size);
   border-radius: 6px;
-  background-color: var(--db-studio-inset);
+  background-color: color-mix(in srgb, var(--black-soft) 88%, black);
   background-image: var(--rt-url, none);
   background-repeat: no-repeat;
   background-size: auto 100%;
@@ -24,7 +24,7 @@
     animation: db-retro-thumb-play var(--rt-ms) steps(var(--rt-frames)) infinite;
   }
 }
-.db-retro-thumb-missing { border: 1px dashed var(--db-studio-border-default); }
+.db-retro-thumb-missing { background-color: var(--db-studio-inset); border: 1px dashed var(--db-studio-border-default); }
 
 @keyframes db-retro-thumb-play {
   from { background-position: 0 0; }
@@ -62,7 +62,7 @@
 .db-retro-card:hover { border-color: var(--db-studio-accent); }
 .db-retro-card.active { border-color: var(--db-studio-accent); background: var(--db-studio-accent-soft); }
 .db-retro-card-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; }
-.db-retro-card-key { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; color: var(--db-studio-text-3); font-family: var(--font-mono); }
+.db-retro-card-key { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--db-studio-text-3); font-family: var(--font-mono); }
 .db-retro-card-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--db-studio-text-3); }
 
 .db-retro-gallery-preview {

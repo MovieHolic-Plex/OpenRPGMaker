@@ -26,13 +26,23 @@ import { DEFAULT_HUB_ACCENT_COLOR, DEFAULT_HUB_WINDOW_COLOR, projectUsesHubMenu,
 import { dialogueStyleSection } from "@/editor/panels/databaseDialogueStyleSection";
 import { galleryActive, mergeVnExtras, resolveVnExtras } from "@/project/vnExtras";
 import {
+  ACTION_FEEL_PRESETS,
+  applyActionFeelPreset,
+  DEFAULT_CAMERA_SHAKE_PERCENT,
+  DEFAULT_COUNTER_MULTIPLIER,
   DEFAULT_DODGE_IFRAMES_MS,
   DEFAULT_DODGE_STAMINA_COST,
   DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT,
   DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC,
+  DEFAULT_HITSTOP_MS,
+  DEFAULT_KNOCKBACK_SCALE,
+  DEFAULT_PARRY_WINDOW_MS,
   DEFAULT_PLAYER_IFRAMES_MS,
+  DEFAULT_STAMINA_REGEN_PER_SEC,
   DEFAULT_SWING_COOLDOWN_MS,
+  DEFAULT_SWING_STAMINA_COST,
   normalizeActionCombatConfig,
+  resolveActionCombatConfig,
 } from "@/project/actionCombat";
 import { MAX_TITLE_BACKGROUND_LAYERS, normalizeMonsterCare, normalizeTimeSystemConfig, normalizeTypeChart } from "@/project/databaseRecordModel";
 import { normalizeRestMenu, REST_TARGET_HOURS, REST_TARGET_LABELS, REST_TARGETS, type RestMenuConfig, type RestTarget } from "@/project/restMenu";
@@ -64,6 +74,11 @@ import { enableGenreLockSettled } from "@/project/genreLockCharsets";
 import { genreLockVisualSummary } from "@/project/genreLockVisuals";
 import { monsterAssetStatus } from "@/project/genreLockMonsterAssets";
 import { PEOPLE_CHIP_FAMILIES, isPeopleChipFamily, peopleChipFamilyLabel, peopleChipLockStatus } from "@/project/peopleChipLock";
+import {
+  normalizeOcclusionSilhouetteMode,
+  resolveOcclusionSilhouetteEnabled,
+  resolveOcclusionSilhouetteMode,
+} from "@/project/occlusionSilhouette";
 import { DEFAULT_ROLLING_HP_PER_SECOND, normalizeRollingHpSpeed, ROLLING_HP_SPEED_LIMITS } from "@/player/rollingHp";
 import type {
   ActionCombatHudConfig,
@@ -116,6 +131,7 @@ import {
   keepsExplicitDefaultResolution,
   normalizePlayResolution,
   PLAY_RESOLUTION_LIMITS,
+  PLAY_RESOLUTION_REFERENCE_TILE_SIZE,
   resolvePlayResolution,
 } from "@/project/playResolution";
 import { setDatabaseSubLocation } from "@/editor/panels/databaseWayfinding";
@@ -152,7 +168,7 @@ const TITLE_PRESENTATION_MODES = ["text", "graphic", "both"] as const satisfies 
 const TITLE_PARTICLE_PRESET_OPTIONS = ["none", "snow", "rain", "fireflies", "stars"] as const satisfies readonly ("none" | TitleParticlePreset)[];
 const TITLE_INTRO_LOGO_OPTIONS = ["none", "fadeIn", "riseIn"] as const satisfies readonly TitleIntroLogoAnimation[];
 const TITLE_INTRO_MENU_OPTIONS = ["none", "fadeIn", "slideUp"] as const satisfies readonly TitleIntroMenuAnimation[];
-const PLAY_RESOLUTION_PRESETS = ["320x240", "384x216", "480x270", "426x240", "640x360", "640x480", "custom"] as const;
+const PLAY_RESOLUTION_PRESETS = ["1280x720", "1920x1080", "640x360", "480x270", "384x216", "640x480", "320x240", "426x240", "custom"] as const;
 type PlayResolutionPreset = (typeof PLAY_RESOLUTION_PRESETS)[number];
 
 /** 시스템 탭 좌측 섹션 내비 슬러그 — SYSTEM_SECTION_ORDER 순서가 곧 내비 순서. */
@@ -521,6 +537,26 @@ function systemSectionNodes(
             else delete draft.system.monsterBattleParty;
           });
         }),
+        checkboxField(
+          "맵 전환 시 자동 지역명 표지판",
+          "db-field-system-auto-location-banner",
+          project.system.autoLocationBanner ?? (project.system.monsterCollection === true),
+          (checked) => {
+            updateSystem((draft) => {
+              draft.system.autoLocationBanner = checked;
+            });
+          },
+        ),
+        checkboxField(
+          "풀숲 걸음 잎사귀 흔들림",
+          "db-field-system-tall-grass-rustle",
+          project.system.tallGrassRustle ?? (project.system.monsterCollection === true),
+          (checked) => {
+            updateSystem((draft) => {
+              draft.system.tallGrassRustle = checked;
+            });
+          },
+        ),
         ...obedienceCapFields(project, rerender),
         checkboxField("클릭(탭)으로 걷기", "db-field-system-pointer-movement", project.system.pointerMovement === true, (checked) => {
           updateSystem((draft) => {
@@ -528,6 +564,31 @@ function systemSectionNodes(
             else delete draft.system.pointerMovement;
           });
         }),
+        (() => {
+          const mode = resolveOcclusionSilhouetteMode(project.system);
+          const autoEnabled = resolveOcclusionSilhouetteEnabled({ ...project.system, occlusionSilhouette: "auto" });
+          const select = el("select", {
+            dataset: { testid: "db-field-system-occlusion-silhouette" },
+            children: [
+              el("option", {
+                text: `자동 (현재 장르 기준: ${autoEnabled ? "표시" : "숨김 · 은폐"})`,
+                attrs: { value: "auto" },
+              }),
+              el("option", { text: "항상 표시 (탐험·액션·수집용)", attrs: { value: "on" } }),
+              el("option", { text: "표시 안 함 (호러·스텔스·완전 은폐)", attrs: { value: "off" } }),
+            ],
+          }) as HTMLSelectElement;
+          select.style.maxWidth = "340px";
+          select.value = mode;
+          select.addEventListener("change", () => {
+            const normalized = normalizeOcclusionSilhouetteMode(select.value);
+            updateSystem((draft) => {
+              if (normalized) draft.system.occlusionSilhouette = normalized;
+              else delete draft.system.occlusionSilhouette;
+            });
+          });
+          return field("오브젝트 뒤 반투명 실루엣", select);
+        })(),
         ...touchControlFields(project),
         // 마더식 롤링 HP: 표시 HP 가 서서히 흐르고, 치명타를 받아도 미터가 0 에 닿기 전에 이기면 살아남는다.
         checkboxField("롤링 HP 미터", "db-field-system-rolling-hp", project.system.battleRollingHp === true, (checked) => {
@@ -958,12 +1019,14 @@ function playResolutionFieldset(project: Project, rerender: SystemRefresh): HTML
   const preset = playResolutionPreset(resolution);
   const presetSelect = el("select", { dataset: { testid: "db-field-system-resolution-preset" } }) as HTMLSelectElement;
   const labels: Record<PlayResolutionPreset, string> = {
-    "320x240": "320 × 240 · 클래식 4:3",
-    "384x216": "384 × 216 · 밀착 와이드 16:9 (공포·클로즈업, FHD 5배)",
-    "480x270": "480 × 270 · 표준 와이드 16:9 (JRPG·스토리 기본, FHD 4배)",
-    "426x240": "426 × 240 · 와이드 (정수 배율 안 맞음)",
-    "640x360": "640 × 360 · 넓은 와이드 16:9 (농장·액션 기본, FHD 3배)",
+    "1280x720": "1280 × 720 · HD 와이드 16:9 (기본 추천)",
+    "1920x1080": "1920 × 1080 · Full HD 16:9",
+    "640x360": "640 × 360 · 레트로 넓은 와이드 16:9 (FHD 3배)",
+    "480x270": "480 × 270 · 레트로 표준 와이드 16:9 (FHD 4배)",
+    "384x216": "384 × 216 · 레트로 밀착 와이드 16:9 (FHD 5배)",
     "640x480": "640 × 480 · 확장 4:3",
+    "320x240": "320 × 240 · 클래식 4:3",
+    "426x240": "426 × 240 · 와이드 (정수 배율 안 맞음)",
     custom: "직접 입력",
   };
   for (const value of PLAY_RESOLUTION_PRESETS) {
@@ -1019,13 +1082,15 @@ function playResolutionFieldset(project: Project, rerender: SystemRefresh): HTML
 
 /**
  * 「보기 범위」 — 해상도와 카메라 배율을 한 번에 고른다(둘이 함께 시야를 정한다). 16px 칸 기준 칸 수를 보여 준다.
- * 2026-10-20 사용자 결정: 기본 480×270·배율 1(30×17칸)을 추천, 넓게·가깝게는 640×360 의 배율 1·2.
+ * 2026-12-17 사용자 결정: 논리 해상도 기본값을 1280×720 HD(배율 3 = 26.7×15칸)로 상향.
  */
 const VIEW_PRESETS = [
-  { id: "wide", label: "넓게 · 640 × 360 · 배율 1 (16px 칸 40 × 22.5, 농장·액션)", width: 640, height: 360, zoom: 1 },
-  { id: "default", label: "표준 · 480 × 270 · 배율 1 (16px 칸 30 × 17, JRPG·스토리 추천)", width: 480, height: 270, zoom: 1 },
-  { id: "closeup", label: "밀착 · 384 × 216 · 배율 1 (16px 칸 24 × 13.5, 공포·클로즈업)", width: 384, height: 216, zoom: 1 },
-  { id: "close", label: "가깝게 · 640 × 360 · 배율 2 (16px 칸 20 × 11)", width: 640, height: 360, zoom: 2 },
+  { id: "default", label: "표준 HD · 1280 × 720 · 배율 3 (16px 칸 26.7 × 15, JRPG·포켓몬·스토리·연애 기본 추천)", width: 1280, height: 720, zoom: 3 },
+  { id: "closeup", label: "밀착 HD · 1280 × 720 · 배율 4 (16px 칸 20 × 11.25, 공포·클로즈업 추천)", width: 1280, height: 720, zoom: 4 },
+  { id: "wide", label: "넓게 HD · 1280 × 720 · 배율 2 (16px 칸 40 × 22.5, 농장·액션)", width: 1280, height: 720, zoom: 2 },
+  { id: "retro-default", label: "레트로 표준 · 480 × 270 · 배율 1 (16px 칸 30 × 17)", width: 480, height: 270, zoom: 1 },
+  { id: "retro-wide", label: "레트로 넓게 · 640 × 360 · 배율 1 (16px 칸 40 × 22.5)", width: 640, height: 360, zoom: 1 },
+  { id: "retro-closeup", label: "레트로 밀착 · 384 × 216 · 배율 1 (16px 칸 24 × 13.5)", width: 384, height: 216, zoom: 1 },
 ] as const;
 
 /** 지금 해상도·배율이 맞는 「보기 범위」 id. 없으면 custom. 빠른 선택·가로·세로·배율을 바꾼 뒤에도 같은 함수로 다시 맞춘다. */
@@ -1057,12 +1122,15 @@ function viewPresetField(rerender: SystemRefresh): HTMLElement {
  * (2026-10-21 전에는 480×320 이하를 고르면 말없이 1024×768 로 되돌아가 「해상도가 안 바뀐다」였다).
  */
 function veilResolutionNote(project: Project): HTMLElement {
+  const isCinematicBust = project.system.dialogueStyle === "cinematic-bust-veil";
   const note = el("p", {
     class: "db-system-resolution-help",
-    text: "대화창이 「양쪽 전신 · 반투명 베일」이라 기본은 1024 × 768 · 배율 3.2 입니다. 여기서 고른 크기가 그대로 쓰이며, 작게 고르면 전신 그림이 화면에 비해 커 보일 수 있습니다.",
+    text: isCinematicBust
+      ? "대화창이 「시네마틱 흉상 · 베일」이라 기본은 1280 × 720 · 배율 3 · Smooth 초상화입니다. 여기서 고른 크기가 그대로 쓰입니다."
+      : "대화창이 「양쪽 전신 · 반투명 베일」이라 기본은 1024 × 768 · 배율 3.2 입니다. 여기서 고른 크기가 그대로 쓰이며, 작게 고르면 전신 그림이 화면에 비해 커 보일 수 있습니다.",
     dataset: { testid: "db-system-resolution-veil-note" },
   });
-  note.hidden = project.system.dialogueStyle !== "dual-fullbody-veil";
+  note.hidden = project.system.dialogueStyle !== "dual-fullbody-veil" && !isCinematicBust;
   return note;
 }
 
@@ -1206,7 +1274,7 @@ function cameraZoomField(rerender: SystemRefresh): HTMLElement {
 }
 
 function playResolutionDiagnostics(project: Project, resolution: Readonly<PlayResolution>): HTMLElement {
-  const analysis = analyzePlayResolution(resolution, project.maps);
+  const analysis = analyzePlayResolution(resolution, project.maps, PLAY_RESOLUTION_REFERENCE_TILE_SIZE, resolveCameraZoom(project.system));
   const viewport = estimatedTestPlayViewport();
   const fitScale = calculatePlaySurfaceScale(viewport.width, viewport.height, resolution.width, resolution.height, resolvePlaySurfaceScaleMode(project));
   const incompatible = analysis.incompatibleMaps;
@@ -1336,6 +1404,25 @@ function optInSystemFields(project: Project, rerender: SystemRefresh): readonly 
     systemHelp("맵 속성에서 액션 전투를 켠 맵에만 적용됩니다. 다른 맵은 기존 전투 방식을 유지하며, 시스템을 꺼도 세부 값은 삭제하지 않습니다."),
     ...(system.actionCombat?.enabled === true ? actionCombatDetailFields(system.actionCombat) : []),
   ]));
+  const fieldCommandToggle = checkboxField("현장 커맨드 전투 (크로노식 심리스)", "db-field-system-field-command", system.fieldCommand?.enabled === true, (checked) => {
+    updateSystem((draft) => {
+      if (checked) {
+        draft.system.fieldCommand = {
+          enabled: true,
+          preset: draft.system.fieldCommand?.preset ?? "terrainPhysics",
+          moveRadiusTiles: draft.system.fieldCommand?.moveRadiusTiles ?? 3,
+          terrainPhysics: draft.system.fieldCommand?.terrainPhysics ?? true,
+        };
+      } else if (draft.system.fieldCommand) {
+        draft.system.fieldCommand.enabled = false;
+      }
+    });
+    rerender();
+  });
+  groups.push(rm2k3Fieldset("현장 커맨드 전투", [
+    fieldCommandToggle,
+    systemHelp("화면 암전 없이 라이브 맵 위에서 산개·반경 이동·기둥 엄폐·합체기로 싸웁니다. 세부 프리셋(①정통/②이동/③지형)은 「전투 화면」 탭과 맵 속성에서 조정합니다."),
+  ]));
   const care: HTMLElement[] = [];
 
   // 몬스터 돌봄 number fields
@@ -1403,8 +1490,23 @@ function optInSystemFields(project: Project, rerender: SystemRefresh): readonly 
  * 기본값과 같은 편집은 키를 지운다(normalizeActionCombatConfig 과 같은 "기본값은 저장하지 않는다" 계약).
  */
 function actionCombatDetailFields(config: NonNullable<SystemRecords["actionCombat"]>): HTMLElement[] {
+  type ActionNumericKey =
+    | "playerIframesMs"
+    | "swingCooldownMs"
+    | "swingDamageBonus"
+    | "dodgeStaminaCost"
+    | "dodgeIframesMs"
+    | "guardDamageReductionPercent"
+    | "guardStaminaDrainPerSec"
+    | "hitstopMs"
+    | "cameraShakePercent"
+    | "parryWindowMs"
+    | "counterMultiplier"
+    | "knockbackScale"
+    | "staminaRegenPerSec"
+    | "swingStaminaCost";
   const patchNumber = (
-    key: "playerIframesMs" | "swingCooldownMs" | "swingDamageBonus" | "dodgeStaminaCost" | "dodgeIframesMs" | "guardDamageReductionPercent" | "guardStaminaDrainPerSec",
+    key: ActionNumericKey,
     fallback: number,
     value: number,
   ): void => {
@@ -1429,25 +1531,56 @@ function actionCombatDetailFields(config: NonNullable<SystemRecords["actionComba
   const numeric: readonly {
     readonly label: string;
     readonly testid: string;
-    readonly key: "playerIframesMs" | "swingCooldownMs" | "swingDamageBonus" | "dodgeStaminaCost" | "dodgeIframesMs" | "guardDamageReductionPercent" | "guardStaminaDrainPerSec";
+    readonly key: ActionNumericKey;
     readonly fallback: number;
     readonly min: number;
     readonly max: number;
+    readonly step?: number;
   }[] = [
     { label: "피격 무적(ms)", testid: "db-field-system-action-combat-iframes", key: "playerIframesMs", fallback: DEFAULT_PLAYER_IFRAMES_MS, min: 0, max: 10000 },
-    { label: "스윙 쿨다운(ms)", testid: "db-field-system-action-combat-swing-cooldown", key: "swingCooldownMs", fallback: DEFAULT_SWING_COOLDOWN_MS, min: 50, max: 5000 },
+    { label: "스윙 주기(ms)", testid: "db-field-system-action-combat-swing-cooldown", key: "swingCooldownMs", fallback: DEFAULT_SWING_COOLDOWN_MS, min: 50, max: 5000 },
     { label: "스윙 데미지 가산", testid: "db-field-system-action-combat-swing-bonus", key: "swingDamageBonus", fallback: 0, min: 0, max: 9999 },
+    { label: "타격 역경직(ms)", testid: "db-field-system-action-combat-hitstop", key: "hitstopMs", fallback: DEFAULT_HITSTOP_MS, min: 0, max: 250 },
+    { label: "화면 진동(%)", testid: "db-field-system-action-combat-shake", key: "cameraShakePercent", fallback: DEFAULT_CAMERA_SHAKE_PERCENT, min: 0, max: 300 },
+    { label: "패링 허용창(ms)", testid: "db-field-system-action-combat-parry-window", key: "parryWindowMs", fallback: DEFAULT_PARRY_WINDOW_MS, min: 40, max: 500 },
+    { label: "카운터 배율(×)", testid: "db-field-system-action-combat-counter-mult", key: "counterMultiplier", fallback: DEFAULT_COUNTER_MULTIPLIER, min: 1, max: 4, step: 0.05 },
+    { label: "넉백 배율(×)", testid: "db-field-system-action-combat-knockback", key: "knockbackScale", fallback: DEFAULT_KNOCKBACK_SCALE, min: 0, max: 2.5, step: 0.05 },
     { label: "회피 스태미나 비용", testid: "db-field-system-action-combat-dodge-stamina-cost", key: "dodgeStaminaCost", fallback: DEFAULT_DODGE_STAMINA_COST, min: 0, max: 100 },
     { label: "회피 무적(ms)", testid: "db-field-system-action-combat-dodge-iframes", key: "dodgeIframesMs", fallback: DEFAULT_DODGE_IFRAMES_MS, min: 0, max: 3000 },
     { label: "가드 피해 감소(%)", testid: "db-field-system-action-combat-guard-reduction", key: "guardDamageReductionPercent", fallback: DEFAULT_GUARD_DAMAGE_REDUCTION_PERCENT, min: 0, max: GUARD_MAX_DAMAGE_REDUCTION_PERCENT },
     { label: "가드 스태미나/초", testid: "db-field-system-action-combat-guard-drain", key: "guardStaminaDrainPerSec", fallback: DEFAULT_GUARD_STAMINA_DRAIN_PER_SEC, min: 0, max: 100 },
+    { label: "스태미나 회복(/초)", testid: "db-field-system-action-combat-stamina-regen", key: "staminaRegenPerSec", fallback: DEFAULT_STAMINA_REGEN_PER_SEC, min: 1, max: 100 },
+    { label: "평타 스태미나 소모", testid: "db-field-system-action-combat-swing-cost", key: "swingStaminaCost", fallback: DEFAULT_SWING_STAMINA_COST, min: 0, max: 50 },
   ];
-  const fields: HTMLElement[] = numeric.map((spec) =>
-    numberField(spec.label, spec.testid, () => store.getCurrent().system.actionCombat?.[spec.key] ?? spec.fallback, (value) => patchNumber(spec.key, spec.fallback, value), {
-      min: spec.min,
-      max: spec.max,
-    }),
+  const resolved = resolveActionCombatConfig(store.getCurrent());
+  const presetField = selectField(
+    "손맛 프리셋",
+    "db-field-system-action-combat-feel-preset",
+    resolved.feelPreset,
+    [
+      { id: "arcade", name: ACTION_FEEL_PRESETS.arcade.label },
+      { id: "standard", name: ACTION_FEEL_PRESETS.standard.label },
+      { id: "heavy", name: ACTION_FEEL_PRESETS.heavy.label },
+      { id: "custom", name: "커스텀" },
+    ],
+    (value) => {
+      if (value === "arcade" || value === "standard" || value === "heavy") {
+        updateSystem((draft) => {
+          draft.system.actionCombat = applyActionFeelPreset(draft.system.actionCombat, value);
+        }, "system:action-combat-preset");
+      }
+    },
   );
+  const fields: HTMLElement[] = [
+    presetField,
+    ...numeric.map((spec) =>
+      numberField(spec.label, spec.testid, () => store.getCurrent().system.actionCombat?.[spec.key] ?? spec.fallback, (value) => patchNumber(spec.key, spec.fallback, value), {
+        min: spec.min,
+        max: spec.max,
+        ...(spec.step !== undefined ? { step: spec.step } : {}),
+      }),
+    ),
+  ];
   fields.push(
     checkboxField("4방향 이동", "db-field-system-action-combat-four-way", config.fourWayMovement === true, (checked) => {
       updateSystem((draft) => {
@@ -4145,7 +4278,13 @@ function refreshSystemDerived(form: HTMLElement, kind: "values" | "effects"): vo
     portraitLayout.disabled = scaleMode !== "adaptive";
   }
   const veil = form.querySelector<HTMLElement>('[data-testid="db-system-resolution-veil-note"]');
-  if (veil) veil.hidden = project.system.dialogueStyle !== "dual-fullbody-veil";
+  if (veil) {
+    const isCinematicBust = project.system.dialogueStyle === "cinematic-bust-veil";
+    veil.textContent = isCinematicBust
+      ? "대화창이 「시네마틱 흉상 · 베일」이라 기본은 1280 × 720 · 배율 3 · Smooth 초상화입니다. 여기서 고른 크기가 그대로 쓰입니다."
+      : "대화창이 「양쪽 전신 · 반투명 베일」이라 기본은 1024 × 768 · 배율 3.2 입니다. 여기서 고른 크기가 그대로 쓰이며, 작게 고르면 전신 그림이 화면에 비해 커 보일 수 있습니다.";
+    veil.hidden = project.system.dialogueStyle !== "dual-fullbody-veil" && !isCinematicBust;
+  }
   refreshTimeSummary(form);
 }
 

@@ -49,43 +49,43 @@ const CALM: readonly UiLookCombat[] = ["none", "turn"];
 
 export const UI_LOOKS: readonly UiLookSet[] = [
   { id: "kingdom", label: "왕국 · 청색 창", fit: "blue-window fantasy JRPG",
-    dialogue: "retro-blue", menu: "classic", battle: "pixel", title: { logo: "metal", menu: "window" }, windowSkin: "windowskin-default", hud: { font: "round", panel: "dark" },
+    dialogue: "retro-blue", menu: "classic", battle: "pixel", title: { logo: "metal", menu: "window" }, windowSkin: "windowskin-default", hud: { font: "pixel", panel: "dark" },
     suits: { eras: ["fantasy"], combat: FIGHTS } },
   { id: "storybook", label: "동화책 · 나무와 종이", fit: "wood and parchment, fairy tale",
     dialogue: "wood", menu: "journal", battle: "parch", title: { logo: "gold", menu: "plain" }, windowSkin: "windowskin-warm", hud: { font: "pixel", panel: "paper" },
     suits: { eras: ["fantasy", "primeval"], combat: CALM } },
   { id: "gilded", label: "금장 흑판", fit: "black and gold, epic or tragedy",
-    dialogue: "gold", menu: "party-first-warm", battle: "gold", title: { logo: "gold", menu: "plain" }, hud: { font: "round", panel: "dark" },
+    dialogue: "gold", menu: "party-first-warm", battle: "gold", title: { logo: "gold", menu: "plain" }, hud: { font: "pixel", panel: "dark" },
     suits: { eras: ["fantasy", "industrial", "gothic"], combat: FIGHTS } },
   { id: "rm2003", label: "청록 입체 창", fit: "teal bevelled windows, machines",
-    dialogue: "classic", menu: "retro-2003", battle: "teal", title: { logo: "metal", menu: "window" }, windowSkin: "windowskin-default", hud: { font: "round", panel: "dark" },
+    dialogue: "classic", menu: "retro-2003", battle: "teal", title: { logo: "metal", menu: "window" }, windowSkin: "windowskin-default", hud: { font: "pixel", panel: "dark" },
     suits: { eras: ["fantasy", "industrial"] } },
   { id: "hanji", label: "한지와 먹", fit: "paper and ink, East Asian period",
-    dialogue: "joseon", menu: "journal", battle: "ink", battleWindow: "parch", title: { logo: "stone", menu: "plain" }, hud: { font: "round", panel: "paper" },
+    dialogue: "joseon", menu: "journal", battle: "ink", battleWindow: "parch", title: { logo: "stone", menu: "plain" }, hud: { font: "pixel", panel: "paper" },
     suits: { eras: ["eastern"] } },
   { id: "ink-night", label: "먹빛 밤", fit: "dark ink, thin gold, wuxia",
-    dialogue: "float", menu: "party-first-warm", battle: "ink", title: { logo: "stone", menu: "plain" }, hud: { font: "round", panel: "dark" },
+    dialogue: "float", menu: "party-first-warm", battle: "ink", title: { logo: "stone", menu: "plain" }, hud: { font: "pixel", panel: "dark" },
     suits: { eras: ["eastern", "gothic"], combat: FIGHTS } },
   { id: "handheld", label: "휴대기 흰 창", fit: "white handheld, monster collecting",
     dialogue: "handheld", menu: "field-list", battle: "teal", battleWindow: "parch", title: { logo: "plain", menu: "window" }, windowSkin: "windowskin-default", hud: { font: "pixel", panel: "paper" },
     suits: { eras: ["monster"] } },
   { id: "terminal", label: "단말기 · 녹색", fit: "green terminal, sci-fi",
-    dialogue: "terminal", menu: "workbench", battle: "veil", title: { logo: "glow", menu: "plain" }, hud: { font: "clean", panel: "dark" },
+    dialogue: "terminal", menu: "workbench", battle: "veil", title: { logo: "glow", menu: "plain" }, hud: { font: "pixel", panel: "dark" },
     suits: { eras: ["future"] } },
   { id: "haunted", label: "폐허 · 떠 있는 글", fit: "floating serif text, gothic horror",
-    dialogue: "float", menu: "sheet", battle: "cinema", battleWindow: "ink", title: { logo: "stone", menu: "plain" }, hud: { font: "round", panel: "dark" },
+    dialogue: "float", menu: "sheet", battle: "cinema", battleWindow: "ink", title: { logo: "stone", menu: "plain" }, hud: { font: "pixel", panel: "dark" },
     suits: { eras: ["gothic", "industrial"] } },
   { id: "soft", label: "흰 카드 · 둥근", fit: "soft white cards, school or romance",
-    dialogue: "white-card", menu: "field-list", battle: "soft", battleWindow: "parch", title: { logo: "plain", menu: "plain" }, hud: { font: "clean", panel: "paper" },
+    dialogue: "white-card", menu: "field-list", battle: "soft", battleWindow: "parch", title: { logo: "plain", menu: "plain" }, hud: { font: "pixel", panel: "paper" },
     suits: { eras: ["modern", "fantasy"], combat: CALM, talky: true } },
   { id: "cozy", label: "말랑 크림", fit: "cream and round, cute or healing",
     dialogue: "cream", menu: "journal", battle: "icons", battleWindow: "parch", title: { logo: "plain", menu: "plain" }, hud: { font: "pixel", panel: "paper" },
     suits: { eras: ["modern", "fantasy", "primeval", "monster"], combat: ["none"] } },
   { id: "cinematic", label: "영화창", fit: "letterboxed film look, story-first",
-    dialogue: "pixel-cinematic", menu: "sheet", battle: "cinema", battleWindow: "veil", title: { logo: "plain", menu: "plain" }, hud: { font: "clean", panel: "dark" },
+    dialogue: "pixel-cinematic", menu: "sheet", battle: "cinema", battleWindow: "veil", title: { logo: "plain", menu: "plain" }, hud: { font: "pixel", panel: "dark" },
     suits: { eras: "any", talky: true } },
   { id: "glass", label: "유리 · 무난", fit: "neutral glass, minimal sci-fi",
-    dialogue: "glass", menu: "workbench", battle: "veil", title: { logo: "plain", menu: "plain" }, hud: { font: "clean", panel: "dark" },
+    dialogue: "glass", menu: "workbench", battle: "veil", title: { logo: "plain", menu: "plain" }, hud: { font: "pixel", panel: "dark" },
     suits: { eras: ["future", "modern"] } },
 ];
 
@@ -134,10 +134,39 @@ export const UI_LOOK_ERA_BY_FAMILY: Readonly<Record<string, UiLookEra>> = {
   "oprn-monster": "monster", "oprn-monster-emerald": "monster",
 };
 
+/** 특화 세계관 칩셋 id → 대표 UI 세트. 버들항(beodeul)은 기존 시드 분산(kingdom·storybook·gilded·rm2003)을 유지하고, 특화 세계는 각자 고유한 세트를 우선 연결한다. */
+const PREFERRED_LOOK_BY_TILESET: Readonly<Record<string, string>> = {
+  pirate_isles: "storybook",
+  snow_north: "gilded",
+  desert_east: "storybook",
+  joseon_baram: "hanji",
+  sengoku_edo: "hanji",
+  murim_wuxia: "ink-night",
+  steampunk_city: "rm2003",
+  cyberpunk: "terminal",
+  cyberpunk_city: "terminal",
+  sf_station: "terminal",
+  gothic_manor: "haunted",
+  wasteland_ruins: "haunted",
+};
+
+function preferredLookForMaps(project: LookProject): UiLookSet | undefined {
+  const startTileset = project.startMapId ? project.maps[project.startMapId]?.tilesetId : undefined;
+  const ids = [
+    ...(startTileset ? [startTileset] : []),
+    ...Object.values(project.maps).map((m) => m.tilesetId).filter((id): id is string => Boolean(id)),
+  ];
+  // 비-버들항(특화 세계) 타일셋이 있으면 우선한다.
+  const specific = ids.find((id) => id in PREFERRED_LOOK_BY_TILESET && !id.startsWith("beodeul"));
+  const chosen = specific ?? ids.find((id) => id in PREFERRED_LOOK_BY_TILESET);
+  return chosen ? uiLookById(PREFERRED_LOOK_BY_TILESET[chosen]) : undefined;
+}
+
 /** 칩셋 id 하나 → 시대. 황무지(wasteland_ruins)는 계열이 oprn-modern 이지만 현대 일상(soft·cozy)이 아니라 industrial(폐허·기계) 톤이다. */
 function eraOfTileset(project: LookProject, tilesetId: string | undefined): UiLookEra | undefined {
   if (!tilesetId) return undefined;
   if (tilesetId === "wasteland_ruins") return "industrial";
+  if (tilesetId === "cyberpunk" || tilesetId === "cyberpunk_city") return "future";
   return UI_LOOK_ERA_BY_FAMILY[tilesetFamily(project, tilesetId)];
 }
 
@@ -317,7 +346,61 @@ export function pickUiLook(project: LookProject, seed: string): { readonly look:
   const candidates = inEra.length ? inEra : withDialogue.length ? withDialogue : era;
   const best = Math.max(...candidates.map((look) => agreement(look, chosen)));
   const pool = candidates.filter((look) => agreement(look, chosen) === best);
+  // 대사창·메뉴·전투 창이 아직 미지정일 때는(타이틀 로고 질감만 미리 정한 경우 포함) 타일셋별 대표 모습을 우선 골라 장르 간 UI 획일성을 없앤다.
+  if (!chosen.dialogue && !chosen.menu && !chosen.battle) {
+    const preferred = preferredLookForMaps(project);
+    if (preferred && (candidates.includes(preferred) || era.includes(preferred))) {
+      return { look: preferred, by: "facts", facts, pool: pool.map((look) => look.id) };
+    }
+  }
   return { look: pool[lookHash(`ui-look|${seed}`) % pool.length]!, by: "facts", facts, pool: pool.map((look) => look.id) };
+}
+
+/** 런타임 표면(전투·대사·상점·ESC 메뉴·타이틀)이 공유하는 게임의 유효 UI 모습 한 벌. */
+export function effectiveUiLook(project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>): UiLookSet {
+  return uiLookById(project.system.uiLook) ?? pickUiLook(project, project.meta?.title || "").look;
+}
+
+/**
+ * 런타임 전투 화면의 유효 battleLook 설정.
+ * 저자가 battleLook 의 시각 축(preset·window·party·command·field·font·accent)을 직접 고르지 않았으면
+ * (미설정 또는 enemyNames/enemyHp 만 켠 상태) 게임의 uiLook 전투 창을 폴백해 공장 기본 파란 RM2000 창 누출을 막는다(JRPG R6 P1).
+ */
+export function effectiveBattleLookSettings(
+  project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>,
+): BattleLookSettings | undefined {
+  const stored = project.system.battleLook;
+  if (battleKeyOf(stored) !== "") return stored;
+  const look = effectiveUiLook(project);
+  const base = uiLookBattle(look);
+  return stored ? { ...base, ...stored } : base;
+}
+
+/**
+ * 런타임 대사창의 유효 스타일 id.
+ * system.dialogueStyle 이 명시되어 있으면 그대로 쓰고, 미지정(null/undefined)이면 게임의 uiLook 대사창으로 폴백해
+ * 한지·양피지·청록·단말기 세계관에 공장 기본 남색 유리창("glass")이 새지 않게 한다(JRPG R6 P1).
+ */
+export function effectiveDialogueStyleId(
+  project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>,
+): DialogueStyleId {
+  if (project.system.dialogueStyle) return project.system.dialogueStyle;
+  return effectiveUiLook(project).dialogue;
+}
+
+/**
+ * 런타임 ESC 메뉴·상점의 유효 메뉴 스킨 id.
+ * fieldHud.menuStyle 명시 오버라이드와 비-기본 menuUiStyle 은 보존하고, 미지정/"pixel" 기본 폴백일 때만 uiLook.menu 를 쓴다.
+ */
+export function effectiveMenuUiStyle(
+  project: Pick<Project, "maps" | "tilesets" | "system"> & Partial<Pick<Project, "startMapId" | "gameBlueprint" | "worldCanon" | "meta">>,
+  fallbackSkinId: string,
+): string {
+  const hudMenu = project.system.fieldHud?.menuStyle;
+  if (hudMenu && hudMenu !== "project") return fallbackSkinId;
+  if (project.system.menuUiStyle && project.system.menuUiStyle !== "pixel") return fallbackSkinId;
+  const look = effectiveUiLook(project);
+  return look.menu && look.menu !== "pixel" ? look.menu : fallbackSkinId;
 }
 
 /**

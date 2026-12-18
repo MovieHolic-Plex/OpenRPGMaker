@@ -1,0 +1,140 @@
+{
+  "packId": "ogv2-gold-v2-atlas-biome-interior",
+  "title": "atlas_biome_interior Retired Objects Remake (6 items, object-gen-v2 Carbon Medium)",
+  "summary": "Option C Carbon Medium 1-pass remake of 6 retired non-building props/furniture in atlas_biome_interior.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "tileset": "atlas_biome_interior",
+  "palette": "../../../../harness/object-gen-v2/palettes/fable-city.json",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "atlas_biome_interior",
+    "remake",
+    "object-gen-v2",
+    "3/4",
+    "option-c"
+  ],
+  "items": [
+    {
+      "id": "hand-interior-altar",
+      "replacesKitId": "hand-interior:altar",
+      "replacesSpecId": "altar",
+      "name": "제단",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "예배당",
+        "신전"
+      ],
+      "desc": "보라 천을 두른 대리석 제단(2칸).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hand-interior-telescope",
+      "replacesKitId": "hand-interior:telescope",
+      "replacesSpecId": "telescope",
+      "name": "망원경",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "서재",
+        "도서관"
+      ],
+      "desc": "나무 삼각대에 놋쇠 경통을 비스듬히 올린 망원경.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "hand-interior-round-rug",
+      "replacesKitId": "hand-interior:round rug",
+      "replacesSpecId": "round rug",
+      "name": "둥근 양탄자",
+      "w": 2,
+      "h": 2,
+      "kind": "flat",
+      "tags": [
+        "서고"
+      ],
+      "desc": "둥근 양탄자(2×2, 밟을 수 있음).",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "hand-interior-runner",
+      "replacesKitId": "hand-interior:runner",
+      "replacesSpecId": "runner",
+      "name": "긴 양탄자",
+      "w": 1,
+      "h": 3,
+      "kind": "flat",
+      "tags": [
+        "복도",
+        "현관",
+        "장식"
+      ],
+      "desc": "금테 두른 붉은 체크 긴 양탄자(1×3, 밟음).",
+      "source": "prev-interior",
+      "place": "ground"
+    },
+    {
+      "id": "hand-interior-gauge-panel",
+      "replacesKitId": "hand-interior:gauge panel",
+      "replacesSpecId": "gauge panel",
+      "name": "계기판(움직임)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "마도 기관실",
+        "기관 홀",
+        "제어실"
+      ],
+      "desc": "바늘 두 개가 흔들리는 계기판(벽면 윗줄).",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "hand-interior-control-console",
+      "replacesKitId": "hand-interior:control console",
+      "replacesSpecId": "control console",
+      "name": "제어반(움직임, 2칸)",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "마도 기관실",
+        "제어실"
+      ],
+      "desc": "버튼 불빛이 깜박이는 2칸 제어반(북쪽 벽 앞).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -22,6 +22,12 @@ import { SEED_START_MAP_ID } from "@/editor/tools/startOnBuiltMap";
 import { PIXEL_ZOOM_SNAP_MAX_HEIGHT, pixelSnappedCameraZoom, resolveCameraZoom } from "@/project/cameraZoom";
 import { projectReferenceTileSize } from "@/project/mapViewScale";
 import { PLAY_RESOLUTION_LIMITS, resolvePlayResolution } from "@/project/playResolution";
+import {
+  ADAPTIVE_DEFAULT_MAX_HEIGHT,
+  ADAPTIVE_DEFAULT_MAX_WIDTH,
+  isAdaptiveDefaultEligible,
+  resolvePlaySurfaceScaleMode,
+} from "@/project/playSurfaceScaleMode";
 import { isEntranceArt } from "../place/entrances";
 import { nameScore } from "../todo/names";
 
@@ -106,36 +112,144 @@ const inBounds = (map: GameMap, x: number, y: number) => x >= 0 && y >= 0 && x <
 
 type PreOutcome = { kind: "ok"; args: unknown; notes: string[] } | { kind: "reject"; message: string };
 interface PreRule {
-  /** 이 규칙이 보는 도구(정규식 또는 이름) */
-  readonly tool: RegExp;
+  /** 이 규칙이 보는 도구 이름 목록 */
+  readonly tools: readonly string[];
   /** 규칙 이름(기록용) — 원래 거절 글 요지 */
   readonly id: string;
   readonly apply: (args: Obj, project: Project) => { args?: Obj; note?: string; reject?: string } | undefined;
 }
 
-/** create_transfer_pair 한 끝: doorAt 은 문 하단 칸, 출입구(x,y)는 바로 남쪽(x=doorAt.x, y=doorAt.y+1). 어긋나면 걸을 수 있는 쪽으로 맞춘다. */
+/** create_transfer_pair 한 끝: span:{x,y,w,h} 정규화 및 doorAt 인접 정렬. */
 function fixTransferEnd(project: Project, end: unknown, label: string): { end?: Obj; note?: string } {
-  if (!isObj(end) || !isObj(end.doorAt)) return {};
-  const x = num(end.x), y = num(end.y), dx = num(end.doorAt.x), dy = num(end.doorAt.y);
-  if (x === undefined || y === undefined || dx === undefined || dy === undefined) return {};
-  if (dx === x && dy === y - 1) return {};
-  const map = typeof end.mapId === "string" ? project.maps[end.mapId] : undefined;
+  if (!isObj(end)) return {};
+  let nextEnd: Obj | undefined;
+  const notes: string[] = [];
+  if (isObj(end.span)) {
+    const sx = num(end.span.x), sy = num(end.span.y);
+    const sw = num(end.span.width ?? end.span.w), sh = num(end.span.height ?? end.span.h);
+    if (sx !== undefined && sy !== undefined) {
+      const { span: _s, ...rest } = end;
+      nextEnd = { ...rest, x: sx, y: sy, ...(sw !== undefined && sw > 1 ? { width: sw } : {}), ...(sh !== undefined && sh > 1 ? { height: sh } : {}) };
+      notes.push(`${label}: normalized span → x:${sx},y:${sy}${sw && sw > 1 ? `,width:${sw}` : ""}${sh && sh > 1 ? `,height:${sh}` : ""}`);
+    }
+  }
+  const cur = nextEnd ?? end;
+  if (!isObj(cur.doorAt)) return nextEnd ? { end: nextEnd, note: notes.join(" · ") } : {};
+  const x = num(cur.x), y = num(cur.y), dx = num(cur.doorAt.x), dy = num(cur.doorAt.y);
+  if (x === undefined || y === undefined || dx === undefined || dy === undefined) return nextEnd ? { end: nextEnd, note: notes.join(" · ") } : {};
+  // 상하좌우 1칸 인접이면 4방향 외벽 문(남/북/동/서) 모두 유효하다.
+  if (Math.abs(dx - x) + Math.abs(dy - y) === 1) return nextEnd ? { end: nextEnd, note: notes.join(" · ") } : {};
+  const map = typeof cur.mapId === "string" ? project.maps[cur.mapId] : undefined;
   const walk = (cx: number, cy: number) => !!map && inBounds(map, cx, cy) && isPassable(project, map, cx, cy);
   // x,y 가 걸을 수 있는 문턱·계단 그림 자체인데 doorAt 에 같은 칸을 넣은 경우, 위쪽 벽을 문으로 오판하지 않도록 doorAt 만 뺀다.
   if (dx === x && dy === y && map && walk(x, y) && isEntranceArt(project, map, x, y) && !isEntranceArt(project, map, x, y - 1)) {
-    const { doorAt: _d, ...rest } = end;
-    return { end: rest, note: `${label}: (${x},${y}) is a walkable entrance cell itself — removed redundant doorAt` };
+    const { doorAt: _d, ...rest } = cur;
+    return { end: rest, note: [...notes, `${label}: (${x},${y}) is a walkable entrance cell itself — removed redundant doorAt`].join(" · ") };
   }
-  // 후보 ① 출입구(x,y)를 지키고 문을 그 위 칸으로 ② 문을 지키고 출입구를 그 아래 칸으로. 출입구 칸이 걸을 수 있는 것만.
-  // 단, (x,y-1)이 문 그림이 아니고 (dx,dy)가 다른 방향(동/서/남)에 인접해 있으면 엉뚱한 북쪽 칸으로 강제 덮어쓰지 않고 doorAt 을 뺀다.
+  // 후보 ① 문을 지키고 출입구를 문과 인접한 통행 칸(남→북→동→서)으로 ② 출입구(x,y)를 지키고 문을 바로 북쪽 문 칸으로.
+  const adjacentFront = ([[0, 1], [0, -1], [1, 0], [-1, 0]] as const).find(([ox, oy]) => walk(dx + ox, dy + oy));
+  const keepDoor = adjacentFront ? { ...cur, x: dx + adjacentFront[0], y: dy + adjacentFront[1] } : undefined;
   const northIsDoor = !!map && inBounds(map, x, y - 1) && (isEntranceArt(project, map, x, y - 1) || !walk(x, y - 1));
-  const keepEntry = walk(x, y) && northIsDoor ? { ...end, doorAt: { x, y: y - 1 } } : undefined;
-  const keepDoor = walk(dx, dy + 1) ? { ...end, x: dx, y: dy + 1 } : undefined;
-  if (keepEntry) return { end: keepEntry, note: `${label}: doorAt (${dx},${dy}) was not directly above the entrance (${x},${y}) — doorAt set to (${x},${y - 1})` };
-  if (keepDoor) return { end: keepDoor, note: `${label}: entrance (${x},${y}) moved to (${dx},${dy + 1}), directly below the door (${dx},${dy})` };
+  const keepEntry = walk(x, y) && northIsDoor ? { ...cur, doorAt: { x, y: y - 1 } } : undefined;
+  // x,y == doorAt 인 경우(모델이 문 칸을 양쪽에 넣음): 문 아래 통행 칸이 있으면 keepDoor 우선!
+  if (dx === x && dy === y && keepDoor) return { end: keepDoor, note: [...notes, `${label}: entrance (${x},${y}) matched doorAt — moved front to (${keepDoor.x},${keepDoor.y}) beside door (${dx},${dy})`].join(" · ") };
+  if (keepEntry) return { end: keepEntry, note: [...notes, `${label}: doorAt (${dx},${dy}) was not adjacent to entrance (${x},${y}) — doorAt set to (${x},${y - 1})`].join(" · ") };
+  if (keepDoor) return { end: keepDoor, note: [...notes, `${label}: entrance (${x},${y}) moved to (${keepDoor.x},${keepDoor.y}), adjacent to door (${dx},${dy})`].join(" · ") };
   // 둘 다 못 걸으면 doorAt 을 뺀다 — 도구가 걸어 닿는 가장 가까운 칸으로 옮겨 잇는다.
-  const { doorAt: _d, ...rest } = end;
-  return { end: rest, note: `${label}: neither doorAt (${dx},${dy}) nor entrance (${x},${y}) could be aligned — removed doorAt (the tool links at the nearest walkable cell)` };
+  const { doorAt: _d, ...rest } = cur;
+  return { end: rest, note: [...notes, `${label}: neither doorAt (${dx},${dy}) nor entrance (${x},${y}) could be aligned — removed doorAt (the tool links at the nearest walkable cell)`].join(" · ") };
+}
+
+/** 이벤트 조건·명령·트리거에서 모델이 흔히 틀리는 별칭 키를 정규화한다(upsert_event · patch_event_page · add_event_page). */
+function normalizeEventPayload(node: unknown, notes: string[]): boolean {
+  let changed = false;
+  const fixTrigger = (owner: Obj, path: string): void => {
+    if (typeof owner.trigger === "string" && owner.trigger.trim()) {
+      const kind = owner.trigger.trim() === "touch" ? "playerTouch" : owner.trigger.trim();
+      owner.trigger = { kind };
+      notes.push(`${path}.trigger "${kind}" → {kind:"${kind}"}`);
+      changed = true;
+    }
+  };
+  const fixConditions = (list: unknown, path: string): void => {
+    if (!Array.isArray(list)) return;
+    for (const raw of list) {
+      if (!isObj(raw)) continue;
+      if (raw.kind === "switch") {
+        if (typeof raw.id === "string" && raw.switchId === undefined) {
+          raw.switchId = raw.id; delete raw.id;
+          notes.push(`${path}: switch condition id → switchId`); changed = true;
+        }
+        if (raw.value === undefined) { raw.value = true; notes.push(`${path}: switch condition value → true`); changed = true; }
+      } else if (raw.kind === "variable" && typeof raw.id === "string" && raw.variableId === undefined) {
+        raw.variableId = raw.id; delete raw.id;
+        notes.push(`${path}: variable condition id → variableId`); changed = true;
+      } else if (raw.kind === "item") {
+        if (typeof raw.id === "string" && raw.itemId === undefined) {
+          raw.itemId = raw.id; delete raw.id;
+          notes.push(`${path}: item condition id → itemId`); changed = true;
+        }
+        if (raw.present === undefined) { raw.present = true; notes.push(`${path}: item condition present → true`); changed = true; }
+      } else if (raw.kind === "selfSwitch") {
+        if (typeof raw.id === "string" && raw.key === undefined) {
+          raw.key = raw.id; delete raw.id;
+          notes.push(`${path}: selfSwitch condition id → key`); changed = true;
+        }
+        if (raw.value === undefined) { raw.value = true; notes.push(`${path}: selfSwitch condition value → true`); changed = true; }
+      }
+      if (Array.isArray(raw.conditions)) fixConditions(raw.conditions, `${path}.conditions`);
+      if (isObj(raw.condition)) fixConditions([raw.condition], `${path}.condition`);
+    }
+  };
+  const fixCommands = (list: unknown, path: string): void => {
+    if (!Array.isArray(list)) return;
+    for (const raw of list) {
+      if (!isObj(raw)) continue;
+      if (raw.kind === "text" && typeof raw.text === "string" && raw.body === undefined) {
+        raw.body = raw.text; delete raw.text;
+        notes.push(`${path}: text command 'text' → 'body'`); changed = true;
+      } else if (raw.kind === "setSwitch" && typeof raw.id === "string" && raw.switchId === undefined) {
+        raw.switchId = raw.id; delete raw.id;
+        notes.push(`${path}: setSwitch 'id' → 'switchId'`); changed = true;
+      } else if (raw.kind === "setVariable" && typeof raw.id === "string" && raw.variableId === undefined) {
+        raw.variableId = raw.id; delete raw.id;
+        notes.push(`${path}: setVariable 'id' → 'variableId'`); changed = true;
+      } else if (raw.kind === "changeItem" && typeof raw.id === "string" && raw.itemId === undefined) {
+        raw.itemId = raw.id; delete raw.id;
+        notes.push(`${path}: changeItem 'id' → 'itemId'`); changed = true;
+      } else if (raw.kind === "transfer" && typeof raw.targetMapId === "string" && raw.mapId === undefined) {
+        raw.mapId = raw.targetMapId; delete raw.targetMapId;
+        notes.push(`${path}: transfer 'targetMapId' → 'mapId'`); changed = true;
+      }
+      if (isObj(raw.condition)) fixConditions([raw.condition], `${path}.condition`);
+      for (const bk of ["then", "else", "body", "thenBranch", "elseBranch", "branch", "victoryBranch", "defeatBranch", "escapeBranch", "otherwiseBranch", "cancelBranch"] as const) {
+        if (Array.isArray(raw[bk])) fixCommands(raw[bk], `${path}.${bk}`);
+      }
+      if (Array.isArray(raw.options)) {
+        for (const opt of raw.options) if (isObj(opt) && Array.isArray(opt.branch)) fixCommands(opt.branch, `${path}.options[].branch`);
+      }
+    }
+  };
+  const fixPage = (pg: Obj, path: string): void => {
+    fixTrigger(pg, path);
+    if (pg.animationType === "none") {
+      pg.animationType = "fixedGraphic";
+      notes.push(`${path}.animationType "none" → "fixedGraphic"`);
+      changed = true;
+    }
+    fixConditions(pg.conditions, `${path}.conditions`);
+    fixCommands(pg.commands, `${path}.commands`);
+  };
+  if (!isObj(node)) return false;
+  if (isObj(node.event)) {
+    const ev = node.event;
+    fixTrigger(ev, "event");
+    fixCommands(ev.commands, "event.commands");
+    if (Array.isArray(ev.pages)) ev.pages.forEach((pg, i) => { if (isObj(pg)) fixPage(pg, `event.pages[${i}]`); });
+  }
+  if (isObj(node.set)) fixPage(node.set, "set");
+  if (isObj(node.page)) fixPage(node.page, "page");
+  return changed;
 }
 
 /** 기물 하나의 칸 상자와 입구(있으면). 못 풀면 undefined. */
@@ -148,7 +262,7 @@ function objectBox(project: Project, objectId: unknown): { w: number; h: number;
 }
 const PRE_RULES: readonly PreRule[] = [
   {
-    tool: /^create_transfer_pair$/u, id: "transfer-doorAt",
+    tools: ["create_transfer_pair"], id: "transfer-doorAt",
     apply(args, project) {
       const a = fixTransferEnd(project, args.a, "A"), b = fixTransferEnd(project, args.b, "B");
       if (!a.end && !b.end) return undefined;
@@ -157,7 +271,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // 'patrol 은 behavior:"patrol" 또는 "chase"(순찰+추격) 에서만 씁니다' — 제자리 보초에 순찰 칸을 같이 보내면 거절된다.
-    tool: /^place_field_enemy$/u, id: "field-enemy-patrol-behavior",
+    tools: ["place_field_enemy"], id: "field-enemy-patrol-behavior",
     apply(args) {
       const behavior = String(args.behavior ?? "stationary");
       if (args.patrol === undefined || behavior === "patrol" || behavior === "chase") return undefined;
@@ -166,8 +280,8 @@ const PRE_RULES: readonly PreRule[] = [
     },
   },
   {
-    // '트룹에는 최소 1마리의 적(enemyIds/members)이 필요합니다' — 비면 이름이 맞는 적 하나를 찾아 넣는다(하나뿐일 때).
-    tool: /^upsert_troop$/u, id: "troop-members",
+    // '트룹에는 최소 1마리의 적(enemyIds/members)이 필요합니다' — 비면 정확히 이름이 맞는 적 하나를 넣거나 후보를 안내한다.
+    tools: ["upsert_troop"], id: "troop-members",
     apply(args, project) {
       const troop = isObj(args.troop) ? args.troop : args;
       const ids = Array.isArray(troop.enemyIds) ? troop.enemyIds : [];
@@ -177,7 +291,7 @@ const PRE_RULES: readonly PreRule[] = [
       const existing = (project.database?.troops ?? []).find((t) => String((t as { id?: unknown }).id) === String(troop.id ?? ""));
       if (existing) return undefined;
       const enemies = (project.database?.enemies ?? []) as { id: string; name?: string }[];
-      const name = String(troop.name ?? "").replace(/\s*(보스|무리|그룹|일당|부대|boss)\s*$/iu, "");
+      const name = String(troop.name ?? "").trim();
       const scored = enemies.map((e) => ({ e, s: nameScore(name, e.name) })).filter((c) => c.s > 0);
       const best = Math.max(0, ...scored.map((c) => c.s));
       const top = scored.filter((c) => c.s === best);
@@ -186,10 +300,10 @@ const PRE_RULES: readonly PreRule[] = [
         return { args: isObj(args.troop) ? { ...args, troop: fixed } : fixed, note: `the troop had no enemy — put the name-matching enemy ${top[0]!.e.id} (${top[0]!.e.name}) in enemyIds` };
       }
       const rawPool = top.length ? top.map((c) => c.e) : enemies;
+      const isSlimeEnemy = (e: { id: string }): boolean => e.id.toLowerCase().includes("slime");
+      const ordered = top.length ? rawPool : [...rawPool.filter((e) => !isSlimeEnemy(e)), ...rawPool.filter(isSlimeEnemy)];
       const picked: typeof enemies = [];
       const seenArt = new Set<string>();
-      const nonSlime = rawPool.filter((e) => !/(?:slime|ooze|슬라임|점액)/iu.test(`${e.id} ${e.name ?? ""}`));
-      const ordered = top.length ? rawPool : [...nonSlime, ...rawPool];
       for (const e of ordered) {
         const art = String((e as { monsterResourceId?: unknown }).monsterResourceId ?? e.id);
         if (seenArt.has(art)) continue;
@@ -197,14 +311,23 @@ const PRE_RULES: readonly PreRule[] = [
         picked.push(e);
         if (picked.length >= 6) break;
       }
-      const cands = (picked.length ? picked : rawPool.slice(0, 6)).map((e) => `${e.id}(${e.name ?? ""})`).join(", ");
+      const cands = (picked.length ? picked : ordered.slice(0, 6)).map((e) => `${e.id}(${e.name ?? ""})`).join(", ");
       return { reject: `A troop needs at least one enemy — call again with an enemy id in enemyIds: upsert_troop({troop:{id:"${String(troop.id ?? "troop_…")}", name:"${String(troop.name ?? "")}", enemyIds:["<enemy id>"]}}). Candidates: ${cands}` };
     },
   },
   {
-    // upsert_event 에 id 없이 이름·좌표만(새 이벤트를 MV 식으로 적는 작은 모델 습관, 2026-11-01 deepseek·flash 대조) —
-    // 같은 이름 이벤트가 그 맵에 하나뿐이면 그 id(고치기), 없고 좌표가 있으면 새 id 를 붙인다(새로 만들기). 둘 다 아니면 그대로(원래 거절).
-    tool: /^upsert_event$/u, id: "event-new-id",
+    // upsert_event · patch_event_page · add_event_page: trigger 문자열, animationType:"none", text.text→body, condition/command 의 id→switchId/variableId/itemId 오기 정규화.
+    tools: ["upsert_event", "patch_event_page", "add_event_page"], id: "event-schema-normalize",
+    apply(args) {
+      const notes: string[] = [];
+      const copy = clone(args);
+      if (!normalizeEventPayload(copy, notes)) return undefined;
+      return { args: copy, note: notes.slice(0, 6).join(" · ") };
+    },
+  },
+  {
+    // upsert_event 에 id 없이 이름·좌표만 — 같은 이름 이벤트가 그 맵에 하나뿐이면 그 id(고치기), 없고 좌표가 있으면 새 id 를 붙인다.
+    tools: ["upsert_event"], id: "event-new-id",
     apply(args, project) {
       const inner = isObj(args.event) ? args.event : args;
       if (typeof inner.id === "string" && inner.id.trim()) return undefined;
@@ -228,7 +351,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // 이벤트 id 가 그 맵에 없다 — 다른 맵에 하나뿐이면 맵을, 이벤트 이름이면 id 로 바꾼다.
-    tool: /^(get_event|move_event|patch_event_page|add_event_page|remove_event|duplicate_event)$/u, id: "event-id",
+    tools: ["get_event", "move_event", "patch_event_page", "add_event_page", "remove_event", "duplicate_event"], id: "event-id",
     apply(args, project) {
       if (typeof args.eventId !== "string" || !args.eventId.trim()) return undefined;
       const mapId = findMapId(project, args.mapId) ?? (typeof args.mapId === "string" ? args.mapId : undefined);
@@ -243,7 +366,7 @@ const PRE_RULES: readonly PreRule[] = [
   {
     // stamp_object: 맵 밖(완전히 벗어남)이면 맵 안 가장 가까운 자리로, 입구 기물을 출입구 이벤트 곁에 찍으면 입구 칸을 그 이벤트에 맞추고,
     // 완성된 집·이동 도착 칸을 덮으면 가장 가까운 빈 자리로.
-    tool: /^stamp_object$/u, id: "stamp-place",
+    tools: ["stamp_object"], id: "stamp-place",
     apply(args, project) {
       const map = typeof args.mapId === "string" ? project.maps[args.mapId] : undefined;
       const x = num(args.x), y = num(args.y);
@@ -285,7 +408,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // set_map_properties: 린트 오기(cameraZoom)로 인한 실패(30건)와 도트 화면 소수 줌 스래싱(1.4~2.5, 15건)·과확대(3× → 10×5.6칸)를 실행 전에 막는다.
-    tool: /^set_map_properties$/u, id: "set-map-zoom",
+    tools: ["set_map_properties"], id: "set-map-zoom",
     apply(args, project) {
       const notes: string[] = [];
       let next: Obj = args;
@@ -297,7 +420,7 @@ const PRE_RULES: readonly PreRule[] = [
       const zoom = next.zoom;
       if (typeof zoom === "number" && Number.isFinite(zoom) && zoom > 1) {
         const res = resolvePlayResolution(project.system);
-        const lowResPixel = project.system?.dialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        const lowResPixel = project.system?.dialogueStyle !== "dual-fullbody-veil" && project.system?.dialogueStyle !== "cinematic-bust-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
         if (lowResPixel) {
           const snapped = pixelSnappedCameraZoom(zoom, project.system);
           const tile = projectReferenceTileSize(project);
@@ -324,7 +447,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // set_project_settings: 도트 화면 전역 과확대·소수 배율 스래싱과 배율 없는 HD playResolution 급변을 막는다.
-    tool: /^set_project_settings$/u, id: "project-view-zoom",
+    tools: ["set_project_settings"], id: "project-view-zoom",
     apply(args, project) {
       const rawRes = isObj(args.playResolution) ? args.playResolution : undefined;
       if (rawRes) {
@@ -357,15 +480,15 @@ const PRE_RULES: readonly PreRule[] = [
       if (rawRes) {
         const rh = rawRes.height as number;
         const rw = rawRes.width as number;
-        if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && effectiveZoom <= 1.2) {
+        if (rh > PIXEL_ZOOM_SNAP_MAX_HEIGHT && nextDialogueStyle !== "dual-fullbody-veil" && nextDialogueStyle !== "cinematic-bust-veil" && effectiveZoom <= 1.2) {
           return {
-            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (tile * effectiveZoom))}×${Math.round(rh / (tile * effectiveZoom))} tiles. Pass a matching cameraZoom (e.g. 1440×1080 + cameraZoom:4.5) or leave playResolution unchanged.`,
+            reject: `playResolution ${rw}×${rh} with cameraZoom ${effectiveZoom} stretches the viewport to ${Math.round(rw / (tile * effectiveZoom))}×${Math.round(rh / (tile * effectiveZoom))} tiles. Pass a matching cameraZoom (prefer 1280×720 + cameraZoom:3 for standard 26.7×15 or cameraZoom:4 for close-up 20×11.25) or leave playResolution unchanged.`,
           };
         }
       }
       if ((hasExplicitZoom || rawRes) && effectiveZoom > 1) {
         const res = resolvePlayResolution(nextSystem);
-        const lowResPixel = nextDialogueStyle !== "dual-fullbody-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
+        const lowResPixel = nextDialogueStyle !== "dual-fullbody-veil" && nextDialogueStyle !== "cinematic-bust-veil" && res.height <= PIXEL_ZOOM_SNAP_MAX_HEIGHT;
         if (lowResPixel) {
           const snapped = pixelSnappedCameraZoom(effectiveZoom, nextSystem);
           const maxSafe = maxSafePixelZoom(res, tile);
@@ -383,6 +506,119 @@ const PRE_RULES: readonly PreRule[] = [
         }
       }
       return undefined;
+    },
+  },
+  {
+    // get_database_records: GPT-6.2 Sol 이 collection 대신 kind/type/table 을 보내는 실수 보정(key-gated-door-built 실측 2026-12-05).
+    tools: ["get_database_records"], id: "db-records-collection-alias",
+    apply(args) {
+      if (args.collection !== undefined) return undefined;
+      for (const alias of ["kind", "type", "table"] as const) {
+        if (typeof args[alias] === "string" && args[alias]) {
+          const next: Obj = { ...args, collection: args[alias] };
+          delete next[alias];
+          return { args: next, note: `${alias} → collection ("${args[alias]}")` };
+        }
+      }
+      return undefined;
+    },
+  },
+  {
+    // run_scene_test: 시작 칸 start 를 막힌 조사(action) 이벤트 칸 자체에 두고 바로 interact 를 걸면 실패한다(key-gated-door-built 실측 2026-12-05).
+    // 시작 칸에 action 이벤트가 있고 이동/방향전환(move/walk/set/face)이나 동일 맵 playerAt 단언 없이 바로 상호작용할 때만
+    // 인접한 통행 가능 칸으로 1칸 물리고 실제 러너가 읽는 {kind:"face",dir} 스텝을 맨 앞에 넣는다.
+    tools: ["run_scene_test"], id: "scene-test-start-passable",
+    apply(args, project) {
+      const mapId = typeof args.mapId === "string" ? args.mapId : project.startMapId;
+      const map = project.maps[mapId];
+      const start = isObj(args.start) ? args.start : undefined;
+      if (!map || !start || typeof start.x !== "number" || typeof start.y !== "number") return undefined;
+      const sx = start.x, sy = start.y;
+      if (sx < 0 || sy < 0 || sx >= map.width || sy >= map.height) return undefined;
+      if (isPassable(project, map, sx, sy)) return undefined;
+      const rawSteps = Array.isArray(args.steps) ? args.steps : [];
+      const steps = rawSteps.filter(isObj);
+      // 이동·위치변경(move/walk/set) 전 동일 맵 playerAt 단언이 있거나 명시적 face 가 앞서면 원래 시작 좌표를 건드리지 않는다.
+      let seesImmediateInteract = false;
+      for (const st of steps) {
+        const k = typeof st.kind === "string" ? st.kind : "";
+        if (k === "expect" && st.playerAt !== undefined && (st.mapId === undefined || st.mapId === mapId)) return undefined;
+        if (!seesImmediateInteract && k === "face") return undefined;
+        if (k === "move" || k === "walk" || k === "set") break;
+        if (!seesImmediateInteract && (k === "interact" || k === "gift" || k === "present" || k === "useFieldSkill")) {
+          seesImmediateInteract = true;
+        }
+      }
+      const actionEventAtStart = (map.events ?? []).some((ev) => {
+        if (ev.x !== sx || ev.y !== sy) return false;
+        const pages = ev.pages ?? [];
+        if (pages.length > 0) return pages.some((p) => p.trigger?.kind === "action" || Boolean(p.interaction));
+        return !ev.trigger || ev.trigger.kind === "action";
+      });
+      if (!seesImmediateInteract || !actionEventAtStart) return undefined;
+      const dirs: readonly { dx: number; dy: number; face: "up" | "down" | "left" | "right" }[] = [
+        { dx: 0, dy: 1, face: "up" },
+        { dx: 0, dy: -1, face: "down" },
+        { dx: -1, dy: 0, face: "right" },
+        { dx: 1, dy: 0, face: "left" },
+      ];
+      for (const d of dirs) {
+        const nx = sx + d.dx, ny = sy + d.dy;
+        if (nx >= 0 && ny >= 0 && nx < map.width && ny < map.height && isPassable(project, map, nx, ny)) {
+          return {
+            args: { ...args, start: { ...start, x: nx, y: ny }, steps: [{ kind: "face", dir: d.face }, ...rawSteps] },
+            note: `start (${sx},${sy}) is an impassable action-event cell — stepped to adjacent walkable (${nx},${ny}) and prepended {kind:"face",dir:"${d.face}"}`,
+          };
+        }
+      }
+      return undefined;
+    },
+  },
+  {
+    // upsert_event / patch_event_page / add_event_page: 전투용 적 원화(generated-enemy-*)를 필드 이벤트 graphic 으로 넣으면
+    // 맵 렌더/VQA가 깨진다(encounter-foe-built 실측 2026-12-05). 호출 전에 즉시 안내한다.
+    tools: ["upsert_event", "patch_event_page", "add_event_page"], id: "event-non-charset-sprite",
+    apply(args) {
+      const badSprite = (node: unknown): string | undefined => {
+        if (!isObj(node)) return undefined;
+        const g = isObj(node.graphic) ? node.graphic : undefined;
+        const sp = isObj(g?.sprite) ? g.sprite : undefined;
+        const id = typeof sp?.id === "string" ? sp.id : "";
+        if (id.startsWith("generated-enemy-") || id.startsWith("enemy_")) return id;
+        return undefined;
+      };
+      let hit: string | undefined;
+      if (isObj(args.event)) {
+        hit = badSprite(args.event);
+        if (!hit && Array.isArray(args.event.pages)) {
+          for (const pg of args.event.pages) { hit = badSprite(pg); if (hit) break; }
+        }
+      }
+      if (!hit && isObj(args.set)) hit = badSprite(args.set);
+      if (!hit && isObj(args.page)) hit = badSprite(args.page);
+      if (!hit) return undefined;
+      return {
+        reject: `Event graphic sprite "${hit}" is a battle enemy image, not a walking field charset — it cannot render on the map. Call list_npc_graphics({query:"슬라임" or monster kind}) for a valid charset sprite, or use place_field_enemy directly.`,
+      };
+    },
+  },
+  {
+    // set_play_settings: adaptive 는 저해상도 1× 도트 화면(≤640×400, cameraZoom 1) 전용이다.
+    // 고해상도(>640×400) 또는 cameraZoom > 1 프로젝트에 adaptive 를 요청하면 fit(dual-fullbody-veil/에메랄드는 integer)으로 고친다.
+    tools: ["set_play_settings"], id: "play-surface-scale-adaptive",
+    apply(args, project) {
+      if (args.playSurfaceScale !== "adaptive") return undefined;
+      const res = resolvePlayResolution(project.system);
+      if (isAdaptiveDefaultEligible({ ...project.system, playResolution: res })) return undefined;
+      const fallback = resolvePlaySurfaceScaleMode({
+        meta: project.meta,
+        system: { ...project.system, playSurfaceScale: undefined },
+      });
+      const zoom = resolveCameraZoom(project.system);
+      return {
+        args: { ...args, playSurfaceScale: fallback },
+        note: `playSurfaceScale="adaptive" is reserved for low-res 1× pixel viewports (≤${ADAPTIVE_DEFAULT_MAX_WIDTH}×${ADAPTIVE_DEFAULT_MAX_HEIGHT}, cameraZoom 1); this project is ${res.width}×${res.height} @ cameraZoom ${zoom} — rewrote to "${fallback}"`,
+      };
     },
   },
 ];
@@ -421,7 +657,7 @@ export function preCheck(toolName: string, schema: unknown, rawArgs: unknown, pr
     if (hit) { args = next; notes.push(`${SEED_START_MAP_ID} (the empty start map) was removed when the first place was built — used ${project.startMapId} («${project.maps[project.startMapId]!.name ?? ""}») instead`); }
   }
   for (const rule of PRE_RULES) {
-    if (!rule.tool.test(toolName)) continue;
+    if (!rule.tools.includes(toolName)) continue;
     let out;
     try { out = rule.apply({ ...args, __tool: toolName } as Obj, project); } catch { out = undefined; }
     if (!out) continue;
@@ -434,45 +670,7 @@ export function preCheck(toolName: string, schema: unknown, rawArgs: unknown, pr
 
 // ───────────── 거절 뒤 결정적 다시 부르기 ─────────────
 
-/** 거절 글 하나로 다시 부를 인자(차례로 시도) — 없으면 빈 배열. 각 후보에 고침 글. */
-export function retryCandidates(toolName: string, schema: unknown, args: unknown, failure: string, project: Project): { args: Obj; note: string }[] {
-  if (!isObj(args)) return [];
-  const out: { args: Obj; note: string }[] = [];
-  const body = failure.replace(/^[^:]*실행 실패:\s*/u, "");
-  // ① 「<칸> 은/는 …」 형 검증 거절: 그 칸이 선택 칸이고 값이 기본값처럼 보이거나(0·빈 것), 글이 «…에서만/…만 허용»이면 빼고 다시.
-  const field = /^(?:Error:\s*)?([A-Za-z_][\w]*(?:\.[A-Za-z_][\w]*)*)\s*(?:은|는|이|가|에는)\s/u.exec(body)?.[1];
-  if (field) {
-    const parts = field.split(".");
-    const top = parts[0]!;
-    const s = schema as Schema | undefined;
-    const rawReal = getTool(toolName)?.parameters as Schema | undefined;
-    const realRoot = ((rawReal ? flatWrapperShape(toolName, rawReal)?.parameters : undefined) ?? rawReal) as Schema | undefined;
-    const holder = isObj(args[top]) || top in args ? args : Object.values(args).find((v) => isObj(v) && top in (v as Obj)) as Obj | undefined;
-    const holderKey = holder === args ? undefined : Object.keys(args).find((k) => args[k] === holder);
-    const exposedHolder = holderKey ? s?.properties?.[holderKey] : s;
-    const holderSchema = exposedHolder?.properties ? exposedHolder : (holderKey ? realRoot?.properties?.[holderKey] : realRoot);
-    const value = holder?.[top];
-    const optional = !!holderSchema?.properties?.[top] && !(holderSchema.required ?? []).includes(top);
-    const defaultLike = value === 0 || value === false || value === null || value === "" || (Array.isArray(value) && value.length === 0);
-    if (holder && value !== undefined && optional && (defaultLike || /에서만|만 허용|만 씁니다|다릅니다/u.test(body))) {
-      const { [top]: _drop, ...rest } = holder;
-      out.push({ args: holderKey ? { ...args, [holderKey]: rest } : rest, note: `${field} was rejected — called again without the optional field ${holderKey ? `${holderKey}.` : ""}${top}` });
-    }
-  }
-  // ①-b 캐릭터 칩 관문(「캐릭터 그림 선택을 되돌렸습니다」): 페이지 고치기에 그림 말고 다른 칸도 있으면 그림만 빼고 다시 — 나머지는 저장된다.
-  if (/캐릭터 그림 선택을 되돌렸습니다/u.test(body) && toolName === "patch_event_page" && isObj(args.set) && "graphic" in args.set && Object.keys(args.set).length > 1) {
-    const { graphic: _g, ...set } = args.set;
-    out.push({ args: { ...args, set }, note: "the graphic was not picked from a list_npc_graphics result you have seen — saved the other page fields and left the graphic as it was" });
-  }
-  // ② 「존재하지 않는 이벤트 'X'」·「이벤트를 찾을 수 없습니다: X」: X 가 이벤트 이름이고 하나뿐이면 인자 속 X 를 id 로 바꿔 다시.
-  const ghost = /존재하지 않는 이벤트 '([^']+)'|이벤트를 찾을 수 없습니다:\s*([^\s(]+)/u.exec(body);
-  const ghostName = ghost?.[1] ?? ghost?.[2];
-  if (ghostName) {
-    const hit = locateEvent(project, typeof args.mapId === "string" ? args.mapId : undefined, ghostName);
-    if (hit && hit.eventId !== ghostName) {
-      const replaced = JSON.parse(JSON.stringify(args).split(JSON.stringify(ghostName)).join(JSON.stringify(hit.eventId))) as Obj;
-      out.push({ args: hit.mapId && typeof args.mapId === "string" && args.mapId !== hit.mapId ? { ...replaced, mapId: hit.mapId } : replaced, note: `${hit.how} — called again with that id` });
-    }
-  }
-  return out;
+/** 거절 문장 스크래핑 기반 자동 재시도 제거 — LLM이 거절 사유를 읽고 직접 수정해 재호출한다. */
+export function retryCandidates(_toolName: string, _schema: unknown, _args: unknown, _failure: string, _project: Project): { args: Obj; note: string }[] {
+  return [];
 }

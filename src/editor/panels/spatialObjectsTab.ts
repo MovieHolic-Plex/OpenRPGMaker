@@ -8,6 +8,13 @@ import {
 import { previewObjectDelete } from "@/editor/panels/spatialObjectDraft";
 import { renderSpatialObjectInspector } from "@/editor/panels/spatialObjectInspector";
 import { renderSpatialCardThumb } from "@/editor/panels/spatialGallery";
+import { softenPendingCanvas } from "@/editor/panels/spatialCardThumbs";
+import { interiorObjectById } from "@/editor/interiorObjectCatalog";
+import {
+  interiorObjectLayerLabel,
+  interiorObjectRoleLabel,
+  interiorObjectSnapLabel,
+} from "@/editor/panels/structureKitDbSources";
 import { visibleAuthoringProject } from "@/editor/panels/spatialAuthoringAccess";
 import { el } from "@/util/dom";
 import { sharedObjectDef } from "@/editor/tools/sharedDesignCatalog";
@@ -35,28 +42,49 @@ function askAssistantButton(card: SpatialGalleryCard): HTMLButtonElement {
 /**
  * 고급 편집이 꺼진 기본 상세 — 그림·이름·위치와 두 버튼만. 칸 그리기 캔버스는 만들지 않는다(qa1124 오너 11).
  * 그림은 목록 카드와 같은 재료라 thumbCache 메모리 적중이면 <img> 하나다.
+ * 타일셋이 프로젝트에 없는 기본 카탈로그 항목(hasTarget=false)도 빈 패널 대신 메타·안내·조수 버튼을 보여 준다.
  */
-function simpleObjectInspector(card: SpatialGalleryCard, open: boolean, rerender: () => void): HTMLElement {
-  const art = renderSpatialCardThumb(card);
+function simpleObjectInspector(
+  card: SpatialGalleryCard,
+  open: boolean,
+  rerender: () => void,
+  hasTarget = true,
+): HTMLElement {
+  const preview = el("div", { class: "spatial-object-simple-preview", dataset: { testid: "spatial-object-simple-preview" } });
+  const art = softenPendingCanvas(renderSpatialCardThumb(card), preview);
   art.classList.add("spatial-object-simple-art");
+  if (art.classList.contains("spatial-card-fallback") && !art.textContent) {
+    art.textContent = "타일셋 미포함 · 미리보기 없음";
+  }
+  preview.append(art);
+
+  const catalogObj = !card.tilesetId ? interiorObjectById(card.objectId ?? card.localId ?? card.id) : undefined;
+  const tileset = card.tilesetId ? visibleAuthoringProject().tilesets[card.tilesetId] : undefined;
   const facts: [string, string][] = [
     ["출처", card.source === "default" ? "공용 오브젝트" : "내 오브젝트"],
     ...(card.subtitle ? [["분류", card.subtitle] as [string, string]] : []),
-    ...(card.tilesetId ? [["타일셋", card.tilesetId] as [string, string]] : []),
+    ...(catalogObj ? [
+      ["크기", `${catalogObj.width}×${catalogObj.height}칸`] as [string, string],
+      ["역할", interiorObjectRoleLabel(catalogObj)] as [string, string],
+      ["레이어", interiorObjectLayerLabel(catalogObj.layer)] as [string, string],
+      ["배치", interiorObjectSnapLabel(catalogObj.snap)] as [string, string],
+    ] : []),
+    ["타일셋", tileset?.name || card.tilesetId || "기본 실내 카탈로그 (미포함)"],
   ];
+  const actions: HTMLElement[] = [askAssistantButton(card)];
+  if (hasTarget) {
+    actions.push(el("button", { class: "spatial-action", text: "고급 편집 열기", attrs: { type: "button", title: "칸 그리기·앵커·삭제 편집기를 펼친다" },
+      dataset: { testid: "spatial-object-advanced" }, on: { click: () => { setSpatialAdvancedEdit(true); rerender(); } } }));
+  }
   return el("aside", {
     class: `spatial-inspector${open ? " is-open" : ""}`,
     attrs: { "aria-label": "속성", id: "spatial-inspector" },
     dataset: { testid: "spatial-inspector", inspectorView: "simple" },
     children: [
       el("h3", { class: "spatial-inspector-name", text: card.name }),
-      el("div", { class: "spatial-object-simple-preview", dataset: { testid: "spatial-object-simple-preview" }, children: [art] }),
+      preview,
       el("dl", { class: "spatial-inspector-facts", children: facts.flatMap(([label, value]) => [el("dt", { text: label }), el("dd", { text: value })]) }),
-      el("div", { class: "spatial-object-actions", children: [
-        askAssistantButton(card),
-        el("button", { class: "spatial-action", text: "고급 편집 열기", attrs: { type: "button", title: "칸 그리기·앵커·삭제 편집기를 펼친다" },
-          dataset: { testid: "spatial-object-advanced" }, on: { click: () => { setSpatialAdvancedEdit(true); rerender(); } } }),
-      ] }),
+      el("div", { class: "spatial-object-actions", children: actions }),
     ],
   });
 }
@@ -85,6 +113,16 @@ function sharedObjectInspector(objectId: string, open: boolean, _rerender: () =>
       say(result.ok ? `${result.summary} — 되돌리기로 취소할 수 있다` : `실패: ${result.summary ?? ""}`);
     });
   });
+  const preview = def?.preview
+    ? el("div", {
+      class: "spatial-object-simple-preview",
+      dataset: { testid: "spatial-object-simple-preview" },
+      children: [el("img", {
+        class: "spatial-card-image spatial-object-simple-art",
+        attrs: { src: def.preview, alt: "", draggable: "false", decoding: "async" },
+      })],
+    })
+    : null;
   return el("aside", {
     class: `spatial-inspector${open ? " is-open" : ""}`,
     attrs: { "aria-label": "속성", id: "spatial-inspector" },
@@ -92,6 +130,7 @@ function sharedObjectInspector(objectId: string, open: boolean, _rerender: () =>
     children: def ? [
       el("h3", { class: "spatial-inspector-name", text: def.name }),
       el("p", { class: "spatial-inspector-sub", text: "공용 오브젝트" }),
+      ...(preview ? [preview] : []),
       el("p", { class: "spatial-inspector-sub", text: `어디 곁에: ${def.owner}`, dataset: { testid: "shared-object-owner" } }),
       facts([["크기", `${def.width}×${def.height}칸`], ["타일셋", def.tilesetId], ["통행", def.passage], ["태그", def.tags.join(", ")], ["조수", `stamp_object({objectId:'${def.id}', mapId, x, y})`]]),
       el("div", { class: "spatial-object-actions", children: [stamp, el("button", { class: "spatial-action", text: "조수에게 시키기", attrs: { type: "button" },
@@ -120,7 +159,7 @@ export function renderSpatialObjectsCanvas(
       children: [el("div", { class: "spatial-canvas-empty" })],
     });
   }
-  const art = renderSpatialCardThumb(card);
+  const art = softenPendingCanvas(renderSpatialCardThumb(card));
   art.classList.add("spatial-canvas-art", "spatial-object-stage-art");
   art.dataset.testid = "spatial-object-stage-art";
   return el("div", {
@@ -145,15 +184,8 @@ export function renderSpatialObjectsInspector(
   }
   if (card.sharedObjectId) return sharedObjectInspector(card.sharedObjectId, open, rerender);
   const target = objectDraftTarget(card);
-  if (!target) {
-    return el("aside", {
-      class: `spatial-inspector${open ? " is-open" : ""}`,
-      attrs: { "aria-label": "속성", id: "spatial-inspector" },
-      dataset: { testid: "spatial-inspector" },
-      children: [el("h3", { class: "spatial-inspector-name", text: card.name })],
-    });
-  }
-  if (!spatialAdvancedEdit()) return simpleObjectInspector(card, open, rerender);
+  if (!target) return simpleObjectInspector(card, open, rerender, false);
+  if (!spatialAdvancedEdit()) return simpleObjectInspector(card, open, rerender, true);
   const design = target.libraryId
     ? visibleAuthoringProject().spatialAuthoring?.library.objects[target.libraryId]
     : undefined;

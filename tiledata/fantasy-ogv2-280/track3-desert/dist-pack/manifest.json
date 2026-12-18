@@ -1,0 +1,4815 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "사막 오아시스·실크로드 바자르·피라미드 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 사막 오아시스·실크로드 바자르·피라미드 기물 20종 (20종, fable-city.json)",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_fantasy-280-t3-desert": {
+        "id": "tex_fantasy-280-t3-desert",
+        "name": "fantasy-280-t3-desert.png",
+        "kind": "tileset",
+        "blob": "547a622db20b03972a65d661927f8028c01a836ac40b05964e7cc209a9f99184",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 96,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 132
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-280-t3-desert": {
+        "id": "ts_fantasy-280-t3-desert",
+        "name": "사막 오아시스·실크로드 바자르·피라미드 기물 20종",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-280-t3-desert"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 132,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (1,1)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (2,1)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (3,1)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (1,2)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (2,2)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (3,2)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (1,3)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (2,3)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "실크로드 진홍 페르시아 양탄자 매대 (3,3)",
+            "description": "Part of kit de-ogv2-magic-carpet-merchant-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "양탄자",
+              "매대",
+              "실크로드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (1,1)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (2,1)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (3,1)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (1,2)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (2,2)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (3,2)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (1,3)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (2,3)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 요술램프와 색유리 등불 세공점 (3,3)",
+            "description": "Part of kit de-ogv2-brass-lamp-lantern-stall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "요술램프",
+              "등불",
+              "황동"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 방석과 황동 물담배 찻집 좌석 (1,1)",
+            "description": "Part of kit de-ogv2-jeweled-hookah-cushion-lounge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "찻집",
+              "방석",
+              "물담배",
+              "휴식처"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 방석과 황동 물담배 찻집 좌석 (2,1)",
+            "description": "Part of kit de-ogv2-jeweled-hookah-cushion-lounge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "찻집",
+              "방석",
+              "물담배",
+              "휴식처"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 방석과 황동 물담배 찻집 좌석 (3,1)",
+            "description": "Part of kit de-ogv2-jeweled-hookah-cushion-lounge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "찻집",
+              "방석",
+              "물담배",
+              "휴식처"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 방석과 황동 물담배 찻집 좌석 (1,2)",
+            "description": "Part of kit de-ogv2-jeweled-hookah-cushion-lounge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "찻집",
+              "방석",
+              "물담배",
+              "휴식처"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 방석과 황동 물담배 찻집 좌석 (2,2)",
+            "description": "Part of kit de-ogv2-jeweled-hookah-cushion-lounge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "찻집",
+              "방석",
+              "물담배",
+              "휴식처"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 방석과 황동 물담배 찻집 좌석 (3,2)",
+            "description": "Part of kit de-ogv2-jeweled-hookah-cushion-lounge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "찻집",
+              "방석",
+              "물담배",
+              "휴식처"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 아치지붕 도르래 오아시스 우물 (1,1)",
+            "description": "Part of kit de-ogv2-turquoise-tile-dome-well. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "판타지우물",
+              "청록타일",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 아치지붕 도르래 오아시스 우물 (2,1)",
+            "description": "Part of kit de-ogv2-turquoise-tile-dome-well. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "판타지우물",
+              "청록타일",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 아치지붕 도르래 오아시스 우물 (1,2)",
+            "description": "Part of kit de-ogv2-turquoise-tile-dome-well. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "판타지우물",
+              "청록타일",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 아치지붕 도르래 오아시스 우물 (2,2)",
+            "description": "Part of kit de-ogv2-turquoise-tile-dome-well. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "판타지우물",
+              "청록타일",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 아치지붕 도르래 오아시스 우물 (1,3)",
+            "description": "Part of kit de-ogv2-turquoise-tile-dome-well. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "판타지우물",
+              "청록타일",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 타일 아치지붕 도르래 오아시스 우물 (2,3)",
+            "description": "Part of kit de-ogv2-turquoise-tile-dome-well. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "판타지우물",
+              "청록타일",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (1,1)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (2,1)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (3,1)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (1,2)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (2,2)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (3,2)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (1,3)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (2,3)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금실 비단 차양 대상 귀족 가마 (3,3)",
+            "description": "Part of kit de-ogv2-caravan-royal-howdah-litter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "대상",
+              "가마",
+              "귀족",
+              "비단차양"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기하학 무늬 테라코타 암포라 단지군 (1,1)",
+            "description": "Part of kit de-ogv2-terracotta-olive-amphora-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "암포라",
+              "테라코타",
+              "항아리",
+              "올리브"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기하학 무늬 테라코타 암포라 단지군 (2,1)",
+            "description": "Part of kit de-ogv2-terracotta-olive-amphora-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "암포라",
+              "테라코타",
+              "항아리",
+              "올리브"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기하학 무늬 테라코타 암포라 단지군 (1,2)",
+            "description": "Part of kit de-ogv2-terracotta-olive-amphora-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "암포라",
+              "테라코타",
+              "항아리",
+              "올리브"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "기하학 무늬 테라코타 암포라 단지군 (2,2)",
+            "description": "Part of kit de-ogv2-terracotta-olive-amphora-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "암포라",
+              "테라코타",
+              "항아리",
+              "올리브"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 홀을 쥔 흑요석 자칼 수호신상 (1,1)",
+            "description": "Part of kit de-ogv2-golden-anubis-guardian-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "수호신상",
+              "흑요석",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 홀을 쥔 흑요석 자칼 수호신상 (2,1)",
+            "description": "Part of kit de-ogv2-golden-anubis-guardian-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "수호신상",
+              "흑요석",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 홀을 쥔 흑요석 자칼 수호신상 (1,2)",
+            "description": "Part of kit de-ogv2-golden-anubis-guardian-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "수호신상",
+              "흑요석",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 홀을 쥔 흑요석 자칼 수호신상 (2,2)",
+            "description": "Part of kit de-ogv2-golden-anubis-guardian-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "수호신상",
+              "흑요석",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 홀을 쥔 흑요석 자칼 수호신상 (1,3)",
+            "description": "Part of kit de-ogv2-golden-anubis-guardian-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "수호신상",
+              "흑요석",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 홀을 쥔 흑요석 자칼 수호신상 (2,3)",
+            "description": "Part of kit de-ogv2-golden-anubis-guardian-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "수호신상",
+              "흑요석",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (1,1)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (2,1)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (1,2)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (2,2)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (1,3)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (2,3)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (1,4)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청금석 태양원반 사암 오벨리스크 (2,4)",
+            "description": "Part of kit de-ogv2-lapis-scarab-obelisk-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "오벨리스크",
+              "청금석",
+              "사암"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네메스 두건 쓴 사암 스핑크스 석상 (1,1)",
+            "description": "Part of kit de-ogv2-sandstone-sphinx-lion-idol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "스핑크스",
+              "사암석상",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네메스 두건 쓴 사암 스핑크스 석상 (2,1)",
+            "description": "Part of kit de-ogv2-sandstone-sphinx-lion-idol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "스핑크스",
+              "사암석상",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네메스 두건 쓴 사암 스핑크스 석상 (3,1)",
+            "description": "Part of kit de-ogv2-sandstone-sphinx-lion-idol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "스핑크스",
+              "사암석상",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네메스 두건 쓴 사암 스핑크스 석상 (1,2)",
+            "description": "Part of kit de-ogv2-sandstone-sphinx-lion-idol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "스핑크스",
+              "사암석상",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네메스 두건 쓴 사암 스핑크스 석상 (2,2)",
+            "description": "Part of kit de-ogv2-sandstone-sphinx-lion-idol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "스핑크스",
+              "사암석상",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네메스 두건 쓴 사암 스핑크스 석상 (3,2)",
+            "description": "Part of kit de-ogv2-sandstone-sphinx-lion-idol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "스핑크스",
+              "사암석상",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (1,1)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (2,1)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (3,1)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (4,1)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (1,2)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (2,2)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (3,2)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (4,2)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (1,3)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주홍과 청색 비단 천막 바자르 아치문 (4,3)",
+            "description": "Part of kit de-ogv2-bazaar-silk-canopy-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "아치문",
+              "비단차양",
+              "시장입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 타일 수반 궁정 팔각 분수대 (2,1)",
+            "description": "Part of kit de-ogv2-oasis-peacock-mosaic-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "궁정",
+              "분수대",
+              "모자이크"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 타일 수반 궁정 팔각 분수대 (1,2)",
+            "description": "Part of kit de-ogv2-oasis-peacock-mosaic-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "궁정",
+              "분수대",
+              "모자이크"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 타일 수반 궁정 팔각 분수대 (2,2)",
+            "description": "Part of kit de-ogv2-oasis-peacock-mosaic-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "궁정",
+              "분수대",
+              "모자이크"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 타일 수반 궁정 팔각 분수대 (3,2)",
+            "description": "Part of kit de-ogv2-oasis-peacock-mosaic-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "궁정",
+              "분수대",
+              "모자이크"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 타일 수반 궁정 팔각 분수대 (1,3)",
+            "description": "Part of kit de-ogv2-oasis-peacock-mosaic-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "궁정",
+              "분수대",
+              "모자이크"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 타일 수반 궁정 팔각 분수대 (2,3)",
+            "description": "Part of kit de-ogv2-oasis-peacock-mosaic-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "궁정",
+              "분수대",
+              "모자이크"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 타일 수반 궁정 팔각 분수대 (3,3)",
+            "description": "Part of kit de-ogv2-oasis-peacock-mosaic-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "궁정",
+              "분수대",
+              "모자이크"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (1,1)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (2,1)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (3,1)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (4,1)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (1,2)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (2,2)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (3,2)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (4,2)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (1,3)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (2,3)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (3,3)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 직조 천 유목민 베두인 천막 (4,3)",
+            "description": "Part of kit de-ogv2-desert-nomad-striped-tent. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유목민",
+              "천막",
+              "베두인",
+              "야영지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "투각 뚜껑 유향 연기 황금 향로대 (1,1)",
+            "description": "Part of kit de-ogv2-frankincense-gold-burner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "향로",
+              "유향",
+              "황금세공"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "투각 뚜껑 유향 연기 황금 향로대 (1,2)",
+            "description": "Part of kit de-ogv2-frankincense-gold-burner. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "향로",
+              "유향",
+              "황금세공"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대추야자와 석류 야자잎 과일 바구니대 (1,1)",
+            "description": "Part of kit de-ogv2-date-harvest-wicker-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "대추야자",
+              "석류",
+              "과일바구니"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대추야자와 석류 야자잎 과일 바구니대 (2,1)",
+            "description": "Part of kit de-ogv2-date-harvest-wicker-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "대추야자",
+              "석류",
+              "과일바구니"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대추야자와 석류 야자잎 과일 바구니대 (1,2)",
+            "description": "Part of kit de-ogv2-date-harvest-wicker-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "대추야자",
+              "석류",
+              "과일바구니"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "대추야자와 석류 야자잎 과일 바구니대 (2,2)",
+            "description": "Part of kit de-ogv2-date-harvest-wicker-crates. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "대추야자",
+              "석류",
+              "과일바구니"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "망치질 구리 쟁반과 주전자 세공 가판 (1,1)",
+            "description": "Part of kit de-ogv2-copper-smith-hammered-tray-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "구리세공",
+              "쟁반",
+              "황동주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "망치질 구리 쟁반과 주전자 세공 가판 (2,1)",
+            "description": "Part of kit de-ogv2-copper-smith-hammered-tray-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "구리세공",
+              "쟁반",
+              "황동주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "망치질 구리 쟁반과 주전자 세공 가판 (3,1)",
+            "description": "Part of kit de-ogv2-copper-smith-hammered-tray-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "구리세공",
+              "쟁반",
+              "황동주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "망치질 구리 쟁반과 주전자 세공 가판 (1,2)",
+            "description": "Part of kit de-ogv2-copper-smith-hammered-tray-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "구리세공",
+              "쟁반",
+              "황동주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "망치질 구리 쟁반과 주전자 세공 가판 (2,2)",
+            "description": "Part of kit de-ogv2-copper-smith-hammered-tray-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "구리세공",
+              "쟁반",
+              "황동주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "망치질 구리 쟁반과 주전자 세공 가판 (3,2)",
+            "description": "Part of kit de-ogv2-copper-smith-hammered-tray-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바자르",
+              "구리세공",
+              "쟁반",
+              "황동주전자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼각 흰 돛 사막 모래바다 바람썰매 (1,1)",
+            "description": "Part of kit de-ogv2-sand-sail-wind-skiff. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바람썰매",
+              "모래바다",
+              "삼각돛",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼각 흰 돛 사막 모래바다 바람썰매 (2,1)",
+            "description": "Part of kit de-ogv2-sand-sail-wind-skiff. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바람썰매",
+              "모래바다",
+              "삼각돛",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼각 흰 돛 사막 모래바다 바람썰매 (3,1)",
+            "description": "Part of kit de-ogv2-sand-sail-wind-skiff. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바람썰매",
+              "모래바다",
+              "삼각돛",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼각 흰 돛 사막 모래바다 바람썰매 (1,2)",
+            "description": "Part of kit de-ogv2-sand-sail-wind-skiff. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바람썰매",
+              "모래바다",
+              "삼각돛",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼각 흰 돛 사막 모래바다 바람썰매 (2,2)",
+            "description": "Part of kit de-ogv2-sand-sail-wind-skiff. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바람썰매",
+              "모래바다",
+              "삼각돛",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "삼각 흰 돛 사막 모래바다 바람썰매 (3,2)",
+            "description": "Part of kit de-ogv2-sand-sail-wind-skiff. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "바람썰매",
+              "모래바다",
+              "삼각돛",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "자개와 상아 별무늬 상감 삼나무 옷장 (1,1)",
+            "description": "Part of kit de-ogv2-palace-ivory-inlay-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "옷장",
+              "상아상감",
+              "삼나무가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "자개와 상아 별무늬 상감 삼나무 옷장 (2,1)",
+            "description": "Part of kit de-ogv2-palace-ivory-inlay-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "옷장",
+              "상아상감",
+              "삼나무가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "자개와 상아 별무늬 상감 삼나무 옷장 (1,2)",
+            "description": "Part of kit de-ogv2-palace-ivory-inlay-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "옷장",
+              "상아상감",
+              "삼나무가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "자개와 상아 별무늬 상감 삼나무 옷장 (2,2)",
+            "description": "Part of kit de-ogv2-palace-ivory-inlay-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "옷장",
+              "상아상감",
+              "삼나무가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "자개와 상아 별무늬 상감 삼나무 옷장 (1,3)",
+            "description": "Part of kit de-ogv2-palace-ivory-inlay-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "옷장",
+              "상아상감",
+              "삼나무가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "자개와 상아 별무늬 상감 삼나무 옷장 (2,3)",
+            "description": "Part of kit de-ogv2-palace-ivory-inlay-wardrobe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "궁정",
+              "옷장",
+              "상아상감",
+              "삼나무가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네 개 설화석고 수호단지 금테 묘실궤 (1,1)",
+            "description": "Part of kit de-ogv2-canopic-alabaster-jar-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "설화석고",
+              "수호단지",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네 개 설화석고 수호단지 금테 묘실궤 (2,1)",
+            "description": "Part of kit de-ogv2-canopic-alabaster-jar-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "설화석고",
+              "수호단지",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네 개 설화석고 수호단지 금테 묘실궤 (1,2)",
+            "description": "Part of kit de-ogv2-canopic-alabaster-jar-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "설화석고",
+              "수호단지",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네 개 설화석고 수호단지 금테 묘실궤 (2,2)",
+            "description": "Part of kit de-ogv2-canopic-alabaster-jar-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "유적",
+              "설화석고",
+              "수호단지",
+              "피라미드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 천문가 대형 황동 아스트롤라베 (1,1)",
+            "description": "Part of kit de-ogv2-mirage-starlight-astrolabe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "천문기",
+              "아스트롤라베",
+              "황동",
+              "별자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 천문가 대형 황동 아스트롤라베 (2,1)",
+            "description": "Part of kit de-ogv2-mirage-starlight-astrolabe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "천문기",
+              "아스트롤라베",
+              "황동",
+              "별자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 천문가 대형 황동 아스트롤라베 (1,2)",
+            "description": "Part of kit de-ogv2-mirage-starlight-astrolabe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "천문기",
+              "아스트롤라베",
+              "황동",
+              "별자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 천문가 대형 황동 아스트롤라베 (2,2)",
+            "description": "Part of kit de-ogv2-mirage-starlight-astrolabe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "천문기",
+              "아스트롤라베",
+              "황동",
+              "별자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 천문가 대형 황동 아스트롤라베 (1,3)",
+            "description": "Part of kit de-ogv2-mirage-starlight-astrolabe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "천문기",
+              "아스트롤라베",
+              "황동",
+              "별자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사막 천문가 대형 황동 아스트롤라베 (2,3)",
+            "description": "Part of kit de-ogv2-mirage-starlight-astrolabe. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "천문기",
+              "아스트롤라베",
+              "황동",
+              "별자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 그물 해먹과 황동찻상 그늘 쉼터 (1,1)",
+            "description": "Part of kit de-ogv2-oasis-palm-hammock-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "해먹",
+              "쉼터",
+              "황동찻상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 그물 해먹과 황동찻상 그늘 쉼터 (2,1)",
+            "description": "Part of kit de-ogv2-oasis-palm-hammock-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "해먹",
+              "쉼터",
+              "황동찻상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 그물 해먹과 황동찻상 그늘 쉼터 (3,1)",
+            "description": "Part of kit de-ogv2-oasis-palm-hammock-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "해먹",
+              "쉼터",
+              "황동찻상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 그물 해먹과 황동찻상 그늘 쉼터 (1,2)",
+            "description": "Part of kit de-ogv2-oasis-palm-hammock-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "해먹",
+              "쉼터",
+              "황동찻상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 그물 해먹과 황동찻상 그늘 쉼터 (2,2)",
+            "description": "Part of kit de-ogv2-oasis-palm-hammock-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "해먹",
+              "쉼터",
+              "황동찻상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 그물 해먹과 황동찻상 그늘 쉼터 (3,2)",
+            "description": "Part of kit de-ogv2-oasis-palm-hammock-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "desert_east",
+              "object-gen-v2",
+              "사막",
+              "오아시스",
+              "해먹",
+              "쉼터",
+              "황동찻상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "de-ogv2-magic-carpet-merchant-stall",
+            "kind": "section",
+            "name": "실크로드 진홍 페르시아 양탄자 매대",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  8
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "삼나무 틀에 진홍과 청금석 무늬 양탄자를 걸고 접은 융단을 쌓은 상점 매대",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "바자르",
+                "양탄자",
+                "매대",
+                "실크로드",
+                "실크로드 진홍 페르시아 양탄자 매대",
+                "de-ogv2-magic-carpet-merchant-stall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-brass-lamp-lantern-stall",
+            "kind": "section",
+            "name": "황금 요술램프와 색유리 등불 세공점",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16,
+                  17
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "줄무늬 차양 아래 황금 기름램프와 모자이크 색유리 등불을 진열한 공방 매대",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "바자르",
+                "요술램프",
+                "등불",
+                "황동",
+                "황금 요술램프와 색유리 등불 세공점",
+                "de-ogv2-brass-lamp-lantern-stall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-jeweled-hookah-cushion-lounge",
+            "kind": "section",
+            "name": "비단 방석과 황동 물담배 찻집 좌석",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19,
+                  20
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  21,
+                  22,
+                  23
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "킬림 깔개 위에 진홍과 청록 비단 방석, 팔각 황동상과 유리 물담배를 둔 좌석",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "찻집",
+                "방석",
+                "물담배",
+                "휴식처",
+                "비단 방석과 황동 물담배 찻집 좌석",
+                "de-ogv2-jeweled-hookah-cushion-lounge"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-turquoise-tile-dome-well",
+            "kind": "section",
+            "name": "청록 타일 아치지붕 도르래 오아시스 우물",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  26,
+                  27
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "유약 바른 청록 타일 돔 지붕과 황동 도르래, 구리 물주전자를 갖춘 사암 우물",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "오아시스",
+                "판타지우물",
+                "청록타일",
+                "사암",
+                "청록 타일 아치지붕 도르래 오아시스 우물",
+                "de-ogv2-turquoise-tile-dome-well"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-caravan-royal-howdah-litter",
+            "kind": "section",
+            "name": "금실 비단 차양 대상 귀족 가마",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31,
+                  32
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34,
+                  35
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37,
+                  38
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "운반 장대 위에 진홍 비단 휘장과 황금 술 장식 지붕을 얹은 화려한 귀족 가마",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "대상",
+                "가마",
+                "귀족",
+                "비단차양",
+                "금실 비단 차양 대상 귀족 가마",
+                "de-ogv2-caravan-royal-howdah-litter"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-terracotta-olive-amphora-cluster",
+            "kind": "section",
+            "name": "기하학 무늬 테라코타 암포라 단지군",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  41,
+                  42
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "갈대 자리 위에 기하학 무늬 손잡이 암포라 세 개와 올리브 단지, 국자를 모은 소품",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "암포라",
+                "테라코타",
+                "항아리",
+                "올리브",
+                "기하학 무늬 테라코타 암포라 단지군",
+                "de-ogv2-terracotta-olive-amphora-cluster"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-golden-anubis-guardian-statue",
+            "kind": "section",
+            "name": "황금 홀을 쥔 흑요석 자칼 수호신상",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  44
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  45,
+                  46
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  47,
+                  48
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "계단형 사암 기단 위에서 황금 목장식과 지팡이를 쥔 검은 흑요석 자칼 신상",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "유적",
+                "수호신상",
+                "흑요석",
+                "피라미드",
+                "황금 홀을 쥔 흑요석 자칼 수호신상",
+                "de-ogv2-golden-anubis-guardian-statue"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-lapis-scarab-obelisk-tall",
+            "kind": "section",
+            "name": "청금석 태양원반 사암 오벨리스크",
+            "width": 2,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  50
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  51,
+                  52
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  56
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도금 피라미드 꼭대기와 청금석 풍뎅이 원반, 고대 그림문자를 새긴 사암 방첨탑",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "유적",
+                "오벨리스크",
+                "청금석",
+                "사암",
+                "청금석 태양원반 사암 오벨리스크",
+                "de-ogv2-lapis-scarab-obelisk-tall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-sandstone-sphinx-lion-idol",
+            "kind": "section",
+            "name": "네메스 두건 쓴 사암 스핑크스 석상",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  57,
+                  58,
+                  59
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  60,
+                  61,
+                  62
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "줄무늬 왕실 두건을 쓰고 앞발을 뻗은 채 모래언덕에 엎드린 풍화된 사암 스핑크스",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "유적",
+                "스핑크스",
+                "사암석상",
+                "피라미드",
+                "네메스 두건 쓴 사암 스핑크스 석상",
+                "de-ogv2-sandstone-sphinx-lion-idol"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-bazaar-silk-canopy-arch",
+            "kind": "section",
+            "name": "주홍과 청색 비단 천막 바자르 아치문",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  64,
+                  65,
+                  66
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  67,
+                  68,
+                  69,
+                  70
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  71,
+                  -1,
+                  -1,
+                  72
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "조각 사암 기둥 사이에 주홍과 푸른 비단 차양, 황동 등불을 드리운 시장 입구 아치",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "바자르",
+                "아치문",
+                "비단차양",
+                "시장입구",
+                "주홍과 청색 비단 천막 바자르 아치문",
+                "de-ogv2-bazaar-silk-canopy-arch"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-oasis-peacock-mosaic-fountain",
+            "kind": "section",
+            "name": "공작 타일 수반 궁정 팔각 분수대",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  73,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  74,
+                  75,
+                  76
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78,
+                  79
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청록과 청금석 모자이크 팔각 수반 한가운데 황동 연꽃 노즐에서 물이 솟는 분수대",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "오아시스",
+                "궁정",
+                "분수대",
+                "모자이크",
+                "공작 타일 수반 궁정 팔각 분수대",
+                "de-ogv2-oasis-peacock-mosaic-fountain"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-desert-nomad-striped-tent",
+            "kind": "section",
+            "name": "검붉은 직조 천 유목민 베두인 천막",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81,
+                  82,
+                  83
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  84,
+                  85,
+                  86,
+                  87
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89,
+                  90,
+                  91
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "나무 지주대로 세운 검붉고 흰 줄무늬 직조 천막과 문 앞 양탄자, 황동 주전자",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "유목민",
+                "천막",
+                "베두인",
+                "야영지",
+                "검붉은 직조 천 유목민 베두인 천막",
+                "de-ogv2-desert-nomad-striped-tent"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-frankincense-gold-burner",
+            "kind": "section",
+            "name": "투각 뚜껑 유향 연기 황금 향로대",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  92
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  93
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "세 발 받침과 별무늬 투각 뚜껑 사이로 붉은 숯불과 은은한 유향 연기가 피는 향로",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "궁정",
+                "향로",
+                "유향",
+                "황금세공",
+                "투각 뚜껑 유향 연기 황금 향로대",
+                "de-ogv2-frankincense-gold-burner"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-date-harvest-wicker-crates",
+            "kind": "section",
+            "name": "대추야자와 석류 야자잎 과일 바구니대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  96,
+                  97
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "엮은 야자잎 바구니마다 호박빛 대추야자와 붉은 석류, 푸른 무화과를 가득 담은 매대",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "바자르",
+                "대추야자",
+                "석류",
+                "과일바구니",
+                "대추야자와 석류 야자잎 과일 바구니대",
+                "de-ogv2-date-harvest-wicker-crates"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-copper-smith-hammered-tray-rack",
+            "kind": "section",
+            "name": "망치질 구리 쟁반과 주전자 세공 가판",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  98,
+                  99,
+                  100
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "문양 새긴 둥근 구리 쟁반들과 긴 부리 황동 커피 주전자, 잔을 진열한 세공 가판",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "바자르",
+                "구리세공",
+                "쟁반",
+                "황동주전자",
+                "망치질 구리 쟁반과 주전자 세공 가판",
+                "de-ogv2-copper-smith-hammered-tray-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-sand-sail-wind-skiff",
+            "kind": "section",
+            "name": "삼각 흰 돛 사막 모래바다 바람썰매",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105,
+                  106
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  107,
+                  108,
+                  109
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청동 덧신을 댄 날렵한 나무 선체에 붉은 줄무늬 삼각 돛과 조타봉을 단 모래 썰매",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "바람썰매",
+                "모래바다",
+                "삼각돛",
+                "탈것",
+                "삼각 흰 돛 사막 모래바다 바람썰매",
+                "de-ogv2-sand-sail-wind-skiff"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-palace-ivory-inlay-wardrobe",
+            "kind": "section",
+            "name": "자개와 상아 별무늬 상감 삼나무 옷장",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  110,
+                  111
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  112,
+                  113
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  114,
+                  115
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "뾰족아치 문짝에 상아와 자개 기하학 별무늬를 박고 황동 손잡이를 단 궁정 삼나무 옷장",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "궁정",
+                "옷장",
+                "상아상감",
+                "삼나무가구",
+                "자개와 상아 별무늬 상감 삼나무 옷장",
+                "de-ogv2-palace-ivory-inlay-wardrobe"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-canopic-alabaster-jar-chest",
+            "kind": "section",
+            "name": "네 개 설화석고 수호단지 금테 묘실궤",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  116,
+                  117
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  118,
+                  119
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금테 두른 열린 삼나무 궤짝 안에 동물 머리 뚜껑의 흰 설화석고 단지 넷을 담은 유물",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "유적",
+                "설화석고",
+                "수호단지",
+                "피라미드",
+                "네 개 설화석고 수호단지 금테 묘실궤",
+                "de-ogv2-canopic-alabaster-jar-chest"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-mirage-starlight-astrolabe",
+            "kind": "section",
+            "name": "사막 천문가 대형 황동 아스트롤라베",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  120,
+                  121
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  122,
+                  123
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  124,
+                  125
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "모자이크 석재 기단 위에 정교한 눈금 고리와 조준 막대를 맞물린 대형 황동 천문기",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "천문기",
+                "아스트롤라베",
+                "황동",
+                "별자리",
+                "사막 천문가 대형 황동 아스트롤라베",
+                "de-ogv2-mirage-starlight-astrolabe"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "de-ogv2-oasis-palm-hammock-shade",
+            "kind": "section",
+            "name": "비단 그물 해먹과 황동찻상 그늘 쉼터",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  127,
+                  128
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  129,
+                  130,
+                  131
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "조각 나무 기둥 사이에 술 달린 진홍 비단 해먹을 매고 작은 황동 찻상을 곁들인 쉼터",
+              "placementRules": "",
+              "tags": [
+                "desert_east",
+                "object-gen-v2",
+                "사막",
+                "오아시스",
+                "해먹",
+                "쉼터",
+                "황동찻상",
+                "비단 그물 해먹과 황동찻상 그늘 쉼터",
+                "de-ogv2-oasis-palm-hammock-shade"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "4e14eccc7deda1b8d7c1731d1d25493de82822db8a1b80283cf7b2a23bcd298f"
+  ],
+  "blobs": [
+    {
+      "sha256": "547a622db20b03972a65d661927f8028c01a836ac40b05964e7cc209a9f99184",
+      "mime": "image/png",
+      "bytes": 18609
+    },
+    {
+      "sha256": "4e14eccc7deda1b8d7c1731d1d25493de82822db8a1b80283cf7b2a23bcd298f",
+      "mime": "image/png",
+      "bytes": 22439
+    }
+  ]
+}

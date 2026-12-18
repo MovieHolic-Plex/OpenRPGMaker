@@ -87,6 +87,8 @@ export type Splash = {
   readonly painted: Promise<void>;
   /** 스플래시가 아직 떠 있는가. */
   readonly open: () => boolean;
+  /** 진행 안내 문구를 바꾼다(업데이트 직후 부팅 등). */
+  readonly setStatus?: (message: string) => void;
   /** 오류를 보이고 단추를 연다. 「다시 시도」는 onRetry 를 부른다. */
   readonly fail: (detail: string) => void;
   /** 큰 창이 보였다 — 살짝 사라지며 닫는다. */
@@ -150,6 +152,10 @@ export function openSplash(options: { readonly rendererDir: string; readonly ico
   return {
     painted,
     open: () => !window.isDestroyed(),
+    setStatus: (message) => {
+      if (window.isDestroyed()) return;
+      run(`window.__splash&&__splash.status(${JSON.stringify(message)})`);
+    },
     fail: (detail) => {
       clearTimeout(slowTimer);
       if (window.isDestroyed()) return;

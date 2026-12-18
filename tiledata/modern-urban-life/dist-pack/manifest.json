@@ -1,0 +1,6037 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "현대 도시 녹지·거리 활력 & 4프레임 모션 팩 (36종)",
+  "summary": "Carbon Medium 3/4 modern_city Urban Greenery & Street-Life Pack (36 sprites, fable-city locked)",
+  "description": "현대 도시 녹지·거리 활력 변형 & 4프레임 모션 팩 (36종 — 본체 20종 + 개체 변형 16종)",
+  "tags": [
+    "modern-city",
+    "urban-life",
+    "가로수",
+    "거리",
+    "공원",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_modern-urban-life-36": {
+        "id": "tex_modern-urban-life-36",
+        "name": "modern-urban-life-36.png",
+        "kind": "tileset",
+        "blob": "99a53414db24806688ce33d890bd10e62975235a22feb6e9ae048420fe86e871",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 96,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 137
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_modern-urban-life-36": {
+        "id": "ts_modern-urban-life-36",
+        "name": "현대 도시 녹지·거리 활력 & 4프레임 모션 팩 (36종)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_modern-urban-life-36"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 137,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "도심 황금 은행나무 가로수 (1,1)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 (2,1)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 (1,2)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 (2,2)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 (1,3)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 (2,3)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 (1,1)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 (2,1)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 (1,2)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 (2,2)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 (1,3)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 (2,3)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 (1,1)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 (2,1)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 (1,2)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 (2,2)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 (1,3)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 (2,3)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 (1,1)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 (2,1)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 (1,2)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 (2,2)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정형 회양목 경계 화분 (1,1)",
+            "description": "Part of kit mc-ul-planter-boxwood-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "정형 회양목 경계 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정형 회양목 경계 화분 (2,1)",
+            "description": "Part of kit mc-ul-planter-boxwood-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "정형 회양목 경계 화분"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 광장 원형 분수대 (1,1)",
+            "description": "Part of kit mc-ul-water-plaza-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "animated",
+              "도심 광장 원형 분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 광장 원형 분수대 (2,1)",
+            "description": "Part of kit mc-ul-water-plaza-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "animated",
+              "도심 광장 원형 분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 광장 원형 분수대 (3,1)",
+            "description": "Part of kit mc-ul-water-plaza-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "animated",
+              "도심 광장 원형 분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 광장 원형 분수대 (1,2)",
+            "description": "Part of kit mc-ul-water-plaza-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "animated",
+              "도심 광장 원형 분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 광장 원형 분수대 (2,2)",
+            "description": "Part of kit mc-ul-water-plaza-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "animated",
+              "도심 광장 원형 분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 광장 원형 분수대 (3,2)",
+            "description": "Part of kit mc-ul-water-plaza-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "animated",
+              "도심 광장 원형 분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 비단잉어 수경 연못 (1,1)",
+            "description": "Part of kit mc-ul-water-park-koi-pond. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 비단잉어 수경 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 비단잉어 수경 연못 (2,1)",
+            "description": "Part of kit mc-ul-water-park-koi-pond. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 비단잉어 수경 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 비단잉어 수경 연못 (3,1)",
+            "description": "Part of kit mc-ul-water-park-koi-pond. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 비단잉어 수경 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 비단잉어 수경 연못 (1,2)",
+            "description": "Part of kit mc-ul-water-park-koi-pond. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 비단잉어 수경 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 비단잉어 수경 연못 (2,2)",
+            "description": "Part of kit mc-ul-water-park-koi-pond. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 비단잉어 수경 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 비단잉어 수경 연못 (3,2)",
+            "description": "Part of kit mc-ul-water-park-koi-pond. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "water",
+              "수경",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 비단잉어 수경 연못"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 (1,1)",
+            "description": "Part of kit mc-ul-street-cafe-parasol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 (2,1)",
+            "description": "Part of kit mc-ul-street-cafe-parasol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 (1,2)",
+            "description": "Part of kit mc-ul-street-cafe-parasol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 (2,2)",
+            "description": "Part of kit mc-ul-street-cafe-parasol. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 음료 자판기 (1,1)",
+            "description": "Part of kit mc-ul-street-led-vending. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "네온 음료 자판기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 음료 자판기 (1,2)",
+            "description": "Part of kit mc-ul-street-led-vending. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "네온 음료 자판기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상가 외벽 실외기 환풍 유닛 (1,1)",
+            "description": "Part of kit mc-ul-street-ac-fan-unit. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "상가 외벽 실외기 환풍 유닛"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "상가 외벽 실외기 환풍 유닛 (1,2)",
+            "description": "Part of kit mc-ul-street-ac-fan-unit. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "상가 외벽 실외기 환풍 유닛"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야시장 포장마차 스트링 전구대 (1,1)",
+            "description": "Part of kit mc-ul-street-pojang-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "야시장 포장마차 스트링 전구대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야시장 포장마차 스트링 전구대 (2,1)",
+            "description": "Part of kit mc-ul-street-pojang-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "야시장 포장마차 스트링 전구대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야시장 포장마차 스트링 전구대 (1,2)",
+            "description": "Part of kit mc-ul-street-pojang-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "야시장 포장마차 스트링 전구대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "야시장 포장마차 스트링 전구대 (2,2)",
+            "description": "Part of kit mc-ul-street-pojang-lantern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "야시장 포장마차 스트링 전구대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 (1,1)",
+            "description": "Part of kit mc-ul-street-banner-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 (1,2)",
+            "description": "Part of kit mc-ul-street-banner-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 (1,3)",
+            "description": "Part of kit mc-ul-street-banner-flag. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하철 환기구 수증기 그레이트 (1,1)",
+            "description": "Part of kit mc-ul-street-steam-grate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "decal",
+              "animated",
+              "지하철 환기구 수증기 그레이트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하철 환기구 수증기 그레이트 (2,1)",
+            "description": "Part of kit mc-ul-street-steam-grate. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "decal",
+              "animated",
+              "지하철 환기구 수증기 그레이트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스마트 버스정류장 도착안내기 (1,1)",
+            "description": "Part of kit mc-ul-street-bus-stop-led. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "스마트 버스정류장 도착안내기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "스마트 버스정류장 도착안내기 (1,2)",
+            "description": "Part of kit mc-ul-street-bus-stop-led. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "스마트 버스정류장 도착안내기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "보행자 횡단보도 LED 신호등 (1,1)",
+            "description": "Part of kit mc-ul-street-crosswalk-signal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "보행자 횡단보도 LED 신호등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "보행자 횡단보도 LED 신호등 (1,2)",
+            "description": "Part of kit mc-ul-street-crosswalk-signal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "보행자 횡단보도 LED 신호등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 음수대 수전 (1,1)",
+            "description": "Part of kit mc-ul-park-drinking-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 음수대 수전"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도시공원 음수대 수전 (1,2)",
+            "description": "Part of kit mc-ul-park-drinking-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "park",
+              "공원",
+              "animated",
+              "도시공원 음수대 수전"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공원 목재 벤치와 비둘기 (1,1)",
+            "description": "Part of kit mc-ul-park-pigeon-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "park",
+              "공원",
+              "animated",
+              "공원 목재 벤치와 비둘기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공원 목재 벤치와 비둘기 (2,1)",
+            "description": "Part of kit mc-ul-park-pigeon-bench. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "park",
+              "공원",
+              "animated",
+              "공원 목재 벤치와 비둘기"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노란 은행잎 낙엽 카펫 (1,1)",
+            "description": "Part of kit mc-ul-decal-ginkgo-carpet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "노란 은행잎 낙엽 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노란 은행잎 낙엽 카펫 (2,1)",
+            "description": "Part of kit mc-ul-decal-ginkgo-carpet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "노란 은행잎 낙엽 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노란 은행잎 낙엽 카펫 (1,2)",
+            "description": "Part of kit mc-ul-decal-ginkgo-carpet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "노란 은행잎 낙엽 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노란 은행잎 낙엽 카펫 (2,2)",
+            "description": "Part of kit mc-ul-decal-ginkgo-carpet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "노란 은행잎 낙엽 카펫"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벚꽃잎 빗물 웅덩이 (1,1)",
+            "description": "Part of kit mc-ul-decal-sakura-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "벚꽃잎 빗물 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벚꽃잎 빗물 웅덩이 (2,1)",
+            "description": "Part of kit mc-ul-decal-sakura-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "벚꽃잎 빗물 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벚꽃잎 빗물 웅덩이 (1,2)",
+            "description": "Part of kit mc-ul-decal-sakura-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "벚꽃잎 빗물 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벚꽃잎 빗물 웅덩이 (2,2)",
+            "description": "Part of kit mc-ul-decal-sakura-puddle. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "벚꽃잎 빗물 웅덩이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네잎클로버 공원 잔디 패치 (1,1)",
+            "description": "Part of kit mc-ul-decal-clover-lawn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "네잎클로버 공원 잔디 패치"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네잎클로버 공원 잔디 패치 (2,1)",
+            "description": "Part of kit mc-ul-decal-clover-lawn. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "decal",
+              "데칼",
+              "animated",
+              "네잎클로버 공원 잔디 패치"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V2 (1,1)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V2 (2,1)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V2 (1,2)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V2 (2,2)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V2 (1,3)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V2 (2,3)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V3 (1,1)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V3 (2,1)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V3 (1,2)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V3 (2,2)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V3 (1,3)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 황금 은행나무 가로수 V3 (2,3)",
+            "description": "Part of kit mc-ul-tree-ginkgo-golden-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 황금 은행나무 가로수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V2 (1,1)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V2 (2,1)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V2 (1,2)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V2 (2,2)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V2 (1,3)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V2 (2,3)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V3 (1,1)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V3 (2,1)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V3 (1,2)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V3 (2,2)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V3 (1,3)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 봄 벚꽃 가로수 화단 V3 (2,3)",
+            "description": "Part of kit mc-ul-tree-sakura-avenue-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 봄 벚꽃 가로수 화단 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V2 (1,1)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V2 (2,1)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V2 (1,2)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V2 (2,2)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V2 (1,3)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V2 (2,3)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V3 (1,1)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V3 (2,1)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V3 (1,2)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V3 (2,2)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V3 (1,3)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도심 느티나무 녹음 공원수 V3 (2,3)",
+            "description": "Part of kit mc-ul-tree-zelkova-shade-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "tree",
+              "가로수",
+              "animated",
+              "urban:tree-sidewalk",
+              "도심 느티나무 녹음 공원수 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V2 (1,1)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V2 (2,1)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V2 (1,2)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V2 (2,2)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V3 (1,1)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V3 (2,1)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V3 (1,2)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "철쭉·수국 도심 화단 플랜터 V3 (2,2)",
+            "description": "Part of kit mc-ul-planter-azalea-bloom-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "철쭉·수국 도심 화단 플랜터 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정형 회양목 경계 화분 V2 (1,1)",
+            "description": "Part of kit mc-ul-planter-boxwood-hedge-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "정형 회양목 경계 화분 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정형 회양목 경계 화분 V2 (2,1)",
+            "description": "Part of kit mc-ul-planter-boxwood-hedge-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "정형 회양목 경계 화분 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정형 회양목 경계 화분 V3 (1,1)",
+            "description": "Part of kit mc-ul-planter-boxwood-hedge-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "정형 회양목 경계 화분 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "정형 회양목 경계 화분 V3 (2,1)",
+            "description": "Part of kit mc-ul-planter-boxwood-hedge-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "planter",
+              "화단",
+              "animated",
+              "정형 회양목 경계 화분 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V2 (1,1)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V2 (2,1)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V2 (1,2)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V2 (2,2)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V3 (1,1)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V3 (2,1)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V3 (1,2)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "노천카페 파라솔 테이블 V3 (2,2)",
+            "description": "Part of kit mc-ul-street-cafe-parasol-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "노천카페 파라솔 테이블 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 음료 자판기 V2 (1,1)",
+            "description": "Part of kit mc-ul-street-led-vending-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "네온 음료 자판기 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 음료 자판기 V2 (1,2)",
+            "description": "Part of kit mc-ul-street-led-vending-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "네온 음료 자판기 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 음료 자판기 V3 (1,1)",
+            "description": "Part of kit mc-ul-street-led-vending-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "네온 음료 자판기 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "네온 음료 자판기 V3 (1,2)",
+            "description": "Part of kit mc-ul-street-led-vending-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "네온 음료 자판기 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 V2 (1,1)",
+            "description": "Part of kit mc-ul-street-banner-flag-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 V2 (1,2)",
+            "description": "Part of kit mc-ul-street-banner-flag-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 V2 (1,3)",
+            "description": "Part of kit mc-ul-street-banner-flag-v2. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발 V2"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 V3 (1,1)",
+            "description": "Part of kit mc-ul-street-banner-flag-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 V3 (1,2)",
+            "description": "Part of kit mc-ul-street-banner-flag-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거리 문화제 배너 깃발 V3 (1,3)",
+            "description": "Part of kit mc-ul-street-banner-flag-v3. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "modern-city",
+              "modern_city",
+              "현대 도시",
+              "urban-life",
+              "object-gen-v2",
+              "street",
+              "거리",
+              "animated",
+              "거리 문화제 배너 깃발 V3"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "mc-ul-tree-ginkgo-golden",
+            "kind": "section",
+            "name": "도심 황금 은행나무 가로수",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 황금 은행나무 가로수 (현대 도시 녹지·거리 활력) — Golden 3/4 autumn ginkgo sidewalk street tree in cast-iron tree grate with 4-frame canopy breeze.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 황금 은행나무 가로수"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-sakura-avenue",
+            "kind": "section",
+            "name": "도심 봄 벚꽃 가로수 화단",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 봄 벚꽃 가로수 화단 (현대 도시 녹지·거리 활력) — Spring 3/4 blooming sakura avenue tree in stone curb flowerbed with 4-frame petal breeze.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 봄 벚꽃 가로수 화단"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-zelkova-shade",
+            "kind": "section",
+            "name": "도심 느티나무 녹음 공원수",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 느티나무 녹음 공원수 (현대 도시 녹지·거리 활력) — Lush 3/4 emerald zelkova shade tree in stone park collar with 4-frame canopy breeze.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 느티나무 녹음 공원수"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-planter-azalea-bloom",
+            "kind": "section",
+            "name": "철쭉·수국 도심 화단 플랜터",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "철쭉·수국 도심 화단 플랜터 (현대 도시 녹지·거리 활력) — Fluted 3/4 concrete urban planter overflowing with pink azalea blooms and 4-frame butterfly breeze.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "planter",
+                "화단",
+                "animated",
+                "철쭉·수국 도심 화단 플랜터"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-planter-boxwood-hedge",
+            "kind": "section",
+            "name": "정형 회양목 경계 화분",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "정형 회양목 경계 화분 (현대 도시 녹지·거리 활력) — Clipped 3/4 rectangular boxwood border hedge in concrete trough with subtle leaf-tip shimmer.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "planter",
+                "화단",
+                "animated",
+                "정형 회양목 경계 화분"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mc-ul-water-plaza-fountain",
+            "kind": "section",
+            "name": "도심 광장 원형 분수대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25,
+                  26
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28,
+                  29
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 광장 원형 분수대 (현대 도시 녹지·거리 활력) — Sculpted 3/4 circular stone plaza fountain with 4-frame arcing water jets and basin ripples.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "water",
+                "수경",
+                "animated",
+                "도심 광장 원형 분수대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-water-park-koi-pond",
+            "kind": "section",
+            "name": "도시공원 비단잉어 수경 연못",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31,
+                  32
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34,
+                  35
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도시공원 비단잉어 수경 연못 (현대 도시 녹지·거리 활력) — Naturalistic 3/4 park stone-rimmed koi water pond with bamboo spout, lotus pad, and 4-frame swimming koi.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "water",
+                "수경",
+                "park",
+                "공원",
+                "animated",
+                "도시공원 비단잉어 수경 연못"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-cafe-parasol",
+            "kind": "section",
+            "name": "노천카페 파라솔 테이블",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  38,
+                  39
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "노천카페 파라솔 테이블 (현대 도시 녹지·거리 활력) — Sidewalk 3/4 emerald-and-cream striped café parasol table with bistro chairs and 4-frame valance breeze.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "노천카페 파라솔 테이블"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-led-vending",
+            "kind": "section",
+            "name": "네온 음료 자판기",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  40
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  41
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "네온 음료 자판기 (현대 도시 녹지·거리 활력) — Blue 3/4 urban cold-drink vending machine with 4-frame neon LED marquee chase and lit can display.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "네온 음료 자판기"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-ac-fan-unit",
+            "kind": "section",
+            "name": "상가 외벽 실외기 환풍 유닛",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  42
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  43
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "상가 외벽 실외기 환풍 유닛 (현대 도시 녹지·거리 활력) — Stacked 3/4 shopfront outdoor HVAC condenser unit with 4-frame rotating fan impeller.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "상가 외벽 실외기 환풍 유닛"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-pojang-lantern",
+            "kind": "section",
+            "name": "야시장 포장마차 스트링 전구대",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  44,
+                  45
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  46,
+                  47
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "야시장 포장마차 스트링 전구대 (현대 도시 녹지·거리 활력) — Night-market 3/4 festoon lantern frame & menu chalkboard with 4-frame warm string-bulb twinkle.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "야시장 포장마차 스트링 전구대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-banner-flag",
+            "kind": "section",
+            "name": "거리 문화제 배너 깃발",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  48
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  49
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  50
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거리 문화제 배너 깃발 (현대 도시 녹지·거리 활력) — Teal-and-gold 3/4 street cultural festival cantilever flag banner with 4-frame cloth wave.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "거리 문화제 배너 깃발"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-steam-grate",
+            "kind": "section",
+            "name": "지하철 환기구 수증기 그레이트",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  51,
+                  52
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "지하철 환기구 수증기 그레이트 (현대 도시 녹지·거리 활력) — Walkable 3/4 sidewalk subway ventilation grate decal with 4-frame rising steam wisps.",
+              "placementRules": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "decal",
+                "animated",
+                "지하철 환기구 수증기 그레이트"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-bus-stop-led",
+            "kind": "section",
+            "name": "스마트 버스정류장 도착안내기",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  53
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  54
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "스마트 버스정류장 도착안내기 (현대 도시 녹지·거리 활력) — Modern 3/4 smart-city bus arrival LED kiosk totem with 4-frame scrolling BIS ticker.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "스마트 버스정류장 도착안내기"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-crosswalk-signal",
+            "kind": "section",
+            "name": "보행자 횡단보도 LED 신호등",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  55
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  56
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "보행자 횡단보도 LED 신호등 (현대 도시 녹지·거리 활력) — Pedestrian 3/4 crosswalk signal post with tactile button box and 4-frame walking green-man LED.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "보행자 횡단보도 LED 신호등"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-park-drinking-fountain",
+            "kind": "section",
+            "name": "도시공원 음수대 수전",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  57
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  58
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도시공원 음수대 수전 (현대 도시 녹지·거리 활력) — Stainless 3/4 urban park drinking fountain pedestal with pet bowl and 4-frame sparkling water arc.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "park",
+                "공원",
+                "animated",
+                "도시공원 음수대 수전"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-park-pigeon-bench",
+            "kind": "section",
+            "name": "공원 목재 벤치와 비둘기",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "공원 목재 벤치와 비둘기 (현대 도시 녹지·거리 활력) — Warm cedar-slat 3/4 park bench with two animated city pigeons pecking crumbs across 4 frames.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "park",
+                "공원",
+                "animated",
+                "공원 목재 벤치와 비둘기"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mc-ul-decal-ginkgo-carpet",
+            "kind": "section",
+            "name": "노란 은행잎 낙엽 카펫",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  61,
+                  62
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  63,
+                  64
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "노란 은행잎 낙엽 카펫 (현대 도시 녹지·거리 활력) — Walkable 3/4 golden ginkgo fallen-leaf carpet decal with 4-frame breeze leaf rustle.",
+              "placementRules": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "decal",
+                "데칼",
+                "animated",
+                "노란 은행잎 낙엽 카펫"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-decal-sakura-puddle",
+            "kind": "section",
+            "name": "벚꽃잎 빗물 웅덩이",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  65,
+                  66
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  67,
+                  68
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "벚꽃잎 빗물 웅덩이 (현대 도시 녹지·거리 활력) — Walkable 3/4 rain puddle decal reflecting sky glints and floating sakura petals across 4 frames.",
+              "placementRules": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "decal",
+                "데칼",
+                "animated",
+                "벚꽃잎 빗물 웅덩이"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-decal-clover-lawn",
+            "kind": "section",
+            "name": "네잎클로버 공원 잔디 패치",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  69,
+                  70
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "네잎클로버 공원 잔디 패치 (현대 도시 녹지·거리 활력) — Walkable 3/4 lush park clover lawn patch decal with white clover blooms swaying in 4 frames.",
+              "placementRules": "바닥 위층에 밟고 지나가는 데칼로 배치한다.",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "decal",
+                "데칼",
+                "animated",
+                "네잎클로버 공원 잔디 패치"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-ginkgo-golden-v2",
+            "kind": "section",
+            "name": "도심 황금 은행나무 가로수 V2",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  71,
+                  72
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  76
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 황금 은행나무 가로수 V2 (현대 도시 녹지·거리 활력) — Site variant V2 of golden ginkgo street tree in red-brick tree pit with wind-swept twin crown.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 황금 은행나무 가로수 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-ginkgo-golden-v3",
+            "kind": "section",
+            "name": "도심 황금 은행나무 가로수 V3",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  80
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  81,
+                  82
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 황금 은행나무 가로수 V3 (현대 도시 녹지·거리 활력) — Site variant V3 of golden ginkgo street tree in stone curb pit with deep amber lower foliage.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 황금 은행나무 가로수 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-sakura-avenue-v2",
+            "kind": "section",
+            "name": "도심 봄 벚꽃 가로수 화단 V2",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  83,
+                  84
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  87,
+                  88
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 봄 벚꽃 가로수 화단 V2 (현대 도시 녹지·거리 활력) — Site variant V2 of sakura avenue tree in warm brick planter bed with asymmetric blossom boughs.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 봄 벚꽃 가로수 화단 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-sakura-avenue-v3",
+            "kind": "section",
+            "name": "도심 봄 벚꽃 가로수 화단 V3",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  89,
+                  90
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  91,
+                  92
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  93,
+                  94
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 봄 벚꽃 가로수 화단 V3 (현대 도시 녹지·거리 활력) — Site variant V3 of sakura avenue tree in cedar timber collar with late-spring leaf buds.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 봄 벚꽃 가로수 화단 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-zelkova-shade-v2",
+            "kind": "section",
+            "name": "도심 느티나무 녹음 공원수 V2",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  95,
+                  96
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  98
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  99,
+                  100
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 느티나무 녹음 공원수 V2 (현대 도시 녹지·거리 활력) — Site variant V2 of zelkova park shade tree over mossy root mound with wildflowers.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 느티나무 녹음 공원수 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-tree-zelkova-shade-v3",
+            "kind": "section",
+            "name": "도심 느티나무 녹음 공원수 V3",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  102
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  103,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  105,
+                  106
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도심 느티나무 녹음 공원수 V3 (현대 도시 녹지·거리 활력) — Site variant V3 of zelkova park shade tree in cedar bench collar with sunlit moss-green crown.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "tree",
+                "가로수",
+                "animated",
+                "urban:tree-sidewalk",
+                "도심 느티나무 녹음 공원수 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-planter-azalea-bloom-v2",
+            "kind": "section",
+            "name": "철쭉·수국 도심 화단 플랜터 V2",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  107,
+                  108
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  109,
+                  110
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "철쭉·수국 도심 화단 플랜터 V2 (현대 도시 녹지·거리 활력) — Site variant V2 in red brick planter overflowing with blue and teal hydrangea flower globes.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "planter",
+                "화단",
+                "animated",
+                "철쭉·수국 도심 화단 플랜터 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-planter-azalea-bloom-v3",
+            "kind": "section",
+            "name": "철쭉·수국 도심 화단 플랜터 V3",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  111,
+                  112
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  113,
+                  114
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "철쭉·수국 도심 화단 플랜터 V3 (현대 도시 녹지·거리 활력) — Site variant V3 in cedar-and-steel planter with mixed pink, yellow, and white spring blooms.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "planter",
+                "화단",
+                "animated",
+                "철쭉·수국 도심 화단 플랜터 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-planter-boxwood-hedge-v2",
+            "kind": "section",
+            "name": "정형 회양목 경계 화분 V2",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  115,
+                  116
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "정형 회양목 경계 화분 V2 (현대 도시 녹지·거리 활력) — Site variant V2 twin-dome sculpted boxwood topiary in dark steel planter trough.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "planter",
+                "화단",
+                "animated",
+                "정형 회양목 경계 화분 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mc-ul-planter-boxwood-hedge-v3",
+            "kind": "section",
+            "name": "정형 회양목 경계 화분 V3",
+            "width": 2,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  117,
+                  118
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "정형 회양목 경계 화분 V3 (현대 도시 녹지·거리 활력) — Site variant V3 clipped boxwood border hedge with tiny white blossom buds in stone trough.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "planter",
+                "화단",
+                "animated",
+                "정형 회양목 경계 화분 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-cafe-parasol-v2",
+            "kind": "section",
+            "name": "노천카페 파라솔 테이블 V2",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  119,
+                  120
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  121,
+                  122
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "노천카페 파라솔 테이블 V2 (현대 도시 녹지·거리 활력) — Site variant V2 terracotta-red and cream striped café parasol table with 4-frame breeze.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "노천카페 파라솔 테이블 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-cafe-parasol-v3",
+            "kind": "section",
+            "name": "노천카페 파라솔 테이블 V3",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  123,
+                  124
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  125,
+                  126
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "노천카페 파라솔 테이블 V3 (현대 도시 녹지·거리 활력) — Site variant V3 coastal blue-and-white striped café parasol table with cedar tabletop.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "노천카페 파라솔 테이블 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-led-vending-v2",
+            "kind": "section",
+            "name": "네온 음료 자판기 V2",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  127
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  128
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "네온 음료 자판기 V2 (현대 도시 녹지·거리 활력) — Site variant V2 crimson hot-and-cold soda/coffee vending machine with warm gold LED chase.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "네온 음료 자판기 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-led-vending-v3",
+            "kind": "section",
+            "name": "네온 음료 자판기 V3",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  129
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  130
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "네온 음료 자판기 V3 (현대 도시 녹지·거리 활력) — Site variant V3 teal green-tea & sparkling beverage vending machine with emerald LED chase.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "네온 음료 자판기 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-banner-flag-v2",
+            "kind": "section",
+            "name": "거리 문화제 배너 깃발 V2",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  131
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  132
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  133
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거리 문화제 배너 깃발 V2 (현대 도시 녹지·거리 활력) — Site variant V2 sakura-pink spring festival street banner flag with 4-frame cloth wave.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "거리 문화제 배너 깃발 V2"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mc-ul-street-banner-flag-v3",
+            "kind": "section",
+            "name": "거리 문화제 배너 깃발 V3",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  134
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  135
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  136
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거리 문화제 배너 깃발 V3 (현대 도시 녹지·거리 활력) — Site variant V3 navy-and-amber night festival street banner flag with 4-frame cloth wave.",
+              "placementRules": "바닥 위층에 키트 단위로 배치(상단 통과, 하단 막힘).",
+              "tags": [
+                "modern-city",
+                "modern_city",
+                "현대 도시",
+                "urban-life",
+                "object-gen-v2",
+                "street",
+                "거리",
+                "animated",
+                "거리 문화제 배너 깃발 V3"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "8d18f55ece2ac951022eca2d1e1fb6eec3eb62d51de24b6cf925a8a813e8e845"
+  ],
+  "blobs": [
+    {
+      "sha256": "99a53414db24806688ce33d890bd10e62975235a22feb6e9ae048420fe86e871",
+      "mime": "image/png",
+      "bytes": 24507
+    },
+    {
+      "sha256": "8d18f55ece2ac951022eca2d1e1fb6eec3eb62d51de24b6cf925a8a813e8e845",
+      "mime": "image/png",
+      "bytes": 28452
+    }
+  ]
+}

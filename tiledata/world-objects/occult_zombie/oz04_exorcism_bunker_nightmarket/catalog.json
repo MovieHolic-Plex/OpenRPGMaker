@@ -1,0 +1,271 @@
+{
+  "code": "OZ04",
+  "slug": "oz04_exorcism_bunker_nightmarket",
+  "nameKo": "K-오컬트 퇴마 제단·생존자 은신처·심야 골목 포장마차",
+  "count": 30,
+  "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+  "batches": {
+    "oz04_b01": {
+      "title": "한국 퇴마 의식 굿당 제단·부적 기둥·청동 방울·향로 (10)",
+      "items": [
+        {
+          "id": "oz-w04-exo-alt",
+          "nameKo": "노란 부적·붉은 초·오방기 차린 퇴마 의식 굿당 제단",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Ornate dark-wood Korean shaman exorcism ritual altar decked with yellow talismans, brass bowls, and red candles."
+        },
+        {
+          "id": "oz-w04-exo-flg",
+          "nameKo": "오방색 천 나부끼는 퇴마 의식 대나무 깃대 세트",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Cluster of bamboo shamanic five-direction ritual flags in crimson, yellow, blue, white, and black."
+        },
+        {
+          "id": "oz-w04-exo-brz",
+          "nameKo": "푸른 영혼 연기 피어오르는 대형 청동 퇴마 향로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three-legged dark-bronze Korean ritual incense burner venting eerie pale-cyan spirit smoke."
+        },
+        {
+          "id": "oz-w04-exo-bel",
+          "nameKo": "부적·칠성검·방울 진열된 퇴마사 장비 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark lacquered exorcist preparation table holding brass shaman bells, ritual blade, salt bowl, and talismans."
+        },
+        {
+          "id": "oz-w04-exo-shn",
+          "nameKo": "붉은 새끼줄·부적 봉인된 골목 성황당 돌무더기",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sacred Korean roadside stone cairn shrine draped with crimson-and-yellow cloth strips and paper seals."
+        },
+        {
+          "id": "oz-w04-exo-dor",
+          "nameKo": "수십 장 노란 부적 덕지덕지 붙은 봉인된 철제 문",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Rusted apartment steel door plastered thick with overlapping glowing yellow Korean exorcism talisman seals."
+        },
+        {
+          "id": "oz-w04-exo-cab",
+          "nameKo": "주사·부적종이·향 다발 보관된 퇴마 공방 서랍장",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Antique dark-wood Korean apothecary chest overflowing with crimson cinnabar inkpots, brushes, and talismans."
+        },
+        {
+          "id": "oz-w04-exo-mir",
+          "nameKo": "금 간 청동 팔괘경·붉은 실 묶인 퇴마 벽면 거울",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted octagonal bronze Bagua exorcism mirror wrapped in crimson protective thread.",
+          "hang": true
+        },
+        {
+          "id": "oz-w04-exo-lnt",
+          "nameKo": "붉은 한지 갓 씌운 심야 골목 점집 초롱 등불",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glowing crimson Korean paper shaman-house wall lantern hung on an iron alley bracket.",
+          "hang": true
+        },
+        {
+          "id": "oz-w04-exo-cir",
+          "nameKo": "바닥에 소금·붉은 주사로 그린 원형 퇴마 결계진",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat protective circular salt ring and crimson cinnabar talisman sigil drawn on dark concrete.",
+          "decal": true
+        }
+      ]
+    },
+    "oz04_b02": {
+      "title": "생존자 비밀 은신처·무전기·보급선반·좀비 경보장치 (10)",
+      "items": [
+        {
+          "id": "oz-w04-bnk-rad",
+          "nameKo": "배터리 연결된 생존자 비상 단파 무전기 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluttered folding table holding a glowing green military HAM radio, hand mic, walkie-talkies, and city map."
+        },
+        {
+          "id": "oz-w04-bnk-shf",
+          "nameKo": "생수·라면·통조림·구급함 가득한 생존 보급 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Steel wire warehouse shelf stacked with blue water jugs, instant noodle boxes, canned food, and medkits."
+        },
+        {
+          "id": "oz-w04-bnk-bar",
+          "nameKo": "책상·철조망·모래주머니 엮은 실내 좀비 방어 바리케이드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Reinforced improvised zombie barricade built from overturned desks, barbed wire, and sandbags."
+        },
+        {
+          "id": "oz-w04-bnk-bed",
+          "nameKo": "야전 침대·침낭·손전등 놓인 생존자 휴식 구역",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Olive canvas folding camp cot with rumpled sleeping bag, baseball bat, and glowing flashlight."
+        },
+        {
+          "id": "oz-w04-bnk-wep",
+          "nameKo": "야구방망이·빠루·산탄총 정돈된 생존자 무기대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Improvised wooden crate rack holding barbed-wire bat, red crowbar, fire axe, and shotgun."
+        },
+        {
+          "id": "oz-w04-bnk-gen",
+          "nameKo": "전선 이어 붙인 은신처 소형 휴대용 가솔린 발전기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact red-and-black portable emergency fuel generator wired to a glowing worklight strip."
+        },
+        {
+          "id": "oz-w04-bnk-map",
+          "nameKo": "감염 구역·탈출로 표시된 벽걸이 서울 지도 보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted city district map pinned with red yarn quarantine lines and yellow evacuation notes.",
+          "hang": true
+        },
+        {
+          "id": "oz-w04-bnk-trp",
+          "nameKo": "빈 깡통·줄 연결한 좀비 침입 경보 트립와이어",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Low wooden stakes strung with taut wire and dangling tin cans for zombie perimeter alert."
+        },
+        {
+          "id": "oz-w04-bnk-med",
+          "nameKo": "항바이러스 주사기·붕대·소독약 놓인 응급 처치 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rolling stainless emergency trolley holding green vaccine vials, gauze rolls, and alcohol bottles."
+        },
+        {
+          "id": "oz-w04-bnk-bld",
+          "nameKo": "은신처 복도 바닥 붉은 경고 스프레이·발자국 자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat gritty dark-concrete stain with faded crimson spray-painted DANGER warning and bootprints.",
+          "decal": true
+        }
+      ]
+    },
+    "oz04_b03": {
+      "title": "심야 한국 골목 포장마차·공중전화·자판기·간판·골목소품 (10)",
+      "items": [
+        {
+          "id": "oz-w04-aly-poj",
+          "nameKo": "주황 천막 아래 김 나는 한국 심야 어묵 포장마차",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic glowing warm-orange tarp Korean late-night pojangmacha street-food cart with steaming skewers and stools."
+        },
+        {
+          "id": "oz-w04-aly-tel",
+          "nameKo": "형광등 깜빡이는 낡은 유리 공중전화 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weathered teal-and-glass Korean street payphone booth illuminated by a flickering cool-white interior light."
+        },
+        {
+          "id": "oz-w04-aly-vnd",
+          "nameKo": "밤골목 밝히는 찌그러진 캔커피·음료 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weathered Korean street beverage vending machine glowing eerie pale-blue fluorescent display light."
+        },
+        {
+          "id": "oz-w04-aly-tbl",
+          "nameKo": "파란 플라스틱 의자·소주병 놓인 골목 야외 간이탁자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Round folding stainless alley table surrounded by red-and-blue plastic stools and green glass bottles."
+        },
+        {
+          "id": "oz-w04-aly-lmp",
+          "nameKo": "전선 얽히고 전단지 덕지덕지 붙은 콘크리트 전봇대",
+          "w": 2,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Weathered gray concrete Korean utility pole plastered with faded flyers and glowing amber streetlamp."
+        },
+        {
+          "id": "oz-w04-aly-bin",
+          "nameKo": "종량제 봉투·폐박스 수북이 쌓인 심야 골목 쓰레기장",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Alleyway pile of tied translucent garbage bags, flattened cardboard boxes, and rusted plastic crates."
+        },
+        {
+          "id": "oz-w04-aly-mtr",
+          "nameKo": "배달통 달린 골목 주차 붉은 배달 오토바이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact red Korean delivery scooter parked on kickstand with dented silver rear metal food box."
+        },
+        {
+          "id": "oz-w04-aly-ac",
+          "nameKo": "녹슨 철제 거치대 위 2단 벽걸이 에어컨 실외기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stacked weathered cream-gray apartment AC condenser boxes mounted on rusted alley steel brackets."
+        },
+        {
+          "id": "oz-w04-aly-sgn",
+          "nameKo": "붉은 네온 깜빡이는 골목 24시·여관 세로 간판",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vertical weathered wall-mounted Korean alley neon signboard glowing vivid crimson and amber.",
+          "hang": true
+        },
+        {
+          "id": "oz-w04-aly-pdl",
+          "nameKo": "네온빛 반사하는 빗물 고인 심야 아스팔트 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat dark rainwater alley asphalt puddle reflecting subtle crimson and cyan neon streaks.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

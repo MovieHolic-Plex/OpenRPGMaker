@@ -23,6 +23,7 @@ interface StageActorPos {
 
 interface StageFrame {
   readonly label: string;
+  readonly isWalk?: boolean;
   readonly actors: readonly StageActorPos[];
 }
 
@@ -125,8 +126,8 @@ export class StageSim {
     const reached = distance === 0 ? plan.goal.x === target.x && plan.goal.y === target.y : chebyshev(plan.goal, target) <= Math.max(1, distance) && !plan.fallback;
     return { steps: plan.steps.length, path, goal: plan.goal, face: plan.face, reached };
   }
-  snapshot(label: string): void {
-    this.frames.push({ label, actors: [...this.actors].map(([key, a]) => ({ key, name: a.name, x: a.cell.x, y: a.cell.y, dir: a.dir, visible: a.visible })) });
+  snapshot(label: string, isWalk = false): void {
+    this.frames.push({ label, ...(isWalk ? { isWalk: true } : {}), actors: [...this.actors].map(([key, a]) => ({ key, name: a.name, x: a.cell.x, y: a.cell.y, dir: a.dir, visible: a.visible })) });
   }
   onRoadCount(path: readonly Cell[]): number {
     return path.filter((c) => this.roads.has(c.y * this.map.width + c.x)).length;
@@ -185,7 +186,7 @@ export function pickStageFrames(stage: CutsceneStage, n = 5): StageFrame[] {
   const f = stage.frames;
   if (f.length <= n) return [...f];
   const keep = new Set<number>([0, f.length - 1]);
-  for (let i = 1; i < f.length - 1 && keep.size < n; i++) if (/걷는 중|다가오는 중/.test(f[i]!.label)) keep.add(i);
+  for (let i = 1; i < f.length - 1 && keep.size < n; i++) if (f[i]!.isWalk) keep.add(i);
   for (let i = 1; i < f.length - 1 && keep.size < n; i++) keep.add(i);
   return [...keep].sort((a, b) => a - b).map((i) => f[i]!);
 }

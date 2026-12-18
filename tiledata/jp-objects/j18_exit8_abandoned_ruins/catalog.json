@@ -1,0 +1,860 @@
+{
+  "code": "J18",
+  "slug": "j18_exit8_abandoned_ruins",
+  "nameKo": "8번출구·지하보도·폐교·폐병원·폐허",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j18_b01": {
+      "title": "8번출구(Exit 8) 리미널 지하보도·표지판·포스터 (10)",
+      "items": [
+        {
+          "id": "jp-j18-exit8-sign-yl",
+          "nameKo": "천장형 노란 '← 8번출구' 안내판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic hanging bright-yellow and black Japanese underground passageway ceiling exit sign reading '← 8' with bold arrow."
+        },
+        {
+          "id": "jp-j18-exit8-sign-0",
+          "nameKo": "천장형 노란 '← 0번출구' 루프 시작 안내판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic hanging bright-yellow and black Japanese underground subway passage sign reading '← 0' marking the loop start."
+        },
+        {
+          "id": "jp-j18-exit8-rules-bd",
+          "nameKo": "지하보도 벽면 노란·흰 이용안내 규칙판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white-and-yellow Japanese underground passage wall-mounted rules notice board framed on sterile white tiles."
+        },
+        {
+          "id": "jp-j18-exit8-poster-3",
+          "nameKo": "하얀 타일 지하보도 3연속 광고 포스터벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Triad of sleek illuminated Japanese subway wall posters mounted cleanly along sterile white ceramic passageway tiles."
+        },
+        {
+          "id": "jp-j18-exit8-metal-dr",
+          "nameKo": "지하보도 회색 철제 설비 점검문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sterile white-tiled Japanese subway corridor flush grey steel maintenance door with round silver knob and tiny peephole."
+        },
+        {
+          "id": "jp-j18-exit8-cctv-cam",
+          "nameKo": "지하보도 천장 CCTV 보안 카메라",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean white ceiling-mounted Japanese underground passage CCTV surveillance camera with glowing tiny crimson recording LED."
+        },
+        {
+          "id": "jp-j18-exit8-fluor-lg",
+          "nameKo": "지하보도 천장 직선형 백색 형광등 패널",
+          "w": 4,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Crisp recessed linear bright-white LED ceiling fluorescent light panel strip from a liminal Japanese subway corridor."
+        },
+        {
+          "id": "jp-j18-exit8-vent-gr",
+          "nameKo": "지하보도 벽면 알루미늄 대형 환기구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed-aluminum Japanese underground passageway wall air-return ventilation louver grille on white tile."
+        },
+        {
+          "id": "jp-j18-exit8-locker-w",
+          "nameKo": "무채색 지하보도 코인락커(한 칸 살짝 열림)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean sterile white-and-grey underground passageway coin-locker bank with one dark compartment door slightly ajar."
+        },
+        {
+          "id": "jp-j18-exit8-tactile-t",
+          "nameKo": "지하보도 하얀 타일과 노란 점자유도선",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of sterile light-grey Japanese underground passageway floor tiles bisected by a crisp yellow tactile guide line."
+        }
+      ]
+    },
+    "j18_b02": {
+      "title": "지하보도 이상현상(Anomaly)·비상구·셔터 (10)",
+      "items": [
+        {
+          "id": "jp-j18-exit8-fire-alm",
+          "nameKo": "지하보도 벽면 빨간 소화전·비상벨함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright crimson recessed Japanese subway corridor fire-hose cabinet with round red push-button alarm lamp."
+        },
+        {
+          "id": "jp-j18-exit8-exit-grn",
+          "nameKo": "녹색 피난 유도등(비상구 픽토그램)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glowing emerald-green Japanese running-man emergency exit lightbox sign mounted over a clean white corridor lintel."
+        },
+        {
+          "id": "jp-j18-exit8-anom-pst",
+          "nameKo": "이상현상(눈동자·왜곡) 지하보도 포스터벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Uncanny liminal Japanese subway corridor poster wall where bold graphic patterns and stark eyes subtly distort in eerie contrast."
+        },
+        {
+          "id": "jp-j18-exit8-anom-dr",
+          "nameKo": "이상현상(어둠·붉은빛) 반쯤 열린 점검문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie cracked-open grey subway corridor maintenance steel door revealing pitch-black void and faint red glow inside."
+        },
+        {
+          "id": "jp-j18-exit8-shutter",
+          "nameKo": "지하보도 내려온 회색 방화 셔터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy lowered grey corrugated-steel Japanese subway passageway fire shutter gate with yellow hazard bottom bar."
+        },
+        {
+          "id": "jp-j18-exit8-stair-up",
+          "nameKo": "햇살 비치는 지상 'EXIT 8' 출구 계단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright sunlit white-tiled Japanese underground exit staircase ascending toward warm daylight beneath a yellow '8' exit header."
+        },
+        {
+          "id": "jp-j18-exit8-bench-mt",
+          "nameKo": "무기질 지하보도 스테인리스 벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sterile curved brushed stainless-steel Japanese underground passage bench bolted over white ceramic tiles. NO people."
+        },
+        {
+          "id": "jp-j18-exit8-pipe-cl",
+          "nameKo": "지하 점검통로 노출 배관과 녹색 화살표",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Exposed industrial overhead conduit pipes, pressure gauges and glowing green exit arrow along a concrete service tunnel."
+        },
+        {
+          "id": "jp-j18-exit8-puddle-r",
+          "nameKo": "하얀 타일 위 번지는 불길한 검붉은 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of an uncanny dark crimson-black anomaly puddle spreading across sterile white underground tiles."
+        },
+        {
+          "id": "jp-j18-exit8-tile-crk",
+          "nameKo": "깨지고 떨어진 지하보도 흰 세라믹 타일",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of cracked and missing white ceramic subway floor tiles exposing raw dark concrete beneath."
+        }
+      ]
+    },
+    "j18_b03": {
+      "title": "폐병원(Abandoned Hospital) 접수·병실·수술실 (10)",
+      "items": [
+        {
+          "id": "jp-j18-hosp-bed-rust",
+          "nameKo": "폐병원 녹슨 철제 침대와 찢어진 매트리스",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted old white-enamel Japanese hospital rolling metal bed with torn stained mattress and leaning IV pole. NO people."
+        },
+        {
+          "id": "jp-j18-hosp-wheelchr",
+          "nameKo": "폐병원 복도 먼지 쌓인 접이식 휠체어",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dusty abandoned folding chrome-and-navy hospital wheelchair parked askew in a shadowed corridor. NO people."
+        },
+        {
+          "id": "jp-j18-hosp-med-cab",
+          "nameKo": "유리 깨진 폐병원 철제 약품 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked glass-front abandoned hospital steel medicine cabinet holding tipped amber bottles and unrolled bandages."
+        },
+        {
+          "id": "jp-j18-hosp-iv-stand",
+          "nameKo": "기울어진 링거 거치대와 빈 수액백",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted stainless rolling hospital IV drip stand holding an empty plastic saline bag and dangling clear tubing."
+        },
+        {
+          "id": "jp-j18-hosp-oper-lmp",
+          "nameKo": "폐수술실 천장 다등식 원형 무영등",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ominous multi-bulb circular surgical operating-room overhead scialytic lamp fixture suspended in dim dust."
+        },
+        {
+          "id": "jp-j18-hosp-oper-tbl",
+          "nameKo": "폐수술실 스테인리스 수술대와 기구 트레이",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered stainless surgical operating table with aged leather straps beside a rusted surgical instrument tray. NO people."
+        },
+        {
+          "id": "jp-j18-hosp-xray-box",
+          "nameKo": "깜빡이는 벽면 엑스레이 필름 판독기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flickering wall-mounted medical X-ray lightbox glowing pale cyan behind eerie chest and rib radiograph films."
+        },
+        {
+          "id": "jp-j18-hosp-recept-ab",
+          "nameKo": "폐병원 유리 깨진 접수 창구와 차트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Unmanned dusty abandoned Japanese hospital reception counter with shattered glass window, tipped chart folders and dead monitor. NO people."
+        },
+        {
+          "id": "jp-j18-hosp-gurney-ab",
+          "nameKo": "구겨진 천 덮인 폐병원 이동 침대(거니)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Abandoned rolling hospital stretcher gurney draped with a rumpled faded green surgical sheet. NO people."
+        },
+        {
+          "id": "jp-j18-hosp-tile-stn",
+          "nameKo": "얼룩지고 금간 폐병원 민트색 바닥 타일",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of stained cracked pale-green abandoned hospital linoleum floor tiles with scattered pills."
+        }
+      ]
+    },
+    "j18_b04": {
+      "title": "폐병원 약국·영안실·검사장비·복도 (10)",
+      "items": [
+        {
+          "id": "jp-j18-hosp-chart-rk",
+          "nameKo": "환자 차트(카르테) 쏟아진 녹슨 철제 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Leaning rusted steel medical-records shelf overflowing with yellowed Japanese patient karute paper folders."
+        },
+        {
+          "id": "jp-j18-hosp-morgue-dr",
+          "nameKo": "폐병원 지하 영안실 스테인리스 냉장고",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cold brushed-steel mortuary cold-storage 4-drawer wall cabinet with one heavy steel drawer cracked slightly open."
+        },
+        {
+          "id": "jp-j18-hosp-privacy-s",
+          "nameKo": "찢어지고 누렇게 바랜 3단 병실 파티션",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dusty yellowed folding 3-panel hospital privacy screen with ripped faded fabric and rusted chrome frame."
+        },
+        {
+          "id": "jp-j18-hosp-dental-ch",
+          "nameKo": "폐치과 녹슨 민트색 진료 의자와 조명암",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie dusty vintage mint-green dental examination chair with articulated overhead lamp and rusted tray arm. NO people."
+        },
+        {
+          "id": "jp-j18-hosp-incu-lab",
+          "nameKo": "폐병원 임상검사 현미경·시험관 실험대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Abandoned clinical laboratory table holding a cracked microscope, dusty test-tube rack and yellowed specimen jars."
+        },
+        {
+          "id": "jp-j18-hosp-bio-bin",
+          "nameKo": "노란 의료폐기물 통(바이오해저드)과 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered yellow biohazard medical-waste pedal bin standing beside damp stacked cardboard IV supply boxes."
+        },
+        {
+          "id": "jp-j18-hosp-phone-ab",
+          "nameKo": "폐병원 로비 수화기 매달린 공중전화",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dusty abandoned Japanese hospital lobby payphone booth with dangling green handset and torn directory."
+        },
+        {
+          "id": "jp-j18-hosp-sign-dept",
+          "nameKo": "폐병원 복도 천장 '수술실·제3병동' 안내판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hanging faded Japanese hospital corridor directional department sign pointing toward surgery, ward 3 and radiology."
+        },
+        {
+          "id": "jp-j18-hosp-sink-scrb",
+          "nameKo": "이끼 낀 수술실 2구 스테인리스 손세척대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted twin stainless surgical scrub sink with dripping gooseneck faucet and mossy dark drain."
+        },
+        {
+          "id": "jp-j18-hosp-broken-t",
+          "nameKo": "바닥에 흩어진 진료기록지·깨진 시험관",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of scattered yellowed medical records, broken glass vials and muddy footprints."
+        }
+      ]
+    },
+    "j18_b05": {
+      "title": "폐교(Abandoned School) 교실·복도·신발장 (10)",
+      "items": [
+        {
+          "id": "jp-j18-school-desk-br",
+          "nameKo": "쓰러지고 부서진 폐교 나무 책걸상과 덩굴",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tipped and splintered old wooden Japanese school desk and rusted steel chair covered in dust and green ivy."
+        },
+        {
+          "id": "jp-j18-school-chalk-ab",
+          "nameKo": "금가고 색바랜 폐교 교실 칠판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cracked dark-green abandoned Japanese classroom blackboard with faded chalk date, peeling notices and broken chalk ledge."
+        },
+        {
+          "id": "jp-j18-school-locker-a",
+          "nameKo": "이끼 낀 폐교 현관 목제 신발장(게타바코)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Moss-crept abandoned Japanese school wooden entrance shoe-cubby rack with broken slats and one lone dusty indoor slipper."
+        },
+        {
+          "id": "jp-j18-school-podium-a",
+          "nameKo": "곰팡이 슨 교과서 쌓인 폐교 교탁",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered abandoned classroom teacher's podium piled with damp yellowed textbooks and a cracked dusty globe."
+        },
+        {
+          "id": "jp-j18-school-window-b",
+          "nameKo": "덩굴 뻗어 들어온 깨진 폐교 목조 창문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Broken wooden-frame abandoned classroom window pane overgrown with creeping emerald ivy tendrils."
+        },
+        {
+          "id": "jp-j18-school-clock-st",
+          "nameKo": "먼지와 거미줄 낀 멈춘 학교 벽시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dusty cracked circular school hallway wall clock frozen at 4:44 draped with thin cobwebs."
+        },
+        {
+          "id": "jp-j18-school-clean-ab",
+          "nameKo": "문 떨어진 폐교 교실 청소도구함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted open wooden classroom cleaning locker spilling worn straw brooms, dustpan and rusted mop bucket."
+        },
+        {
+          "id": "jp-j18-school-gym-hoop",
+          "nameKo": "그물 찢어진 폐교 체육관 녹슨 농구대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted tilted abandoned school gymnasium wooden basketball backboard with frayed shredded rope net."
+        },
+        {
+          "id": "jp-j18-school-water-ab",
+          "nameKo": "낙엽·이끼 가득한 폐교 복도 타일 수돗가",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy tiled abandoned Japanese school hallway multi-faucet drinking trough clogged with dry autumn leaves."
+        },
+        {
+          "id": "jp-j18-school-leaf-fl",
+          "nameKo": "폐교 마루에 흩어진 낙엽과 찢긴 공책",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of windblown dry autumn leaves, torn notebook pages and dust on wooden school floorboards."
+        }
+      ]
+    },
+    "j18_b06": {
+      "title": "폐허 공업지대·폐공장·녹슨 설비 (10)",
+      "items": [
+        {
+          "id": "jp-j18-ruin-rust-drum",
+          "nameKo": "찌그러지고 녹슨 폐공장 드럼통 무더기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of dented rusted red-and-blue 200L abandoned factory oil drums leaking dark grime."
+        },
+        {
+          "id": "jp-j18-ruin-control-pn",
+          "nameKo": "계기판 깨진 쇼와 폐공장 철제 제어반",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered Showa abandoned factory steel control console with broken analog dials, cracked glass gauges and dangling wires."
+        },
+        {
+          "id": "jp-j18-ruin-boiler-tnk",
+          "nameKo": "녹슨 리벳 철제 폐보일러 탱크와 배관",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corroded riveted iron industrial boiler tank wrapped in peeling insulated pipes and rusted pressure handwheel."
+        },
+        {
+          "id": "jp-j18-ruin-conveyor-b",
+          "nameKo": "멈춰 녹슨 폐공장 롤러 컨베이어",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broken rusted factory roller conveyor belt strewn with crushed wooden crates and creeping weeds."
+        },
+        {
+          "id": "jp-j18-ruin-forklift-a",
+          "nameKo": "이끼 낀 방치된 노란 폐지게차",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rusted abandoned yellow factory forklift with flat tires and green moss growing across its hood. NO people."
+        },
+        {
+          "id": "jp-j18-ruin-chain-fnc",
+          "nameKo": "구멍 뚫리고 녹슨 철조망 울타리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bent rusted chain-link security fence topped with barbed wire and a torn crawl-through gap."
+        },
+        {
+          "id": "jp-j18-ruin-elec-box",
+          "nameKo": "전선 늘어진 녹슨 폐배전반",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted open factory wall electrical breaker box hanging with frayed copper wires and yellow bolt emblem."
+        },
+        {
+          "id": "jp-j18-ruin-steel-beam",
+          "nameKo": "무너진 녹슨 H빔 철골과 콘크리트 잔해",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Collapsed weathered red-oxide I-beam steel girders resting across broken concrete rubble chunks."
+        },
+        {
+          "id": "jp-j18-ruin-crane-hook",
+          "nameKo": "쇠사슬에 매달린 녹슨 공장 크레인 갈고리",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy rusted yellow-and-black striped industrial overhead crane hook dangling on a thick steel chain."
+        },
+        {
+          "id": "jp-j18-ruin-rubble-dc",
+          "nameKo": "폐공장 바닥 부서진 콘크리트·철근 잔해",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of broken concrete chunks, rusted rebar and weeds across cracked factory floor."
+        }
+      ]
+    },
+    "j18_b07": {
+      "title": "폐유원지·폐호텔·폐상점가 (10)",
+      "items": [
+        {
+          "id": "jp-j18-ruin-ferris-cab",
+          "nameKo": "잡초 속 기울어진 폐유원지 관람차 곤돌라",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Faded peeling pastel-blue abandoned amusement-park Ferris wheel gondola resting tilted in tall green weeds."
+        },
+        {
+          "id": "jp-j18-ruin-kiddie-rd",
+          "nameKo": "칠 벗겨진 폐유원지 판다 동전 놀이기구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Eerie weathered chipped-paint retro panda coin-operated rooftop kiddie ride with cracked visor."
+        },
+        {
+          "id": "jp-j18-ruin-arcade-ab",
+          "nameKo": "화면 깨진 먼지 쌓인 80년대 폐오락기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dusty abandoned 1980s CRT arcade cabinet with shattered dark screen and sagging joystick."
+        },
+        {
+          "id": "jp-j18-ruin-hotel-desk",
+          "nameKo": "폐온천호텔 로비 먼지 쌓인 프런트·열쇠장",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Unmanned decayed abandoned Japanese hot-spring hotel lobby counter with dusty wooden key-cubby wall and cracked desk bell. NO people."
+        },
+        {
+          "id": "jp-j18-ruin-sofa-torn",
+          "nameKo": "스프링 튀어나온 폐호텔 찢긴 벨벳 소파",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sagging torn burgundy velvet Showa hotel lobby sofa with exposed foam springs and fallen plaster dust. NO people."
+        },
+        {
+          "id": "jp-j18-ruin-vend-dead",
+          "nameKo": "유리 깨지고 덩굴 감긴 방치된 폐자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dead rusted overgrown street vending machine with smashed plastic display front and empty drink slots."
+        },
+        {
+          "id": "jp-j18-ruin-shutter-gr",
+          "nameKo": "낙서·낡은 전단 붙은 폐상점가 셔터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted closed Japanese abandoned shotengai storefront rolling shutter covered in weathered graffiti and faded posters."
+        },
+        {
+          "id": "jp-j18-ruin-neon-brkn",
+          "nameKo": "전선 늘어진 부서진 스낵바 네온 간판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crooked half-broken vintage Japanese snack-bar neon wall signboard dangling loose electrical wires."
+        },
+        {
+          "id": "jp-j18-ruin-car-wreck",
+          "nameKo": "이끼·풀 돋은 80년대 녹슨 폐세단 잔해",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "urbanClass": "car-side",
+          "brief": "Rusted mossy abandoned 1980s Japanese sedan wreck with shattered windshield and green grass sprouting from its hood. NO people."
+        },
+        {
+          "id": "jp-j18-ruin-weeds-crk",
+          "nameKo": "금간 폐아스팔트를 뚫고 자란 잡초 데칼",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of overgrown green weeds and dandelions bursting through cracked abandoned asphalt."
+        }
+      ]
+    },
+    "j18_b08": {
+      "title": "폐허 진입로·바리케이드·지하배수로·폐단지 (10)",
+      "items": [
+        {
+          "id": "jp-j18-ruin-gate-arch",
+          "nameKo": "덩굴 감긴 폐시설 녹슨 철문 진입 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted ajar iron entrance gate arch of an abandoned facility with faded KEEP OUT plaque and creeping ivy. Open walkthrough, NO people."
+        },
+        {
+          "id": "jp-j18-ruin-barricade",
+          "nameKo": "못 박힌 나무 판자 폐허 복도 바리케이드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered wooden planks nailed across rusted sawhorse barricades blocking a crumbling dark corridor."
+        },
+        {
+          "id": "jp-j18-ruin-drain-pipe",
+          "nameKo": "이끼 낀 콘크리트 지하 배수로 철창 입구",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy concrete stormwater drainage culvert mouth with rusted iron grate bars and trickling dark water."
+        },
+        {
+          "id": "jp-j18-ruin-scaffold",
+          "nameKo": "찢긴 방진망 걸린 녹슨 폐공사 비계",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered rusted tubular steel construction scaffolding tower draped with a torn grey mesh safety sheet."
+        },
+        {
+          "id": "jp-j18-ruin-danchi-mb",
+          "nameKo": "문 부서지고 전단 넘치는 폐단지 우편함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted battered abandoned apartment-block entrance metal mailbox wall with hanging open doors and damp flyers."
+        },
+        {
+          "id": "jp-j18-ruin-trash-pile",
+          "nameKo": "폐브라운관·녹슨 의자·폐기물 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Abandoned corner heap of broken CRT monitor, rusted folding chair, soggy cardboard boxes and black trash bags."
+        },
+        {
+          "id": "jp-j18-ruin-water-tnk",
+          "nameKo": "이끼 낀 옥상 녹슨 FRP 물탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy peeling grey FRP rooftop water storage tank perched on rusted steel stilts."
+        },
+        {
+          "id": "jp-j18-ruin-stair-brk",
+          "nameKo": "난간 녹슬고 무너진 콘크리트 외부 계단",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crumbling concrete exterior stairwell with rusted iron handrail and fallen chunks of grey plaster."
+        },
+        {
+          "id": "jp-j18-ruin-puddle-oil",
+          "nameKo": "폐허 콘크리트 위 무지개 기름 빗물 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of an iridescent dark rainwater and oil puddle pooled across cracked abandoned concrete."
+        },
+        {
+          "id": "jp-j18-ruin-vine-wall",
+          "nameKo": "금간 콘크리트 벽을 뒤덮은 짙은 담쟁이",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Thick creeping dark-green ivy vine drapery climbing across a weathered cracked grey concrete ruin wall."
+        }
+      ]
+    },
+    "j18_b09": {
+      "title": "탐험·폐허 조사 캠프·장비·조명 (10)",
+      "items": [
+        {
+          "id": "jp-j18-urbex-work-lmp",
+          "nameKo": "노란 삼각대 휴대용 LED 탐험 투광기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright yellow tripod-mounted portable LED construction floodlight illuminating a shadowy abandoned ruin."
+        },
+        {
+          "id": "jp-j18-urbex-gear-bag",
+          "nameKo": "폐허 탐험가 배낭·로프·안전모·무전기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Urban-explorer rugged backpack resting beside coiled climbing rope, yellow helmet and portable radio. NO people."
+        },
+        {
+          "id": "jp-j18-urbex-generator",
+          "nameKo": "빨간 휴대용 발전기와 노란 전선 릴",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact red portable petrol field generator powering a coiled yellow heavy-duty extension-cord reel."
+        },
+        {
+          "id": "jp-j18-urbex-ladder-al",
+          "nameKo": "벽에 세워둔 알루미늄 탐험용 사다리",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Extended lightweight aluminum folding exploration ladder leaning neatly against a ruined wall."
+        },
+        {
+          "id": "jp-j18-urbex-board-up",
+          "nameKo": "합판으로 급히 막아둔 폐허 문과 화살표",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rough plywood planks hastily nailed across a broken ruin doorway marked with an orange spray-painted arrow."
+        },
+        {
+          "id": "jp-j18-urbex-supply-cr",
+          "nameKo": "방수 장비 펠리칸 케이스와 식수통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy grey-and-orange waterproof hard equipment cases stacked beside clear emergency water jugs."
+        },
+        {
+          "id": "jp-j18-urbex-caution-p",
+          "nameKo": "노란 위험 경고 기둥과 주황 점멸등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow reflective hazard warning post paired with a glowing amber battery-powered blinking beacon."
+        },
+        {
+          "id": "jp-j18-urbex-sandbags",
+          "nameKo": "지하 입구 침수방지 모래주머니 방벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered stacked beige flood-control sandbags guarding an underground subway stair entrance."
+        },
+        {
+          "id": "jp-j18-urbex-hose-reel",
+          "nameKo": "주황 배수 펌프 호스와 휴대 양수기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy orange drainage pump hose coiled beside a muddy portable electric sump pump."
+        },
+        {
+          "id": "jp-j18-urbex-chalk-arw",
+          "nameKo": "바닥 탐험가 분필·스프레이 유도 화살표",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable ground decal of bright orange spray-painted explorer directional arrows and exit marks on concrete."
+        }
+      ]
+    },
+    "j18_b10": {
+      "title": "8번출구·폐허·탐험 마이크로소품 (10)",
+      "items": [
+        {
+          "id": "jp-j18-crowbar-boltcut",
+          "nameKo": "빨간 쇠지렛대(빠루)와 철조망 절단기",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Red-painted iron pry crowbar resting beside heavy green steel bolt cutters."
+        },
+        {
+          "id": "jp-j18-gas-mask-filter",
+          "nameKo": "방진 마스크·노란 필터·보호고글",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Industrial black respirator dust mask beside a spare yellow filter cartridge and safety goggles."
+        },
+        {
+          "id": "jp-j18-radio-flashlight",
+          "nameKo": "무전기·알루미늄 LED 손전등·건전지",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Rugged black walkie-talkie transceiver beside a bright aluminum LED flashlight and spare batteries."
+        },
+        {
+          "id": "jp-j18-medical-chart-s",
+          "nameKo": "폐병원 환자 차트·유리 주사기·약병",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Scattered yellowed Japanese hospital patient clipboard, glass syringe and spilled amber pill bottle."
+        },
+        {
+          "id": "jp-j18-cracked-glasses",
+          "nameKo": "금간 안경과 진흙 묻은 학교 실내화",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Dropped cracked eyeglasses resting beside a muddy lost Japanese indoor school uwabaki slipper."
+        },
+        {
+          "id": "jp-j18-padlock-chain",
+          "nameKo": "녹슨 황동 자물쇠·끊어진 쇠사슬·열쇠뭉치",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Heavy rusted brass padlock tangled with cut iron chain links and a ring of old keys."
+        },
+        {
+          "id": "jp-j18-spray-paint-cn",
+          "nameKo": "주황·흰 스프레이 페인트 캔과 분필",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Pair of bright neon-orange and white spray-paint cans resting beside a chalk stick."
+        },
+        {
+          "id": "jp-j18-camera-polaroid",
+          "nameKo": "탐험가 디지털 카메라와 구겨진 지하 지도",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Compact explorer digital camera resting beside a crumpled Japanese underground passageway map."
+        },
+        {
+          "id": "jp-j18-canned-ration-w",
+          "nameKo": "일본 비상식량 통조림빵과 생수병",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Emergency Japanese silver pull-tab bread ration can beside a half-full clear plastic water bottle."
+        },
+        {
+          "id": "jp-j18-exit-sign-brkn",
+          "nameKo": "떨어진 녹색 비상구 판넬과 깨진 형광등",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Fallen cracked green emergency exit sign plaque beside a flickering dead glass fluorescent tube."
+        }
+      ]
+    }
+  }
+}

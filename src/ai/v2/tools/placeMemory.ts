@@ -118,9 +118,8 @@ export function notRelaidRefusal(project: Project, mapId: string, builderId: str
   const round = ` (this counted as a repair round; ${Math.max(0, left)} left). `;
   const a = asked.anchor;
   if (a) {
-    // draw_object 는 어느 요청에나 실리는 동사다(목록·도장 도구는 요청에 따라 없다) — 이름이 맞는 칩셋 물건이 있으면 그 id 를 돌려주고, 없으면 공방에 맡긴다.
     const at = a.near ? `,"at":{"x":${a.near.x},"y":${a.near.y}}` : "";
-    return `${head}${round}To put «${a.what}» on the standing map — Next call: draw_object({"object":{"what":${JSON.stringify(a.what)},"mapId":"${mapId}"${at}}}) — if the chipset already has an object with that name its reply gives the id to place with place_object({"mapId":"${mapId}","objectId":<that id>${at}}); otherwise the workshop draws it.`;
+    return `${head}${round}To put «${a.what}» on the standing map — Next call: find_pieces({"query":${JSON.stringify(a.what)},"mapId":"${mapId}"}) (or list_spatial_designs / store_search) and place it with place_object({"mapId":"${mapId}","objectId":<that id>${at}}).`;
   }
   return `${head}${round}To add or move single things on the standing map — Next call: inspect({"mapId":"${mapId}"}) — it shows what stands on this map; then one verb per thing (a drawn object: place_object, bare outdoor ground: furnish_outdoor_area, a person or event: add_people or move_event, a door or exit: create_transfer_pair).`;
 }
@@ -136,7 +135,7 @@ export function composedRefusal(project: Project, mapId: string, asked: { layout
   const a = asked.anchor;
   if (a) {
     const at = a.near ? `,"at":{"x":${a.near.x},"y":${a.near.y}}` : "";
-    return `${head}To put «${a.what}» on the standing map — Next call: draw_object({"object":{"what":${JSON.stringify(a.what)},"mapId":"${mapId}"${at}}}) — if the chipset already has an object with that name its reply gives the id to place; otherwise the workshop draws it.`;
+    return `${head}To put «${a.what}» on the standing map — Next call: find_pieces({"query":${JSON.stringify(a.what)},"mapId":"${mapId}"}) (or list_spatial_designs / store_search) and place it with place_object({"mapId":"${mapId}","objectId":<that id>${at}}).`;
   }
   // 칸 배치로 온 호출에는 다른 동사를 늘어놓지 않는다 — 막힘 되돌림이 그 이름을 «아직 안 써 본 길» 로 읽어 배치 항목을 사람 놓기로 돌렸다.
   return `${head}Next call: inspect({"mapId":"${mapId}"}) — it shows what stands on this map${asked.layout ? "." : "; then change one thing at a time with the verb for it (a drawn object: place_object, bare outdoor ground: furnish_outdoor_area, a person or event: add_people or move_event)."}`;

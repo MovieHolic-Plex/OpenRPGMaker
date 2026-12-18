@@ -1,5 +1,6 @@
 import { DEFAULT_ELEMENT_RATE_LABELS } from "@/project/actorModel";
 import { normalizeEnemyActionProfile } from "@/project/actionCombat";
+import { normalizeEnemyFieldBossProfile } from "@/project/fieldCommandCombat";
 import { normalizeStealItems } from "@/battle/battleSpecialEffects";
 import { normalizeBattleBackdropAnimation } from "@/project/battleBackdropAnimation";
 import { normalizeBattleBackdropLayers } from "@/project/battleBackdropLayers";
@@ -95,6 +96,10 @@ export function normalizeEnemyRecord(
     ...(() => {
       const actionProfile = normalizeEnemyActionProfile(record.actionProfile);
       return actionProfile ? { actionProfile } : {};
+    })(),
+    ...(() => {
+      const fieldBoss = normalizeEnemyFieldBossProfile(record.fieldBoss);
+      return fieldBoss ? { fieldBoss } : {};
     })(),
     ...(typeof record.factionId === "string" && record.factionId.length > 0 ? { factionId: record.factionId } : {}),
     stateRates: record.stateRates === undefined
@@ -209,6 +214,24 @@ export function normalizeTroopRecord(record: Partial<TroopRecord> & Pick<TroopRe
     ...(() => {
       const victoryBanner = normalizeTroopVictoryBanner(record.victoryBanner);
       return victoryBanner ? { victoryBanner } : {};
+    })(),
+    // 포켓몬 트레이너 전술 AI / 가방 회복 / 에이스 공명 페이즈 / 핀치 BGM (없으면 키를 만들지 않아 옛 JSON 바이트 유지).
+    ...(() => {
+      const ext = record as Record<string, unknown>;
+      const out: Record<string, unknown> = {};
+      if (ext.aiTier === "wild" || ext.aiTier === "trainer" || ext.aiTier === "ace" || ext.aiTier === "boss") {
+        out.aiTier = ext.aiTier;
+      }
+      if (Array.isArray(ext.trainerItems) && ext.trainerItems.length > 0) {
+        out.trainerItems = ext.trainerItems;
+      }
+      if (ext.acePhase && typeof ext.acePhase === "object" && !Array.isArray(ext.acePhase)) {
+        out.acePhase = ext.acePhase;
+      }
+      if (typeof ext.pinchBgmResourceId === "string" && ext.pinchBgmResourceId.trim()) {
+        out.pinchBgmResourceId = ext.pinchBgmResourceId.trim();
+      }
+      return out;
     })(),
   };
 }

@@ -33,19 +33,41 @@ const SHOTS = process.env.PROBE_SHOTS !== "0";
 // 거짃 신탁이 나은다. PROBE_SUBNAV=1 은 탭마다 하위 네뱄게이션을 전수 순회해 각 섹션을 열어 재계산한다.
 const SUBNAV = process.env.PROBE_SUBNAV === "1";
 
-// 정본은 소스 레지스트리다. 2026-08-30 실측: `residents` 는 존재하지 않고 `factions`·`tilesets`
-// 가 존재한다(`src/editor/panels/database.ts:36` DatabaseTab 유니온). 목록을 틀리면
-// "탭 없음" 오류가 개선 지표를 오염시킨다.
+// 정본은 소스 레지스트리(`src/editor/panels/database.ts` TAB_GROUPS + PARTY_SUBVIEWS + spatialThemes 고급 관리)다.
+// 제거된 슬러그(`equipment`, `world-gen`, `villages`)·닫힌 생활 시뮬 탭·구형 spatial 슬러그는 제외하고
+// 실제 도달 가능한 모든 레일 탭, 접힌 빈 탭, 파티 하위 보기, 공간 고급 탭을 순회한다.
 const TABS = [
-  "overview", "actors", "classes", "promotion-tree", "skills", "skill-trees", "items", "equipment",
-  "enemies", "monster-species", "troops", "elements", "states", "animations",
-  "battle-screen", "battle-commands", "terrain", "tilesets", "crops", "characters",
-  "life-crafting", "life-collections", "farm-animals", "farm-spatial",
-  "daily-weather", "factions", "structure-kits", "common-events",
-  "switches", "variables", "terms", "system",
-  "tileset-autotile", "tileset-unlabeled", "world-canon", "world-codex",
-  "world-gen", "tileset-spaces", "scratch-concepts", "villages",
+  "overview",
+  // 이야기 (lore)
+  "world-canon", "world-codex", "characters", "bestiary", "common-events", "schedules", "dialogue", "switches", "variables",
+  // 파티 (party) + 하위 보기
+  "actors", "character-appearances", "character-graphics", "classes", "promotion-tree",
+  "skills", "skill-trees", "combo-techs", "items", "item-crafting",
+  // 전투 (battle) + 하위 보기
+  "enemies", "monster-species", "troops", "factions", "elements", "states",
+  "retro-choreographies", "animations", "battle-screen", "battle-commands",
+  // 공간 (world) + 고급 관리
+  "spatial-themes", "spatial-tiles", "spatial-objects", "spatial-places", "spatial-regions", "spatial-worlds",
+  // 시스템 (system)
+  "system", "menu-system", "opening", "game-over", "terms", "plugins",
 ];
+
+const PARTY_SUBVIEW_ROUTES = {
+  "character-appearances": { parent: "actors", subview: "character-appearances" },
+  "promotion-tree": { parent: "classes", subview: "promotion-tree" },
+  "skill-trees": { parent: "skills", subview: "skill-trees" },
+  "combo-techs": { parent: "skills", subview: "combo-techs" },
+  "item-crafting": { parent: "items", subview: "item-crafting" },
+  "animations": { parent: "retro-choreographies", subview: "animations" },
+};
+
+const SPATIAL_ADVANCED_ROUTES = {
+  "spatial-tiles": "spatialTiles",
+  "spatial-objects": "spatialObjects",
+  "spatial-places": "spatialPlaces",
+  "spatial-regions": "spatialRegions",
+  "spatial-worlds": "spatialWorlds",
+};
 
 mkdirSync(OUT, { recursive: true });
 
@@ -320,18 +342,64 @@ await page.getByTestId("toolbar-database").click();
 await page.waitForSelector('[data-testid="database-modal"]', { state: "visible", timeout: 30_000 });
 await page.waitForTimeout(800);
 
+async function navigateToDatabaseTab(page, slug) {
+  const clickRailTab = async (railSlug) => {
+    const ok = await page.evaluate((id) => {
+      let node = document.querySelector(`[data-testid="db-tab-${id}"]`);
+      if (node instanceof HTMLElement && node.hidden) {
+        for (const foldBtn of document.querySelectorAll(".db-tab-fold-all")) {
+          if (foldBtn instanceof HTMLElement && !foldBtn.hidden) foldBtn.click();
+        }
+        node = document.querySelector(`[data-testid="db-tab-${id}"]`);
+      }
+      if (!(node instanceof HTMLElement) || node.hidden) return false;
+      node.scrollIntoView({ block: "nearest" });
+      node.click();
+      return true;
+    }, railSlug);
+    if (!ok) throw new Error(`tab button not found or hidden: db-tab-${railSlug}`);
+  };
+
+  if (Object.hasOwn(PARTY_SUBVIEW_ROUTES, slug)) {
+    const { parent, subview } = PARTY_SUBVIEW_ROUTES[slug];
+    await clickRailTab(parent);
+    await page.waitForTimeout(250);
+    const subOk = await page.evaluate((sv) => {
+      const btn = document.querySelector(`[data-testid="db-subview-${sv}"]`);
+      if (!(btn instanceof HTMLElement)) return false;
+      btn.scrollIntoView({ block: "nearest" });
+      btn.click();
+      return true;
+    }, subview);
+    if (!subOk) throw new Error(`party subview button not found: db-subview-${subview}`);
+    return;
+  }
+
+  if (Object.hasOwn(SPATIAL_ADVANCED_ROUTES, slug)) {
+    const targetTab = SPATIAL_ADVANCED_ROUTES[slug];
+    await clickRailTab("spatial-themes");
+    await page.waitForTimeout(300);
+    const jumped = await page.evaluate((tabKey) => {
+      const trigger = document.querySelector('[data-testid="spatial-themes-legacy-trigger"]');
+      if (!(trigger instanceof HTMLElement)) return false;
+      if (trigger.getAttribute("aria-expanded") !== "true") trigger.click();
+      const item = document.querySelector(`[data-testid="spatial-themes-jump-${tabKey}"]`);
+      if (!(item instanceof HTMLElement)) return false;
+      item.click();
+      return true;
+    }, targetTab);
+    if (!jumped) throw new Error(`spatial advanced route not found: spatial-themes-jump-${targetTab}`);
+    return;
+  }
+
+  await clickRailTab(slug);
+}
+
 const report = { base: BASE, uiMode: UI_MODE, viewport: { WIDTH, HEIGHT }, at: new Date().toISOString(), tabs: {} };
 for (const slug of TABS) {
   if (ONLY && !ONLY.includes(slug)) continue;
   try {
-    const clicked = await page.evaluate((id) => {
-      const node = document.querySelector(`[data-testid="db-tab-${id}"]`);
-      if (!(node instanceof HTMLElement)) return false;
-      node.scrollIntoView({ block: "nearest" });
-      node.click();
-      return true;
-    }, slug);
-    if (!clicked) throw new Error(`tab button not found: db-tab-${slug}`);
+    await navigateToDatabaseTab(page, slug);
     await page.waitForTimeout(650);
     if (SHOTS) await page.screenshot({ path: `${OUT}/${slug}.png` });
     const m = await page.evaluate(MEASURE);

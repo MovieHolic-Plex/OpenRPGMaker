@@ -1,0 +1,308 @@
+[
+  {
+    "id": "bd-v8-out-hero-griffin-fountain",
+    "name": "왕도 황금 그리핀 이단 대분수대",
+    "desc": "맑은 청록빛 물이 흐르는 팔각 석조 수조 위에 황금 그리핀상이 솟은 이단 대분수대",
+    "w": 4,
+    "h": 4,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "분수대",
+      "그리핀",
+      "광장",
+      "기념물",
+      "왕도"
+    ]
+  },
+  {
+    "id": "bd-v8-out-goddess-blessing-statue",
+    "name": "화관과 성배 수호여신 대리석 기념상",
+    "desc": "꽃 공물이 놓인 석조 기단 위에서 황금 성배와 화관을 든 백대리석 수호여신상",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "여신상",
+      "동상",
+      "대리석",
+      "광장",
+      "기념상"
+    ]
+  },
+  {
+    "id": "bd-v8-out-sundial-astrolabe-plinth",
+    "name": "황동 해시계와 방위각 팔각 석조 기단",
+    "desc": "정교한 황동 해시계 원판과 삼각 그림자침을 얹은 팔각 조각 석조 기단",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "해시계",
+      "석조기단",
+      "황동",
+      "광장",
+      "천문"
+    ]
+  },
+  {
+    "id": "bd-v8-out-town-clock-pillar-gold",
+    "name": "왕도 광장 황금 사면 시계기둥",
+    "desc": "호박빛 쌍등과 황금 테두리 원형 시계판을 갖춘 왕도 광장 주철 시계기둥",
+    "w": 2,
+    "h": 4,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "시계탑",
+      "시계기둥",
+      "광장",
+      "가로등",
+      "왕도"
+    ]
+  },
+  {
+    "id": "bd-v8-out-royal-proclamation-board",
+    "name": "청기와 처마 왕실 칙령 공고판",
+    "desc": "푸른 기와 지붕과 왕실 문장 아래 밀랍 인장 칙령문을 붙인 참나무 공고판",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "공고판",
+      "칙령",
+      "왕실",
+      "광장",
+      "청기와"
+    ]
+  },
+  {
+    "id": "bd-v8-out-stone-arch-well-canopy",
+    "name": "붉은 기와 도르래 마을 돌우물",
+    "desc": "붉은 기와 맞배지붕과 무쇠 도르래 두레박이 달린 둥근 자갈돌 마을 우물",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "돌우물",
+      "우물",
+      "두레박",
+      "마을",
+      "기와"
+    ]
+  },
+  {
+    "id": "bd-v8-out-wrought-gaslight-double",
+    "name": "호박빛 유리구 주철 쌍등 가로등",
+    "desc": "덩굴무늬 주철 팔 양쪽에 따뜻한 호박빛 유리 등불 두 개를 매단 가로등",
+    "w": 1,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "가로등",
+      "쌍등",
+      "주철",
+      "등불",
+      "광장"
+    ]
+  },
+  {
+    "id": "bd-v8-out-marble-lion-guardian-pair",
+    "name": "왕국 방패 짚은 백석 수호사자상",
+    "desc": "다듬은 석조 기단 위에서 황금 왕국 방패에 앞발을 얹은 백석 수호사자상",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "사자상",
+      "수호상",
+      "백석",
+      "왕국",
+      "기념물"
+    ]
+  },
+  {
+    "id": "bd-v8-out-floral-stone-planter-long",
+    "name": "붉은 제라늄과 백합 석조 긴화분",
+    "desc": "푸른 잎사귀와 진홍 제라늄, 순백 백합이 풍성하게 피어난 직사각 석조 화분",
+    "w": 3,
+    "h": 1,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "화분",
+      "제라늄",
+      "백합",
+      "꽃",
+      "광장"
+    ]
+  },
+  {
+    "id": "bd-v8-out-plaza-curved-stone-bench",
+    "name": "담쟁이 넝쿨 주철 팔걸이 광장 돌벤치",
+    "desc": "주철 소용돌이 팔걸이와 사자발 다리에 담쟁이 넝쿨이 드리운 광장 돌벤치",
+    "w": 3,
+    "h": 1,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "돌벤치",
+      "벤치",
+      "휴식",
+      "담쟁이",
+      "광장"
+    ]
+  },
+  {
+    "id": "bd-v8-out-guild-milestone-obelisk",
+    "name": "황금 나침반 별 왕도 가도 이정석",
+    "desc": "이끼 낀 화강암 받침 위로 황금 나침반 별을 상감한 뾰족한 가도 이정석",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "이정석",
+      "오벨리스크",
+      "나침반",
+      "가도",
+      "왕도"
+    ]
+  },
+  {
+    "id": "bd-v8-out-crossroad-wooden-signpost",
+    "name": "검과 여관 그림패 사거리 참나무 이정표",
+    "desc": "검과 맥주잔 그림패가 네 방향을 가리키고 등불이 매달린 참나무 사거리 이정표",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "이정표",
+      "사거리",
+      "참나무",
+      "등불",
+      "길안내"
+    ]
+  },
+  {
+    "id": "bd-v8-out-festival-bunting-arch",
+    "name": "삼색 축제 깃발과 등불 마을 환영아치",
+    "desc": "꽃넝쿨 기둥 사이에 삼색 깃발과 따뜻한 등불을 드리운 보행 가능 환영아치",
+    "w": 4,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "arch",
+    "gate_kind": "structure",
+    "tags": [
+      "환영아치",
+      "축제",
+      "깃발",
+      "등불",
+      "마을입구"
+    ]
+  },
+  {
+    "id": "bd-v8-out-town-bell-belfry-stand",
+    "name": "경보 청동종 매달린 석조기단 종루",
+    "desc": "석조 기단과 기와지붕 목조 틀 안에 밧줄 달린 청동 경보종을 매단 종루",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "종루",
+      "청동종",
+      "경보종",
+      "광장",
+      "마을"
+    ]
+  },
+  {
+    "id": "bd-v8-out-topiary-spiral-cypress",
+    "name": "나선 조형 상록수 왕궁 정원 화분",
+    "desc": "테라코타 석조 단지 위에 나선형 잎사귀 층으로 다듬어 심은 왕궁 상록수",
+    "w": 1,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "상록수",
+      "조형수",
+      "정원",
+      "화분",
+      "왕궁"
+    ]
+  },
+  {
+    "id": "bd-v8-out-rose-trellis-pergola",
+    "name": "붉은 덩굴장미 아치 정원 퍼걸러",
+    "desc": "하얀 격자 기둥과 지붕 위로 초록 덩굴과 진홍 장미가 만발한 정원 퍼걸러",
+    "w": 3,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "arch",
+    "gate_kind": "structure",
+    "tags": [
+      "퍼걸러",
+      "덩굴장미",
+      "정원아치",
+      "장미",
+      "산책로"
+    ]
+  },
+  {
+    "id": "bd-v8-out-pigeon-fountain-drinking",
+    "name": "사자머리 물줄기 광장 석조 식수대",
+    "desc": "황동 사자머리 토수구에서 푸른 물이 흐르고 흰 비둘기가 앉은 석조 식수대",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "식수대",
+      "비둘기",
+      "사자머리",
+      "광장",
+      "석조"
+    ]
+  },
+  {
+    "id": "bd-v8-out-herald-stage-podium",
+    "name": "진홍 휘장과 나팔기 광장 포고 연단",
+    "desc": "진홍 금빛 휘장을 두른 단상 위에 독서대와 황동 나팔기를 세운 포고 연단",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "연단",
+      "단상",
+      "포고",
+      "휘장",
+      "광장"
+    ]
+  }
+]

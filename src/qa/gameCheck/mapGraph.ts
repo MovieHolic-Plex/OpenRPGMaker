@@ -33,6 +33,23 @@ export function buildMapGraph(project: Project): MapGraph {
         for (const to of scriptCalls(command, "map", project)) edges.push({ from: page.map?.id ?? null, to, x: Number.NaN, y: Number.NaN, where, via: "script" });
         return;
       }
+      if (command.kind === "triggerEnding") {
+        const endingId = typeof command.endingId === "string" && command.endingId.trim() ? command.endingId.trim() : null;
+        const candidates = (project.endings ?? []).filter((e) => !endingId || e.id === endingId);
+        for (const ending of candidates) {
+          if (ending.continueTo?.mapId) {
+            edges.push({
+              from: page.map?.id ?? null,
+              to: ending.continueTo.mapId,
+              x: Number(ending.continueTo.x),
+              y: Number(ending.continueTo.y),
+              where,
+              via: "transfer",
+            });
+          }
+        }
+        return;
+      }
       if (command.kind !== "transfer" || typeof command.mapId !== "string") return;
       edges.push({ from: page.map?.id ?? null, to: command.mapId, x: Number(command.x), y: Number(command.y), where, via: "transfer" });
     });

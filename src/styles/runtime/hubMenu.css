@@ -19,7 +19,9 @@
   --hub-hp: #58d98a;
   --hub-mp: #5c9cff;
   --hub-pw-bg: color-mix(in srgb, var(--hub-win-dark) 88%, transparent);
+  --hub-pw-foc-bg: color-mix(in srgb, var(--hub-win) 92%, #050814);
   --hub-pw-edge: inset 0 0 0 1px rgba(175, 198, 255, 0.36);
+  --hub-text-shadow: 1px 1px 0 #000;
   position: absolute;
   inset: 0;
   max-width: none;
@@ -29,7 +31,7 @@
   background: transparent;
   color: var(--hub-ink);
   font: 400 12px/16px var(--font-pixel-text);
-  text-shadow: 1px 1px 0 #000;
+  text-shadow: var(--hub-text-shadow);
   -webkit-font-smoothing: none;
   user-select: none;
 }
@@ -62,7 +64,7 @@
 .hub-menu .acc { color: var(--hub-accent); }
 .hub-menu .gain { color: var(--hub-gain); }
 .hub-menu .loss, .hub-menu .st { color: var(--hub-loss); }
-.hub-menu .nw { white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.hub-menu .nw { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hub-menu .wrap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .hub-menu .hand {
   display: inline-block; width: 12px; height: 8px; flex: none; visibility: hidden;
@@ -82,7 +84,7 @@
     linear-gradient(var(--hub-accent), var(--hub-accent)) 0 100% / 2px 8px no-repeat,
     linear-gradient(var(--hub-accent), var(--hub-accent)) 100% 100% / 8px 2px no-repeat,
     linear-gradient(var(--hub-accent), var(--hub-accent)) 100% 100% / 2px 8px no-repeat,
-    color-mix(in srgb, var(--hub-win) 92%, #050814);
+    var(--hub-pw-foc-bg);
 }
 .hub-menu :is(.cell, .sk, .slot, .cand, .hub-who-row, .seg button, .btns button, .hub-head button).hub-foc {
   box-shadow: inset 0 0 0 1px var(--hub-accent), 0 0 0 1px var(--hub-accent);
@@ -110,7 +112,7 @@
 .hub-menu .hub-card > * { flex-shrink: 0; }
 .hub-menu .hub-card > .hub-face { align-self: center; }
 .hub-menu .hub-card .nm { display: flex; justify-content: space-between; align-items: baseline; gap: 2px; white-space: nowrap; min-width: 0; }
-.hub-menu .hub-card .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3px; white-space: nowrap; }
+.hub-menu .hub-card .mini { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; white-space: nowrap; }
 .hub-menu .hub-card .mini span { display: flex; justify-content: space-between; }
 .hub-menu .hub-card .wp { display: flex; align-items: center; gap: 2px; min-width: 0; white-space: nowrap; }
 .hub-menu .hub-card .wp > span { min-width: 0; text-overflow: ellipsis; }
@@ -122,8 +124,9 @@
 .hub-menu .hub-tile-line { display: flex; gap: 2px; align-items: center; }
 .hub-menu .hub-tile-state { display: flex; justify-content: space-between; }
 .hub-menu .hub-sys { display: flex; flex-direction: column; justify-content: center; gap: 3px; padding: 3px 6px; overflow-y: auto; scrollbar-width: none; }
-.hub-menu .hub-sys .info { display: flex; gap: 8px; min-width: 0; }
-.hub-menu .hub-sys .info .tm { margin-left: auto; }
+.hub-menu .hub-sys .info { display: flex; gap: 8px; min-width: 0; align-items: baseline; }
+.hub-menu .hub-sys .info > :first-child { flex-shrink: 0; white-space: nowrap; }
+.hub-menu .hub-sys .info .tm { margin-left: auto; flex-shrink: 0; white-space: nowrap; }
 .hub-menu .hub-sys .btns { display: flex; flex-wrap: wrap; gap: 2px 3px; }
 .hub-menu .hub-sys .btns button { padding: 1px 3px; box-shadow: inset 0 0 0 1px var(--hub-line); color: var(--hub-dim); }
 .hub-menu .hub-sys .btns button.hub-foc { color: var(--hub-ink); }
@@ -216,7 +219,7 @@
 
 .hub-menu .hub-toast:empty { display: none; }
 .hub-menu .hub-toast {
-  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 24px);
+  position: absolute; left: 50%; top: 24px; bottom: auto; transform: translateX(-50%); z-index: 5; max-width: calc(100% - 24px);
   padding: 3px 8px; background: rgba(0, 0, 0, 0.82); color: #fff; text-shadow: none; box-shadow: 0 0 0 1px var(--hub-accent);
   font: 400 10px/12px var(--font-pixel-small); white-space: normal; word-break: keep-all; text-align: center; pointer-events: none;
 }

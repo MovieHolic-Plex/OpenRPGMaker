@@ -132,7 +132,7 @@ function pickStep(host: ShareHost, candidates: readonly UploadCandidate[]): HTML
       ? el("div", { class: "store-pick", children: open.map(row) })
       : el("div", { class: "store-empty-card", dataset: { testid: "store-share-empty" }, children: [
         el("strong", { text: "아직 나눌 수 있는 내 그림이 없어요" }),
-        el("p", { text: "직접 그리거나 불러온 타일셋·캐릭터·소리만 나눌 수 있어요. 공방에서 그리거나 리소스 관리자에서 내 그림을 불러온 뒤 다시 와 주세요." }),
+        el("p", { text: "직접 그리거나 불러온 타일셋·캐릭터·소리만 나눌 수 있어요. 리소스 관리자에서 내 그림을 불러온 뒤 다시 와 주세요." }),
       ] }),
     ...(blocked.length > 0 ? [el("details", { class: "store-pick-blocked", dataset: { testid: "store-upload-blocked" }, children: [
       el("summary", { text: `나눌 수 없는 것 ${blocked.length}개 — 편집기 기본 자료·스토어에서 받은 것·남이 만든 팩` }),

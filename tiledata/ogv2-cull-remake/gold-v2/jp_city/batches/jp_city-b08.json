@@ -1,0 +1,251 @@
+{
+  "batchId": "jp_city-b08",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b08.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b08",
+  "items": [
+    {
+      "id": "jp-in-hp-bed-rusty",
+      "replacesKitId": "jp-in-hp-bed-rusty",
+      "name": "녹슨 병원 침대",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "병실",
+        "병동",
+        "침대"
+      ],
+      "desc": "병실의 녹슨 1인 병원 침대 1×2 — 쇠 파이프 머리판(북쪽)에 녹이 번지고, 회백 매트는 누렇게 얼룩지고 가운데가 찢겨 속이 드러났다. 꺼진 베개, 발치에 접힌 바랜 담요. 병실마다 2~4개.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-hp-boiler",
+      "replacesKitId": "jp-in-hp-boiler",
+      "replacesSpecId": "hp-boiler",
+      "name": "보일러",
+      "w": 2,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "보일러실",
+        "지하",
+        "기계실"
+      ],
+      "desc": "지하 보일러실의 큰 원통 보일러 2×2 — 녹이 번진 회색 철판 몸통에 리벳 줄, 위로 솟은 배관과 빨간 밸브 바퀴, 바늘만 남은 압력계, 콘크리트 받침. 꺼져서 차다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hp-elevator-dead",
+      "replacesKitId": "jp-in-hp-elevator-dead",
+      "name": "멈춘 엘리베이터",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "폐병원",
+        "병원",
+        "던전",
+        "엘리베이터",
+        "로비",
+        "복도"
+      ],
+      "desc": "멈춘 엘리베이터 — 녹슨 스테인리스 문 두 짝이 반쯤 벌어져 그 틈으로 어두운 승강로와 늘어진 쇠줄이 보인다. 층 표시 램프는 모두 꺼졌다. 발밑은 막힌다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-hs-bedside-cabinet",
+      "replacesKitId": "jp-in-hs-bedside-cabinet",
+      "replacesSpecId": "hs-bedside-cabinet",
+      "name": "병실 협탁(床頭台·작은 TV)",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "병실"
+      ],
+      "desc": "병실 협탁(床頭台) — 크림 몸통에 서랍 둘과 아래 수납 문, 윗면엔 작은 검은 TV 와 꽃병. 침대 머리맡 사이에 둔다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hs-chart-cart",
+      "replacesKitId": "jp-in-hs-chart-cart",
+      "replacesSpecId": "hs-chart-cart",
+      "name": "전자 차트 카트",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "병동",
+        "병실"
+      ],
+      "desc": "바퀴 달린 전자 차트 카트 — 흰 윗판에 열린 노트북(하늘빛 화면·키보드), 아래 서랍 몸통, 한 기둥과 바퀴 받침.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hs-exam-stool",
+      "replacesKitId": "jp-in-hs-exam-stool",
+      "name": "진찰용 회전 의자",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "진찰실",
+        "처치실"
+      ],
+      "desc": "등받이 없는 둥근 회전 의자 — 남색 비닐 타원 좌판을 위에서 보고, 가는 가스 실린더, 다섯 갈래 받침과 바퀴.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-hs-instrument-cart",
+      "replacesKitId": "jp-in-hs-instrument-cart",
+      "replacesSpecId": "hs-instrument-cart",
+      "name": "스테인리스 기구 카트(2단)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "처치실",
+        "진찰실"
+      ],
+      "desc": "은색 2단 기구 카트 — 윗판에 하늘색 트레이와 가위·겸자 은색 덩이·흰 거즈, 아래 판에 상자, 네 귀 기둥과 바퀴.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hs-med-cart",
+      "replacesKitId": "jp-in-hs-med-cart",
+      "replacesSpecId": "hs-med-cart",
+      "name": "투약 카트",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "병동",
+        "처치실"
+      ],
+      "desc": "색 서랍이 여러 칸 달린 투약 카트 — 윗면 트레이에 약 컵, 앞면 파랑·노랑·분홍 작은 서랍 격자, 아래 바퀴.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-hs-sanitizer-stand",
+      "replacesKitId": "jp-in-hs-sanitizer-stand",
+      "name": "손 소독제 받침대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "입구",
+        "대기실",
+        "消毒"
+      ],
+      "desc": "얇은 은색 기둥 위 둥근 접시(윗면)에 펌프 소독제 병, 아래 흘림 받이 접시와 둥근 받침판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-hs-iv-stand",
+      "replacesKitId": "jp-in-hs-iv-stand",
+      "name": "링거 걸이(점적 스탠드)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "병원",
+        "病院",
+        "hospital",
+        "병실",
+        "처치실"
+      ],
+      "desc": "은색 점적 스탠드 — 꼭대기 갈고리 넷에 투명 수액 팩 하나, 가는 관이 흘러내리고, 아래 바퀴 다섯 갈래 받침(위에서 보이는 별 모양).",
+      "source": "today-cull"
+    }
+  ]
+}

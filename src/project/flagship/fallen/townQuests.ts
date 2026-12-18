@@ -25,7 +25,6 @@ const MIRE = "빵집 아주머니 미레";
 const TOBI = "꼬마 토비";
 const GATE = "동문 문지기";
 const ELDER = "광장의 할머니";
-const KNIGHT = "심문회 기사";
 const RINO = "리노";
 const MARTA = "여관 주인 마르타";
 const ODEN = "약재상 오든";
@@ -237,13 +236,13 @@ function placeRino(project: Project, hub: GameMap): void {
   const base = knight.pages![0]!;
   const named = "sw_fs_rino_named";
   ensureSwitch(project, named, "기사 리노가 이름을 밝혔다");
-  const rinoSays = (body: string): Command => fork(sw(named), [say(RINO, body)], [say(KNIGHT, body)]);
+  const rinoSays = (body: string): Command => say(RINO, body);
   const commands: Command[] = [
     fork(all(sw(Q1_ON), sw(Q1_DONE, false), sw(Q1_RINO, false), has(FS_BREAD_FLAT)), [
       narrate("납작빵을 하나 건넸다."),
       item(FS_BREAD_FLAT, -1),
-      say(KNIGHT, "…고맙다. 아침부터 아무것도 먹지 못했다."),
-      say(KNIGHT, "심문관님께서 이틀 안에 북쪽 숲을 직접 수색하신다더군.\n그 전에 숲 지도를 외워 두라 명하셨다."),
+      say(RINO, "…고맙다. 아침부터 아무것도 먹지 못했다."),
+      say(RINO, "심문관님께서 이틀 안에 북쪽 숲을 직접 수색하신다더군.\n그 전에 숲 지도를 외워 두라 명하셨다."),
       say(RINO, "…어디로 가든 난 못 본 거다.\n이름은 리노다. 잊어라."),
       setSw(named),
       setSw(Q1_RINO),
@@ -329,7 +328,7 @@ function toma(project: Project): void {
       say(TOMA, "어이쿠, 반죽이 부풀었어요!\n오늘은 빵이 다 있어요, 카엘."),
       say(TOMA, "기계 아가씨도 빵을 먹나요?\n…먹는 흉내라도 내면 하나 싸 줄게요."),
       fork(all(sw(Q1_ON, false), sw(Q1_DONE, false)), [
-        say(TOMA, "아, 아까 식은 납작빵도 남았는데 아침 거르신 분들께 좀 전해 줄래요?\n북문 문지기, 오스본 어르신, 심문회 기사님, 브람 아저씨께요."),
+        say(TOMA, "아까 식은 납작빵이 남았는데,\n아침 거르신 분들께 전해 줄래요?\n문지기·오스본·기사님·브람 아저씨요."),
         choices([
           ["맡을게요", [
             narrate("납작빵 4개를 받았다.\n의뢰 「토마의 납작빵」을 맡았다."),

@@ -3,7 +3,7 @@ import { sunlightField, normalizeSunlight, type SunlightField } from "@/project/
 import { mapTileSize } from "@/project/tileGeometry";
 import type { GameMap, TilesetDef } from "@/project/types";
 import { ensureTilesetTexture } from "@/editor/tilesetImage";
-import { canvasSunlightArt } from "@/project/sunlightArtCanvas";
+import { textureSunlightArt } from "@/project/sunlightArtCanvas";
 import type { SunlightArtSource } from "@/project/sunlightArt";
 import { reliefReadSignature } from "@/project/relief/screen";
 
@@ -66,8 +66,11 @@ export class SunlightLayer {
       if (tileset) {
         const textureKey = ensureTilesetTexture(this.scene, tileset);
         if (this.scene.textures.exists(textureKey)) {
-          const image = this.scene.textures.get(textureKey).getSourceImage() as CanvasImageSource;
-          this.artSource = canvasSunlightArt(image, tileset.tileSize, tileset.tilesPerRow);
+          this.artSource = textureSunlightArt(
+            this.scene.textures.get(textureKey) as unknown as Parameters<typeof textureSunlightArt>[0],
+            tileset.tileSize,
+            tileset.tilesPerRow,
+          );
         }
       }
       this.field = sunlightField(map, tileset, this.artSource); this.counts.builds++;

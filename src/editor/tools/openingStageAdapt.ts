@@ -1,6 +1,6 @@
 import type { AnimaticLayer, OpeningAnimatic } from "@/project/openingAnimatic";
 import { ANIMATIC_LIMITS } from "@/project/openingAnimatic";
-import { HIGH_RES_FULLBODY_PLAY_RESOLUTION, normalizePlayResolution } from "@/project/playResolution";
+import { HIGH_RES_CINEMATIC_BUST_PLAY_RESOLUTION, HIGH_RES_FULLBODY_PLAY_RESOLUTION, normalizePlayResolution } from "@/project/playResolution";
 import type { Project } from "@/project/types";
 
 export const DEFAULT_DIRECTOR_STAGE_W = 480;
@@ -40,6 +40,9 @@ function resolveProjectBaseStage(project: Project): { readonly width: number; re
   }
   if (project.system?.dialogueStyle === "dual-fullbody-veil") {
     return { width: HIGH_RES_FULLBODY_PLAY_RESOLUTION.width, height: HIGH_RES_FULLBODY_PLAY_RESOLUTION.height };
+  }
+  if (project.system?.dialogueStyle === "cinematic-bust-veil") {
+    return { width: HIGH_RES_CINEMATIC_BUST_PLAY_RESOLUTION.width, height: HIGH_RES_CINEMATIC_BUST_PLAY_RESOLUTION.height };
   }
   return { width: DEFAULT_DIRECTOR_STAGE_W, height: DEFAULT_DIRECTOR_STAGE_H };
 }
@@ -87,8 +90,14 @@ export function adaptAnimaticStage(animatic: OpeningAnimatic, targetW: number, t
       ...(layer.keys ? { keys: scaleKeys(layer.keys, sx, sy) } : {}),
     };
 
-    if (layer.typography?.fontSize !== undefined) {
-      next.typography = { ...layer.typography, fontSize: Math.max(8, Math.min(300, r(layer.typography.fontSize * sMin))) };
+    if (layer.typography) {
+      next.typography = {
+        ...layer.typography,
+        ...(layer.typography.fontSize !== undefined ? { fontSize: Math.max(8, Math.min(300, r(layer.typography.fontSize * sMin))) } : {}),
+        ...(layer.typography.letterSpacing !== undefined ? { letterSpacing: Math.max(-4, Math.min(48, r(layer.typography.letterSpacing * sMin))) } : {}),
+        ...(layer.typography.columnGap !== undefined ? { columnGap: Math.max(8, Math.min(240, r(layer.typography.columnGap * sMin))) } : {}),
+        ...(layer.typography.glyphDriftPx !== undefined ? { glyphDriftPx: Math.max(0, Math.min(40, r(layer.typography.glyphDriftPx * sMin))) } : {}),
+      };
     }
     if (layer.clip) {
       if (layer.clip.kind === "rect") {

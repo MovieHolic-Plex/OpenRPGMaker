@@ -1,0 +1,130 @@
+[
+  {
+    "id": "mu-f18-veh-escort-treasure-wagon",
+    "name": "강호 표국 철갑 금괴 중마차",
+    "type": "vehicle",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "vehicle",
+      "wagon",
+      "escort-bureau",
+      "treasure-wagon",
+      "strongbox"
+    ],
+    "description": "무쇠 테두리 바퀴살 다크우드 수레바퀴와 철띠·황동 자물쇠로 봉인된 표물 금궤 3조, 진홍 비단 황금 용문 표기(鏢旗)와 창·방천화극 병기 거치대, 황동 풍등을 갖춘 강호 표국 호송 중마차."
+  },
+  {
+    "id": "mu-f18-veh-sect-noble-carriage",
+    "name": "강호 문파 장문인 비첨 사륜마차",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "vehicle",
+      "carriage",
+      "palanquin",
+      "sect-master",
+      "noble"
+    ],
+    "description": "비첨이 치켜올라간 청기와 곡선 지붕 꼭대기에 황금 연꽃 보주를 얹고, 청자색 비단 주렴을 드리운 자단·주칠 가마 객실과 앞뒤 황동 궁등, 금장 바퀴살 사륜을 갖춘 강호 사륜마차."
+  },
+  {
+    "id": "mu-f18-veh-jiangnan-bamboo-raft",
+    "name": "강남 취죽 차양·술독 죽방우 뗏목",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "vehicle",
+      "raft",
+      "bamboo-raft",
+      "jiangnan",
+      "river"
+    ],
+    "description": "뱃머리를 불에 구워 유려하게 치켜올린 푸른 통대나무 결속 선체 위에 빗살 죽석 차양막과 홍포 봉인 소흥주 술독 한 쌍, 가마우지 대바구니와 강등, 긴 대나무 삿대를 실은 강남 죽방우."
+  },
+  {
+    "id": "mu-f18-str-moon-arch-bridge-h",
+    "name": "강남 한백옥 연꽃난간 반원 홍교",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "block": [
+      [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+      [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]
+    ],
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "structure",
+      "bridge",
+      "horizontal",
+      "moon-bridge",
+      "marble",
+      "jiangnan"
+    ],
+    "description": "연꽃 봉오리 망주석과 투조 운문 석조 난간(ry=0, 2), 연화문 중앙 부조가 새겨진 저대비 보행 계단식 한백옥 상판(ry=1), 수면 위로 트인 반원 무지개 아치를 갖춘 강남 백옥 홍교."
+  },
+  {
+    "id": "mu-f18-str-cliff-chain-bridge-v",
+    "name": "화산 천길절벽 석사자 철쇄 잔교",
+    "type": "structure",
+    "w": 3,
+    "h": 6,
+    "block": [
+      [0, 0], [2, 0],
+      [0, 1], [2, 1],
+      [0, 2], [2, 2],
+      [0, 3], [2, 3],
+      [0, 4], [2, 4],
+      [0, 5], [2, 5]
+    ],
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "structure",
+      "bridge",
+      "vertical",
+      "chain-bridge",
+      "suspension-bridge",
+      "mount-hua"
+    ],
+    "description": "남북 화강석 절벽 어귀를 지키는 네 기의 조각 석사자 철쇄 기둥과 좌우 굵은 단조 무쇠 사슬 난간(rx=0, 2), 진홍 풍향 비단끈과 삼나무 널빤지 보행 상판(rx=1)으로 이루어진 화산 철쇄 현수교."
+  },
+  {
+    "id": "mu-f18-str-huizhou-moon-gate-wall",
+    "name": "강남 휘주 백회벽·청기와 취죽 월문 담장",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "block": [
+      [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1],
+      [0, 2], [1, 2], [4, 2], [5, 2],
+      [0, 3], [1, 3], [4, 3], [5, 3]
+    ],
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "structure",
+      "wall",
+      "moon-gate",
+      "huizhou",
+      "courtyard",
+      "bamboo"
+    ],
+    "description": "청기와 3단 마두장 지붕과 순백 휘주 백회벽·청석 기단 한가운데 둥근 주칠·청전 월문(月門)과 백옥 문지방을 내고, 좌우 화창(花窓)과 태호석·취죽 총림을 배치한 강남 무림 원림 담장."
+  }
+]

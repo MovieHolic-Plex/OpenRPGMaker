@@ -1,0 +1,252 @@
+{
+  "code": "MU06",
+  "slug": "mu06_jianghu_lantern_forge_town_life",
+  "nameKo": "무림 강호 객잔 주홍등롱·검로 화덕·운하 삼판선·약재상 생활소품",
+  "count": 24,
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "batches": {
+    "mu06_b01": {
+      "title": "MU06 mu06_b01 Repeatable Street Props (4 items)",
+      "items": [
+        {
+          "id": "mu-mu06-inn-lantern-post",
+          "nameKo": "강호 객잔 주홍 비단등롱 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 carved stone plinth and darkwood cross-arm post suspending a swaying vermilion silk Jianghu inn lantern with warm glowing amber flame."
+        },
+        {
+          "id": "mu-mu06-sect-banner-pole",
+          "nameKo": "정파 문파 자수 군기 깃대",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "brief": "3/4 granite pedestal and tall lacquered timber pole flying an embroidered crimson-and-gold orthodox martial sect banner with jade tassels."
+        },
+        {
+          "id": "mu-mu06-winejar-crate-stack",
+          "nameKo": "소흥주 봉인 술독·죽제 화물상자 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 cluster of red-cloth sealed terracotta Shaoxing wine jars stacked beside strapped woven bamboo cargo crates."
+        },
+        {
+          "id": "mu-mu06-teahouse-plum-planter",
+          "nameKo": "강남 다관 청화백자 매화 화분",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 blue-and-white Jiangnan porcelain courtyard planter brimming with blooming crimson plum and pink peony blossoms."
+        }
+      ]
+    },
+    "mu06_b02": {
+      "title": "MU06 mu06_b02 Forge, Dimsum Cart & Canal Life (4 items)",
+      "items": [
+        {
+          "id": "mu-mu06-sword-forge-hearth",
+          "nameKo": "명검 주조 청벽돌 대장간 화덕",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 blue-brick and granite Wuxia swordsmith furnace hearth with roaring orange-amber coal fire, side bellows, and glowing blade."
+        },
+        {
+          "id": "mu-mu06-bamboo-dimsum-fire-cart",
+          "nameKo": "김 오르는 죽제 딤섬·차 행상 수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 wheeled darkwood street-vendor cart with stacked bamboo dimsum steamers over a glowing charcoal fire-box and copper tea kettle."
+        },
+        {
+          "id": "mu-mu06-canal-sampan-boat",
+          "nameKo": "강남 운하 계류 목조 삼판선",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 moored wooden Jiangnan canal sampan boat with woven arched canopy, coiled mooring rope, and oar over rippling azure-teal water."
+        },
+        {
+          "id": "mu-mu06-dragon-water-basin",
+          "nameKo": "중정 용두 토수 석조 수반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 carved granite dragon-head water spout pouring sparkling azure water into an octagonal stone courtyard basin."
+        }
+      ]
+    },
+    "mu06_b03": {
+      "title": "MU06 mu06_b03 Inn Sign, Dojo Gong & Herbalist Craft (4 items)",
+      "items": [
+        {
+          "id": "mu-mu06-inn-calligraphy-banner",
+          "nameKo": "객잔 묵서 주황(酒幌) 현수 간판대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 darkwood gallows sign-frame suspending a cream-and-vermilion cloth inn calligraphy banner sign with crimson tassels."
+        },
+        {
+          "id": "mu-mu06-martial-gong-rack",
+          "nameKo": "연무장 청동 징·북 타악 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 lacquered vermilion-and-darkwood martial courtyard rack suspending a hammered bronze gong, side war-drum, and mallet."
+        },
+        {
+          "id": "mu-mu06-herbalist-drying-cabinet",
+          "nameKo": "약재방 백초 건조 채반 약장",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 multi-drawer cedar apothecary herbalist cabinet with tilted woven drying trays of ginseng roots, red wolfberries, and medicinal leaves."
+        },
+        {
+          "id": "mu-mu06-courtyard-lotus-rainjar",
+          "nameKo": "중정 청자 연꽃 빗물 수항아리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 wide celadon-glazed courtyard rainwater jar holding clear azure water, floating jade lotus pads, and a blooming pink lotus."
+        }
+      ]
+    },
+    "mu06_b04": {
+      "title": "MU06 mu06_b04 Censer, Courtyard Decals & Fence Lantern (4 items)",
+      "items": [
+        {
+          "id": "mu-mu06-bronze-incense-censer",
+          "nameKo": "산문 삼족 청동 향로 정(鼎)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 ornate tripod bronze courtyard incense censer on carved stone plinth with glowing orange ember vents and pierced finial lid."
+        },
+        {
+          "id": "mu-mu06-decal-plum-puddle",
+          "nameKo": "청석길 홍매화 낙화 고인 웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 wet cobblestone courtyard puddle decal with rippling azure rainwater and floating crimson-pink plum petals."
+        },
+        {
+          "id": "mu-mu06-decal-festive-cracker-mat",
+          "nameKo": "객잔 홍단 폭죽 종이꽃 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 festive vermilion carpet runner and scattered red-and-gold paper firecracker confetti on flagstone."
+        },
+        {
+          "id": "mu-mu06-fence-lantern-segment",
+          "nameKo": "청죽 격자 울타리·석주 등롱",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 woven green-bamboo lattice courtyard fence anchored by granite end-posts with a warm glowing amber post-lantern."
+        }
+      ]
+    },
+    "mu06_b05": {
+      "title": "MU06 mu06_b05 Sibling Variants (8 items)",
+      "items": [
+        {
+          "id": "mu-mu06-inn-lantern-post-v2",
+          "nameKo": "강호 객잔 주홍 비단등롱 기둥 (개체변형 B)",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "mu-mu06-inn-lantern-post",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-inn-lantern-post.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of mu-mu06-inn-lantern-post (twin tiered palace lanterns with gold lattice frame) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "mu-mu06-inn-lantern-post-v3",
+          "nameKo": "강호 객잔 주홍 비단등롱 기둥 (개체변형 C)",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "mu-mu06-inn-lantern-post",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-inn-lantern-post.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of mu-mu06-inn-lantern-post (hexagonal eave-roofed gourd lantern with jade tassel) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "mu-mu06-sect-banner-pole-v2",
+          "nameKo": "정파 문파 자수 군기 깃대 (개체변형 B)",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "variantOf": "mu-mu06-sect-banner-pole",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-sect-banner-pole.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of mu-mu06-sect-banner-pole (azure-and-cream righteous sword-sect swallowtail banner) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "mu-mu06-sect-banner-pole-v3",
+          "nameKo": "정파 문파 자수 군기 깃대 (개체변형 C)",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "variantOf": "mu-mu06-sect-banner-pole",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-sect-banner-pole.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of mu-mu06-sect-banner-pole (jade-and-gold bamboo-clan tiered streamer banner) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "mu-mu06-winejar-crate-stack-v2",
+          "nameKo": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "mu-mu06-winejar-crate-stack",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-winejar-crate-stack.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of mu-mu06-winejar-crate-stack (tall rope-netted celadon wine jar beside double stacked tea crates) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "mu-mu06-winejar-crate-stack-v3",
+          "nameKo": "소흥주 봉인 술독·죽제 화물상자 더미 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "mu-mu06-winejar-crate-stack",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-winejar-crate-stack.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of mu-mu06-winejar-crate-stack (trio of red-paper sealed clay jars on timber pallet with coiled rope) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "mu-mu06-teahouse-plum-planter-v2",
+          "nameKo": "강남 다관 청화백자 매화 화분 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "mu-mu06-teahouse-plum-planter",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-teahouse-plum-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of mu-mu06-teahouse-plum-planter (octagonal celadon bowl with crooked bonsai plum and jade moss) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "mu-mu06-teahouse-plum-planter-v3",
+          "nameKo": "강남 다관 청화백자 매화 화분 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "mu-mu06-teahouse-plum-planter",
+          "variantScope": "site",
+          "basePng": "mu06_b01/pieces/mu-mu06-teahouse-plum-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of mu-mu06-teahouse-plum-planter (carved darkwood stand holding rectangular porcelain trough of pink peach & white orchids) matching occupied 16x16 cell mask."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "code": "GM04",
+  "slug": "gm04_cursed_forest_carriage",
+  "nameKo": "저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리",
+  "count": 50,
+  "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "batches": {
+    "gm04_b01": {
+      "title": "뒤틀린 고딕 고목·수양버들·사이프러스·붉은 단풍 (10)",
+      "items": [
+        {
+          "id": "gm-w04-tre-oak",
+          "nameKo": "뒤틀린 거대 저주받은 검은 참나무",
+          "w": 4,
+          "h": 6,
+          "formClass": "A",
+          "brief": "Ancient gnarled dark-barked gothic oak with clustered multi-lobed deep-olive and indigo shadow foliage."
+        },
+        {
+          "id": "gm-w04-tre-wil",
+          "nameKo": "안개 속 늘어진 고딕 수양버들",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Melancholic twisted gothic weeping willow draped in cascading dark blue-green multi-lobed leaf curtains."
+        },
+        {
+          "id": "gm-w04-tre-cyp",
+          "nameKo": "묘지 뾰족 검은 사이프러스 나무",
+          "w": 2,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall slender gothic cemetery cypress built from layered dark-pine clustered foliage tiers."
+        },
+        {
+          "id": "gm-w04-tre-red",
+          "nameKo": "핏빛 잎사귀 고딕 붉은 단풍나무",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Dramatic dark-trunk gothic crimson maple crowned with clustered multi-lobed deep-ruby foliage puffs."
+        },
+        {
+          "id": "gm-w04-tre-ded",
+          "nameKo": "까마귀 앉은 뒤틀린 고목 백골수",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Twisted leafless pale-barked gothic dead tree reaching clawed branches into moonlight."
+        },
+        {
+          "id": "gm-w04-tre-yew",
+          "nameKo": "묘지 오래된 고딕 주목 고목",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Wide ancient churchyard yew tree with gnarled reddish trunk and deep layered dark-emerald foliage."
+        },
+        {
+          "id": "gm-w04-tre-tws",
+          "nameKo": "쌍둥이 뒤틀린 검은숲 침엽수",
+          "w": 4,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Paired dark gothic spruce trees with scalloped deep-forest and indigo-shaded needle boughs."
+        },
+        {
+          "id": "gm-w04-tre-hol",
+          "nameKo": "속 빈 안개 피어오르는 고목나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Hollow gnarled gothic tree trunk cradling faint blue mist and tiny glowing mushrooms."
+        },
+        {
+          "id": "gm-w04-tre-lnt",
+          "nameKo": "랜턴 매달린 길가 뒤틀린 고목",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Crooked roadside gothic tree suspending a warm flickering wrought-iron lantern from its bough."
+        },
+        {
+          "id": "gm-w04-tre-sap",
+          "nameKo": "어두운 숲 어린 검은잎 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Young gothic forest sapling with irregular dark-crimson and deep-teal clustered leaf tufts."
+        }
+      ]
+    },
+    "gm04_b02": {
+      "title": "검은 장미 덤불·가시 울타리·고딕 미로 생울타리·독버섯 (10)",
+      "items": [
+        {
+          "id": "gm-w04-flr-ros",
+          "nameKo": "진홍·검은 장미 만발한 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush thorny dark-emerald rosebush blooming with dramatic deep-crimson and ink-dark roses."
+        },
+        {
+          "id": "gm-w04-flr-thn",
+          "nameKo": "날카로운 가시덩굴 방어 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tangled barrier wall of wicked dark woody brambles, thorns, and withered crimson petals."
+        },
+        {
+          "id": "gm-w04-flr-hed",
+          "nameKo": "고딕 저택 정원 미로 생울타리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall manicured dark-green gothic manor hedge wall edged with stone coping and ivy."
+        },
+        {
+          "id": "gm-w04-flr-top",
+          "nameKo": "가고일·나선형 정원 토피어리 화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornamental sculpted spiral dark-evergreen topiary tree in weathered stone urn."
+        },
+        {
+          "id": "gm-w04-flr-msh",
+          "nameKo": "발광 청록·진홍 고딕 독버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of eerie bioluminescent teal and crimson-capped forest toadstools on rotten bark."
+        },
+        {
+          "id": "gm-w04-flr-pum",
+          "nameKo": "덩굴 감긴 음산한 호박·덩굴밭",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Twisted autumn vines bearing ribbed orange and pale ghostly pumpkins amid dead leaves."
+        },
+        {
+          "id": "gm-w04-flr-ivy",
+          "nameKo": "석조 화분 넘치는 어두운 담쟁이",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked grey gothic urn overflowing with cascading dark-emerald ivy and violet blooms."
+        },
+        {
+          "id": "gm-w04-flr-frn",
+          "nameKo": "안개숲 짙은 청록 양치 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dense nocturnal clump of deep blue-green gothic forest ferns."
+        },
+        {
+          "id": "gm-w04-flr-log",
+          "nameKo": "버섯·이끼 핀 쓰러진 검은 고목",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen mossy dark-oak forest trunk encrusted with pale shelf fungi and thorns."
+        },
+        {
+          "id": "gm-w04-flr-flw",
+          "nameKo": "달빛에 피는 은백 밤꽃 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Patch of luminous pale-white moonflowers blooming amid dark velvety foliage."
+        }
+      ]
+    },
+    "gm04_b03": {
+      "title": "빅토리아 검은 마차·영구차·마구간·가로등·철제 문주 (10)",
+      "items": [
+        {
+          "id": "gm-w04-veh-crg",
+          "nameKo": "진홍 커튼 빅토리아 검은 귀족마차",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glossy black gothic Victorian coach trimmed with gold scroll, red velvet curtains, and brass lamps."
+        },
+        {
+          "id": "gm-w04-veh-hrs",
+          "nameKo": "유리관·깃털 장식 고딕 영구마차",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate black-and-silver Victorian funerary hearse carriage topped with dark ostrich plumes."
+        },
+        {
+          "id": "gm-w04-veh-cab",
+          "nameKo": "안개 거리 2륜 빅토리아 한솜 마차",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact black Victorian hansom cab with tall spoked wheels and glowing side carriage lamps."
+        },
+        {
+          "id": "gm-w04-veh-trp",
+          "nameKo": "철제 문주·쌍둥이 가고일 저택 정문",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Grand wrought-iron manor driveway entrance pillars crowned with lanterns and gothic crest."
+        },
+        {
+          "id": "gm-w04-veh-lmp",
+          "nameKo": "쌍등 빅토리아 연철 가로등 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Elegant twin-globe black wrought-iron Victorian street gaslight emitting warm amber glow."
+        },
+        {
+          "id": "gm-w04-veh-hit",
+          "nameKo": "말 머리 조각 주철 말 매는 기둥",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic black cast-iron horse-head hitching post with iron tether ring."
+        },
+        {
+          "id": "gm-w04-veh-trh",
+          "nameKo": "마구간 석조 말 물통·건초더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Moss-edged granite stable horse trough beside golden hay bale and wooden bucket."
+        },
+        {
+          "id": "gm-w04-veh-whl",
+          "nameKo": "수리 중인 대형 목제 마차 바퀴대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tall iron-rimmed black spoked carriage wheel leaning against wooden axle jack."
+        },
+        {
+          "id": "gm-w04-veh-box",
+          "nameKo": "저택 앞 빅토리아 주철 우체통",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate crimson-and-black fluted Victorian pillar postbox capped with crown finial."
+        },
+        {
+          "id": "gm-w04-veh-sgn",
+          "nameKo": "안개 마을 고딕 연철 거리 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Filigree black wrought-iron village street signpost pointing toward manor, abbey, and crypt."
+        }
+      ]
+    },
+    "gm04_b04": {
+      "title": "안개 낀 고딕 마을 거리·우물·분수·벤치·표지판·상점 노점 (10)",
+      "items": [
+        {
+          "id": "gm-w04-vil-fnt",
+          "nameKo": "안개 광장 고딕 석조 사자 대분수",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered grey-stone gothic village square fountain spouting cool moonlight-tinted water."
+        },
+        {
+          "id": "gm-w04-vil-stl",
+          "nameKo": "진홍 천막 고딕 약초·골동품 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark-wood Victorian street stall shaded by burgundy awning selling candles, herbs, and relics."
+        },
+        {
+          "id": "gm-w04-vil-brd",
+          "nameKo": "지붕 달린 고딕 마을 현상금 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steep-roofed timber-and-iron village noticeboard pinned with yellowed monster bounties and lantern."
+        },
+        {
+          "id": "gm-w04-vil-bnc",
+          "nameKo": "곡선 연철 빅토리아 거리 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scrolled black cast-iron and dark-slat Victorian street bench dusted with fallen leaves."
+        },
+        {
+          "id": "gm-w04-vil-sgn",
+          "nameKo": "까마귀 문양 고딕 여관 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate wrought-iron hanging tavern post painted with a perched black raven and moon."
+        },
+        {
+          "id": "gm-w04-vil-clk",
+          "nameKo": "마을 광장 빅토리아 철제 시계탑주",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall black-and-gold cast-iron Victorian plaza street clock glowing faintly amber."
+        },
+        {
+          "id": "gm-w04-vil-brl",
+          "nameKo": "거리 모퉁이 와인통·화물 궤짝",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered stack of dark iron-banded tavern barrels, wine crates, and burlap sacks."
+        },
+        {
+          "id": "gm-w04-vil-brz",
+          "nameKo": "야경꾼 거리 난방 주철 화로통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Perforated iron street watchman brazier glowing orange-red against foggy night chill."
+        },
+        {
+          "id": "gm-w04-vil-crt",
+          "nameKo": "등불 매단 약장수 수레 노점",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-wheeled gothic peddler cart stacked with glass elixirs, candles, and silver charms."
+        },
+        {
+          "id": "gm-w04-vil-new",
+          "nameKo": "빅토리아 목제 신문·책 가판 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steep-eaved dark-green Victorian street kiosk stocked with newspapers, books, and lamp."
+        }
+      ]
+    },
+    "gm04_b05": {
+      "title": "저택 정원 조각상·대리석 파고라·해시계·철제 아치·까마귀 횃대 (10)",
+      "items": [
+        {
+          "id": "gm-w04-gdn-gzb",
+          "nameKo": "연철 돔 고딕 장미 정원 파고라",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ornate black wrought-iron gothic garden gazebo draped with climbing crimson roses."
+        },
+        {
+          "id": "gm-w04-gdn-arc",
+          "nameKo": "진홍 장미 덩굴 연철 정원 아치",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Pointed gothic wrought-iron garden trellis arch heavy with dark foliage and red roses."
+        },
+        {
+          "id": "gm-w04-gdn-sun",
+          "nameKo": "이끼 낀 석조·황동 고딕 해시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved mossy gothic stone pedestal topped with patinated brass sundial gnomon."
+        },
+        {
+          "id": "gm-w04-gdn-stt",
+          "nameKo": "검 든 석조 여신 저택 정원상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dramatic weathered limestone gothic garden statue of a hooded lady holding inverted sword."
+        },
+        {
+          "id": "gm-w04-gdn-bth",
+          "nameKo": "까마귀 앉은 석조 정원 새목욕반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy carved stone garden birdbath reflecting moonlight with a tiny dark raven perched on rim."
+        },
+        {
+          "id": "gm-w04-gdn-swg",
+          "nameKo": "덩굴 감긴 연철 고딕 정원 그네",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Filigree black wrought-iron estate garden swing bench cushioned in burgundy velvet."
+        },
+        {
+          "id": "gm-w04-gdn-crw",
+          "nameKo": "저택 정원 쇠사슬 까마귀 횃대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twisted iron falconry perch stand with tiny brass bell and glossy black feathers."
+        },
+        {
+          "id": "gm-w04-gdn-urn",
+          "nameKo": "쌍둥이 사자 조각 정원 석조 화병",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered grey-stone estate terrace urn overflowing with trailing dark roses."
+        },
+        {
+          "id": "gm-w04-gdn-chs",
+          "nameKo": "정원 야외 흑백 대리석 체스탁자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved dark-and-pale checkered marble gothic garden chess table with tiny ivory pieces."
+        },
+        {
+          "id": "gm-w04-gdn-lnt",
+          "nameKo": "정원 오솔길 석조 고딕 등불 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pointed gothic stone path lantern glowing soft amber through leaded glass panes."
+        }
+      ]
+    }
+  }
+}

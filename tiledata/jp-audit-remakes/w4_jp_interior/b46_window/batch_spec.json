@@ -1,0 +1,32 @@
+[
+  {
+    "old_id": "jp-in-window-sash",
+    "new_id": "jp-ogv2-in-window-sash",
+    "w": 2,
+    "h": 2,
+    "px_w": 32,
+    "px_h": 32,
+    "role": "prop",
+    "verdict": "BORDER",
+    "code": "FLAT",
+    "note": "명암이 약하고 평면적인 흰 커튼 창문",
+    "name": "새시 창 + 레이스 커튼",
+    "description": "알루미늄 새시 미닫이 창 + 양옆 레이스 커튼. 가운데 문틀.",
+    "group_key": "jp-in-window"
+  },
+  {
+    "old_id": "jp-in-zataku",
+    "new_id": "jp-ogv2-in-zataku",
+    "w": 2,
+    "h": 1,
+    "px_w": 32,
+    "px_h": 16,
+    "role": "prop",
+    "verdict": "DROP",
+    "code": "FLAT",
+    "note": "6색 단색 면과 굵은 외곽선의 평면 좌탁",
+    "name": "자타쿠(긴 낮은 탁자)",
+    "description": "긴 사각 낮은 탁자(座卓) 2×1칸 — 옻칠한 짙은 상판에 밝은 가장자리, 앞띠, 짧은 네 다리.",
+    "group_key": "jp-in-zataku"
+  }
+]

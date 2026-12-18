@@ -1,0 +1,3490 @@
+{
+  "packId": "world-obj-farm-valley-fm02",
+  "title": "농장·목장 FM02 — 시골상점·제빵점·대장간·공방·목공소 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 농장·목장 RPG objects (시골상점·제빵점·대장간·공방·목공소, 100 sprites)",
+  "description": "농장·목장 FM02 (시골상점·제빵점·대장간·공방·목공소), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "farm_valley",
+    "농장·목장",
+    "fm02",
+    "3/4",
+    "object-gen-v2",
+    "시골상점",
+    "제빵점",
+    "대장간",
+    "공방",
+    "목공소"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "fm-w02-shp-seed-rk",
+      "name": "씨앗 상점 3단 컬러 종자 봉투 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "씨앗 상점 3단 컬러 종자 봉투 선반 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Bright wooden general-store seed rack stocked with illustrated colorful crop seed packets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "씨앗 상점 3단 컬러 종자 봉투 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-cnt",
+      "name": "잡화점 원목 계산대·황동 금전등록기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잡화점 원목 계산대·황동 금전등록기 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Warm country general store checkout counter with antique brass register and candy jar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "잡화점 원목 계산대·황동 금전등록기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-barrel",
+      "name": "잡화점 곡물·콩 오픈 나무통 3종",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잡화점 곡물·콩 오픈 나무통 3종 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Three open oak shop barrels filled with golden corn, white rice, and red beans with scoops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "잡화점 곡물·콩 오픈 나무통 3종"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-shelf",
+      "name": "잡화점 통조림·잼·생활용품 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "잡화점 통조림·잼·생활용품 진열장 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Tall wooden country grocery shelving neatly stocked with jars, flour bags, and tins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "잡화점 통조림·잼·생활용품 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-veggie",
+      "name": "상점 앞 경사 목재 야채 진열 박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "상점 앞 경사 목재 야채 진열 박스 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Slanted wooden storefront produce bin displaying bright tomatoes, squash, and greens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "상점 앞 경사 목재 야채 진열 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-sign",
+      "name": "상점 앞 메뉴·시세 분필 입간판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "상점 앞 메뉴·시세 분필 입간판 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Wooden A-frame sidewalk chalkboard sign announcing fresh seasonal farm prices.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "상점 앞 메뉴·시세 분필 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-basket",
+      "name": "잡화점 쇼핑용 고리버들 손바구니 랙",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "잡화점 쇼핑용 고리버들 손바구니 랙 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Neat stack of woven wicker shopping baskets resting on a low wooden stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "잡화점 쇼핑용 고리버들 손바구니 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-icebox",
+      "name": "우유·버터 보관 목재 얼음 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "우유·버터 보관 목재 얼음 냉장고 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Classic oak-and-brass country icebox refrigerator stocked with glass milk bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "우유·버터 보관 목재 얼음 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-mail",
+      "name": "시골 마을 목재 우체통·신문함",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 마을 목재 우체통·신문함 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Charming painted red metal rural mailbox with raised flag on a timber post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 마을 목재 우체통·신문함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-shp-mat-dc",
+      "name": "상점 입구 웰컴 야자 현관 매트(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "상점 입구 웰컴 야자 현관 매트(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable woven brown coir shop welcome doormat decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "상점 입구 웰컴 야자 현관 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-bak-case",
+      "name": "베이커리 곡면 유리 크루아상·파이 장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "베이커리 곡면 유리 크루아상·파이 장 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Warm oak-and-glass bakery showcase filled with golden croissants, tarts, and berry pies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "베이커리 곡면 유리 크루아상·파이 장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-rack",
+      "name": "제빵실 5단 철제 식힘 빵 트레이 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "제빵실 5단 철제 식힘 빵 트레이 랙 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Wheeled steel baker cooling rack stacked with freshly baked golden round loaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "제빵실 5단 철제 식힘 빵 트레이 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-knead",
+      "name": "밀가루 반죽 원목 제빵 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밀가루 반죽 원목 제빵 작업대 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Floured heavy butcher-block kneading table with rolling pin, dough balls, and whisk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "밀가루 반죽 원목 제빵 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-cafe-t",
+      "name": "시골 카페 야외 화이트 파라솔 원탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 카페 야외 화이트 파라솔 원탁 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Charming round garden cafe table with white linen cloth, teapot, and scones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 카페 야외 화이트 파라솔 원탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-espr",
+      "name": "카페 황동 에스프레소 머신 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 황동 에스프레소 머신 카운터 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Warm wooden coffee bar counter topped with polished brass espresso machine and mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "카페 황동 에스프레소 머신 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-menu",
+      "name": "카페 벽면 수제 원목 메뉴 칠판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 벽면 수제 원목 메뉴 칠판 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Framed dark-green café wall chalkboard listing coffee, milk tea, and pie specials.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "카페 벽면 수제 원목 메뉴 칠판"
+      ],
+      "block": []
+    },
+    {
+      "id": "fm-w02-bak-cake",
+      "name": "2단 딸기 생크림 케이크 유리 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "2단 딸기 생크림 케이크 유리 스탠드 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Pedestal cake stand displaying a frosted white cake topped with fresh red strawberries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "2단 딸기 생크림 케이크 유리 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-tea",
+      "name": "허브티 틴케이스·찻주전자 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "허브티 틴케이스·찻주전자 진열장 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Pastel wooden tea-shop shelf filled with colorful tea tins and ceramic teapots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "허브티 틴케이스·찻주전자 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-chair",
+      "name": "카페 등나무 라탄 야외 의자 한 쌍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "카페 등나무 라탄 야외 의자 한 쌍 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Pair of woven honey-rattan bistro café chairs with soft cream seat pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "카페 등나무 라탄 야외 의자 한 쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-bak-crumb",
+      "name": "카페 앞 꽃잎·빵부스러기 새 모이(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "카페 앞 꽃잎·빵부스러기 새 모이(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable patio decal of tiny bread crumbs and sunny flower petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "카페 앞 꽃잎·빵부스러기 새 모이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-crf-saw",
+      "name": "목공소 원목 각재 절단 작업대·톱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목공소 원목 각재 절단 작업대·톱 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Sturdy carpenter workbench with hand saw, wood plane, clamps, and fresh pine planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "목공소 원목 각재 절단 작업대·톱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-lumber",
+      "name": "목공소 제재 목재·통나무 적재 랙",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "목공소 제재 목재·통나무 적재 랙 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Heavy timber rack neatly stacked with sawn pale pine boards and cedar beams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "목공소 제재 목재·통나무 적재 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-forge",
+      "name": "마을 대장간 벽돌 화덕·풀무 노",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마을 대장간 벽돌 화덕·풀무 노 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Compact rustic brick blacksmith hearth glowing bright orange with leather bellows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 대장간 벽돌 화덕·풀무 노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-anvil",
+      "name": "대장간 참나무 받침대 위 강철 모루",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대장간 참나무 받침대 위 강철 모루 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Heavy steel blacksmith anvil mounted on a banded oak stump beside tongs and hammer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "대장간 참나무 받침대 위 강철 모루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-quench",
+      "name": "대장간 담금질 물통·편자 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대장간 담금질 물통·편자 거치대 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Iron-hooped oak quenching barrel steaming faintly beside a rack of fresh horseshoes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "대장간 담금질 물통·편자 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-wheel",
+      "name": "도자기 공방 물레·점토 작업대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도자기 공방 물레·점토 작업대 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Wooden potter kick-wheel spinning a wet clay vase beside a sponge and slip bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "도자기 공방 물레·점토 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-kiln",
+      "name": "도자기 공방 둥근 황토 가마",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도자기 공방 둥근 황토 가마 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Domed clay-and-brick pottery kiln with arched firebox door and cooling chimney.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "도자기 공방 둥근 황토 가마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-pot-sh",
+      "name": "완성된 청자·테라코타 도자기 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "완성된 청자·테라코타 도자기 선반 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Wooden workshop shelving displaying glazed ceramic pitchers, bowls, and planters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "완성된 청자·테라코타 도자기 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-loom",
+      "name": "직조 공방 원목 베틀·염색 실타래",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "직조 공방 원목 베틀·염색 실타래 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Traditional wooden weaving loom threaded with colorful dyed rural wool yarn.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "직조 공방 원목 베틀·염색 실타래"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-crf-shav-dc",
+      "name": "목공소 바닥 대팻밥·톱밥 조각(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목공소 바닥 대팻밥·톱밥 조각(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable workshop floor decal of curled pale pine shavings and sawdust.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "목공소 바닥 대팻밥·톱밥 조각(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-tav-bar",
+      "name": "마을 주점 원목 바 카운터·사과주 탭",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 주점 원목 바 카운터·사과주 탭 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Friendly rustic oak village tavern bar with wooden cider taps and pewter tankards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 주점 원목 바 카운터·사과주 탭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-shelf",
+      "name": "선술집 벽면 과실주·유리잔 선반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "선술집 벽면 과실주·유리잔 선반 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Tall wooden tavern back-bar displaying amber cider bottles, mugs, and hanging herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "선술집 벽면 과실주·유리잔 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-table",
+      "name": "선술집 둥근 참나무 식탁·의자 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선술집 둥근 참나무 식탁·의자 세트 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Sturdy round village inn table set with cider pitchers, cheese board, and candle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "선술집 둥근 참나무 식탁·의자 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-piano",
+      "name": "마을 회관 업라이트 원목 피아노",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 회관 업라이트 원목 피아노 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Warm honey-oak upright country parlor piano with sheet music and wooden stool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 회관 업라이트 원목 피아노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-dart",
+      "name": "선술집 벽면 다트판·점수 칠판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선술집 벽면 다트판·점수 칠판 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Classic round pub dartboard beside a small wooden chalk tally board.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "선술집 벽면 다트판·점수 칠판"
+      ],
+      "block": []
+    },
+    {
+      "id": "fm-w02-tav-desk",
+      "name": "시골 여관 프론트 데스크·열쇠 걸이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 여관 프론트 데스크·열쇠 걸이 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Welcoming wooden village inn reception desk with guest ledger, brass bell, and room keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 여관 프론트 데스크·열쇠 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-book",
+      "name": "마을 회관 공동 도서·농사 백과 책장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마을 회관 공동 도서·농사 백과 책장 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Cozy oak community bookcase filled with colorful almanacs, seed guides, and novels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 회관 공동 도서·농사 백과 책장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-board",
+      "name": "마을 회관 의뢰·심부름 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 회관 의뢰·심부름 게시판 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Framed cork village quest board pinned with handwritten neighbor requests and coupons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 회관 의뢰·심부름 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-soup",
+      "name": "여관 주방 대형 스튜 가마솥·국자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "여관 주방 대형 스튜 가마솥·국자 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Simmering cast-iron country stew kettle over brick hearth filled with hearty vegetables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "여관 주방 대형 스튜 가마솥·국자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-tav-keg",
+      "name": "선술집 뒤뜰 빈 사과주 오크통 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선술집 뒤뜰 빈 사과주 오크통 묶음 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Trio of weathered iron-banded oak cider barrels resting on wooden chocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "선술집 뒤뜰 빈 사과주 오크통 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-bus",
+      "name": "시골길 목조 지붕 버스 정류장 쉘터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "시골길 목조 지붕 버스 정류장 쉘터 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Quaint timber countryside bus shelter with shingle roof, bench, and timetable sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골길 목조 지붕 버스 정류장 쉘터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-truck",
+      "name": "농산물 배송 민트색 클래식 픽업트럭",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "농산물 배송 민트색 클래식 픽업트럭 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Charming vintage mint-green farm pickup truck loaded with wooden fruit crates in bed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "농산물 배송 민트색 클래식 픽업트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-bike",
+      "name": "앞바구니 꽃·바게트 실은 시골 자전거",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "앞바구니 꽃·바게트 실은 시골 자전거 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Pastel cream vintage countryside bicycle with wicker front basket full of sunflowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "앞바구니 꽃·바게트 실은 시골 자전거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-post",
+      "name": "시골 마을 붉은 원통 우체통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 마을 붉은 원통 우체통 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Classic round red rural postal pillar box standing beside a cobblestone curb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 마을 붉은 원통 우체통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-bench",
+      "name": "간이역 원목 대합실 긴벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "간이역 원목 대합실 긴벤치 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Weathered slatted green-and-oak rural train station platform bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "간이역 원목 대합실 긴벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-clock",
+      "name": "시골 역 원목 기둥 양면 시계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 역 원목 기둥 양면 시계 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Charming timber station clock post with vintage cream-faced circular clock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 역 원목 기둥 양면 시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-crate",
+      "name": "배송 대기 농산물 나무 궤짝·송장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "배송 대기 농산물 나무 궤짝·송장 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Stacked fresh-produce shipping crates tagged with paper farm delivery labels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "배송 대기 농산물 나무 궤짝·송장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-cart",
+      "name": "역 승강장 목재 수하물 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "역 승강장 목재 수하물 손수레 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Four-wheeled wooden country railway luggage trolley carrying suitcases and milk cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "역 승강장 목재 수하물 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-sign",
+      "name": "마을 입구 환영 목재 아치 표지판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마을 입구 환영 목재 아치 표지판 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Rustic timber archway greeting sign draped with climbing ivy and flower boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 입구 환영 목재 아치 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-trn-grv-dc",
+      "name": "시골길 자갈·흙길 바퀴 흔적(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "시골길 자갈·흙길 바퀴 흔적(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable country lane decal of pale gravel pebbles and soft wagon ruts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골길 자갈·흙길 바퀴 흔적(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-mil-wheel",
+      "name": "개울가 회전 목조 물레방아 수차",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "개울가 회전 목조 물레방아 수차 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Large mossy timber waterwheel with plank paddles splashing cool blue stream spray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "개울가 회전 목조 물레방아 수차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-hopper",
+      "name": "방앗간 곡물 투입 목재 호퍼·자루",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방앗간 곡물 투입 목재 호퍼·자루 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Tall wooden grain chute funnel filling plump burlap flour sacks below.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "방앗간 곡물 투입 목재 호퍼·자루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-sack",
+      "name": "방앗간 밀가루·곡물 포대 피라미드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방앗간 밀가루·곡물 포대 피라미드 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Stout pile of tied cream burlap flour sacks resting on a timber duckboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "방앗간 밀가루·곡물 포대 피라미드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-bridge",
+      "name": "개울 위 소박한 원목 판자 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "개울 위 소박한 원목 판자 다리 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Charming arched plank footbridge with rustic post-and-rope handrails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "개울 위 소박한 원목 판자 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-dam",
+      "name": "개울 수위 조절 돌보·목재 보",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "개울 수위 조절 돌보·목재 보 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Low fieldstone creek weir with foaming white water spilling over timber planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "개울 수위 조절 돌보·목재 보"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-stone",
+      "name": "마을 어귀 이끼 낀 이정표 돌기둥",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 어귀 이끼 낀 이정표 돌기둥 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Weathered carved granite milepost stone tucked among meadow grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 어귀 이끼 낀 이정표 돌기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-wall",
+      "name": "시골 밭 경계 자연석 돌담 (가로)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 밭 경계 자연석 돌담 (가로) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Charming dry-stacked grey fieldstone pasture wall dotted with mossy wildflowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 밭 경계 자연석 돌담 (가로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-wall-v",
+      "name": "시골 밭 경계 자연석 돌담 (세로)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 밭 경계 자연석 돌담 (세로) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Vertical dry-stacked countryside stone wall section with top capstones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 밭 경계 자연석 돌담 (세로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-gate",
+      "name": "목장 흰색 목재 피켓 울타리·대문",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 흰색 목재 피켓 울타리·대문 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Crisp white-painted countryside picket fence with arched latch garden gate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "목장 흰색 목재 피켓 울타리·대문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-mil-step-dc",
+      "name": "정원 잔디 위 납작 디딤돌 길(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 잔디 위 납작 디딤돌 길(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable curved path of flat grey garden flagstones framed by clover.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 잔디 위 납작 디딤돌 길(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-sea-maypole",
+      "name": "봄 축제 리본 매달린 꽃기둥 메이폴",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "봄 축제 리본 매달린 꽃기둥 메이폴 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Tall festive village wooden pole topped with floral wreath and colorful ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "봄 축제 리본 매달린 꽃기둥 메이폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-pool",
+      "name": "여름 마당 파란 물놀이 욕조·오리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "여름 마당 파란 물놀이 욕조·오리 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Round cedar-and-blue backyard splash tub with floating yellow rubber duck.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "여름 마당 파란 물놀이 욕조·오리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-hammock",
+      "name": "과수원 나무 사이 줄무늬 해먹 침대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "과수원 나무 사이 줄무늬 해먹 침대 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Relaxing woven pastel-striped canvas hammock slung between sturdy timber posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "과수원 나무 사이 줄무늬 해먹 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-maple",
+      "name": "가을 붉은 단풍나무 거목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "가을 붉은 단풍나무 거목 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Vibrant autumn maple tree bursting with layered crimson and golden-orange leaf clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "가을 붉은 단풍나무 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-cider",
+      "name": "가을 따뜻한 사과주·호박파이 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가을 따뜻한 사과주·호박파이 테이블 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Outdoor autumn harvest table laden with spiced cider dispenser, mugs, and pumpkin pie.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "가을 따뜻한 사과주·호박파이 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-snowm",
+      "name": "겨울 당근코·빨간목도리 시골 눈사람",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 당근코·빨간목도리 시골 눈사람 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Plump cheerful farmyard snowman wearing a knit red scarf, bucket hat, and twig arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "겨울 당근코·빨간목도리 시골 눈사람"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-sled",
+      "name": "눈밭용 원목 썰매·장작 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "눈밭용 원목 썰매·장작 묶음 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Classic red-runner wooden winter sled loaded with tied fireplace logs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "눈밭용 원목 썰매·장작 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-pine",
+      "name": "겨울 눈 덮인 전나무·방울 장식",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "겨울 눈 덮인 전나무·방울 장식 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Snow-dusted evergreen spruce tree sparkling with tiny festive golden ornaments.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "겨울 눈 덮인 전나무·방울 장식"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-sea-leaf-dc",
+      "name": "가을 마당 바삭한 낙엽 더미(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가을 마당 바삭한 낙엽 더미(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable crisp autumn decal of scattered orange and golden maple leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "가을 마당 바삭한 낙엽 더미(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-sea-snow-dc",
+      "name": "겨울 마당 발자국 찍힌 눈더미(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 마당 발자국 찍힌 눈더미(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable crisp white winter snowpatch decal with boot tracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "겨울 마당 발자국 찍힌 눈더미(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-pet-cat-hs",
+      "name": "마당 나무 고양이 쉼터·우유 그릇",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 나무 고양이 쉼터·우유 그릇 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Cute little pitched-roof wooden farm cat house with soft cushion and milk saucer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 나무 고양이 쉼터·우유 그릇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-bird-hs",
+      "name": "정원 기둥 파스텔 새집·모이통",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 기둥 파스텔 새집·모이통 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Painted sky-blue wooden garden birdhouse mounted on a flower-twined timber post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 기둥 파스텔 새집·모이통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-rabbit",
+      "name": "마당 토끼 목재 사육장·당근",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 토끼 목재 사육장·당근 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Elevated slatted cedar rabbit hutch with wire mesh window and fresh carrots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 토끼 목재 사육장·당근"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-pond",
+      "name": "마당 자연석 잉어·수련 작은 연못",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 자연석 잉어·수련 작은 연못 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Pebble-rimmed backyard garden pond dotted with green lily pads and orange koi fish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 자연석 잉어·수련 작은 연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-wash",
+      "name": "마당 나무 빨래판·비눗물 통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 나무 빨래판·비눗물 통 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Iron-banded oak washtub brimming with white soapsuds and a ridged wooden washboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 나무 빨래판·비눗물 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-line",
+      "name": "햇살 아래 시골 마당 빨랫줄 건조대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "햇살 아래 시골 마당 빨랫줄 건조대 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Twin timber poles strung with freshly washed white sheets, overalls, and gingham shirts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "햇살 아래 시골 마당 빨랫줄 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-tire",
+      "name": "마당 나무 기둥 타이어 그네",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마당 나무 기둥 타이어 그네 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Playful suspended rubber tire swing hung by thick hemp rope from a sturdy timber beam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 나무 기둥 타이어 그네"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-sandbox",
+      "name": "마당 목재 어린이 모래놀이터·양동이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 목재 어린이 모래놀이터·양동이 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Square pine backyard sandbox filled with bright sand, red pail, and plastic shovel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 목재 어린이 모래놀이터·양동이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-bench",
+      "name": "현관 앞 장화·밀짚모자 정리 벤치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 앞 장화·밀짚모자 정리 벤치 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Porch mudroom bench with yellow rubber rain boots underneath and sunhat on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "현관 앞 장화·밀짚모자 정리 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pet-paw-dc",
+      "name": "마당 흙길 강아지 발자국(바닥)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "마당 흙길 강아지 발자국(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable cheerful mud decal of playful dog paw prints.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 흙길 강아지 발자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-edu-desk",
+      "name": "시골 분교 2인용 원목 학생 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 분교 2인용 원목 학생 책상 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Warm vintage wooden schoolroom double desk with slate tablet and textbook.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 분교 2인용 원목 학생 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-board",
+      "name": "분교 교실 초록 칠판·분필 받침",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "분교 교실 초록 칠판·분필 받침 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Framed classic green schoolhouse blackboard with chalk drawings and wooden tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "분교 교실 초록 칠판·분필 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-globe",
+      "name": "교실 원목 스탠드 지구본·교탁",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 원목 스탠드 지구본·교탁 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Teacher oak lectern paired with a colorful painted wooden desk globe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "교실 원목 스탠드 지구본·교탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-fossil",
+      "name": "마을 박물관 암모나이트 화석 전시대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 박물관 암모나이트 화석 전시대 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Glass-topped oak display case showcasing a spiral fossil shell and polished minerals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 박물관 암모나이트 화석 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-bug",
+      "name": "박물관 나비·곤충 표본 액자 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "박물관 나비·곤충 표본 액자 선반 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Naturalist wooden display table holding glass cases of colorful pinned butterflies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "박물관 나비·곤충 표본 액자 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-fish",
+      "name": "마을 수족관 민물고기 대형 유리 수조",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 수족관 민물고기 대형 유리 수조 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Illuminated timber-framed freshwater aquarium brimming with pond weeds and trout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마을 수족관 민물고기 대형 유리 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-bell",
+      "name": "시골 분교 현관 황동 학교 종 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 분교 현관 황동 학교 종 기둥 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Timber belfry post mounting a gleaming brass school bell with pull rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "시골 분교 현관 황동 학교 종 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-shelf",
+      "name": "분교 교실 그림책·교구 원목 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "분교 교실 그림책·교구 원목 선반 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Low honey-pine classroom shelving filled with colorful picture books and blocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "분교 교실 그림책·교구 원목 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-easel",
+      "name": "야외 풍경 스케치 화가 원목 이젤",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야외 풍경 스케치 화가 원목 이젤 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Wooden tripod painter easel holding a sunny pastoral landscape canvas and palette.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "야외 풍경 스케치 화가 원목 이젤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-edu-chalk",
+      "name": "분교 운동장 분필 사방치기 놀이(바닥)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "분교 운동장 분필 사방치기 놀이(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable playground decal of playful white chalk hopscotch squares.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "분교 운동장 분필 사방치기 놀이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "fm-w02-pat-pergola",
+      "name": "등나무·포도 덩굴 목재 정원 퍼걸러",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "등나무·포도 덩굴 목재 정원 퍼걸러 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Airy cedar garden pergola overhead lattice draped in blooming green vines and blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "등나무·포도 덩굴 목재 정원 퍼걸러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-bbq",
+      "name": "마당 붉은 벽돌 야외 바비큐 그릴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 붉은 벽돌 야외 바비큐 그릴 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Red-brick backyard charcoal grill sizzling with skewers beside a wooden prep shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "마당 붉은 벽돌 야외 바비큐 그릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-firepit",
+      "name": "정원 둥근 강돌 화덕·의자 모임",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 둥근 강돌 화덕·의자 모임 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Circular fieldstone backyard firepit glowing with warm logs and flanked by benches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 둥근 강돌 화덕·의자 모임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-fnt",
+      "name": "정원 소박한 2단 석조 물분수",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 소박한 2단 석조 물분수 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Mossy carved stone two-tier country garden fountain sparkling with falling water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 소박한 2단 석조 물분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-arch",
+      "name": "정원 입구 하얀 장미 나무 아치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 입구 하얀 장미 나무 아치 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — White-painted garden lattice archway covered in climbing pink and white roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 입구 하얀 장미 나무 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-planter",
+      "name": "파티오 긴 원목 허브·꽃 화분 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파티오 긴 원목 허브·꽃 화분 상자 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Slatted cedar trough planter overflowing with bright marigolds and trailing ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "파티오 긴 원목 허브·꽃 화분 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-lamp",
+      "name": "정원 태양광 랜턴 석조 기둥등",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 태양광 랜턴 석조 기둥등 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Low fieldstone garden bollard topped with a warm glowing glass lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 태양광 랜턴 석조 기둥등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-table",
+      "name": "정원 주철 화이트 티테이블·의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 주철 화이트 티테이블·의자 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Delicate white wrought-iron garden table set with floral teacups and scones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 주철 화이트 티테이블·의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-cart",
+      "name": "정원 파티 음료·과일 목재 서빙 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 파티 음료·과일 목재 서빙 카트 (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Two-wheeled wooden patio serving trolley with glass lemonade pitcher and berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 파티 음료·과일 목재 서빙 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "fm-w02-pat-brick",
+      "name": "정원 헤링본 붉은 벽돌 원형 바닥(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 헤링본 붉은 벽돌 원형 바닥(바닥) (농장·목장 · 시골상점·제빵점·대장간·공방·목공소) — Walkable circular weathered terracotta-brick garden patio inlay.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "farm_valley",
+        "농장·목장",
+        "fm02_village_shops_craft",
+        "시골상점",
+        "제빵점",
+        "대장간",
+        "공방",
+        "목공소",
+        "정원 헤링본 붉은 벽돌 원형 바닥(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

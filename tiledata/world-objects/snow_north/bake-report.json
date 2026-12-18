@@ -1,0 +1,33 @@
+{
+  "world": "snow_north",
+  "dry": false,
+  "categories": [
+    "sn05_frostpine_aurora_taiga_forest_ecosystem"
+  ],
+  "gate": {
+    "bundle_open": 192,
+    "owner_waiver": {
+      "batch": "owner-snow-north-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 192
+    }
+  },
+  "kits_before": 645,
+  "kits_after": 705,
+  "kits_added": 60,
+  "variants_added": 20,
+  "animation_strips_added": 332,
+  "tileGroups_added": 1,
+  "tiles_before": 5960,
+  "tiles_after": 7490,
+  "cells_baked": 1530,
+  "sheet_size_before": [
+    768,
+    2000
+  ],
+  "sheet_size_after": [
+    768,
+    2512
+  ],
+  "prior_tiles_changed": 0
+}

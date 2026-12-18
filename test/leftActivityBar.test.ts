@@ -93,20 +93,16 @@ describe("left column", () => {
     expect(workspace.isCollapsed()).toBe(false);
   });
 
-  it("reaches links, workshop and store only through ⌘K commands", () => {
+  it("reaches links and store only through ⌘K commands", () => {
     mount();
     command("left-drawer-links")?.run();
     expect(workspace.root.dataset.pane).toBe("links");
     expect(find("left-links-summary")?.textContent).toContain("맵");
-    command("left-drawer-workshop")?.run();
-    expect(workspace.root.dataset.pane).toBe("workshop");
-    expect(find("left-workshop-pane")?.hidden).toBe(false);
     command("left-drawer-store")?.run();
     expect(workspace.root.dataset.pane).toBe("store");
     expect(find("left-store-pane")?.hidden).toBe(false);
     expect(document.querySelector(".store-host")).toBeNull();
     expect(command("left-drawer-links")?.label).toBe("화면: 맵 연결 보기");
-    expect(command("left-drawer-workshop")?.label).toBe("화면: 공방 열기");
     expect(command("left-drawer-store")?.label).toBe("화면: 에셋 스토어 열기");
     expect(command("inspect-rule-violations")?.label).toBe("검사: 규칙 위반 보기");
   });

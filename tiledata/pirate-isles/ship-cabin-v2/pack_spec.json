@@ -1,0 +1,1000 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "pirate_isles_ship_cabin_v2",
+  "title": "Pirate Ship Stern Cabin — TRUE building-gen-v2 2-Layer 026 Flat-Roof Kit",
+  "palette": "harness/building-gen/palettes/pirate-isles.json",
+  "newPartsCount": 14,
+  "lowerPartsCount": 8,
+  "upperPartsCount": 6,
+  "typesCount": 3,
+  "unique2LayerTiles": 42,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "partsCatalog": [
+    {
+      "id": "pi-scab2-roof-l",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "file": "parts/pi-scab2-roof-l.png"
+    },
+    {
+      "id": "pi-scab2-roof-mA",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "file": "parts/pi-scab2-roof-mA.png"
+    },
+    {
+      "id": "pi-scab2-roof-mB",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "file": "parts/pi-scab2-roof-mB.png"
+    },
+    {
+      "id": "pi-scab2-roof-r",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "file": "parts/pi-scab2-roof-r.png"
+    },
+    {
+      "id": "pi-scab2-wall-l",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 4,
+      "file": "parts/pi-scab2-wall-l.png"
+    },
+    {
+      "id": "pi-scab2-wall-mA",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 4,
+      "file": "parts/pi-scab2-wall-mA.png"
+    },
+    {
+      "id": "pi-scab2-wall-mB",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 4,
+      "file": "parts/pi-scab2-wall-mB.png"
+    },
+    {
+      "id": "pi-scab2-wall-r",
+      "layer": "lower",
+      "role": "structural",
+      "widthTiles": 1,
+      "heightTiles": 4,
+      "file": "parts/pi-scab2-wall-r.png"
+    },
+    {
+      "id": "pi-scab2-ov-window",
+      "layer": "upper",
+      "role": "window",
+      "widthTiles": 2,
+      "heightTiles": 2,
+      "file": "parts/pi-scab2-ov-window.png"
+    },
+    {
+      "id": "pi-scab2-ov-door",
+      "layer": "upper",
+      "role": "door_cavity",
+      "widthTiles": 1,
+      "heightTiles": 3,
+      "file": "parts/pi-scab2-ov-door.png"
+    },
+    {
+      "id": "pi-scab2-ov-porthole",
+      "layer": "upper",
+      "role": "window",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "file": "parts/pi-scab2-ov-porthole.png"
+    },
+    {
+      "id": "pi-scab2-ov-skylight",
+      "layer": "upper",
+      "role": "crown",
+      "widthTiles": 2,
+      "heightTiles": 1,
+      "file": "parts/pi-scab2-ov-skylight.png"
+    },
+    {
+      "id": "pi-scab2-ov-strap",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 1,
+      "heightTiles": 3,
+      "file": "parts/pi-scab2-ov-strap.png"
+    },
+    {
+      "id": "pi-scab2-ov-helm",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 2,
+      "heightTiles": 2,
+      "file": "parts/pi-scab2-ov-helm.png"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "compact-5x6",
+      "name": "소형 슬루프 선미 평지붕 선장실",
+      "enName": "Compact Sloop Flat-Roof Stern Cabin",
+      "description": "100% 수직 평지붕 파라펫과 수평 티크 후갑판(Poop Deck), 좌우 황동 현창과 중앙 아치형 선장실 출입구가 2-Layer로 분리 조립된 5x6 소형 선미 선실.",
+      "cat": "harbour",
+      "tier": "small",
+      "interior": [
+        "inn_room",
+        "storeroom"
+      ],
+      "tags": [
+        "building-gen-v2",
+        "layered-2l",
+        "flat-roof",
+        "026-flatroof",
+        "pirate-isles",
+        "ship-cabin",
+        "stern-cabin",
+        "poop-deck",
+        "해적선",
+        "선장실",
+        "평지붕"
+      ],
+      "width": 5,
+      "height": 6,
+      "dualCells": 7,
+      "pixelDiff": 0,
+      "files": {
+        "lower": "assembled/compact-5x6/lower.png",
+        "upper": "assembled/compact-5x6/upper.png",
+        "flat": "assembled/compact-5x6/flat.png"
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 5,
+          "w": 1,
+          "h": 1,
+          "note": "선장실 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 6
+        }
+      ],
+      "stamps": [
+        {
+          "part": "pi-scab2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mB",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-r",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mB",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-r",
+          "x": 4,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-ov-porthole",
+          "x": 1,
+          "y": 3,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-door",
+          "x": 2,
+          "y": 3,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-porthole",
+          "x": 3,
+          "y": 3,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            2,
+            1,
+            3
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            4,
+            5,
+            6,
+            5,
+            7
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            10,
+            9,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            12,
+            13,
+            15,
+            13,
+            17
+          ],
+          "upperTiles": [
+            -1,
+            14,
+            16,
+            14,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            19,
+            21,
+            19,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            20,
+            22,
+            20,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            24,
+            25,
+            26,
+            25,
+            28
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            27,
+            -1,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "standard-7x6",
+      "name": "프리깃함 평지붕 선미 선장실",
+      "enName": "Standard Frigate Flat-Roof Stern Cabin",
+      "description": "수직 참나무·황동 파라펫으로 둘러싸인 평평한 후갑판 지붕 위에 쌍둥이 채광 천창이 놓이고, 전면 격자 스테인드 선미창과 선장실 문이 2-Layer 오버레이로 얹힌 7x6 표준 선미 선실.",
+      "cat": "harbour",
+      "tier": "medium",
+      "interior": [
+        "waiting_room",
+        "inn_room"
+      ],
+      "tags": [
+        "building-gen-v2",
+        "layered-2l",
+        "flat-roof",
+        "026-flatroof",
+        "pirate-isles",
+        "ship-cabin",
+        "frigate-cabin",
+        "skylight",
+        "해적선",
+        "프리깃",
+        "선장실",
+        "평지붕"
+      ],
+      "width": 7,
+      "height": 6,
+      "dualCells": 15,
+      "pixelDiff": 0,
+      "files": {
+        "lower": "assembled/standard-7x6/lower.png",
+        "upper": "assembled/standard-7x6/upper.png",
+        "flat": "assembled/standard-7x6/flat.png"
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 5,
+          "w": 1,
+          "h": 1,
+          "note": "선장실 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 6
+        }
+      ],
+      "stamps": [
+        {
+          "part": "pi-scab2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mB",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mB",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 5,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-r",
+          "x": 6,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mB",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mB",
+          "x": 4,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 5,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-r",
+          "x": 6,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-ov-skylight",
+          "x": 1,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-skylight",
+          "x": 4,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-window",
+          "x": 1,
+          "y": 3,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-door",
+          "x": 3,
+          "y": 3,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-window",
+          "x": 4,
+          "y": 3,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            1,
+            3
+          ],
+          "upperTiles": [
+            -1,
+            29,
+            30,
+            -1,
+            29,
+            30,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            4,
+            5,
+            6,
+            5,
+            6,
+            5,
+            7
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            10,
+            9,
+            10,
+            9,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            12,
+            13,
+            15,
+            13,
+            15,
+            13,
+            17
+          ],
+          "upperTiles": [
+            -1,
+            31,
+            32,
+            16,
+            31,
+            32,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            19,
+            21,
+            19,
+            21,
+            19,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            33,
+            34,
+            22,
+            33,
+            34,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            24,
+            25,
+            26,
+            25,
+            26,
+            25,
+            28
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            27,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "galleon-9x6",
+      "name": "기함 갈레온 평지붕 후갑판 대선장실",
+      "enName": "Flagship Galleon Flat-Roof Poop-Deck Cabin",
+      "description": "026 평지붕 후갑판 위에 황동 천창과 조타륜·나침반 비너클(Helm & Binnacle)이 배치되고, 단조 철제 보강대·계류 고리·다이아몬드 납유리 선미창·선장실 문이 2-Layer로 조립된 9x6 기함 대선장실.",
+      "cat": "harbour",
+      "tier": "medium",
+      "interior": [
+        "great_hall",
+        "waiting_room"
+      ],
+      "tags": [
+        "building-gen-v2",
+        "layered-2l",
+        "flat-roof",
+        "026-flatroof",
+        "pirate-isles",
+        "ship-cabin",
+        "galleon",
+        "helm",
+        "binnacle",
+        "해적선",
+        "갈레온",
+        "조타륜",
+        "대선장실",
+        "평지붕"
+      ],
+      "width": 9,
+      "height": 6,
+      "dualCells": 23,
+      "pixelDiff": 0,
+      "files": {
+        "lower": "assembled/galleon-9x6/lower.png",
+        "upper": "assembled/galleon-9x6/upper.png",
+        "flat": "assembled/galleon-9x6/flat.png"
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 5,
+          "w": 1,
+          "h": 1,
+          "note": "선장실 출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 6
+        }
+      ],
+      "stamps": [
+        {
+          "part": "pi-scab2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mB",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mB",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 5,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mB",
+          "x": 6,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-mA",
+          "x": 7,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-roof-r",
+          "x": 8,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-l",
+          "x": 0,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 1,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mB",
+          "x": 2,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 3,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mB",
+          "x": 4,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 5,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mB",
+          "x": 6,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-mA",
+          "x": 7,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-wall-r",
+          "x": 8,
+          "y": 2,
+          "layer": "lower"
+        },
+        {
+          "part": "pi-scab2-ov-skylight",
+          "x": 2,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-helm",
+          "x": 5,
+          "y": 0,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-window",
+          "x": 1,
+          "y": 3,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-strap",
+          "x": 3,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-door",
+          "x": 4,
+          "y": 3,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-strap",
+          "x": 5,
+          "y": 2,
+          "layer": "upper"
+        },
+        {
+          "part": "pi-scab2-ov-window",
+          "x": 6,
+          "y": 3,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            1,
+            2,
+            1,
+            3
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            29,
+            30,
+            -1,
+            35,
+            36,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            4,
+            5,
+            6,
+            5,
+            6,
+            5,
+            6,
+            5,
+            7
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            37,
+            38,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            10,
+            9,
+            10,
+            9,
+            10,
+            9,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            39,
+            -1,
+            39,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            12,
+            13,
+            15,
+            13,
+            15,
+            13,
+            15,
+            13,
+            17
+          ],
+          "upperTiles": [
+            -1,
+            31,
+            32,
+            40,
+            16,
+            40,
+            31,
+            32,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            18,
+            19,
+            21,
+            19,
+            21,
+            19,
+            21,
+            19,
+            23
+          ],
+          "upperTiles": [
+            -1,
+            33,
+            34,
+            41,
+            22,
+            41,
+            33,
+            34,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            24,
+            25,
+            26,
+            25,
+            26,
+            25,
+            26,
+            25,
+            28
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            27,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        }
+      ]
+    }
+  ]
+}

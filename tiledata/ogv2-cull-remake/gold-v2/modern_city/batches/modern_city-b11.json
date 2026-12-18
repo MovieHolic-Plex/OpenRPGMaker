@@ -1,0 +1,238 @@
+{
+  "batchId": "modern_city-b11",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b11.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b11",
+  "items": [
+    {
+      "id": "mc-in-r10-home-laundry-basket",
+      "replacesKitId": "mc-in-r10-home-laundry-basket",
+      "name": "빨래 바구니",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "세탁"
+      ],
+      "desc": "갠 수건과 줄무늬 셔츠가 담긴 등나무 바구니.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-hat-stand",
+      "replacesKitId": "mc-in-r10-dept-hat-stand",
+      "name": "모자 진열대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "잡화",
+        "모자"
+      ],
+      "desc": "층층 둥근 받침에 페도라·베레·밀짚모자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-casual",
+      "replacesKitId": "mc-in-r10-dept-mannequin-casual",
+      "name": "마네킹(캐주얼)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "줄무늬 니트와 청바지 여성 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-coat",
+      "replacesKitId": "mc-in-r10-dept-mannequin-coat",
+      "name": "마네킹(트렌치코트)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "벨트·스카프를 맨 카멜 트렌치코트 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-dress",
+      "replacesKitId": "mc-in-r10-dept-mannequin-dress",
+      "name": "마네킹(드레스)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "빨간 플레어 이브닝 드레스 여성 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-kids",
+      "replacesKitId": "mc-in-r10-dept-mannequin-kids",
+      "name": "마네킹(아동)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "아동",
+        "마네킹"
+      ],
+      "desc": "노란 우비와 책가방을 멘 작은 아동 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-dept-mannequin-suit",
+      "replacesKitId": "mc-in-r10-dept-mannequin-suit",
+      "name": "마네킹(남성 정장)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "백화점",
+        "백화점",
+        "패션",
+        "마네킹"
+      ],
+      "desc": "둥근 받침 위 남색 정장·흰 셔츠·빨간 넥타이 남성 마네킹.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-appliance-rack",
+      "replacesKitId": "mc-in-r10-home-appliance-rack",
+      "name": "전자레인지·밥솥 랙",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "부엌",
+        "가전"
+      ],
+      "desc": "위 칸 전자레인지, 아래 칸 밥솥 - 작은 집 가전 탑.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-electric-fan",
+      "replacesKitId": "mc-in-r10-home-electric-fan",
+      "name": "선풍기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "거실",
+        "가전"
+      ],
+      "desc": "파란 날개 둥근 망, 목, 둥근 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10-home-monstera",
+      "replacesKitId": "mc-in-r10-home-monstera",
+      "name": "몬스테라 화분",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "화분"
+      ],
+      "desc": "흰 화분의 갈라진 잎 큰 몬스테라.",
+      "source": "today-cull"
+    }
+  ]
+}

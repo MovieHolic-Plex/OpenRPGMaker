@@ -1,0 +1,94 @@
+[
+  {
+    "id": "hg-f18-bld-hunter-academy",
+    "name": "국립 헌터 아카데미 본관",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "academy",
+      "hunter",
+      "skylight",
+      "curtain-wall",
+      "modern-fantasy"
+    ],
+    "description": "아치형 스카이라이트 아트리움 옥상과 화강석·브러시드 스틸 커튼월 입면, 훈련 엠블럼 배너 및 방패·쌍성 픽토그램 현판을 갖춘 국립 헌터 아카데미 본관"
+  },
+  {
+    "id": "hg-f18-bld-relic-auction-house",
+    "name": "국제 성유물 경매장",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "auction",
+      "relic",
+      "dome",
+      "neoclassical",
+      "velvet-rope"
+    ],
+    "description": "황금 리브 다크글라스 중앙 돔과 신고전주의 석조 열주, 진홍 벨벳 로프·성유물 진열창, 황금 경매봉·청색 마석 픽토그램 현판이 있는 국제 성유물 경매장"
+  },
+  {
+    "id": "hg-f18-bld-rune-forge-workshop",
+    "name": "룬 마공 단조 공방",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "forge",
+      "rune",
+      "workshop",
+      "titanium",
+      "smith"
+    ],
+    "description": "청색 마나 배기 연돌이 솟은 강화 티타늄 장갑 옥상과 빛나는 룬 병기 쇼윈도·마나 화덕, 룬 해머·교차 검 픽토그램 현판을 갖춘 룬 마공 단조 공방"
+  },
+  {
+    "id": "hg-f18-bld-elixir-alchemy-lab",
+    "name": "마력 엘릭서 연금 연구소",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "alchemy",
+      "elixir",
+      "laboratory",
+      "bio-tech",
+      "mana-coil"
+    ],
+    "description": "옥상 쌍둥이 마나 응축 코일과 화이트·네이비 바이오테크 클린룸 외벽, 시안·에메랄드 포션 배양조 창문 및 포션 플라스크·크리스탈 픽토그램 현판의 연금 연구소"
+  }
+]

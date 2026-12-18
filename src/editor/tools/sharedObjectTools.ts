@@ -10,6 +10,7 @@ import { regionReferenceScene, preloadRegionReferenceScene, type RegionReference
 import { installStampAssets, stampPattern, translateTiles, type StampPattern } from "@/project/objectStamp";
 import { readTileset } from "@/project/lazyTilesetRead";
 import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
+import { appendStructurePlacement, captureStructureTiles, structureRectFitsMap } from "@/project/structurePlacements";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
 import { BEODEUL_NATURE, createBeodeulNatureTileset } from "@/project/defaults/beodeulNature";
 import beodeulTreeShadowsCatalog from "@/assets/beodeulTreeShadows.json" with { type: "json" };
@@ -22,6 +23,7 @@ import { isRoadCell } from "@/ai/v2/place/surface";
 import { demolishHousesInRegion, protectedHouseCells, type PreservedDoorTransfer } from "./houseProtection";
 import { chooseBuildingSite, clearBuildingSite, isBuildingKit, paveBuildingWays, type BuildingSite } from "./buildingSite";
 import { activeKitLook, lookKit, withKitSite } from "@/project/kitLook";
+import { withTilesetLookView } from "@/project/tilesetLook";
 import { rejectOnSceneStage } from "./sceneStageGuard";
 import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolLockRegion } from "./types";
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
@@ -335,7 +337,7 @@ export function prepareSharedObject(objectId: unknown): Promise<void> {
   return def?.source.kind === "place-kit" ? preloadRegionReferenceScene(def.source.referenceId).then(() => undefined) : Promise.resolve();
 }
 
-export function resolveObject(project: Project, requestedId: string): Resolved {
+export function resolveObject(project: Project, requestedId: string, targetMap?: Pick<GameMap, "tilesetId" | "tilesetLook">): Resolved {
   const objectId = resolveObjectAlias(requestedId);
   const def = sharedObjectDef(objectId);
   if (def) {
@@ -359,12 +361,15 @@ export function resolveObject(project: Project, requestedId: string): Resolved {
     if (prefix === "kit") {
       const asked = readonlySource.structureKits?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 킷 ${innerId} 가 없습니다`);
       // 조수 실행이면 이 게임의 변형 그림으로(같은 칸 크기·같은 막힌 칸이라 배치·통행은 그대로) — 사람 편집은 고른 킷 그대로.
-      // houseSetKit/standVariantKit 이 타일셋에 graft 를 추가할 수 있으므로 activeKitLook 이 켜진 경우에만 초안 사본을 꺼낸다.
-      const source = activeKitLook() && !asked.ai?.variantOf
+      // houseSetKit/standVariantKit 이 타일셋에 graft 를 추가할 수 있으므로 activeKitLook 이 켜진 경우에만 초안 사본을 꺼내고,
+      // 대상 맵에 개별 tilesetLook 오버라이드가 있으면 라이브 Proxy 뷰를 씌워 맵별 stand/houses 를 반영한다.
+      const mapOverride = targetMap?.tilesetId === tilesetId ? targetMap.tilesetLook : undefined;
+      const baseSource = activeKitLook() && !asked.ai?.variantOf
         ? (project.tilesets[tilesetId] ?? readonlySource)
         : readonlySource;
+      const source = activeKitLook() && mapOverride ? withTilesetLookView(baseSource, mapOverride) : baseSource;
       const kit = lookKit(source, asked);
-      return { name: kit.name ?? kit.id, source, pattern: kitPattern(kit), assets: {}, defaultLayers: "both",
+      return { name: kit.name ?? kit.id, source: baseSource, pattern: kitPattern(kit), assets: {}, defaultLayers: "both",
         entrances: kit.parts?.filter(part => part.kind === "entrance"), kit };
     }
     const group = readonlySource.tileGroups?.find(entry => entry.id === innerId) ?? fail(`${tilesetId} 에 타일 그룹 ${innerId} 이 없습니다`);
@@ -415,7 +420,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       const map = project.maps[String(args.mapId)] ?? fail(`맵을 찾을 수 없습니다: ${String(args.mapId)}`);
       rejectSettlementPropOnRoute(map, objectId);
       // 찍는 자리를 알려 준다 — 집 벌은 같은 벌 안에서도 집마다(자리마다) 다른 변형 그림을 고른다(project/kitLook.ts withKitSite).
-      const resolved = withKitSite(`${map.id}|${String(args.x)}|${String(args.y)}`, () => resolveObject(project, objectId));
+      const resolved = withKitSite(`${map.id}|${String(args.x)}|${String(args.y)}`, () => resolveObject(project, objectId, map));
       rejectOnSceneStage(map, { x: Number(args.x), y: Number(args.y), w: resolved.pattern.width, h: resolved.pattern.height }, "stamp_object");
       if (isRetiredInteriorTileset(resolved.source.id, resolved.source)) throw new ToolError(retiredInteriorMessage(resolved.source.id), { code: "retired-interior-tileset" });
       const layers = (args.layers as Layers | undefined) ?? resolved.defaultLayers;
@@ -595,9 +600,13 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       if (siteCleared) siteNotes.push(...siteCleared.notes);
       const stampBounds = { x: Number(args.x), y: Number(args.y), w: pattern.width, h: pattern.height };
       const pocketBefore = pattern.upper.some((t) => t >= 0) ? nearbyApproaches(project, map, stampBounds) : undefined;
+      const placementBefore = kitDef && kitDef.kind === "section" && structureRectFitsMap(stampBounds, map)
+        ? captureStructureTiles(map, stampBounds)
+        : undefined;
       let result;
       try { result = stampPattern(project, map, resolved.source, pattern, Number(args.x), Number(args.y)); }
       catch (error) { return fail(error instanceof Error ? error.message : String(error)); }
+      let recordedKitId: string | undefined = kitDef && resolved.source.id === map.tilesetId ? kitDef.id : undefined;
       if (layers !== "lower" && suppressAutoShadowDepth === 0 && pattern.upper.some((t) => t >= 0)) {
         stampBeodeulObjectShadow(project, map, kitDef, Number(args.x), Number(args.y), pattern, lock);
       }
@@ -608,6 +617,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
         const targetTs = project.tilesets[map.tilesetId];
         if (targetTs) {
           const graftedId = `grafted:${resolved.source.id}:${kitDef.id}`;
+          recordedKitId = graftedId;
           const tileMap = result.tileMap;
           const remap = (t: number) => (t < 0 ? -1 : (tileMap.get(t) ?? -1));
           const existingIdx = (targetTs.structureKits ?? []).findIndex((k) => k.id === graftedId);
@@ -653,6 +663,12 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       }
       const sitePaved = site && siteCleared ? paveBuildingWays(project, map, site, siteCleared.opened) : undefined;
       if (sitePaved?.note) siteNotes.push(sitePaved.note);
+      if (placementBefore && recordedKitId) {
+        const targetTs = readTileset(project.tilesets, map.tilesetId);
+        if (targetTs?.structureKits?.some((k) => k.id === recordedKitId && k.kind === "section")) {
+          appendStructurePlacement(map, { kitId: recordedKitId, rect: stampBounds, before: placementBefore, source: "ai" });
+        }
+      }
       let startNote: string | null = null;
       if (project.startMapId === map.id && project.startPos && !isPassable(project, map, project.startPos.x, project.startPos.y)) {
         const s = project.startPos;

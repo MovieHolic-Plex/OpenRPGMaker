@@ -10,7 +10,7 @@ import { MAX_TOOL_MAP_DIMENSION } from "@/project/mapSizeLimits";
 import type { GameMap, Project, TilesetLook } from "@/project/types";
 import { tilesetLookCliff } from "@/assets/tilesetLooks";
 import { activeKitLook, activeTilesetLook, hasActiveTilesetLookResolver } from "@/project/kitLook";
-import { projectTilesetLook } from "@/project/tilesetLook";
+import { BEODEUL_BIOME_PRESETS, projectTilesetLook, resolvePerMapTilesetLook } from "@/project/tilesetLook";
 import { isPassable } from "@/project/collision";
 import { largestWalkArea, openStartCell } from "./startOnBuiltMap";
 import { CONSTRUCTION_TOOLS_V3 } from "./v3/constructionTools";
@@ -88,7 +88,7 @@ export const AUTHOR_BEODEUL_TOWN_TOOL: ToolDefinition = {
       water: { type: "string", enum: [...BEODEUL_VILLAGE_WATERS], description: "강가 마을(theme river)의 물: river 강이 맵을 세로로 지나고 다리(방앗간·나루 마을) · none 강 없는 마을(숲 빈터·언덕·산골·성벽 안 마을 — 큰길이 가로지르고 일터는 타작마당). riverbank 형태는 늘 river. 생략하면 도구가 고른다(결과 data.water)." },
       quarter: { type: "string", enum: [...BEODEUL_YARD_QUARTERS], description: "이 마을에 곧 dress_village_quarter 로 앉힐 마당 덩이(mining 광산촌 · vineyard 포도원 · temple-ruins 신전 폐허). 주면 숲·밭을 놓기 전에 길가 풀밭에 그 마당 자리를 비워 둔다 — 그다음 dress_village_quarter({mapId, quarter}) 를 같은 값으로 부른다." },
       woods: { type: "string", enum: [...BEODEUL_VILLAGE_WOODS], description: "숲(theme river·coast·snow): edge 마을 둘레에 숲 덩이(기본) · dense 숲속 빈터 마을 — 집·길 사이를 숲이 메우고 밭은 둘까지(숲속 마을·숲 깊은 곳)." },
-      roofs: { type: "string", enum: [...BEODEUL_ROOF_PALETTES], description: "지붕 팔레트(theme river·coast 마을만 — 사막·설원·늪은 자기 집): red 붉은 기와 목골집 · slate 청회색 슬레이트 · moss 이끼 낀 초가·너와(농가·숲 마을) · log 통나무집(산골·숲속) · medieval 중세 건물(목골집·막돌집·탑집에 여관·대장간·빵집 같은 일터, 모이는 곳에는 시청·장터·예배당 같은 공공 건물과 작은 광장, 3/4 관문과 독립 검수 둘을 통과한 bd-house-mk-*). 집의 80%가 이 지붕, 나머지는 돌벽 작은 집. 생략하면 도구가 고른다(결과 data.roofs)." },
+      roofs: { type: "string", enum: [...BEODEUL_ROOF_PALETTES], description: "지붕 팔레트(theme river·coast 마을만 — 사막·설원·늪은 자기 집): red 붉은 기와 목골집 · slate 청회색 슬레이트 · moss 이끼 낀 초가·너와(농가·숲 마을) · log 통나무집(산골·숲속) · medieval 중세 건물(목골집·막돌집·탑집에 여관·대장간·빵집 같은 일터, 모이는 곳에는 시청·장터·예배당 같은 공공 건물과 작은 광장, 3/4 관문과 독립 검수 둘을 통과한 bd-house-mk-*) · classic 클래식 RPG 가옥(박공 적기와·청기와·반목조·통나무 민가·무구점·잡화점·대장간·빵집·예배당·모험가 길드 20종, 클래식/정통 JRPG 화풍 요청 시 선택). 집의 80%가 이 지붕, 나머지는 강조 집. 생략하면 도구가 고른다(결과 data.roofs)." },
       church: {type:'boolean',description:'houseCount 와 함께 true 이면 옛 예제 작은 마을(고정 배치 40×30 + 석조 교회와 마당, 폭 54칸)을 짓는다. 기본 false — 새 마을에는 쓰지 말 것.'},
       form: { type: "string", enum: [...BEODEUL_VILLAGE_FORMS], description: "마을 형태(theme 마을만, city 에는 없음): street 길가 · riverbank 물가 띠(river 만) · scatter 흩어진 · plaza 광장(장터일 때만). 생략하면 seed 로 고른다." },
       terrain: { type: "string", enum: [...VILLAGE_TERRAINS], description: "지형(theme 마을만) — 마을보다 먼저 정하는 땅 모양: terraces 계단식 비탈(river·coast, 큰길 북쪽 집 띠 뒤로 한두 단, 강은 곧은 골) · highland 높은 산비탈(river, 7칸 간격 세 단 — 산골, 요청할 때만) · hillside 눈 덮인 비탈(snow) · basin 오아시스 골(desert) · ridge 마른 둔덕(swamp, 북쪽 높은 마른 땅·늪물은 낮은 땅에만) · flat 평지. 생략하면 seed 로 고른다(결과 data.terrain)." },
@@ -97,6 +97,7 @@ export const AUTHOR_BEODEUL_TOWN_TOOL: ToolDefinition = {
       high: { type: "string", enum: ["north", "center", "west", "east"], description: "높은 곳 자리(landform 일 때): north 맵 북쪽 폭 전체 · center 가운데 · west 서쪽 · east 동쪽." },
       settle: { type: "string", enum: ["middle", "low"], description: "마을이 앉는 단: middle 가운데 단(남쪽 낮은 단에 아랫길·강, 기본) · low 맨 아래 단." },
       theme: { type: "string", enum: [...BEODEUL_VILLAGE_THEMES, "city"], description: "마을 문법(기본 river): river 강가 · coast 포구(바다) · desert 사막 오아시스 · snow 설원 · swamp 늪 · city 로마풍 블록 도시(도시를 말할 때만)" },
+      biome: { type: "string", enum: Object.keys(BEODEUL_BIOME_PRESETS), description: "맵별 지형·물·숲 바이옴 프리셋(meadow 초록 들꽃 · steppe 황금 초원 · mosswood 이끼 고목림 · autumn 단풍림 · birch 자작나무 고원 · highland 침엽 산악 · coast 해안 사구 · frontier 변경 황무지 · terra 테라코타 · brickrow 적벽돌 거리). 생략하면 첫 맵은 게임 기본 겉모습, 둘째 이후 버들항 맵은 형제 맵과 겹치지 않는 새 바이옴을 자동 배정한다." },
       forestType: { type: "string", enum: [...BEODEUL_FOREST_TYPES], description: "숲 종류(theme river·coast 마을만). 숲 덩이는 늘 이어진 수관 오토타일(활엽 사이 전나무)이고, 이 값은 낱 나무·숲 둘레 나무를 고른다: broadleaf 활엽(기본) · conifer 전나무·측백(숲 둘레에도 선다) · mixed 혼효" },
       walls: { type: "boolean", description: "true 이면 마을 둘레에 성벽을 두른다(성벽·성곽·성문·요새 마을). theme river·desert·snow 마을만 — 평지로, 강가 마을은 강 없이 짓는다. 성문루·망루·계단도 함께. 결과 data.walls." },
       wallGate: { type: "string", enum: ["S", "N", "NS", "NE", "NW", "SE", "SW"], description: "walls 일 때 성문 쪽. S 남문(기본) · N 북문 · NS 남북 양쪽 · NE/NW 북벽 동/서쪽 · SE/SW 남벽 동/서쪽. 사용자가 말한 쪽을 그대로." },
@@ -399,6 +400,19 @@ function buildTown(draft: Project, args: Record<string, unknown>): ToolExecResul
     }
   }
   const map = (): GameMap => draft.maps[mapId]!;
+  const biomeArg = typeof args.biome === "string" && args.biome.trim() ? args.biome.trim().toLowerCase() : "";
+  if (biomeArg && !BEODEUL_BIOME_PRESETS[biomeArg]) {
+    throw new ToolError(`biome 은 ${Object.keys(BEODEUL_BIOME_PRESETS).join("|")} 중 하나다(받은 값: ${biomeArg}).`, { code: "invalid-args" });
+  }
+  const otherAuthoredCount = Object.values(draft.maps).filter((m) => m.id !== mapId && m.tilesetId === BEODEUL_TILESET_ID && m.upperTiles.some((t) => t >= 0)).length;
+  if (biomeArg || otherAuthoredCount > 0) {
+    const resolvedLook = resolvePerMapTilesetLook(draft, BEODEUL_TILESET_ID, {
+      mapId,
+      biome: biomeArg || undefined,
+      seedKey: `${activeKitLook() ?? "beodeul-city"}|${mapId}|city|${seed}`,
+    });
+    if (resolvedLook) map().tilesetLook = resolvedLook;
+  }
   const fill = (rect: Rect, material: string, clearUpper?: boolean): boolean => {
     try {
       fillRegionTool.run(draft, { mapId, rect, material, ...(clearUpper !== undefined ? { clearUpper } : {}) });
@@ -685,7 +699,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
     if (existing.width < VILLAGE_MIN_W || existing.height < VILLAGE_MIN_H) {
       throw new ToolError(`마을 문법은 ${VILLAGE_MIN_W}×${VILLAGE_MIN_H} 이상 맵에서 짓는다(지금 ${existing.width}×${existing.height}). mapId 없이 새 맵을 만들 것.`, { code: "town-too-small", mapId });
     }
-    existing.structurePlacements = [];
+    resetRebuiltVillageCanvas(existing);
   }
   const form = typeof args.form === "string" && args.form.trim() ? args.form.trim() : undefined;
   const terrain = typeof args.terrain === "string" && args.terrain.trim() ? args.terrain.trim() : undefined;
@@ -710,13 +724,23 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
   } else if (args.walls === true) wallNotes.push(`성벽은 강가·사막·설원 마을(theme river·desert·snow)만 두른다 — ${theme} 마을은 성벽 없이 지었다.`);
   const code = usesCodeTerrain(args, theme);
   const terrainSeed = args.terrainSeed !== undefined && Number.isFinite(Number(args.terrainSeed)) ? Math.max(0, Math.floor(Number(args.terrainSeed))) : seed;
+  const biome = typeof args.biome === "string" && args.biome.trim() ? args.biome.trim() : undefined;
+  const baseLook = activeTilesetLook(tileset) ?? (hasActiveTilesetLookResolver() ? undefined : projectTilesetLook(draft, BEODEUL_TILESET_ID, activeKitLook()));
+  const otherAuthoredCount = Object.values(draft.maps).filter((m) => m.id !== mapId && m.tilesetId === BEODEUL_TILESET_ID && m.upperTiles.some((t) => t >= 0)).length;
+  const plannedMapLook = biome || (otherAuthoredCount > 0 && Boolean(baseLook))
+    ? resolvePerMapTilesetLook(draft, BEODEUL_TILESET_ID, {
+      mapId,
+      biome,
+      seedKey: `${activeKitLook() ?? "beodeul-village"}|${mapId}|${theme}|${seed}`,
+    })
+    : undefined;
   const layoutNotes: string[] = [];
   const codeOpts = (): Record<string, unknown> => {
     if (!code) return {};
     const m = draft.maps[mapId]!;
     const { layout, notes } = parseLayout(args.layout, m.width, m.height);
     layoutNotes.splice(0, layoutNotes.length, ...notes);
-    return { codeTerrain: codeTerrainFor(theme, args, m.width, m.height, terrainSeed, villageCliffHabit(activeTilesetLook(tileset) ?? (hasActiveTilesetLookResolver() ? undefined : projectTilesetLook(draft, BEODEUL_TILESET_ID, activeKitLook())))), layout };
+    return { codeTerrain: codeTerrainFor(theme, args, m.width, m.height, terrainSeed, villageCliffHabit(plannedMapLook ?? m.tilesetLook ?? baseLook)), layout };
   };
   // 요청 건물(beodeulAskedBuildings.ts): buildings 는 시공기가 모이는 곳 가장자리에 스스로 앉히고, layout.landmark.kit · layout.anchor.kit 은 조수가 준 그 자리에 세운다.
   const askedBuildings = (Array.isArray(args.buildings) ? args.buildings : typeof args.buildings === "string" ? [args.buildings] : []).map((w) => String(w ?? "").trim()).filter(Boolean).slice(0, 3);
@@ -726,7 +750,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
   const buildingNeeds = (Array.isArray(args.buildingNeeds) ? args.buildingNeeds : []).filter((b): b is BuildingNeed => !!b && typeof b === "object" && Array.isArray((b as BuildingNeed).kinds) && Array.isArray((b as BuildingNeed).tiers)).slice(0, 4);
   const noFront = new Set<number>(); // 앞 판에서 갇혔던 문 앞 주머니(아래 «문은 모두 닿아야 한다»)
   let sceneYardsOn = true; // 마을 종류의 장면 터를 비워 둘지 — 터가 문 앞·단 건널목을 끊은 마을은 터 없이 짓고, 그 뒤의 다시 짓기도 그대로 간다
-  const build = () => buildBeodeulVillage(draft, mapId, theme, seed, wallForm, wallTerrain, forestType, { ...codeOpts(), ...(sceneYardsOn ? {} : { sceneYards: false }), ...(noFront.size ? { noFront: [...noFront] } : {}), roofs, water: wallWater, woods, houseLimit: houseCount, walls, ...(args.fishing === true ? { fishing: true } : {}), ...(typeof args.kind === "string" && args.kind.trim() ? { kind: args.kind.trim() } : {}), ...(args.harbour === true ? { harbour: true } : {}),
+  const build = () => buildBeodeulVillage(draft, mapId, theme, seed, wallForm, wallTerrain, forestType, { ...codeOpts(), ...(sceneYardsOn ? {} : { sceneYards: false }), ...(noFront.size ? { noFront: [...noFront] } : {}), ...(biome ? { biome } : {}), roofs, water: wallWater, woods, houseLimit: houseCount, walls, ...(args.fishing === true ? { fishing: true } : {}), ...(typeof args.kind === "string" && args.kind.trim() ? { kind: args.kind.trim() } : {}), ...(args.harbour === true ? { harbour: true } : {}),
     ...(askedBuildings.length ? { buildings: askedBuildings } : {}), ...(buildingNeeds.length ? { buildingNeeds } : {}), ...(Object.keys(layoutKits).length ? { layoutKits } : {}),
     ...(args._startCell && typeof args._startCell === "object" ? { startCell: args._startCell as { x: number; y: number } } : {}), ...(typeof args.landform === "string" && args.landform ? { landform: args.landform } : {}), ...(typeof args.settle === "string" && args.settle ? { settle: args.settle } : {}), ...(args.tiers !== undefined ? { tiers: Number(args.tiers) } : {}), ...(typeof args.high === "string" && args.high ? { high: args.high } : {}), ...(typeof args.quarter === "string" && beodeulYardReserve(args.quarter) ? { yard: beodeulYardReserve(args.quarter) } : {}),
     ...(typeof args.wallGate === "string" && /^(S|N|NS|NE|NW|SE|SW)$/u.test(args.wallGate) ? { wallGate: args.wallGate as "S" | "N" | "NS" | "NE" | "NW" | "SE" | "SW" } : {}), ...(args.wallSideGaps === true ? { wallSideGaps: true } : {}) });
@@ -766,7 +790,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
     if ((r.data as { villageKind?: unknown }).villageKind && cutOff(r) > 0) {
       const again = (sceneYards: boolean) => {
         const old = draft.maps[mapId]!;
-        if (rebuilt) old.structurePlacements = [];
+        if (rebuilt) resetRebuiltVillageCanvas(old);
         else { requireTool(MAP_TOOLS, "remove_map").run(draft, { mapId }); createMapTool.run(draft, { id: mapId, name: old.name, width: old.width, height: old.height, tilesetId: BEODEUL_TILESET_ID, border: "none" }); }
         sceneYardsOn = sceneYards;
         return build();
@@ -786,7 +810,7 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
     const reach = doorRebuilds < 4 ? 0 : 8 << (doorRebuilds - 4);
     for (const c of r.doorPockets) { const x = c % width, y = (c - x) / width;
       for (let ny = Math.max(0, y - reach); ny <= Math.min(height - 1, y + reach); ny += 1) for (let nx = Math.max(0, x - reach); nx <= Math.min(width - 1, x + reach); nx += 1) noFront.add(ny * width + nx); }
-    if (rebuilt) draft.maps[mapId]!.structurePlacements = [];
+    if (rebuilt) resetRebuiltVillageCanvas(draft.maps[mapId]!);
     else { requireTool(MAP_TOOLS, "remove_map").run(draft, { mapId }); createMapTool.run(draft, { id: mapId, name, width, height, tilesetId: BEODEUL_TILESET_ID, border: "none" }); }
     r = build();
   }
@@ -805,6 +829,22 @@ function buildVillage(draft: Project, args: Record<string, unknown>, theme: Beod
   const wallNote = wallNotes.length ? ` ${wallNotes.join(" ")}` : "";
   const warnings = [...wallNotes, ...layoutNotes, ...r.warnings];
   return { summary: r.summary + note + wallNote, data: code ? { ...r.data, terrainSeed } : r.data, warnings: warnings.length ? warnings : undefined };
+}
+
+function resetRebuiltVillageCanvas(map: GameMap): void {
+  const n = map.width * map.height;
+  map.lowerTiles = new Array<number>(n).fill(737);
+  map.upperTiles = new Array<number>(n).fill(-1);
+  delete map.lowerOverlayTiles;
+  delete map.upperOverlayTiles;
+  delete map.lowerTileStacks;
+  delete map.upperTileStacks;
+  delete map.shadowBits;
+  delete map.relief;
+  map.structurePlacements = [];
+  if (map.locations?.length) {
+    map.locations = map.locations.filter((loc) => !(loc.tags ?? []).includes("beodeul-town-square"));
+  }
 }
 
 function uniqueId(draft: Project, prefix: string, body: string): string {

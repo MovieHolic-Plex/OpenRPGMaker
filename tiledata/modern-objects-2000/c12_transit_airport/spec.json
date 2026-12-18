@@ -1,0 +1,3187 @@
+{
+  "packId": "mo2k-c12-transit-airport",
+  "title": "현대 오브젝트 2000 C12 — 지하철·기차역·공항 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (지하철·기차역·공항, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C12 (지하철·기차역·공항), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c12",
+    "3/4",
+    "object-gen-v2",
+    "교통",
+    "지하철",
+    "기차역",
+    "공항"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c12-subway-gate-3",
+      "name": "지하철 자동 개찰구 3레인",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 자동 개찰구 3레인 (지하철·기차역·공항 · c12_b01) — Modern brushed-stainless Korean/Japanese subway automatic IC-card ticket turnstile gates with glowing green arrows and red flaps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 자동 개찰구 3레인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-ticket-vm",
+      "name": "지하철 1회용 교통카드 발매·충전기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 1회용 교통카드 발매·충전기 (지하철·기차역·공항 · c12_b01) — Navy-and-silver subway station automated transit-card vending & T-money reload kiosk with glowing route map screen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 1회용 교통카드 발매·충전기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-route-map",
+      "name": "지하철 대형 노선도 & 요금안내판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 대형 노선도 & 요금안내판 (지하철·기차역·공항 · c12_b01) — Backlit subway concourse wall map displaying vibrant multi-color metro lines (green/blue/orange/red) and interchange dots",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 대형 노선도 & 요금안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-platform-psd-door",
+      "name": "지하철 승강장 스크린도어(PSD)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 승강장 스크린도어(PSD) (지하철·기차역·공항 · c12_b01) — Glass-and-steel metro platform safety screen door unit with green Line-2 stripe, station name band, and safety markings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 승강장 스크린도어(PSD)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-train-arrival-led",
+      "name": "승강장 열차 도착안내 천장 전광판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "승강장 열차 도착안내 천장 전광판 (지하철·기차역·공항 · c12_b01) — Ceiling-hung double-sided dark LED metro arrival indicator glowing amber/green '2 MIN' train approach icons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "승강장 열차 도착안내 천장 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-bench-stl",
+      "name": "지하철 승강장 스테인리스 4인 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 승강장 스테인리스 4인 벤치 (지하철·기차역·공항 · c12_b01) — Clean perforated stainless-steel metro platform waiting bench with sculpted armrests and floor bolts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 승강장 스테인리스 4인 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-coin-lock",
+      "name": "지하철역 대형 스마트 물품보관함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철역 대형 스마트 물품보관함 (지하철·기차역·공항 · c12_b01) — Yellow-and-charcoal station digital touch-screen coin-locker wall with small, medium, and suitcase-sized doors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철역 대형 스마트 물품보관함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-info-booth",
+      "name": "지하철 역무실 고객안내 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 역무실 고객안내 부스 (지하철·기차역·공항 · c12_b01) — Glass-walled subway concourse station-master assistance booth with 'INFO' canopy, slim monitor, and megaphone",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 역무실 고객안내 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-exit-sign",
+      "name": "지하철 출구번호(1~4번) 천장 사인",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "지하철 출구번호(1~4번) 천장 사인 (지하철·기차역·공항 · c12_b01) — Illuminated yellow-and-charcoal subway concourse directional exit sign board with bold exit numbers and arrow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 출구번호(1~4번) 천장 사인"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-kiosk-st",
+      "name": "지하철 승강장 미니 매점 키오스크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 승강장 미니 매점 키오스크 (지하철·기차역·공항 · c12_b01) — Compact nostalgic subway concourse kiosk window stacked with gum, drinks, umbrellas, newspapers, and snacks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 승강장 미니 매점 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-canopy-ent",
+      "name": "지하철 출입구 폴사인 & 난간",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 출입구 폴사인 & 난간 (지하철·기차역·공항 · c12_b02) — Street-level subway entrance glass railing and tall illuminated station-number totem pole sign (Line 2 green circle)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 출입구 폴사인 & 난간"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-escalator-landing",
+      "name": "역사 에스컬레이터 상단 발판 & 난간",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역사 에스컬레이터 상단 발판 & 난간 (지하철·기차역·공항 · c12_b02) — Stainless-and-glass station escalator entry portal with black moving handrail, yellow comb plate, and green go-arrow",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "역사 에스컬레이터 상단 발판 & 난간"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-elevator-doors-st",
+      "name": "역사·빌딩 엘리베이터 문 & 층표시",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "역사·빌딩 엘리베이터 문 & 층표시 (지하철·기차역·공항 · c12_b02) — Brushed stainless-steel passenger elevator doorway with glowing amber floor indicator above and up/down call buttons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "역사·빌딩 엘리베이터 문 & 층표시"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-vending-2",
+      "name": "지하철 승강장 음료·커피 자판기 2대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 승강장 음료·커피 자판기 2대 (지하철·기차역·공항 · c12_b02) — Side-by-side white-and-red cold canned beverage vending machine and paper-cup hot coffee vending machine",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 승강장 음료·커피 자판기 2대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-metro-ad-lightbox",
+      "name": "지하철역 아이돌 생일·영화 조명광고",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철역 아이돌 생일·영화 조명광고 (지하철·기차역·공항 · c12_b02) — Glowing backlit subway corridor billboard lightbox showcasing a vibrant pastel pop-concert/birthday poster ad",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철역 아이돌 생일·영화 조명광고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-gasmask-cab-sub",
+      "name": "지하철 승강장 방독면·비상구호함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 승강장 방독면·비상구호함 (지하철·기차역·공항 · c12_b02) — Bright green-and-yellow metro safety cabinet behind glass filled with boxed emergency smoke-escape gas masks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 승강장 방독면·비상구호함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-phone-charge-ksk",
+      "name": "역사 무료 휴대폰 급속충전 스테이션",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "역사 무료 휴대폰 급속충전 스테이션 (지하철·기차역·공항 · c12_b02) — Slim white-and-cyan transit lounge smartphone locker charging tower with tiny transparent charging cubbies",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "역사 무료 휴대폰 급속충전 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-subway-trash-pair",
+      "name": "역사 투명 보안 쓰레기통 & 캔수거함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "역사 투명 보안 쓰레기통 & 캔수거함 (지하철·기차역·공항 · c12_b02) — Clean silver-framed clear-acrylic anti-terror transit station waste & plastic-cup recycling bin pair",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "역사 투명 보안 쓰레기통 & 캔수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-umbrella-loan-st",
+      "name": "지하철역 공유우산·보조배터리 대여함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철역 공유우산·보조배터리 대여함 (지하철·기차역·공항 · c12_b02) — Modern bright-orange shared umbrella & portable power-bank rental station with QR screen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철역 공유우산·보조배터리 대여함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-transit-help-ph",
+      "name": "승강장 비상통화 인터폰 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 비상통화 인터폰 기둥 (지하철·기차역·공항 · c12_b02) — High-visibility yellow-and-red subway emergency call pillar with flashing beacon, speaker grille, and SOS button",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "승강장 비상통화 인터폰 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-depart-board",
+      "name": "기차역 대형 열차 출발·도착 전광판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기차역 대형 열차 출발·도착 전광판 (지하철·기차역·공항 · c12_b03) — Grand dark train-station departure board glowing crisp amber/green KTX train numbers, destinations, platforms, and times",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기차역 대형 열차 출발·도착 전광판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-ticket-booth",
+      "name": "기차역 승차권 매표소 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기차역 승차권 매표소 창구 (지하철·기차역·공항 · c12_b03) — Clean royal-blue and white railway station ticket counter with glass window, dual slim monitors, and 'TICKETS' header",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기차역 승차권 매표소 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-kiosk-ktx",
+      "name": "KTX 고속열차 무인 발권기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "KTX 고속열차 무인 발권기 (지하철·기차역·공항 · c12_b03) — Sleek navy-blue high-speed rail self-ticketing kiosk with bright touch screen, QR reader, and ticket dispenser",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "KTX 고속열차 무인 발권기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-wait-bench4",
+      "name": "기차역 대합실 원목·스틸 4인 의자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "기차역 대합실 원목·스틸 4인 의자 (지하철·기차역·공항 · c12_b03) — Warm oak-and-steel railway concourse 4-seat waiting bench with middle charging table and coffee cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기차역 대합실 원목·스틸 4인 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-platform-sgn",
+      "name": "기차역 플랫폼 역명판 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "기차역 플랫폼 역명판 기둥 (지하철·기차역·공항 · c12_b03) — Classic blue-and-white standing railway platform station-name signboard displaying current and neighboring stops",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기차역 플랫폼 역명판 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-ekiben-cart",
+      "name": "기차역 플랫폼 도시락·간식 판매카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기차역 플랫폼 도시락·간식 판매카트 (지하철·기차역·공항 · c12_b03) — Wheeled railway platform ekiben & snack trolley neatly stacked with colorful bento boxes, bottled green tea, and coffee",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기차역 플랫폼 도시락·간식 판매카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-luggage-rack",
+      "name": "열차·대합실 대형 캐리어 수하물 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "열차·대합실 대형 캐리어 수하물 랙 (지하철·기차역·공항 · c12_b03) — Two-tier brushed-steel railway baggage rack loaded with colorful hardshell suitcases and travel duffels",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "열차·대합실 대형 캐리어 수하물 랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-buffer-stop",
+      "name": "기차역 종착 선로 차막이(버퍼스톱)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기차역 종착 선로 차막이(버퍼스톱) (지하철·기차역·공항 · c12_b03) — Heavy industrial red-and-white striped steel railway end-of-track buffer stop with red warning lantern",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기차역 종착 선로 차막이(버퍼스톱)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-clock-grand",
+      "name": "중앙 기차역 대형 원형 아날로그 시계",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "중앙 기차역 대형 원형 아날로그 시계 (지하철·기차역·공항 · c12_b03) — Iconic Swiss-rail inspired grand central station double-faced white clock with bold black hands and red lollipop second hand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "중앙 기차역 대형 원형 아날로그 시계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-rail-crossing-gt",
+      "name": "철도 건널목 경보기 & 차단기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "철도 건널목 경보기 & 차단기 (지하철·기차역·공항 · c12_b03) — Classic yellow-and-black striped railroad crossing boom barrier with X crossbuck sign and twin flashing crimson lights",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "철도 건널목 경보기 & 차단기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-bus-shelter-mod",
+      "name": "현대식 스마트 유리 버스정류장 쉘터",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "현대식 스마트 유리 버스정류장 쉘터 (지하철·기차역·공항 · c12_b04) — Sleek dark-grey glass-and-steel urban bus stop shelter with glowing route ad panel, bench, and illuminated roof canopy",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "현대식 스마트 유리 버스정류장 쉘터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-bus-stop-bit",
+      "name": "버스 도착정보 단말기(BIT 폴대)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "버스 도착정보 단말기(BIT 폴대) (지하철·기차역·공항 · c12_b04) — Modern blue-and-silver smart bus-stop sign pole with glowing real-time LED bus arrival display and route number",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "버스 도착정보 단말기(BIT 폴대)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-taxi-stand-sign",
+      "name": "택시 승강장 표지판 & 대기열 봉",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "택시 승강장 표지판 & 대기열 봉 (지하철·기차역·공항 · c12_b04) — Bright orange-and-black illuminated 'TAXI' curb shelter sign post paired with sleek steel queue divider rail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "택시 승강장 표지판 & 대기열 봉"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-terminal-gate-b",
+      "name": "고속버스터미널 승차홈 게이트 사인",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고속버스터미널 승차홈 게이트 사인 (지하철·기차역·공항 · c12_b04) — Express bus terminal boarding gate doorway banner displaying bold gate number '07' and destination LED scroll",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "고속버스터미널 승차홈 게이트 사인"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-highway-toll-bth",
+      "name": "고속도로 하이패스·요금소 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고속도로 하이패스·요금소 부스 (지하철·기차역·공항 · c12_b04) — Blue-and-white highway tollgate attendant booth with sliding ticket window, glowing green arrow, and traffic signal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "고속도로 하이패스·요금소 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-bike-share-dock",
+      "name": "공공자전거(따릉이) 대여 거치대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공공자전거(따릉이) 대여 거치대 (지하철·기차역·공항 · c12_b04) — Urban shared-bike docking station holding 3 crisp mint-green public rental bicycles beside a solar QR terminal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공공자전거(따릉이) 대여 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-scooter-dock-ev",
+      "name": "공유 전동킥보드 충전 주차존",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공유 전동킥보드 충전 주차존 (지하철·기차역·공항 · c12_b04) — Neat sidewalk electric-scooter charging bay holding 3 colorful upright shared e-scooters with glowing green LEDs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공유 전동킥보드 충전 주차존"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-bus-heated-bench",
+      "name": "겨울 온열 의자 버스정류장 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 온열 의자 버스정류장 벤치 (지하철·기차역·공항 · c12_b04) — Modern Korean winter heated smart bus-stop stone-and-wood bench with glowing warm-orange seat-heater indicator",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "겨울 온열 의자 버스정류장 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-tour-shuttle-sgn",
+      "name": "시티투어·공항리무진 정류장 표지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시티투어·공항리무진 정류장 표지 (지하철·기차역·공항 · c12_b04) — Distinctive crimson-and-cream airport limousine & city-tour bus stop sign with timetable display box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "시티투어·공항리무진 정류장 표지"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-valet-podium-curb",
+      "name": "터미널·호텔 발렛파킹 안내 데스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "터미널·호텔 발렛파킹 안내 데스크 (지하철·기차역·공항 · c12_b04) — Outdoor weatherproof charcoal valet-parking key podium under a small umbrella with 'VALET' plaque and key rack",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "터미널·호텔 발렛파킹 안내 데스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airport-checkin",
+      "name": "공항 항공사 체크인 & 수하물 저울대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 항공사 체크인 & 수하물 저울대 (지하철·기차역·공항 · c12_b05) — Sleek white-and-sky-blue airport airline check-in counter with baggage weighing belt, hardshell suitcase, and flight screen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 항공사 체크인 & 수하물 저울대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airport-self-ksk",
+      "name": "공항 무인 셀프체크인 키오스크 2대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 무인 셀프체크인 키오스크 2대 (지하철·기차역·공항 · c12_b05) — Pair of streamlined navy-and-white airport self-check-in & bag-tag printing kiosks with glowing boarding-pass screens",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 무인 셀프체크인 키오스크 2대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airport-fids-brd",
+      "name": "공항 대형 출국 항공편 안내판(FIDS)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 대형 출국 항공편 안내판(FIDS) (지하철·기차역·공항 · c12_b05) — High-tech dark airport flight information display wall glowing crisp yellow/cyan flight codes, gates, and 'BOARDING'",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 대형 출국 항공편 안내판(FIDS)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airport-security",
+      "name": "공항 출국장 X-ray 보안검색 라인",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 출국장 X-ray 보안검색 라인 (지하철·기차역·공항 · c12_b05) — Airport security screening conveyor belt with grey plastic tray bins, X-ray scanner tunnel, and color scan monitor",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 출국장 X-ray 보안검색 라인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airport-bodyscan",
+      "name": "공항 원형 전신 보안스캐너 게이트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 원형 전신 보안스캐너 게이트 (지하철·기차역·공항 · c12_b05) — Futuristic circular blue-and-glass millimeter-wave airport full-body security scanner portal with floor footprints",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 원형 전신 보안스캐너 게이트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-passport-egate",
+      "name": "공항 자동 출입국심사 여권게이트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 자동 출입국심사 여권게이트 (지하철·기차역·공항 · c12_b05) — Sleek brushed-steel biometric airport e-passport immigration gate with glowing passport scanner, camera post, and glass doors",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 자동 출입국심사 여권게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-boarding-gate-d",
+      "name": "공항 탑승구(GATE) 카운터 & 사인",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 탑승구(GATE) 카운터 & 사인 (지하철·기차역·공항 · c12_b05) — Modern airport departure boarding gate podium topped with bold illuminated 'GATE 14' display and boarding scanner",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 탑승구(GATE) 카운터 & 사인"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-baggage-carousel",
+      "name": "공항 입국장 수하물 컨베이어 벨트",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 입국장 수하물 컨베이어 벨트 (지하철·기차역·공항 · c12_b05) — Sloped dark-rubber airport baggage claim carousel conveyor carrying colorful suitcases, backpack, and golf bag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 입국장 수하물 컨베이어 벨트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-luggage-trolley",
+      "name": "공항 수하물 카트(캐리어 3개 적재)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 수하물 카트(캐리어 3개 적재) (지하철·기차역·공항 · c12_b05) — Gleaming chrome airport luggage push-cart stacked with navy, crimson, and yellow hardshell rolling suitcases",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 수하물 카트(캐리어 3개 적재)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airport-seating4",
+      "name": "공항 탑승동 충전식 4인 대기좌석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 탑승동 충전식 4인 대기좌석 (지하철·기차역·공항 · c12_b05) — Sleek charcoal-leather and chrome airport gate beam seating row with integrated USB charging side table",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 탑승동 충전식 4인 대기좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-dutyfree-liquor",
+      "name": "공항 면세점 위스키·향수 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 면세점 위스키·향수 진열대 (지하철·기차역·공항 · c12_b06) — Glittering gold-and-navy airport duty-free display stocked with premium amber whiskey bottles, gift boxes, and perfumes",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 면세점 위스키·향수 진열대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-currency-exch-ap",
+      "name": "공항 환전소 부스 & 환율표",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공항 환전소 부스 & 환율표 (지하철·기차역·공항 · c12_b06) — Brightly lit airport currency-exchange kiosk booth with glowing green/amber global FX rate board and service window",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 환전소 부스 & 환율표"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-customs-desk-ap",
+      "name": "입국장 세관 신고·검사 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "입국장 세관 신고·검사 테이블 (지하철·기차역·공항 · c12_b06) — Stainless airport customs inspection table with red/green channel sign and opened checked suitcase under inspection",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "입국장 세관 신고·검사 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-lounge-pod-chair",
+      "name": "공항 비즈니스 라운지 프라이빗 체어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 비즈니스 라운지 프라이빗 체어 (지하철·기차역·공항 · c12_b06) — High-walled navy-and-cream airport VIP lounge wingback pod chair with fold-out tray table, wine glass, and laptop",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 비즈니스 라운지 프라이빗 체어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-atc-radar-desk",
+      "name": "공항 관제탑 레이더 관제 콘솔",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 관제탑 레이더 관제 콘솔 (지하철·기차역·공항 · c12_b06) — Air-traffic-control tower desk with twin circular green/cyan radar approach screens, flight strips, and radio headset",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 관제탑 레이더 관제 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-windsock-runway",
+      "name": "활주로 주황·흰 줄무늬 풍향계",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "활주로 주황·흰 줄무늬 풍향계 (지하철·기차역·공항 · c12_b06) — Classic airport airfield orange-and-white striped windsock billowing horizontally from a slim white mast",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "활주로 주황·흰 줄무늬 풍향계"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-baggage-wrap-st",
+      "name": "공항 캐리어 비닐 래핑 스테이션",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 캐리어 비닐 래핑 스테이션 (지하철·기차역·공항 · c12_b06) — Bright blue-and-yellow airport luggage-protection turntable wrapping a green suitcase in clear stretch film",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 캐리어 비닐 래핑 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-baggage-sizer",
+      "name": "기내수하물 규격 측정틀 & 저울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기내수하물 규격 측정틀 & 저울 (지하철·기차역·공항 · c12_b06) — Airline gate blue metal carry-on baggage sizer cage beside a red luggage scale and weight chart",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기내수하물 규격 측정틀 & 저울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airport-guide-bot",
+      "name": "공항 자율주행 AI 안내 로봇",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 자율주행 AI 안내 로봇 (지하철·기차역·공항 · c12_b06) — Cute futuristic white-and-cyan Incheon-style autonomous airport guide robot with smiling digital eyes and chest touchscreen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 자율주행 AI 안내 로봇"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-retract-belt-q",
+      "name": "공항 탑승 대기열 리트랙트 차단봉",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공항 탑승 대기열 리트랙트 차단봉 (지하철·기차역·공항 · c12_b06) — Trio of sleek brushed-chrome airport queue stanchions linked by taut navy retractable fabric barrier belts",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항 탑승 대기열 리트랙트 차단봉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-ferry-bollard-hd",
+      "name": "항구·여객선 부두 대형 계선주 & 밧줄",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항구·여객선 부두 대형 계선주 & 밧줄 (지하철·기차역·공항 · c12_b07) — Heavy weathered yellow-iron harbor dock mooring bollard wrapped with thick coiled hemp hawser rope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "항구·여객선 부두 대형 계선주 & 밧줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-lifebuoy-stand-dk",
+      "name": "선착장 구명환·구명조끼 안전거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선착장 구명환·구명조끼 안전거치대 (지하철·기차역·공항 · c12_b07) — Coastal pier white emergency post holding a bright orange-and-white striped life preserver ring and safety throw rope",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "선착장 구명환·구명조끼 안전거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-ferry-ticket-ksk",
+      "name": "여객선·유람선 선착장 매표 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "여객선·유람선 선착장 매표 부스 (지하철·기차역·공항 · c12_b07) — Nautical navy-and-white harbor ferry ticket kiosk with anchor emblem, sailing timetable board, and service window",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "여객선·유람선 선착장 매표 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-marina-power-ped",
+      "name": "요트 마리나 부두 전기·급수 기둥",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "요트 마리나 부두 전기·급수 기둥 (지하철·기차역·공항 · c12_b07) — Clean white-and-blue marina dock shore-power utility pedestal with coiled yellow power cable and top navigation light",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "요트 마리나 부두 전기·급수 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-dock-cleat-fend",
+      "name": "선착장 고무 방충재 & 사다리 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "선착장 고무 방충재 & 사다리 세트 (지하철·기차역·공항 · c12_b07) — Harbor pier grouping of hanging white marine dock fenders, steel cleat, and coiled blue mooring line",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "선착장 고무 방충재 & 사다리 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-lighthouse-mini",
+      "name": "방파제 빨간·흰 항로표지 소형 등대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "방파제 빨간·흰 항로표지 소형 등대 (지하철·기차역·공항 · c12_b07) — Charming coastal breakwater crimson-and-white harbor beacon tower with glass lantern room and steel gallery rail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "방파제 빨간·흰 항로표지 소형 등대"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-cablecar-cabin",
+      "name": "관광 케이블카·곤돌라 캐빈",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "관광 케이블카·곤돌라 캐빈 (지하철·기차역·공항 · c12_b07) — Modern panoramic red-and-glass urban sightseeing cable-car gondola cabin with overhead steel suspension hanger",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "관광 케이블카·곤돌라 캐빈"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-harbor-sign-tide",
+      "name": "선착장 물때·기상·출항 안내판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "선착장 물때·기상·출항 안내판 (지하철·기차역·공항 · c12_b07) — Weatherproof coastal pier timber-and-steel notice board displaying tide chart, wave icon, and ferry departure times",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "선착장 물때·기상·출항 안내판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-gangway-ramp-dk",
+      "name": "여객선 승선 이동식 갱웨이 통로",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "여객선 승선 이동식 갱웨이 통로 (지하철·기차역·공항 · c12_b07) — Aluminum harbor passenger boarding gangway ramp with slatted safety deck and rope-strung handrails",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "여객선 승선 이동식 갱웨이 통로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-coin-bino-pier",
+      "name": "전망대·선착장 동전 망원경 스탠드",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "전망대·선착장 동전 망원경 스탠드 (지하철·기차역·공항 · c12_b07) — Classic brushed-silver scenic pier/observatory coin-operated binocular telescope on sturdy cast-iron pedestal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "전망대·선착장 동전 망원경 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-metro-seat-row",
+      "name": "지하철 객실 롱시트 벤치 & 손잡이",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 객실 롱시트 벤치 & 손잡이 (지하철·기차역·공항 · c12_b08) — Iconic Korean/Japanese commuter subway blue cushioned long bench seat with brushed pole and hanging strap rings",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 객실 롱시트 벤치 & 손잡이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-metro-priority-st",
+      "name": "지하철 노약자·임산부 배려석(핑크)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 노약자·임산부 배려석(핑크) (지하철·기차역·공항 · c12_b08) — Distinctive bright-pink Korean subway pregnant-passenger priority seat with heart emblem and floor decal",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "지하철 노약자·임산부 배려석(핑크)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-ktx-recline-pair",
+      "name": "KTX·항공기 2인 리클라이너 좌석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "KTX·항공기 2인 리클라이너 좌석 (지하철·기차역·공항 · c12_b08) — Pair of plush royal-blue high-speed train/airplane reclining seats with white headrest covers and fold-down tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "KTX·항공기 2인 리클라이너 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-train-table-4p",
+      "name": "기차 동반석 4인 테이블 & 창가",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기차 동반석 4인 테이블 & 창가 (지하철·기차역·공항 · c12_b08) — Facing railway carriage 4-seat booth around a central wood-grain table with coffee cups, snacks, and train tickets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기차 동반석 4인 테이블 & 창가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-sleeper-berth-2",
+      "name": "야간 침대열차 2층 침대 칸",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "야간 침대열차 2층 침대 칸 (지하철·기차역·공항 · c12_b08) — Cozy night-train sleeper compartment twin bunk berths with crisp navy blankets, reading lamps, and folding ladder",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "야간 침대열차 2층 침대 칸"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-train-cab-desk",
+      "name": "전철·기관차 운전실 조종석 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전철·기관차 운전실 조종석 콘솔 (지하철·기차역·공항 · c12_b08) — Train driver cockpit dashboard fitted with master throttle lever, glowing speedometers, signal screen, and horn switch",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "전철·기관차 운전실 조종석 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-airline-galley",
+      "name": "여객기 기내 갤리 & 음료카트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "여객기 기내 갤리 & 음료카트 (지하철·기차역·공항 · c12_b08) — Compact brushed-aluminum aircraft cabin galley housing coffee makers, meal ovens, and rolling beverage service cart",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "여객기 기내 갤리 & 음료카트"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-flight-meal-cart",
+      "name": "기내식·음료 서비스 트롤리 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기내식·음료 서비스 트롤리 카트 (지하철·기차역·공항 · c12_b08) — Slim rolling aircraft aisle service cart topped with orange juice pitcher, coffee pot, mini cups, and snack baskets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "기내식·음료 서비스 트롤리 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-train-snack-bar",
+      "name": "열차 카페칸 스낵·생맥주 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "열차 카페칸 스낵·생맥주 카운터 (지하철·기차역·공항 · c12_b08) — Cozy dining-car mini snack bar counter stocked with bento boxes, coffee brewer, and hanging wine glasses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "열차 카페칸 스낵·생맥주 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-firstclass-suite",
+      "name": "항공기 퍼스트클래스 풀플랫 좌석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "항공기 퍼스트클래스 풀플랫 좌석 (지하철·기차역·공항 · c12_b08) — Luxurious cream-and-champagne airline first-class lie-flat pod seat with slim personal cinema screen and champagne flute",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "항공기 퍼스트클래스 풀플랫 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-parking-pay-ksk",
+      "name": "주차장 무인 사전정산기 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주차장 무인 사전정산기 키오스크 (지하철·기차역·공항 · c12_b09) — Bright blue-and-yellow underground parking garage automated fee-payment kiosk with license-plate screen and receipt slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "주차장 무인 사전정산기 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-ev-supercharger",
+      "name": "전기차 초고속 충전기(슈퍼차저)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전기차 초고속 충전기(슈퍼차저) (지하철·기차역·공항 · c12_b09) — Sleek white-and-crimson ultra-fast EV charging pillar with glowing cyan status bar and heavy holstered charge cable",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "전기차 초고속 충전기(슈퍼차저)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-ev-charger-dual",
+      "name": "공공주차장 2구 전기차 완속충전기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "공공주차장 2구 전기차 완속충전기 (지하철·기차역·공항 · c12_b09) — Modern mint-green and white dual-port public EV charger pedestal with coiled black cables and charging display",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공공주차장 2구 전기차 완속충전기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-gas-pump-modern",
+      "name": "주유소 셀프 주유기(휘발유·경유)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주유소 셀프 주유기(휘발유·경유) (지하철·기차역·공항 · c12_b09) — Crisp red-and-yellow modern self-serve fuel dispenser pump with digital price LEDs, card reader, and dual hoses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "주유소 셀프 주유기(휘발유·경유)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-carwash-arch-aut",
+      "name": "주유소 자동세차기 회전 브러시 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "주유소 자동세차기 회전 브러시 아치 (지하철·기차역·공항 · c12_b09) — Colorful blue-and-yellow automatic drive-through car-wash gantry frame with chunky spinning foam brushes and spray bar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "주유소 자동세차기 회전 브러시 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-tire-air-pump-gs",
+      "name": "주유소 무료 타이어 공기주입기·진공청소기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주유소 무료 타이어 공기주입기·진공청소기 (지하철·기차역·공항 · c12_b09) — Self-serve gas-station car-care pillar with coiled yellow air hose, digital PSI readout, and coin vacuum hose",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "주유소 무료 타이어 공기주입기·진공청소기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-parking-sign-full",
+      "name": "주차장 만차/공차 LED 안내 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "주차장 만차/공차 LED 안내 기둥 (지하철·기차역·공항 · c12_b09) — Bold blue 'P' parking entrance beacon pole glowing bright green 'OPEN 42' LED matrix readout",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "주차장 만차/공차 LED 안내 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-wheel-stopper-2",
+      "name": "주차장 카스토퍼 & 기둥 보호대",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "주차장 카스토퍼 & 기둥 보호대 (지하철·기차역·공항 · c12_b09) — Pair of yellow-and-black striped rubber parking wheel chock blocks with reflective strips",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "주차장 카스토퍼 & 기둥 보호대"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-traffic-control-d",
+      "name": "교통정보센터 도로CCTV 관제 월",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "교통정보센터 도로CCTV 관제 월 (지하철·기차역·공항 · c12_b09) — Municipal traffic-management control wall showing live glowing highway congestion lines (green/amber/red) and road cams",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "교통정보센터 도로CCTV 관제 월"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-speed-cam-gantry",
+      "name": "도로 과속단속 카메라 & 제한속도 표지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도로 과속단속 카메라 & 제한속도 표지 (지하철·기차역·공항 · c12_b09) — Galvanized roadside traffic-enforcement pole mounting a white speed-radar camera box and red-ring '60' sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "도로 과속단속 카메라 & 제한속도 표지"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-suitcase-trio",
+      "name": "여행용 하드캐리어 3종 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "여행용 하드캐리어 3종 세트 (지하철·기차역·공항 · c12_b10) — Cluster of 3 stylish sticker-covered polycarbonate rolling suitcases in mustard, navy, and cream with telescoping handles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "여행용 하드캐리어 3종 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-lost-luggage-st",
+      "name": "분실 수하물·백팩·기타케이스 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "분실 수하물·백팩·기타케이스 묶음 (지하철·기차역·공항 · c12_b10) — Traveler waiting pile: hiking backpack, hard-shell acoustic guitar case, and small wheeled cabin duffel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "분실 수하물·백팩·기타케이스 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-taxi-dispatch-ph",
+      "name": "역앞 택시 호출·관광안내 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "역앞 택시 호출·관광안내 키오스크 (지하철·기차역·공항 · c12_b10) — Sleek tourist-hub interactive city-guide and taxi-call totem with glowing colorful city map",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "역앞 택시 호출·관광안내 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-luggage-scale-ap",
+      "name": "여행객용 바닥 수하물 전자저울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "여행객용 바닥 수하물 전자저울 (지하철·기차역·공항 · c12_b10) — Airport lobby check-in stainless luggage weighing scale platform with upright LED weight column reading 21.4kg",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "여행객용 바닥 수하물 전자저울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-passport-ticket-p",
+      "name": "여권·탑승권·넥필로우 여행 소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "여권·탑승권·넥필로우 여행 소품 (지하철·기차역·공항 · c12_b10) — Compact travel vignette: navy passport, printed boarding pass, plush U-shaped neck pillow, and sunglasses",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "여권·탑승권·넥필로우 여행 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-stroller-rental",
+      "name": "공항·역 대여용 접이식 유모차",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공항·역 대여용 접이식 유모차 (지하철·기차역·공항 · c12_b10) — Clean modern charcoal-and-sky-blue airport loaner baby stroller with sun canopy and under-basket",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "공항·역 대여용 접이식 유모차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-wet-floor-cone",
+      "name": "역사 미끄럼주의 노란 입간판 & 청소카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "역사 미끄럼주의 노란 입간판 & 청소카트 (지하철·기차역·공항 · c12_b10) — Transit station janitor yellow wringer mop bucket paired with an A-frame yellow 'CAUTION WET FLOOR' sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "역사 미끄럼주의 노란 입간판 & 청소카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-transit-pet-crate",
+      "name": "항공기 위탁용 반려동물 이동장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "항공기 위탁용 반려동물 이동장 (지하철·기차역·공항 · c12_b10) — IATA-approved cream-and-blue ventilated hard plastic pet air-travel kennel with steel grille door and 'LIVE' tag",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "항공기 위탁용 반려동물 이동장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-boarding-sign-a",
+      "name": "항공사 우선탑승·비즈니스 라인 입간판",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "항공사 우선탑승·비즈니스 라인 입간판 (지하철·기차역·공항 · c12_b10) — Sleek navy-and-gold airport boarding lane pedestal sign displaying 'PRIORITY' above a red velvet carpet strip",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "항공사 우선탑승·비즈니스 라인 입간판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c12-helipad-beacon",
+      "name": "옥상 헬리패드 유도등 & 소화장비함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 헬리패드 유도등 & 소화장비함 (지하철·기차역·공항 · c12_b10) — Rooftop helipad safety corner pairing a red foam-extinguisher box, glowing green perimeter beacon, and mini windsock",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c12_transit_airport",
+        "교통",
+        "지하철",
+        "기차역",
+        "공항",
+        "옥상 헬리패드 유도등 & 소화장비함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

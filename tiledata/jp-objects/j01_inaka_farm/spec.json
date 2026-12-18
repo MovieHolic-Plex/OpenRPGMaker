@@ -1,0 +1,3339 @@
+{
+  "packId": "jp-j01-inaka-farm",
+  "title": "일본 오브젝트 J01 — 일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J01 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j01",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "시골",
+    "이나카",
+    "농업",
+    "논밭",
+    "허수아비"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j01-scarecrow-classic",
+      "name": "전통 삿갓·유카타 허수아비(案山子)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 삿갓·유카타 허수아비(案山子) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Classic Japanese rural scarecrow with conical sedge hat (sugegasa), he-no-he-no-mo-he-ji cloth face, indigo yukata, and bamboo cross arms",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "전통 삿갓·유카타 허수아비(案山子)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-scarecrow-raincoat",
+      "name": "노란 우비·빨간 모자 농촌 허수아비",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 우비·빨간 모자 농촌 허수아비 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Weathered bright-yellow farm rain slicker and red cap scarecrow propped on bamboo pole over a rice ridge",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "노란 우비·빨간 모자 농촌 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-scarecrow-sailor",
+      "name": "낡은 교복·밀짚모자 괴담풍 허수아비",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "낡은 교복·밀짚모자 괴담풍 허수아비 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Uncanny Japanese countryside folklore scarecrow wearing a faded navy school uniform, red scarf, and tilted straw hat",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "낡은 교복·밀짚모자 괴담풍 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-scarecrow-broken",
+      "name": "쓰러진 낡은 허수아비 & 까마귀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 낡은 허수아비 & 까마귀 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Toppled weathered straw scarecrow tilted sideways into tall paddy weeds with scattered straw and a perched black crow",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "쓰러진 낡은 허수아비 & 까마귀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-scarecrow-pair",
+      "name": "시골 축제 부부 짚 허수아비 한 쌍",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 축제 부부 짚 허수아비 한 쌍 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Cheerful Japanese village scarecrow-contest couple dressed in vermilion and indigo happi festival coats with straw hats",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 축제 부부 짚 허수아비 한 쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-bird-cd-line",
+      "name": "참새 퇴치 반짝이 CD·빨간테이프 줄",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "참새 퇴치 반짝이 CD·빨간테이프 줄 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Three slender bamboo field stakes strung with glinting silver optical CD discs and red reflective bird-scare tape",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "참새 퇴치 반짝이 CD·빨간테이프 줄"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-bird-balloon-eye",
+      "name": "논밭 조류퇴치 노란 눈알 풍선",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "논밭 조류퇴치 노란 눈알 풍선 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Iconic Japanese yellow predatory-eye bird-repellent balloon tethered to a tall bamboo pole with fluttering red tail streamers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "논밭 조류퇴치 노란 눈알 풍선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-crow-net-frame",
+      "name": "밭작물 초록 방조망 아치 프레임",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밭작물 초록 방조망 아치 프레임 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Emerald agricultural bird-protection mesh net draped neatly over arched white PVC garden hoops above leafy crops",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "밭작물 초록 방조망 아치 프레임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-boar-electric-fence",
+      "name": "산간 멧돼지 방지 전기울타리 & 주의판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산간 멧돼지 방지 전기울타리 & 주의판 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Mountain-edge rural wild-boar electric wire fence on fiberglass posts featuring a vivid yellow warning placard",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "산간 멧돼지 방지 전기울타리 & 주의판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-pinwheel-stakes",
+      "name": "두더지 퇴치 컬러 바람개비 말뚝",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "두더지 퇴치 컬러 바람개비 말뚝 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b01) — Two bright pinwheel-spinner pest-deterrent stakes (red/white & blue/yellow) planted along a mossy field ridge",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "두더지 퇴치 컬러 바람개비 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tractor-red-s",
+      "name": "주홍색 일본 소형 트랙터(측면 우향)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주홍색 일본 소형 트랙터(측면 우향) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Kubota-style vermilion-red compact Japanese paddy tractor facing right with black ROPS rollbar, rear rotary tiller, and muddy lug tires",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "주홍색 일본 소형 트랙터(측면 우향)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tractor-blue-s",
+      "name": "파란색 일본 캐노피 트랙터(측면 좌향)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파란색 일본 캐노피 트랙터(측면 좌향) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Iseki-style cobalt-blue compact Japanese farm tractor facing left with white sun canopy roof, exhaust pipe, and deep-tread wheels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "파란색 일본 캐노피 트랙터(측면 좌향)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tractor-rusty-s",
+      "name": "잡초·덩굴 덮인 버려진 녹슨 폐트랙터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "잡초·덩굴 덮인 버려진 녹슨 폐트랙터 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Abandoned rusted vintage orange-brown Japanese tractor with flat tire half-swallowed by creeping green ivy and tall weeds",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "잡초·덩굴 덮인 버려진 녹슨 폐트랙터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tractor-front-n",
+      "name": "주홍색 일본 트랙터 정면 주차(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "주홍색 일본 트랙터 정면 주차(2×3) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Vermilion-red compact Japanese farm tractor parked facing down showing sloped hood, twin round headlights, steering wheel, and rear tiller",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "주홍색 일본 트랙터 정면 주차(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tiller-walk-red",
+      "name": "보행형 빨간 소형 경운기(耕運機)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "보행형 빨간 소형 경운기(耕運機) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Classic Japanese walk-behind vermilion hand-cultivator tiller with twin long handlebars, engine housing, and steel rotary blades",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "보행형 빨간 소형 경운기(耕運機)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tiller-trailer-s",
+      "name": "경운기 + 볏가마 적재 나무 트레일러",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "경운기 + 볏가마 적재 나무 트레일러 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Nostalgic rural Japanese walk-behind cultivator hitched to a weathered wooden cargo cart piled with brown rice sacks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "경운기 + 볏가마 적재 나무 트레일러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-rice-transplanter",
+      "name": "모판 적재 일본 4조 이앙기(田植機)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모판 적재 일본 4조 이앙기(田植機) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Crisp white-and-emerald Japanese 4-row riding paddy rice transplanter loaded with slanted lush green seedling mats",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "모판 적재 일본 4조 이앙기(田植機)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-combine-harvester",
+      "name": "일본 궤도형 소형 콤바인 수확기",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 궤도형 소형 콤바인 수확기 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Compact Japanese vermilion-and-cream rubber-tracked paddy combine harvester with harvest header, grain hopper, and discharge auger",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "일본 궤도형 소형 콤바인 수확기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-grass-mower-trim",
+      "name": "논두렁 예초기(草刈り機)·기름통 세트",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "논두렁 예초기(草刈り機)·기름통 세트 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Japanese ridge-trimming long-shaft brush cutter resting beside a red gasoline can, mesh-visor helmet, and ear protectors",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "논두렁 예초기(草刈り機)·기름통 세트"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-rice-huller-shed",
+      "name": "농가 탈곡기·정미기 & 현미 포대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 탈곡기·정미기 & 현미 포대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b02) — Galvanized-steel and teal rural Japanese rice huller/threshing machine with overhead hopper chute and stacked kraft rice sacks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농가 탈곡기·정미기 & 현미 포대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-sluice-gate-iron",
+      "name": "콘크리트 농수로 철제 핸들 수문(水門)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "콘크리트 농수로 철제 핸들 수문(水門) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Concrete Japanese paddy irrigation canal sluice gate with tall threaded steel spindle and weathered vermilion handwheel",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "콘크리트 농수로 철제 핸들 수문(水門)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-sluice-gate-wood",
+      "name": "전통 나무판자 논 물꼬·수로 보",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 나무판자 논 물꼬·수로 보 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Mossy stone-walled rural irrigation channel fitted with removable weathered cedar water-diversion planks and trickling water",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "전통 나무판자 논 물꼬·수로 보"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-paddy-inlet-pipe",
+      "name": "물 쏟아지는 논 급수관 파이프",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "물 쏟아지는 논 급수관 파이프 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Grey PVC agricultural irrigation inlet pipe mounted in grassy bank gushing clear sparkling water onto dark paddy soil",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "물 쏟아지는 논 급수관 파이프"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-canal-plank-bridge",
+      "name": "농수로 좁은 나무판자 외나무다리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농수로 좁은 나무판자 외나무다리 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Weathered twin-plank cedar agricultural footbridge spanning a concrete farm irrigation ditch with grassy banks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농수로 좁은 나무판자 외나무다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-canal-concrete-slab",
+      "name": "농로 콘크리트 수로 다리 & 반사봉",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농로 콘크리트 수로 다리 & 반사봉 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Precast grey concrete rural lane culvert bridge slab flanked by mossy ditch walls and two white-and-red edge reflector posts",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농로 콘크리트 수로 다리 & 반사봉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-water-pump-engine",
+      "name": "논밭 양수기 엔진펌프 & 파란 호스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "논밭 양수기 엔진펌프 & 파란 호스 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Compact red portable gasoline irrigation water pump in a steel roll-cage with coiled bright-blue lay-flat discharge hose",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "논밭 양수기 엔진펌프 & 파란 호스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-bamboo-flume-kakehi",
+      "name": "산골 대나무 물홈통(筧) & 돌 물받이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산골 대나무 물홈통(筧) & 돌 물받이 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Rustic split-bamboo mountain-spring water trough supported on crossed bamboo poles trickling into a mossy stone basin",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "산골 대나무 물홈통(筧) & 돌 물받이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-farm-well-handpump",
+      "name": "시골 녹색 수동 작두펌프(手押しポンプ)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 녹색 수동 작두펌프(手押しポンプ) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Nostalgic dark-green cast-iron manual lever water pump mounted on a round mossy stone well apron with wooden bucket",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 녹색 수동 작두펌프(手押しポンプ)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-rainwater-drum-blue",
+      "name": "밭가 빗물받이 파란 드럼통 & 물뿌리개",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "밭가 빗물받이 파란 드럼통 & 물뿌리개 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Blue 200L rural agricultural rainwater storage drum with wooden dipper beside two green plastic garden watering cans",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "밭가 빗물받이 파란 드럼통 & 물뿌리개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-irrigation-valve-box",
+      "name": "밭 수도꼭지·감긴 호스·고무장화",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "밭 수도꼭지·감긴 호스·고무장화 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b03) — Concrete rural field faucet post with brass tap, coiled emerald garden hose, and a pair of muddy rubber boots",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "밭 수도꼭지·감긴 호스·고무장화"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-wood",
+      "name": "전통 목조 무인 야채판매대(100円)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 목조 무인 야채판매대(100円) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Iconic Japanese countryside wooden unmanned veggie stand with hand-painted '100' board, daikon, tomatoes, cucumbers, and red coin box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "전통 목조 무인 야채판매대(100円)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-tin",
+      "name": "함석지붕 귤·양배추 무인판매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "함석지붕 귤·양배추 무인판매대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Weathered corrugated-tin roof roadside farm stand stocked with red-netted mikan oranges, green cabbages, and tin money tube",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "함석지붕 귤·양배추 무인판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-empty",
+      "name": "매진(売切) 팻말 걸린 빈 무인판매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "매진(売切) 팻말 걸린 빈 무인판매대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Late-afternoon sold-out rural unmanned veggie stall with wooden 'sold-out' sign, empty woven baskets, and locked metal coin box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "매진(売切) 팻말 걸린 빈 무인판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-locker",
+      "name": "일본 시골 코인로커형 직판 자판기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 시골 코인로커형 직판 자판기 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Modern rural Japanese glass-door coin-locker farmstand cabinet filled with strawberry packs, eggs, and bagged veggies",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "일본 시골 코인로커형 직판 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-flowers",
+      "name": "길가 무인 생화 꽃다발 판매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "길가 무인 생화 꽃다발 판매대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Charming small roofed roadside unmanned cut-flower stand with buckets overflowing with sunflowers, cosmos, and white mums",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "길가 무인 생화 꽃다발 판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-eggs",
+      "name": "시골 양계장 유정란 무인판매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 양계장 유정란 무인판매대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Cozy timber farm-lane fresh-egg unmanned shelf stocked with brown egg cartons, painted chicken sign, and coin box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 양계장 유정란 무인판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-melon",
+      "name": "여름 길가 수박·멜론 천막 직판대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여름 길가 수박·멜론 천막 직판대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Striped-awning summer countryside roadside stall piled high with dark-striped green watermelons and boxed sweet melons",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "여름 길가 수박·멜론 천막 직판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-bamboo",
+      "name": "봄 산촌 죽순·산나물 무인판매대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "봄 산촌 죽순·산나물 무인판매대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Spring mountain-village wooden shelf selling freshly dug brown bamboo shoots (takenoko), wild greens, and old metal scale",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "봄 산촌 죽순·산나물 무인판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mujin-stand-abandoned",
+      "name": "덩굴 감긴 버려진 폐 무인판매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 감긴 버려진 폐 무인판매대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Abandoned crooked unmanned roadside farm stall swallowed by creeping green ivy with rusted tin roof and broken wooden crates",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "덩굴 감긴 버려진 폐 무인판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-farm-nobori-flags",
+      "name": "시골 직판장 노보리 깃발 2개(야채·직판)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 직판장 노보리 깃발 2개(야채·직판) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b04) — Pair of tall fluttering Japanese vertical nobori flags (emerald fresh-produce & crimson farm-direct) in weighted water bases",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 직판장 노보리 깃발 2개(야채·직판)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-hazakake-gold",
+      "name": "가을 황금 볏단 걸이(はざ掛け)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "가을 황금 볏단 걸이(はざ掛け) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Sunlit autumn Japanese crossed-bamboo drying rack (hazakake) draped heavily with thick golden harvested rice sheaves",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "가을 황금 볏단 걸이(はざ掛け)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-hazakake-empty",
+      "name": "수확 후 빈 대나무 볏단 건조대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "수확 후 빈 대나무 볏단 건조대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Post-harvest bare A-frame crossed bamboo drying rack poles standing empty with dangling hemp twine over autumn ground",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "수확 후 빈 대나무 볏단 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-wara-nio-stack",
+      "name": "전통 원뿔형 짚가리(わらぼっち)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전통 원뿔형 짚가리(わらぼっち) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Traditional conical Japanese bundled rice-straw stack (warabocchi) tied tightly with rope around a projecting center bamboo pole",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "전통 원뿔형 짚가리(わらぼっち)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-hay-rolls-white",
+      "name": "흰 비닐 곤포 사일리지 & 건초더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흰 비닐 곤포 사일리지 & 건초더미 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Two crisp white-wrapped cylindrical silage hay bales (marshmallow rolls) beside a golden bound straw bale",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "흰 비닐 곤포 사일리지 & 건초더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-rice-seedling-trays",
+      "name": "봄 모내기용 벼 모판(苗箱) 적재대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "봄 모내기용 벼 모판(苗箱) 적재대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Spring paddy-edge staging rack lined with bright emerald-green rice seedling trays (naebako) ready for planting",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "봄 모내기용 벼 모판(苗箱) 적재대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mini-tunnel-hoop",
+      "name": "밭 소형 아치형 비닐 터널 하우스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밭 소형 아치형 비닐 터널 하우스 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Low translucent arched agricultural plastic cold-frame tunnel covering neat rows of strawberries and spinach",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "밭 소형 아치형 비닐 터널 하우스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-greenhouse-vent-fan",
+      "name": "비닐하우스 환기팬·등유 온풍기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비닐하우스 환기팬·등유 온풍기 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Agricultural greenhouse galvanized louvered exhaust fan unit standing beside a red industrial kerosene heater",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "비닐하우스 환기팬·등유 온풍기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-greenhouse-torn",
+      "name": "찢어진 방치 폐 비닐하우스 골조",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 방치 폐 비닐하우스 골조 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Abandoned weathered greenhouse steel pipe arches with tattered flapping white plastic sheets and tall invading weeds",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "찢어진 방치 폐 비닐하우스 골조"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-rice-sacks-pallet",
+      "name": "팔레트 위 30kg 현미 쌀포대 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "팔레트 위 30kg 현미 쌀포대 더미 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Neat stack of 30kg brown Japanese kraft paper rice sacks stamped with dark emblem on a timber pallet under blue tarp edge",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "팔레트 위 30kg 현미 쌀포대 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-paddy-work-tent",
+      "name": "모내기 농번기 파란 그늘막·보온통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모내기 농번기 파란 그늘막·보온통 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b05) — Fold-out blue field-edge rest canopy sheltering a red water jug, straw hats, cooler box, and folded towels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "모내기 농번기 파란 그늘막·보온통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tomato-bamboo-trellis",
+      "name": "대나무 A형 토마토 덩굴 지지대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 A형 토마토 덩굴 지지대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Classic Japanese crossed-bamboo garden trellis overflowing with green vines, bright red summer tomatoes, and yellow blossoms",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "대나무 A형 토마토 덩굴 지지대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-cucumber-net-arch",
+      "name": "오이·고야(여주) 아치형 그물 덩굴",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오이·고야(여주) 아치형 그물 덩굴 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Tall arched emerald garden netting lush with broad leaves, hanging green cucumbers, and bitter-melon vines",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "오이·고야(여주) 아치형 그물 덩굴"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-daikon-rack-dry",
+      "name": "겨울 단무지용 무(大根) 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "겨울 단무지용 무(大根) 건조대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Traditional Japanese winter countryside wooden drying rack hung with neat rows of pale ivory-white daikon radishes",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "겨울 단무지용 무(大根) 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-persimmon-tree-aut",
+      "name": "가을 홍시 주렁주렁 시골 감나무(3×4)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "가을 홍시 주렁주렁 시골 감나무(3×4) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Iconic gnarled Japanese countryside persimmon tree (kaki) with 7-9 organic layered foliage clusters (zero lollipop!) dotted with glowing orange persimmons",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "가을 홍시 주렁주렁 시골 감나무(3×4)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "tree-boulevard"
+    },
+    {
+      "id": "jp-j01-mikan-tree-citrus",
+      "name": "언덕 과수원 귤(みかん) 나무(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "언덕 과수원 귤(みかん) 나무(2×3) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Compact sunny Japanese hillside tangerine orchard tree with organic dark-green leaf clusters dotted with bright orange mikan fruits",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "언덕 과수원 귤(みかん) 나무(2×3)"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ]
+      ],
+      "urbanClass": "tree-sidewalk"
+    },
+    {
+      "id": "jp-j01-grape-arbor-trellis",
+      "name": "시골 포도밭 거봉 포도 덩굴 시렁",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 포도밭 거봉 포도 덩굴 시렁 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Timber-and-wire rural Japanese vineyard pergola roofed with dappled green vine leaves and heavy purple grape clusters",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 포도밭 거봉 포도 덩굴 시렁"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-tea-bush-rows",
+      "name": "시즈오카풍 녹차밭 둥근 차나무 줄",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시즈오카풍 녹차밭 둥근 차나무 줄 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Sculpted parallel rows of lush rounded emerald Japanese green-tea bushes (chabatake) with crisp leaf texture and furrow shadows",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시즈오카풍 녹차밭 둥근 차나무 줄"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-watermelon-patch",
+      "name": "밀짚 위 여름 줄무늬 수박 밭",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밀짚 위 여름 줄무늬 수박 밭 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Sunlit summer garden mound sprawled with curled vines and three plump striped green watermelons cushioned on golden straw",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "밀짚 위 여름 줄무늬 수박 밭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-sunflower-cluster",
+      "name": "여름방학 시골 울타리 해바라기 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여름방학 시골 울타리 해바라기 군락 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Nostalgic tall golden-yellow summer sunflowers nodding warmly beside a weathered rustic cedar farm fence",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "여름방학 시골 울타리 해바라기 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-pumpkin-cabbage-bed",
+      "name": "양배추·단호박·가지 농가 밭이랑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "양배추·단호박·가지 농가 밭이랑 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b06) — Neat dark-soil raised Japanese home vegetable bed crowded with round green cabbages, dark kabocha squash, and purple eggplants",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "양배추·단호박·가지 농가 밭이랑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-chicken-coop-wood",
+      "name": "시골 농가 나무 닭장 & 암탉",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 농가 나무 닭장 & 암탉 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Charming weathered timber-and-mesh backyard chicken coop with sloped corrugated tin roof, nest box, and pecking white/red hens",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 농가 나무 닭장 & 암탉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-chicken-feed-zone",
+      "name": "마당 닭 모이통·암탉·병아리 무리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마당 닭 모이통·암탉·병아리 무리 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Farmyard galvanized poultry feeder and waterer surrounded by two plump hens and three tiny golden chicks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "마당 닭 모이통·암탉·병아리 무리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-beehive-boxes-jp",
+      "name": "산골 양봉 벌통 3단 & 훈연기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산골 양봉 벌통 3단 & 훈연기 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Three pale-cream wooden Japanese mountain apiary beehive boxes resting on concrete blocks beside a steel bee smoker",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "산골 양봉 벌통 3단 & 훈연기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-goat-tether-shed",
+      "name": "시골 밭가 작은 염소 오두막 & 염소",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 밭가 작은 염소 오두막 & 염소 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Rustic small wooden lean-to goat shelter with hay manger, metal pail, and friendly white goat resting in shade",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 밭가 작은 염소 오두막 & 염소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-cattle-trough-hay",
+      "name": "목장 소 물통·건초 여물통 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 소 물통·건초 여물통 세트 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Heavy galvanized steel livestock water trough paired with a slatted timber hay rack stuffed with golden fodder",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "목장 소 물통·건초 여물통 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-paddy-duck-house",
+      "name": "친환경 논 오리(合鴨) 집 & 오리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "친환경 논 오리(合鴨) 집 & 오리 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Cute miniature pitched-roof wooden paddy-duck shelter hut with plank ramp and a pair of dabbling white/brown ducks",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "친환경 논 오리(合鴨) 집 & 오리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-shiba-doghouse-farm",
+      "name": "농가 마당 시바견 개집(ポチ) & 시바",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 마당 시바견 개집(ポチ) & 시바 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Classic Japanese farmhouse yard cedar doghouse with tiled eaves, red food bowl, and curled happy orange Shiba Inu dog",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농가 마당 시바견 개집(ポチ) & 시바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-feed-barrel-sacks",
+      "name": "축사 파란 사료통·배합사료 포대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "축사 파란 사료통·배합사료 포대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Blue lidded livestock feed drum beside stacked paper grain sacks, metal scoop, and white mineral salt block",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "축사 파란 사료통·배합사료 포대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-farm-milk-cans",
+      "name": "목장 길가 알루미늄 우유통(집유대)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "목장 길가 알루미늄 우유통(집유대) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Three gleaming vintage aluminum rural dairy milk churn cans standing on a weathered wooden roadside milk-pickup stand",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "목장 길가 알루미늄 우유통(집유대)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-barn-wheelbarrow-hay",
+      "name": "건초 가득 낡은 파란 외바퀴 수레",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "건초 가득 낡은 파란 외바퀴 수레 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b07) — Rust-flecked blue steel Japanese farm wheelbarrow heaped with golden hay, three-prong pitchfork, and hemp rope",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "건초 가득 낡은 파란 외바퀴 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-firewood-shed-full",
+      "name": "지붕 있는 농가 장작더미 & 도끼 그루터기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지붕 있는 농가 장작더미 & 도끼 그루터기 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Weathered timber-and-tin roofed firewood rack packed tightly with split oak logs beside a chopping stump and embedded red axe",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "지붕 있는 농가 장작더미 & 도끼 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-compost-bin-wood",
+      "name": "밭가 2칸 나무 퇴비함 & 쇠스랑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밭가 2칸 나무 퇴비함 & 쇠스랑 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Twin-bay rustic cedar-slat agricultural compost enclosure brimming with rich dark humus, dry leaves, and leaning pitchfork",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "밭가 2칸 나무 퇴비함 & 쇠스랑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-fertilizer-stack-tarp",
+      "name": "파란 천막(블루시트)·타이어 덮은 비료더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파란 천막(블루시트)·타이어 덮은 비료더미 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Iconic Japanese farmyard stack of fertilizer sacks draped with a vivid blue poly tarp weighted down by old black tires",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "파란 천막(블루시트)·타이어 덮은 비료더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-pesticide-sprayer-tk",
+      "name": "농업용 500L 물탱크(로링탱크) & 분무호스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "농업용 500L 물탱크(로링탱크) & 분무호스 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — White/yellow 500L ribbed agricultural water tank mounted on a metal skid with coiled yellow pressure-sprayer hose",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농업용 500L 물탱크(로링탱크) & 분무호스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-farm-tool-rack-wall",
+      "name": "농가 외벽 괭이·갈퀴·낫·밀짚모자 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 외벽 괭이·갈퀴·낫·밀짚모자 거치대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Farmhouse barn wall rack neatly hung with Japanese kuwa hoes, bamboo rakes, sickles, conical straw hat, and apron",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농가 외벽 괭이·갈퀴·낫·밀짚모자 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-persimmon-hang-eave",
+      "name": "가을 농가 처마 주황 곶감(干し柿) 발",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가을 농가 처마 주황 곶감(干し柿) 발 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Nostalgic autumn farmhouse timber frame strung with glowing vertical curtains of peeled orange hanging persimmons (hoshigaki)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "가을 농가 처마 주황 곶감(干し柿) 발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-outdoor-sink-wash",
+      "name": "농가 마당 야외 콘크리트 야채 세척대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 마당 야외 콘크리트 야채 세척대 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Classic Japanese rural concrete outdoor washbasin (soto-nagashi) with brass tap, scrubbed white daikon, and green colander",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농가 마당 야외 콘크리트 야채 세척대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-oil-drum-burn-can",
+      "name": "농가 마당 그을린 소각 드럼통 & 나뭇가지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "농가 마당 그을린 소각 드럼통 & 나뭇가지 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Soot-darkened rusted steel farmyard burn barrel (drum-kan) with faint ash embers and bundled dry twigs beside it",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농가 마당 그을린 소각 드럼통 & 나뭇가지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-propane-gas-cages",
+      "name": "시골 주택 외벽 회색 LP 프로판 가스통 2개",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 주택 외벽 회색 LP 프로판 가스통 2개 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Quintessential Japanese countryside pair of tall grey LP propane gas cylinders chained cleanly against a base with brass manifold",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 주택 외벽 회색 LP 프로판 가스통 2개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-kerosene-tank-home",
+      "name": "시골 농가 실외 등유 탱크(홈탱크) & 빨간통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 농가 실외 등유 탱크(홈탱크) & 빨간통 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b08) — Elevated cream-white steel residential heating-kerosene tank on legs with red 18L kerosene poly-cans tucked underneath",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 농가 실외 등유 탱크(홈탱크) & 빨간통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-log-pile-forestry",
+      "name": "산촌 임도 삼나무 통나무 적재더미",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "산촌 임도 삼나무 통나무 적재더미 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Mountain forestry-road landing stacked high with freshly cut Japanese cedar logs showing warm pale cut ends and bark",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "산촌 임도 삼나무 통나무 적재더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-shiitake-log-rack",
+      "name": "숲가 참나무 표고버섯 재배 원목(ほだ木)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "숲가 참나무 표고버섯 재배 원목(ほだ木) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Shady woodland-edge slanted rows of mossy oak hodagi logs sprouting plump brown shiitake mushrooms",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "숲가 참나무 표고버섯 재배 원목(ほだ木)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-charcoal-kiln-dome",
+      "name": "산골 전통 흙·돌 숯가마(炭窯)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산골 전통 흙·돌 숯가마(炭窯) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Traditional Japanese mountain clay-and-stone domed charcoal kiln with arched dark firebox, chimney pipe, and stacked oak",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "산골 전통 흙·돌 숯가마(炭窯)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-bear-warning-sign",
+      "name": "산길 노란 곰 출몰 주의(クマ注意) 표지판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산길 노란 곰 출몰 주의(クマ注意) 표지판 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Vivid yellow Japanese mountain-village roadside warning sign depicting a black bear silhouette on a weathered cedar post",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "산길 노란 곰 출몰 주의(クマ注意) 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-village-welcome-pole",
+      "name": "시골 마을 경계 원목 환영 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 마을 경계 원목 환영 기둥 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Tall carved-cedar Japanese rural village entrance boundary marker post flanked by mossy boulders and wildflowers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 마을 경계 원목 환영 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-agri-notice-board",
+      "name": "농협(JA)·마을회관 지붕형 목조 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "농협(JA)·마을회관 지붕형 목조 게시판 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Small-roofed timber rural village notice board pinned with harvest flyers, agricultural maps, and weather notices",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "농협(JA)·마을회관 지붕형 목조 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-disaster-siren-pole",
+      "name": "시골 방재행정무선 확성기 기둥(5시 차임)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "시골 방재행정무선 확성기 기둥(5시 차임) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Iconic Japanese countryside steel municipal disaster-radio speaker mast topped with 4 white trumpet horns and grey control box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 방재행정무선 확성기 기둥(5시 차임)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-snow-depth-pole",
+      "name": "산간 도로 빨간·흰 줄무늬 적설계(積雪標)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "산간 도로 빨간·흰 줄무늬 적설계(積雪標) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Tall red-and-white banded Japanese mountain-pass roadside snow-depth gauge marker pole with reflective top arrow",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "산간 도로 빨간·흰 줄무늬 적설계(積雪標)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-hillside-stone-ret",
+      "name": "다랑논 언덕 이끼 돌축대(石垣) 섹션",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "다랑논 언덕 이끼 돌축대(石垣) 섹션 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Terraced Japanese rural hillside mossy dry-stone retaining wall topped with grassy turf, wild ferns, and PVC drainage pipes",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "다랑논 언덕 이끼 돌축대(石垣) 섹션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-farm-gate-chain",
+      "name": "임도·산길 출입금지 빨간흰색 차단봉",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "임도·산길 출입금지 빨간흰색 차단봉 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b09) — Weathered red-and-white striped tubular steel mountain forestry-road vehicle barrier gate with padlock and warning sign",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "임도·산길 출입금지 빨간흰색 차단봉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-harvest-baskets-jp",
+      "name": "대나무 바구니 갓 딴 가지·토마토·오이",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "대나무 바구니 갓 딴 가지·토마토·오이 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Woven bamboo harvest baskets brimming with glossy purple eggplants, bright red tomatoes, and crisp green cucumbers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "대나무 바구니 갓 딴 가지·토마토·오이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-rubber-boots-hose",
+      "name": "진흙 묻은 농촌 고무장화·밀짚모자·낫",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "진흙 묻은 농촌 고무장화·밀짚모자·낫 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Mud-splattered dark-green Japanese farm rubber boots standing beside a straw sunhat, cotton work gloves, and curved sickle",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "진흙 묻은 농촌 고무장화·밀짚모자·낫"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-watermelon-bucket-w",
+      "name": "우물물 대야에 띄운 수박 & 라무네 병",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "우물물 대야에 띄운 수박 & 라무네 병 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Iconic Japanese summer rural vignette: galvanized wash tub filled with cool water chilling a striped green watermelon and blue Ramune bottles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "우물물 대야에 띄운 수박 & 라무네 병"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-mosquito-coil-porch",
+      "name": "툇마루 돼지 모기향(蚊取り豚)·부채·보리차",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "툇마루 돼지 모기향(蚊取り豚)·부채·보리차 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Classic Japanese summer engawa veranda cluster: white ceramic pig mosquito-coil burner with smoke wisp, round uchiwa fan, and glass of barley tea",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "툇마루 돼지 모기향(蚊取り豚)·부채·보리차"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-bug-net-cage-summer",
+      "name": "여름방학 잠자리채·곤충채집통(장수풍뎅이)",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "여름방학 잠자리채·곤충채집통(장수풍뎅이) (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Boku no Natsuyasumi kid's summer vignette: green bug-catching net, clear plastic insect cage with beetle, and straw hat",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "여름방학 잠자리채·곤충채집통(장수풍뎅이)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-rice-balls-thermos",
+      "name": "논두렁 새참 삼각김밥(오니기리)·보온병",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "논두렁 새참 삼각김밥(오니기리)·보온병 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Paddy-ridge break-time woven mat laid with nori-wrapped triangular onigiri rice balls, yellow takuan pickles, and retro green thermos",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "논두렁 새참 삼각김밥(오니기리)·보온병"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-crate-mikan-stack",
+      "name": "귤 가득 쌓인 노란 농업용 플라스틱 콘테나",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "귤 가득 쌓인 노란 농업용 플라스틱 콘테나 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Two stacked vivid yellow ventilated Japanese agricultural harvest crates overflowing with bright orange mikan tangerines",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "귤 가득 쌓인 노란 농업용 플라스틱 콘테나"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-old-tire-planter",
+      "name": "시골 마당 하얀 폐타이어 메리골드 화단",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "시골 마당 하얀 폐타이어 메리골드 화단 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Nostalgic countryside yard white-painted old tractor tire used as a flower ring bursting with bright orange marigolds and cosmos",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "시골 마당 하얀 폐타이어 메리골드 화단"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-wild-lycoris-clump",
+      "name": "논두렁 붉은 피안화(彼岸花) 군락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "논두렁 붉은 피안화(彼岸花) 군락 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Dramatic Japanese autumn paddy-ridge cluster of vivid crimson spider lilies (higanbana) blooming beside a mossy field stone",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "논두렁 붉은 피안화(彼岸花) 군락"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j01-farm-cat-nap-straw",
+      "name": "햇볕 드는 짚단 위 낮잠 자는 삼색 고양이",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "햇볕 드는 짚단 위 낮잠 자는 삼색 고양이 (일본 시골 논밭·농업·수로·허수아비·무인판매대·농기계 · j01_b10) — Peaceful rural Japan vignette: plump calico cat curled asleep atop a sunlit golden straw bundle beside a terracotta pot",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j01_inaka_farm",
+        "일본",
+        "시골",
+        "이나카",
+        "농업",
+        "논밭",
+        "허수아비",
+        "햇볕 드는 짚단 위 낮잠 자는 삼색 고양이"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

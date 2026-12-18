@@ -35,7 +35,7 @@ export type SiteSpec = MapKind & {
 };
 /** roam = 마을을 돌아다니는 주민(random 이동). 의뢰인·조력자·동료는 제자리에 둔다. */
 export interface NpcSpec { readonly key: string; readonly name: string; readonly query: string; readonly lines: readonly string[]; readonly map?: string; readonly roam?: true }
-export interface MoodSpec { readonly weather?: "rain" | "snow" | "fog" | "storm"; readonly ambient?: number; readonly color?: string }
+export interface MoodSpec { readonly weather?: "rain" | "snow" | "fog" | "storm" | "meteor" | "petals"; readonly ambient?: number; readonly color?: string }
 /**
  * 맵에 세우는 장면 소품 — 공용 킷(kit:<칩셋>/<id>, 다른 칩셋 그림은 stamp_object 가 이식한다).
  * where: north·center·south = 걸음 덩이의 북쪽·가운데·남쪽, boss = 던전 보스방, rooms = 던전 방들을 돌아가며(장면 맵은 가운데),

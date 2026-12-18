@@ -1,0 +1,33 @@
+{
+  "world": "wild_frontier",
+  "dry": false,
+  "categories": [
+    "wf03_hyrule_living_forest_ecosystem"
+  ],
+  "gate": {
+    "bundle_open": 260,
+    "owner_waiver": {
+      "batch": "owner-wild-frontier-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 260
+    }
+  },
+  "kits_before": 533,
+  "kits_after": 625,
+  "kits_added": 92,
+  "variants_added": 12,
+  "animation_strips_added": 594,
+  "tileGroups_added": 1,
+  "tiles_before": 9715,
+  "tiles_after": 12474,
+  "cells_baked": 2759,
+  "sheet_size_before": [
+    768,
+    3248
+  ],
+  "sheet_size_after": [
+    768,
+    4160
+  ],
+  "prior_tiles_changed": 0
+}

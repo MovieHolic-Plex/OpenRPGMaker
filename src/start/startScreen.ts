@@ -43,7 +43,7 @@ import { formatLastOpenedTime } from "@/project/recentProjectTime";
 import { withoutRecentProject } from "../../electron/shared/recentProjects";
 import { BUILTIN_GAMES } from "./home/builtinGames";
 import { createLocalAgentsApi, loadEngineChoice, localAgentsEnabled, summarizeAiStatus, type AiStatusSummary } from "./settings/localAgents";
-import type { SettingsTab } from "./settings/settingsDialog";
+import type { SettingsTab } from "./settings/settingsShell";
 import { renderAppUpdateChip, triggerAppUpdateCheck } from "@/app/appUpdateChip";
 
 export const START_SCREEN_TESTIDS = {
@@ -182,11 +182,23 @@ export function mountStartScreen(host: HTMLElement, bridge: OprnBridgeStart | un
   host.dataset.testid = START_SCREEN_TESTIDS.root;
   // 앱 업데이트 녹색 아이콘 — 새 버전이 있을 때만 현재 보이는 화면(홈 또는 둘러보기)의 오른쪽 상단에 뜬다.
   const updateChip = renderAppUpdateChip({ className: "" });
-  const errorBox = el("p", { class: "ln-error", attrs: { role: "alert" }, dataset: { testid: START_SCREEN_TESTIDS.error } });
+  const errorText = el("span", { class: "ln-error-text" });
+  const errorDismiss = el("button", {
+    class: "ln-error-dismiss",
+    attrs: { type: "button", "aria-label": "닫기" },
+    children: [startIcon("close", "ln-error-dismiss-icon")],
+    on: { click: () => setError("") },
+  });
+  const errorBox = el("div", {
+    class: "ln-error",
+    attrs: { role: "alert" },
+    dataset: { testid: START_SCREEN_TESTIDS.error },
+    children: [errorText, errorDismiss],
+  });
   // 프롬프트 홈이 만들어지면 그 입력칸 아래 줄로도 보낸다(아래 showPromptHome).
   let promptErrorSink: ((message: string) => void) | null = null;
   const setError = (message: string): void => {
-    errorBox.textContent = message;
+    errorText.textContent = message;
     errorBox.hidden = message === "";
     // 프롬프트 홈은 입력칸 아래에 같은 문구를 보인다(하단 토스트는 그 화면에 붙이지 않는다).
     promptErrorSink?.(message);
@@ -288,16 +300,13 @@ export function mountStartScreen(host: HTMLElement, bridge: OprnBridgeStart | un
   const openSettings = (tab: SettingsTab = "ai"): void => {
     if (settingsOpen) return;
     settingsOpen = true;
-    // 설정 창은 누를 때만 받는다(첫 화면 번들을 키우지 않게).
-    void import("./settings/settingsDialog").then(({ openSettingsDialog }) => {
-      const dialog = openSettingsDialog({ tab, onConnectionChange: () => refreshAiStatus(false) });
-      const observer = new MutationObserver(() => {
-        if (document.querySelector("[data-testid='start-settings']")) return;
-        settingsOpen = false;
-        observer.disconnect();
+    // 가벼운 설정 창 셸만 먼저 띄워 일반·언어·정보 탭을 즉시 열고, AI 탭은 창 안에서 지연 로드한다.
+    void import("./settings/settingsShell").then(({ openSettingsShell }) => {
+      openSettingsShell({
+        tab,
+        onConnectionChange: () => refreshAiStatus(false),
+        onClose: () => { settingsOpen = false; },
       });
-      observer.observe(document.body, { childList: true });
-      void dialog;
     }).catch((error: unknown) => {
       settingsOpen = false;
       setError(error instanceof Error ? error.message : String(error));
@@ -561,6 +570,8 @@ export function mountStartScreen(host: HTMLElement, bridge: OprnBridgeStart | un
     }
     host.dataset.view = section;
     showShell();
+    // 브라우저 미리보기에서도 예제·아이디어 둘러보기는 정상 동작하므로 불필요한 데스크톱 전용 오류 배너를 비운다.
+    if (!bridge && (section === "builtin" || section === "create")) setError("");
     shell.setActive(section === "join" ? null : section);
     if (section === "create") {
       renderCreateLead();
@@ -724,7 +735,9 @@ export function mountStartScreen(host: HTMLElement, bridge: OprnBridgeStart | un
   if (!bridge) {
     state.loaded = true;
     refresh("entries");
-    setError("시작 화면은 데스크톱 앱에서만 동작합니다.");
+    if (state.section !== "builtin" && state.section !== "create") {
+      setError("시작 화면은 데스크톱 앱에서만 동작합니다.");
+    }
     return;
   }
   window.addEventListener("focus", () => {

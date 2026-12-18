@@ -1,11 +1,18 @@
 import { charsetBattler, partyWalkChipBattler, RETRO_FALLBACK_PARTY_BATTLERS, resolvePartyBattleCharset } from "@/assets/charsetBattlers";
-import { BATTLE_SCENERY_CATALOG } from "@/assets/battleSceneryCatalog";
+import { BATTLE_SCENERY_CATALOG, battleSceneryStill } from "@/assets/battleSceneryCatalog";
+import { tilesetBattleBackground } from "@/battle/battleBackdrop";
 import { findOpeningStillPackEntry } from "@/assets/openingStillPackRuntime";
 import { openingStillPackUrl } from "@/assets/openingStillPackCdn";
 import { BUNDLED_IMAGE_ASSETS, TEX_DIALOGUE_FRAME, TEX_TILESET, unusedGraftSourceTextureKeys } from "@/assets/bundled";
 import { isKnownRetiredResource, resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import { FIELD_BATTLE_BACKGROUND_ID } from "@/project/databaseEnemyTroopRecordModel";
-import { sharedPortraitExpressionSiblings } from "@/assets/sharedPortraitAssets";
+import {
+  findSharedPortrait,
+  sharedExpressionSetIdOf,
+  sharedPortraitExpressionSiblings,
+  sharedPortraitId,
+} from "@/assets/sharedPortraitAssets";
+import { isCinematicBustVeilStyle, isDualFullbodyVeilStyle } from "@/project/playSurfaceScaleMode";
 import { comboBustResourceId, comboMemberActorIds } from "@/project/comboBust";
 import { resolveBattleStaging } from "@/project/battleStaging";
 import { DEFAULT_GAME_OVER_BACKGROUND_RESOURCE_ID } from "./cinematicSettings";
@@ -32,6 +39,7 @@ import type { Project } from "@/project/types";
 import type { WebExportAsset } from "@/project/webExportTypes";
 import { webUploadedAssetPath } from './webUploadedAssetPath';
 import { transitVehicle } from "@/project/mapTransit";
+import { transitVehicleFromSpriteId } from "@/project/transitVehicleSprites";
 import { vehicleSheet } from "@/project/vehicles";
 import { parseFieldFxId } from "@/project/containerFx";
 import { inferInteractivePropEra, interactivePropById, interactivePropForContainer, parseInteractivePropSpriteId } from "@/project/interactiveProps";
@@ -77,6 +85,24 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   if (resolveBattleStaging(project.system.battleStaging).comboCutIn === "faces") {
     for (const actorId of comboMemberActorIds(project)) for (const candidate of comboBustResourceId(project, actorId)) ids.add(candidate.resourceId);
   }
+  // 양쪽 전신(dual-fullbody-veil)·시네마틱 흉상(cinematic-bust-veil) 대화창은 얼굴·흉상 ID를 런타임에 같은 인물의 전신·흉상 초상으로 승격한다
+  // (dialogue.ts promoteFaceToFullPortrait / promoteFaceToBustPortrait / resolveVeilCornerFaceResourceId).
+  if (isDualFullbodyVeilStyle(project) || isCinematicBustVeilStyle(project)) {
+    for (const id of [...ids]) {
+      const setId = sharedExpressionSetIdOf(id);
+      if (setId) {
+        const baseExpr = findSharedPortrait(id)?.expression ?? "base";
+        const fullId = sharedPortraitId(setId, "full", baseExpr);
+        const bustId = sharedPortraitId(setId, "bust", baseExpr);
+        if (findSharedPortrait(fullId)) ids.add(fullId);
+        if (findSharedPortrait(bustId)) ids.add(bustId);
+      } else if (id === "generated-face-actor1-bust") {
+        ids.add("generated-face-actor1-full");
+      } else if (id === "generated-face-actor1-full") {
+        ids.add("generated-face-actor1-bust");
+      }
+    }
+  }
   // 공용 흉상·전신은 대사의 표정에 따라 런타임이 같은 모양의 다른 표정 그림으로 바꾼다 — 참조된 모양의 5표정을 같이 싣는다.
   for (const id of [...ids]) for (const sibling of sharedPortraitExpressionSiblings(id)) ids.add(sibling);
   const usedUploadedIds = collectUsedUploadedAssetIds(project);
@@ -96,6 +122,19 @@ export function collectWebExportAssets(project: Project): readonly WebExportAsse
   // 종류 id(battle-scenery-*)의 단일 그림 — 몬스터 대치에서 이 id 를 고르면 이 한 장을 깐다(다섯 장 약 35KB).
   for (const entry of BATTLE_SCENERY_CATALOG) {
     assets.set(entry.preview, { kind: "public", sourcePath: entry.preview, zipPath: entry.preview });
+  }
+  // 맵에 battleBackground 가 비어 있거나 battle-scenery-field 일 때 런타임 타일셋 폴백이 고르는 측면 전투 배경 스틸도 내보낸다.
+  for (const map of Object.values(project.maps)) {
+    const fallbackBg = tilesetBattleBackground(project, map.id);
+    const still = fallbackBg ? battleSceneryStill(fallbackBg) : undefined;
+    if (still) {
+      assets.set(still.image, {
+        kind: "public",
+        sourcePath: still.image,
+        zipPath: still.image,
+        resourceId: still.resourceId,
+      });
+    }
   }
   const unusedGraftSources = unusedGraftSourceTextureKeys(project, ids);
   for (const key of unusedGraftSources) ids.delete(key);
@@ -207,9 +246,13 @@ export function trainerSpriteImagePaths(project: Project): string[] {
   return [...paths].sort();
 }
 
-/** 맵 탈것 노선(map.transit.routes[].vehicles)이 쓰는 차량 시트의 public 경로(앞 / 없음). 목록에 없는 id 는 건너뛴다. */
+/** 맵 탈것 노선(map.transit.routes[].vehicles) 및 차량 이벤트(`tveh:<id>`)가 쓰는 차량 시트의 public 경로(앞 / 없음). 목록에 없는 id 는 건너뛴다. */
 export function transitVehicleImagePaths(project: Project): string[] {
   const paths = new Set<string>();
+  const addBySpriteId = (spriteId: string | undefined): void => {
+    const image = transitVehicleFromSpriteId(spriteId)?.image;
+    if (image) paths.add(image.replace(/^\/+/u, ""));
+  };
   for (const map of Object.values(project.maps)) {
     for (const route of map.transit?.routes ?? []) {
       if (route.enabled === false) continue;
@@ -217,6 +260,10 @@ export function transitVehicleImagePaths(project: Project): string[] {
         const image = transitVehicle(id)?.image;
         if (image) paths.add(image.replace(/^\/+/u, ""));
       }
+    }
+    for (const ev of map.events) {
+      addBySpriteId(ev.sprite?.id);
+      for (const page of ev.pages ?? []) addBySpriteId(page.graphic?.sprite?.id);
     }
   }
   return [...paths].sort();
@@ -243,7 +290,7 @@ export function collectUsedUploadedAssetIds(project: Project): Set<string> {
   }
   // 저작 적 도트 시트: 초상(=monsterResourceId)이 쓰이면 meta 로만 이어진 3×3 시트 자산도 함께 쓰인다.
   for (const id of [...uploaded]) {
-    const sheetId = project.assets.uploaded[id]?.meta.pixelEnemySheet?.sheetResourceId;
+    const sheetId = project.assets.uploaded[id]?.meta?.pixelEnemySheet?.sheetResourceId;
     if (sheetId && Object.hasOwn(project.assets.uploaded, sheetId)) uploaded.add(sheetId);
   }
   return uploaded;
@@ -325,10 +372,13 @@ function collectProjectStrings(project: Project): Set<string> {
     for (const sheet of Object.values(actor.weaponBattleSheets ?? {})) values.add(sheet);
     if (facing === "front") {
       const retro = getBattleSkin(skinId).motionStyle === "retro";
-      const sheet = resolvePartyBattleCharset(actor, retro);
+      const rawSheet = resolvePartyBattleCharset(actor, retro);
+      const rejectedUploadedWalkSheet = Boolean(rawSheet && project.assets.uploaded[rawSheet]?.kind === "charset");
+      const actorForBattle = rejectedUploadedWalkSheet ? { ...actor, battleCharacterResourceId: undefined } : actor;
+      const sheet = rejectedUploadedWalkSheet ? resolvePartyBattleCharset(actorForBattle, retro) : rawSheet;
       if (sheet) { values.add(sheet); continue; }
       // 칩 대응이 없으면 그 배우의 걷기 칩으로 선다(battleWalkChipBattler.ts). 칩을 못 풀 때를 위해 기본 도트도 싣는다.
-      const walkChip = retro ? partyWalkChipBattler(actor, retro) : undefined;
+      const walkChip = retro ? partyWalkChipBattler(actorForBattle, retro) : undefined;
       if (walkChip) values.add(walkChip.characterResourceId);
       // 칩 대응이 없으면 자리 순서에 따라 두 기본 도트 중 하나가 선다 — 파티 순서는 내보낸 뒤에도 바뀐다.
       if (retro) { for (const fallback of RETRO_FALLBACK_PARTY_BATTLERS) values.add(fallback); continue; }

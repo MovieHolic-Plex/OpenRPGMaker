@@ -2,7 +2,7 @@ import type { Command, GameEvent, MapId, Project, TilesetDef } from "@/project/t
 import { resolveCommandListAtPath } from "@/editor/eventCommandPaths";
 import { jsonEqual } from "@/util/structuralJson";
 import { markImmutableSharedEntry, shareContentDigests } from "@/project/persistence/core/contentDigest";
-import { isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { clonePendingLazyTileset, isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { registerLazyTilesets, unregisterLazyTilesets } from "@/project/lazyTilesetRead";
 import {
   copyTilesetDictionaryPreservingLazy,
@@ -10,6 +10,7 @@ import {
   hasPendingDefaultTilesets,
   pendingDefaultTilesetBuilder,
   registerLazyDefaultTileset,
+  watchLazyDefaultTilesetMaterialization,
   type LazyDefaultTilesetBuilder,
 } from "@/project/defaults/lazyDefaultTilesets";
 
@@ -34,7 +35,17 @@ export function cloneProjectSharingReferenceDocuments(project: Project): Project
       continue;
     }
     const tileset = project.tilesets[id]!;
-    if (isPendingLazyTileset(tileset) || isFreshBundledTileset(tileset)) {
+    if (isPendingLazyTileset(tileset)) {
+      // 아직 손대지 않은 지연 번들 타일셋은 번들 정의를 읽지 않고 독립 껍질을 새로 만든다 —
+      // 원본과 같은 객체를 공유하면 이후 한쪽의 제자리 수정·정규화가 저장 기준본(persistedBaseline)까지 같이 바꾼다.
+      const lazyClone = clonePendingLazyTileset(tileset);
+      if (lazyClone) {
+        lazy.push([id, lazyClone]);
+        tilesets[id] = null as unknown as TilesetDef;
+        continue;
+      }
+      // 이미 손댄 지연 타일셋은 아래 structuredClone 경로로 내려가 되돌린 뒤 변경분을 함께 복제한다.
+    } else if (isFreshBundledTileset(tileset)) {
       lazy.push([id, tileset]);
       tilesets[id] = null as unknown as TilesetDef;
       continue;
@@ -159,9 +170,26 @@ export function shareUploadedAssets(source: Project, copy: Project): void {
  * 계약은 위 두 함수와 같다 — 스토어의 타일셋·업로드 자산 항목은 제자리에서 고치지 않는다.
  * 왜(2026-09-28 실측, 새 프로젝트 기본 자료 149MB): `structuredClone(project)` 한 번이 1.3s, 그중 타일셋·업로드 자산이 거의 전부다.
  */
+function unwrapLazyMutationTilesets(tilesets: Project["tilesets"]): Project["tilesets"] {
+  const state = lazyTilesetStates.get(tilesets);
+  if (!state) return copyTilesetDictionaryPreservingLazy(tilesets);
+  const flat: Project["tilesets"] = {};
+  for (const id of Object.keys(tilesets)) {
+    const desc = Object.getOwnPropertyDescriptor(tilesets, id);
+    if (desc?.get) {
+      const defaultBuild = pendingDefaultTilesetBuilder(state.originals, id);
+      if (defaultBuild) registerLazyDefaultTileset(flat, id, freshDefaultTilesetBuilder(defaultBuild) as LazyDefaultTilesetBuilder<TilesetDef>);
+      else flat[id] = state.originals[id]!;
+    } else if (desc) {
+      flat[id] = desc.value as TilesetDef;
+    }
+  }
+  return flat;
+}
+
 export function cloneProjectSharingSharedDictionaries(project: Project): Project {
   const next = structuredClone(withoutSharedDictionaries(project)) as Project;
-  next.tilesets = copyTilesetDictionaryPreservingLazy(project.tilesets);
+  next.tilesets = unwrapLazyMutationTilesets(project.tilesets);
   shareUploadedAssets(project, next);
   shareContentDigests(project, next);
   return next;
@@ -194,6 +222,11 @@ export function trustStoreOwnedEntries(project: Project, live: Project = project
   sharedDictionariesOf(project).forEach((dictionary, index) => {
     const owned = liveDictionaries[index];
     if (!dictionary || !owned) return;
+    if (dictionary === owned && hasPendingDefaultTilesets(dictionary)) {
+      watchLazyDefaultTilesetMaterialization(dictionary, (value) => {
+        if (isObjectLike(value)) storeOwnedEntries.add(value);
+      });
+    }
     // 값을 읽기만 한다 — 지연 번들 타일셋(bundledTilesetDiff.ts)은 사전 자리의 보통 값이라 되돌리지 않는다.
     for (const key of Object.keys(dictionary)) {
       if (pendingDefaultTilesetBuilder(dictionary, key)) continue;

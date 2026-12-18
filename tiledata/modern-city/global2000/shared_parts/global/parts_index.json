@@ -1,0 +1,1279 @@
+{
+  "region": "global",
+  "prefix": "gl_",
+  "count": 121,
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "gates": {
+    "pv": 0,
+    "av": 0,
+    "pureBlackPx": 0,
+    "maxDark0Ratio": 0.32
+  },
+  "families": {
+    "decks": [
+      "gl_deck_sand",
+      "gl_deck_conc",
+      "gl_deck_steel"
+    ],
+    "roofs": [
+      "gl_roof_steel",
+      "gl_roof_teal",
+      "gl_roof_terra"
+    ],
+    "walls": [
+      "gl_wall_sandstone",
+      "gl_wall_glass_dubai",
+      "gl_wall_civic_white",
+      "gl_wall_panelka",
+      "gl_wall_industrial"
+    ],
+    "windows": [
+      "gl_win_mashrabiya",
+      "gl_win_arched",
+      "gl_win_ribbon",
+      "gl_win_casement",
+      "gl_win_casement_lit",
+      "gl_win_shop_2x1",
+      "gl_win_factory_2x1"
+    ],
+    "doors": [
+      "gl_door_terminal_2x1",
+      "gl_door_souq_2x1",
+      "gl_door_loading_2x1",
+      "gl_door_civic_2x1",
+      "gl_door_apt_1x1"
+    ],
+    "awnings": [
+      "gl_awning_teal_2x1",
+      "gl_awning_blue_2x1",
+      "gl_awning_red_2x1"
+    ],
+    "signs": [
+      "gl_sign_civic_2x1",
+      "gl_sign_hospital_1x1"
+    ],
+    "props": [
+      "gl_prop_dome_2x2",
+      "gl_prop_helipad_3x3",
+      "gl_prop_hvac",
+      "gl_prop_solar_2x1",
+      "gl_prop_cooling_tower_2x2",
+      "gl_prop_penthouse_2x2",
+      "gl_prop_skylight_2x1",
+      "gl_prop_antenna",
+      "gl_prop_sat_dish"
+    ]
+  },
+  "parts": [
+    {
+      "id": "gl_deck_sand_cA",
+      "file": "gl_deck_sand_cA.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_cB",
+      "file": "gl_deck_sand_cB.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_nw",
+      "file": "gl_deck_sand_nw.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_n",
+      "file": "gl_deck_sand_n.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_ne",
+      "file": "gl_deck_sand_ne.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_w",
+      "file": "gl_deck_sand_w.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_e",
+      "file": "gl_deck_sand_e.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_sw",
+      "file": "gl_deck_sand_sw.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_s",
+      "file": "gl_deck_sand_s.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_sand_se",
+      "file": "gl_deck_sand_se.png",
+      "category": "deck",
+      "family": "gl_deck_sand",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_cA",
+      "file": "gl_deck_conc_cA.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_cB",
+      "file": "gl_deck_conc_cB.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_nw",
+      "file": "gl_deck_conc_nw.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_n",
+      "file": "gl_deck_conc_n.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_ne",
+      "file": "gl_deck_conc_ne.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_w",
+      "file": "gl_deck_conc_w.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_e",
+      "file": "gl_deck_conc_e.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_sw",
+      "file": "gl_deck_conc_sw.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_s",
+      "file": "gl_deck_conc_s.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_conc_se",
+      "file": "gl_deck_conc_se.png",
+      "category": "deck",
+      "family": "gl_deck_conc",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_cA",
+      "file": "gl_deck_steel_cA.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_cB",
+      "file": "gl_deck_steel_cB.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_nw",
+      "file": "gl_deck_steel_nw.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_n",
+      "file": "gl_deck_steel_n.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_ne",
+      "file": "gl_deck_steel_ne.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 255,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_w",
+      "file": "gl_deck_steel_w.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_e",
+      "file": "gl_deck_steel_e.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_sw",
+      "file": "gl_deck_steel_sw.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_s",
+      "file": "gl_deck_steel_s.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_deck_steel_se",
+      "file": "gl_deck_steel_se.png",
+      "category": "deck",
+      "family": "gl_deck_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_ridge_l",
+      "file": "gl_roof_steel_ridge_l.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_ridge_m",
+      "file": "gl_roof_steel_ridge_m.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 224,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_ridge_r",
+      "file": "gl_roof_steel_ridge_r.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_slope_l",
+      "file": "gl_roof_steel_slope_l.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_slope_mA",
+      "file": "gl_roof_steel_slope_mA.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_slope_mB",
+      "file": "gl_roof_steel_slope_mB.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_slope_r",
+      "file": "gl_roof_steel_slope_r.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_eave_l",
+      "file": "gl_roof_steel_eave_l.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_eave_m",
+      "file": "gl_roof_steel_eave_m.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_steel_eave_r",
+      "file": "gl_roof_steel_eave_r.png",
+      "category": "roof",
+      "family": "gl_roof_steel",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_ridge_l",
+      "file": "gl_roof_teal_ridge_l.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_ridge_m",
+      "file": "gl_roof_teal_ridge_m.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 224,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_ridge_r",
+      "file": "gl_roof_teal_ridge_r.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_slope_l",
+      "file": "gl_roof_teal_slope_l.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_slope_mA",
+      "file": "gl_roof_teal_slope_mA.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_slope_mB",
+      "file": "gl_roof_teal_slope_mB.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_slope_r",
+      "file": "gl_roof_teal_slope_r.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_eave_l",
+      "file": "gl_roof_teal_eave_l.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_eave_m",
+      "file": "gl_roof_teal_eave_m.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_teal_eave_r",
+      "file": "gl_roof_teal_eave_r.png",
+      "category": "roof",
+      "family": "gl_roof_teal",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_ridge_l",
+      "file": "gl_roof_terra_ridge_l.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_ridge_m",
+      "file": "gl_roof_terra_ridge_m.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 224,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_ridge_r",
+      "file": "gl_roof_terra_ridge_r.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 210,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_slope_l",
+      "file": "gl_roof_terra_slope_l.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_slope_mA",
+      "file": "gl_roof_terra_slope_mA.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_slope_mB",
+      "file": "gl_roof_terra_slope_mB.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_slope_r",
+      "file": "gl_roof_terra_slope_r.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_eave_l",
+      "file": "gl_roof_terra_eave_l.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_eave_m",
+      "file": "gl_roof_terra_eave_m.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_roof_terra_eave_r",
+      "file": "gl_roof_terra_eave_r.png",
+      "category": "roof",
+      "family": "gl_roof_terra",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 240,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_sandstone_l",
+      "file": "gl_wall_sandstone_l.png",
+      "category": "wall",
+      "family": "gl_wall_sandstone",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_sandstone_mA",
+      "file": "gl_wall_sandstone_mA.png",
+      "category": "wall",
+      "family": "gl_wall_sandstone",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_sandstone_mB",
+      "file": "gl_wall_sandstone_mB.png",
+      "category": "wall",
+      "family": "gl_wall_sandstone",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_sandstone_r",
+      "file": "gl_wall_sandstone_r.png",
+      "category": "wall",
+      "family": "gl_wall_sandstone",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_sandstone_gf_l",
+      "file": "gl_wall_sandstone_gf_l.png",
+      "category": "wall",
+      "family": "gl_wall_sandstone",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_sandstone_gf_m",
+      "file": "gl_wall_sandstone_gf_m.png",
+      "category": "wall",
+      "family": "gl_wall_sandstone",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_sandstone_gf_r",
+      "file": "gl_wall_sandstone_gf_r.png",
+      "category": "wall",
+      "family": "gl_wall_sandstone",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_glass_dubai_l",
+      "file": "gl_wall_glass_dubai_l.png",
+      "category": "wall",
+      "family": "gl_wall_glass_dubai",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_glass_dubai_mA",
+      "file": "gl_wall_glass_dubai_mA.png",
+      "category": "wall",
+      "family": "gl_wall_glass_dubai",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_glass_dubai_mB",
+      "file": "gl_wall_glass_dubai_mB.png",
+      "category": "wall",
+      "family": "gl_wall_glass_dubai",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_glass_dubai_r",
+      "file": "gl_wall_glass_dubai_r.png",
+      "category": "wall",
+      "family": "gl_wall_glass_dubai",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_glass_dubai_gf_l",
+      "file": "gl_wall_glass_dubai_gf_l.png",
+      "category": "wall",
+      "family": "gl_wall_glass_dubai",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_glass_dubai_gf_m",
+      "file": "gl_wall_glass_dubai_gf_m.png",
+      "category": "wall",
+      "family": "gl_wall_glass_dubai",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_glass_dubai_gf_r",
+      "file": "gl_wall_glass_dubai_gf_r.png",
+      "category": "wall",
+      "family": "gl_wall_glass_dubai",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_civic_white_l",
+      "file": "gl_wall_civic_white_l.png",
+      "category": "wall",
+      "family": "gl_wall_civic_white",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_civic_white_mA",
+      "file": "gl_wall_civic_white_mA.png",
+      "category": "wall",
+      "family": "gl_wall_civic_white",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_civic_white_mB",
+      "file": "gl_wall_civic_white_mB.png",
+      "category": "wall",
+      "family": "gl_wall_civic_white",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_civic_white_r",
+      "file": "gl_wall_civic_white_r.png",
+      "category": "wall",
+      "family": "gl_wall_civic_white",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_civic_white_gf_l",
+      "file": "gl_wall_civic_white_gf_l.png",
+      "category": "wall",
+      "family": "gl_wall_civic_white",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_civic_white_gf_m",
+      "file": "gl_wall_civic_white_gf_m.png",
+      "category": "wall",
+      "family": "gl_wall_civic_white",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_civic_white_gf_r",
+      "file": "gl_wall_civic_white_gf_r.png",
+      "category": "wall",
+      "family": "gl_wall_civic_white",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_panelka_l",
+      "file": "gl_wall_panelka_l.png",
+      "category": "wall",
+      "family": "gl_wall_panelka",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_panelka_mA",
+      "file": "gl_wall_panelka_mA.png",
+      "category": "wall",
+      "family": "gl_wall_panelka",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_panelka_mB",
+      "file": "gl_wall_panelka_mB.png",
+      "category": "wall",
+      "family": "gl_wall_panelka",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_panelka_r",
+      "file": "gl_wall_panelka_r.png",
+      "category": "wall",
+      "family": "gl_wall_panelka",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_panelka_gf_l",
+      "file": "gl_wall_panelka_gf_l.png",
+      "category": "wall",
+      "family": "gl_wall_panelka",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_panelka_gf_m",
+      "file": "gl_wall_panelka_gf_m.png",
+      "category": "wall",
+      "family": "gl_wall_panelka",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_panelka_gf_r",
+      "file": "gl_wall_panelka_gf_r.png",
+      "category": "wall",
+      "family": "gl_wall_panelka",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_industrial_l",
+      "file": "gl_wall_industrial_l.png",
+      "category": "wall",
+      "family": "gl_wall_industrial",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_industrial_mA",
+      "file": "gl_wall_industrial_mA.png",
+      "category": "wall",
+      "family": "gl_wall_industrial",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_industrial_mB",
+      "file": "gl_wall_industrial_mB.png",
+      "category": "wall",
+      "family": "gl_wall_industrial",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_industrial_r",
+      "file": "gl_wall_industrial_r.png",
+      "category": "wall",
+      "family": "gl_wall_industrial",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_industrial_gf_l",
+      "file": "gl_wall_industrial_gf_l.png",
+      "category": "wall",
+      "family": "gl_wall_industrial",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_industrial_gf_m",
+      "file": "gl_wall_industrial_gf_m.png",
+      "category": "wall",
+      "family": "gl_wall_industrial",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_wall_industrial_gf_r",
+      "file": "gl_wall_industrial_gf_r.png",
+      "category": "wall",
+      "family": "gl_wall_industrial",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 256,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_win_mashrabiya",
+      "file": "gl_win_mashrabiya.png",
+      "category": "window",
+      "family": "gl_win_mashrabiya",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 164,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_win_arched",
+      "file": "gl_win_arched.png",
+      "category": "window",
+      "family": "gl_win_arched",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 126,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_win_ribbon",
+      "file": "gl_win_ribbon.png",
+      "category": "window",
+      "family": "gl_win_ribbon",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 176,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_win_casement",
+      "file": "gl_win_casement.png",
+      "category": "window",
+      "family": "gl_win_casement",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 124,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_win_casement_lit",
+      "file": "gl_win_casement_lit.png",
+      "category": "window",
+      "family": "gl_win_casement_lit",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 124,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_win_shop_2x1",
+      "file": "gl_win_shop_2x1.png",
+      "category": "window",
+      "family": "gl_win_shop_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 420,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_win_factory_2x1",
+      "file": "gl_win_factory_2x1.png",
+      "category": "window",
+      "family": "gl_win_factory_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 420,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_door_terminal_2x1",
+      "file": "gl_door_terminal_2x1.png",
+      "category": "door",
+      "family": "gl_door_terminal_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 468,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_door_souq_2x1",
+      "file": "gl_door_souq_2x1.png",
+      "category": "door",
+      "family": "gl_door_souq_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 458,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_door_loading_2x1",
+      "file": "gl_door_loading_2x1.png",
+      "category": "door",
+      "family": "gl_door_loading_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 488,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_door_civic_2x1",
+      "file": "gl_door_civic_2x1.png",
+      "category": "door",
+      "family": "gl_door_civic_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 490,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_door_apt_1x1",
+      "file": "gl_door_apt_1x1.png",
+      "category": "door",
+      "family": "gl_door_apt_1x1",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 207,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_awning_teal_2x1",
+      "file": "gl_awning_teal_2x1.png",
+      "category": "awning",
+      "family": "gl_awning_teal_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 268,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_awning_blue_2x1",
+      "file": "gl_awning_blue_2x1.png",
+      "category": "awning",
+      "family": "gl_awning_blue_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 268,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_awning_red_2x1",
+      "file": "gl_awning_red_2x1.png",
+      "category": "awning",
+      "family": "gl_awning_red_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 268,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_sign_civic_2x1",
+      "file": "gl_sign_civic_2x1.png",
+      "category": "sign",
+      "family": "gl_sign_civic_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 300,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_sign_hospital_1x1",
+      "file": "gl_sign_hospital_1x1.png",
+      "category": "sign",
+      "family": "gl_sign_hospital_1x1",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 192,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_dome_2x2",
+      "file": "gl_prop_dome_2x2.png",
+      "category": "prop",
+      "family": "gl_prop_dome_2x2",
+      "w": 2,
+      "h": 2,
+      "opaquePx": 518,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_helipad_3x3",
+      "file": "gl_prop_helipad_3x3.png",
+      "category": "prop",
+      "family": "gl_prop_helipad_3x3",
+      "w": 3,
+      "h": 3,
+      "opaquePx": 1764,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_hvac",
+      "file": "gl_prop_hvac.png",
+      "category": "prop",
+      "family": "gl_prop_hvac",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 120,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_solar_2x1",
+      "file": "gl_prop_solar_2x1.png",
+      "category": "prop",
+      "family": "gl_prop_solar_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 308,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_cooling_tower_2x2",
+      "file": "gl_prop_cooling_tower_2x2.png",
+      "category": "prop",
+      "family": "gl_prop_cooling_tower_2x2",
+      "w": 2,
+      "h": 2,
+      "opaquePx": 801,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_penthouse_2x2",
+      "file": "gl_prop_penthouse_2x2.png",
+      "category": "prop",
+      "family": "gl_prop_penthouse_2x2",
+      "w": 2,
+      "h": 2,
+      "opaquePx": 756,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_skylight_2x1",
+      "file": "gl_prop_skylight_2x1.png",
+      "category": "prop",
+      "family": "gl_prop_skylight_2x1",
+      "w": 2,
+      "h": 1,
+      "opaquePx": 308,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_antenna",
+      "file": "gl_prop_antenna.png",
+      "category": "prop",
+      "family": "gl_prop_antenna",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 70,
+      "dark0Ratio": 0.0
+    },
+    {
+      "id": "gl_prop_sat_dish",
+      "file": "gl_prop_sat_dish.png",
+      "category": "prop",
+      "family": "gl_prop_sat_dish",
+      "w": 1,
+      "h": 1,
+      "opaquePx": 88,
+      "dark0Ratio": 0.0
+    }
+  ]
+}

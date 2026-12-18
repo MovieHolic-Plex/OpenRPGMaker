@@ -1,0 +1,105 @@
+[
+  {
+    "id": "sn-f18-tree-giant-frost-spruce",
+    "name": "거대 설원 눈덮인 북방 가문비나무",
+    "type": "prop",
+    "w": 4,
+    "h": 6,
+    "tags": [
+      "snow-north",
+      "prop",
+      "flora",
+      "tree",
+      "spruce",
+      "conifer",
+      "frost-pine",
+      "icicle"
+    ],
+    "description": "눈 덮인 뿌리 둔덕 위로 다섯 층의 짙은 청록 가문비 가지마다 순백의 눈 쿠션이 두툼하게 쌓이고 영롱한 고드름이 매달린 거대 북방 침엽수."
+  },
+  {
+    "id": "sn-f18-tree-winter-silver-birch",
+    "name": "상고대 은자작나무와 설원 화강암 바위",
+    "type": "prop",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "snow-north",
+      "prop",
+      "flora",
+      "tree",
+      "silver-birch",
+      "hoarfrost",
+      "boulder"
+    ],
+    "description": "하얀 수피와 숯빛 가로 피목이 선명한 갈래 줄기 위로 결정질 상고대 가지 수관이 겹겹이 피어나고 눈 덮인 피오르 화강암 바위가 곁들여진 겨울 은자작나무."
+  },
+  {
+    "id": "sn-f18-prop-glacial-ice-crystal-spire",
+    "name": "빙하 오로라 시안 얼음 수정 첨탑",
+    "type": "prop",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "snow-north",
+      "prop",
+      "landmark",
+      "ice-spire",
+      "crystal",
+      "glacier",
+      "aurora"
+    ],
+    "description": "바람에 깎인 설원 분화구와 깨진 암석 사이로 반투명한 빙하 얼음과 오로라 청록빛 육각 수정 기둥 일곱 줄기가 날카롭게 솟구친 빙하 결정 첨탑."
+  },
+  {
+    "id": "sn-f18-prop-viking-knotwork-stele",
+    "name": "바이킹 뱀매듭 나선 부조 선돌과 공양 화로",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "prop",
+      "monument",
+      "viking",
+      "stele",
+      "knotwork",
+      "shrine"
+    ],
+    "description": "순백의 눈 모자와 고드름을 이고 서 있는 피오르 화강암 선돌 정면에 시안·진홍빛 기하학 뱀매듭 8자 나선 부조가 새겨지고 앞에 청동 공양 대접이 놓인 북방 성소 비석."
+  },
+  {
+    "id": "sn-f18-prop-onsen-rock-pool",
+    "name": "설원 자연석 노천 온천탕과 편백 통",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "prop",
+      "onsen",
+      "hot-spring",
+      "rock-pool",
+      "bath",
+      "steam"
+    ],
+    "description": "눈 쌓인 피오르 자연석 바위 테두리와 나무 물받이 홈통 사이로 옥빛 온천수와 하얀 김이 피어오르고 바위 위에 편백 목욕통과 접힌 수건이 놓인 설원 노천탕."
+  },
+  {
+    "id": "sn-f18-prop-frozen-waterfall-cliff",
+    "name": "빙벽 고드름 커튼 화강암 절벽",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "prop",
+      "cliff",
+      "frozen-waterfall",
+      "icefall",
+      "icicle",
+      "granite"
+    ],
+    "description": "눈 덮인 상단 암반 수로에서 흘러내리다 두 단의 청백색 파이프 오르간 빙벽과 고드름 커튼으로 얼어붙어 하단 빙하 웅덩이로 떨어지는 험준한 화강암 절벽."
+  }
+]

@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "hunter_gate",
+  "totalPacks": 4,
+  "totalSprites": 330,
+  "totalTiles": 2557,
+  "packs": [
+    {
+      "category": "hg01_association_guild_hq",
+      "packId": "world-obj-hunter-gate-hg01",
+      "nameKo": "헌터 협회·S급 길드·감정소·강화실·연구소",
+      "sprites": 100,
+      "tiles": 732,
+      "sheetSize": [
+        384,
+        496
+      ],
+      "distDir": "tiledata/world-objects/hunter_gate/hg01_association_guild_hq/dist-pack"
+    },
+    {
+      "category": "hg02_gate_control_urban_raid",
+      "packId": "world-obj-hunter-gate-hg02",
+      "nameKo": "게이트 통제선·레드게이트·도심 브레이크·채굴·방송",
+      "sprites": 100,
+      "tiles": 785,
+      "sheetSize": [
+        384,
+        528
+      ],
+      "distDir": "tiledata/world-objects/hunter_gate/hg02_gate_control_urban_raid/dist-pack"
+    },
+    {
+      "category": "hg03_dungeon_rift_dimensions",
+      "packId": "world-obj-hunter-gate-hg03",
+      "nameKo": "블루/레드/이중/악마성/개미굴/그림자 던전·보스방",
+      "sprites": 100,
+      "tiles": 807,
+      "sheetSize": [
+        384,
+        544
+      ],
+      "distDir": "tiledata/world-objects/hunter_gate/hg03_dungeon_rift_dimensions/dist-pack"
+    },
+    {
+      "category": "hg04_awakener_life_tech",
+      "packId": "world-obj-hunter-gate-hg04",
+      "nameKo": "헌터 개인실·마력 발전소·암시장 브로커",
+      "sprites": 30,
+      "tiles": 233,
+      "sheetSize": [
+        384,
+        160
+      ],
+      "distDir": "tiledata/world-objects/hunter_gate/hg04_awakener_life_tech/dist-pack"
+    }
+  ]
+}

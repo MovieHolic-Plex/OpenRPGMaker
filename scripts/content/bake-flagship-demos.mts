@@ -52,19 +52,9 @@ async function buildSingleDemo(id: FlagshipDemoId): Promise<FlagshipDemoBuildRes
       result = createEmeraldCrownFlagshipDemo();
       break;
     }
-    case "shitamachi-fourth-season": {
-      const { createShitamachiFourthSeasonFlagshipDemo } = await import("@/project/flagship/shitamachiFourthSeason");
-      result = createShitamachiFourthSeasonFlagshipDemo();
-      break;
-    }
-    case "first-love": {
-      const { createFirstLoveFlagshipDemo } = await import("@/project/flagship/firstLove");
-      result = createFirstLoveFlagshipDemo();
-      break;
-    }
-    case "maou-konbini": {
-      const { createMaouKonbiniFlagshipDemo } = await import("@/project/flagship/maouKonbini");
-      result = createMaouKonbiniFlagshipDemo();
+    case "festival-heart": {
+      const { createFestivalHeartFlagshipDemo } = await import("@/project/flagship/festivalHeart");
+      result = createFestivalHeartFlagshipDemo();
       break;
     }
     default: {

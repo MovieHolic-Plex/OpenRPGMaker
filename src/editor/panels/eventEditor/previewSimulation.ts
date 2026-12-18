@@ -182,6 +182,17 @@ function walkWithSimulation(
     const path = [...pathPrefix, index];
     const stateBefore = cloneState(state);
 
+    if (command.kind === "chance") {
+      steps.push({ command, depth, branchLabel, simState: stateBefore, skipped, path });
+      for (const branch of eventCommandBranches(command)) {
+        walkWithSimulation(
+          branch.commands, depth + 1, cloneState(state), steps, hostEventId, branch.label,
+          [...path, branch.branchIndex], mapId, true,
+        );
+      }
+      continue;
+    }
+
     if (command.kind === "fork" && !skipped) {
       const taken = evalForkCondition(command.condition, state, hostEventId, mapId);
       steps.push({ command, depth, branchLabel, simState: stateBefore, forkTaken: taken, skipped, path });

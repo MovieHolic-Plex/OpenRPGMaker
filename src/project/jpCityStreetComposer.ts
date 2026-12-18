@@ -138,7 +138,7 @@ const PROP_SIZE: Readonly<Record<string, readonly [number, number]>> = {
   "jp-prop-blade-sign-0": [1, 3], "jp-prop-blade-sign-1": [1, 3], "jp-prop-street-flag": [1, 3], "jp-prop-bike-cluster": [3, 1], "jp-prop-cat-sit": [1, 1], "jp-prop-cat-loaf": [1, 1], "jp-prop-neon-stack-0": [2, 8], "jp-prop-neon-stack-1": [2, 10], "jp-prop-neon-stack-2": [2, 6], "jp-prop-led-tower-0": [3, 8], "jp-prop-smoking-area": [2, 2], "jp-prop-vend-pair": [3, 2],
   "jp-prop-nobori-aka": [1, 2], "jp-prop-nobori-sora": [1, 2], "jp-prop-nobori-midori": [1, 2], "jp-hokora-jizo": [2, 2],
   "jp-prop-tree-zelkova": [4, 6], "jp-prop-tree-ginkgo": [4, 6], "jp-prop-tree-sakura": [4, 6], "jp-road-signal-ped": [1, 2], "jp-road-signal-ped-green": [1, 2],
-  "jp-c-car-white": [4, 2], "jp-c-car-silver": [4, 2], "jp-c-car-black": [4, 2], "jp-c-car-red": [4, 2], "jp-c-car-blue": [4, 2],
+  "jp-veh-keitora-a": [4, 2], "jp-veh-keitora-b": [4, 2], "jp-veh-keitora-c": [4, 2], "jp-c-car-red": [4, 2], "jp-c-car-blue": [4, 2],
   "jp-c-tree-zelkova": [3, 4], "jp-c-tree-ginkgo": [3, 4], "jp-c-tree-sakura": [3, 4],
   "jp-c-bike-sora": [2, 2], "jp-c-bike-aka": [2, 2], "jp-c-bike-midori": [2, 2],
   "jp-c-vending-aka": [2, 2], "jp-c-vending-sora": [2, 2], "jp-c-vending-midori": [2, 2],
@@ -598,7 +598,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
       x += hw;
     }
   };
-  const carsYard = ["jp-c-car-white", "jp-c-car-silver", "jp-c-car-black", "jp-c-car-blue", "jp-c-car-red"];
+  const carsYard = ["jp-veh-keitora-a", "jp-veh-keitora-b", "jp-veh-keitora-c", "jp-c-car-blue", "jp-c-car-red"];
   // 건물 사이 빈터(yard)는 구성이 다 정해진 뒤(가로등·전봇대 자리 확정 뒤)에 칠한다 — 기둥이 선 빈터는 잔디를 걷어 낸다(기둥 머리가 풀밭 위에 뜨던 문제).
   interface YardDesc { gx: number; gw: number; foot: number; top: number; paver: boolean; parking: boolean; car: string; tree: string; noLawn: boolean }
   const yardDescs: YardDesc[] = [];
@@ -831,7 +831,7 @@ export function planJpCityStreet(opts: ComposeOptions): JpStreetPlan {
   });
 
   // ── 5. 차·노면: 큰길마다 일방통행 한 줄(중앙선 없음), 길 위 「30」 표시.
-  const cars = ["jp-c-car-white", "jp-c-car-silver", "jp-c-car-black", "jp-c-car-red", "jp-c-car-blue"];
+  const cars = ["jp-veh-keitora-a", "jp-veh-keitora-b", "jp-veh-keitora-c", "jp-c-car-red", "jp-c-car-blue"];
   bands.forEach((b, bi) => {
     if (!b.gap || b.gap.river || flavor) return;                   // 변형 골목에는 「30」 노면 표시·차를 두지 않는다
     const eastbound = rng() < 0.5;

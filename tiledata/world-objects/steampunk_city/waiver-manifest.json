@@ -1,0 +1,185 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-steampunk-city-topoff-sp01-2026-12-11 (30 Carbon Medium 1-pass steampunk_city sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-blr.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-blr"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-grs.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-grs"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-dsk.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-tsl.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-tsl"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-aut.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-aut"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-prs.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-prs"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-pip.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-pip"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-cab.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-cab"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-clk.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-clk"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b01/pieces/sp-w01-eng-grd.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-eng-grd"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-mst.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-mst"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-prp.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-prp"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-hlm.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-hlm"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-tnk.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-crn.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-crn"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-skf.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-skf"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-gnd.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-gnd"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-map.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-map"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-sgn.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b02/pieces/sp-w01-air-pad.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-air-pad"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-car.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-car"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-lmp.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-fnt.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-ksk.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-ksk"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-vnd.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-vnd"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-tel.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-tel"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-bnc.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-box.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-box"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-caf.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-caf"
+    },
+    {
+      "png": "tiledata/world-objects/steampunk_city/sp01_clockwork_airship_brassworks/sp01_b03/pieces/sp-w01-cty-mnh.png",
+      "kind": "other",
+      "chipset": "steampunk_city",
+      "label": "steampunk_city/world_objects/sp01_clockwork_airship_brassworks/sp-w01-cty-mnh"
+    }
+  ]
+}

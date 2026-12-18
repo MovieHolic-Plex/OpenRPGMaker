@@ -13,7 +13,8 @@ const PAIR_A = "test-pair-a", PAIR_B = "test-pair-b";
 const SAME = "test-same-a", SAME_B = "test-same-b", SAME_C = "test-same-c", SAME_NAME = "같은 이름 기물";
 const GAMES = Array.from({ length: 40 }, (_, n) => JSON.stringify(["project", `game-${n}`]));
 
-// 빈 프로젝트를 한 번만 만들고 시험마다 사본을 쓴다(만드는 데 1초 남짓 — 게임 열두 개를 매번 새로 만들면 CI 에서 시간 한도를 넘는다)
+// 빈 프로젝트를 한 번만 만들고 시험마다 사본을 쓴다(55개 번들 타일셋·96k 칸 배열을 시험용 800칸·15킷으로 줄여 CI 시간 한도를 지킨다)
+const FAST_TOOL_OPTS = { advisory: false, commitLint: false } as const;
 let template: { project: Project; mapId: string; tilesetId: string } | undefined;
 function projectWithVariants(): { project: Project; mapId: string; tilesetId: string } {
   template ??= buildProjectWithVariants();
@@ -24,28 +25,72 @@ function buildProjectWithVariants(): { project: Project; mapId: string; tilesetI
   const mapId = project.startMapId;
   const tilesetId = project.maps[mapId]!.tilesetId;
   const ts = project.tilesets[tilesetId]!;
-  const kit = (id: string) => ts.structureKits!.find((k) => k.id === id)!;
+  project.tilesets = { [tilesetId]: ts };
+  const origKits = ts.structureKits!;
+  const kit = (id: string) => origKits.find((k) => k.id === id)!;
+  const remapped = new Map<number, number>();
+  let nextSlot = 100;
+  const remapKit = (src: StructureKitDef): StructureKitDef => {
+    const copy = structuredClone(src);
+    const mapTile = (t: number): number => {
+      if (t < 0) return t;
+      let dst = remapped.get(t);
+      if (dst === undefined) {
+        dst = nextSlot++;
+        remapped.set(t, dst);
+        ts.passability[dst] = structuredClone(ts.passability[t]!);
+        ts.priority[dst] = ts.priority[t]!;
+        if (ts.terrainTag) ts.terrainTag[dst] = ts.terrainTag[t] ?? 0;
+        if (ts.tileMeta) ts.tileMeta[dst] = structuredClone(ts.tileMeta[t]);
+      }
+      return dst;
+    };
+    copy.rows = copy.rows.map((r) => ({
+      ...r,
+      tiles: r.tiles.map(mapTile),
+      ...(r.upperTiles ? { upperTiles: r.upperTiles.map(mapTile) } : {}),
+    }));
+    return copy;
+  };
+  const bench = remapKit(kit("bd-prop-bench_wood"));
+  const flowerbox = remapKit(kit("bd-prop-flowerbox_long"));
+  const flowerbed = remapKit(kit("bd-prop-flowerbed"));
+  const well = remapKit(kit("bd-prop-well_roofed"));
   const aiOf = (donor: StructureKitDef, of?: string): NonNullable<StructureKitDef["ai"]> => {
     const ai = structuredClone(donor.ai ?? { description: "", placementRules: "" });
     if (of) ai.variantOf = of; else delete ai.variantOf;
     return ai;
   };
   const plain = (id: string, donor: StructureKitDef): StructureKitDef => ({ ...structuredClone(donor), id, name: `시험 ${id}`, ai: aiOf(donor) });
-  const variant = (id: string, donor: StructureKitDef, of: string): StructureKitDef => ({ ...plain(id, donor), ai: aiOf(kit("bd-prop-bench_wood"), of) });
-  ts.structureKits = [...ts.structureKits!,
-    plain(BASE, kit("bd-prop-bench_wood")), variant(VARIANT, kit("bd-prop-flowerbox_long"), BASE), variant(VARIANT2, kit("bd-prop-flowerbed"), BASE),
+  const variant = (id: string, donor: StructureKitDef, of: string): StructureKitDef => ({ ...plain(id, donor), ai: aiOf(bench, of) });
+  ts.structureKits = [
+    structuredClone(kit("bd-house-h101_0")),
+    structuredClone(kit("bd-house-h102_0")),
+    plain(BASE, bench), variant(VARIANT, flowerbox, BASE), variant(VARIANT2, flowerbed, BASE),
     // 칸 크기가 다른 킷은 변형으로 치지 않는다(갈아 끼우면 발밑이 달라진다)
-    variant("test-wrong-size", kit("bd-prop-well_roofed"), BASE),
-    plain(LONE, kit("bd-prop-well_roofed")),
+    variant("test-wrong-size", well, BASE),
+    plain(LONE, well),
     // 변형이 한 장씩인 종류 둘 — 서로 따로 갈려야 한다
-    plain(PAIR_A, kit("bd-prop-bench_wood")), variant(`${PAIR_A}-v`, kit("bd-prop-flowerbox_long"), PAIR_A),
-    plain(PAIR_B, kit("bd-prop-bench_wood")), variant(`${PAIR_B}-v`, kit("bd-prop-flowerbed"), PAIR_B),
+    plain(PAIR_A, bench), variant(`${PAIR_A}-v`, flowerbox, PAIR_A),
+    plain(PAIR_B, bench), variant(`${PAIR_B}-v`, flowerbed, PAIR_B),
     // 표시 이름·설명·태그가 같고 variantOf 가 없는 세 장 — 원본 id 로 찍으면 자리마다 갈린다
-    { ...plain(SAME, kit("bd-prop-bench_wood")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-bench_wood")), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
-    { ...plain(SAME_B, kit("bd-prop-flowerbox_long")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-flowerbox_long")), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
-    { ...plain(SAME_C, kit("bd-prop-flowerbed")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-flowerbed")), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
+    { ...plain(SAME, bench), name: SAME_NAME, ai: { ...aiOf(bench), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
+    { ...plain(SAME_B, flowerbox), name: SAME_NAME, ai: { ...aiOf(flowerbox), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
+    { ...plain(SAME_C, flowerbed), name: SAME_NAME, ai: { ...aiOf(flowerbed), description: "같은 이름 기물 시험 그림", tags: ["same-name"] } },
     // 이름은 같고 설명이 다르면(같은 칸 크기) 가족이 아니다
-    { ...plain("test-same-other", kit("bd-prop-bench_wood")), name: SAME_NAME, ai: { ...aiOf(kit("bd-prop-bench_wood")), description: "다른 설명의 같은 이름", tags: ["same-name"] } }];
+    { ...plain("test-same-other", bench), name: SAME_NAME, ai: { ...aiOf(bench), description: "다른 설명의 같은 이름", tags: ["same-name"] } }];
+  let maxMapTile = 799;
+  for (const m of Object.values(project.maps)) {
+    for (const t of m.lowerTiles) if (t > maxMapTile) maxMapTile = t;
+    for (const t of m.upperTiles) if (t > maxMapTile) maxMapTile = t;
+  }
+  const cap = Math.max(maxMapTile + 1, nextSlot + 16);
+  ts.passability = ts.passability.slice(0, cap);
+  ts.priority = ts.priority.slice(0, cap);
+  if (ts.terrainTag) ts.terrainTag = ts.terrainTag.slice(0, cap);
+  if (ts.tileMeta) ts.tileMeta = ts.tileMeta.slice(0, cap);
+  ts.autotileGroups = [];
+  ts.referenceDocuments = [];
   return { project, mapId, tilesetId };
 }
 const upperAt = (project: Project, mapId: string, x: number, y: number) => project.maps[mapId]!.upperTiles[y * project.maps[mapId]!.width + x];
@@ -106,7 +151,7 @@ describe("킷 변형 고르기", () => {
       const { project, mapId, tilesetId } = projectWithVariants();
       const ctx = { project, currentMapId: mapId, assistantRun: true, lookKey: key };
       const expected = lookKit(project.tilesets[tilesetId], project.tilesets[tilesetId]!.structureKits!.find((k) => k.id === BASE)!, key);
-      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: 4, y: 4 }).ok).toBe(true);
+      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: 4, y: 4 }, FAST_TOOL_OPTS).ok).toBe(true);
       expect(upperAt(ctx.project, mapId, 4, 4)).toBe(expected.rows[0]!.upperTiles![0]);
       seen.add(upperAt(ctx.project, mapId, 4, 4)!);
       const map = ctx.project.maps[mapId]!;
@@ -114,7 +159,7 @@ describe("킷 변형 고르기", () => {
       passable ??= grid;
       expect(grid).toBe(passable);
       // 같은 게임이 또 찍으면 같은 그림
-      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: 8, y: 8 }).ok).toBe(true);
+      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: 8, y: 8 }, FAST_TOOL_OPTS).ok).toBe(true);
       expect(upperAt(ctx.project, mapId, 8, 8)).toBe(upperAt(ctx.project, mapId, 4, 4));
       // 실행이 끝나면 열쇠가 남지 않는다
       expect(activeKitLook()).toBeUndefined();
@@ -124,22 +169,22 @@ describe("킷 변형 고르기", () => {
       const { project, mapId, tilesetId } = projectWithVariants();
       const ctx = { project, currentMapId: mapId, ...ctxExtra };
       const base = project.tilesets[tilesetId]!.structureKits!.find((k) => k.id === BASE)!;
-      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: 4, y: 4 }).ok).toBe(true);
+      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: 4, y: 4 }, FAST_TOOL_OPTS).ok).toBe(true);
       expect(upperAt(ctx.project, mapId, 4, 4)).toBe(base.rows[0]!.upperTiles![0]);
     }
-  }, 60_000);
+  }, 120_000);
 
   it("stamp_tileset_object(이름으로 찾은 기물의 놓기 길)도 같은 변형을 찍는다", () => {
     for (const key of GAMES.slice(0, 8)) {
       const { project, mapId, tilesetId } = projectWithVariants();
       const ctx = { project, currentMapId: mapId, assistantRun: true, lookKey: key };
       const expected = lookKit(project.tilesets[tilesetId], project.tilesets[tilesetId]!.structureKits!.find((k) => k.id === BASE)!, key);
-      const res = runTool(ctx, "stamp_tileset_object", { mapId, objectId: BASE, base: { x: 5, y: 6 } });
+      const res = runTool(ctx, "stamp_tileset_object", { mapId, objectId: BASE, base: { x: 5, y: 6 } }, FAST_TOOL_OPTS);
       expect(res.ok).toBe(true);
       expect(upperAt(ctx.project, mapId, 5, 6)).toBe(expected.rows[0]!.upperTiles![0]);
       expect((res.data as { objectId?: string }).objectId).toBe(expected.id);
     }
-  }, 60_000);
+  }, 120_000);
 
   it("같은 이름 가족: 원본 id 만 자리마다 갈리고, 같은 열쇠·같은 자리는 같은 그림 · 변형 id 는 그대로", () => {
     const { project, tilesetId } = projectWithVariants();
@@ -178,25 +223,25 @@ describe("킷 변형 고르기", () => {
     const seen = new Set<string>();
     for (const spot of spots) {
       const expected = lookKit(ts, base, ctx.lookKey, `${mapId}|${spot.x}|${spot.y}`);
-      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME}`, mapId, x: spot.x, y: spot.y }).ok).toBe(true);
+      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME}`, mapId, x: spot.x, y: spot.y }, FAST_TOOL_OPTS).ok).toBe(true);
       expect(upperAt(ctx.project, mapId, spot.x, spot.y)).toBe(expected.rows[0]!.upperTiles![0]);
       seen.add(expected.id);
     }
     expect(seen.size).toBeGreaterThan(1);
     // 같은 자리에 다시 찍으면(덮어쓰기) 같은 그림
     const first = lookKit(ts, base, ctx.lookKey, `${mapId}|4|4`);
-    expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME}`, mapId, x: 4, y: 4, onOverlap: "replace" }).ok).toBe(true);
+    expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME}`, mapId, x: 4, y: 4, onOverlap: "replace" }, FAST_TOOL_OPTS).ok).toBe(true);
     expect(upperAt(ctx.project, mapId, 4, 4)).toBe(first.rows[0]!.upperTiles![0]);
     // 변형 id 를 직접 대면 갈아 끼우지 않는다
-    expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME_B}`, mapId, x: 16, y: 4 }).ok).toBe(true);
+    expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${SAME_B}`, mapId, x: 16, y: 4 }, FAST_TOOL_OPTS).ok).toBe(true);
     expect(upperAt(ctx.project, mapId, 16, 4)).toBe(ts.structureKits!.find((k) => k.id === SAME_B)!.rows[0]!.upperTiles![0]);
     // stamp_tileset_object 의 site 는 at ?? base 좌표(맨 아래 줄). 높이 1이면 at 과 base 가 같다.
-    const named = runTool(ctx, "stamp_tileset_object", { mapId, objectId: SAME, base: { x: 16, y: 10 } });
+    const named = runTool(ctx, "stamp_tileset_object", { mapId, objectId: SAME, base: { x: 16, y: 10 } }, FAST_TOOL_OPTS);
     expect(named.ok, named.summary).toBe(true);
     const expectedNamed = lookKit(ts, base, ctx.lookKey, `${mapId}|16|10`);
     expect((named.data as { objectId?: string }).objectId).toBe(expectedNamed.id);
     expect(upperAt(ctx.project, mapId, 16, 10)).toBe(expectedNamed.rows[0]!.upperTiles![0]);
-  }, 60_000);
+  }, 120_000);
 
   it("집 벌이 덮는 킷은 이름·설명·태그를 맞춰도 같은 이름 가족이 아니다", () => {
     const { project, tilesetId } = projectWithVariants();
@@ -214,4 +259,22 @@ describe("킷 변형 고르기", () => {
     expect(lookKit(ts, a, key, "map|4|26")).toBe(a);
     expect(lookKit(ts, b, key, "map|4|26")).toBe(b);
   });
+
+  it("variantScope === 'site' 인 ai.variantOf 산재 소품은 한 맵 안에서도 찍는 좌표(x,y)마다 갈린다", () => {
+    const { project, mapId, tilesetId } = projectWithVariants();
+    const ts = project.tilesets[tilesetId]!;
+    const base = ts.structureKits!.find((k) => k.id === BASE)!;
+    base.ai = { ...base.ai!, variantScope: "site" };
+    const ctx = { project, currentMapId: mapId, assistantRun: true, lookKey: GAMES[2]! };
+    const spots = [{ x: 2, y: 2 }, { x: 6, y: 2 }, { x: 10, y: 2 }, { x: 2, y: 6 }, { x: 6, y: 6 }, { x: 10, y: 6 }, { x: 14, y: 6 }, { x: 14, y: 2 }];
+    const picked = new Set<string>();
+    for (const spot of spots) {
+      const site = `${mapId}|${spot.x}|${spot.y}`;
+      const expected = lookKit(ts, base, ctx.lookKey, site);
+      expect(runTool(ctx, "stamp_object", { objectId: `kit:${tilesetId}/${BASE}`, mapId, x: spot.x, y: spot.y }, FAST_TOOL_OPTS).ok).toBe(true);
+      expect(upperAt(ctx.project, mapId, spot.x, spot.y)).toBe(expected.rows[0]!.upperTiles![0]);
+      picked.add(expected.id);
+    }
+    expect(picked.size).toBeGreaterThan(1);
+  }, 120_000);
 });

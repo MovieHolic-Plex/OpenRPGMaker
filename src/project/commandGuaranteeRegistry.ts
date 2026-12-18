@@ -114,6 +114,7 @@ export const COMMAND_GUARANTEES = {
   choices: guarantee("dialogue", { ...playerPause, quick: true, support: troopFull }),
   presentItem: guarantee("dialogue", playerPause),
   fork: guarantee("controlFlow", { quick: true, support: troopFull }),
+  chance: guarantee("controlFlow", { quick: true, support: troopFull }),
   wait: guarantee("controlFlow", { ...playerPause, support: troopFull }),
   inputWait: guarantee("dialogue", { ...playerPause, support: troopFull }),
   inputNumber: guarantee("dialogue", playerPause),

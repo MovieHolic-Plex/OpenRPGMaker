@@ -20,7 +20,8 @@ import {
 import { isLoopingChannel, volumeGroupForChannel, type AudioVolumeGroup } from "./audioResources";
 
 import { WeatherAudio } from "./weatherAudio";
-import { canUseGaplessLoop, GaplessLoopAudio } from "./gaplessLoop";
+import { canUseGaplessLoop, GaplessLoopAudio, type GaplessLoopPoints } from "./gaplessLoop";
+import { ASTRA_OST_LOOP_POINTS } from "@/assets/astraOstAssets";
 import { preloadedAudioUrl } from "@/player/preloadedAudio";
 import { setBattleSfxContextProvider, setBattleSfxVolume, unlockBattleSfx } from "@/player/battleSfx";
 import { listAudioFailures, mediaErrorReason, recordAudioFailure, type AudioFailure } from "./audioFailureLog";
@@ -49,6 +50,18 @@ export interface AudioPlayOptions {
    * 생략하면 예전처럼 pan 이 이후 재생의 기본 밸런스가 된다(명령 「밸런스」 계약).
    */
   readonly positional?: boolean;
+  /** 재생을 시작할 오프셋(초). 전투 후 필드 BGM 이어서 재생 등에 쓴다. */
+  readonly startAtSec?: number;
+  /** Gapless 루프 시작점(초). 생략 시 ASTRA_OST_LOOP_POINTS 카탈로그를 자동 조회한다. */
+  readonly loopStartSec?: number;
+  /** Gapless 루프 끝점(초). 생략 시 트랙 끝까지. */
+  readonly loopEndSec?: number;
+}
+
+interface LoopPlayMeta {
+  readonly startAtSec?: number;
+  readonly loopStartSec?: number;
+  readonly loopEndSec?: number;
 }
 
 // 브라우저 QA 가 읽는 현재 적용값 스냅숏.
@@ -113,6 +126,7 @@ export class AudioEngine {
   private unlockRequested = false;
   private readonly blockedTracks = new Set<ManagedTrack>();
   private readonly mediaCleanup = new WeakMap<TrackAudio, () => void>();
+  private readonly requestMeta = new WeakMap<AudioRequest, LoopPlayMeta>();
   private readonly warnedMissing: Set<string> = new Set();
   // WebAudio 팬 그래프는 **지연 생성**한다: pan 이 0 이 아닌 요청이 처음 올 때만 만든다.
   // AudioContext 가 없거나 createMediaElementSource 가 던지는 환경(jsdom/happy-dom)에서는
@@ -291,6 +305,14 @@ export class AudioEngine {
     return this.fadeInMs;
   }
 
+  /** 현재 루프 채널(BGM/BGS/ambient)의 재생 위치(초). 재생 중이 아니면 0. */
+  getChannelPosition(channel: AudioChannel): number {
+    const track = this.loopTracks.get(channel);
+    if (!track) return 0;
+    const pos = track.audio.currentTime;
+    return Number.isFinite(pos) && pos > 0 ? pos : 0;
+  }
+
   // 브라우저 QA 훅이 읽는 현재 적용값.
   audioStateSnapshot(): AudioStateSnapshot {
     return {
@@ -323,6 +345,13 @@ export class AudioEngine {
       ...(pan === undefined ? {} : { pan }),
       ...(positional ? { positional } : {}),
     };
+    if (options?.startAtSec !== undefined || options?.loopStartSec !== undefined || options?.loopEndSec !== undefined) {
+      this.requestMeta.set(request, {
+        ...(options.startAtSec === undefined ? {} : { startAtSec: options.startAtSec }),
+        ...(options.loopStartSec === undefined ? {} : { loopStartSec: options.loopStartSec }),
+        ...(options.loopEndSec === undefined ? {} : { loopEndSec: options.loopEndSec }),
+      });
+    }
     const { state, immediate } = requestAudio(this.queue, request);
     this.queue = state;
     if (immediate) this.playNow(immediate);
@@ -462,7 +491,22 @@ export class AudioEngine {
       this.loopTracks.delete(request.channel);
       this.fadeOutAndDispose(existing, DEFAULT_FADE_MS);
     }
-    const audio = request.channel === "bgs" ? this.createGaplessLoop(request.url, playbackRate, pan) : this.createElement(request.url, true, playbackRate, pan);
+    const meta = this.requestMeta.get(request);
+    const catalogLoop = request.channel === "bgm" ? ASTRA_OST_LOOP_POINTS[request.resourceId] : undefined;
+    const loopStartSec = meta?.loopStartSec ?? catalogLoop?.startSec;
+    const loopEndSec = meta?.loopEndSec ?? catalogLoop?.endSec;
+    const loopPoints: GaplessLoopPoints | undefined =
+      loopStartSec !== undefined
+        ? { startSec: loopStartSec, ...(loopEndSec === undefined ? {} : { endSec: loopEndSec }) }
+        : undefined;
+    const startAtSec =
+      meta?.startAtSec !== undefined && Number.isFinite(meta.startAtSec) && meta.startAtSec > 0
+        ? meta.startAtSec
+        : undefined;
+    const useGapless = request.channel === "bgs" || request.channel === "bgm";
+    const audio = useGapless
+      ? this.createGaplessLoop(request.url, playbackRate, pan, loopPoints, startAtSec)
+      : this.createElement(request.url, true, playbackRate, pan, startAtSec);
     audio.volume = 0;
     const track: ManagedTrack = {
       channel: request.channel,
@@ -502,24 +546,55 @@ export class AudioEngine {
     this.startPlayback(track);
   }
 
-  private createElement(url: string, loop: boolean, playbackRate: number, pan: number): HTMLAudioElement {
+  private createElement(url: string, loop: boolean, playbackRate: number, pan: number, startAtSec?: number): HTMLAudioElement {
     // 웹 판본이 시작 전에 받아 쥔 소리(scenePreload.ts)면 그 바이트로 바로 재생한다.
     const audio = new Audio(preloadedAudioUrl(url) ?? url);
     audio.loop = loop;
     audio.preload = "auto";
     audio.playbackRate = playbackRate;
+    if (startAtSec !== undefined && startAtSec > 0) {
+      try {
+        audio.currentTime = startAtSec;
+      } catch {
+        // 메타데이터 로드 전에는 예외를 던질 수 있으므로 loadedmetadata 에서 한 번 더 맞춘다.
+      }
+      if (typeof audio.addEventListener === "function") {
+        const applyOffset = (): void => {
+          audio.removeEventListener("loadedmetadata", applyOffset);
+          try {
+            if (audio.duration > 0 && Number.isFinite(audio.duration)) {
+              audio.currentTime = startAtSec % audio.duration;
+            } else {
+              audio.currentTime = startAtSec;
+            }
+          } catch {
+            /* ignore */
+          }
+        };
+        audio.addEventListener("loadedmetadata", applyOffset);
+      }
+    }
     this.applyPan(audio, pan);
     this.attachToDocument(audio);
     return audio;
   }
 
-  // 환경음 루프: <audio loop> 는 감는 자리에서 끊긴다(gaplessLoop.ts 실측). WebAudio 가 없으면 예전 요소로.
-  private createGaplessLoop(url: string, playbackRate: number, pan: number): TrackAudio {
+  // BGM/BGS 루프: <audio loop> 는 감는 자리에서 끊긴다(gaplessLoop.ts 실측). WebAudio 가 없으면 예전 요소로.
+  private createGaplessLoop(
+    url: string,
+    playbackRate: number,
+    pan: number,
+    loopPoints?: GaplessLoopPoints,
+    startAtSec?: number,
+  ): TrackAudio {
     const context = this.ensureAudioContext();
-    if (!canUseGaplessLoop(context)) return this.createElement(url, true, playbackRate, pan);
-    const audio = new GaplessLoopAudio(context, preloadedAudioUrl(url) ?? url);
+    if (!canUseGaplessLoop(context)) return this.createElement(url, true, playbackRate, pan, startAtSec);
+    const audio = new GaplessLoopAudio(context, preloadedAudioUrl(url) ?? url, loopPoints);
     audio.playbackRate = playbackRate;
     audio.setPan(pan);
+    if (startAtSec !== undefined && startAtSec > 0) {
+      audio.currentTime = startAtSec;
+    }
     return audio;
   }
 

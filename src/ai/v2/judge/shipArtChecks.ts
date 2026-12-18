@@ -10,10 +10,17 @@ import { Obj, ShipBlocker } from "./shipCheckReads";
  * 하늘만 있는 일반 배경 층(oprn-pano-*·편집기 기본 타이틀) — 장소가 아니다. 밤하늘·별·노을·맑은 하늘·구름·바다 수면뿐이다.
  * 도시 실루엣 층(skyline·city)은 장소로 친다.
  */
-const SKY_ONLY = /^oprn-pano-(night|sky-day(?!-city)|sunset(?!-skyline)|clouds|sea)/u;
+const SKY_ONLY_PREFIXES = [
+  "oprn-pano-night",
+  "oprn-pano-sky-day",
+  "oprn-pano-sunset",
+  "oprn-pano-clouds",
+  "oprn-pano-sea",
+] as const;
 
 export function isSkyOnlyImage(id: string | undefined): boolean {
-  return !!id && SKY_ONLY.test(id) && !/city|skyline/u.test(id);
+  if (!id || id.includes("city") || id.includes("skyline")) return false;
+  return SKY_ONLY_PREFIXES.some((prefix) => id.startsWith(prefix));
 }
 
 /** 오프닝 장면 하나가 «장소»를 보이는가: 맵 그대로(map-view)·장소 스틸·올린 그림이면 그렇다, 하늘 층·글 장면뿐이면 아니다. */
@@ -123,13 +130,20 @@ export function titleMismatch(project: Project): ShipBlocker[] {
 export function openingMissing(project: Project): ShipBlocker[] {
   const op = (project.system as unknown as Obj).opening as Obj | undefined;
   // 장면은 글이 있거나 그림(resourceId)·애니메틱 구성이 있어야 센다 — 빈 글 장면 둘로 관문을 통과하지 못하게.
-  const scenes = ((op?.scenes as Obj[] | undefined) ?? []).filter((sc) => String(sc.narration ?? "").trim() || sc.resourceId || sc.composition).length;
+  // 3D/2.5D 엔진(compose_3d_opening)은 단일 scene 안에 여러 3D shot(composition.engine3d.shots)을 담으므로 shot 단위를 함께 센다.
+  const validScenes = ((op?.scenes as Obj[] | undefined) ?? []).filter((sc) => String(sc.narration ?? "").trim() || sc.resourceId || sc.composition);
+  const sceneUnits = validScenes.reduce((sum, sc) => {
+    const comp = sc.composition as Obj | undefined;
+    const engine3d = comp?.engine3d as Obj | undefined;
+    const shots3d = Array.isArray(engine3d?.shots) ? engine3d.shots.length : 0;
+    return sum + Math.max(1, shots3d);
+  }, 0);
   const staged = !!op?.stage;
-  if (op && op.enabled !== false && (scenes >= 2 || staged)) return [];
+  if (op && op.enabled !== false && (sceneUnits >= 2 || staged)) return [];
   return [{
     id: "opening-missing",
-    message: `이 게임에는 오프닝이 없다(${!op || op.enabled === false ? "꺼져 있다" : `장면이 ${scenes}개뿐이다(둘 이상 필요)`}) — 새 게임을 누르면 설명 없이 곧바로 필드가 열린다. plan_opening·set_opening 으로 이 게임의 오프닝(장면 둘 이상, 첫 장면부터 이 이야기)을 짓고 {enabled:true} 로 둔다. 맵 위 무대는 author_opening_stage 로도 된다.`,
-    evidence: `opening.enabled=${String(op?.enabled)} scenes=${scenes} stage=${staged}`,
+    message: `이 게임에는 오프닝이 없다(${!op || op.enabled === false ? "꺼져 있다" : `장면/샷이 ${sceneUnits}개뿐이다(둘 이상 필요)`}) — 새 게임을 누르면 설명 없이 곧바로 필드가 열린다. recommend_opening_engine 으로 이 게임 분위기에 맞는 연출을 골라 compose_3d_opening(3D/2.5D 5대 엔진), compose_opening(2D 60기법·에디토리얼 OP·자유 레이어), author_opening_stage(실제 맵 라이브 무대), make_opening_storybook(넘김형 그림책) 중 어울리는 방식으로 짓고 {enabled:true} 로 둔다.`,
+    evidence: `opening.enabled=${String(op?.enabled)} scenes=${validScenes.length} units=${sceneUnits} stage=${staged}`,
   }];
 }
 
@@ -142,7 +156,15 @@ export function bundledPictureLeft(project: Project): ShipBlocker[] {
   const out: ShipBlocker[] = [];
   // 연애 키아트는 «연애 게임»에서만 예외다 — 학교 추리 게임이 엔딩에 oprn-title-romance-school 을 걸어 통과했다(2026-11-09 b1 school-1 재실행).
   const romance = isRomanceTitleTarget(project);
-  const bundled = (id: string | undefined): id is string => !!id && isBundledPictureId(id, project) && !(romance && ROMANCE_TITLE_BACKGROUNDS.includes(id));
+  const nonCampusSetting = /(?:일본|축제|신사|전철|도쿄|조선|한양|궁궐|무림|무협|객잔|사이버펑크|네온|우주|정거장|관측소|무도회|귀족|마법|도서관|농장|비공정|하늘섬|눈보라|산장|설원)/u.test(
+    `${project.meta?.title ?? ""} ${project.gameBlueprint?.title ?? ""} ${project.gameBlueprint?.playerGoal ?? ""} ${Object.values(project.maps).map((m) => m.name).join(" ")}`,
+  );
+  const romanceBackdropAllowed = (id: string): boolean => {
+    if (!romance || !ROMANCE_TITLE_BACKGROUNDS.includes(id)) return false;
+    if (id === "oprn-title-romance-campus" && nonCampusSetting) return false;
+    return true;
+  };
+  const bundled = (id: string | undefined): id is string => !!id && isBundledPictureId(id, project) && !romanceBackdropAllowed(id);
   // 아직 아무것도 짓지 않은 빈 맵의 화면은 단색이라 «이 게임의 그림»이 아니다 — 맵 화면도 지은 맵이어야 한다.
   const blankView = (id: string | undefined): id is string => { const mapId = openingMapViewMapId(id); const map = mapId ? project.maps[mapId] : undefined; return !!map && blankMap(map); };
   const title = (project.system.titleScreen ?? {}) as { backgroundResourceId?: string };

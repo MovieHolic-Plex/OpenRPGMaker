@@ -5,6 +5,7 @@ import { roomTemplates, type InteriorRoomTemplate } from "@/editor/handInterior/
 import type { Project } from "@/project/types";
 import { SHAPE_GUIDE, type RoomDesign } from "@/editor/handInterior/designRoom";
 import type { TilesetDef } from "@/project/types";
+import { withoutRetiredInteriorObjects } from "@/project/retiredObjects";
 import { findPieces } from "./interiorCatalog";
 
 /**
@@ -52,15 +53,31 @@ export const SHAPE_EXAMPLES: readonly { readonly shape: string; readonly ko: str
       { name: "chest", at: "sw", items: [{ id: "chest" }, { id: "crate", dx: 1 }] }] } }] },
 ];
 
-const KIND_WORDS: readonly [RegExp, string][] = [
-  [/서재|study|집무|연구실|공부/iu, "study"], [/서고|도서|library/iu, "library"], [/침실|bedroom|침방/iu, "bedroom"], [/객실|inn.?room/iu, "inn_room"],
-  [/부엌|주방|kitchen/iu, "kitchen"], [/거실|living|응접/iu, "living"], [/식당|dining/iu, "dining"], [/선술집|주점|tavern|여관 홀/iu, "tavern"],
-  [/창고|storeroom/iu, "storeroom"], [/연금|alchemy/iu, "alchemy"], [/대장간|forge/iu, "forge"], [/작업|workshop/iu, "workshop"], [/예배|chapel|성당/iu, "chapel"],
-];
-/** 어느 방에나 쓰는 일반 가구(의자 네 방향·안락의자·탁자·등·화분·상자·시계). */
-const COMMON = /^(chair [NSEW]|stool|armchair|sofa|roundtable|dining 1x1|dining 2x1|potted|plant|floor lamp|lamp|candelabra|chest|clock|globe|fireplace|window|curtained window|picture|wall map|book pile|crate)\b/iu;
+const ROOM_KINDS = new Set([
+  "study", "library", "bedroom", "inn_room", "kitchen", "living", "dining",
+  "tavern", "storeroom", "alchemy", "forge", "workshop", "chapel",
+]);
+/** 어느 방에나 쓰는 일반 가구 접두사. */
+const COMMON_PREFIXES = [
+  "chair n", "chair s", "chair e", "chair w", "stool", "armchair", "sofa", "roundtable",
+  "dining 1x1", "dining 2x1", "potted", "plant", "floor lamp", "lamp", "candelabra",
+  "chest", "clock", "globe", "fireplace", "window", "curtained window", "picture",
+  "wall map", "book pile", "crate",
+] as const;
 
-export function roomKindOf(purpose: string): string { return KIND_WORDS.find(([re]) => re.test(purpose))?.[1] ?? "study"; }
+const isCommonPiece = (id: string): boolean => {
+  const low = id.toLowerCase();
+  return COMMON_PREFIXES.some((p) => low === p || low.startsWith(`${p} `) || low.startsWith(`${p}:`));
+};
+
+export function roomKindOf(purpose: string): string {
+  const tokens = purpose.trim().toLowerCase().split(/[\s,·/]+/u).filter(Boolean);
+  for (const tok of tokens) {
+    const norm = tok.replaceAll("-", "_");
+    if (ROOM_KINDS.has(norm)) return norm;
+  }
+  return "study";
+}
 
 interface RoomPartsOut {
   readonly tileset: string;
@@ -83,8 +100,10 @@ const line = (id: string, S: HandInteriorSpec): string => {
 };
 
 export function roomParts(project: Project, purpose: string, query?: string, tilesetId: string = HAND_INTERIOR_TILESET_ID, limit = 90): RoomPartsOut | undefined {
-  const S = roomSpecOf(project.tilesets[tilesetId]) ?? HAND_INTERIOR_SPECS[tilesetId];
-  if (!S) return undefined;
+  const tileset = project.tilesets[tilesetId];
+  const rawSpec = roomSpecOf(tileset) ?? HAND_INTERIOR_SPECS[tilesetId];
+  if (!rawSpec) return undefined;
+  const S = withoutRetiredInteriorObjects(rawSpec, tileset, tilesetId);
   const kind = roomKindOf(`${purpose} ${query ?? ""}`);
   const tpls = roomTemplates(tilesetId).filter((t) => t.kind === kind);
   const fromTemplates = new Map<string, number>();
@@ -97,7 +116,7 @@ export function roomParts(project: Project, purpose: string, query?: string, til
     let score = (fromTemplates.get(id) ?? 0) * 3;
     if (words.some((w) => hay.includes(w))) score += 4;
     if (hay.includes(kind)) score += 2;
-    if (COMMON.test(id)) score += 1.5;
+    if (isCommonPiece(id)) score += 1.5;
     if (score > 0) scored.push([id, score]);
   }
   scored.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
@@ -128,7 +147,7 @@ function pickReferences(tpls: readonly InteriorRoomTemplate[], n: number): Inter
 
 /** 견본 하나 → 바닥 좌표(바닥 왼쪽 위 0,0) 기물 목록. 걸이는 y -2. */
 function referenceSummary(t: InteriorRoomTemplate, S: HandInteriorSpec): { id: string; floorSize: string; items: string[] } {
-  const items = t.items.filter((it) => it.t === "o" || it.t === "l").map((it) => it.t === "l"
+  const items = t.items.filter((it) => it.t === "l" || (it.t === "o" && Boolean(S.objects[it.id]))).map((it) => it.t === "l"
     ? `rug ${it.id} ${(it.cells ?? []).length} cells (from ${(it.cells ?? [])[0]?.[0]},${((it.cells ?? [])[0]?.[1] ?? 2) - 2})`
     : `${it.id} (${it.x},${it.y - 2})${S.objects[it.id]?.kind === "hang" ? " hung" : ""}`);
   return { id: t.id, floorSize: `${t.w}×${t.h - 2}`, items };
@@ -139,7 +158,8 @@ function referenceSummary(t: InteriorRoomTemplate, S: HandInteriorSpec): { id: s
  * 왜(2026-11-15 r6 은행 r5b 호출 13→14): room_parts 만 v5 표("atlas_biome_interior", logdark · boards)로 답해, 모델이 그 낱말로 다음 make_place 를 쓰고 거절됐다.
  * 설계 모양(zones[].design · shapes · rugs · 크기 탁자)은 v5 의 것이라 싣지 않는다 — 이 표의 장소는 칸 배치(spec.layout)로 짓는다.
  */
-export function tableParts(tileset: TilesetDef, S: HandInteriorSpec, purpose: string, query?: string, limit = 40): Record<string, unknown> {
+export function tableParts(tileset: TilesetDef, rawSpec: HandInteriorSpec, purpose: string, query?: string, limit = 40): Record<string, unknown> {
+  const S = withoutRetiredInteriorObjects(rawSpec, tileset, tileset.id);
   const words = `${purpose} ${query ?? ""}`.split(/[\s,·/]+/u).filter((w) => w.length >= 2);
   const hit = findPieces(S, "", words, limit);
   const all = hit.lines.length ? hit : findPieces(S, "", [], limit);

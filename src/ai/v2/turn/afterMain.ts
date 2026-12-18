@@ -1,7 +1,8 @@
 // 모델이 멈출 때마다 도는 판정자 차례 — ① 기계 확인 다시 ② 재주입 ③ 끝맺음 자동 짓기 ④ 끝맺음 관문 ⑤ 리드·독립 검토자 ⑥ 화면 검수. 2026-11-11 리팩토링 R3: runAssistantV2 의 afterMain 에서 옮겼다.
 import { relookChangedPlaces } from "./relook";
 import { loadedSchema } from "../tools/toolExposure";
-import { v2BaselineGameKeys, v2GateProblems } from "../judge/finishGate";
+import { v2BaselineGameKeys, v2GateProblems, type V2GateProblem } from "../judge/finishGate";
+import { vqaLedgerLine } from "../judge/vqa";
 import { alignCodeClues } from "../story/codeClues";
 import { realignEvidencePlaces } from "../story/mysteryEvidencePlaces";
 import { reviewKey } from "./carryOver";
@@ -23,9 +24,22 @@ import type { turnLateTools } from "./lateTools";
 import { mvpGame } from "../judge/blueprintScale";
 import { buildsWholeGame } from "../request/readers";
 import { classifyRequest } from "../request/intent";
-import { userText } from "../request/text";
 import { directV2Turn, fastApplyTurn, isFatalFastRegionProblem, noteFastWarnings } from "./fastApply";
 import { emitV2Flow } from "./flowLog";
+import { fillDialogueContainer } from "../story/shipLookDefaults";
+import { changedProjectKeys } from "../../piAgent/protocol";
+
+/** 턴 준비용 메타 도구 — 이것만 호출하고 끝낸 직행 쓰기 턴은 실질 작업(조회·편집)이 0건이다. */
+const TURN_SETUP_META_TOOLS: ReadonlySet<string> = new Set(["declare_turn", "load_tools"]);
+
+/** `call_tool{name:"declare_turn"}` 래핑 호출도 실제 내부 도구 이름으로 풀어 본다. */
+function effectiveCallName(call: { readonly name: string; readonly args?: unknown }): string {
+  if (call.name === "call_tool" && call.args && typeof call.args === "object" && !Array.isArray(call.args)) {
+    const inner = (call.args as { name?: unknown }).name;
+    if (typeof inner === "string" && inner.trim()) return inner.trim();
+  }
+  return call.name;
+}
 
 
 /**
@@ -50,8 +64,17 @@ function refreshBaselineKeys(env: PiAssistantV2Env, state: { baselineKeys?: Set<
   try { state.baselineKeys = v2BaselineGameKeys(base, env.request.task); } catch { state.baselineKeys = new Set(); }
 }
 
-export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRecheck>, "refreshChecks" | "stamp"> & Pick<ReturnType<typeof turnReinject>, "reinject" | "newBatch"> & Pick<ReturnType<typeof turnAutoBuild>, "autoBuild" | "lateBuildPending"> & Pick<ReturnType<typeof turnVqa>, "vqaStep"> & Pick<ReturnType<typeof turnLateTools>, "lateTool">) {
-  const { session, store, state, preexisting, calls, vqaRounds, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems, vqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool } = turn;
+export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRecheck>, "refreshChecks" | "stamp"> & Pick<ReturnType<typeof turnReinject>, "reinject" | "newBatch"> & Pick<ReturnType<typeof turnAutoBuild>, "autoBuild" | "lateBuildPending"> & Pick<ReturnType<typeof turnVqa>, "vqaStep" | "mapVqaStep"> & Pick<ReturnType<typeof turnLateTools>, "lateTool">) {
+  const { session, store, state, started, preexisting, calls, vqaRounds, autoNotes, advisorItems, writeRequest, toolNames, autoTouched, leadItems, vqaStep, mapVqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool } = turn;
+  // 턴 시간 예산(기본 10.5분 = 630s, OPRN_V2_TURN_BUDGET_MS 로 조절 가능): 자동 짓기(③ autoBuild) 완료 뒤
+  // 남은 시간이 부족하면 추가 재주입·검토자·VQA 고리를 건너뛰고 정상 마감한다(15분 타임아웃 방지).
+  const turnSoftBudgetMs = (() => {
+    const raw = typeof process !== "undefined" ? Number(process.env?.OPRN_V2_TURN_BUDGET_MS ?? 630_000) : 630_000;
+    return Number.isFinite(raw) && raw > 0 ? raw : 630_000;
+  })();
+  const elapsedMs = () => Date.now() - started;
+  const overSoftBudget = () => elapsedMs() >= turnSoftBudgetMs;
+  const nearSoftBudget = () => elapsedMs() >= Math.max(120_000, turnSoftBudgetMs - 120_000);
   // 끝맺음 관문이 고치는 법으로 이른 도구를 모델의 도구 목록에 올린다 — 묶음 밖 도구는 만들어 넣고(lateTools.ts), 묶음에 있지만 아직 안 실은 도구는 선언한다(모델은 목록에 없는 도구를 «없다» 고 읽었다).
   const shown = new Set<string>();
   const addRepairTool = (env: PiAssistantV2Env, name: string): "loaded" | "ready" | undefined => {
@@ -75,6 +98,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
   let afterMainRound = 0;
   const afterMain = async (env: PiAssistantV2Env) => {
     state.liveEnv = env;
+    fillDialogueContainer(env.ctx.project, String(env.request.task ?? ""));
     afterMainRound += 1;
     if (store.initialized && store.openCount() > 0) state.textStops += 1;
     const flowBranch = (decision: string, summary: string, extra: { why?: string; inputs?: unknown; effect?: unknown; ok?: boolean } = {}) => {
@@ -116,13 +140,34 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
           advisorRuns: state.advisorRuns,
         },
       });
-      // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 도구를 하나도 안 부르고 글로만 답했을 때만 한 번 재촉한다.
+      // 무-Todo 직행 턴은 todo 없이 바로 도구를 부른다 — 턴 준비 메타 도구(declare_turn·load_tools)만 호출하거나
+      // 조회만 하고 쓰기·변경 없이 멈췄을 때 1회 재촉한다(실패한 호출·call_tool 메타 래핑은 실질 실행으로 치지 않는다).
+      const hasProjectDataChange = (): boolean => {
+        try { return changedProjectKeys(runBaseOf(env), env.ctx.project).some((k) => k !== "assistantTodo"); }
+        catch { return false; }
+      };
+      const okSubstantiveCallCount = calls.filter((c) => c.ok && !TURN_SETUP_META_TOOLS.has(effectiveCallName(c))).length;
+      const hasWriteAction = session.loop.writeCalls > 0 || hasProjectDataChange();
+      const hasSubstantiveAction = okSubstantiveCallCount > 0 || hasWriteAction;
       if (direct && !store.initialized) {
-        if (writeRequest() && !calls.length && !session.questions.length && state.noTodoKicks < 1) {
+        if (writeRequest() && !hasWriteAction && !session.questions.length && state.noTodoKicks < 1) {
           state.noTodoKicks += 1;
-          env.emit({ type: "execution_status", name: "v2.no_tool", ok: false, summary: "직행 턴에 도구 호출 없이 멈춤 — 직접 실행 재요청(1/1)" });
-          flowBranch("reinject_no_tool", "직행 턴 무도구 멈춤 → 1회 재요청", { why: "writeRequest=true, calls=0, direct=true", ok: false });
-          return "[No tool ran] Nothing was changed yet. Call the needed editing or building tool directly now (do not write tool calls as plain text), then summarize briefly.";
+          if (okSubstantiveCallCount === 0) env.requireToolNextTurn?.();
+          env.emit({
+            type: "execution_status",
+            name: "v2.no_tool",
+            ok: false,
+            summary: okSubstantiveCallCount === 0
+              ? "직행 턴에 실질 도구 호출 없이 멈춤 — 직접 실행 재요청(1/1)"
+              : "직행 턴에 조회만 하고 변경 없이 멈춤 — 직접 편집 확인 재요청(1/1)",
+          });
+          flowBranch("reinject_no_tool", okSubstantiveCallCount === 0 ? "직행 턴 무실행 멈춤 → 1회 재요청" : "직행 턴 조회만 수행·무변경 멈춤 → 1회 재요청", {
+            why: `writeRequest=true, okSubstantiveCalls=${okSubstantiveCallCount}, writeCalls=${session.loop.writeCalls}, totalCalls=${calls.length}, direct=true`,
+            ok: false,
+          });
+          return okSubstantiveCallCount === 0
+            ? "[No project tool ran] Only turn setup ran — nothing was inspected or changed yet. The editor already serialized any conflicting map runs and gave you exclusive access to the latest project snapshot, so do not wait for other workers. Inspect the target map if needed and call the needed editing or building tool directly now (do not write tool calls as plain text; call ask_user only if a genuine user decision is required)."
+            : "[No edit applied yet] You inspected the project but made no changes yet. The editor already serialized any conflicting map runs and gave you exclusive access to the latest project snapshot — do not wait for another worker. Apply the requested edit directly now, or if the project already satisfies the request or cannot be edited, reply concisely explaining why.";
         }
       } else if (writeRequest() && !store.initialized && state.noTodoKicks < 2) {
         // 쓰기 요청인데 할 일 목록이 끝내 안 생겼다 — 도구를 하나도 안 부르고 글로 끝낸 것이다. 2026-11-01 cheap r5 flash:
@@ -156,8 +201,8 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         const late = await autoBuild(env);
         if (late) { autoNotes.push(late); env.emit({ type: "execution_status", name: "v2.blueprint.late", ok: true, summary: "끝맺음 뒤에 생긴 청사진을 함수가 지었다" }); refreshChecks(env); }
       }
-      // ② 열린 항목 — 재주입.
-      if (!state.loopStop && store.openCount()) {
+      // ② 열린 항목 — 재주입. 단, 이미 턴 시간 예산(overSoftBudget)에 닿았으면 재주입 대신 곧장 ③ 자동 짓기(applyShipDefaults/uiLook)로 내려가 결정적 마감을 보장한다(JRPG R5 menuUiStyle:null 회귀 방지).
+      if (!state.loopStop && !overSoftBudget() && store.openCount()) {
         const prompt = reinject(env);
         if (prompt) {
           flowBranch("reinject_open_todos", `열린 할 일 ${store.openCount()}건 재주입`);
@@ -175,13 +220,28 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         if (note) autoNotes.push(note);
         flowBranch("auto_build_ran", note ? `자동 짓기 실행 · ${note.slice(0, 140)}` : "자동 짓기 실행(추가 변경 없음)", { effect: { note: note ?? null } });
         refreshChecks(env);
-        if (!state.loopStop && store.openCount()) {
+        if (!state.loopStop && !overSoftBudget() && store.openCount()) {
           const prompt = reinject(env, "[Items reopened by the machine check after the function finish]");
           if (prompt) {
             flowBranch("reinject_after_autobuild", `자동 짓기 후 재검사로 열린 할 일 ${store.openCount()}건 재주입`);
             return prompt;
           }
         }
+      }
+      if (state.autoBuilt && overSoftBudget()) {
+        const sec = Math.round(elapsedMs() / 1000);
+        let unseenCount = 0;
+        try {
+          const unseen = v2GateProblems(session, env).problems.filter((p) => !store.items.some((i) => i.content.includes(p.text.slice(0, 60))));
+          unseenCount = unseen.length;
+          if (unseen.length) {
+            autoNotes.push(`끝맺음 관문이 본 미해결 문제 ${unseen.length}건(시간 예산 도달로 추가 모델 라운드 생략): ${unseen.slice(0, 5).map((p) => p.text.slice(0, 140)).join(" / ")}`);
+          }
+        } catch { /* 관문 계산 실패는 보고를 막지 않는다 */ }
+        env.emit({ type: "execution_status", name: "v2.budget.finish", ok: unseenCount === 0, summary: `턴 시간 예산 도달(${sec}초) — 자동 마감 완료${unseenCount ? ` · 미해결 관문 ${unseenCount}건` : ""}` });
+        autoNotes.push(`턴 시간 예산(${sec}초) 도달로 추가 재주입·후속 검수를 생략하고 현재 완성본으로 마감함`);
+        flowBranch("budget_clean_exit", `시간 예산(${sec}초) 도달 → 자동 마감 후 종료${unseenCount ? ` (미해결 관문 ${unseenCount}건)` : ""}`, { inputs: { elapsedSec: sec, budgetSec: Math.round(turnSoftBudgetMs / 1000), todoCounts: store.counts() }, effect: { unseenGateProblems: unseenCount }, ok: unseenCount === 0 });
+        return undefined;
       }
       if (state.loopStop) {
         // 고리가 멈추면 관문·검토자·화면 검수를 돌리지 않는다(모델을 더 부르지 않는다). 그래도 관문이 본 문제는 최종 보고에 싣는다 —
@@ -195,8 +255,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
         flowBranch("exit_loop_stop", `고리 멈춤으로 종료 — ${state.loopStop}`, { why: state.loopStop, effect: { unseenGateProblems: unseenCount }, ok: false });
         return undefined;
       }
-      // 영역 지시(편집 중 지시): 사소한 장면·외형 지적은 경고로만 돌려주고(0 추가 왕복),
-      // 엔딩 미연결·0변경·전투 전멸·출구 길막 같은 치명적 플레이 불가 결함이 있을 때만 딱 1회 직행 보정을 허용한다.
+      // 영역 지시(편집 중 지시): 치명적 플레이 불가 결함은 최대 1회 보정하고, 맵 화면이 바뀌었으면 실제 1배 사진(영역 확대 + 바뀐/새 맵)을 찍어 적대적 VQA 를 돈다.
       if (fastRegion) {
         refreshBaselineKeys(env, state);
         let fastIndex; try { fastIndex = indexProject(env.ctx.project); } catch { fastIndex = undefined; }
@@ -222,17 +281,48 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
             ].join("\n");
           }
         }
-        state.directClean = fatal.length === 0;
-        noteFastWarnings(env, current, autoNotes);
-        flowBranch("fast_region_exit", `영역 직행 종료 · clean=${state.directClean} · warnings=${current.length}`, {
-          inputs: { totalProblems: problems.length, current: current.map((p) => p.key), fatal: fatal.map((p) => p.key), directRepairs: state.directRepairs },
-          effect: { directClean: state.directClean },
+        const vqa = await timedAsync("mapVqa", () => mapVqaStep(env, { ...(env.request.region ? { focusRegion: env.request.region } : {}) }));
+        if (vqa.repairPrompt) {
+          env.emit({ type: "execution_status", name: "v2.fast.vqa_repair", ok: false, summary: `영역 화면 VQA 막음 ${vqa.blockers.length}건 — 1회 시각 보정 요청`, data: { count: vqa.blockers.length, round: vqa.round?.round, reviewer: vqa.round?.reviewer } });
+          flowBranch("fast_region_vqa_repair", `영역 화면 VQA 막음 ${vqa.blockers.length}건 → 1회 시각 보정 재주입`, {
+            inputs: { round: vqa.round?.round ?? null, reviewer: vqa.round?.reviewer ?? null },
+            effect: { blockers: vqa.blockers.map((d) => ({ where: d.where, what: d.what.slice(0, 140) })) },
+            ok: false,
+          });
+          env.requireToolNextTurn?.();
+          return vqa.repairPrompt;
+        }
+        const vqaWarnings: V2GateProblem[] = [...vqa.blockers, ...vqa.polish].map((d, idx) => ({
+          key: `vqa:${d.target?.kind ?? "map"}:${d.target?.ref ?? "-"}:${idx}`,
+          source: "critic",
+          text: `[화면 VQA ${d.severity === "blocker" ? "막음" : "다듬기"}] ${d.where} — ${d.what}`,
+        }));
+        for (const d of vqa.outside) autoNotes.push(vqaLedgerLine(d));
+        if (vqa.problem) autoNotes.push(`화면 VQA 미완료: ${vqa.problem}`);
+        const noAction = writeRequest() && !hasSubstantiveAction;
+        if (noAction) {
+          state.directNoAction = true;
+          state.directClean = false;
+          flowBranch("fast_region_no_action_exit", "영역 직행 쓰기 요청이 실질 도구 호출·변경 없이 종료", {
+            why: `writeRequest=true, okSubstantiveCalls=0, totalCalls=${calls.length}, noTodoKicks=${state.noTodoKicks}`,
+            inputs: { totalProblems: problems.length, okSubstantiveCalls: okSubstantiveCallCount },
+            effect: { directClean: false, directNoAction: true },
+            ok: false,
+          });
+          return undefined;
+        }
+        state.directNoAction = false;
+        state.directClean = fatal.length === 0 && vqa.blockers.length === 0;
+        noteFastWarnings(env, [...current, ...vqaWarnings], autoNotes);
+        flowBranch("fast_region_exit", `영역 직행 종료 · clean=${state.directClean} · warnings=${current.length + vqaWarnings.length} · vqaRan=${vqa.ran}`, {
+          inputs: { totalProblems: problems.length, current: current.map((p) => p.key), fatal: fatal.map((p) => p.key), directRepairs: state.directRepairs, directVqaRepairs: state.directVqaRepairs, vqaRounds: vqaRounds.length, okSubstantiveCalls: okSubstantiveCallCount },
+          effect: { directClean: state.directClean, directNoAction: false, vqaBlockers: vqa.blockers.length, vqaPolish: vqa.polish.length, vqaProblem: vqa.problem ?? null },
           ok: state.directClean,
         });
         return undefined;
       }
       // 비-게임전체 일반 요청(edit·audio·place·question)의 무-Todo 직행 경로:
-      // 결정론적 관문(v2GateProblems)이 깨끗하면 추가 왕복 0회로 즉시 끝내고, 실제 결함이 있을 때만 딱 1회 보정 왕복을 허용한다.
+      // 결정론적 관문(v2GateProblems) 검사·보정 뒤, 맵 화면이 실제로 바뀌었으면 1배 사진을 찍어 적대적 VQA 를 돈다.
       if (direct && !store.initialized) {
         if (!writeRequest() && session.loop.writeCalls === 0) {
           state.directClean = true;
@@ -251,23 +341,14 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
           env.emit({ type: "execution_status", name: "v2.gate.preexisting", ok: true, summary: `기존 결함(시작 저장본에 있었음 — 완료를 막지 않음): ${p.text.slice(0, 160)}` });
         }
         const intent = classifyRequest(env.request.task, env.ctx.project);
-        const asksScene = /컷신|장면|연출|cutscene/iu.test(userText(env.request.task));
+        const asksScene = intent.topics.includes("scene") || intent.topics.includes("opening") || intent.topics.includes("flashback");
         const relevant = intent.editOnly && !asksScene ? split.current.filter((p) => !p.key.startsWith("scene:")) : split.current;
         const prepared = prepareDirectGateRepair(relevant, toolNames, (name) => addRepairTool(env, name));
         const leftoverProblems = gate.leftovers.map((text, idx) => ({ key: `leftover:${idx}`, source: "gate" as const, text }));
         if (prepared.unfixable.length) {
           autoNotes.push(`이 요청에서 고칠 수 없는 지적 ${prepared.unfixable.length}건(완료를 막지 않음): ${prepared.unfixable.map((p) => p.text.slice(0, 120)).join(" / ")}`);
         }
-        if (!prepared.fixable.length) {
-          state.directClean = leftoverProblems.length === 0;
-          if (leftoverProblems.length) noteFastWarnings(env, leftoverProblems, autoNotes);
-          flowBranch("direct_gate_clean_exit", `직행 관문 통과 종료 · clean=${state.directClean} · leftover=${leftoverProblems.length}`, {
-            inputs: { totalGate: gate.problems.length, preexisting: split.preexisting.length, current: split.current.map((p) => p.key), relevant: relevant.map((p) => p.key), unfixable: prepared.unfixable.map((p) => p.key), editOnly: intent.editOnly, asksScene },
-            effect: { directClean: state.directClean, leftovers: leftoverProblems.length },
-          });
-          return undefined;
-        }
-        if (state.directRepairs < 1) {
+        if (prepared.fixable.length && state.directRepairs < 1) {
           state.directRepairs += 1;
           state.reinjections += 1;
           const toolNote = repairToolNote(env, prepared.loaded);
@@ -283,10 +364,50 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
             ...prepared.fixable.slice(0, 8).map((p, i) => `${i + 1}. ${(p.en ?? p.text).slice(0, 360)}`),
           ].join("\n");
         }
+        const vqa = await timedAsync("mapVqa", () => mapVqaStep(env, { ...(env.request.region ? { focusRegion: env.request.region } : {}) }));
+        if (vqa.repairPrompt) {
+          env.emit({ type: "execution_status", name: "v2.direct.vqa_repair", ok: false, summary: `직행 화면 VQA 막음 ${vqa.blockers.length}건 — 1회 시각 보정 요청`, data: { count: vqa.blockers.length, round: vqa.round?.round, reviewer: vqa.round?.reviewer } });
+          flowBranch("direct_vqa_repair", `직행 화면 VQA 막음 ${vqa.blockers.length}건 → 1회 시각 보정 재주입`, {
+            inputs: { round: vqa.round?.round ?? null, reviewer: vqa.round?.reviewer ?? null },
+            effect: { blockers: vqa.blockers.map((d) => ({ where: d.where, what: d.what.slice(0, 140) })) },
+            ok: false,
+          });
+          env.requireToolNextTurn?.();
+          return vqa.repairPrompt;
+        }
+        const vqaWarnings: V2GateProblem[] = [...vqa.blockers, ...vqa.polish].map((d, idx) => ({
+          key: `vqa:${d.target?.kind ?? "map"}:${d.target?.ref ?? "-"}:${idx}`,
+          source: "critic",
+          text: `[화면 VQA ${d.severity === "blocker" ? "막음" : "다듬기"}] ${d.where} — ${d.what}`,
+        }));
+        for (const d of vqa.outside) autoNotes.push(vqaLedgerLine(d));
+        if (vqa.problem) autoNotes.push(`화면 VQA 미완료: ${vqa.problem}`);
+        if (!prepared.fixable.length && !vqa.blockers.length) {
+          const noAction = writeRequest() && !hasSubstantiveAction;
+          if (noAction) {
+            state.directNoAction = true;
+            state.directClean = false;
+            flowBranch("direct_no_action_exit", "직행 쓰기 요청이 실질 도구 호출·변경 없이 종료", {
+              why: `writeRequest=true, okSubstantiveCalls=0, totalCalls=${calls.length}, noTodoKicks=${state.noTodoKicks}`,
+              inputs: { totalGate: gate.problems.length, editOnly: intent.editOnly, asksScene, okSubstantiveCalls: okSubstantiveCallCount },
+              effect: { directClean: false, directNoAction: true, leftovers: leftoverProblems.length },
+              ok: false,
+            });
+            return undefined;
+          }
+          state.directNoAction = false;
+          state.directClean = leftoverProblems.length === 0;
+          if (leftoverProblems.length || vqaWarnings.length) noteFastWarnings(env, [...leftoverProblems, ...vqaWarnings], autoNotes);
+          flowBranch("direct_gate_clean_exit", `직행 관문${vqa.ran ? "·화면 VQA" : ""} 통과 종료 · clean=${state.directClean} · leftover=${leftoverProblems.length}`, {
+            inputs: { totalGate: gate.problems.length, preexisting: split.preexisting.length, current: split.current.map((p) => p.key), relevant: relevant.map((p) => p.key), unfixable: prepared.unfixable.map((p) => p.key), editOnly: intent.editOnly, asksScene, vqaRounds: vqaRounds.length },
+            effect: { directClean: state.directClean, leftovers: leftoverProblems.length, vqaRan: vqa.ran, vqaPolish: vqa.polish.length, vqaProblem: vqa.problem ?? null },
+          });
+          return undefined;
+        }
         state.directClean = false;
-        noteFastWarnings(env, [...prepared.fixable, ...leftoverProblems], autoNotes);
-        flowBranch("direct_gate_warn_exit", `직행 보정 상한 도달 → 경고 ${prepared.fixable.length + leftoverProblems.length}건 남기고 종료`, {
-          inputs: { directRepairs: state.directRepairs, remainingFixable: prepared.fixable.map((p) => p.key), leftovers: leftoverProblems.length },
+        noteFastWarnings(env, [...prepared.fixable, ...leftoverProblems, ...vqaWarnings], autoNotes);
+        flowBranch("direct_gate_warn_exit", `직행 보정 상한 도달 → 경고 ${prepared.fixable.length + leftoverProblems.length + vqaWarnings.length}건 남기고 종료`, {
+          inputs: { directRepairs: state.directRepairs, directVqaRepairs: state.directVqaRepairs, remainingFixable: prepared.fixable.map((p) => p.key), leftovers: leftoverProblems.length, vqaBlockers: vqa.blockers.length },
           ok: false,
         });
         return undefined;
@@ -375,7 +496,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
       // ⑤ 독립 검토자 — 보고 초안을 «실제로 바뀐 것»에 대어 본다. 막음만 항목으로(우려·참고는 기록만). 처음 한 번 + 그 항목을 닫은 뒤 한 번.
       // 출하 차단은 ④ 관문만 본다(기존 결함 면제도 거기 하나) — 검토자가 같은 차단을 다시 항목으로 만들지 않는다.
       const advisorOpen = [...advisorItems].some((id) => { const i = store.get(id); return i && isOpen(i.status); });
-      if (advisorEnabled(env.request) && !(env.leadChat && state.leadPlan) && state.advisorRuns < (draft ? 1 : 2) && !advisorOpen && (state.advisorRuns === 0 || advisorItems.size > 0)) {
+      if (!nearSoftBudget() && advisorEnabled(env.request) && !(env.leadChat && state.leadPlan) && state.advisorRuns < (draft ? 1 : 2) && !advisorOpen && (state.advisorRuns === 0 || advisorItems.size > 0)) {
         state.advisorRuns += 1;
         const verdict = scopeAdviceToRequest(await adviseTurn({ task: env.request.task, toolLog: compactToolLog(calls), diff: safeDiff(env), report: state.draft }, advisorChatOf(env), env.signal), env.request.task);
         state.advice = state.advice ? { ...verdict, ms: state.advice.ms + verdict.ms, inputChars: state.advice.inputChars + verdict.inputChars } : verdict;
@@ -389,20 +510,39 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
           return undefined;
         }
       }
-      // ⑥ 화면 검수(게임 전체 요청만) — 결함은 vqa 항목.
-      // 초안: 화면 검수는 한 판 — 그 판이 건넜 결함을 한 차례 고친 뒤 다시 찍어 검수하지 않는다(남은 것은 보고의 장부로).
+      // ⑥ 화면 검수 — 게임 전체 요청은 전체 화면 검수(vqaStep), 그 밖의 할 일 턴도 맵 화면이 바뀌었으면 사진 촬영 맵 VQA(mapVqaStep).
+      // 초안: 화면 검수는 한 판 — 그 판이 건넨 결함을 한 차례 고친 뒤 다시 찍어 검수하지 않는다(남은 것은 보고의 장부로).
       if (draft && vqaRounds.length >= 1) state.vqaDone = true;
+      if (!state.vqaDone && nearSoftBudget()) {
+        state.vqaDone = true;
+        autoNotes.push(`턴 시간 절약(${Math.round(elapsedMs() / 1000)}초 경과)으로 추가 화면 검수 라운드를 생략하고 마감함`);
+      }
       if (!state.vqaDone) {
-        const opened = await vqaStep(env);
-        if (opened.length) {
-          const r = vqaRounds.at(-1);
-          flowBranch("vqa_reinject", `화면 검수 ${opened.length}건 → 할 일 추가 후 재주입`, {
-            inputs: { round: r?.round ?? null, reviewer: r?.reviewer ?? null },
-            effect: { opened: opened.map((i) => ({ id: i.id, content: i.content.slice(0, 120) })) },
-            ok: false,
-          });
-          const prompt = newBatch(env, opened, `[Screen review ${r ? `round ${r.round} — a reviewer on another model (${r.reviewer})` : "(carried from the previous turn) — a reviewer on another model"} found ${opened.length} defect(s) in the actual rendered images; they were added to the todo list. Look again with inspect, fix each and call done. If the reviewer is wrong about one, drop it with the reason; if you cannot fix one, block it with the reason. Items marked [다듬기] are polish: try once, they do not hold completion]`);
-          if (prompt) return prompt;
+        if (buildsWholeGame(env.ctx.project, env.request.task)) {
+          const opened = await vqaStep(env);
+          if (opened.length) {
+            const r = vqaRounds.at(-1);
+            flowBranch("vqa_reinject", `화면 검수 ${opened.length}건 → 할 일 추가 후 재주입`, {
+              inputs: { round: r?.round ?? null, reviewer: r?.reviewer ?? null },
+              effect: { opened: opened.map((i) => ({ id: i.id, content: i.content.slice(0, 120) })) },
+              ok: false,
+            });
+            const prompt = newBatch(env, opened, `[Screen review ${r ? `round ${r.round} — a reviewer on another model (${r.reviewer})` : "(carried from the previous turn) — a reviewer on another model"} found ${opened.length} defect(s) in the actual rendered images; they were added to the todo list. Look again with inspect, fix each and call done. If the reviewer is wrong about one, drop it with the reason; if you cannot fix one, block it with the reason. Items marked [다듬기] are polish: try once, they do not hold completion]`);
+            if (prompt) return prompt;
+          }
+        } else {
+          const vqa = await timedAsync("mapVqa", () => mapVqaStep(env, { ...(env.request.region ? { focusRegion: env.request.region } : {}) }));
+          if (vqa.repairPrompt) {
+            flowBranch("todo_map_vqa_repair", `할 일 턴 맵 화면 VQA 막음 ${vqa.blockers.length}건 → 시각 보정 재주입`, {
+              inputs: { round: vqa.round?.round ?? null, reviewer: vqa.round?.reviewer ?? null },
+              effect: { blockers: vqa.blockers.map((d) => ({ where: d.where, what: d.what.slice(0, 140) })) },
+              ok: false,
+            });
+            env.requireToolNextTurn?.();
+            return vqa.repairPrompt;
+          }
+          for (const d of vqa.outside) autoNotes.push(vqaLedgerLine(d));
+          if (vqa.problem) autoNotes.push(`화면 VQA 미완료: ${vqa.problem}`);
         }
       }
       flowBranch("clean_exit", "모든 후처리·관문·검토·화면 검수 통과 → 턴 종료", {

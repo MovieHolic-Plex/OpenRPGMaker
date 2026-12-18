@@ -1,0 +1,1822 @@
+{
+  "packId": "world-obj-modern-campus-mc04",
+  "title": "현대 캠퍼스 MC04 — 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계 (48종)",
+  "summary": "Carbon Medium 1-pass 3/4 현대 캠퍼스 RPG objects (현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계, 48 sprites)",
+  "description": "현대 캠퍼스 MC04 (현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계), 48 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "modern_campus",
+    "현대 캠퍼스",
+    "mc04",
+    "3/4",
+    "object-gen-v2",
+    "현대",
+    "캠퍼스",
+    "왕벚꽃",
+    "노란",
+    "은행나무",
+    "느티나무",
+    "잔디광장"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mc-w04-elder-pond-waterfall-zelkova",
+      "name": "생태연못 폭포 백년 느티나무",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "생태연못 폭포 백년 느티나무 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Grand 3/4 centennial campus zelkova tree shading a landscaped stone cascade waterfall & blue reflection pond.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "생태연못 폭포 백년 느티나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-elder-founder-sakura",
+      "name": "창립기념 만개 왕벚나무 대목",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "창립기념 만개 왕벚나무 대목 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Monumental 3/4 campus quad cherry blossom giant with lush pink-and-cream canopy shelves and petal drift.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "창립기념 만개 왕벚나무 대목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-grove-ginkgo-promenade",
+      "name": "인문관 황금 은행나무 산책로군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "인문관 황금 은행나무 산책로군상 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Sunny 3/4 trio of golden-yellow autumn ginkgo trees with fallen fan-leaf carpet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "인문관 황금 은행나무 산책로군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-arch-sakura-wisteria-walk",
+      "name": "벚꽃·등나무 캠퍼스 생목아치",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "벚꽃·등나무 캠퍼스 생목아치 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Walkable 3/4 campus garden pergola/living-bough archway of pink cherry blossoms and trailing purple-pink wisteria.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "벚꽃·등나무 캠퍼스 생목아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-quad-zelkova",
+      "name": "잔디광장 둥근 느티나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "잔디광장 둥근 느티나무 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Classic 3/4 sunlit emerald Keyaki-tufted zelkova shade tree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "잔디광장 둥근 느티나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-campus-sakura",
+      "name": "봄학기 만개 왕벚나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "봄학기 만개 왕벚나무 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Luminous 3/4 pink blossom tree over banded dark cherry trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "봄학기 만개 왕벚나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-avenue-ginkgo",
+      "name": "캠퍼스 노란 은행나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "캠퍼스 노란 은행나무 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Crisp 3/4 golden-yellow fan-leaf ginkgo tree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 노란 은행나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-autumn-campus-maple",
+      "name": "도서관 앞 주홍 단풍나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "도서관 앞 주홍 단풍나무 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Vibrant 3/4 scarlet-and-orange autumn maple tree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "도서관 앞 주홍 단풍나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-metasequoia-tall",
+      "name": "산책로 메타세쿼이아",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "산책로 메타세쿼이아 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Tall conical 3/4 feathery fresh-green metasequoia avenue tree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "산책로 메타세쿼이아"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-white-magnolia",
+      "name": "교정 백목련 꽃나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "교정 백목련 꽃나무 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 spring tree studded with chunky upright cream-white magnolia blooms over green leaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "교정 백목련 꽃나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-pond-weeping-willow",
+      "name": "호숫가 초록 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "호숫가 초록 수양버들 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Graceful 3/4 drooping emerald willow curtains beside campus pond stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "호숫가 초록 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-silver-birch-duo",
+      "name": "조소공원 흰자작 쌍주",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "조소공원 흰자작 쌍주 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Clean 3/4 twin cream-white birch trunks with bright spring foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "조소공원 흰자작 쌍주"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-bush-azalea-border",
+      "name": "화단 분홍 철쭉 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화단 분홍 철쭉 관목 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 neatly mounded campus shrub covered in pink azalea blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "화단 분홍 철쭉 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-bush-forsythia-spring",
+      "name": "교정 봄 개나리 꽃덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교정 봄 개나리 꽃덤불 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 cheerful bright-yellow spring forsythia bush.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "교정 봄 개나리 꽃덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-bush-hydrangea-blue",
+      "name": "수목원 푸른 수국덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수목원 푸른 수국덤불 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 rounded garden bush loaded with sky-blue hydrangea clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "수목원 푸른 수국덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-bush-trimmed-boxwood",
+      "name": "조경 정원 둥근 회양목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "조경 정원 둥근 회양목 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 crisp sculpted emerald-green park hedge shrub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "조경 정원 둥근 회양목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-fern-arboretum-shade",
+      "name": "수목원 그늘 고사리수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수목원 그늘 고사리수풀 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 fresh green fern fronds in shaded garden bed.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "수목원 그늘 고사리수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-rock-campus-motto-stone",
+      "name": "교훈 새긴 자연 조경바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교훈 새긴 자연 조경바위 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 mossy grey granite landscape boulder set on lawn grass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "교훈 새긴 자연 조경바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-log-eco-habitat",
+      "name": "생태학습원 버섯 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생태학습원 버섯 통나무 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 natural fallen log habitat with moss and cream shelf fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "생태학습원 버섯 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-stump-reading-seat",
+      "name": "숲속 독서 그루터기·책",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 독서 그루터기·책 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 smooth cut tree stump with an open forgotten textbook resting on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "숲속 독서 그루터기·책"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-water-eco-lotus-pond",
+      "name": "캠퍼스 생태 수련연못",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "캠퍼스 생태 수련연못 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 natural stone-edged park pond with rippling blue water, lilypads, and pink lotus.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 생태 수련연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-water-garden-cascade",
+      "name": "수목원 계류 작은물줄기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수목원 계류 작은물줄기 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 landscaped rock basin with sparkling blue trickling water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "수목원 계류 작은물줄기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-ruin-park-bollard-lamp",
+      "name": "산책로 잔디 조명등 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산책로 잔디 조명등 기둥 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 warm park pathway bollard lantern glowing with amber-yellow evening light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "산책로 잔디 조명등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-craft-festival-campfire",
+      "name": "캠퍼스 대동제 야외 모닥불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠퍼스 대동제 야외 모닥불 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 neat stone-ringed outdoor firepit with flickering orange-gold flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 대동제 야외 모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-craft-agri-apiary-box",
+      "name": "농생대 실습 양봉 벌통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "농생대 실습 양봉 벌통 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 clean painted wooden campus beehive box with golden honey glint & orbiting bees.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "농생대 실습 양봉 벌통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-fauna-firefly-creek-reeds",
+      "name": "생태하천 반딧불 갈대수풀",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생태하천 반딧불 갈대수풀 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 waterside cattail reeds with hovering golden fireflies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "생태하천 반딧불 갈대수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-fungi-arboretum-glow",
+      "name": "식물원 야광 표본버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식물원 야광 표본버섯 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — 3/4 glowing cyan-teal botanical specimen mushrooms on mossy bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "식물원 야광 표본버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-flora-sakura-petal-carpet",
+      "name": "캠퍼스 벚꽃잎 꽃길 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠퍼스 벚꽃잎 꽃길 카펫 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Walkable 3/4 drift of soft pink-and-white cherry petals on green lawn.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 벚꽃잎 꽃길 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w04-flora-ginkgo-yellow-carpet",
+      "name": "노란 은행잎 산책로 카펫",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 은행잎 산책로 카펫 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Walkable 3/4 bright golden-yellow ginkgo leaf drift decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "노란 은행잎 산책로 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w04-flora-clover-lawn-mat",
+      "name": "잔디광장 토끼풀·민들레 매트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "잔디광장 토끼풀·민들레 매트 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Walkable 3/4 lush clover and white/yellow lawn wildflowers decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "잔디광장 토끼풀·민들레 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w04-water-rain-petal-puddle",
+      "name": "소나기 뒤 꽃잎 물웅덩이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소나기 뒤 꽃잎 물웅덩이 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Walkable 3/4 clear blue puddle decal with floating pink cherry petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "소나기 뒤 꽃잎 물웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w04-flora-garden-stepstones",
+      "name": "수목원 잔디 디딤돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수목원 잔디 디딤돌 (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Walkable 3/4 flat granite stepping stones set in green grass.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "수목원 잔디 디딤돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w04-tree-quad-zelkova-v2",
+      "name": "잔디광장 둥근 느티나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "잔디광장 둥근 느티나무 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-tree-quad-zelkova (Classic 3/4 sunlit emerald Keyaki-tufted zelkova shade tree.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "잔디광장 둥근 느티나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-quad-zelkova-v3",
+      "name": "잔디광장 둥근 느티나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "잔디광장 둥근 느티나무 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-tree-quad-zelkova (Classic 3/4 sunlit emerald Keyaki-tufted zelkova shade tree.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "잔디광장 둥근 느티나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-campus-sakura-v2",
+      "name": "봄학기 만개 왕벚나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "봄학기 만개 왕벚나무 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-tree-campus-sakura (Luminous 3/4 pink blossom tree over banded dark cherry trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "봄학기 만개 왕벚나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-campus-sakura-v3",
+      "name": "봄학기 만개 왕벚나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "봄학기 만개 왕벚나무 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-tree-campus-sakura (Luminous 3/4 pink blossom tree over banded dark cherry trunk.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "봄학기 만개 왕벚나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-avenue-ginkgo-v2",
+      "name": "캠퍼스 노란 은행나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "캠퍼스 노란 은행나무 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-tree-avenue-ginkgo (Crisp 3/4 golden-yellow fan-leaf ginkgo tree.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 노란 은행나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-avenue-ginkgo-v3",
+      "name": "캠퍼스 노란 은행나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "캠퍼스 노란 은행나무 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-tree-avenue-ginkgo (Crisp 3/4 golden-yellow fan-leaf ginkgo tree.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 노란 은행나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-autumn-campus-maple-v2",
+      "name": "도서관 앞 주홍 단풍나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "도서관 앞 주홍 단풍나무 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-tree-autumn-campus-maple (Vibrant 3/4 scarlet-and-orange autumn maple tree.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "도서관 앞 주홍 단풍나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-autumn-campus-maple-v3",
+      "name": "도서관 앞 주홍 단풍나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "도서관 앞 주홍 단풍나무 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-tree-autumn-campus-maple (Vibrant 3/4 scarlet-and-orange autumn maple tree.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "도서관 앞 주홍 단풍나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-pond-weeping-willow-v2",
+      "name": "호숫가 초록 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "호숫가 초록 수양버들 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-tree-pond-weeping-willow (Graceful 3/4 drooping emerald willow curtains beside campus pond stones.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "호숫가 초록 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-tree-pond-weeping-willow-v3",
+      "name": "호숫가 초록 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "호숫가 초록 수양버들 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-tree-pond-weeping-willow (Graceful 3/4 drooping emerald willow curtains beside campus pond stones.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "호숫가 초록 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-bush-azalea-border-v2",
+      "name": "화단 분홍 철쭉 관목 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화단 분홍 철쭉 관목 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-bush-azalea-border (3/4 neatly mounded campus shrub covered in pink azalea blossoms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "화단 분홍 철쭉 관목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-bush-azalea-border-v3",
+      "name": "화단 분홍 철쭉 관목 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화단 분홍 철쭉 관목 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-bush-azalea-border (3/4 neatly mounded campus shrub covered in pink azalea blossoms.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "화단 분홍 철쭉 관목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-rock-campus-motto-stone-v2",
+      "name": "교훈 새긴 자연 조경바위 (개체변형 B)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교훈 새긴 자연 조경바위 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-rock-campus-motto-stone (3/4 mossy grey granite landscape boulder set on lawn grass.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "교훈 새긴 자연 조경바위 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-rock-campus-motto-stone-v3",
+      "name": "교훈 새긴 자연 조경바위 (개체변형 C)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교훈 새긴 자연 조경바위 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-rock-campus-motto-stone (3/4 mossy grey granite landscape boulder set on lawn grass.) matching occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "교훈 새긴 자연 조경바위 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mc-w04-flora-sakura-petal-carpet-v2",
+      "name": "캠퍼스 벚꽃잎 꽃길 카펫 (개체변형 B)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠퍼스 벚꽃잎 꽃길 카펫 (개체변형 B) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v2 of mc-w04-flora-sakura-petal-carpet (Walkable 3/4 drift of soft pink-and-white cherry petals on green lawn.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 벚꽃잎 꽃길 카펫 (개체변형 B)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mc-w04-flora-sakura-petal-carpet-v3",
+      "name": "캠퍼스 벚꽃잎 꽃길 카펫 (개체변형 C)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠퍼스 벚꽃잎 꽃길 카펫 (개체변형 C) (현대 캠퍼스 · 현대 캠퍼스 왕벚꽃·노란 은행나무·느티나무 잔디광장·생태연못 공원림 수림생태계) — Distinct non-mirrored sibling variant -v3 of mc-w04-flora-sakura-petal-carpet (Walkable 3/4 drift of soft pink-and-white cherry petals on green lawn.) matching occupied 16x16 cell mask.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "modern_campus",
+        "현대 캠퍼스",
+        "mc04_campus_cherry_ginkgo_park_forest_ecosystem",
+        "현대",
+        "캠퍼스",
+        "왕벚꽃",
+        "노란",
+        "은행나무",
+        "느티나무",
+        "잔디광장",
+        "생태연못",
+        "공원림",
+        "수림생태계",
+        "캠퍼스 벚꽃잎 꽃길 카펫 (개체변형 C)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

@@ -25,6 +25,7 @@ import {
   type FirstRunBladeSelection,
 } from "./firstRunBlades";
 import { BUILTIN_GAMES, type BuiltinGameId } from "../home/builtinGames";
+import { createStartCombatModePicker, startCombatDirectiveFor } from "../combatModePicker";
 import { buildBladeScene, createBladeLiveController } from "./bladeScene";
 import { createStageDiorama } from "./stageInteract";
 import { synthesizeHeroPreviewSprite } from "./photoToHeroSprite";
@@ -314,17 +315,22 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
       slotValues[2].trim(),
     ];
     const tilesetHint = findPlaceTilesetHint(cleaned[0]);
+    const battleMethod = blade.presetId === "adventure-jrpg" ? bladeCombatPicker.value() : undefined;
     const selection: FirstRunBladeSelection = {
       blade,
       keywords: cleaned,
       ...(tilesetHint ? { tilesetHint } : {}),
       ...(heroPhoto ? { heroPhoto } : {}),
+      ...(battleMethod ? { battleMethod } : {}),
     };
     setError("");
     setBusy(true);
+    const baseSentence = composeBladeSentence(blade, cleaned);
+    const combatDirective = startCombatDirectiveFor(battleMethod);
+    const sentenceWithCombat = combatDirective ? `${baseSentence}. ${combatDirective}` : baseSentence;
     const work = actions.submitBlade
       ? actions.submitBlade(selection)
-      : actions.submit(composeBladeSentence(blade, cleaned), heroPhoto ? [heroPhoto] : []);
+      : actions.submit(sentenceWithCombat, heroPhoto ? [heroPhoto] : []);
     void work.finally(() => setBusy(false));
   };
   bladeSubmitBtn.addEventListener("click", submitCurrentBlade);
@@ -501,6 +507,8 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
   });
   const synopsisHost = el("div", { class: "fr-dir-synopsis" });
   const heroPodHost = el("aside", { class: "fr-hero-pod", attrs: { "aria-label": "주인공 설정" } });
+  const bladeCombatPicker = createStartCombatModePicker("side");
+  const sheetCombatHost = el("div", { children: [bladeCombatPicker.element] });
   const slotsHost = el("div", {
     class: "fr-dir-main",
     children: [
@@ -511,6 +519,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
           sheetTitle,
           synopsisHost,
           el("div", { class: "fr-sheet-actions", children: [rerollAllBtn, rerollWildBtn] }),
+          sheetCombatHost,
           sheetPreview,
           sheetErrorLine,
         ],
@@ -644,7 +653,8 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
 
   function syncStageBackdrop(): void {
     const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
-    const matched = BLADE_PLACES.find((p) => p.label === slotValues[0].trim());
+    const currentPlace = slotValues[0].trim();
+    const matched = BLADE_PLACES.find((p) => p.label === currentPlace || t(p.label) === currentPlace);
     const image = sheetOpen ? (hoveredStageImage ?? matched?.stageImage ?? findPlaceStageImage(slotValues[0])) : undefined;
     const pillMeta = hoveredStageMeta ?? (matched ? { label: matched.label, worldTag: matched.worldTag } : null);
     const reaction = pendingReaction;
@@ -680,7 +690,8 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
     const genrePlaces = getGenrePlaces(blade.id);
     const currentPlace = slotValues[0].trim();
-    if (stageStripScope === "genre" && currentPlace && !genrePlaces.some((p) => p.label === currentPlace) && BLADE_PLACES.some((p) => p.label === currentPlace)) {
+    const matchesPlace = (label: string): boolean => label === currentPlace || t(label) === currentPlace;
+    if (stageStripScope === "genre" && currentPlace && !genrePlaces.some((p) => matchesPlace(p.label)) && BLADE_PLACES.some((p) => matchesPlace(p.label))) {
       stageStripScope = "all";
     }
     const places = stageStripScope === "all" ? BLADE_PLACES : genrePlaces;
@@ -695,7 +706,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
 
     let activeCard: HTMLButtonElement | null = null;
     stageStrip.replaceChildren(...places.map((place) => {
-      const selected = place.label === currentPlace;
+      const selected = matchesPlace(place.label);
       const card = el("button", {
         class: `fr-stage-card${selected ? " is-selected" : ""}`,
         attrs: { type: "button", "aria-pressed": String(selected), title: place.label },
@@ -780,13 +791,14 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     const active = document.activeElement;
     const focusedTestId = active instanceof HTMLElement && slotsHost.contains(active) ? (active.dataset.testid ?? null) : null;
     const blade = FIRST_RUN_BLADES[activeBladeIdx] ?? FIRST_RUN_BLADES[0]!;
+    sheetCombatHost.hidden = blade.presetId !== "adventure-jrpg";
 
     const makeSlotControl = (idx: 0 | 1 | 2) => {
       const role = BLADE_SLOT_ROLES[idx]!;
       const locked = slotLocks[idx] === true;
       const slotInput = el("input", {
         class: "fr-slot-input",
-        value: slotValues[idx] ?? "",
+        value: t(slotValues[idx] ?? ""),
         attrs: { type: "text", maxlength: "40", placeholder: t(role.label), "aria-label": role.label, spellcheck: "false" },
         dataset: { testid: `${PROMPT_HOME_TESTIDS.slotInput}-${role.id}` },
       });
@@ -1060,6 +1072,7 @@ export function createPromptHome(actions: PromptHomeActions): PromptHome {
     const locale = getLocale();
     localeLabel.textContent = LOCALE_NATIVE_NAMES[locale];
     localeLabel.lang = locale;
+    if (sheetOpen) renderSlots([], false);
   };
   syncLocale();
 

@@ -537,6 +537,16 @@ export function setMapLoop(mapId: MapId, loop: import("@/project/mapLoop").MapLo
   }, { scope: "map", mapId });
 }
 
+export function setMapFieldCommandPreset(mapId: MapId, preset: import("@/project/types").FieldCommandMapMode | undefined): void {
+  if (!allowMapMutation(mapId)) return;
+  store.update((p) => {
+    const map = p.maps[mapId];
+    if (!map) return;
+    if (preset) map.fieldCommandPreset = preset;
+    else delete map.fieldCommandPreset;
+  }, { scope: "map", mapId });
+}
+
 export function setMapMinimap(mapId: MapId, patch: Partial<MapMinimapSetting> | null): void {
   if (!allowMapMutation(mapId)) return;
   store.update((p) => {

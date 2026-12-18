@@ -16,23 +16,13 @@ export function isPrehistoricTilesetDef(tileset: Pick<TilesetDef, "image"> | und
   return tileset?.image.type === "bundled" && tileset.image.id === PREHISTORIC_TEXTURE;
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_PREHISTORIC_RE = /\bprehistoric\b|oprn-prehistoric|선사\s*(?:시대\s*)?(?:칩셋|타일셋)/iu;
-/** 시대 낱말(이것만으로 잡는다). */
-const ERA_RE = /선사\s*(?:시대)?|원시\s*(?:시대|부족|인|세계|마을|사람|사냥|생활|동굴|정글|밀림)?|[구신]?석기\s*(?:시대)?|공룡|매머드|맘모스|화석\s*(?:계곡|발굴|지대|산지)|혈거|움집\s*마을|\b(?:prehistoric|stone\s*age|caveman|cavemen|dinosaurs?|mammoth|primeval|primitive\s+tribe)\b/iu;
-/** 사람이 사는 원시 동굴(시대 낱말 없이도 잡는다). 그냥 「동굴」·「동굴 던전」은 아니다. */
-const CAVE_DWELLING_RE = /동굴\s*(?:벽화|거처|집|부족|사람|인|주거|마을)|cave\s*(?:painting|dwelling|tribe)/iu;
-/** 던전 요청 — 시대 낱말이 없으면 던전 칩셋 몫이다. */
-const DUNGEON_RE = /던전|미궁|광산|지하\s*감옥|dungeon|labyrinth|mine\b/iu;
-
 export function namesPrehistoricTileset(text: string | undefined): boolean {
-  return !!text && NAMES_PREHISTORIC_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("prehistoric") || low.includes("oprn-prehistoric");
 }
-/** 선사 원시 세계 풍경을 말한 문장인가. 동굴 던전은 시대 낱말이 있을 때만. */
+/** 선사 칩셋 식별자 일치 판정 — 자연어 키워드 정규식 제거. */
 export function describesPrehistoric(text: string | undefined): boolean {
-  if (!text) return false;
-  if (ERA_RE.test(text)) return true;
-  return CAVE_DWELLING_RE.test(text) && !DUNGEON_RE.test(text);
+  return namesPrehistoricTileset(text);
 }
 export function hasPrehistoricTileset(project: Pick<Project, "tilesets">): boolean {
   const def = project.tilesets[PREHISTORIC_TILESET_ID];
@@ -48,34 +38,24 @@ export interface PrehistoricTarget {
   readonly outdoor?: PrehistoricOutdoor;
 }
 
-const INDOOR_RE = /실내|안\s*(?:쪽|모습)|내부|방\s*안|거처|벽화|interior|indoor|inside/iu;
-const OUTDOOR_RE = /마을|계곡|골짜기|늪|습지|화산|들판|정글|밀림|숲|강가|부락|야영지|village|valley|swamp|volcano|jungle/iu;
+const PREHISTORIC_OUTDOORS: ReadonlySet<string> = new Set<PrehistoricOutdoor>(["village", "swamp", "volcano", "fossil"]);
+const PREHISTORIC_ROOMS: ReadonlySet<string> = new Set<PrehistoricRoom>(["cave-dwelling", "chieftain-hut", "shaman-hut", "cave-gallery"]);
 
-/** 문장 → 야외 구성(부족 마을 · 늪지 · 화산 골짜기 · 화석 계곡). */
 export function prehistoricOutdoorStyleFor(text: string): PrehistoricOutdoor {
-  if (/화석|발굴|뼈\s*(?:무덤|계곡|밭)|공룡\s*(?:뼈|화석|무덤|계곡)|\b(?:fossil|bones?)\b/iu.test(text)) return "fossil";
-  if (/화산|용암|분화구|\b(?:volcan\w*|lava)\b/iu.test(text)) return "volcano";
-  if (/늪|습지|소택|타르|\b(?:swamp|marsh|bog|tar)\b/iu.test(text)) return "swamp";
-  return "village";
+  const low = text.trim().toLowerCase();
+  return PREHISTORIC_OUTDOORS.has(low) ? (low as PrehistoricOutdoor) : "village";
 }
-/** 문장 → 실내 종류. 「동굴 벽화 거처」는 거처(벽화가 있는 동굴 집), 「벽화 회랑·성소」는 회랑. */
 export function prehistoricRoomFor(text: string): PrehistoricRoom | null {
-  if (/족장|추장|chief/iu.test(text)) return "chieftain-hut";
-  if (/무당|주술사|샤먼|무녀|shaman/iu.test(text)) return "shaman-hut";
-  if (/벽화\s*(?:회랑|동굴|성소|방)|회랑|성소|갤러리|gallery/iu.test(text) && !/거처|집|주거/u.test(text)) return "cave-gallery";
-  if (/거처|동굴\s*(?:집|안|속|주거)|혈거|cave\s*dwelling/iu.test(text)) return "cave-dwelling";
-  if (/벽화|cave\s*painting/iu.test(text)) return "cave-gallery";
-  return null;
+  const low = text.trim().toLowerCase();
+  return PREHISTORIC_ROOMS.has(low) ? (low as PrehistoricRoom) : null;
 }
 
 /**
- * 이 요청이 선사 칩셋 작업인가.
- *  - 대상 맵이 이미 prehistoric 이면 그 맵(생성·수정만).
- *  - 아니면 «생성» 요청이 칩셋 이름을 부르거나 선사·원시·석기·공룡·동굴 부족을 말했을 때 새 맵 — **프로젝트에 칩셋이 있을 때만**.
+ * 이 요청이 선사 칩셋 작업인가 — 대상 맵이 prehistoric 이거나 LLM 의도 선언이 compose_prehistoric_map / prehistoric 식별자를 가리킬 때.
  */
 export function prehistoricTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
-  intent: Pick<IntentDeclaration, "mode" | "space" | "source">,
+  intent: Pick<IntentDeclaration, "mode" | "space" | "source"> & { readonly tools?: readonly string[] },
   requestText: string | undefined,
   mapId: string | null | undefined,
   lived: boolean,
@@ -85,12 +65,13 @@ export function prehistoricTargetFor(
   const text = requestText ?? "";
   const map = mapId ? project.maps[mapId] : undefined;
   const room = prehistoricRoomFor(text);
-  const indoorAsk = intent.space === "interior" || (!!room && (INDOOR_RE.test(text) || !OUTDOOR_RE.test(text)));
+  const indoorAsk = intent.space === "interior" || !!room;
   if (map && isPrehistoricTilesetDef(project.tilesets[map.tilesetId])) {
     return indoorAsk && room ? { mapId: map.id, lived, room } : { mapId: map.id, lived, outdoor: prehistoricOutdoorStyleFor(text) };
   }
   if (intent.mode !== "create") return null;
-  if (!NAMES_PREHISTORIC_RE.test(text) && !describesPrehistoric(text)) return null;
+  const pickedTool = intent.tools?.includes("compose_prehistoric_map") === true;
+  if (!pickedTool && !namesPrehistoricTileset(text)) return null;
   if (indoorAsk) return { room: room ?? "cave-dwelling" };
   return { outdoor: prehistoricOutdoorStyleFor(text) };
 }

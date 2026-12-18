@@ -16,7 +16,12 @@ export const ASSISTANT_CHATGPT_EFFORT = "high" as const;
 
 // 2026-11-19 오너 결정 — 직접 고른 Terra 도 게임 제작 칸에서는 Sol 로 읽는다.
 export function isLegacyTerraModel(model: unknown): boolean {
-  return typeof model === "string" && /^(?:openai\/)?gpt-[\d.]+-terra$/iu.test(model.trim());
+  if (typeof model !== "string") return false;
+  const trimmed = model.trim().toLowerCase();
+  const bare = trimmed.startsWith("openai/") ? trimmed.slice("openai/".length) : trimmed;
+  if (!bare.startsWith("gpt-") || !bare.endsWith("-terra")) return false;
+  const ver = bare.slice("gpt-".length, -"-terra".length);
+  return ver.length > 0 && [...ver].every((ch) => (ch >= "0" && ch <= "9") || ch === ".");
 }
 
 export function atLeastMediumEffort<T extends string>(effort: T | undefined): T | "medium" {

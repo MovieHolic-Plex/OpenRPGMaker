@@ -16,6 +16,9 @@ export type AppUpdateState =
       readonly kind: "downloading";
       readonly version: string;
       readonly percent?: number;
+      readonly transferredBytes?: number;
+      readonly totalBytes?: number;
+      readonly bytesPerSecond?: number;
       readonly releaseNotes?: readonly string[];
       readonly versionCount?: number;
       readonly omittedVersionCount?: number;
@@ -33,6 +36,9 @@ export type AppUpdateState =
       readonly kind: "available";
       readonly version: string;
       readonly downloadUrl: string;
+      /** true 면 외부 브라우저 대신 앱 안에서 바로 내려받기(autoDownload 꺼짐 또는 사용자 취소 뒤 재개). */
+      readonly canAutoDownload?: boolean;
+      readonly cancelled?: boolean;
       readonly releaseNotes?: readonly string[];
       readonly versionCount?: number;
       readonly omittedVersionCount?: number;
@@ -43,7 +49,7 @@ export type AppUpdateState =
 export interface AppUpdateButtonView {
   readonly label: string;
   readonly detail: string;
-  readonly action: "check" | "install" | "download" | "none";
+  readonly action: "check" | "install" | "download" | "start-download" | "none";
   readonly disabled: boolean;
 }
 
@@ -51,6 +57,13 @@ export interface AppUpdateIndicatorView {
   readonly kind: "downloading" | "ready" | "available";
   readonly version: string;
   readonly percent: number | null;
+  readonly transferredBytes: number | null;
+  readonly totalBytes: number | null;
+  readonly bytesPerSecond: number | null;
+  readonly progressMeta: string | null;
+  readonly isDelta: boolean;
+  readonly canAutoDownload: boolean;
+  readonly cancelled: boolean;
   readonly label: string;
   readonly tooltip: string;
   readonly notes: readonly string[];
@@ -58,14 +71,32 @@ export interface AppUpdateIndicatorView {
   readonly omittedVersionCount: number;
   readonly moreThanFetched: boolean;
   readonly releaseUrl: string;
-  readonly action: "install" | "download" | "info";
+  readonly action: "install" | "download" | "start-download" | "info";
+}
+
+export interface AppUpdatePrefsPatch {
+  readonly enabled?: boolean;
+  readonly autoDownload?: boolean;
+  readonly installOnQuit?: boolean;
+  /** epoch ms. null 이면 스누즈 해제. */
+  readonly snoozedUntil?: number | null;
 }
 
 export interface AppUpdateStatus {
   readonly mode: AppUpdateMode;
   readonly enabled: boolean;
+  readonly autoDownload?: boolean;
+  readonly installOnQuit?: boolean;
+  readonly snoozedUntil?: number | null;
+  readonly cacheSizeBytes?: number | null;
   readonly currentVersion: string;
   readonly state: AppUpdateState;
+}
+
+export interface AppUpdateReopenProjects {
+  readonly dirs: readonly string[];
+  readonly savedAt: number;
+  readonly targetVersion?: string;
 }
 
 export interface AppUpdateWhatsNew {
@@ -236,6 +267,143 @@ export function compareSemver(a: string, b: string): number {
   return 0;
 }
 
+/** 업데이트 재시작 시 작업 중이던 프로젝트 자동 복원의 유효 기간(15분). 오래된 크래시 잔여물은 복원하지 않는다. */
+export const APP_UPDATE_REOPEN_TTL_MS = 15 * 60 * 1000;
+/** 기본 스누즈 시간(1시간). */
+export const APP_UPDATE_SNOOZE_MS = 60 * 60 * 1000;
+/** 전체 설치 패키지(~665MB) 대비 이 기준 미만이면 blockmap 차등 패치로 간주한다. */
+export const APP_UPDATE_DELTA_THRESHOLD_BYTES = 250 * 1024 * 1024;
+
+export function formatUpdateBytes(bytes: number | null | undefined): string | null {
+  if (typeof bytes !== "number" || !Number.isFinite(bytes) || bytes < 0) return null;
+  if (bytes < 1024) return `${Math.round(bytes)} B`;
+  const kb = bytes / 1024;
+  if (kb < 1024) return `${kb < 10 ? kb.toFixed(1) : Math.round(kb)} KB`;
+  const mb = kb / 1024;
+  if (mb < 1024) return `${mb < 100 ? mb.toFixed(1) : Math.round(mb)} MB`;
+  const gb = mb / 1024;
+  return `${gb.toFixed(2)} GB`;
+}
+
+export function formatUpdateSpeed(bytesPerSecond: number | null | undefined): string | null {
+  if (typeof bytesPerSecond !== "number" || !Number.isFinite(bytesPerSecond) || bytesPerSecond <= 0) return null;
+  const formatted = formatUpdateBytes(bytesPerSecond);
+  return formatted ? `${formatted}/s` : null;
+}
+
+export function formatUpdateEta(
+  transferredBytes: number | null | undefined,
+  totalBytes: number | null | undefined,
+  bytesPerSecond: number | null | undefined,
+): string | null {
+  if (
+    typeof transferredBytes !== "number" || !Number.isFinite(transferredBytes) ||
+    typeof totalBytes !== "number" || !Number.isFinite(totalBytes) || totalBytes <= 0 ||
+    typeof bytesPerSecond !== "number" || !Number.isFinite(bytesPerSecond) || bytesPerSecond <= 0
+  ) {
+    return null;
+  }
+  const remaining = totalBytes - transferredBytes;
+  if (remaining <= 0) return "곧 완료";
+  const seconds = Math.ceil(remaining / bytesPerSecond);
+  if (seconds <= 2) return "곧 완료";
+  if (seconds < 60) return `약 ${seconds}초 남음`;
+  const minutes = Math.ceil(seconds / 60);
+  if (minutes < 60) return `약 ${minutes}분 남음`;
+  const hours = Math.floor(minutes / 60);
+  const remMin = minutes % 60;
+  return remMin > 0 ? `약 ${hours}시간 ${remMin}분 남음` : `약 ${hours}시간 남음`;
+}
+
+export function isDeltaUpdateTransfer(totalBytes: number | null | undefined): boolean {
+  return typeof totalBytes === "number" && Number.isFinite(totalBytes) && totalBytes > 0 && totalBytes < APP_UPDATE_DELTA_THRESHOLD_BYTES;
+}
+
+export function formatDownloadProgressMeta(input: {
+  readonly transferredBytes?: number | null;
+  readonly totalBytes?: number | null;
+  readonly bytesPerSecond?: number | null;
+}): string | null {
+  const parts: string[] = [];
+  const transferred = formatUpdateBytes(input.transferredBytes);
+  const total = formatUpdateBytes(input.totalBytes);
+  if (transferred && total) parts.push(`${transferred} / ${total}`);
+  else if (transferred) parts.push(transferred);
+  else if (total) parts.push(total);
+  const speed = formatUpdateSpeed(input.bytesPerSecond);
+  if (speed) parts.push(speed);
+  const eta = formatUpdateEta(input.transferredBytes, input.totalBytes, input.bytesPerSecond);
+  if (eta) parts.push(eta);
+  return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+export function isUpdateSnoozed(snoozedUntil: number | null | undefined, now = Date.now()): boolean {
+  return typeof snoozedUntil === "number" && Number.isFinite(snoozedUntil) && snoozedUntil > now;
+}
+
+export interface ParsedReleaseNoteLine {
+  readonly badge: string | null;
+  readonly tone: "feat" | "fix" | "perf" | "ai" | "default";
+  readonly text: string;
+}
+
+/** 릴리스 노트 한 줄에서 앞쪽 영역/종류 태그(`feat:`, `fix:`, `ai —`, `성능:`)를 가볍게 뽑아 배지로 만든다. */
+export function parseReleaseNoteCategory(line: string): ParsedReleaseNoteLine {
+  const trimmed = line.trim();
+  const conventional = /^(feat|fix|perf|refactor|ui|ai|editor|runtime|store)(?:\([^)]*\))?(?:\s*[:—–-]\s*)(.+)$/i.exec(trimmed);
+  if (conventional) {
+    const kind = conventional[1].toLowerCase();
+    const rest = conventional[2].trim();
+    if (rest) {
+      if (kind === "feat") return { badge: "기능", tone: "feat", text: rest };
+      if (kind === "fix") return { badge: "수정", tone: "fix", text: rest };
+      if (kind === "perf") return { badge: "성능", tone: "perf", text: rest };
+      if (kind === "ai") return { badge: "AI", tone: "ai", text: rest };
+      if (kind === "ui") return { badge: "UI", tone: "feat", text: rest };
+      if (kind === "editor") return { badge: "편집기", tone: "default", text: rest };
+      if (kind === "runtime") return { badge: "런타임", tone: "default", text: rest };
+      if (kind === "store") return { badge: "스토어", tone: "default", text: rest };
+      return { badge: "개선", tone: "default", text: rest };
+    }
+  }
+  const korean = /^\[?(기능|추가|수정|버그|성능|개선|AI|조수|편집기|런타임|스토어)\]?(?:\s*[:—–-]\s*)(.+)$/.exec(trimmed);
+  if (korean) {
+    const raw = korean[1];
+    const rest = korean[2].trim();
+    if (rest) {
+      if (raw === "기능" || raw === "추가") return { badge: raw, tone: "feat", text: rest };
+      if (raw === "수정" || raw === "버그") return { badge: "수정", tone: "fix", text: rest };
+      if (raw === "성능") return { badge: "성능", tone: "perf", text: rest };
+      if (raw === "AI" || raw === "조수") return { badge: raw, tone: "ai", text: rest };
+      return { badge: raw, tone: "default", text: rest };
+    }
+  }
+  return { badge: null, tone: "default", text: trimmed };
+}
+
+/** 업데이트 재시작 시 복원할 프로젝트 목록이 유효하고 만료 전인지 확인한다. */
+export function resolveValidReopenProjectDirs(
+  entry: AppUpdateReopenProjects | null | undefined,
+  now = Date.now(),
+): string[] {
+  if (!entry || !Array.isArray(entry.dirs) || typeof entry.savedAt !== "number" || !Number.isFinite(entry.savedAt)) {
+    return [];
+  }
+  if (now - entry.savedAt > APP_UPDATE_REOPEN_TTL_MS || entry.savedAt - now > 60_000) {
+    return [];
+  }
+  const seen = new Set<string>();
+  const dirs: string[] = [];
+  for (const raw of entry.dirs) {
+    if (typeof raw !== "string") continue;
+    const trimmed = raw.trim();
+    if (!trimmed || seen.has(trimmed)) continue;
+    seen.add(trimmed);
+    dirs.push(trimmed);
+  }
+  return dirs;
+}
+
 export function appUpdateChipText(state: AppUpdateState): string | null {
   switch (state.kind) {
     case "ready": return `v${shortVersion(state.version)} 준비됨 · 다시 시작`;
@@ -256,6 +424,13 @@ export function appUpdateIndicatorView(state: AppUpdateState): AppUpdateIndicato
         kind: "ready",
         version,
         percent: null,
+        transferredBytes: null,
+        totalBytes: null,
+        bytesPerSecond: null,
+        progressMeta: null,
+        isDelta: false,
+        canAutoDownload: false,
+        cancelled: false,
         label: `새 버전 v${version} 준비됨 · 변경 사항 보기`,
         tooltip: `새 버전 v${version}${multiSuffix} 이 준비됐어요. 한 번의 재시작으로 바로 최신 버전이 적용돼요.`,
         notes: state.releaseNotes ?? [],
@@ -271,19 +446,30 @@ export function appUpdateIndicatorView(state: AppUpdateState): AppUpdateIndicato
       const versionCount = typeof state.versionCount === "number" && state.versionCount > 0 ? state.versionCount : null;
       const omittedVersionCount = typeof state.omittedVersionCount === "number" && state.omittedVersionCount > 0 ? state.omittedVersionCount : 0;
       const moreThanFetched = state.moreThanFetched === true;
+      const canAutoDownload = state.canAutoDownload === true;
+      const cancelled = state.cancelled === true;
       const multiSuffix = versionCount && versionCount > 1 ? ` (${moreThanFetched ? `${versionCount}+` : versionCount}개 버전 통합)` : "";
       return {
         kind: "available",
         version,
         percent: null,
+        transferredBytes: null,
+        totalBytes: null,
+        bytesPerSecond: null,
+        progressMeta: null,
+        isDelta: false,
+        canAutoDownload,
+        cancelled,
         label: `새 버전 v${version} 있음 · 변경 사항 보기`,
-        tooltip: `새 버전 v${version}${multiSuffix} 이 있어요. 눌러서 변경 사항을 확인하고 내려받아요.`,
+        tooltip: cancelled
+          ? `v${version} 내려받기가 취소됐어요. 눌러서 언제든 다시 받을 수 있어요.`
+          : `새 버전 v${version}${multiSuffix} 이 있어요. 눌러서 변경 사항을 확인하고 내려받아요.`,
         notes: state.releaseNotes ?? [],
         versionCount,
         omittedVersionCount,
         moreThanFetched,
         releaseUrl: versionCount && versionCount > 1 ? releasesListPageUrl() : releasePageUrl(state.version),
-        action: "download",
+        action: canAutoDownload ? "start-download" : "download",
       };
     }
     case "downloading": {
@@ -294,13 +480,33 @@ export function appUpdateIndicatorView(state: AppUpdateState): AppUpdateIndicato
       const pct = typeof state.percent === "number" && Number.isFinite(state.percent)
         ? Math.max(0, Math.min(100, Math.round(state.percent)))
         : null;
+      const transferredBytes = typeof state.transferredBytes === "number" && Number.isFinite(state.transferredBytes) && state.transferredBytes >= 0
+        ? state.transferredBytes
+        : null;
+      const totalBytes = typeof state.totalBytes === "number" && Number.isFinite(state.totalBytes) && state.totalBytes > 0
+        ? state.totalBytes
+        : null;
+      const bytesPerSecond = typeof state.bytesPerSecond === "number" && Number.isFinite(state.bytesPerSecond) && state.bytesPerSecond > 0
+        ? state.bytesPerSecond
+        : null;
+      const progressMeta = formatDownloadProgressMeta({ transferredBytes, totalBytes, bytesPerSecond });
+      const isDelta = isDeltaUpdateTransfer(totalBytes);
       return {
         kind: "downloading",
         version,
         percent: pct,
+        transferredBytes,
+        totalBytes,
+        bytesPerSecond,
+        progressMeta,
+        isDelta,
+        canAutoDownload: false,
+        cancelled: false,
         label: pct !== null ? `새 버전 v${version} 내려받는 중 (${pct}%)` : `새 버전 v${version} 내려받는 중…`,
         tooltip: pct !== null
-          ? `새 버전 v${version} 을 내려받고 있어요 (${pct}%). 눌러서 변경 사항을 볼 수 있어요.`
+          ? progressMeta
+            ? `새 버전 v${version} 을 내려받고 있어요 (${pct}% · ${progressMeta}). 눌러서 변경 사항을 볼 수 있어요.`
+            : `새 버전 v${version} 을 내려받고 있어요 (${pct}%). 눌러서 변경 사항을 볼 수 있어요.`
           : `새 버전 v${version} 을 내려받고 있어요. 눌러서 변경 사항을 볼 수 있어요.`,
         notes: state.releaseNotes ?? [],
         versionCount,
@@ -324,10 +530,17 @@ export function appUpdateButtonView(status: AppUpdateStatus): AppUpdateButtonVie
       const pct = typeof state.percent === "number" && Number.isFinite(state.percent)
         ? Math.max(0, Math.min(100, Math.round(state.percent)))
         : null;
+      const meta = formatDownloadProgressMeta({
+        transferredBytes: state.transferredBytes,
+        totalBytes: state.totalBytes,
+        bytesPerSecond: state.bytesPerSecond,
+      });
       return {
         label: pct !== null ? `내려받는 중 ${pct}%` : "다운로드 준비 중…",
         detail: pct !== null
-          ? `v${shortVersion(state.version)} 을 내려받고 있어요 (${pct}%).`
+          ? meta
+            ? `v${shortVersion(state.version)} 을 내려받고 있어요 (${pct}% · ${meta}).`
+            : `v${shortVersion(state.version)} 을 내려받고 있어요 (${pct}%).`
           : `v${shortVersion(state.version)} 내려받기를 준비하고 있어요…`,
         action: "none",
         disabled: true,
@@ -342,9 +555,11 @@ export function appUpdateButtonView(status: AppUpdateStatus): AppUpdateButtonVie
       };
     case "available":
       return {
-        label: `v${shortVersion(state.version)} 내려받기`,
-        detail: `새 버전 v${shortVersion(state.version)} 이 있어요.`,
-        action: "download",
+        label: state.cancelled ? `v${shortVersion(state.version)} 다시 받기` : `v${shortVersion(state.version)} 내려받기`,
+        detail: state.cancelled
+          ? `v${shortVersion(state.version)} 내려받기가 취소됐어요. 원할 때 다시 받을 수 있어요.`
+          : `새 버전 v${shortVersion(state.version)} 이 있어요.`,
+        action: state.canAutoDownload ? "start-download" : "download",
         disabled: false,
       };
     case "up-to-date":

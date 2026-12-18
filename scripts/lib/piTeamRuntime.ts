@@ -32,7 +32,7 @@ import { applyDraftCast } from "../../src/ai/v2/story/draftCast.ts";
 import { gameVariation } from "../../src/ai/v2/request/world.ts";
 import { variationStructureProblems } from "../../src/ai/v2/judge/variationChecks.ts";
 import { checkTeamMvp, FIRST_MVP_BUILDER_TOOLS, FIRST_MVP_MEMBER_TURNS, FIRST_MVP_PREBUILT_TOOLS, mvpBuilderProblems } from "../../src/ai/piAgent/teamMvp.ts";
-import { isWorldSkeletonMap, prebuildMvpWorld, type PrebuildNodeHint } from "../../src/ai/piAgent/teamMvpPrebuild.ts";
+import { explicitNonBeodeulTileset, isWorldSkeletonMap, prebuildMvpWorld, summarizeWorldMaps, type PrebuildNodeHint } from "../../src/ai/piAgent/teamMvpPrebuild.ts";
 import { MVP_PLACES } from "../../src/ai/v2/judge/blueprintScale.ts";
 import { MVP_DONE_LINE, mvpNextSteps, nextStepsBlock, splitNextSteps } from "../../src/ai/nextSteps.ts";
 import { repairWorldTransfers } from "../../src/project/world/transferRepair.ts";
@@ -459,8 +459,13 @@ export async function runPiTeam(request: PiAgentRequest, options: RunPiTeamOptio
     // 남은 문제는 finish 관문이 그 맵 담당에게 바로 맡기므로, 처음 finish 전에는 끝난 맵에 다시 배정하지 않는다.
     // t6(2026-11-26): finish 가 7.6분에 받아진 뒤에도 팀장이 두 번 더 맵마다 보강을 맡겨 4분을 더 썼다 — 첫 판이 끝나면 배정을 닫는다.
     if (firstMvpTeam && !selfFix && finishAccepted) throw new Error("첫 MVP 는 이미 finish 됐다 — 더 배정하지 않고 이 턴을 끝낸다. 보강은 다음 요청으로 남긴다.");
-    if (firstMvpTeam && !selfFix && !mvpFinishTried && [...outcomes.values()].some((outcome) => outcome.mapId === mapId && outcome.ok)) {
-      throw new Error(`첫 MVP 는 맵마다 한 번 배정한다 — '${mapId}' 담당은 이미 끝났다. 지금 finish 를 부른다(관문이 남은 문제를 그 맵 담당에게 바로 맡긴다). 보강은 다음 요청으로 적는다.`);
+    if (firstMvpTeam && !selfFix && !mvpFinishTried) {
+      const priorForMap = [...outcomes.values()].filter((outcome) => outcome.mapId === mapId);
+      const hadSubstantiveOk = priorForMap.some((outcome) => outcome.ok && outcome.changedKeys.length > 0);
+      const exhaustedRetries = priorForMap.length >= 2;
+      if (hadSubstantiveOk || exhaustedRetries) {
+        throw new Error(`첫 MVP 는 맵마다 한 번 배정한다 — '${mapId}' 담당은 이미 끝났다. 지금 finish 를 부른다(관문이 남은 문제를 그 맵 담당에게 바로 맡긴다). 보강은 다음 요청으로 적는다.`);
+      }
     }
     if (request.applyMode === "step" && (runningAssignments(ledger).length || runningTasks().length)) throw new Error("단계별 적용은 앞 작업 승인·완료 후 다음 작업을 배정합니다. wait_agents를 먼저 호출하세요.");
     if (projectWriter()) throw new Error("프로젝트 공통 데이터 제작 중입니다. wait_agents 후 맵 작업을 배정하세요.");
@@ -503,7 +508,9 @@ export async function runPiTeam(request: PiAgentRequest, options: RunPiTeamOptio
             ...(member.toolDomains.length > 0 ? { toolDomains: member.toolDomains } : {}),
           },
           { ...child(agentId, request.roleModels?.deep?.provider ?? request.provider),
-            ...(firstMvpTeam ? { toolNames: [...(prebuilt.has(mapId) ? FIRST_MVP_PREBUILT_TOOLS : FIRST_MVP_BUILDER_TOOLS), ...structureTools] } : {}),
+            ...(firstMvpTeam && (prebuilt.has(mapId) || !explicitNonBeodeulTileset(request.task))
+              ? { toolNames: [...(prebuilt.has(mapId) ? FIRST_MVP_PREBUILT_TOOLS : FIRST_MVP_BUILDER_TOOLS), ...structureTools] }
+              : {}),
             ...(options.onCheckpoint ? { onCheckpoint: checkpointFor(mapId, snapshot, independent) } : {}) },
         );
         const { spills, conflicts } = mergeOutcome(agentId, mapId, snapshot, done, independent);
@@ -1045,15 +1052,32 @@ export async function runPiTeam(request: PiAgentRequest, options: RunPiTeamOptio
         working = ctx.project;
         emit({ type: "agent_event", agentId: "orchestrator-1", event: { type: "assistant", text: "세계 뼈대를 직접 선언했습니다(build_world)." } });
         // 장소 맵은 런타임이 생성기로 바로 짓는다(src/ai/piAgent/teamMvpPrebuild.ts) — 맵 담당은 사람·이벤트·끝 지점만 놓는다.
-        const pre = prebuildMvpWorld(working, nodes.filter((node) => typeof node?.mapId === "string"));
+        const nodeHints = nodes
+          .filter((node) => typeof node?.mapId === "string")
+          .map((node) => ({ ...node, mapId: node.mapId.trim() }))
+          .filter((node) => node.mapId.length > 0);
+        const pre = prebuildMvpWorld(working, nodeHints, { requestText: request.task });
         working = pre.project;
         for (const mapId of pre.built) prebuilt.add(mapId);
         await publishOrchestratorWork(editorKnown, "세계 뼈대·장소 맵", "build_world");
+        const actualMaps = summarizeWorldMaps(working, nodeHints.map((node) => node.mapId), prebuilt);
         const note = `장소 맵을 생성기로 지었습니다: ${pre.built.map((mapId) => working.maps[mapId]?.name ?? mapId).join(", ") || "없음"}${pre.skipped.length ? ` · 담당이 지을 맵: ${pre.skipped.map((s) => `${s.mapId}(${s.why})`).join("; ")}` : ""}`;
         emit({ type: "agent_event", agentId: "orchestrator-1", event: { type: "assistant", text: note.slice(0, 600) } });
         const first = (result as { content?: { text?: string }[] })?.content?.[0]?.text ?? "";
-        return text({ buildWorld: first.slice(0, 1500), prebuilt: pre.built, skipped: pre.skipped,
-          next: "지은 장소 맵 담당에게는 다시 짓지 말고 사람·이벤트·(목표 장소면) 끝 지점만 맡긴다. 장소마다 assign_map_agent 를 한 턴에 모두 띄운다. wait_agents 로 모두 끝난 뒤 finish 직전에 set_title_screen({title}) 으로 이 게임의 제목을 짓는다." });
+        let buildWorldSummary: string | undefined;
+        let buildWorldWarnings: readonly string[] | undefined;
+        try {
+          const parsed = JSON.parse(first) as { summary?: unknown; warnings?: unknown };
+          if (typeof parsed.summary === "string") buildWorldSummary = parsed.summary;
+          if (Array.isArray(parsed.warnings)) buildWorldWarnings = parsed.warnings.filter((w): w is string => typeof w === "string");
+        } catch { /* ignore */ }
+        return text({
+          ...(pre.built.length === 0 ? { buildWorld: first.slice(0, 1500) } : { summary: buildWorldSummary ?? "월드 빌드 및 생성기 반영 완료", ...(buildWorldWarnings?.length ? { warnings: buildWorldWarnings } : {}) }),
+          actualMaps,
+          prebuilt: pre.built,
+          skipped: pre.skipped,
+          next: "실제 맵 크기·타일셋·세계 문 좌표는 위 actualMaps 가 정본이다(생성기가 초기 계획 크기와 문 좌표를 바꿨을 수 있으므로 반드시 actualMaps 의 실제 좌표를 담당에게 전달한다). 지은 장소 맵 담당에게는 다시 짓지 말고 사람·이벤트·(목표 장소면) 끝 지점만 맡긴다. skipped 로 남은 맵 담당에게는 그 맵에 맞는 타일셋·구성기로 직접 짓고 이벤트까지 배치하게 맡긴다. 장소마다 assign_map_agent 를 한 턴에 모두 띄운다. wait_agents 로 모두 끝난 뒤 finish 직전에 set_title_screen({title}) 으로 이 게임의 제목을 짓는다.",
+        });
       },
     });
     // 제목은 팀장이 직접 짓는다 — 프로젝트 작업은 첫 MVP 에서 거절되고 맵 담당은 맵 범위라, t3(2026-11-26) 에서 제목이 «새 프로젝트» 로 남아

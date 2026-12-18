@@ -1,0 +1,4266 @@
+{
+  "packId": "world-obj-murim-wuxia-mu03",
+  "title": "무림 강호 MU03 — 절벽 정자·연단실·검총·고찰·빙궁·사막 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 무림 강호 RPG objects (절벽 정자·연단실·검총·고찰·빙궁·사막, 100 sprites)",
+  "description": "무림 강호 MU03 (절벽 정자·연단실·검총·고찰·빙궁·사막), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "murim_wuxia",
+    "무림 강호",
+    "mu03",
+    "3/4",
+    "object-gen-v2",
+    "절벽",
+    "정자",
+    "연단실",
+    "검총",
+    "고찰",
+    "빙궁",
+    "사막"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mu-w03-clf-pav",
+      "name": "절벽 위 육각 정자 난간·석탁(소형)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "절벽 위 육각 정자 난간·석탁(소형) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Graceful open cliffside pavilion base with crimson columns and grey curved roof tiles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "절벽 위 육각 정자 난간·석탁(소형)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-brdg",
+      "name": "쇠사슬·널빤지 절벽 흔들 구름다리 구간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "쇠사슬·널빤지 절벽 흔들 구름다리 구간 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Dramatic iron-chain and weathered plank suspension bridge spanning a mountain gorge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "쇠사슬·널빤지 절벽 흔들 구름다리 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-pine",
+      "name": "절벽 바위 틈 굽은 고목 해송(클러스터)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "절벽 바위 틈 굽은 고목 해송(클러스터) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Wind-sculpted cliffside pine clinging to grey rock with rich layered needle clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "절벽 바위 틈 굽은 고목 해송(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-rock",
+      "name": "칼로 벤 듯한 기암 절벽 바위 기둥",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "칼로 벤 듯한 기암 절벽 바위 기둥 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Tall striated grey-blue mountain monolith streaked with moss and pine roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "칼로 벤 듯한 기암 절벽 바위 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-rail",
+      "name": "산길 절벽 가장자리 쇠사슬 석주 난간",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산길 절벽 가장자리 쇠사슬 석주 난간 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Carved granite cliffside bollards linked by drooping heavy iron safety chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "산길 절벽 가장자리 쇠사슬 석주 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-shrn",
+      "name": "산신 모신 작은 돌 감실 사당·향",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산신 모신 작은 돌 감실 사당·향 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Mossy carved stone mountain-spirit wayside shrine with red ribbon and incense.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "산신 모신 작은 돌 감실 사당·향"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-sign",
+      "name": "절벽 협곡 나무 이정표·붉은 매듭",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "절벽 협곡 나무 이정표·붉은 매듭 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Weathered mountain trail signpost tied with fluttering crimson prayer ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "절벽 협곡 나무 이정표·붉은 매듭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-camp",
+      "name": "강호 협객 산길 야영 천막·모닥불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강호 협객 산길 야영 천막·모닥불 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Compact canvas traveler lean-to beside a stone-ringed campfire and iron kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "강호 협객 산길 야영 천막·모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-wtr",
+      "name": "바위 틈 맑은 약수터 대나무 수통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바위 틈 맑은 약수터 대나무 수통 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Clear mountain spring spilling through a bamboo pipe into a mossy stone pool.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "바위 틈 맑은 약수터 대나무 수통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-clf-step",
+      "name": "절벽 깎아 만든 가파른 석조 계단(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "절벽 깎아 만든 가파른 석조 계단(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable carved grey mountain cliff stone steps edged with mossy tufts.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "절벽 깎아 만든 가파른 석조 계단(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-alc-furn",
+      "name": "팔괘 문양 대형 청동 연단로(단약 화로)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "팔괘 문양 대형 청동 연단로(단약 화로) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Monumental ornate bronze Daoist alchemy furnace etched with Bagua symbols and warm embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "팔괘 문양 대형 청동 연단로(단약 화로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-shelf",
+      "name": "영초·천년설삼·단약병 4단 약재장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "영초·천년설삼·단약병 4단 약재장 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Lacquered alchemist rack glowing faintly with jade vials, lotus roots, and rare herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "영초·천년설삼·단약병 4단 약재장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-tbl",
+      "name": "연단 배합 저울·막자사발·비방서 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연단 배합 저울·막자사발·비방서 탁자 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Wooden Daoist alchemy desk cluttered with mortar, cinnabar powder, and brass scales.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "연단 배합 저울·막자사발·비방서 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-pill",
+      "name": "부적 붙인 청동 진법 기둥(진기석)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부적 붙인 청동 진법 기둥(진기석) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Tall carved stone formation pillar wrapped in yellow talisman strips glowing pale jade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "부적 붙인 청동 진법 기둥(진기석)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-comp",
+      "name": "대형 황동 나경(풍수·기문 나침반) 받침대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 황동 나경(풍수·기문 나침반) 받침대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ornate rotating brass geomancer Luopan compass mounted on a carved rosewood pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "대형 황동 나경(풍수·기문 나침반) 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-tali",
+      "name": "노란 부적·주사(붉은 먹) 그리는 서안",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 부적·주사(붉은 먹) 그리는 서안 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Daoist talisman drafting desk spread with yellow paper strips, cinnabar ink, and brush.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "노란 부적·주사(붉은 먹) 그리는 서안"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-gord",
+      "name": "천년 영액 담은 초대형 옥빛 호리병",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천년 영액 담은 초대형 옥빛 호리병 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Oversized luminous jade-glazed ceramic elixir gourd resting on a carved cradle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "천년 영액 담은 초대형 옥빛 호리병"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-lamp",
+      "name": "칠성등(일곱 불꽃 청동 등잔대)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "칠성등(일곱 불꽃 청동 등잔대) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Stepped bronze Daoist ritual lamp stand holding seven glowing golden oil flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "칠성등(일곱 불꽃 청동 등잔대)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-bell",
+      "name": "도사 의식용 방울·목어·칠성검 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도사 의식용 방울·목어·칠성검 거치대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Carved wooden stand holding a peach-wood sword, brass ritual bell, and wooden fish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "도사 의식용 방울·목어·칠성검 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-alc-circ",
+      "name": "바닥 황금 팔괘 기문진법 원진(바닥)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "바닥 황금 팔괘 기문진법 원진(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable luminous golden-jade Daoist Bagua formation inlaid into dark stone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "바닥 황금 팔괘 기문진법 원진(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-tmb-swd",
+      "name": "바위에 꽂힌 수십 자루 고검 검총(劍塚)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바위에 꽂힌 수십 자루 고검 검총(劍塚) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Mossy mountain mound bristling with dozens of ancient weathered jian swords.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "바위에 꽂힌 수십 자루 고검 검총(劍塚)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-wall",
+      "name": "절세 무공 검보 음각된 거대 석벽 비석",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "절세 무공 검보 음각된 거대 석벽 비석 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Towering mossy granite cliff slab deeply carved with ancient glowing sword diagrams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "절세 무공 검보 음각된 거대 석벽 비석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-sar",
+      "name": "고대 무림 고수 옥빛 석관·검",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 무림 고수 옥빛 석관·검 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Carved pale granite ancient master's sarcophagus resting on dragon-relief plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "고대 무림 고수 옥빛 석관·검"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-door",
+      "name": "태극 음양 회전 석문(기관 비밀문)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "태극 음양 회전 석문(기관 비밀문) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Massive recessed circular stone cave vault door carved with interlocking Taiji halves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "태극 음양 회전 석문(기관 비밀문)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-stat",
+      "name": "검 쥔 고대 선인 풍화된 대형 석상",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "검 쥔 고대 선인 풍화된 대형 석상 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ancient mossy stone statue of a bearded sword immortal in flowing robes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "검 쥔 고대 선인 풍화된 대형 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-mech",
+      "name": "청동 톱니·석판 기관 장치 발판대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "청동 톱니·석판 기관 장치 발판대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ancient carved stone mechanism plinth with patinated bronze rotating gears and lever.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "청동 톱니·석판 기관 장치 발판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-lamp",
+      "name": "꺼지지 않는 야명주 얹힌 청동 석등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "꺼지지 않는 야명주 얹힌 청동 석등 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Slender bronze cave pedestal cradling a luminous pale-jade night-pearl orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "꺼지지 않는 야명주 얹힌 청동 석등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-chest",
+      "name": "옥쇄 잠금 고대 청동 보물 석함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "옥쇄 잠금 고대 청동 보물 석함 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Engraved bronze-and-jade ancient relic chest encrusted with cavern moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "옥쇄 잠금 고대 청동 보물 석함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-skel",
+      "name": "가부좌 틀고 앉은 선인 유골·비급",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "가부좌 틀고 앉은 선인 유골·비급 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Weathered robed ancient hermit remains seated serenely beside a gleaming jade scroll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "가부좌 틀고 앉은 선인 유골·비급"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmb-trap",
+      "name": "바닥 기관 압력판·화살 구멍 석판(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 기관 압력판·화살 구멍 석판(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable recessed square ancient stone trigger plate bordered by carved bronze trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "바닥 기관 압력판·화살 구멍 석판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-hrm-tbl",
+      "name": "초가 마당 통나무 차탁·바둑판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "초가 마당 통나무 차탁·바둑판 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Rustic cut-log courtyard table with inlaid wooden Go board and black-white stone bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "초가 마당 통나무 차탁·바둑판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-well",
+      "name": "대나무 두레박 소박한 시골 돌우물",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 두레박 소박한 시골 돌우물 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Mossy fieldstone hermit well with simple bamboo crossbeam and wooden bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "대나무 두레박 소박한 시골 돌우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-fenc",
+      "name": "엮은 대나무 울타리·싸립문 구간",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "엮은 대나무 울타리·싸립문 구간 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Hand-tied weathered bamboo garden fence and rustic twig wicket gate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "엮은 대나무 울타리·싸립문 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-herb",
+      "name": "은거 고수 영초·인삼 가꾸는 밭두둑",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "은거 고수 영초·인삼 가꾸는 밭두둑 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Neat tilled mountain herb garden sprouting vibrant red-berried ginseng plants.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "은거 고수 영초·인삼 가꾸는 밭두둑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-wood",
+      "name": "처마 밑 쌓아둔 참나무 장작·도끼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "처마 밑 쌓아둔 참나무 장작·도끼 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Neat stack of split firewood logs beside a chopping block with an embedded axe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "처마 밑 쌓아둔 참나무 장작·도끼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-jar",
+      "name": "약술·장 담근 옹기 장독대 4개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약술·장 담근 옹기 장독대 4개 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Stone terrace holding four glossy brown earthenware fermentation crocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "약술·장 담근 옹기 장독대 4개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-rack",
+      "name": "생선·약초·옥수수 매달린 나무 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생선·약초·옥수수 매달린 나무 건조대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Simple timber A-frame drying rack hung with golden corn, dried fish, and herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "생선·약초·옥수수 매달린 나무 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-bed",
+      "name": "대나무 평상·돗자리 마당 쉼터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 평상·돗자리 마당 쉼터 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Elevated woven bamboo courtyard veranda platform with a straw pillow and gourd.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "대나무 평상·돗자리 마당 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-plum",
+      "name": "마당 앞 분홍 복사꽃 복숭아나무(클러스터)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "마당 앞 분홍 복사꽃 복숭아나무(클러스터) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Blooming peach tree with rich multi-lobed pink blossom canopy and warm bark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "마당 앞 분홍 복사꽃 복숭아나무(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-hrm-path",
+      "name": "낙엽 흩날린 흙길 납작 돌디딤(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낙엽 흩날린 흙길 납작 돌디딤(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable rustic flat stones set into forest earth with scattered pink petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "낙엽 흩날린 흙길 납작 돌디딤(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-tmp-pag",
+      "name": "5층 화강암 고찰 석탑(소형 조형)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "5층 화강암 고찰 석탑(소형 조형) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Weathered five-tiered carved grey granite temple pagoda with graceful eaves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "5층 화강암 고찰 석탑(소형 조형)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-bud",
+      "name": "연화좌 위 금빛 불상·광배 좌대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "연화좌 위 금빛 불상·광배 좌대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Serene gilded temple statue seated on a carved lotus pedestal with ornate halo.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "연화좌 위 금빛 불상·광배 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-drum",
+      "name": "법고·대형 목어·운판 법구 세트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "법고·대형 목어·운판 법구 세트 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Carved wooden fish percussion instrument beside a crimson temple Dharma drum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "법고·대형 목어·운판 법구 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-inc",
+      "name": "경내 대형 청동 보정 향로·연기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "경내 대형 청동 보정 향로·연기 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Courtyard bronze incense cauldron brimming with glowing joss sticks and soft ash.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "경내 대형 청동 보정 향로·연기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-lot",
+      "name": "연등 줄줄이 매달린 목재 연등 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "연등 줄줄이 매달린 목재 연등 거치대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Timber festival frame hung with rows of warm glowing pink-and-gold lotus lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "연등 줄줄이 매달린 목재 연등 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-scr",
+      "name": "회전하는 팔각 불경 윤장대 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "회전하는 팔각 불경 윤장대 서가 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ornate octagonal lacquered revolving scripture bookcase with brass trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "회전하는 팔각 불경 윤장대 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-don",
+      "name": "시주함 붉은 칠 목재 공양 궤짝",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시주함 붉은 칠 목재 공양 궤짝 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Slotted red-and-gold lacquered temple offering box bound with brass corners.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "시주함 붉은 칠 목재 공양 궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-gink",
+      "name": "천년 고찰 황금빛 은행나무(클러스터)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "천년 고찰 황금빛 은행나무(클러스터) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ancient temple ginkgo tree crowned with luminous layered golden leaf clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "천년 고찰 황금빛 은행나무(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-bas",
+      "name": "손 씻는 용머리 석조 감로수 수반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "손 씻는 용머리 석조 감로수 수반 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Carved granite purification trough fed by a bronze dragon-head water spout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "손 씻는 용머리 석조 감로수 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-tmp-flr",
+      "name": "불당 앞 연꽃 양각 원형 석판(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불당 앞 연꽃 양각 원형 석판(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable pale granite temple courtyard stone carved with a blooming lotus medallion.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "불당 앞 연꽃 양각 원형 석판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-psn-flw",
+      "name": "거대 발광 자줏빛 식인 독화(만다라화)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 발광 자줏빛 식인 독화(만다라화) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Sinister oversized purple-and-crimson spotted poison flower oozing pale green nectar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "거대 발광 자줏빛 식인 독화(만다라화)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-mush",
+      "name": "형광 연두빛 대형 독버섯 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "형광 연두빛 대형 독버섯 군락 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Cluster of plump spotted emerald-and-violet glowing cave toadstools on mossy soil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "형광 연두빛 대형 독버섯 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-vat",
+      "name": "독충·고독 배양하는 봉인 옹기 독단지",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "독충·고독 배양하는 봉인 옹기 독단지 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Talisman-sealed dark ceramic venom urn venting eerie pale-green wisps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "독충·고독 배양하는 봉인 옹기 독단지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-tree",
+      "name": "보랏빛 독이끼 뒤덮인 고사목(클러스터)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "보랏빛 독이끼 뒤덮인 고사목(클러스터) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Twisted dead grey swamp tree draped with creeping violet poison-moss clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "보랏빛 독이끼 뒤덮인 고사목(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-tabl",
+      "name": "독약 추출 유리 증류기·뱀병 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "독약 추출 유리 증류기·뱀병 작업대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Dark wooden poison-maker bench crowded with coils, green vials, and specimen jars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "독약 추출 유리 증류기·뱀병 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-cage",
+      "name": "독사·전갈 가둔 대나무 밀폐 우리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "독사·전갈 가둔 대나무 밀폐 우리 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Tightly woven bamboo reptile basket with red warning strip and glowing green eyes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "독사·전갈 가둔 대나무 밀폐 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-tot",
+      "name": "만독곡 경계 해골·부적 경고 토템",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "만독곡 경계 해골·부적 경고 토템 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ominous bamboo warning pole draped with weathered skulls and fluttering red rags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "만독곡 경계 해골·부적 경고 토템"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-pool",
+      "name": "보글거리는 에메랄드 독늪 웅덩이(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보글거리는 에메랄드 독늪 웅덩이(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable shallow glowing toxic green swamp puddle rimmed with dark mud.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "보글거리는 에메랄드 독늪 웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-psn-vine",
+      "name": "가시 돋친 덩굴 얽힌 독가시 울타리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "가시 돋친 덩굴 얽힌 독가시 울타리 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Tangled barrier of dark thorny brambles dotted with tiny magenta poison berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "가시 돋친 덩굴 얽힌 독가시 울타리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-psn-braz",
+      "name": "해독향 피우는 청동 구멍 뚫린 향구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해독향 피우는 청동 구멍 뚫린 향구 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Pierced spherical bronze antidote-incense brazier releasing soothing pale-blue smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "해독향 피우는 청동 구멍 뚫린 향구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-thrn",
+      "name": "북해빙궁 투명 만년설 빙정 옥좌",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "북해빙궁 투명 만년설 빙정 옥좌 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Faceted crystalline pale-blue ice palace throne sculpted with jagged frosty spires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "북해빙궁 투명 만년설 빙정 옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-crys",
+      "name": "천년 한빙 거대 얼음 수정 군락",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천년 한빙 거대 얼음 수정 군락 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Cluster of translucent sky-blue hexagonal ice crystals gleaming with white highlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "천년 한빙 거대 얼음 수정 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-pine",
+      "name": "눈 소복이 쌓인 설산 전나무(클러스터)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "눈 소복이 쌓인 설산 전나무(클러스터) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Evergreen alpine spruce laden with layered snowy-white bough clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "눈 소복이 쌓인 설산 전나무(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-lot",
+      "name": "설산 영약 만년설련(얼음 연꽃) 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설산 영약 만년설련(얼음 연꽃) 바위 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Luminous translucent white-and-cyan snow lotus blooming atop a frosty boulder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "설산 영약 만년설련(얼음 연꽃) 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-alt",
+      "name": "빙궁 한기 응축 원형 얼음 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빙궁 한기 응축 원형 얼음 제단 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Carved frost-blue stone altar cradling a hovering glowing ice-qi orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "빙궁 한기 응축 원형 얼음 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-braz",
+      "name": "따뜻한 모피 깔린 빙궁 놋쇠 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "따뜻한 모피 깔린 빙궁 놋쇠 화로 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ornate silver-trimmed bronze brazier blazing warmly against icy floors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "따뜻한 모피 깔린 빙궁 놋쇠 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-pill",
+      "name": "고드름 매달린 조각 빙옥 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "고드름 매달린 조각 빙옥 기둥 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Tall fluted translucent pale-cyan ice column fringed with crisp icicles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "고드름 매달린 조각 빙옥 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-sled",
+      "name": "설산 물자 운반 나무 개썰매·모피짐",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "설산 물자 운반 나무 개썰매·모피짐 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Curved-runner wooden mountain sled loaded with fur-wrapped supply bundles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "설산 물자 운반 나무 개썰매·모피짐"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-tent",
+      "name": "설원 유목민 모피·펠트 원형 겔 텐트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "설원 유목민 모피·펠트 원형 겔 텐트 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Cozy white-and-indigo circular felt mountain yurt with timber frame and smoke vent.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "설원 유목민 모피·펠트 원형 겔 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-ice-flr",
+      "name": "빙궁 바닥 육각 눈결정 얼음 문양(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빙궁 바닥 육각 눈결정 얼음 문양(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable crystalline pale-blue ice floor etched with a crisp snowflake medallion.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "빙궁 바닥 육각 눈결정 얼음 문양(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-des-tent",
+      "name": "화려한 줄무늬 서역 상단 비단 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "화려한 줄무늬 서역 상단 비단 천막 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Crimson-and-gold striped Silk Road merchant pavilion with tasseled awning.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "화려한 줄무늬 서역 상단 비단 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-rug",
+      "name": "양탄자·향신료 포대 쌓인 서역 좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "양탄자·향신료 포대 쌓인 서역 좌판 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Caravan market display piled with rolled Persian carpets and colorful spice bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "양탄자·향신료 포대 쌓인 서역 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-palm",
+      "name": "오아시스 대추야자 나무(클러스터 잎)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "오아시스 대추야자 나무(클러스터 잎) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Curved desert date palm crowned with rich clustered emerald fronds and golden fruit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "오아시스 대추야자 나무(클러스터 잎)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-well",
+      "name": "사막 돌 아치 오아시스 우물·물통",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사막 돌 아치 오아시스 우물·물통 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Sun-baked sandstone desert well with timber pulley and leather waterskins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "사막 돌 아치 오아시스 우물·물통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-cart",
+      "name": "비단·향료 실은 사막 상단 천막 수레",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "비단·향료 실은 사막 상단 천막 수레 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Canvas-hooped desert caravan supply cart tied with water jugs and rugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "비단·향료 실은 사막 상단 천막 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-hook",
+      "name": "서역 찻집 쿠션·황동 주전자 좌석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서역 찻집 쿠션·황동 주전자 좌석 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Plush patterned desert floor cushions surrounding a hammered brass tea tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "서역 찻집 쿠션·황동 주전자 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-ruin",
+      "name": "모래 반쯤 파묻힌 고대 누란 석주 잔해",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "모래 반쯤 파묻힌 고대 누란 석주 잔해 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Half-buried weathered sandstone ruin arch and broken carved column in sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "모래 반쯤 파묻힌 고대 누란 석주 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-sign",
+      "name": "사막 오아시스 이정표·낙타 해골",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "사막 오아시스 이정표·낙타 해골 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Sun-bleached wooden desert trail marker beside dry desert scrub and stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "사막 오아시스 이정표·낙타 해골"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-jar",
+      "name": "서역 포도주·향유 대형 토기 암포라",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "서역 포도주·향유 대형 토기 암포라 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Cluster of tall painted terracotta desert amphora jars tied with braided rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "서역 포도주·향유 대형 토기 암포라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-des-mat",
+      "name": "화려한 서역 기하학 양탄자(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화려한 서역 기하학 양탄자(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable ornate crimson, indigo, and gold woven Silk Road floor carpet.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "화려한 서역 기하학 양탄자(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-war-tent",
+      "name": "무림맹주 지휘 군막 입구·깃발",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "무림맹주 지휘 군막 입구·깃발 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Large white-and-red martial-alliance command tent flanked by tall embroidered flags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "무림맹주 지휘 군막 입구·깃발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-map",
+      "name": "전장 지형 모래판(사반) 전략 탁자",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전장 지형 모래판(사반) 전략 탁자 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Framed timber war-table filled with sculpted terrain sand and miniature red/blue flags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "전장 지형 모래판(사반) 전략 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-bar",
+      "name": "전장 뾰족 목책(녹각)·방패 방벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전장 뾰족 목책(녹각)·방패 방벽 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Sharpened timber battlefield palisade barricade backed by painted round shields.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "전장 뾰족 목책(녹각)·방패 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-ball",
+      "name": "거대 목재 연노(쇠뇌) 공성 발사기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 목재 연노(쇠뇌) 공성 발사기 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Heavy wheeled wooden repeating siege crossbow loaded with iron-tipped bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "거대 목재 연노(쇠뇌) 공성 발사기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-drum",
+      "name": "출진 대형 전고(전쟁 북) 수레",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "출진 대형 전고(전쟁 북) 수레 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Massive crimson battle drum mounted on a heavy iron-rimmed wooden war cart.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "출진 대형 전고(전쟁 북) 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-rack",
+      "name": "전장 화살통·창·대형 궁시 보급 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전장 화살통·창·대형 궁시 보급 랙 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Field supply rack packed with bundled spears, recurve bows, and full quivers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "전장 화살통·창·대형 궁시 보급 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-braz",
+      "name": "군영 야간 경계 대형 쇠화로 봉화대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "군영 야간 경계 대형 쇠화로 봉화대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Elevated stone-and-iron signal beacon blazing bright orange with rising smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "군영 야간 경계 대형 쇠화로 봉화대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-med",
+      "name": "야전 군의관 들것·붕대·약상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야전 군의관 들것·붕대·약상자 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Canvas field stretcher resting beside red-crossed herbal poultice chests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "야전 군의관 들것·붕대·약상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-supp",
+      "name": "군량미 가마니·건초 더미 보급소",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "군량미 가마니·건초 더미 보급소 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Stacked military grain sacks and water casks under a small canvas tarp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "군량미 가마니·건초 더미 보급소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-war-crtr",
+      "name": "화약·장풍 맞은 전장 흙구덩이(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화약·장풍 맞은 전장 흙구덩이(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable scorched battlefield blast crater with cracked soil and broken arrows.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "화약·장풍 맞은 전장 흙구덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w03-man-tbl",
+      "name": "명문세가 대연회 12인 원목 만찬상",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "명문세가 대연회 12인 원목 만찬상 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Lavish rosewood banquet table heaped with roast meats, wine ewers, and porcelain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "명문세가 대연회 12인 원목 만찬상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-wed",
+      "name": "붉은 희(囍)자 비단 혼례 신방 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 희(囍)자 비단 혼례 신방 침대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Ornate wedding canopy bed hung with crimson silk drapes and gold double-happiness motif.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "붉은 희(囍)자 비단 혼례 신방 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-gate",
+      "name": "명문세가 정원 붉은 둥근 화창 담장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "명문세가 정원 붉은 둥근 화창 담장 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — White estate courtyard wall with an octagonal lattice window and dark tile cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "명문세가 정원 붉은 둥근 화창 담장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-crane",
+      "name": "정원 청동 학(선학) 한 쌍 조각상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 청동 학(선학) 한 쌍 조각상 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Graceful patinated bronze cranes poised on a carved stone garden plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "정원 청동 학(선학) 한 쌍 조각상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-bons",
+      "name": "대형 화분 철쭉·소나무 명품 분재대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 화분 철쭉·소나무 명품 분재대 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Carved rosewood pedestal holding a glazed pot with a sculpted flowering bonsai.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "대형 화분 철쭉·소나무 명품 분재대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-lamp",
+      "name": "대저택 회랑 황동 유리 6각 정원등",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대저택 회랑 황동 유리 6각 정원등 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Tall carved stone-and-brass courtyard lamp glowing warmly behind painted glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "대저택 회랑 황동 유리 6각 정원등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-fnt",
+      "name": "청석 잉어 조각 정원 연못 수반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청석 잉어 조각 정원 연못 수반 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Tiered carved grey granite garden pool with jumping stone carp centerpiece.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "청석 잉어 조각 정원 연못 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-chair",
+      "name": "대가집 응접실 자단목 교의자 2석·찻상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대가집 응접실 자단목 교의자 2석·찻상 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Pair of carved rosewood armchairs flanking a small marble-topped side tea table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "대가집 응접실 자단목 교의자 2석·찻상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-cab",
+      "name": "진귀한 옥기·서책 보관 고급 다보격",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "진귀한 옥기·서책 보관 고급 다보격 (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Intricate multi-tiered hardwood curio cabinet displaying jade bowls and scrolls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "진귀한 옥기·서책 보관 고급 다보격"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w03-man-tile",
+      "name": "세가 정원 백자갈·청석 모자이크(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "세가 정원 백자갈·청석 모자이크(바닥) (무림 강호 · 절벽 정자·연단실·검총·고찰·빙궁·사막) — Walkable ornate courtyard pebble mosaic patterned with traditional auspicious clouds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu03_cliff_pavilion_alchemy_tomb",
+        "절벽",
+        "정자",
+        "연단실",
+        "검총",
+        "고찰",
+        "빙궁",
+        "사막",
+        "세가 정원 백자갈·청석 모자이크(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

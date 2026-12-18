@@ -9,45 +9,45 @@
 // 순수 함수 — 빌더·검사·테스트가 같이 읽는다.
 import type { GameMap, Project } from "@/project/types";
 
-/** 쓰임 하나: 낱말 → 칩셋별 방 종류 후보 · 메우기 한 벌 · 이 방에 있으면 어색한 소품(이름표 낱말). */
+/** 쓰임 하나: 명시 id → 칩셋별 방 종류 후보 · 메우기 한 벌 · 이 방에 있으면 어색한 소품 토큰. */
 interface RoomPurpose {
   readonly id: string;
   readonly ko: string;
-  /** 구역 이름·kind·purpose·장소 이름에서 이 쓰임을 알아보는 낱말. */
-  readonly words: RegExp;
   /** 칩셋 id → 견본이 있는 방 종류(앞이 먼저). 칩셋에 하나도 없으면 원래 kind 를 쓴다. */
   readonly kinds: Readonly<Record<string, readonly string[]>>;
   /** 빈 바닥 덩이를 메울 한 벌(가운데 칸 기준 상대 좌표, 손 도트 v5 부품 id). 없으면 메우지 않는다(거실 한 벌을 주지 않는다). */
   readonly sets?: readonly (readonly { readonly id: string; readonly x: number; readonly y: number }[])[];
-  /** 이 쓰임의 방에 있으면 «다른 방 가구»로 읽히는 소품 — 칸 이름표(라벨)에서 찾는 낱말. */
-  readonly offProps: RegExp;
+  /** 이 쓰임의 방에 있으면 «다른 방 가구»로 읽히는 소품 토큰. */
+  readonly offProps: readonly string[];
   /**
-   * 빌린 견본의 가구를 이 쓰임의 가구로 바꾸는 표(부품 id 정규식 → 같은 크기·종류의 부품 id 차례).
-   * 장난감 가게는 재봉 가게 견본을 빌리는데 옷감 선반·마네킹이 그대로 남아 옷 가게로 읽혔다(2026-10-25 J31).
+   * 빌린 견본의 가구를 이 쓰임의 가구로 바꾸는 표(부품 id 정확/접두 목록 → 같은 크기·종류의 부품 id 차례).
    */
-  readonly swaps?: readonly (readonly [RegExp, readonly string[]])[];
+  readonly swaps?: readonly (readonly [readonly string[], readonly string[]])[];
 }
 
-const HOME_PROPS = /안락의자|소파|침대|이불|냉장고|화장대|찻상|벽난로|욕조|세면대|armchair|sofa|\bbed\b|fridge|bathtub/iu;
+const HOME_PROPS: readonly string[] = [
+  "안락의자", "소파", "침대", "이불", "냉장고", "화장대", "찻상", "벽난로", "욕조", "세면대",
+  "armchair", "sofa", "bed", "fridge", "bathtub",
+];
 
 const ROOM_PURPOSES: readonly RoomPurpose[] = [
   {
-    id: "chapel", ko: "예배당", words: /예배당|성당|교회|기도실|성소|제단|chapel|church|cathedral|shrine ?hall|sanctuary/iu,
+    id: "chapel", ko: "예배당",
     kinds: { atlas_biome_interior: ["chapel", "vestry"], modern_city: ["shrine-haiden"], jp_city: ["hall"] },
     sets: [
       [{ id: "pew", x: 0, y: 0 }, { id: "pew", x: 0, y: 2 }],
       [{ id: "votive stand", x: 0, y: 0 }, { id: "candelabra", x: 2, y: 0 }],
       [{ id: "pew", x: 0, y: 0 }, { id: "holy water font", x: 3, y: 0 }],
     ],
-    offProps: /안락의자|소파|침대|찻상|화분|둥근 양탄자|모피 깔개|벽난로|식탁|술통|armchair|sofa|\bbed\b|potted|round rug|fur rug/iu,
+    offProps: ["안락의자", "소파", "침대", "찻상", "화분", "둥근 양탄자", "모피 깔개", "벽난로", "식탁", "술통", "armchair", "sofa", "bed", "potted", "round rug", "fur rug"],
   },
   {
-    id: "toyshop", ko: "장난감 가게", words: /장난감|인형 가게|완구|오르골 가게|태엽|toy ?shop|toys?\b/iu,
+    id: "toyshop", ko: "장난감 가게",
     kinds: { atlas_biome_interior: ["tailor_shop", "bakery_shop", "pharmacy_shop"], modern_city: ["st-floor", "hy-floor"], jp_city: ["bookstore", "florist"] },
     swaps: [
-      [/^(fabric bolt rack|cabinet:bolt.*|cabinet:bread.*|bread shelf.*|cabinet:potion.*|cabinet:vial.*|cabinet:jar.*|apothecary drawers)$/u, ["cabinet:toy", "clock", "cabinet:toy"]],
-      [/^(mannequin|proofing rack|display potion)$/u, ["rocking horse", "music box", "toy box", "old doll"]],
-      [/^(shelf:potion.*|shelf:bolt.*|hang:herb)$/u, ["shelf:toy", "wall clock"]],
+      [["fabric bolt rack", "cabinet:bolt", "cabinet:bread", "bread shelf", "cabinet:potion", "cabinet:vial", "cabinet:jar", "apothecary drawers"], ["cabinet:toy", "clock", "cabinet:toy"]],
+      [["mannequin", "proofing rack", "display potion"], ["rocking horse", "music box", "toy box", "old doll"]],
+      [["shelf:potion", "shelf:bolt", "hang:herb"], ["shelf:toy", "wall clock"]],
     ],
     sets: [
       [{ id: "display 2x1", x: 0, y: 0 }, { id: "rocking horse", x: 3, y: 0 }],
@@ -57,7 +57,7 @@ const ROOM_PURPOSES: readonly RoomPurpose[] = [
     offProps: HOME_PROPS,
   },
   {
-    id: "shop", ko: "가게", words: /가게|상점|매장|잡화|가판|판매|진열|계산대|shop|store(?!\s*room)|boutique|market/iu,
+    id: "shop", ko: "가게",
     kinds: { atlas_biome_interior: ["general_store", "tailor_shop", "bakery_shop", "pharmacy_shop", "weapon_shop"], modern_city: ["st-floor", "hy-floor", "konbini"], jp_city: ["konbini", "bookstore"] },
     sets: [
       [{ id: "display 2x1", x: 0, y: 0 }, { id: "crate", x: 3, y: 0 }],
@@ -66,29 +66,29 @@ const ROOM_PURPOSES: readonly RoomPurpose[] = [
     offProps: HOME_PROPS,
   },
   {
-    id: "weaponshop", ko: "무기점", words: /무기점|무기 ?가게|무구|갑옷 가게|armou?ry shop|weapon ?shop|smith shop/iu,
+    id: "weaponshop", ko: "무기점",
     kinds: { atlas_biome_interior: ["weapon_shop", "armory"] },
     sets: [[{ id: "armor stand", x: 0, y: 0 }, { id: "weapon barrel", x: 2, y: 0 }], [{ id: "armor stand", x: 0, y: 0 }, { id: "armor stand", x: 2, y: 0 }]],
-    offProps: /안락의자|소파|침대|찻상|화분|둥근 양탄자|armchair|sofa|\bbed\b|potted|round rug/iu,
+    offProps: ["안락의자", "소파", "침대", "찻상", "화분", "둥근 양탄자", "armchair", "sofa", "bed", "potted", "round rug"],
   },
   {
-    id: "workshop", ko: "공방", words: /공방|작업실|작업장|수리|태엽 ?공|workshop|atelier|work ?room/iu,
+    id: "workshop", ko: "공방",
     kinds: { atlas_biome_interior: ["workshop", "tailor_work", "forge", "alchemy"], modern_city: ["fc-line", "ld-press"], jp_city: ["sciencelab"] },
     sets: [
       [{ id: "work 2x1", x: 0, y: 0 }, { id: "stool", x: 0, y: 1 }, { id: "crate", x: 3, y: 0 }],
       [{ id: "work 2x1", x: 0, y: 0 }, { id: "chest", x: 3, y: 0 }],
       [{ id: "crate", x: 0, y: 0 }, { id: "barrel", x: 1, y: 0 }, { id: "sack", x: 2, y: 0 }],
     ],
-    offProps: /안락의자|소파|침대|찻상|둥근 양탄자|모피 깔개|armchair|sofa|\bbed\b|round rug|fur rug/iu,
+    offProps: ["안락의자", "소파", "침대", "찻상", "둥근 양탄자", "모피 깔개", "armchair", "sofa", "bed", "round rug", "fur rug"],
   },
   {
-    id: "classroom", ko: "교실", words: /교실|강의실|수업|학급|자습|classroom|lecture|class ?room/iu,
+    id: "classroom", ko: "교실",
     kinds: { modern_city: ["school-class", "school-class-2", "hs-class-a", "ms-class-w", "el-class-a"], modern_campus: ["classroom", "lecture"], jp_city: ["classroom"], atlas_biome_interior: ["classroom"] },
     sets: [[{ id: "desk 1x1", x: 0, y: 0 }, { id: "chair N", x: 0, y: 1 }, { id: "desk 1x1", x: 2, y: 0 }, { id: "chair N", x: 2, y: 1 }]],
     offProps: HOME_PROPS,
   },
   {
-    id: "school", ko: "학교", words: /학교|교무실|교장실|음악실|과학실|복도.*학교|학교.*복도|school|principal|staff ?room|music ?room/iu,
+    id: "school", ko: "학교",
     kinds: {
       modern_city: ["school-corridor", "school-staffroom", "school-infirmary", "school-genkan", "school-class", "school-stairwell", "band-room", "sci-lab"],
       modern_campus: ["corridor", "staffroom", "infirmary", "classroom", "club"], jp_city: ["staffroom", "musicroom", "infirmary", "classroom", "corridor"],
@@ -97,25 +97,55 @@ const ROOM_PURPOSES: readonly RoomPurpose[] = [
     offProps: HOME_PROPS,
   },
   {
-    id: "hospital", ko: "병원", words: /병원|병동|병실|진료|진찰|응급|간호|보건실|양호실|영안실|hospital|ward|clinic|surgery|infirmary|morgue/iu,
+    id: "hospital", ko: "병원",
     kinds: { atlas_biome_interior: ["ward", "clinic_exam", "nurse_station", "morgue"], modern_city: ["hosp-ward-west", "hosp-nurse-core", "hosp-er", "cl-exam-a", "cl-waiting", "waiting_room", "school-infirmary"], jp_city: ["hosp-ward", "hosp-exam", "hosp-lobby", "hosp-corridor", "infirmary"], modern_campus: ["infirmary"] },
-    offProps: /안락의자|냉장고|찻상|벽난로|armchair|fridge/iu,
+    offProps: ["안락의자", "냉장고", "찻상", "벽난로", "armchair", "fridge"],
   },
   {
-    id: "library", ko: "서고", words: /서고|도서관|도서실|서재|library|study/iu,
+    id: "library", ko: "서고",
     kinds: { atlas_biome_interior: ["library", "study"], modern_city: ["library-hall", "library-study"], jp_city: ["library"], modern_campus: ["library"] },
     sets: [
       [{ id: "desk 2x1", x: 0, y: 1 }, { id: "chair N", x: 0, y: 2 }],
       [{ id: "globe", x: 0, y: 0 }, { id: "book pile", x: 1, y: 0 }, { id: "candelabra", x: 2, y: 0 }],
     ],
-    offProps: /침대|냉장고|욕조|\bbed\b|fridge|bathtub/iu,
+    offProps: ["침대", "냉장고", "욕조", "bed", "fridge", "bathtub"],
+  },
+  {
+    id: "bank", ko: "은행",
+    kinds: { modern_city: ["bk-hall", "bk-office", "bk-vault", "bank"], jp_city: ["bank-hall", "bank-teller", "bank-atm", "bank-vault"], atlas_biome_interior: ["treasury", "general_store"] },
+    offProps: HOME_PROPS,
   },
 ];
 
-/** 구역 낱말에서 쓰임 하나(앞이 먼저 — 장난감 가게가 가게보다, 무기점이 가게보다 앞). */
-const ORDER = ["chapel", "toyshop", "weaponshop", "workshop", "hospital", "classroom", "school", "library", "shop"];
+const HOUSE_KINDS = ["living", "bedroom", "master_bedroom", "kitchen", "dining", "entrance", "hall", "study"] as const;
+const isDigits = (s: string): boolean => s.length > 0 && [...s].every((c) => c >= "0" && c <= "9");
+const isHouseKind = (name: string): boolean => HOUSE_KINDS.some((k) => name === k || (name.startsWith(k) && isDigits(name.slice(k.length))));
+
+const stripTrailingMeta = (label: string): string => {
+  let out = label.trimEnd();
+  if (out.endsWith(")")) {
+    const open = out.lastIndexOf("(");
+    if (open >= 0) out = out.slice(0, open).trimEnd();
+  }
+  const space = out.lastIndexOf(" ");
+  if (space >= 0) {
+    const tail = out.slice(space + 1);
+    const parts = tail.split(",");
+    if (parts.length === 2 && isDigits(parts[0]!) && isDigits(parts[1]!)) out = out.slice(0, space).trimEnd();
+  }
+  return out;
+};
+
+/** 명시적 방 쓰임 id 또는 등록된 kind id 로 쓰임을 찾는다. */
+const ORDER = ["chapel", "toyshop", "weaponshop", "workshop", "hospital", "classroom", "school", "library", "bank", "shop"];
 export function purposeOf(text: string): RoomPurpose | undefined {
-  for (const id of ORDER) { const p = ROOM_PURPOSES.find((q) => q.id === id)!; if (p.words.test(text)) return p; }
+  const tokens = text.trim().toLowerCase().split(" ").filter(Boolean);
+  if (!tokens.length) return undefined;
+  for (const id of ORDER) {
+    const p = ROOM_PURPOSES.find((q) => q.id === id)!;
+    const allKinds = Object.values(p.kinds).flat();
+    if (tokens.some((tok) => tok === p.id || tok === p.ko || allKinds.includes(tok))) return p;
+  }
   return undefined;
 }
 
@@ -142,12 +172,9 @@ function roomPurposes(map: GameMap): { room: RoomLoc; purpose: RoomPurpose }[] {
   const single = locs.length === 1;
   const out: { room: RoomLoc; purpose: RoomPurpose }[] = [];
   for (const room of locs) {
-    // 방 하나짜리 맵은 맵 이름이 그 방의 쓰임이다(「태엽 장난감 가게」의 entrance 방). 여러 방이면 방 이름만 본다(가게 맵의 침실은 침실).
-    // 집 방 이름(living·bedroom…)으로 지은 방은 맵 이름의 쓰임을 따른다 — 학교 맵의 방 다섯이 living·bedroom 으로 지어져 소파·냉장고가 깔렸다(J64).
-    // 맵 이름이 학교·병원·예배당처럼 «집이 아닌» 건물일 때만(가게 맵의 침실은 침실로 둔다).
     const mapPurpose = purposeOf(map.name ?? "");
-    const houseKind = /^(living|bedroom|master_bedroom|kitchen|dining|entrance|hall|study)\d*$/u.test(room.name);
-    const purpose = purposeOf(room.name.replace(/_/gu, " ")) ?? (single || (houseKind && mapPurpose && INSTITUTION.has(mapPurpose.id)) ? mapPurpose : undefined);
+    const houseKind = isHouseKind(room.name);
+    const purpose = purposeOf(room.name.replaceAll("_", " ")) ?? (single || (houseKind && mapPurpose && INSTITUTION.has(mapPurpose.id)) ? mapPurpose : undefined);
     if (purpose) out.push({ room, purpose });
   }
   return out;
@@ -165,9 +192,9 @@ export function offPurposeProps(project: Project, map: GameMap): { room: string;
       const i = y * map.width + x;
       for (const t of [upper?.[i], overlay?.[i]]) {
         const label = labelOf(project, map, t);
-        if (!label || !purpose.offProps.test(label)) continue;
-        const name = label.replace(/\s*\([^)]*\)\s*$/u, "").replace(/\s+\d+,\d+$/u, "").trim();
-        // 같은 이름의 가구가 붙어 있으면(2×2 양탄자의 네 칸) 한 점으로 센다.
+        const low = label.toLowerCase();
+        if (!label || !purpose.offProps.some((tok) => low.includes(tok))) continue;
+        const name = stripTrailingMeta(label);
         const key = `${name}@${Math.floor(x / 3)},${Math.floor(y / 3)}`;
         if (seen.has(key)) continue;
         seen.add(key);
@@ -181,8 +208,8 @@ export function offPurposeProps(project: Project, map: GameMap): { room: string;
 
 /** 빌린 견본 가구 하나를 이 쓰임 가구로(없으면 그대로). n 은 같은 줄 안에서 돌려 쓰는 차례. 바꿀 부품이 부품 사전에 없으면 건너뛴다. */
 export function purposeSwap(purpose: RoomPurpose, id: string, n: number, has: (id: string) => boolean): string | undefined {
-  for (const [re, to] of purpose.swaps ?? []) {
-    if (!re.test(id)) continue;
+  for (const [prefixes, to] of purpose.swaps ?? []) {
+    if (!prefixes.some((p) => id === p || id.startsWith(p))) continue;
     const ok = to.filter(has);
     return ok.length ? ok[n % ok.length] : undefined;
   }

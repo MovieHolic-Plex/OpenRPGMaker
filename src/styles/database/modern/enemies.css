@@ -887,7 +887,7 @@
 }
 
 .database-modal-backdrop .database-modal-window .database-modal-body .db-enemy-pixel-cell-label {
-  font: 500 10px/1.2 var(--font-ui);
+  font: 500 11px/1.25 var(--font-ui);
   white-space: nowrap;
 }
 

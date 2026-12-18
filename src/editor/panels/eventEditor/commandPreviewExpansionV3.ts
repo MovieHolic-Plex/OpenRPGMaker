@@ -136,23 +136,21 @@ export function toastNotificationStage(cmd: Extract<Command, { kind: "toastNotif
 
 export function bossIntroCardStage(cmd: Extract<Command, { kind: "bossIntroCard" }>): HTMLElement {
   const theme = cmd.theme ?? "boss";
+  const subtitle = cmd.subtitle?.trim();
   const card = el("div", {
-    class: "ecp-quest-card",
+    class: "ecp-boss-intro-card",
+    dataset: { theme },
     children: [
-      el("div", {
-        class: "ecp-quest-head",
-        children: [
-          el("span", { class: "ecp-quest-badge", text: BOSS_INTRO_THEME_LABELS[theme] }),
-          ...(cmd.epithet?.trim() ? [el("span", { class: "ecp-quest-id", text: cmd.epithet.trim() })] : []),
-        ],
-      }),
-      el("div", { class: "ecp-quest-body", text: cmd.title.trim() || "(보스 이름)" }),
+      el("div", { class: "ecp-boss-intro-badge", text: BOSS_INTRO_THEME_LABELS[theme] }),
+      ...(cmd.epithet?.trim() ? [el("div", { class: "ecp-boss-intro-epithet", text: cmd.epithet.trim() })] : []),
+      el("div", { class: "ecp-boss-intro-title", text: cmd.title.trim() || "(보스 이름)" }),
+      ...(subtitle ? [el("div", { class: "ecp-boss-intro-subtitle", text: subtitle })] : []),
     ],
   });
   return previewWrap(
     "ecp-boss-intro-stage",
     card,
-    `${cmd.title.trim() || "보스 컷인"} · ${clampBossIntroDurationMs(cmd.durationMs)}ms`
+    `${cmd.title.trim() || "보스 컷인"} · ${BOSS_INTRO_THEME_LABELS[theme]} · ${clampBossIntroDurationMs(cmd.durationMs)}ms`
   );
 }
 

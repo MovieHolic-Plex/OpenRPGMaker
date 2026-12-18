@@ -36,11 +36,17 @@ const CARRIED_FIT_CACHES = 4;
  */
 const FIT_SYSTEM_KEYS = ["genre", "battleModel", "typeChart", "rewardPolicy", "battleParty", "monsterCollection", "monsterBattleParty", "battleTeams", "limitGauge", "weaknessExtraAction", "partyGauge", "monsterCampaign", "escapeBonusPercent", "emotionCycle", "battleFormationRoll", "battleFlow", "atbMode", "activeSlots", "teamSwapCost", "startActorIds", "monsterStatRules"] as const;
 const FIT_DATABASE_SKIP = new Set(["enemies", "troops", "battleAnimations"]);
-const COSMETIC = /^(name|description|dexNote|message|looks)$|graphic|^face|portrait|bust|charset|sprite|resourceId|^icon/iu;
+const COSMETIC_EXACT: ReadonlySet<string> = new Set(["name", "description", "dexNote", "message", "looks"]);
+const COSMETIC_SUBSTRINGS = ["graphic", "portrait", "bust", "charset", "sprite", "resourceid"] as const;
+const isCosmeticKey = (key: string): boolean => {
+  if (COSMETIC_EXACT.has(key)) return true;
+  const low = key.toLowerCase();
+  return low.startsWith("face") || low.startsWith("icon") || COSMETIC_SUBSTRINGS.some((s) => low.includes(s));
+};
 const fitContentKey = (project: Project) => JSON.stringify([
   Object.fromEntries(Object.entries(project.database).filter(([key]) => !FIT_DATABASE_SKIP.has(key))),
   Object.fromEntries(FIT_SYSTEM_KEYS.map((key) => [key, (project.system as unknown as Record<string, unknown>)[key]])),
-], (key, value) => (key && COSMETIC.test(key) ? undefined : value));
+], (key, value) => (key && isCosmeticKey(key) ? undefined : value));
 
 /** 맞춤을 마친 상태의 캐시를 남긴다(applyShipDefaults 가 맞춤 바퀴 뒤에 부른다). */
 export function rememberFitCache(project: Project): void {

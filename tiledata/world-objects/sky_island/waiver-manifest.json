@@ -1,0 +1,1985 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-sky-island-si01-si04-2026-12-11 (330 Carbon Medium 1-pass sky_island sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-mst.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-mst"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-pmp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-gnk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-gnk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-bol.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-bol"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-wnd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-tkt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-tkt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-bcn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-lgg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-lgg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-anc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-anc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b01/pieces/si-w01-dck-sgn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-dck-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-prp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-prp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-cor.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-cor"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-bnk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-hoist.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-hoist"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-tnk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-tnk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-tlr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-tlr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-fin.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-fin"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-wel.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-wel"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-prt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-prt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b02/pieces/si-w01-eng-oil.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-eng-oil"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-crn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-crn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-brg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-brg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-aet.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-aet"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-stk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-stk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-scl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-scl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-net.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-net"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-mal.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-mal"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-dly.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-dly"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-pdr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-pdr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b03/pieces/si-w01-crg-off.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-crg-off"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-tbl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-lht.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-lht"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-sem.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-sem"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-bar.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-hlm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-hlm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-glb.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-glb"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-rad.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-rad"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-clk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-clk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-bin.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-bin"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b04/pieces/si-w01-nav-flg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-nav-flg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-gld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-gld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-bal.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-bal"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-skf.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-skf"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-jet.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-jet"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-par.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-par"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-lnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-lnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-ktt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-ktt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-win.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-win"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-gog.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-gog"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b05/pieces/si-w01-fly-buo.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-fly-buo"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-bar.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-tbl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-sof.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-sof"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-bed.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-bed"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-fpl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-fpl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-keg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-keg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-sgn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-chr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-chr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-tea.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-tea"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b06/pieces/si-w01-inn-rug.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-inn-rug"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-blu.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-blu"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-gld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-gld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-frt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-frt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-fth.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-fth"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-pot.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-pot"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-bak.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-bak"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-crt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-crt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-chm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-chm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-bnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b07/pieces/si-w01-mkt-mat.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-mkt-mat"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-mil.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-mil"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-cnd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-sal.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-sal"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-trn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-trn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-cst.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-cst"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-pmp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-pmp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-sol.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-sol"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-bat.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-bat"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-pip.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-pip"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b08/pieces/si-w01-wnd-van.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-wnd-van"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-can.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-can"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-bal.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-bal"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-bar.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-bar"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-amm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-amm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-shd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-shd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-bnr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-box.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-box"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-brz.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-brz"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-rck.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-rck"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b09/pieces/si-w01-def-hrn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-def-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-lmp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-bnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-rln.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-rln"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-plt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-plt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-sgn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-brd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-brd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-bol.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-bol"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-urn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-urn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-arc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-arc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si01_airship_dock_skyport/si01_b10/pieces/si-w01-str-bin.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si01_airship_dock_skyport/si-w01-str-bin"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-col.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-col"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-arc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-arc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-str.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-str"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-rln.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-rln"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-dor.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-dor"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-brz.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-brz"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-pil.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-pil"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-wll.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-wll"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-ped.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-ped"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b01/pieces/si-w02-tmp-can.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-tmp-can"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-ang.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-ang"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-grf.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-grf"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-peg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-peg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-knt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-knt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-owl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-owl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-phx.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-phx"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-hrp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-hrp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-wng.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-wng"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-drg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-drg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b02/pieces/si-w02-stt-bst.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-stt-bst"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-tel.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-tel"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-orr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-orr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-ast.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-ast"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-sun.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-sun"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-chr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-chr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-dom.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-dom"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-prs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-prs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-glb.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-glb"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-clk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-clk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b03/pieces/si-w02-ast-lns.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-ast-lns"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-spr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-spr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-alt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-alt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-rel.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-rel"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-clt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-clt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-gtw.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-gtw"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-orb.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-orb"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-anc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-anc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-bwl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-bwl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-stf.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-stf"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b04/pieces/si-w02-aet-chm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-aet-chm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-shf.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-shf"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-lct.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-lct"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-flt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-flt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-scr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-scr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-tbl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-lad.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-lad"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-tab.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-tab"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-dsk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-chs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-chs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b05/pieces/si-w02-lib-cnd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-lib-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-gnt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-gnt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-wng.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-wng"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-bth.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-bth"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-prs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-prs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-aqd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-aqd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-wel.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-wel"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-can.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-can"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-urn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-urn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-brg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-brg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b06/pieces/si-w02-fnt-bdr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-fnt-bdr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-col.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-col"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-fln.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-fln"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-arc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-arc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-stl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-stl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-hd1.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-hd1"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-wal.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-wal"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-alt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-alt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-wng.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-wng"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-rub.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-rub"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b07/pieces/si-w02-rui-gtw.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-rui-gtw"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-kng.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-kng"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-pod.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-pod"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-bnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-bnr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-inc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-inc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-tbl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-chr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-chr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-crp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-crp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-chs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-chs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b08/pieces/si-w02-thr-lmp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-thr-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-bel.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-bel"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-hrp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-hrp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-org.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-org"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-chm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-chm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-gng.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-gng"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-tun.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-tun"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-pds.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-pds"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-fl1.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-fl1"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-cry.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-cry"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b09/pieces/si-w02-mus-bnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-mus-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-sun.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-sun"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-rng.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-rng"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-str.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-str"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-wng.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-wng"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-crk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-crk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-cmp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-cmp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-shd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-shd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-pth.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-pth"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-lvs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-lvs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si02_celeste_sanctuary_ruins/si02_b10/pieces/si-w02-dec-sig.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si02_celeste_sanctuary_ruins/si-w02-dec-sig"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-gld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-gld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-blm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-blm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-slv.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-slv"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-emr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-emr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-tws.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-tws"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-sap.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-sap"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-aet.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-aet"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-cli.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-cli"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-aut.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-aut"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b01/pieces/si-w03-tre-hol.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-tre-hol"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-wil.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-wil"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-pin.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-pin"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-cld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-cld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-cyp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-cyp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-plm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-plm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-hed.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-hed"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-bsh.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-bsh"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-ros.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-ros"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-top.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-top"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b02/pieces/si-w03-flr-bmb.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-flr-bmb"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-dln.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-dln"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-flw.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-flw"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-cld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-cld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-msh.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-msh"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-lil.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-lil"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-ltn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-ltn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-frn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-frn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-spg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-spg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-hyd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-hyd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b03/pieces/si-w03-bot-grs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-bot-grs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-flt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-flt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-cry.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-cry"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-stp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-stp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-arc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-arc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-spi.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-spi"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-clt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-clt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-chn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-chn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-bnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-orb.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-orb"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b04/pieces/si-w03-rck-hol.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-rck-hol"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-fll.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-fll"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-pol.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-pol"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-rnb.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-rnb"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-stp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-stp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-lot.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-lot"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-red.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-red"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-spg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-spg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-mos.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-mos"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-log.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-log"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b05/pieces/si-w03-wat-cld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-wat-cld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-grf.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-grf"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-egg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-egg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-prc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-prc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-tot.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-tot"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-fdr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-fdr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-hs1.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-hs1"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-fth.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-fth"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-cag.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-cag"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-shl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-shl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b06/pieces/si-w03-nst-arc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-nst-arc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-wht.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-wht"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-tre.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-tre"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-tre2.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-tre2"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-box.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-box"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-scr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-scr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-hay.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-hay"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-ghs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-ghs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-bkt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-bkt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-bee.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-bee"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b07/pieces/si-w03-frm-whl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-frm-whl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-rop.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-rop"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-dkk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-dkk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-pav.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-pav"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-swg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-swg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-pic.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-pic"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-cmp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-cmp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-fen.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-fen"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-lad.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-lad"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-bnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b08/pieces/si-w03-brg-zip.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-brg-zip"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-flt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-flt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-gld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-gld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-crt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-crt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-drl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-drl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-ent.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-ent"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-pck.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-pck"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-cag.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-cag"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-stk.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-stk"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-cut.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-cut"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b09/pieces/si-w03-min-lmp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-min-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-cld.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-cld"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-fth.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-fth"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-ptl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-ptl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-clv.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-clv"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-pdl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-pbl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-pbl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-pol.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-pol"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-shd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-shd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-grs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-grs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si03_aether_flora_cloud_wild/si03_b10/pieces/si-w03-dec-rnb.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si03_aether_flora_cloud_wild/si-w03-dec-rnb"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-ref.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-ref"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-tbl.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-frn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-frn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-shf.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-shf"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-vat.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-vat"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-mrt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-mrt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-gen.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-gen"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-crt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-crt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-chr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-chr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b01/pieces/si-w04-alc-brd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-alc-brd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-prg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-prg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-tea.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-tea"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-bnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-bon.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-bon"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-urn.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-urn"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-lnt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-tre.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-tre"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-fnt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-chs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-chs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b02/pieces/si-w04-grd-swg.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-grd-swg"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-arm.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-arm"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-lnc.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-lnc"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-dum.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-dum"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-tgt.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-tgt"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-sad.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-sad"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-shd.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-shd"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-trp.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-trp"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-bnr.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-chs.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-chs"
+    },
+    {
+      "png": "tiledata/world-objects/sky_island/si04_sky_citadel_alchemy/si04_b03/pieces/si-w04-knt-map.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "label": "sky_island/world_objects/si04_sky_citadel_alchemy/si-w04-knt-map"
+    }
+  ]
+}

@@ -1,0 +1,2045 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-prehistoric-ph01-ph04-2026-12-11 (340 Carbon Medium 1-pass prehistoric sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-thr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-thr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-bed.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-bed"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-tbl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-stl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-stl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-mat.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-mat"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-rug.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-rug"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-bsk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-bsk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-rck.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-rck"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-crg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-crg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b01/pieces/ph-w01-hut-shr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hut-shr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-bnk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-grn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-grn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-crt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-crt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-drl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-drl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-bnd.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-bnd"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-ant.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-ant"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-kil.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-kil"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-pot.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-pot"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-tar.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-tar"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b02/pieces/ph-w01-knp-shf.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-knp-shf"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-pit.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-pit"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-smk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-smk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-pot.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-pot"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-trn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-trn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-dry.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-dry"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-cel.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-cel"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-grn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-grn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-jar.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-jar"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-log.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-log"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b03/pieces/ph-w01-cok-ash.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-cok-ash"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-frm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-frm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-vat.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-vat"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-bmk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-bmk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-lom.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-lom"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-dye.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-dye"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-rol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-rol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-rop.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-rop"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-bsk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-bsk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-fur.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-fur"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b04/pieces/ph-w01-tan-tallow.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tan-tallow"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-big.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-big"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-drm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-drm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-brz.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-brz"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-arc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-arc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-stn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-stn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-bnr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-chm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-chm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-cir.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-cir"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-msk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-msk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b05/pieces/ph-w01-tot-tph.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-tot-tph"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-spr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-spr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-clb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-clb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-bow.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-bow"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-trp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-trp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-net.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-net"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-bol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-bol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-but.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-but"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-crg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-crg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-lur.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-lur"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b06/pieces/ph-w01-hnt-dog.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-hnt-dog"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-alt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-alt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-pig.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-pig"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-hrb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-hrb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-bwl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-bwl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-inc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-inc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-stf.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-stf"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-pot.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-pot"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-wll.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-wll"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-tnt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b07/pieces/ph-w01-shm-crs.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-shm-crs"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-trp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-trp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-rck.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-rck"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-hrp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-hrp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-bsk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-bsk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-dkk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-dkk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-kan.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-kan"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-weir.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-weir"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-shl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-shl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-pol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-pol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b08/pieces/ph-w01-fsh-anc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-fsh-anc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-spk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-spk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-bcn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-bcn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-twn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-twn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-hrn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-hrn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-skl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-skl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-bar.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-bar"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-brz.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-brz"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-pit.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-pit"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-wal.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-wal"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b09/pieces/ph-w01-def-sgn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-def-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-stl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-stl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-amb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-amb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-slt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-slt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-pel.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-pel"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-och.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-och"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-scl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-scl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-tnt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-jug.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-jug"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-cag.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-cag"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph01_tribal_village_craft/ph01_b10/pieces/ph-w01-trd-mat.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph01_tribal_village_craft/ph-w01-trd-mat"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-ara.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-ara"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-seq.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-seq"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-gnk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-gnk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-wol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-wol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-pod.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-pod"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-cyp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-cyp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-yng.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-yng"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-twg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-twg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-ded.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-ded"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b01/pieces/ph-w02-tre-aut.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-tre-aut"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-gnt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-gnt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-cyc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-cyc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-dbl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-dbl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-plm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-plm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-ben.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-ben"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-clm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-clm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-sil.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-sil"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-fid.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-fid"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-low.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-low"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b02/pieces/ph-w02-frn-can.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frn-can"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-raf.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-raf"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-ptc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-ptc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-fly.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-fly"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-sun.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-sun"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-gnt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-gnt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-clt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-clt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-puf.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-puf"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-red.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-red"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-shf.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-shf"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b03/pieces/ph-w02-msh-flw.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-msh-flw"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-cal.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-cal"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-mng.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-mng"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-cat.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-cat"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-pad.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-pad"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-mos.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-mos"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-lep.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-lep"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-kne.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-kne"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-rsh.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-rsh"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-bog.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-bog"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b04/pieces/ph-w02-swp-log.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-swp-log"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-hol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-hol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-arc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-arc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-brg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-brg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-stp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-stp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-pil.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-pil"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-vin.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-vin"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-rot.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-rot"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-rut.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-rut"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-cnv.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-cnv"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b05/pieces/ph-w02-log-brc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-log-brc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-bry.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-bry"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-gld.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-gld"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-rot.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-rot"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-sap.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-sap"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-hrb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-hrb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-nut.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-nut"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-ban.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-ban"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-msh.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-msh"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-hny.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-hny"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b06/pieces/ph-w02-frg-bmb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-frg-bmb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-big.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-big"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-rap.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-rap"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-htc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-htc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-ptr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-ptr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-mnd.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-mnd"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-shl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-shl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-den.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-den"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-rub.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-rub"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-wal.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-wal"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b07/pieces/ph-w02-nst-cch.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-nst-cch"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-fll.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-fll"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-pol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-pol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-stp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-stp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-mos.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-mos"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-dri.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-dri"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-spg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-spg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-rck.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-rck"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-snd.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-snd"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-plt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-plt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b08/pieces/ph-w02-wat-bsh.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-wat-bsh"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-ant.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-ant"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-coc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-coc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-web.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-web"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-hiv.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-hiv"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-amb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-amb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-mol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-mol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-bur.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-bur"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-trp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-trp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-lgt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-lgt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b09/pieces/ph-w02-bug-rot.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-bug-rot"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-tr3.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-tr3"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-sau.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-sau"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-fer.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-fer"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-lvs.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-lvs"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-mos.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-mos"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-vin.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-vin"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-flw.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-flw"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-brn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-brn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-pth.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-pth"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph02_jurassic_flora_jungle/ph02_b10/pieces/ph-w02-dec-pdl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph02_jurassic_flora_jungle/ph-w02-dec-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-col.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-col"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-obs.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-obs"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-arc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-arc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-bld.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-bld"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-spr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-spr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-stp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-stp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-scr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-scr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-pil.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-pil"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-crg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-crg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b01/pieces/ph-w03-bas-pum.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bas-pum"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-vnt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-vnt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-gey.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-gey"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-sul.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-sul"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-spa.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-spa"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-mud.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-mud"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-fis.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-fis"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-ter.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-ter"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-cnd.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-chm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-chm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b02/pieces/ph-w03-lav-ash.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-lav-ash"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-pit.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-pit"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-tsk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-tsk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-rib.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-rib"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-sab.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-sab"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-bbl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-bbl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-oil.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-oil"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-trp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-trp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-jaw.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-jaw"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-stp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-stp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b03/pieces/ph-w03-tar-sep.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-tar-sep"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-trx.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-trx"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-tri.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-tri"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-rib.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-rib"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-spn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-spn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-stg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-stg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-clw.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-clw"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-fem.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-fem"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-tal.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-tal"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-egg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-egg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b04/pieces/ph-w03-fos-pil.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-fos-pil"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-mam.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-mam"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-tsk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-tsk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-elk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-elk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-ptr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-ptr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-pls.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-pls"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-shk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-shk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-slh.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-slh"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-arm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-arm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-tur.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-tur"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b05/pieces/ph-w03-bon-hrd.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-bon-hrd"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-amm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-amm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-trl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-trl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-fsh.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-fsh"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-frn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-frn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-ich.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-ich"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-crn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-crn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-drg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-drg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-str.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-str"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-shl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-shl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b06/pieces/ph-w03-slb-fpt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-slb-fpt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-stm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-stm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-pil.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-pil"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-flw.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-flw"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-pol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-pol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-qtz.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-qtz"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-amb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-amb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-bat.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-bat"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-msh.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-msh"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-brn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-brn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b07/pieces/ph-w03-cav-pit.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cav-pit"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-amb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-amb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-flt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-flt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-och.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-och"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-cop.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-cop"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-jad.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-jad"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-qtz.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-qtz"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-slt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-slt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-pyt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-pyt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-geo.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-geo"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b08/pieces/ph-w03-ore-pet.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-ore-pet"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-hod.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-hod"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-arc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-arc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-mes.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-mes"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-shb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-shb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-agv.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-agv"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-trp.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-trp"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-cairn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-cairn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-crk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-crk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-skl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-skl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b09/pieces/ph-w03-cyn-oas.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-cyn-oas"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-lav.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-lav"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-ash.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-ash"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-sul.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-sul"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-tar.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-tar"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-bon.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-bon"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-obs.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-obs"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-crk.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-crk"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-shl.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-shl"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-emb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-emb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph03_volcanic_fossil_tar/ph03_b10/pieces/ph-w03-dec-och.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph03_volcanic_fossil_tar/ph-w03-dec-och"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-tri.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-tri"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-dlm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-dlm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-sun.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-sun"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-pet.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-pet"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-cir.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-cir"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-run.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-run"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-alt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-alt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-tmb.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-tmb"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-id1.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-id1"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b01/pieces/ph-w04-meg-way.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-meg-way"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-hut.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-hut"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-tnt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-tnt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-sld.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-sld"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-cac.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-cac"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-fir.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-fir"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-shw.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-shw"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-rck.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-rck"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-glc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-glc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-car.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-car"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b02/pieces/ph-w04-ice-wnd.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-ice-wnd"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-rft.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-rft"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-can.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-can"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-trv.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-trv"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-rol.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-rol"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-brg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-brg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-crn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-crn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-wgn.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-wgn"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-cor.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-cor"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-lad.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-lad"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b03/pieces/ph-w04-veh-sig.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-veh-sig"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-met.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-met"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-spr.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-spr"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-fnt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-tre.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-tre"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-bnf.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-bnf"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-fod.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-fod"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-arc.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-arc"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-drm.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-drm"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-egg.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-egg"
+    },
+    {
+      "png": "tiledata/world-objects/prehistoric/ph04_megalith_ice_age_camp/ph04_b04/pieces/ph-w04-mys-prt.png",
+      "kind": "other",
+      "chipset": "prehistoric",
+      "label": "prehistoric/world_objects/ph04_megalith_ice_age_camp/ph-w04-mys-prt"
+    }
+  ]
+}

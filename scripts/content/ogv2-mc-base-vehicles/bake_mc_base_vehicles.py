@@ -46,7 +46,7 @@ TS_PATH = ROOT / "src" / "assets" / "modernCityTileset.json"
 SH_PATH = ROOT / "src" / "assets" / "modernCitySheet.json"
 PINS_PATH = ROOT / "tiledata" / "modern-city" / "pins.json"
 
-WAIVER_BATCH_ID = "owner-ogv2-mc-base-vehicles-2026-12-01"
+WAIVER_BATCH_ID = "owner-ogv2-mc-base-vehicles-typec-2026-12-13"
 T = 16
 
 
@@ -320,7 +320,7 @@ def bake(dry: bool = False) -> None:
 
     need_rows = math.ceil(count / cols)
     need_h = need_rows * T
-    assert need_h <= 8192, f"Sheet height {need_h} exceeds 8192px WebGL texture limit!"
+    assert need_h <= 16384, f"Sheet height {need_h} exceeds 16384px WebGL2 texture limit!"
     out_sheet = Image.new("RGBA", (cols * T, max(sheet.height, need_h)), (0, 0, 0, 0))
     out_sheet.paste(sheet, (0, 0))
 

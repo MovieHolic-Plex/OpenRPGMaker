@@ -1,0 +1,130 @@
+[
+  {
+    "id": "wl-f18-in-wall-scrap-shanty",
+    "name": "양철 골함석·녹슨 강판·폐목재 패치 생존자 판잣집 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "interior",
+      "wall",
+      "shanty",
+      "corrugated-tin",
+      "scrap-steel",
+      "shutter-window",
+      "wire-bulb",
+      "seamless"
+    ],
+    "description": "녹슨 H빔 철골 상단 거더 헤더(3/4 상판) 아래 수직 양철 골함석 벽면에 리벳 박힌 산화 보일러 강판과 폐목재 판자를 덧대어 수선하고, 쇠창살·갤러리 나무 덧창 창문과 따뜻한 호박빛 철망 전구를 매단 좌우 심리스 생존자 판잣집 실내 벽체."
+  },
+  {
+    "id": "wl-f18-in-wall-biolab-cleanroom",
+    "name": "균열된 전쟁 전 바이오 격리 연구소·관찰창·냉각관 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "interior",
+      "wall",
+      "biolab",
+      "cleanroom",
+      "observation-window",
+      "coolant-pipe",
+      "hazard-stripe",
+      "seamless"
+    ],
+    "description": "3/4 건메탈 공기정화 덕트 헤더 아래 균열이 번진 멸균 법랑 패널과 청록·에메랄드 의무 십자 명패, 청록빛 실험실 내부가 비치는 강화 장갑 관찰창, 이중 냉각·동 파이프와 압력계, 황흑 빗살 위험 경고 띠를 갖춘 좌우 심리스 바이오 연구소 실내 벽체."
+  },
+  {
+    "id": "wl-f18-in-mutant-stasis-vat",
+    "name": "청록 발광 원통형 변이 포자 촉수 표본 생체 정지 배양조",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "biolab",
+      "stasis-vat",
+      "specimen-tank",
+      "mutant",
+      "bioluminescent",
+      "console"
+    ],
+    "description": "리벳 박힌 건메탈 상단 돔과 에메랄드 의무 배지 아래 청록·비취빛 영양액이 발광하는 원통형 강화유리 수조 속에 웅크린 변이 포자낭·촉수 표본이 기포와 함께 부유하고, 하단 팔각 강철 콘솔에 심전도 파형 CRT 모니터와 압력 다이얼을 갖춘 생체 표본 배양조."
+  },
+  {
+    "id": "wl-f18-in-chem-distillery-bench",
+    "name": "황무지 화학자 구리 증류기·분젠 버너·발광 시약·현미경 작업대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "workbench",
+      "chemistry",
+      "distillery",
+      "bunsen-burner",
+      "microscope",
+      "anti-rad"
+    ],
+    "description": "내열 강철 매트를 덧댄 폐목재 3/4 작업대 위로 푸른 가스불 분젠 버너와 끓어오르는 둥근 플라스크·적동 알렘빅 증류관, 나선형 구리 냉각 코일과 항방사선 혈청 수집병, 4색 발광 시약 시험관 거치대·황동 현미경 및 하단 에메랄드 의무함·유리 카보이를 갖춘 화학 증류 작업대."
+  },
+  {
+    "id": "wl-f18-in-cryo-sleep-pod",
+    "name": "전쟁 전 볼트 동면 캡슐·서리 낀 청색 장갑 캐노피·냉각 호스",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "vault",
+      "cryo-pod",
+      "stasis",
+      "canopy",
+      "coolant-hose",
+      "pre-war"
+    ],
+    "description": "황토색 볼트 띠와 에메랄드 의무 배지를 두른 청색·건메탈 경사형 동면 캡슐에 성에 결정이 맺힌 청록 장갑 유리 캐노피와 고정 리브를 씌우고, 좌측 생체 계기판 다이얼과 좌우 주름진 액체질소 냉각 호스·유압 받침대를 갖춘 전쟁 전 냉동 수면 포드."
+  },
+  {
+    "id": "wl-f18-in-fusion-reactor-cabinet",
+    "name": "볼트 마이크로 핵융합 발전 코어 랙·청색 플라즈마 창·구리 모선·나이프 스위치",
+    "type": "furniture",
+    "w": 4,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "indoor",
+      "furniture",
+      "vault",
+      "fusion-reactor",
+      "generator",
+      "plasma",
+      "busbar",
+      "knife-switch"
+    ],
+    "description": "상단 세라믹 애자와 쌍동선 승압 변압기 코일을 얹은 리벳 장갑 볼트 발전 캐비닛 전면에 쌍아날로그 전압계와 상태 표시등, 백청색 자기장 플라즈마 구체와 아크가 타오르는 팔각 관측창, 적동 모선과 진홍 절연 손잡이 고압 나이프 스위치 레버를 갖춘 마이크로 핵융합 코어 랙."
+  }
+]

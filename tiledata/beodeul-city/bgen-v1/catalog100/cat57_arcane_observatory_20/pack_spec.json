@@ -1,0 +1,9234 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat57_arcane_observatory_20",
+  "title": "마법사 탑·천문대·연금 연구원·비전 온실 20종",
+  "newPartsCount": 6,
+  "typesCount": 20,
+  "unique2LayerTiles": 592,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c57_apprentice_mage_tower",
+      "name": "견습 마법사의 룬 소탑",
+      "enName": "Compact Apprentice Mage Tower",
+      "description": "구리 피뢰침 코일과 성화 화로가 솟은 청점판암 평지붕 아래 장미 원형창과 1칸 전방 돌출 룬 아치 현관이 자리한 6x10 견습 마법사의 연구 소탑.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "house"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "견습마법사",
+        "소탑",
+        "마법사탑",
+        "룬소탑",
+        "apprentice-tower",
+        "mage-tower",
+        "wizard-spire"
+      ],
+      "width": 6,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c57_finial_lightning_coil_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 8,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "c36_addon_rune_lintel_2x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 4,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 10
+        }
+      ],
+      "dualCells": 31,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c57_apprentice_mage_tower.png"
+    },
+    {
+      "id": "c57_offset_spire_archmage_sanctum",
+      "name": "대마도사의 좌측 편심 첨탑 성소",
+      "enName": "Offset-Spire Archmage Sanctum",
+      "description": "세룰리안 마력 수정이 빛나는 원통 고깔 첨탑이 본관보다 1칸 앞으로 돌출되고, 우측 슬레이트 평지붕 위에 지맥 오벨리스크가 선 대마도사의 비전 성소.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "library"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "대마도사",
+        "편심첨탑",
+        "마도성소",
+        "아크메이지",
+        "archmage-sanctum",
+        "offset-spire",
+        "wizard-tower"
+      ],
+      "width": 12,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "c11_roof_skylight_2x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 9,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB",
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 7,
+          "w": 9,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 9,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "c36_addon_rune_lintel_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sl_tower_base_cylinder_slit_4x3",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "rs_tower_arcane_shaft_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rs_tower_arcane_gallery_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "ao_seam_right_1x6",
+          "x": 3,
+          "y": 4
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 6,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 7,
+          "dy": 10
+        }
+      ],
+      "dualCells": 40,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c57_offset_spire_archmage_sanctum.png"
+    },
+    {
+      "id": "c57_brass_astrolabe_terrace_observatory",
+      "name": "황동 아스트롤라베 테라스 천문대",
+      "enName": "Brass Astrolabe Terrace Observatory",
+      "description": "청록 동판과 황동 아스트롤라베 회전 돔 본관 앞으로 고전 포티코가 돌출되고, 우측 단차 테라스에 굴절 망원경과 해시계가 배치된 천문 관측소.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "classroom"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "아스트롤라베",
+        "테라스천문대",
+        "별관측소",
+        "망원경",
+        "해시계",
+        "astrolabe-observatory",
+        "terrace-observatory",
+        "astronomy"
+      ],
+      "width": 13,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "c17_roof_brass_telescope_2x2",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c50_addon_brass_sundial_vane_2x2",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 6,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c57_dome_brass_astrolabe_4x3",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 8,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c17_sign_compass_map_1x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_l",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 8,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 10
+        }
+      ],
+      "dualCells": 54,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c57_brass_astrolabe_terrace_observatory.png"
+    },
+    {
+      "id": "c57_botanical_alchemy_conservatory",
+      "name": "마법 식물·연금 유리온실",
+      "enName": "Botanical Alchemy Conservatory",
+      "description": "완만한 3/4 연철 모임지붕 유리온실과 돌출 유리 박공 현관, 레토르트 실험창, 우측 약초 건조 별채가 조화를 이룬 마법 식물·연금술 온실.",
+      "cat": "town",
+      "interior": [
+        "apothecary",
+        "study"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "유리온실",
+        "마법식물원",
+        "약초온실",
+        "보타니컬",
+        "연금온실",
+        "botanical-conservatory",
+        "glasshouse",
+        "herbarium"
+      ],
+      "width": 12,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c17_roof_herb_drying_2x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "c05_greenhouse_roof_l",
+          "mids": [
+            "c05_greenhouse_roof_m"
+          ],
+          "right": "c05_greenhouse_roof_r"
+        },
+        {
+          "part": "rs_addon_arcane_spirelet",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "c05_greenhouse_gable_4x2",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "c05_greenhouse_wall_2w",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c05_sign_potion_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 9
+        }
+      ],
+      "dualCells": 33,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c57_botanical_alchemy_conservatory.png"
+    },
+    {
+      "id": "c57_copper_alembic_distillation_lab",
+      "name": "구리 알렘빅 증류 연금 연구소",
+      "enName": "Copper Alembic Distillation Lab",
+      "description": "구리 알렘빅 증류탑과 연금 배기통이 솟은 동판 평지붕 벽돌 연구동에 레토르트 실험창과 우측 시약 응축 별채가 맞물린 전문 증류 연구소.",
+      "cat": "town",
+      "interior": [
+        "apothecary",
+        "workshop"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "알렘빅",
+        "증류연구소",
+        "연금술공방",
+        "레토르트",
+        "엘릭서",
+        "distillation-lab",
+        "alembic",
+        "alchemy-lab"
+      ],
+      "width": 10,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c15_roof_steam_vent_1x2",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "bg_wall_slate1f_mA",
+          "mids": [
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "c47_addon_dye_barrels_2x1",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c36_chimney_alembic_hood_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c05_sign_potion_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 4,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 9
+        }
+      ],
+      "dualCells": 35,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c57_copper_alembic_distillation_lab.png"
+    },
+    {
+      "id": "c57_golem_sculpting_arcane_foundry",
+      "name": "골렘 조각·마도 주조 공방",
+      "enName": "Golem-Sculpting Arcane Foundry",
+      "description": "피뢰침 방전 코일과 용광로·인양 크레인을 갖춘 현무암 마도 주조 본동 좌측으로 마력핵 골렘 조각틀 야외 작업장이 펼쳐진 아티피서 공방.",
+      "cat": "town",
+      "interior": [
+        "workshop"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "골렘조각",
+        "마도주조",
+        "오토마톤",
+        "아티피서",
+        "골렘공방",
+        "golem-foundry",
+        "arcane-foundry",
+        "artificer"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c04_chimney_smokestack_2x2",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA"
+          ],
+          "right": "cf_wall_granite_mB"
+        },
+        {
+          "part": "cf_win_granite_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "c36_addon_golem_plinth_2x2",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c04_addon_stone_blocks_2x1",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "cg_chimney_blast_furnace",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "c57_finial_lightning_coil_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "c12_roof_cargo_hoist_2x2",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "c47_win_glass_furnace_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 4,
+          "y": 6,
+          "w": 8,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 8,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA",
+            "cf_wall_granite_mB"
+          ],
+          "right": "cf_wall_granite_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 8,
+          "left": "cf_wall_granite_pl",
+          "mids": [
+            "cf_wall_granite_pmA",
+            "cf_wall_granite_pmB"
+          ],
+          "right": "cf_wall_granite_pr"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "c16_sign_gear_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "cf_win_granite_2w",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 6,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 7,
+          "dy": 10
+        }
+      ],
+      "dualCells": 46,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c57_golem_sculpting_arcane_foundry.png"
+    },
+    {
+      "id": "c57_forbidden_grimoire_rune_vault",
+      "name": "금서·고대 룬 봉인 서고",
+      "enName": "Forbidden Grimoire & Rune Vault",
+      "description": "지맥 수호 오벨리스크와 쇠창살 석벽으로 봉인된 현무암 비전 금고 본관 앞으로 고대 룬 아치 석문이 1칸 돌출된 금서 보관고.",
+      "cat": "town",
+      "interior": [
+        "library",
+        "study"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "금서고",
+        "룬봉인서고",
+        "그리모어",
+        "비전금고",
+        "고문서보관소",
+        "grimoire-vault",
+        "rune-vault",
+        "forbidden-archive"
+      ],
+      "width": 10,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 10,
+          "left": "cf_wall_basalt_pl",
+          "mids": [
+            "cf_wall_basalt_pmA",
+            "cf_wall_basalt_pmB"
+          ],
+          "right": "cf_wall_basalt_pr"
+        },
+        {
+          "part": "c09_win_prison_bars_2w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c09_win_prison_bars_2w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 4,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA"
+          ],
+          "right": "cf_wall_granite_r"
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c36_addon_rune_lintel_2x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "rs_col_paladin_pier",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 10
+        }
+      ],
+      "dualCells": 49,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c57_forbidden_grimoire_rune_vault.png"
+    },
+    {
+      "id": "c57_wand_spellscroll_corner_shop",
+      "name": "마법 지팡이·주문서 코너 상점",
+      "enName": "Wand & Spell-Scroll Corner Shop",
+      "description": "공중에 떠오른 마도서 간판과 별지팡이 휘장, 마법서 진열 쇼윈도와 야외 주문서 독서대가 어우러진 아늑한 코너 마도구 상점.",
+      "cat": "town",
+      "interior": [
+        "shop",
+        "house"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "지팡이상점",
+        "주문서상점",
+        "마법상점",
+        "마도구점",
+        "스크롤샵",
+        "wand-shop",
+        "scroll-shop",
+        "magic-shop"
+      ],
+      "width": 8,
+      "height": 8,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c01_chimney_brick_cottage_1x2",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c36_addon_spellbook_lectern_2x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "nr_gable_cap_slate_5w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "nr_gable_slope_slate_5w",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "nr_gable_front_slate_5w",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 5,
+          "w": 5,
+          "left": "nr_band_oak_l",
+          "mids": [
+            "nr_band_oak_m"
+          ],
+          "right": "nr_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 5,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "c05_sign_star_wand_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c02_win_book_display_2w",
+          "x": 6,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 6,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 7,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 8
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c57_wand_spellscroll_corner_shop.png"
+    },
+    {
+      "id": "c57_crystal_ball_diviner_mansard_salon",
+      "name": "수정구 점성가 맨사드 살롱",
+      "enName": "Crystal-Ball Diviner's Mansard Salon",
+      "description": "청회색 맨사드 지붕과 황동 원형 도머창, 초승달·수정구 벨벳 아치창, 우측 점성 의식진 옥상 테라스가 어우러진 예언가의 살롱.",
+      "cat": "town",
+      "interior": [
+        "shop",
+        "study",
+        "house"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "수정구",
+        "점성가",
+        "예언살롱",
+        "타로점집",
+        "맨사드살롱",
+        "diviner-salon",
+        "crystal-ball",
+        "fortune-teller"
+      ],
+      "width": 10,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "c36_addon_summoning_circle_2x2",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "rm_wall_rustic1f_mA",
+          "mids": [
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c36_win_crescent_diviner_2w",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "c24_iron_cresting_2x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c24_iron_cresting_2x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "left": "c24_mansard_eave_l",
+          "mids": [
+            "c24_mansard_eave_m"
+          ],
+          "right": "c24_mansard_eave_r"
+        },
+        {
+          "part": "c51_dormer_copper_bullseye_2x2",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c24_mansard_oculus_1x2",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "c27_banner_crimson_gold_1x2",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c36_win_crescent_diviner_2w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c05_sign_star_wand_1x1",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "c15_addon_bistro_awning_2x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c36_win_crescent_diviner_2w",
+          "x": 3,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 9,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 10
+        }
+      ],
+      "dualCells": 47,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c57_crystal_ball_diviner_mansard_salon.png"
+    },
+    {
+      "id": "c57_potion_elixir_apothecary_house",
+      "name": "포션·엘릭서 연금 약방",
+      "enName": "Potion & Elixir Apothecary House",
+      "description": "담쟁이 돌담과 슬레이트 박공 아래 에메랄드 약병 간판, 우측 구리 배기통 증류 별채와 레토르트 실험창·약초 화단이 놓인 연금 약방.",
+      "cat": "town",
+      "interior": [
+        "apothecary",
+        "shop",
+        "house"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "포션상점",
+        "엘릭서약방",
+        "연금약방",
+        "약초방",
+        "물약상점",
+        "potion-shop",
+        "elixir-apothecary",
+        "apothecary"
+      ],
+      "width": 7,
+      "height": 8,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 4,
+          "left": "mc_wall_field1f_mA",
+          "mids": [
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c05_addon_herb_planters_2x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "nr_gable_cap_slate_4w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "nr_gable_slope_slate_4w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "nr_gable_front_slate_4w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "mc_band_l",
+          "mids": [
+            "mc_band_m"
+          ],
+          "right": "mc_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "mc_wall_field1f_l",
+          "mids": [
+            "mc_wall_field1f_mA"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c05_sign_potion_1x1",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 3,
+          "y": 6
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 6,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 7,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 8
+        }
+      ],
+      "dualCells": 13,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c57_potion_elixir_apothecary_house.png"
+    },
+    {
+      "id": "c57_leyline_resonance_obelisk_hall",
+      "name": "지맥 공명 오벨리스크 전당",
+      "enName": "Ley-Line Resonance Obelisk Hall",
+      "description": "성화가 타오르는 좌우 현무암 파일론 익랑 사이 포석 중정에 보랏빛 지맥 오벨리스크 한 쌍이 공명하는 비전 마력 결절점 전당.",
+      "cat": "town",
+      "interior": [
+        "great_hall",
+        "study"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "지맥공명",
+        "오벨리스크",
+        "마력결절점",
+        "레이라인",
+        "비전전당",
+        "ley-line",
+        "obelisk-hall",
+        "mana-nexus"
+      ],
+      "width": 12,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB",
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_mB"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "cf_wall_basalt_pl",
+          "mids": [
+            "cf_wall_basalt_pmA"
+          ],
+          "right": "cf_wall_basalt_pr"
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "tw_win_arrow_slit_1w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 9,
+          "y": 8,
+          "w": 3,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "left": "cf_wall_basalt_pl",
+          "mids": [
+            "cf_wall_basalt_pmA"
+          ],
+          "right": "cf_wall_basalt_pr"
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 9
+        }
+      ],
+      "dualCells": 60,
+      "pixelDiff": 0,
+      "preview": "previews/t11_c57_leyline_resonance_obelisk_hall.png"
+    },
+    {
+      "id": "c57_starchart_cartography_tower",
+      "name": "성좌 해도·천체 지도 제작탑",
+      "enName": "Star-Chart Cartography Tower",
+      "description": "옥상 지구본 혼천의가 놓인 대리석 지도 편찬실 우측 앞으로 황동 아스트롤라베 돔 원통 관측탑이 1칸 돌출된 성좌·천체 지도 제작탑.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "library"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "성좌지도",
+        "천체지도",
+        "지도제작소",
+        "해도편찬",
+        "카토그래피",
+        "star-chart",
+        "cartography-tower",
+        "mapmaker"
+      ],
+      "width": 9,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c17_roof_orrery_globe_2x2",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "c11_roof_skylight_2x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_mA"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "common_win_oculus_1w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_mA"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c17_sign_compass_map_1x1",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "rs_shadow_spire_seam_5h",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_base_cylinder_slit_4x3",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "rs_tower_arcane_shaft_4w",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rs_wall_arcane_cylinder_2f_4w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rs_tower_arcane_gallery_4w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c57_dome_brass_astrolabe_4x3",
+          "x": 5,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 10
+        }
+      ],
+      "dualCells": 32,
+      "pixelDiff": 0,
+      "preview": "previews/t12_c57_starchart_cartography_tower.png"
+    },
+    {
+      "id": "c57_enchanters_courtyard_cloister",
+      "name": "마법부여사 회랑 수도 학원",
+      "enName": "Enchanter's Courtyard Cloister",
+      "description": "수정 피니얼을 얹은 청회색 모임지붕 본관과 천창 필사동·연금 부여동 양 날개가 대리석 분수 회랑 중정을 감싼 마법부여사 학원.",
+      "cat": "town",
+      "interior": [
+        "classroom",
+        "library",
+        "study"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "마법부여",
+        "인챈트",
+        "회랑학원",
+        "중정수도원",
+        "마법수도원",
+        "enchanter-cloister",
+        "courtyard-cloister",
+        "enchanting"
+      ],
+      "width": 13,
+      "height": 11,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 9,
+          "left": "sl_roof_hip_l",
+          "mids": [
+            "sl_roof_hip_mA",
+            "sl_roof_hip_mB"
+          ],
+          "right": "sl_roof_hip_r"
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 9,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB",
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_mB"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sl_win_lancet_pair_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 6,
+          "w": 9,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 9,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "c17_sign_owl_book_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "c08_addon_fountain_basin_2x2",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "c17_addon_marble_statue_1x2",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c11_roof_skylight_2x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "cg_chimney_alchemist_flue",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 10,
+          "y": 8,
+          "w": 3,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 9,
+          "w": 3,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 10,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 9
+        }
+      ],
+      "dualCells": 58,
+      "pixelDiff": 0,
+      "preview": "previews/t13_c57_enchanters_courtyard_cloister.png"
+    },
+    {
+      "id": "c57_lightning_rod_storm_mage_lab",
+      "name": "피뢰침 폭풍 마도 연구소",
+      "enName": "Lightning-Rod Storm-Mage Lab",
+      "description": "세 기의 구리 테슬라 피뢰침 코일과 기상 관측 마스트가 낙뢰 에너지를 모으는 동판·현무암 단차 구조의 폭풍 마도학 실험실.",
+      "cat": "town",
+      "interior": [
+        "workshop",
+        "study"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "피뢰침",
+        "폭풍마법",
+        "번개마탑",
+        "테슬라코일",
+        "기상관측",
+        "storm-mage",
+        "lightning-rod",
+        "tesla-lab"
+      ],
+      "width": 11,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c57_finial_lightning_coil_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 4,
+          "w": 4,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "c18_roof_signal_mast_2x2",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 6,
+          "left": "cf_wall_basalt_pmA",
+          "mids": [
+            "cf_wall_basalt_pmB"
+          ],
+          "right": "cf_wall_basalt_pr"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "c57_finial_lightning_coil_2x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c16_roof_gear_vent_2x2",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c57_finial_lightning_coil_2x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cf_win_basalt_2w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA",
+            "cf_wall_granite_mB"
+          ],
+          "right": "cf_wall_granite_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "c16_sign_gear_1x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "c57_win_alchemical_retort_2w",
+          "x": 4,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 11
+        }
+      ],
+      "dualCells": 55,
+      "pixelDiff": 0,
+      "preview": "previews/t14_c57_lightning_rod_storm_mage_lab.png"
+    },
+    {
+      "id": "c57_clockwork_planetarium_pavilion",
+      "name": "태엽 플라네타리움 천문관",
+      "enName": "Clockwork Planetarium Pavilion",
+      "description": "황동 아스트롤라베 회전 돔과 천문 시계판이 정면을 장식하고 좌우 해시계·혼천의 갤러리와 돌출 열주 현관이 3단 입체감을 이루는 태엽 천문관.",
+      "cat": "town",
+      "interior": [
+        "classroom",
+        "study",
+        "great_hall"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "플라네타리움",
+        "태엽천문관",
+        "천문시계",
+        "투영관",
+        "혼천의",
+        "clockwork-planetarium",
+        "planetarium",
+        "orrery"
+      ],
+      "width": 12,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c50_addon_brass_sundial_vane_2x2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "part": "rm_win_pediment_day_2w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "c17_roof_orrery_globe_2x2",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "rm_win_pediment_day_2w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c12_roof_copper_flat_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c57_dome_brass_astrolabe_4x3",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c07_clockface_2x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 8,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sl_win_balustrade_1w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "ge_portico_canopy_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 7,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 10
+        }
+      ],
+      "dualCells": 58,
+      "pixelDiff": 0,
+      "preview": "previews/t15_c57_clockwork_planetarium_pavilion.png"
+    },
+    {
+      "id": "c57_arcane_relic_curio_museum",
+      "name": "고대 마도 유물·진기품 박물관",
+      "enName": "Arcane Relic & Curio Museum",
+      "description": "황금 돔과 왕실 휘장·그리핀 석상이 호위하는 대리석 중앙 홀 양옆으로 에메랄드 유리 천창 유물 전시관이 전진 배치된 마도 박물관.",
+      "cat": "town",
+      "interior": [
+        "great_hall",
+        "library",
+        "shop"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "유물박물관",
+        "마도박물관",
+        "고대유물",
+        "진기품전시관",
+        "보물전시관",
+        "relic-museum",
+        "curio-museum",
+        "arcane-museum"
+      ],
+      "width": 13,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c33_roof_gilded_dome_3x2",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "rm_wall_marble2f_mA",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_mA"
+        },
+        {
+          "part": "c20_banner_royal_1x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c20_banner_royal_1x2",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 6,
+          "w": 7,
+          "left": "rm_band_m",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 7,
+          "left": "rm_wall_rustic1f_mA",
+          "mids": [
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_mA"
+        },
+        {
+          "part": "rm_cavity_marble_2x2",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "c17_sign_owl_book_1x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mA",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "tc2_courtyard_floor_mB",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "c33_addon_griffin_statue_1x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "c33_addon_griffin_statue_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c14_roof_green_skylight_2x2",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "c02_win_jeweler_display_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "c14_roof_green_skylight_2x2",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 4,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "c02_win_book_display_2w",
+          "x": 10,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "rm_cavity_marble_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 5,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 6,
+          "dy": 9
+        }
+      ],
+      "dualCells": 78,
+      "pixelDiff": 0,
+      "preview": "previews/t16_c57_arcane_relic_curio_museum.png"
+    },
+    {
+      "id": "c57_summoners_rooftop_circle_study",
+      "name": "소환술사의 옥상 마법진 연구원",
+      "enName": "Summoner's Rooftop-Circle Study",
+      "description": "현무암 평지붕 테라스 위에 대형 육망성 소환진과 지맥 오벨리스크가 빛나고, 우측 뒤로 3층 수정 펜트하우스 탑이 솟은 소환술 연구원.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "library"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "소환술사",
+        "소환진",
+        "옥상마법진",
+        "차원소환",
+        "비전연구실",
+        "summoner-study",
+        "summoning-circle",
+        "conjuration"
+      ],
+      "width": 10,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 3,
+          "w": 4,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 5,
+          "w": 4,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 4,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c21_slab_basalt_flat_a",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c36_addon_summoning_circle_2x2",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 7,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c36_win_crescent_diviner_2w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cf_wall_granite_l",
+          "mids": [
+            "cf_wall_granite_mA",
+            "cf_wall_granite_mB"
+          ],
+          "right": "cf_wall_granite_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 10
+        }
+      ],
+      "dualCells": 45,
+      "pixelDiff": 0,
+      "preview": "previews/t17_c57_summoners_rooftop_circle_study.png"
+    },
+    {
+      "id": "c57_twin_tower_wizard_duel_academy",
+      "name": "쌍탑 마법 결투 아카데미",
+      "enName": "Twin-Tower Wizard Duel Academy",
+      "description": "피뢰침 첨탑과 마력 수정 첨탑이 좌우 전방으로 돌출되어 마주 서고, 중앙 옥상 결투장 마법진과 룬 대문이 위용을 뽐내는 마법 결투 학술원.",
+      "cat": "town",
+      "interior": [
+        "classroom",
+        "great_hall",
+        "study"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "쌍탑아카데미",
+        "마법결투장",
+        "마법사관학교",
+        "트윈타워",
+        "결투아카데미",
+        "twin-tower",
+        "duel-academy",
+        "wizard-academy"
+      ],
+      "width": 14,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "c36_addon_summoning_circle_2x2",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c19_roof_temple_brazier_1x2",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 8,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB",
+            "ge_wall_stone_mA"
+          ],
+          "right": "ge_wall_stone_mB"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 7,
+          "w": 8,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 8,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "part": "tc2_banner_crest_alt_1x2",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "c36_addon_rune_lintel_2x1",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "c27_sign_crossed_glaives_1x1",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "rs_shadow_spire_seam_5h",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_base_cylinder_slit_4x3",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "rs_tower_arcane_shaft_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rs_tower_arcane_gallery_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "c57_finial_lightning_coil_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "ao_seam_right_1x6",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sl_tower_base_cylinder_slit_4x3",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "rs_tower_arcane_shaft_4w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "rs_tower_arcane_gallery_4w",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 11,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 6,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 7,
+          "dy": 10
+        }
+      ],
+      "dualCells": 45,
+      "pixelDiff": 0,
+      "preview": "previews/t18_c57_twin_tower_wizard_duel_academy.png"
+    },
+    {
+      "id": "c57_sages_terraced_mountain_observatory",
+      "name": "현자의 계단식 산악 천문대",
+      "enName": "Sage's Terraced Mountain Observatory",
+      "description": "이끼 낀 산장 입구에서 망원경·오벨리스크 중층 테라스를 거쳐 최상단 천문 혼천의 돔까지 3단 대각선으로 오르는 현자의 산악 천문대.",
+      "cat": "town",
+      "interior": [
+        "study",
+        "house",
+        "library"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "산악천문대",
+        "현자의집",
+        "계단식천문대",
+        "은둔현자",
+        "별관측산장",
+        "mountain-observatory",
+        "sage-retreat",
+        "terraced"
+      ],
+      "width": 13,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "c36_dome_astral_orrery_4x3",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 4,
+          "w": 5,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 8,
+          "y": 6,
+          "w": 5,
+          "left": "ge_band_stone_m",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 7,
+          "w": 5,
+          "left": "mc_wall_field1f_mA",
+          "mids": [
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "rs_win_stained_lancet",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_b",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_stone_a",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c17_roof_brass_telescope_2x2",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 5,
+          "w": 5,
+          "left": "ge_wall_stone_mA",
+          "mids": [
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "part": "c05_win_arcane_stained_2w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 4,
+          "y": 7,
+          "w": 5,
+          "left": "mc_band_m",
+          "mids": [
+            "mc_band_m"
+          ],
+          "right": "mc_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 8,
+          "w": 5,
+          "left": "mc_wall_field1f_mA",
+          "mids": [
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "mc_win_ivy_lit_2w",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "c31_roof_stone_shingle_a",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "c31_roof_stone_shingle_b",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c31_roof_stone_shingle_a",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "c31_roof_stone_shingle_b",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "c31_roof_stone_shingle_a",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "c31_roof_stone_shingle_b",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c31_roof_stone_shingle_a",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c31_roof_stone_shingle_b",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "c31_roof_stone_shingle_a",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c31_roof_stone_shingle_b",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c43_chimney_rustic_log_1x2",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "ci_addon_roof_ladder_1x4",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "mc_band_l",
+          "mids": [
+            "mc_band_m"
+          ],
+          "right": "mc_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 5,
+          "left": "mc_wall_field1f_l",
+          "mids": [
+            "mc_wall_field1f_mA",
+            "mc_wall_field1f_mB"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "c57_cavity_rune_arch_2x2",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "c17_sign_compass_map_1x1",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 4,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 1,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavity": "c57_cavity_rune_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 11
+        }
+      ],
+      "dualCells": 52,
+      "pixelDiff": 0,
+      "preview": "previews/t19_c57_sages_terraced_mountain_observatory.png"
+    },
+    {
+      "id": "c57_grand_high_arcanum_collegium",
+      "name": "대마도 최고 학림원 총본산",
+      "enName": "Grand High-Arcanum Collegium",
+      "description": "황동 아스트롤라베 대돔과 쌍수정 피니얼, 좌우 지맥 오벨리스크 익랑, 4열주 대리석 콜로네이드가 3단 볼록 매스로 위용을 드러내는 대마법 최고 학림원.",
+      "cat": "town",
+      "interior": [
+        "great_hall",
+        "classroom",
+        "library",
+        "study"
+      ],
+      "tags": [
+        "버들항",
+        "마법",
+        "마도",
+        "천문대",
+        "비전",
+        "학술",
+        "연금술",
+        "마탑",
+        "beodeul",
+        "wizard",
+        "arcane",
+        "observatory",
+        "alchemy",
+        "mage",
+        "scholar",
+        "최고학림원",
+        "대마법대학",
+        "아르카눔",
+        "마법평의회",
+        "총본산",
+        "high-arcanum",
+        "arcane-collegium",
+        "grand-college"
+      ],
+      "width": 16,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA"
+          ],
+          "right": "rm_wall_rustic1f_mB"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 15,
+          "y": 3
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 15,
+          "y": 4
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_b",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "c11_slab_slate_a",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 15,
+          "y": 4
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "part": "c57_addon_leyline_obelisk_2x2",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mB",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_mA",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "c11_slate_eave_r",
+          "x": 15,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 7,
+          "w": 4,
+          "left": "ge_wall_plinth_m",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 7,
+          "w": 4,
+          "left": "rm_wall_rustic1f_mA",
+          "mids": [
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "rd_parapet_north_nw_1x1",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_m_1x1",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "rd_parapet_north_ne_1x1",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_a",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "c17_slab_marble_b",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_west_1x1",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_east_1x1",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "rd_parapet_south_sw_1x1",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_m_1x1",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "rd_parapet_south_se_1x1",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "c57_dome_brass_astrolabe_4x3",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "c36_finial_cerulean_crystal_2x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 10,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 10,
+          "left": "ge_wall_stone_l",
+          "mids": [
+            "ge_wall_stone_mA",
+            "ge_wall_stone_mB"
+          ],
+          "right": "ge_wall_stone_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 10,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mA"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "c20_banner_royal_1x2",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "rm_win_rose_oculus_2w",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "c20_banner_royal_1x2",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "c36_win_starchart_stained_2w",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 7,
+          "w": 10,
+          "left": "ge_band_stone_l",
+          "mids": [
+            "ge_band_stone_m"
+          ],
+          "right": "ge_band_stone_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 7,
+          "w": 10,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 10,
+          "left": "ge_wall_plinth_l",
+          "mids": [
+            "ge_wall_plinth_m"
+          ],
+          "right": "ge_wall_plinth_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 8,
+          "w": 10,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "c17_addon_marble_statue_1x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "c17_addon_marble_statue_1x2",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "c12_ao_seam_left_1x3",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "rd_ao_seam_right_1x2",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "ge_portico_canopy_l",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_m",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_canopy_r",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "c36_addon_rune_lintel_2x1",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_recess_1x2",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "ge_portico_col_1x2",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "c57_sign_floating_grimoire_1x2",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 11
+        }
+      ],
+      "dualCells": 79,
+      "pixelDiff": 0,
+      "preview": "previews/t20_c57_grand_high_arcanum_collegium.png"
+    }
+  ]
+}

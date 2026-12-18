@@ -3,6 +3,7 @@
 // 문 칸은 막힘·접근칸은 걸을 수 있음·시작 칸에서 모든 접근칸에 닿는지를 엔진 통행(isPassable)으로 다시 확인한다. 실패하면 다음 씨앗을 최대 3번 더 보고, 그래도 안 되면 맵을 바꾸지 않는다.
 // 손대지 않은 맵이 그 용도의 최소 크기보다 작으면 기본 크기로 키운다(빈 맵만 — 칠한 맵은 resize_map 을 먼저 부르라고 거부한다).
 import { isSengokuTilesetDef } from "@/ai/sengokuEdoPolicy";
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { isPassable } from "@/project/collision";
 import { cropExtraLayers, setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -40,6 +41,7 @@ function writeAndCheck(next: Project, target: GameMap, r: SengokuResult): string
   for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 2, i, -1); setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); clearTileStack(target, "lower", i); }
   target.lowerTiles = [...r.lower];
   target.upperTiles = [...r.upper];
+  applyComposerPlacements(target, next.tilesets[target.tilesetId], r.placements);
   const errs: string[] = [];
   const W = target.width;
   if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);

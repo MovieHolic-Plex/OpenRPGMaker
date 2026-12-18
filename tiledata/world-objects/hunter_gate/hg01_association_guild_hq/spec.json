@@ -1,0 +1,3950 @@
+{
+  "packId": "world-obj-hunter-gate-hg01",
+  "title": "헌터 게이트 HG01 — 헌터 협회·S급 길드·감정소·강화실·연구소 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 헌터 게이트 RPG objects (헌터 협회·S급 길드·감정소·강화실·연구소, 100 sprites)",
+  "description": "헌터 게이트 HG01 (헌터 협회·S급 길드·감정소·강화실·연구소), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "hunter_gate",
+    "헌터 게이트",
+    "hg01",
+    "3/4",
+    "object-gen-v2",
+    "헌터",
+    "협회",
+    "S급",
+    "길드",
+    "감정소",
+    "강화실",
+    "연구소"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "hg-w01-ass-orb",
+      "name": "마력 각성 등급 측정 수정구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 각성 등급 측정 수정구 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Sleek brushed-steel pedestal cradling a glowing cyan mana-rank appraisal orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 각성 등급 측정 수정구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-dsk",
+      "name": "헌터 협회 안내 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "헌터 협회 안내 데스크 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Curved modern white-and-navy reception desk with dual holographic monitors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "헌터 협회 안내 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-brd",
+      "name": "실시간 게이트 현황 전광판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "실시간 게이트 현황 전광판 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Tall dark-frame digital wall display showing glowing blue and red gate alerts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "실시간 게이트 현황 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-gat",
+      "name": "헌터 라이선스 보안 게이트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "헌터 라이선스 보안 게이트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Glass-and-steel lobby turnstile scanner glowing with blue card-reader strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "헌터 라이선스 보안 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-sof",
+      "name": "협회 로비 가죽 소파",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "협회 로비 가죽 소파 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Clean modern dark-slate leather lobby sofa with chrome legs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "협회 로비 가죽 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-ksk",
+      "name": "의뢰 수주 무인 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "의뢰 수주 무인 키오스크 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Standing touchscreen hunter quest terminal with illuminated blue screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "의뢰 수주 무인 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-trp",
+      "name": "S급 헌터 명예 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "S급 헌터 명예 진열장 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Illuminated glass cabinet displaying guild medals and mana-stone trophies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "S급 헌터 명예 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-stn",
+      "name": "협회 대기열 차단봉 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "협회 대기열 차단봉 세트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Chrome stanchion posts linked by taut navy barrier straps.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "협회 대기열 차단봉 세트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-ass-emb",
+      "name": "헌터 협회 문장 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "헌터 협회 문장 기둥 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Polished dark marble lobby pillar bearing a metallic blue association crest.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "헌터 협회 문장 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-ass-rug",
+      "name": "협회 문장 로비 바닥 매트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "협회 문장 로비 바닥 매트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat dark-blue lobby carpet runner decal with pale emblem trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "협회 문장 로비 바닥 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-gld-map",
+      "name": "홀로그램 레이드 작전 테이블",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 레이드 작전 테이블 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — High-tech dark steel war-room table projecting a glowing cyan dungeon wireframe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "홀로그램 레이드 작전 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-gld-dsk",
+      "name": "길드장 집무 책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "길드장 집무 책상 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Executive dark-wood and steel guildmaster desk with dual screens and nameplate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "길드장 집무 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-gld-scr",
+      "name": "작전 브리핑 대형 스크린",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "작전 브리핑 대형 스크린 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Wide wall-mounted tactical display panel showing raid squad schematics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "작전 브리핑 대형 스크린"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-gld-bnn",
+      "name": "길드 문장 대형 깃발 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "길드 문장 대형 깃발 스탠드 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Tall chrome pole hanging a crisp crimson-and-gold hunter guild banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "길드 문장 대형 깃발 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-gld-pod",
+      "name": "브리핑 연단 포디움",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "브리핑 연단 포디움 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Modern angled briefing lectern with microphone and glowing guild badge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "브리핑 연단 포디움"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-gld-brd",
+      "name": "공격대 편성 화이트보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공격대 편성 화이트보드 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Rolling glass planning board covered in colored squad notes and arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "공격대 편성 화이트보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-gld-cnf",
+      "name": "길드 회의실 대형 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "길드 회의실 대형 테이블 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Polished conference table lined with notebooks, water glasses, and mic.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "길드 회의실 대형 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-gld-chr",
+      "name": "고급 가죽 임원 의자 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고급 가죽 임원 의자 세트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Pair of sleek ergonomic high-back black leather office chairs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "고급 가죽 임원 의자 세트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-gld-crt",
+      "name": "회의실 커피·다과 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "회의실 커피·다과 카트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Chrome rolling cart holding coffee carafe, cups, and tablet.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "회의실 커피·다과 카트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-gld-cpt",
+      "name": "길드 본부 고급 카펫",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "길드 본부 고급 카펫 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat dark geometric executive carpet tile decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "길드 본부 고급 카펫"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-auc-bnc",
+      "name": "마정석 정밀 감정 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마정석 정밀 감정 작업대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Clean steel appraisal desk with optical loupe, glowing blue crystal, and caliper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마정석 정밀 감정 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-auc-pod",
+      "name": "경매사 진행 단상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "경매사 진행 단상 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Elevated dark-wood and glass auctioneer podium with gavel and monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "경매사 진행 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-auc-vlt",
+      "name": "강화유리 마핵 진열 금고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "강화유리 마핵 진열 금고 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Security-glass pedestal housing a radiant violet high-grade mana core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "강화유리 마핵 진열 금고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-auc-scl",
+      "name": "디지털 마력 중량 저울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "디지털 마력 중량 저울 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Precision metallic electronic scale weighing glowing blue mana shards.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "디지털 마력 중량 저울"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-auc-cry",
+      "name": "원석 마정석 적재 팔레트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원석 마정석 적재 팔레트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Reinforced steel pallet loaded with raw glowing blue-cyan mana crystals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "원석 마정석 적재 팔레트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-auc-row",
+      "name": "경매 입찰자 좌석 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "경매 입찰자 좌석 데스크 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Tiered dark-metal bidder bench with glowing bid-paddle terminals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "경매 입찰자 좌석 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-auc-dsp",
+      "name": "희귀 아티팩트 전시대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "희귀 아티팩트 전시대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Velvet-draped lighted showcase holding an enchanted dagger and ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "희귀 아티팩트 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-auc-anl",
+      "name": "스펙트럼 마력 분석기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스펙트럼 마력 분석기 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Compact desktop spectrometer displaying crystal purity waveform.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "스펙트럼 마력 분석기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-auc-las",
+      "name": "보안 레이저 차단 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보안 레이저 차단 기둥 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Twin brushed-steel security pylons projecting crisp red laser lines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "보안 레이저 차단 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-auc-til",
+      "name": "경매장 광택 타일 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경매장 광택 타일 바닥 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Polished slate-and-silver showroom floor tile decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "경매장 광택 타일 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-fge-anv",
+      "name": "마력 주입 룬 모루",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마력 주입 룬 모루 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Heavy steel anvil etched with glowing cyan mana-channel runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 주입 룬 모루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-enc",
+      "name": "장비 강화 마법진 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "장비 강화 마법진 제단 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — High-tech arcane pedestal projecting concentric glowing blue upgrade rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "장비 강화 마법진 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-sml",
+      "name": "마광석 플라즈마 용해로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마광석 플라즈마 용해로 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Compact enclosed industrial smelter glowing bright amber-blue inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마광석 플라즈마 용해로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-wpn",
+      "name": "S급 헌터 병기 진열대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "S급 헌터 병기 진열대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Illuminated steel rack holding glowing mana-infused swords and spear.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "S급 헌터 병기 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-arm",
+      "name": "헌터 갑주 마네킹 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "헌터 갑주 마네킹 거치대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Armored hunter combat suit displayed on a sleek metallic stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "헌터 갑주 마네킹 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-vat",
+      "name": "마력 냉각수 담금질 통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마력 냉각수 담금질 통 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Steel quenching vat filled with shimmering luminescent blue coolant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 냉각수 담금질 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-grd",
+      "name": "전동 고속 연마기 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전동 고속 연마기 작업대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Workshop bench with motorized whetstone wheel and tool tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "전동 고속 연마기 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-trm",
+      "name": "장비 설계도 단말기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "장비 설계도 단말기 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Standing CAD console showing glowing blue weapon schematics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "장비 설계도 단말기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-fge-mat",
+      "name": "마수 부산물 재료 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마수 부산물 재료 상자 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Labeled reinforced crates holding monster fangs, scales, and mana dust.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마수 부산물 재료 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-fge-mat2",
+      "name": "강화실 룬 작업 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "강화실 룬 작업 매트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat dark anti-static floor mat decal with glowing rune trim.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "강화실 룬 작업 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-trn-dmy",
+      "name": "강화 마력 타격 허수아비",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "강화 마력 타격 허수아비 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Armored combat training dummy mounted on a heavy shock-absorbing base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "강화 마력 타격 허수아비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-pch",
+      "name": "근력·마력 펀치 측정기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "근력·마력 펀치 측정기 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Reinforced digital power-testing machine with glowing LED score readout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "근력·마력 펀치 측정기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-wpn",
+      "name": "훈련용 모의 무기 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "훈련용 모의 무기 거치대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Steel rack lined with training swords, staffs, and wooden daggers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "훈련용 모의 무기 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-rng",
+      "name": "대련 링 코너 포스트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대련 링 코너 포스트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Padded steel sparring-ring corner post with tensioned training ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "대련 링 코너 포스트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-rfl",
+      "name": "반응속도 발광 타겟 패널",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "반응속도 발광 타겟 패널 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Wall-mounted reflex training grid lit with bright cyan target pads.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "반응속도 발광 타겟 패널"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-hrd",
+      "name": "민첩성 훈련 허들 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "민첩성 훈련 허들 세트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Pair of lightweight metal agility hurdles with neon stripe bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "민첩성 훈련 허들 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-wgt",
+      "name": "초고중량 아령·바벨 랙",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "초고중량 아령·바벨 랙 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Heavy steel gym rack holding oversized hunter-grade barbells and plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "초고중량 아령·바벨 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-hyd",
+      "name": "전해질·포션 급수대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전해질·포션 급수대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Sleek sports hydration dispenser stocked with blue recovery flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "전해질·포션 급수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-lck",
+      "name": "훈련장 탈의 사물함 열",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "훈련장 탈의 사물함 열 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Clean dark-gray steel gym lockers with numbered ventilation slots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "훈련장 탈의 사물함 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-trn-mat",
+      "name": "충격 흡수 대련 매트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "충격 흡수 대련 매트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat interlocking blue-gray padded gym floor mat decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "충격 흡수 대련 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-med-pod",
+      "name": "마력 재생 캡슐 포드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 재생 캡슐 포드 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Sleek curved glass-and-white recovery chamber glowing with soft cyan mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 재생 캡슐 포드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-bed",
+      "name": "힐러 치유 병상 침대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "힐러 치유 병상 침대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Modern motorized hospital bed with crisp white sheets and blue mana-strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "힐러 치유 병상 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-ivp",
+      "name": "포션 수액 링거 폴",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "포션 수액 링거 폴 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Chrome medical IV stand hanging a glowing teal healing-elixir bag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "포션 수액 링거 폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-mon",
+      "name": "바이탈·마력 모니터 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바이탈·마력 모니터 카트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Wheeled medical cart with crisp ECG and mana-wave dual screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "바이탈·마력 모니터 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-cab",
+      "name": "치유 포션 약품 캐비닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "치유 포션 약품 캐비닛 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Glass-front sterile cabinet stocked with rows of red and blue vials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "치유 포션 약품 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-scr",
+      "name": "무균 병실 이동 칸막이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "무균 병실 이동 칸막이 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Clean white-and-blue translucent medical privacy screen on casters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "무균 병실 이동 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-str",
+      "name": "응급 구급 들것 침대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "응급 구급 들것 침대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Modern red-and-silver paramedic stretcher with safety straps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "응급 구급 들것 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-dsk",
+      "name": "간호·힐러 스테이션 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "간호·힐러 스테이션 데스크 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Clean white curved nurse desk with glowing medical monitor and trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "간호·힐러 스테이션 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-frz",
+      "name": "혈청·엘릭서 초저온 냉동고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "혈청·엘릭서 초저온 냉동고 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Compact stainless medical freezer with digital temp display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "혈청·엘릭서 초저온 냉동고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-med-til",
+      "name": "무균 병원 바닥 타일",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무균 병원 바닥 타일 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Clean pale-slate clinical floor tile decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "무균 병원 바닥 타일"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-lab-osc",
+      "name": "게이트 파형 관측 콘솔",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "게이트 파형 관측 콘솔 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Multi-screen research desk displaying dimensional rift wave graphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "게이트 파형 관측 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lab-sph",
+      "name": "차원 균열 격리 구체 장치",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "차원 균열 격리 구체 장치 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Armored magnetic containment ring suspending a pulsing blue rift orb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "차원 균열 격리 구체 장치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lab-anl",
+      "name": "마정석 성분 분석기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마정석 성분 분석기 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — White-and-steel lab analyzer scanning a glowing blue crystal sample.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마정석 성분 분석기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lab-srv",
+      "name": "마력 연산 서버 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 연산 서버 랙 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Tall dark server cabinet blinking with orderly cyan status LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 연산 서버 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lab-tub",
+      "name": "마수 표본 배양 원통관",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마수 표본 배양 원통관 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Illuminated glass stasis cylinder holding a preserved glowing specimen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마수 표본 배양 원통관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lab-shd",
+      "name": "마력 차폐 방호 유리벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 차폐 방호 유리벽 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Reinforced steel-framed transparent blast partition with warning trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 차폐 방호 유리벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lab-drn",
+      "name": "관측 드론 충전 패드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "관측 드론 충전 패드 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Compact metallic landing pad charging a sleek white quad-rotor drone.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "관측 드론 충전 패드"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-lab-brd",
+      "name": "차원 방정식 투명 보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "차원 방정식 투명 보드 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Illuminated glass research board scribbled with cyan equations.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "차원 방정식 투명 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lab-box",
+      "name": "고위험 마핵 보관함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고위험 마핵 보관함 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Heavy shielded yellow-and-black containment chest with digital lock.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "고위험 마핵 보관함"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-lab-cbl",
+      "name": "연구소 바닥 케이블 덕트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연구소 바닥 케이블 덕트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat modular floor cable-channel panel decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "연구소 바닥 케이블 덕트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-shp-pot",
+      "name": "포션 유리 진열 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "포션 유리 진열 선반 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Lit boutique shelf lined with ruby health and sapphire mana potions.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "포션 유리 진열 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-bok",
+      "name": "스킬북 보안 유리 케이스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "스킬북 보안 유리 케이스 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Illuminated glass display holding glowing leather-bound skill tomes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "스킬북 보안 유리 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-scr",
+      "name": "귀환·버프 스크롤 진열대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "귀환·버프 스크롤 진열대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Wooden-and-steel rack holding rolled magic scrolls tied with ribbon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "귀환·버프 스크롤 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-arm",
+      "name": "헌터 방어구 쇼케이스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "헌터 방어구 쇼케이스 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Glass boutique display showcasing sleek black-and-blue combat gear.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "헌터 방어구 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-cnt",
+      "name": "장비점 홀로그램 계산대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "장비점 홀로그램 계산대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Sleek retail counter with glass jewelry tray and card reader.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "장비점 홀로그램 계산대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-run",
+      "name": "룬스톤 벨벳 전시 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "룬스톤 벨벳 전시 테이블 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Display table holding glowing carved rune stones on dark velvet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "룬스톤 벨벳 전시 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-dag",
+      "name": "단검·보조무기 유리 진열장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "단검·보조무기 유리 진열장 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Horizontal glass counter displaying gleaming enchanted daggers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "단검·보조무기 유리 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-bag",
+      "name": "레이드 배낭·장비 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "레이드 배낭·장비 거치대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Retail stand displaying tactical hunter backpacks and grappling hooks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "레이드 배낭·장비 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-sgn",
+      "name": "헌터 마켓 네온 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "헌터 마켓 네온 입간판 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Sleek A-frame sidewalk sign with glowing cyan sword-and-potion icon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "헌터 마켓 네온 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-shp-mat",
+      "name": "부티크 입구 웰컴 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부티크 입구 웰컴 매트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat dark boutique entry rug decal with neat metallic border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "부티크 입구 웰컴 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-lng-bar",
+      "name": "길드 카페 에스프레소 바",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "길드 카페 에스프레소 바 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Modern wood-and-steel coffee bar with espresso machine and pastry case.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "길드 카페 에스프레소 바"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-sof",
+      "name": "라운지 L자 패브릭 소파",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "라운지 L자 패브릭 소파 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Plush slate-blue sectional sofa with accent cushions and side table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "라운지 L자 패브릭 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-pol",
+      "name": "휴게실 당구대 테이블",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "휴게실 당구대 테이블 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Sleek dark-framed billiards table with crisp teal felt and cues.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "휴게실 당구대 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-vnd",
+      "name": "에너지·포션 음료 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "에너지·포션 음료 자판기 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Bright glowing modern vending machine stocked with hunter energy cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "에너지·포션 음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-bed",
+      "name": "길드 합숙실 모던 2층 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "길드 합숙실 모던 2층 침대 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Clean dark-steel dormitory bunk bed with neat blue-gray bedding.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "길드 합숙실 모던 2층 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-lck",
+      "name": "개인 장비 보관 옷장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "개인 장비 보관 옷장 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Tall sleek dark wardrobe with glass upper display for hunter gear.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "개인 장비 보관 옷장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-tv",
+      "name": "헌터 뉴스 대형 TV 스탠드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "헌터 뉴스 대형 TV 스탠드 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Minimalist console holding a wide flat-screen TV showing breaking news.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "헌터 뉴스 대형 TV 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-plt",
+      "name": "실내 대형 관엽수 화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "실내 대형 관엽수 화분 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Modern white ceramic planter holding a lush clustered broad-leaf plant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "실내 대형 관엽수 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-lng-tbl",
+      "name": "라운지 원형 카페 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "라운지 원형 카페 테이블 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Round marble-top bistro table with two coffee mugs and tablet.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "라운지 원형 카페 테이블"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-lng-rug",
+      "name": "라운지 모던 패턴 러그",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "라운지 모던 패턴 러그 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat soft-slate geometric lounge carpet decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "라운지 모던 패턴 러그"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-jll-cel",
+      "name": "마력 억제 에너지 감방 벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 억제 에너지 감방 벽 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Heavy steel detention cell front sealed with glowing blue energy bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 억제 에너지 감방 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-con",
+      "name": "감시 통제실 보안 콘솔",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "감시 통제실 보안 콘솔 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Security guard desk with quad CCTV monitors and red lock switches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "감시 통제실 보안 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-chr",
+      "name": "마력 봉인 구속 의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "마력 봉인 구속 의자 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Heavy bolted metallic restraint chair fitted with glowing blue cuffs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "마력 봉인 구속 의자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w01-jll-dor",
+      "name": "생체인식 합금 격벽문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "생체인식 합금 격벽문 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Reinforced sliding vault bulkhead door with illuminated palm scanner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "생체인식 합금 격벽문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-lck",
+      "name": "압수 아티팩트 보관함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "압수 아티팩트 보관함 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Numbered steel evidence locker bank sealed with red warning tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "압수 아티팩트 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-tbl",
+      "name": "심문실 철제 테이블·의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "심문실 철제 테이블·의자 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Bolted stainless interrogation table with microphone and two chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "심문실 철제 테이블·의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-lgt",
+      "name": "감시 투광 서치라이트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "감시 투광 서치라이트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Tripod-mounted high-intensity security floodlight aimed forward.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "감시 투광 서치라이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-bar",
+      "name": "출입 통제 보안 차단기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "출입 통제 보안 차단기 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Heavy yellow-and-black motorized security barrier arm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "출입 통제 보안 차단기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-cam",
+      "name": "천장·기둥 보안 센서 포스트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "천장·기둥 보안 센서 포스트 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Armored steel pillar topped with dual security dome camera and beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "천장·기둥 보안 센서 포스트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w01-jll-grt",
+      "name": "지하 구금실 배수 격자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 구금실 배수 격자 (헌터 게이트 · 헌터 협회·S급 길드·감정소·강화실·연구소) — Flat heavy galvanized security floor grate decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg01_association_guild_hq",
+        "헌터",
+        "협회",
+        "S급",
+        "길드",
+        "감정소",
+        "강화실",
+        "연구소",
+        "지하 구금실 배수 격자"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

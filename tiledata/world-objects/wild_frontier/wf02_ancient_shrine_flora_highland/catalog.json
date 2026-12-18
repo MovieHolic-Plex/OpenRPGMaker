@@ -1,0 +1,613 @@
+{
+  "code": "WF02",
+  "slug": "wf02_ancient_shrine_flora_highland",
+  "nameKo": "야생의 대지 고대 신전·유적·사계절 야생수목·고원 석상",
+  "count": 70,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "wf02_b01": {
+      "title": "고대 석조 신전 제단·청록 룬 기둥·워프 대좌·석비 (10)",
+      "items": [
+        {
+          "id": "wf-w02-shr-alt",
+          "nameKo": "청록 고대 룬 빛나는 계단식 여신 석조 제단",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Moss-kissed carved basalt ancient frontier shrine altar inlaid with luminous cyan rune channels."
+        },
+        {
+          "id": "wf-w02-shr-pad",
+          "nameKo": "청록 고리 발광하는 고대 순간이동 원형 대좌",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Circular carved stone ancient travel medallion pedestal glowing intricate concentric cyan rings."
+        },
+        {
+          "id": "wf-w02-shr-obl",
+          "nameKo": "고대 문자 새겨진 청록빛 뾰족 석조 오벨리스크",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tapered weathered dark-stone frontier obelisk monument etched with glowing turquoise runes."
+        },
+        {
+          "id": "wf-w02-shr-st",
+          "nameKo": "두 손 모은 이끼 낀 고대 기도 여신 석상",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Serene moss-draped limestone frontier goddess statue holding hands in prayer on a stepped plinth."
+        },
+        {
+          "id": "wf-w02-shr-arc",
+          "nameKo": "덩굴 감긴 고대 신전 석조 아치 관문",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Monumental weathered ancient stone shrine archway carved with spiral motifs and hanging emerald vines."
+        },
+        {
+          "id": "wf-w02-shr-brz",
+          "nameKo": "신비로운 청록 불꽃 타오르는 고대 석조 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved octagonal ancient stone brazier burning vivid mystical turquoise shrine flame."
+        },
+        {
+          "id": "wf-w02-shr-orb",
+          "nameKo": "석조 받침 위 빛나는 고대 청록 구슬 장치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ancient interlocking stone socket pedestal cradling a luminous faceted cyan energy orb."
+        },
+        {
+          "id": "wf-w02-shr-pil",
+          "nameKo": "청록 띠 새겨진 부러진 고대 신전 석주",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Broken carved basalt ancient frontier temple column glowing faint turquoise circuit bands."
+        },
+        {
+          "id": "wf-w02-shr-stl",
+          "nameKo": "고대 전설 기록된 이끼 낀 석조 비석",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall rounded ancient granite lore stele tablet engraved with glowing cyan script and moss."
+        },
+        {
+          "id": "wf-w02-shr-sig",
+          "nameKo": "신전 바닥 새겨진 발광 고대 룬 원형 문양",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat carved ancient stone floor seal glowing crisp geometric turquoise rune lines.",
+          "decal": true
+        }
+      ]
+    },
+    "wf02_b02": {
+      "title": "폐허 왕국 성벽 잔해·부서진 석상·고대 병기 잔해 (10)",
+      "items": [
+        {
+          "id": "wf-w02-run-wal",
+          "nameKo": "이끼·덩굴 뒤덮인 무너진 고대 성벽 구간",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Crumbling mossy cut-stone ancient kingdom fortress wall section draped with green ivy."
+        },
+        {
+          "id": "wf-w02-run-gdn",
+          "nameKo": "이끼 낀 채 멈춘 고대 거미형 석조 병기 잔해",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Overgrown dormant ancient cylindrical stone-and-bronze spider automaton relic half-buried in turf."
+        },
+        {
+          "id": "wf-w02-run-fnt",
+          "nameKo": "물 마르고 꽃 핀 폐허 광장 부서진 석조 분수",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cracked mossy limestone ruin plaza fountain basin sprouting wildflowers and turquoise rainwater."
+        },
+        {
+          "id": "wf-w02-run-kng",
+          "nameKo": "칼 짚고 선 풍화된 고대 기사 석상 잔해",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Weathered moss-streaked ancient knight statue leaning on a stone greatsword with chipped shoulder."
+        },
+        {
+          "id": "wf-w02-run-brg",
+          "nameKo": "절반 무너진 고대 석조 아치 다리 교각 잔해",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Broken weathered stone viaduct bridge stub with mossy parapet stones and trailing roots."
+        },
+        {
+          "id": "wf-w02-run-swd",
+          "nameKo": "이끼 낀 바위 대좌에 깊이 꽂힌 전설의 고대 검",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ancient mossy granite pedestal rock with a gleaming silver-and-cyan legendary broadsword embedded upright."
+        },
+        {
+          "id": "wf-w02-run-bel",
+          "nameKo": "땅에 반쯤 파묻힌 청록 녹슨 고대 거대 종",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Monumental cracked verdigris-patina ancient temple bronze bell tilted half-buried in grass."
+        },
+        {
+          "id": "wf-w02-run-wgn",
+          "nameKo": "이끼 낀 채 버려진 고대 왕국 마차 바퀴 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rotted mossy wooden ruin wagon chassis with broken iron-rimmed wheel half-sunk in soil."
+        },
+        {
+          "id": "wf-w02-run-bnc",
+          "nameKo": "덩굴 감긴 고대 정원 조각 석조 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered carved limestone ruin garden bench wrapped in flowering green ivy."
+        },
+        {
+          "id": "wf-w02-run-til",
+          "nameKo": "풀 틈새 드러난 부서진 고대 모자이크 바닥석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat weathered broken sandstone ruin paving slabs with grass tufts sprouting between cracks.",
+          "decal": true
+        }
+      ]
+    },
+    "wf02_b03": {
+      "title": "아칼라 단풍나무·고원 참나무·자작나무·거대 고목 (10)",
+      "items": [
+        {
+          "id": "wf-w02-flr-red",
+          "nameKo": "선명한 붉은·주황 단풍 아칼라 야생 단풍나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Vibrant crimson-and-orange autumn frontier maple tree with layered irregular multi-lobed leaf clusters and ridged trunk."
+        },
+        {
+          "id": "wf-w02-flr-gld",
+          "nameKo": "황금빛 단풍 물든 고원 대형 자작나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall white-barked frontier birch tree crowned with irregular shimmering golden-yellow multi-lobed foliage clusters."
+        },
+        {
+          "id": "wf-w02-flr-oak",
+          "nameKo": "넓은 녹음 드리운 초원 거대 야생 참나무",
+          "w": 5,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Grand open-air meadow oak tree with gnarled flared roots and sprawling irregular multi-tiered green leaf canopy."
+        },
+        {
+          "id": "wf-w02-flr-ced",
+          "nameKo": "고원 능선 뾰족한 상록 삼나무·전나무",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall jagged-bough highland evergreen cedar pine tree with layered serrated needle skirts."
+        },
+        {
+          "id": "wf-w02-flr-apl",
+          "nameKo": "붉은 야생 사과 주렁주렁 열린 들판 사과나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Irregular multi-lobed frontier wild apple tree dotted with bright crimson apples and mossy bark."
+        },
+        {
+          "id": "wf-w02-flr-hol",
+          "nameKo": "요정·숲 정령 깃든 이끼 낀 거대 속빈 고목",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Ancient mossy hollow giant frontier tree trunk glowing warm amber inside its knot-hole doorway."
+        },
+        {
+          "id": "wf-w02-flr-shb",
+          "nameKo": "붉은 산딸기 열린 야생 숲 관목 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clustered irregular multi-lobed wild berry shrub dotted with bright red frontier berries."
+        },
+        {
+          "id": "wf-w02-flr-flw",
+          "nameKo": "청색·황색 야생화 만개한 초원 꽃밭 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Natural wildflower meadow cluster of sky-blue silent-princess blooms, yellow buttercups, and tall blades."
+        },
+        {
+          "id": "wf-w02-flr-msh",
+          "nameKo": "참나무 그루터기 위 빛나는 야생 버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy cut tree stump crowned with glowing cyan and red-capped wild frontier mushrooms."
+        },
+        {
+          "id": "wf-w02-flr-lvf",
+          "nameKo": "초원 길가 수북이 흩어진 붉은·금빛 가을 낙엽",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat wind-swept scatter of crimson, amber, and golden fallen autumn leaves on grass.",
+          "decal": true
+        }
+      ]
+    },
+    "wf02_b04": {
+      "title": "숲 정령·수수께끼 돌고리·바람개비·비밀 성소 (10)",
+      "items": [
+        {
+          "id": "wf-w02-fey-pin",
+          "nameKo": "그루터기 위 빙글빙글 도는 숲 정령 바람개비",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Playful colorful woven-leaf frontier forest spirit pinwheel perched atop a mossy tree stump."
+        },
+        {
+          "id": "wf-w02-fey-rng",
+          "nameKo": "빈칸 하나 남긴 들판 숲 정령 수수께끼 돌고리",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat circular ring of mossy meadow stones with a single empty gap waiting for a puzzle boulder.",
+          "decal": true
+        },
+        {
+          "id": "wf-w02-fey-shr",
+          "nameKo": "사과 공물 놓인 작은 이끼 숲 지장 석상 3열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of three tiny mossy carved stone trailside guardian shrines with red apples in offering bowls."
+        },
+        {
+          "id": "wf-w02-fey-fnt",
+          "nameKo": "분홍 꽃봉오리 피어난 신비한 대요정의 샘 연못",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Enchanted spring pool cradling a giant glowing pink-and-gold lotus bud ringed by mossy stones."
+        },
+        {
+          "id": "wf-w02-fey-lnt",
+          "nameKo": "나뭇가지에 매단 형광 반딧불이 유리병 등불",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gnarled forest branch post hanging a glowing glass jar filled with luminous golden fireflies."
+        },
+        {
+          "id": "wf-w02-fey-cair",
+          "nameKo": "등산로 길잡이 이끼 낀 정교한 돌탑 케언",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall balanced highland trail-marker stone cairn stacked with flat mossy slate slabs and blue ribbon."
+        },
+        {
+          "id": "wf-w02-fey-hve",
+          "nameKo": "황금 꿀 뚝뚝 떨어지는 나무 위 거대 야생 벌집",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Suspended ribbed golden-amber wild woodland beehive dripping honey from a mossy oak bough."
+        },
+        {
+          "id": "wf-w02-fey-trp",
+          "nameKo": "그루터기 위 나뭇잎 문양 새겨진 숲 경주 발판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat carved oak tree stump topped with a bright green glowing leaf-emblem trial switch."
+        },
+        {
+          "id": "wf-w02-fey-drg",
+          "nameKo": "용의 뿔 모양 이끼 낀 고대 숲 수호 석조 문",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Weathered twin-horned mossy dragon-jaw stone forest sanctuary entrance draped with glowing vines."
+        },
+        {
+          "id": "wf-w02-fey-glw",
+          "nameKo": "숲 바닥에 은은히 빛나는 요정 원형 이끼 고리",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat fairy ring of tiny glowing turquoise mushrooms and soft emerald moss on forest floor.",
+          "decal": true
+        }
+      ]
+    },
+    "wf02_b05": {
+      "title": "협곡·고원 암석·광맥·온천·폭포 바위·등반 기물 (10)",
+      "items": [
+        {
+          "id": "wf-w02-cyn-ore",
+          "nameKo": "황금·루비 박힌 검은 현무암 야생 광맥 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Jagged dark mineral deposit boulder bursting with gleaming gold veins and faceted ruby crystals."
+        },
+        {
+          "id": "wf-w02-cyn-spr",
+          "nameKo": "김 피어오르는 고원 천연 온천 바위 웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Steaming sky-blue mineral mountain hot-spring pool ringed by warm sandstone boulders and ferns."
+        },
+        {
+          "id": "wf-w02-cyn-pil",
+          "nameKo": "바람에 깎인 붉은 사암 협곡 버섯바위 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Layered terracotta-red canyon hoodoo rock pillar sculpted by highland desert winds."
+        },
+        {
+          "id": "wf-w02-cyn-bon",
+          "nameKo": "협곡 모래에 드러난 거대 고대 레비아탄 화석뼈",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Colossal bleached stone-age leviathan ribcage and skull fossil half-embedded in canyon soil."
+        },
+        {
+          "id": "wf-w02-cyn-brg",
+          "nameKo": "협곡 절벽 잇는 밧줄·판자 출렁 현수교 구간",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered highland wooden-plank rope suspension bridge braced with taut hemp cables."
+        },
+        {
+          "id": "wf-w02-cyn-zpl",
+          "nameKo": "협곡 횡단용 도르래·밧줄 목재 집라인 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Heavy braced frontier timber zipline anchor tower with iron pulley wheel and taut cable."
+        },
+        {
+          "id": "wf-w02-cyn-bdr",
+          "nameKo": "언덕 아래 굴릴 수 있는 거대 이끼 둥근 바위",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Massive cracked round granite highland rolling boulder flecked with lichen."
+        },
+        {
+          "id": "wf-w02-cyn-gys",
+          "nameKo": "하늘로 솟구치는 협곡 상승기류 간헐천 구멍",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Craggy canyon rock vent shooting swirling pale-cyan updraft wind rings into the air."
+        },
+        {
+          "id": "wf-w02-cyn-lad",
+          "nameKo": "절벽 암벽에 박힌 철제 등반 사다리 구간",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Anchored rustic wooden-and-iron cliffside mountaineering ladder bolted to rock face.",
+          "hang": true
+        },
+        {
+          "id": "wf-w02-cyn-crk",
+          "nameKo": "고원 암반 위 깨진 바위 틈새·자갈 자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat cracked sandstone highland rock fissure scattered with loose scree pebbles.",
+          "decal": true
+        }
+      ]
+    },
+    "wf02_b06": {
+      "title": "변방 풍차·농원·과수원·목장 울타리·우편함 (10)",
+      "items": [
+        {
+          "id": "wf-w02-frm-wnd",
+          "nameKo": "천 날개 도는 목재 변방 농원 소형 풍차탑",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Charming timber-and-stone frontier windmill tower with four cream-canvas lattice sails."
+        },
+        {
+          "id": "wf-w02-frm-scr",
+          "nameKo": "밀짚모자·붉은 스카프 씌운 들판 허수아비",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Cheerful straw-stuffed frontier field scarecrow wearing a weathered sunhat, plaid shirt, and scarf."
+        },
+        {
+          "id": "wf-w02-frm-pmp",
+          "nameKo": "주황 대형 호박·당근 무성한 개척지 텃밭 이랑",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Raised dark-soil garden plot bursting with plump orange pumpkins, green vines, and carrot tops."
+        },
+        {
+          "id": "wf-w02-frm-fnc",
+          "nameKo": "거친 통나무 X자 교차 목장 울타리 구간",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rustic split-rail cedar frontier pasture fence section accented with wildflowers."
+        },
+        {
+          "id": "wf-w02-frm-gat",
+          "nameKo": "철제 걸쇠 달린 목장 원목 양여닫이 대문",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy timber frontier ranch double swing gate between stout post pillars."
+        },
+        {
+          "id": "wf-w02-frm-mlk",
+          "nameKo": "우유통·치즈 숙성통 놓인 목장 착유 작업대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered ranch bench holding gleaming tin milk churns, wooden butter churn, and round cheeses."
+        },
+        {
+          "id": "wf-w02-frm-wtr",
+          "nameKo": "풍력 날개 달린 목장 급수용 목재 물탱크탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Stilted frontier wooden farm water-tower barrel topped with a small spinning metal wind vane."
+        },
+        {
+          "id": "wf-w02-frm-wgn",
+          "nameKo": "꽃 화분으로 꾸민 개척마을 낡은 마차 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Retired wooden frontier wheelbarrow converted into a cheerful village flowerbed planter."
+        },
+        {
+          "id": "wf-w02-frm-box",
+          "nameKo": "깃발 달린 시골집 원목 기둥 우편함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming painted teal-and-wood rural frontier roadside mailbox with raised red flag."
+        },
+        {
+          "id": "wf-w02-frm-stp",
+          "nameKo": "마을 오솔길 둥근 강돌·잔디 디딤돌 3개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat path of three natural rounded fieldstone stepping stones inset into lush meadow grass.",
+          "decal": true
+        }
+      ]
+    },
+    "wf02_b07": {
+      "title": "야생 탐험 기구 열기구·행글라이더·관측대·보물함 (10)",
+      "items": [
+        {
+          "id": "wf-w02-exp-bln",
+          "nameKo": "줄무늬 천·바구니 갖춘 탐험가 열기구 바스켓",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Woven wicker frontier explorer hot-air balloon gondola rigged with brass burner and folded striped envelope."
+        },
+        {
+          "id": "wf-w02-exp-gld",
+          "nameKo": "나무 날개·천 펼친 절벽 활강 패러글라이더 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden cliffside launch stand cradling a spread cream-and-teal frontier cloth hang-glider."
+        },
+        {
+          "id": "wf-w02-exp-tel",
+          "nameKo": "고원 전망대 황동 야외 천체·지형 관측 망원경",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Brass frontier survey telescope mounted on a sturdy wooden highland overlook tripod."
+        },
+        {
+          "id": "wf-w02-exp-dsk",
+          "nameKo": "지형도·광물표본·화석 놓인 야외 학자 조사대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Folding field-researcher camp desk loaded with rolled ruin rubbings, magnifying lens, and amber specimen."
+        },
+        {
+          "id": "wf-w02-exp-crn",
+          "nameKo": "유적 발굴용 목재 삼각대 도르래 인양 기중기",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Archaeological frontier timber tripod hoist lifting an ancient carved stone relic slab in rope sling."
+        },
+        {
+          "id": "wf-w02-exp-chs",
+          "nameKo": "황금 테두리·청록 문양 고대 보물 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ornate dark-slate and gilded-bronze ancient frontier shrine treasure chest glowing faint cyan."
+        },
+        {
+          "id": "wf-w02-exp-flg",
+          "nameKo": "고원 정상 정복 기념 깃발·돌무더기 표지",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Summit cairn of highland rocks planted with a fluttering crimson-and-gold expedition summit flag."
+        },
+        {
+          "id": "wf-w02-exp-snd",
+          "nameKo": "바람 방향 측정하는 목재 기상 풍향·풍속계",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall timber frontier weather vane post topped with spinning brass cups and striped windsock."
+        },
+        {
+          "id": "wf-w02-exp-bnc",
+          "nameKo": "절벽 전망 좋은 곳에 놓인 원목 전망 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Simple weathered cedar highland scenic-overlook bench with a pair of binoculars resting on seat."
+        },
+        {
+          "id": "wf-w02-exp-cmp",
+          "nameKo": "전망대 돌바닥에 새긴 청동 8방위 탐험 나침반",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat inlaid stone-and-brass frontier overlook compass rose medallion marking N/S/E/W.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

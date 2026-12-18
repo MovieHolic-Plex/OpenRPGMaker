@@ -1,0 +1,94 @@
+[
+  {
+    "id": "fm-f18-bld-seed-general-store",
+    "name": "종자·농자재 잡화점",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "store",
+      "seed",
+      "general-store",
+      "porch",
+      "shingle"
+    ],
+    "description": "청록 너와 박공 지붕과 채광창, 원목 포치와 색색의 씨앗 유리병 진열창, 새싹·곡식 자루 픽토그램 현판을 갖춘 종자·농자재 잡화점"
+  },
+  {
+    "id": "fm-f18-bld-dairy-creamery",
+    "name": "목장 유제품 치즈공방",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "dairy",
+      "creamery",
+      "cheese",
+      "gambrel",
+      "cupola"
+    ],
+    "description": "구리 환기 큐폴라가 솟은 하늘빛 슬레이트 갬브럴 지붕과 순백 회벽 석재 벽체, 은빛 원유 깡통·황금 치즈 휠 픽토그램 현판을 갖춘 유제품 치즈공방"
+  },
+  {
+    "id": "fm-f18-bld-village-bakery",
+    "name": "화덕 시골 빵집",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "bakery",
+      "oven",
+      "terracotta",
+      "bread",
+      "croissant"
+    ],
+    "description": "따스한 테라코타 기와 지붕과 붉은 벽돌 화덕 굴뚝, 줄무늬 차양 아래 노릇한 빵 진열창과 황금 밀 이삭·크루아상 픽토그램 현판이 달린 시골 빵집"
+  },
+  {
+    "id": "fm-f18-bld-cider-tavern-inn",
+    "name": "사과주 여관 주점",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "inn",
+      "tavern",
+      "cider",
+      "half-timber",
+      "dormer"
+    ],
+    "description": "쌍둥이 도머 창을 얹은 2층 하프팀버 박공 지붕과 오크 사과주 통·따뜻한 황동 등불 포치, 거품 오크잔·빨간 사과 픽토그램 현판이 있는 사과주 여관 주점"
+  }
+]

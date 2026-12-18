@@ -1,0 +1,608 @@
+{
+  "code": "SE06",
+  "slug": "se06_cedar_momiji_shrine_forest_ecosystem",
+  "nameKo": "전국·에도 천년 삼나무(스기)·단풍(모미지)·청죽·산간 신사림 생태계",
+  "count": 60,
+  "palette": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "batches": {
+    "se06_b01": {
+      "title": "SE06 se06_b01 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-elder-shimenawa-sugi",
+          "nameKo": "금줄(시메나와) 천년 신목삼나무",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Monumental 3/4 ancient Japanese Sugi cedar wrapped in sacred straw shimenawa rope with white shide zigzags and mossy roots."
+        },
+        {
+          "id": "se-w06-elder-momiji-waterfall",
+          "nameKo": "단풍 계곡 산간 폭포거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Grand 3/4 crimson Momiji maple overhanging a dark mossy cliff with cascading blue mountain waterfall."
+        },
+        {
+          "id": "se-w06-grove-sugi-pilgrim",
+          "nameKo": "참배길 천년 삼나무 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Majestic 3/4 stand of 4 tall straight red-barked Sugi cedars with deep dark-green layered boughs."
+        },
+        {
+          "id": "se-w06-arch-bamboo-momiji",
+          "nameKo": "청죽·단풍 산사 생목 아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 mountain temple path archway of curving green bamboo and scarlet maple branches."
+        },
+        {
+          "id": "se-w06-tree-ancient-sugi",
+          "nameKo": "고찰 천년 삼나무(스기)",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall straight 3/4 reddish-cedar trunk with tiered deep-emerald and pine-teal foliage pads."
+        }
+      ]
+    },
+    "se06_b02": {
+      "title": "SE06 se06_b02 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-tree-crimson-momiji",
+          "nameKo": "교토 주홍 단풍(모미지)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 multi-tiered scarlet-and-vermilion Japanese maple tree over graceful forked dark trunk."
+        },
+        {
+          "id": "se-w06-tree-yama-zakura",
+          "nameKo": "산벚나무(야마자쿠라)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Luminous 3/4 pale-pink blossom crown with dark banded cherry bark and root petal drift."
+        },
+        {
+          "id": "se-w06-tree-shidare-zakura",
+          "nameKo": "수양벚꽃(시다레자쿠라)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Cascading 3/4 weeping pink cherry blossom curtains swaying down toward mossy stones."
+        },
+        {
+          "id": "se-w06-tree-akamatsu-pine",
+          "nameKo": "기운 적송(아카마츠)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Expressive 3/4 curved red-barked Japanese pine with flat sculpted emerald needle clouds."
+        },
+        {
+          "id": "se-w06-tree-moso-bamboo",
+          "nameKo": "아라시야마 청죽 묶음",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 cluster of 4 tall jade-green Moso bamboo culms with crisp nodes and feathery upper leaves."
+        }
+      ]
+    },
+    "se06_b03": {
+      "title": "SE06 se06_b03 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-tree-temple-ginkgo",
+          "nameKo": "신사 경내 황금 은행나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 bright golden-yellow ginkgo tree shedding fan leaves around mossy stone roots."
+        },
+        {
+          "id": "se-w06-tree-hinoki-cypress",
+          "nameKo": "깊은 산 편백(히노키)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dense 3/4 layered dark-jade cypress tree with warm fibrous bark."
+        },
+        {
+          "id": "se-w06-tree-moss-deadwood",
+          "nameKo": "이끼 품은 산간 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "3/4 gnarled mossy dead cedar trunk colonized by ferns and shelf fungi."
+        },
+        {
+          "id": "se-w06-tree-sugi-sapling",
+          "nameKo": "어린 삼나무·조릿대 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact 3/4 young cedar sapling nestled in low bamboo grass."
+        },
+        {
+          "id": "se-w06-bush-tsubaki-camellia",
+          "nameKo": "붉은 동백(츠바키) 관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glossy 3/4 dark-green camellia bush studded with crimson-red blossoms with yellow stamens."
+        }
+      ]
+    },
+    "se06_b04": {
+      "title": "SE06 se06_b04 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-bush-ajisai-hydrangea",
+          "nameKo": "산수국(아지사이) 꽃덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 rounded temple garden shrub loaded with blue-and-lavender hydrangea clusters."
+        },
+        {
+          "id": "se-w06-bush-satsuki-azalea",
+          "nameKo": "전정 철쭉(사츠키) 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 rounded garden azalea cushion dotted with vivid pink flowers."
+        },
+        {
+          "id": "se-w06-bush-sasa-bamboo",
+          "nameKo": "산간 조릿대(사사) 수풀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dense 3/4 knee-high broad-leaf green bamboo grass thicket."
+        },
+        {
+          "id": "se-w06-fern-yama-shida",
+          "nameKo": "계곡 산고사리 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 lush layered emerald fern fronds on mossy earth."
+        },
+        {
+          "id": "se-w06-bush-yamabuki-gold",
+          "nameKo": "황금 황매화(야마부키) 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 arching green shrub sprinkled with bright yellow 5-petal blooms."
+        }
+      ]
+    },
+    "se06_b05": {
+      "title": "SE06 se06_b05 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-rock-koke-garden",
+          "nameKo": "교토 이끼 정원석(케이세키)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 dark-grey mountain boulder draped in thick velvety emerald moss cushions."
+        },
+        {
+          "id": "se-w06-rock-valley-crag",
+          "nameKo": "계곡 단풍 낙엽 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 layered slate rock dusted with scarlet autumn maple leaves."
+        },
+        {
+          "id": "se-w06-log-shiitake-oak",
+          "nameKo": "표고버섯 참나무 골목",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 mossy fallen log sprouting plump brown-capped Shiitake mushrooms."
+        },
+        {
+          "id": "se-w06-stump-ancient-sugi",
+          "nameKo": "천년 삼나무 거대 그루터기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide 3/4 flared red-cedar stump with lush moss rim and young cedar sprout."
+        },
+        {
+          "id": "se-w06-water-shishiodoshi",
+          "nameKo": "대나무 시시오도시·츠쿠바이 샘",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 carved stone water basin fed by a bamboo spout spilling clear rippling mountain water."
+        }
+      ]
+    },
+    "se06_b06": {
+      "title": "SE06 se06_b06 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-water-mountain-cascade",
+          "nameKo": "산간 이끼 계곡 폭포웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 rocky gorge basin with frothy azure waterfall trickle and floating red maple leaves."
+        },
+        {
+          "id": "se-w06-ruin-moss-toro-lantern",
+          "nameKo": "참배길 이끼 석등(토로)",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 mossy stone Kasuga shrine lantern glowing with warm flickering orange candle flame."
+        },
+        {
+          "id": "se-w06-ruin-kitsune-hokora",
+          "nameKo": "숲속 여우 소사당(호코라)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 miniature wooden/stone wayside shrine flanked by small white fox figure and red bib."
+        },
+        {
+          "id": "se-w06-ruin-jizo-moss-statue",
+          "nameKo": "붉은 턱받이 이끼 지장보살석",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 small weathered round stone roadside guardian with red cloth bib and mossy cap."
+        },
+        {
+          "id": "se-w06-fungi-tsukiyo-glow",
+          "nameKo": "야광 달빛버섯(츠키요타케)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 glowing cyan-teal bioluminescent shelf mushrooms on a mossy stump."
+        }
+      ]
+    },
+    "se06_b07": {
+      "title": "SE06 se06_b07 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-fauna-hotaru-iris",
+          "nameKo": "반딧불 창포 물가수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 waterside iris blades with violet blooms and hovering golden fireflies."
+        },
+        {
+          "id": "se-w06-craft-takibi-bonfire",
+          "nameKo": "산중 낙엽 모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stone-ringed mountain bonfire burning with warm flickering orange-gold flames."
+        },
+        {
+          "id": "se-w06-rock-gorinto-pagoda",
+          "nameKo": "이끼 오륜탑(고린토) 비석",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 stacked 5-element mossy granite memorial tower nestled among ferns."
+        },
+        {
+          "id": "se-w06-log-bamboo-bundle",
+          "nameKo": "산길 베어낸 청죽 다발",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 neatly tied bundle of harvested green bamboo culms resting on mossy stones."
+        },
+        {
+          "id": "se-w06-stump-moss-hollow",
+          "nameKo": "이끼 속 빈 고목 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 hollow cedar stump carpeted inside and out with soft green moss."
+        }
+      ]
+    },
+    "se06_b08": {
+      "title": "SE06 se06_b08 (5 items)",
+      "items": [
+        {
+          "id": "se-w06-flora-momiji-carpet",
+          "nameKo": "주홍 단풍잎(모미지) 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 ground decal drift of vivid scarlet and orange star-shaped maple leaves.",
+          "decal": true
+        },
+        {
+          "id": "se-w06-water-sakura-puddle",
+          "nameKo": "꽃잎 뗏목(하나이카다) 물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 clear blue rain puddle decal swirled with pink cherry petals.",
+          "decal": true
+        },
+        {
+          "id": "se-w06-flora-tobiishi-steps",
+          "nameKo": "이끼 정원 디딤돌(토비이시)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 natural flat garden stepping stones surrounded by moss.",
+          "decal": true
+        },
+        {
+          "id": "se-w06-flora-koke-cushion-mat",
+          "nameKo": "비단 이끼 쿠션 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 lush rounded emerald moss mound carpet decal.",
+          "decal": true
+        },
+        {
+          "id": "se-w06-flora-bamboo-leaf-drift",
+          "nameKo": "산죽 마른 댓잎 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 scattered tan-and-olive bamboo leaf litter ground decal.",
+          "decal": true
+        }
+      ]
+    },
+    "se06_b09": {
+      "title": "SE06 se06_b09 Sibling Variants (12 items)",
+      "items": [
+        {
+          "id": "se-w06-tree-ancient-sugi-v2",
+          "nameKo": "고찰 천년 삼나무(스기) (개체변형 B)",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-ancient-sugi",
+          "variantScope": "site",
+          "basePng": "se06_b01/pieces/se-w06-tree-ancient-sugi.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-tree-ancient-sugi (Tall straight 3/4 reddish-cedar trunk with tiered deep-emerald and pine-teal foliage pads.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-ancient-sugi-v3",
+          "nameKo": "고찰 천년 삼나무(스기) (개체변형 C)",
+          "w": 3,
+          "h": 5,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-ancient-sugi",
+          "variantScope": "site",
+          "basePng": "se06_b01/pieces/se-w06-tree-ancient-sugi.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-tree-ancient-sugi (Tall straight 3/4 reddish-cedar trunk with tiered deep-emerald and pine-teal foliage pads.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-crimson-momiji-v2",
+          "nameKo": "교토 주홍 단풍(모미지) (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-crimson-momiji",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-crimson-momiji.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-tree-crimson-momiji (Sculpted 3/4 multi-tiered scarlet-and-vermilion Japanese maple tree over graceful forked dark trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-crimson-momiji-v3",
+          "nameKo": "교토 주홍 단풍(모미지) (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-crimson-momiji",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-crimson-momiji.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-tree-crimson-momiji (Sculpted 3/4 multi-tiered scarlet-and-vermilion Japanese maple tree over graceful forked dark trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-yama-zakura-v2",
+          "nameKo": "산벚나무(야마자쿠라) (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-yama-zakura",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-yama-zakura.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-tree-yama-zakura (Luminous 3/4 pale-pink blossom crown with dark banded cherry bark and root petal drift.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-yama-zakura-v3",
+          "nameKo": "산벚나무(야마자쿠라) (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-yama-zakura",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-yama-zakura.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-tree-yama-zakura (Luminous 3/4 pale-pink blossom crown with dark banded cherry bark and root petal drift.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-akamatsu-pine-v2",
+          "nameKo": "기운 적송(아카마츠) (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-akamatsu-pine",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-akamatsu-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-tree-akamatsu-pine (Expressive 3/4 curved red-barked Japanese pine with flat sculpted emerald needle clouds.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-akamatsu-pine-v3",
+          "nameKo": "기운 적송(아카마츠) (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-akamatsu-pine",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-akamatsu-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-tree-akamatsu-pine (Expressive 3/4 curved red-barked Japanese pine with flat sculpted emerald needle clouds.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-moso-bamboo-v2",
+          "nameKo": "아라시야마 청죽 묶음 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-moso-bamboo",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-moso-bamboo.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-tree-moso-bamboo (3/4 cluster of 4 tall jade-green Moso bamboo culms with crisp nodes and feathery upper leaves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-tree-moso-bamboo-v3",
+          "nameKo": "아라시야마 청죽 묶음 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "se-w06-tree-moso-bamboo",
+          "variantScope": "site",
+          "basePng": "se06_b02/pieces/se-w06-tree-moso-bamboo.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-tree-moso-bamboo (3/4 cluster of 4 tall jade-green Moso bamboo culms with crisp nodes and feathery upper leaves.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-bush-ajisai-hydrangea-v2",
+          "nameKo": "산수국(아지사이) 꽃덤불 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "se-w06-bush-ajisai-hydrangea",
+          "variantScope": "site",
+          "basePng": "se06_b04/pieces/se-w06-bush-ajisai-hydrangea.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-bush-ajisai-hydrangea (3/4 rounded temple garden shrub loaded with blue-and-lavender hydrangea clusters.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-bush-ajisai-hydrangea-v3",
+          "nameKo": "산수국(아지사이) 꽃덤불 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "se-w06-bush-ajisai-hydrangea",
+          "variantScope": "site",
+          "basePng": "se06_b04/pieces/se-w06-bush-ajisai-hydrangea.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-bush-ajisai-hydrangea (3/4 rounded temple garden shrub loaded with blue-and-lavender hydrangea clusters.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "se06_b10": {
+      "title": "SE06 se06_b10 Sibling Variants (8 items)",
+      "items": [
+        {
+          "id": "se-w06-rock-koke-garden-v2",
+          "nameKo": "교토 이끼 정원석(케이세키) (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "se-w06-rock-koke-garden",
+          "variantScope": "site",
+          "basePng": "se06_b05/pieces/se-w06-rock-koke-garden.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-rock-koke-garden (3/4 dark-grey mountain boulder draped in thick velvety emerald moss cushions.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-rock-koke-garden-v3",
+          "nameKo": "교토 이끼 정원석(케이세키) (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "se-w06-rock-koke-garden",
+          "variantScope": "site",
+          "basePng": "se06_b05/pieces/se-w06-rock-koke-garden.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-rock-koke-garden (3/4 dark-grey mountain boulder draped in thick velvety emerald moss cushions.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-log-shiitake-oak-v2",
+          "nameKo": "표고버섯 참나무 골목 (개체변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "se-w06-log-shiitake-oak",
+          "variantScope": "site",
+          "basePng": "se06_b05/pieces/se-w06-log-shiitake-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-log-shiitake-oak (3/4 mossy fallen log sprouting plump brown-capped Shiitake mushrooms.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-log-shiitake-oak-v3",
+          "nameKo": "표고버섯 참나무 골목 (개체변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "se-w06-log-shiitake-oak",
+          "variantScope": "site",
+          "basePng": "se06_b05/pieces/se-w06-log-shiitake-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-log-shiitake-oak (3/4 mossy fallen log sprouting plump brown-capped Shiitake mushrooms.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "se-w06-flora-momiji-carpet-v2",
+          "nameKo": "주홍 단풍잎(모미지) 카펫 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "se-w06-flora-momiji-carpet",
+          "variantScope": "site",
+          "basePng": "se06_b08/pieces/se-w06-flora-momiji-carpet.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-flora-momiji-carpet (Walkable 3/4 ground decal drift of vivid scarlet and orange star-shaped maple leaves.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "se-w06-flora-momiji-carpet-v3",
+          "nameKo": "주홍 단풍잎(모미지) 카펫 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "se-w06-flora-momiji-carpet",
+          "variantScope": "site",
+          "basePng": "se06_b08/pieces/se-w06-flora-momiji-carpet.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-flora-momiji-carpet (Walkable 3/4 ground decal drift of vivid scarlet and orange star-shaped maple leaves.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "se-w06-water-sakura-puddle-v2",
+          "nameKo": "꽃잎 뗏목(하나이카다) 물웅덩이 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "se-w06-water-sakura-puddle",
+          "variantScope": "site",
+          "basePng": "se06_b08/pieces/se-w06-water-sakura-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of se-w06-water-sakura-puddle (Walkable 3/4 clear blue rain puddle decal swirled with pink cherry petals.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "se-w06-water-sakura-puddle-v3",
+          "nameKo": "꽃잎 뗏목(하나이카다) 물웅덩이 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "se-w06-water-sakura-puddle",
+          "variantScope": "site",
+          "basePng": "se06_b08/pieces/se-w06-water-sakura-puddle.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of se-w06-water-sakura-puddle (Walkable 3/4 clear blue rain puddle decal swirled with pink cherry petals.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

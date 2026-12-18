@@ -53,6 +53,14 @@ describe("piAgent", () => {
         const request = Object.assign(Readable.from([...chunks, Buffer.from("{}")]), { method: "POST", headers: {} });
         await expect(readRequestJson(request)).resolves.toEqual({});
       });
+
+      it("surfaces decompressed gzip overflow as 413 instead of raw ERR_BUFFER_TOO_LARGE", async () => {
+        const wire = await piRequestBody({ data: "a".repeat(2 * 1024 * 1024) });
+        const request = Object.assign(Readable.from([Buffer.from(wire.body as ArrayBuffer)]), {
+          method: "POST", headers: { "content-encoding": "gzip" },
+        });
+        await expect(readRequestJson(request, { maxBytes: 1024 * 1024 })).rejects.toMatchObject({ status: 413 });
+      });
     });
   });
   describe("piAgentTeamAssignments", () => {
@@ -459,6 +467,33 @@ describe("piAgentClientResume", () => {
       await runPiAgentViaCompanion({ provider: "google-antigravity", task: "t", mapIds: [], project }, { fetchImpl });
       const retried = bodies[2] as { heavy: Record<string, string>; heavyBlobs?: Record<string, string> };
       expect(Object.keys(retried.heavyBlobs ?? {})).toEqual([retried.heavy.tilesets]);
+    });
+
+    it("워커가 타일셋 차이 복원을 지원하지 않으면(409 tileset-diffs-unsupported) 원문 타일셋으로 다시 보낸다", async () => {
+      const single = createEmptyToolProject();
+      const bundledId = Object.keys(project.tilesets).find((id) => id.includes("vehicle")) ?? Object.keys(project.tilesets)[0]!;
+      single.tilesets = { [bundledId]: project.tilesets[bundledId]! };
+      const bodies: Record<string, unknown>[] = [];
+      const known = new Set<string>();
+      const fetchImpl = (async (_url: string, init?: RequestInit) => {
+        const body = await bodyOf(init);
+        bodies.push(body);
+        if (bodies.length === 1) return new Response(JSON.stringify({ error: "tileset-diffs-unsupported" }), { status: 409 });
+        for (const hash of Object.keys((body.heavyBlobs ?? {}) as Record<string, string>)) known.add(hash);
+        const missing = Object.values((body.heavy ?? {}) as Record<string, string>).filter((hash) => !known.has(hash));
+        if (missing.length) return new Response(JSON.stringify({ error: "heavy-missing", missing }), { status: 409 });
+        return new Response(new ReadableStream({ start(c) { c.enqueue(line({ seq: 0, ...done, project: single })); c.close(); } }), { headers: { "X-Oprn-Run-Id": String(body.runId) } });
+      }) as unknown as typeof fetch;
+      await runPiAgentViaCompanion({ provider: "google-antigravity", task: "t", mapIds: [], project: single }, { fetchImpl });
+      const firstTilesets = (bodies[0] as { project?: { tilesets?: Record<string, Record<string, unknown>> } }).project?.tilesets;
+      expect(firstTilesets?.[bundledId]).toBeDefined();
+      expect("bundledTilesetDiff" in firstTilesets![bundledId]!).toBe(true);
+      const last = bodies.at(-1) as { heavy?: Record<string, string>; heavyBlobs?: Record<string, string>; project?: { tilesets?: Record<string, Record<string, unknown>> } };
+      const finalTilesets = last.heavy?.tilesets && last.heavyBlobs?.[last.heavy.tilesets]
+        ? JSON.parse(last.heavyBlobs[last.heavy.tilesets]!) as Record<string, Record<string, unknown>>
+        : last.project?.tilesets;
+      expect(finalTilesets?.[bundledId]).toBeDefined();
+      expect("bundledTilesetDiff" in finalTilesets![bundledId]!).toBe(false);
     });
   });
 });

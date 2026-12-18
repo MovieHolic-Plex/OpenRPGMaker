@@ -184,9 +184,9 @@ export function createVirtualList<T>(options: VirtualListOptions<T>): VirtualLis
       // Do not detach overlapping rows: native focus survives ordinary scrolling.
       const keep = new Set(rendered);
       for (const child of Array.from(rowsHost.children)) if (!keep.has(child as HTMLElement)) child.remove();
-      let cursor = rowsHost.firstElementChild;
+      let cursor: Element | null = rowsHost.firstElementChild ?? null;
       for (const row of rendered) {
-        if (row === cursor) cursor = cursor.nextElementSibling;
+        if (row === cursor) cursor = cursor.nextElementSibling ?? null;
         else rowsHost.insertBefore(row, cursor);
       }
       if (focused) {

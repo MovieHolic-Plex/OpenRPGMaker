@@ -1,0 +1,2616 @@
+{
+  "packId": "ogv2-gold-v2-pirate-isles",
+  "title": "pirate_isles Retired Objects Remake (107 items, object-gen-v2 Carbon Medium)",
+  "summary": "Option C Carbon Medium 1-pass remake of 107 retired non-building props/furniture in pirate_isles.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "tileset": "pirate_isles",
+  "palette": "../../../../harness/object-gen-v2/palettes/pirate-isles.json",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "pirate_isles",
+    "remake",
+    "object-gen-v2",
+    "3/4",
+    "option-c"
+  ],
+  "items": [
+    {
+      "id": "pi-palm",
+      "replacesKitId": "pi-palm",
+      "name": "coconut palm tree with curved ringed trunk and drooping fronds",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "야자수(코코넛). 밑동 칸만 막힘, 잎은 사람 위에 그려진다. 모래·풀 어디에나.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm-lean",
+      "replacesKitId": "pi-palm-lean",
+      "name": "leaning coconut palm tree bending toward the sea",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "바다 쪽으로 휜 야자수. 해변 가장자리에 둔다(밑동 칸만 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm-young",
+      "replacesKitId": "pi-palm-young",
+      "name": "young short palm tree",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "어린 야자(1칸 폭). 길가·집 옆에.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm-pair",
+      "replacesKitId": "pi-palm-pair",
+      "name": "twin coconut palm trees from one clump",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "한 덩이에서 자란 쌍둥이 야자. 밑동 두 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tree-broad",
+      "replacesKitId": "pi-tree-broad",
+      "name": "broadleaf tropical tree with layered round canopy and short trunk",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "나무",
+        "밀림"
+      ],
+      "desc": "넓은잎 열대 나무(짙은 수관). 밀림·마을 뒤. 밑동 두 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tree-fruit",
+      "replacesKitId": "pi-tree-fruit",
+      "name": "mango tree with round canopy and orange fruit",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "나무",
+        "과일"
+      ],
+      "desc": "망고 나무(주황 열매). 마을 뜰·밭가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bush",
+      "replacesKitId": "pi-bush",
+      "name": "round tropical bush",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "덤불"
+      ],
+      "desc": "둥근 덤불(1칸, 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bush-hibiscus",
+      "replacesKitId": "pi-bush-hibiscus",
+      "name": "hibiscus bush with red flowers",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "덤불",
+        "꽃"
+      ],
+      "desc": "붉은 히비스커스 꽃 덤불.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fern",
+      "replacesKitId": "pi-fern",
+      "name": "low jungle fern",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "풀",
+        "고사리"
+      ],
+      "desc": "낮은 고사리(걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-banana",
+      "replacesKitId": "pi-banana",
+      "name": "banana plant with large paddle leaves",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바나나",
+        "나무"
+      ],
+      "desc": "바나나 나무(큰 잎, 노란 송이).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rock-small",
+      "replacesKitId": "pi-rock-small",
+      "name": "small coastal boulder",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위"
+      ],
+      "desc": "작은 바위(막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rock-large",
+      "replacesKitId": "pi-rock-large",
+      "name": "large mossy coastal boulder cluster",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위"
+      ],
+      "desc": "큰 바위 덩이(2×2, 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-sea-stack",
+      "replacesKitId": "pi-sea-stack",
+      "name": "rocky islet sea stack standing in the water with surf foam ring",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위",
+        "물"
+      ],
+      "desc": "물 위 바위섬(둘레 물거품). 얕은 물·깊은 물 위에만.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-coral",
+      "replacesKitId": "pi-coral",
+      "name": "coral reef heads rising from shallow water with foam",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "산호",
+        "물"
+      ],
+      "desc": "얕은 물 위 산호초(분홍·주황). 물 위에만.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-coral-purple",
+      "replacesKitId": "pi-coral-purple",
+      "name": "purple fan coral and brain coral in shallow water",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "산호",
+        "물"
+      ],
+      "desc": "보라·청록 산호(물 위).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-driftwood",
+      "replacesKitId": "pi-driftwood",
+      "name": "bleached driftwood log lying on the sand",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변"
+      ],
+      "desc": "해변 유목(눕힌 통나무, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-shells",
+      "replacesKitId": "pi-shells",
+      "name": "scattered seashells and a starfish on the sand",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변"
+      ],
+      "desc": "조개·불가사리(모래 위 잔해).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-coconuts",
+      "replacesKitId": "pi-coconuts",
+      "name": "pile of fallen coconuts",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변",
+        "열매"
+      ],
+      "desc": "떨어진 코코넛 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-barrel",
+      "replacesKitId": "pi-barrel",
+      "name": "wooden barrel seen from above at an angle: big light elliptical lid on top, curv",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "round_body",
+        "통",
+        "항구"
+      ],
+      "desc": "나무통(쇠테).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-barrels",
+      "replacesKitId": "pi-barrels",
+      "name": "stack of three wooden barrels, two below and one on top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "round_body",
+        "통",
+        "항구"
+      ],
+      "desc": "쌓은 나무통 셋(아래 둘·위 하나). 아래 줄 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-keg-powder",
+      "replacesKitId": "pi-keg-powder",
+      "name": "black powder keg seen from above at an angle: round lid disk with rim and fuse p",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "round_body",
+        "통",
+        "화약",
+        "요새"
+      ],
+      "desc": "화약통(붉은 띠). 대포 곁.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-crate",
+      "replacesKitId": "pi-crate",
+      "name": "wooden cargo crate with cross brace",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "상자",
+        "항구"
+      ],
+      "desc": "나무 화물 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-crates",
+      "replacesKitId": "pi-crates",
+      "name": "stack of cargo crates, two below and one on top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "상자",
+        "항구"
+      ],
+      "desc": "쌓은 화물 상자(아래 둘·위 하나).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-sacks",
+      "replacesKitId": "pi-sacks",
+      "name": "open burlap grain sack showing grain inside, with a closed sack behind",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "자루",
+        "항구"
+      ],
+      "desc": "곡식 자루(앞은 열려 곡식이 보이고 뒤는 묶음).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-nets",
+      "replacesKitId": "pi-nets",
+      "name": "heap of fishing nets with floats lying on the ground",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "그물",
+        "항구"
+      ],
+      "desc": "그물 더미(부표 달림, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-anchor",
+      "replacesKitId": "pi-anchor",
+      "name": "large iron ship anchor lying on the ground",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "닻",
+        "항구"
+      ],
+      "desc": "눕힌 큰 쇠닻(걸어 지나간다, 부두·광장 장식).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cannon",
+      "replacesKitId": "pi-cannon",
+      "name": "iron cannon on a wooden carriage with wheels, aimed south",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "other",
+        "대포",
+        "요새"
+      ],
+      "desc": "나무 포가 위 쇠 대포(남쪽 겨눔). 요새 성벽 위·해안 포대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cannonballs",
+      "replacesKitId": "pi-cannonballs",
+      "name": "low wooden tray holding a pyramid of iron cannonballs",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "other",
+        "대포",
+        "요새"
+      ],
+      "desc": "나무 받침 위 포탄 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-flagpole",
+      "replacesKitId": "pi-flagpole",
+      "name": "pirate flag on a short pole planted in a big square stone pedestal block seen fr",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "깃발",
+        "해적"
+      ],
+      "desc": "해적 깃대(넓은 돌 받침·검은 해골 깃발, 글자 없음). 요새·부두 광장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-lantern-post",
+      "replacesKitId": "pi-lantern-post",
+      "name": "harbor brazier lamp: iron post with a wide open fire bowl on top seen from above",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "등불",
+        "항구"
+      ],
+      "desc": "부두 화로 등(쇠 기둥 위 불 그릇).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tiki-torch",
+      "replacesKitId": "pi-tiki-torch",
+      "name": "bamboo tiki torch on a round stone base, flame burning in an open bowl seen from",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "횃불",
+        "마을"
+      ],
+      "desc": "대나무 횃불(돌 받침·불꽃). 마을 길가·모닥불 곁.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-campfire",
+      "replacesKitId": "pi-campfire",
+      "name": "campfire ringed with stones, burning logs",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "모닥불",
+        "마을"
+      ],
+      "desc": "돌을 두른 모닥불.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-well",
+      "replacesKitId": "pi-well",
+      "name": "round stone well with wooden roof and bucket",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "우물",
+        "마을"
+      ],
+      "desc": "돌 우물(나무 지붕·두레박).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bench",
+      "replacesKitId": "pi-bench",
+      "name": "wooden bench",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "seat",
+        "의자",
+        "마을"
+      ],
+      "desc": "나무 긴 의자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-table-stools",
+      "replacesKitId": "pi-table-stools",
+      "name": "round wooden table with two stools",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "low_furniture",
+        "탁자",
+        "마을"
+      ],
+      "desc": "둥근 나무 탁자 + 걸상 둘(술집 앞·마을 광장).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chest-closed",
+      "replacesKitId": "pi-chest-closed",
+      "name": "closed wooden treasure chest seen from above at an angle: flat plank lid top fac",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "보물",
+        "상자"
+      ],
+      "desc": "닫힌 보물 상자(쇠 띠·금 자물쇠).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chest-open",
+      "replacesKitId": "pi-chest-open",
+      "name": "open treasure chest overflowing with gold coins and jewels",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "보물",
+        "상자"
+      ],
+      "desc": "열린 보물 상자(금화·보석이 넘침).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-gold-pile",
+      "replacesKitId": "pi-gold-pile",
+      "name": "scattered pile of gold coins and a goblet on the floor",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "보물"
+      ],
+      "desc": "바닥에 쌓인 금화 무더기(걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bollard",
+      "replacesKitId": "pi-bollard",
+      "name": "iron mooring bollard bolted on a square stone quay block, mushroom cap seen from",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "계선주",
+        "항구"
+      ],
+      "desc": "쇠 계선주(돌 받침, 배를 매는 기둥).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-pier-post",
+      "replacesKitId": "pi-pier-post",
+      "name": "thick round wooden pier post, sawn top end with tree rings seen from above, rope",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "말뚝",
+        "항구"
+      ],
+      "desc": "굵은 나무 부두 말뚝(밧줄 감김).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-signpost",
+      "replacesKitId": "pi-signpost",
+      "name": "square wooden signpost seen from above at an angle: thick post with flat light t",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "푯말",
+        "마을"
+      ],
+      "desc": "갈림길 푯말(빈 화살 판 셋, 글자 없음).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-net-rack",
+      "replacesKitId": "pi-net-rack",
+      "name": "low wooden drying table seen from above at an angle, slatted top face covered by",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "그물",
+        "항구"
+      ],
+      "desc": "그물 말리는 나무 틀(아래 줄 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fish-rack",
+      "replacesKitId": "pi-fish-rack",
+      "name": "low wooden fish drying table seen from above at an angle, split fish laid out on",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "생선",
+        "마을"
+      ],
+      "desc": "생선 말리는 시렁(가로대 위 생선).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-hammock",
+      "replacesKitId": "pi-hammock",
+      "name": "woven rope hammock strung between two posts, deep hollow cloth bed seen from abo",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "그물 침대",
+        "해변"
+      ],
+      "desc": "두 기둥 사이 그물 침대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-totem",
+      "replacesKitId": "pi-totem",
+      "name": "carved wooden tiki totem pole with painted faces on a square stone base, flat ca",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "figure",
+        "토템",
+        "마을"
+      ],
+      "desc": "새긴 나무 토템(칠한 얼굴). 마을 광장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-lobster-traps",
+      "replacesKitId": "pi-lobster-traps",
+      "name": "two stacked slatted wooden lobster traps, slatted lids seen from above",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "통발",
+        "항구"
+      ],
+      "desc": "쌓은 나무 통발.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-oar-rack",
+      "replacesKitId": "pi-oar-rack",
+      "name": "wooden oar stand box seen from above with oars standing upright in it",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "노",
+        "항구"
+      ],
+      "desc": "세워 둔 노 걸이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-dock-crane",
+      "replacesKitId": "pi-dock-crane",
+      "name": "wooden dock crane house with a plank roof seen from above, big treadwheel in fro",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "structure",
+        "기중기",
+        "항구"
+      ],
+      "desc": "부두 나무 기중기(판자 지붕 집·바퀴·팔·매단 상자). 방파제 가장자리.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-flowerbed",
+      "replacesKitId": "pi-flowerbed",
+      "name": "small bed of red and yellow tropical flowers",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "flat",
+        "꽃",
+        "마을"
+      ],
+      "desc": "열대 꽃밭(바닥, 걸어 지나간다). 집 앞.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-treasure-x",
+      "replacesKitId": "pi-treasure-x",
+      "name": "red painted X mark on the sand with a small dug mound, a buried treasure spot",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "flat",
+        "보물",
+        "해변"
+      ],
+      "desc": "보물 묻은 자리(모래 위 붉은 X 표시와 작은 흙더미, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-broken-rowboat",
+      "replacesKitId": "pi-broken-rowboat",
+      "name": "broken old rowboat half buried in the sand, seen from above with a cracked hull",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "배",
+        "해변",
+        "난파"
+      ],
+      "desc": "모래에 반쯤 묻힌 부서진 노 젓는 배(걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-skull-rock",
+      "replacesKitId": "pi-skull-rock",
+      "name": "large grey sea rock shaped like a skull with two dark hollow eyes, mossy top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "바위",
+        "해적",
+        "보물"
+      ],
+      "desc": "해골 바위(눈구멍 둘 난 큰 바위, 이끼 윗면). 보물섬·동굴 곁 표식.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tide-pool",
+      "replacesKitId": "pi-tide-pool",
+      "name": "small rock tide pool with clear water and a starfish, flat on the beach",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "flat",
+        "해변",
+        "물"
+      ],
+      "desc": "모래 위 작은 바위 웅덩이(물·불가사리, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm-stump",
+      "replacesKitId": "pi-palm-stump",
+      "name": "cut palm tree stump with ringed bark and a flat sawn top seen from above",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "해변"
+      ],
+      "desc": "잘린 야자 그루터기(앉을 수 있다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bamboo-raft",
+      "replacesKitId": "pi-bamboo-raft",
+      "name": "bamboo raft floating on the water seen from above, lashed poles, a paddle and a",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "other",
+        "배",
+        "뗏목",
+        "물"
+      ],
+      "desc": "대나무 뗏목(물 위, 노·작은 상자).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-crab",
+      "replacesKitId": "pi-crab",
+      "name": "small red crab on the sand seen from above, claws raised",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변",
+        "게"
+      ],
+      "desc": "모래 위 붉은 게(장식, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-log-bench",
+      "replacesKitId": "pi-log-bench",
+      "name": "log bench: a split log seat with flat light top seen from above, resting on two",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "seat",
+        "의자",
+        "마을",
+        "모닥불"
+      ],
+      "desc": "통나무 의자(모닥불·광장 곁).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rowboat",
+      "replacesKitId": "pi-rowboat",
+      "name": "small wooden rowboat with two benches and oars, floating",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "other",
+        "배",
+        "노 젓는 배",
+        "물"
+      ],
+      "desc": "노 젓는 작은 배(가로대 둘·노). 부두 옆 물 위.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-canoe",
+      "replacesKitId": "pi-canoe",
+      "name": "outrigger canoe with a side float, floating",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "other",
+        "배",
+        "쪽배",
+        "물"
+      ],
+      "desc": "통나무 쪽배(아우트리거). 물 위·해변 물가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fishing-boat",
+      "replacesKitId": "pi-fishing-boat",
+      "name": "small fishing boat with a short mast, furled sail and a pile of nets",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "배",
+        "structure",
+        "배",
+        "고깃배",
+        "물"
+      ],
+      "desc": "고깃배(짧은 돛대·말린 돛·그물 더미). 부두 옆 물 위.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-captain-desk",
+      "replacesKitId": "pi-captain-desk",
+      "name": "captain's wooden writing desk with sea chart, quill in inkwell and oil lamp on t",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선장실",
+        "책상",
+        "배"
+      ],
+      "desc": "선장 책상(윗면에 해도·깃펜·잉크병·기름등, 앞면 서랍 둘). 선장실 가운데나 창 앞. 2×2 전부 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chair-ship",
+      "replacesKitId": "pi-chair-ship",
+      "name": "captain's high-backed wooden armchair with red leather seat cushion, back toward",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "seat",
+        "선장실",
+        "의자",
+        "배"
+      ],
+      "desc": "선장 의자(높은 등받이 = 북쪽, 붉은 가죽 방석, 팔걸이). 책상 북쪽에 두고 남쪽을 본다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-map-table",
+      "replacesKitId": "pi-map-table",
+      "name": "large chart table covered with a sea chart showing islands, a dotted route line,",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선장실",
+        "탁자",
+        "지도"
+      ],
+      "desc": "해도 탁자(윗면 전체에 섬·점선 항로·나침도·디바이더). 선장실 가운데. 2×2 전부 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bookshelf-ship",
+      "replacesKitId": "pi-bookshelf-ship",
+      "name": "tall dark wooden ship bookshelf with books held by rope rails, rolled charts on",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "선장실",
+        "책장",
+        "배"
+      ],
+      "desc": "배 책장(책이 흔들려 떨어지지 않게 밧줄 난간, 윗면에 말린 해도). 북벽에 붙인다. 아래 줄 막힘(윗줄은 벽 앞 겹침).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-globe",
+      "replacesKitId": "pi-globe",
+      "name": "world globe on a small round wooden side table, seen from above at 3/4 (round ta",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "other",
+        "선장실",
+        "지구의"
+      ],
+      "desc": "작은 둥근 탁자 위 지구의(금 자오환). 선장실 구석. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bunk-ship",
+      "replacesKitId": "pi-bunk-ship",
+      "name": "wooden ship bunk bed with pillow at the north end and a folded blue wool blanket",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선실",
+        "침대",
+        "배"
+      ],
+      "desc": "배 침상(머리 = 북쪽 베개, 파란 담요, 옆 난간). 선실 벽 따라 세로로. 두 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-sea-chest",
+      "replacesKitId": "pi-sea-chest",
+      "name": "sailor's sea chest with teal painted lid, iron corners and rope handles",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "box",
+        "선실",
+        "상자",
+        "배"
+      ],
+      "desc": "선원 궤짝(청록 칠 뚜껑·쇠 모서리·밧줄 손잡이). 침상 발치.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-wardrobe-ship",
+      "replacesKitId": "pi-wardrobe-ship",
+      "name": "tall dark wooden ship wardrobe seen from above at 3/4: deep top surface with a f",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "선장실",
+        "옷장",
+        "배"
+      ],
+      "desc": "배 옷장(문짝 둘, 윗면에 접은 담요). 북벽에 붙인다. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-mast-base",
+      "replacesKitId": "pi-mast-base",
+      "name": "stump of a thick ship mast with a sawn round top face, iron rings, standing in a",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "돛대",
+        "선창",
+        "배"
+      ],
+      "desc": "돛대 밑동(둥근 위 단면·쇠테, 쐐기 두른 둥근 받침, 감은 밧줄). 선창·갑판 아래 가운데. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-ladder-hatch",
+      "replacesKitId": "pi-ladder-hatch",
+      "name": "open square deck hatch with a wooden ladder going down into the dark hold",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "flat",
+        "승강구",
+        "사다리",
+        "배"
+      ],
+      "desc": "열린 갑판 승강구(사다리가 아래 어둠으로). 바닥에 둔다. 아래층 맵으로 내려가는 이음 칸.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-galley-stove",
+      "replacesKitId": "pi-galley-stove",
+      "name": "cast iron galley stove with a stew pot and a kettle on top, glowing firebox door",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "주방",
+        "화덕",
+        "배"
+      ],
+      "desc": "무쇠 주방 화덕(윗면에 국 냄비·주전자, 앞면 불구멍·오븐, 뒤 굴뚝 관). 북벽에 붙인다. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-galley-table",
+      "replacesKitId": "pi-galley-table",
+      "name": "galley work table with a loaf of bread, a fish, a soup bowl and a knife on top",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "주방",
+        "탁자",
+        "배"
+      ],
+      "desc": "주방 일 탁자(빵·생선·국 사발·칼). 2칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-galley-shelf",
+      "replacesKitId": "pi-galley-shelf",
+      "name": "tall wooden kitchen shelf with clay pots, bowls and an iron pan, a water jug on",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "주방",
+        "선반"
+      ],
+      "desc": "주방 선반(토기 항아리·사발·쇠 냄비, 위에 물병). 북벽에 붙인다. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-pot-rack",
+      "replacesKitId": "pi-pot-rack",
+      "name": "iron wall rail with a hanging frying pan, a ladle and a copper pot",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "주방",
+        "벽걸이"
+      ],
+      "desc": "벽 쇠 걸이(프라이팬·국자·구리 냄비). 주방 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cargo-barrels",
+      "replacesKitId": "pi-cargo-barrels",
+      "name": "two-tier wooden rack holding four rum barrels lying on their sides, round ends f",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "frame",
+        "럼",
+        "통",
+        "선창"
+      ],
+      "desc": "두 단 럼통 시렁(누운 통 넷, 둥근 끝이 남쪽). 선창·술집 창고. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-hammock-int",
+      "replacesKitId": "pi-hammock-int",
+      "name": "sailor's canvas hammock seen from above at 3/4, slung between two posts with woo",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "frame",
+        "선창",
+        "그물 침대",
+        "배"
+      ],
+      "desc": "선창 기둥 사이 범포 그물 침대(양끝 나무 벌림대, 안에 말아 둔 붉은 담요). 2칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cannon-int",
+      "replacesKitId": "pi-cannon-int",
+      "name": "naval deck cannon on a four-wheeled wooden truck carriage with breeching rope, a",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "other",
+        "대포",
+        "포갑판",
+        "배"
+      ],
+      "desc": "포갑판 함포(바퀴 넷 포가·제동 밧줄, 남쪽 겨눔). 배 포갑판 포문 앞(포구가 남쪽 벽을 향하게 북벽 쪽 대신 뱃전에). 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bar-counter",
+      "replacesKitId": "pi-bar-counter",
+      "name": "long polished wooden tavern bar counter with panelled front, brass foot rail, mu",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "술집",
+        "계산대"
+      ],
+      "desc": "술집 긴 계산대(윗면에 술잔·병·행주·동전, 앞면 판벽·놋쇠 발걸이). 술집 가운데 가로로, 뒤(북쪽)가 주인 자리. 3×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bar-shelf",
+      "replacesKitId": "pi-bar-shelf",
+      "name": "tavern back shelf with rows of colourful bottles and mugs, cupboard below",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "술집",
+        "선반",
+        "술병"
+      ],
+      "desc": "술집 뒤 선반(색색 술병·잔, 아래 찬장). 계산대 뒤 북벽에 붙인다. 아래 줄 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-keg-stand",
+      "replacesKitId": "pi-keg-stand",
+      "name": "tavern keg rack: deep wooden top shelf with mugs on it, two ale kegs lying under",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "frame",
+        "술집",
+        "통",
+        "맥주"
+      ],
+      "desc": "맥주통 거치대(윗판 위 잔들, 아래 누운 통 둘·놋쇠 꼭지·물받이). 계산대 뒤나 구석. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tavern-table-round",
+      "replacesKitId": "pi-tavern-table-round",
+      "name": "round wooden tavern table with two ale mugs, a lit candle and a plate on top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "술집",
+        "탁자"
+      ],
+      "desc": "술집 둥근 탁자(술잔 둘·촛불·접시). 의자·걸상을 둘레에. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-stool-int",
+      "replacesKitId": "pi-stool-int",
+      "name": "round wooden bar stool seen from above at 3/4: big round seat top, three splayed",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "seat",
+        "술집",
+        "걸상"
+      ],
+      "desc": "둥근 나무 걸상(다리 셋). 계산대 앞·탁자 둘레.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tavern-chair",
+      "replacesKitId": "pi-tavern-chair",
+      "name": "simple wooden tavern chair with spindle back toward the north",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "seat",
+        "술집",
+        "의자"
+      ],
+      "desc": "술집 나무 의자(살 등받이 = 북쪽). 탁자 북쪽에 두고 남쪽을 본다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fireplace",
+      "replacesKitId": "pi-fireplace",
+      "name": "stone tavern fireplace with burning logs, a hanging iron kettle, mantel shelf wi",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "술집",
+        "벽난로"
+      ],
+      "desc": "돌 벽난로(장작불·매단 쇠 주전자, 선반 위 촛불·병, 앞 화덕돌). 북벽에 붙인다. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-dartboard",
+      "replacesKitId": "pi-dartboard",
+      "name": "round dartboard with red and cream segments and two darts stuck in it",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "술집",
+        "벽걸이",
+        "다트"
+      ],
+      "desc": "다트판(붉은·흰 칸, 꽂힌 다트 둘). 술집 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rug-tavern",
+      "replacesKitId": "pi-rug-tavern",
+      "name": "red woven rectangular rug with gold diamond medallion, patterned border and frin",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "flat",
+        "술집",
+        "깔개"
+      ],
+      "desc": "붉은 직물 깔개(금빛 마름모 무늬·테두리·술 장식). 바닥 장식, 걸어 지나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-mat-hut",
+      "replacesKitId": "pi-mat-hut",
+      "name": "woven reed sleeping mat on the floor with a cloth pillow and a folded patterned",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "flat",
+        "오두막",
+        "잠자리"
+      ],
+      "desc": "짚 돗자리 잠자리(천 베개·접은 무늬 담요). 오두막 바닥, 걸어 지나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-basket",
+      "replacesKitId": "pi-basket",
+      "name": "round woven basket full of tropical fruit: mangoes, bananas and a coconut",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "container",
+        "오두막",
+        "바구니",
+        "과일"
+      ],
+      "desc": "엮은 바구니(망고·바나나·코코넛이 가득, 아가리 보임). 오두막·시장. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-fire-pit",
+      "replacesKitId": "pi-fire-pit",
+      "name": "stone-ringed cooking fire pit with a wooden tripod holding a hanging iron stew p",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "container",
+        "오두막",
+        "화덕",
+        "모닥불"
+      ],
+      "desc": "돌 두른 화덕 구덩이(나무 삼발이에 매단 쇠 국 냄비, 불씨). 오두막 가운데. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-low-table-hut",
+      "replacesKitId": "pi-low-table-hut",
+      "name": "low bamboo table with a bowl of rice, a coconut shell cup and a bunch of bananas",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "오두막",
+        "탁자",
+        "대나무"
+      ],
+      "desc": "대나무 낮은 상(밥 사발·코코넛 잔·바나나). 오두막, 돗자리 앞. 2칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-hanging-herbs",
+      "replacesKitId": "pi-hanging-herbs",
+      "name": "bundles of drying herbs and a garlic braid hanging from a wooden wall peg rail",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "오두막",
+        "벽걸이",
+        "약초"
+      ],
+      "desc": "나무 못 걸이에 매단 말리는 약초 다발·마늘 엮음. 오두막 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-idol-pedestal",
+      "replacesKitId": "pi-idol-pedestal",
+      "name": "golden tiki idol statue with ruby eyes sitting on a carved stone pedestal",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "figure",
+        "보물",
+        "우상",
+        "동굴"
+      ],
+      "desc": "돌 받침 위 황금 우상(루비 눈). 보물 동굴 안쪽 끝. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-treasure-heap",
+      "replacesKitId": "pi-treasure-heap",
+      "name": "huge heap of gold coins with goblets, a jewelled crown, pearls and a sword stuck",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "debris",
+        "보물",
+        "금화"
+      ],
+      "desc": "금화 큰 무더기(잔·보석 왕관·진주·꽂힌 칼). 보물 동굴. 아래 줄 막힘(윗부분은 뒤로 겹침).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bones",
+      "replacesKitId": "pi-bones",
+      "name": "small pile of three skulls and crossed bones",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "debris",
+        "보물",
+        "해골",
+        "동굴"
+      ],
+      "desc": "해골 셋과 뼈 더미. 보물 동굴 바닥, 걸어 지나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cutlass-rack",
+      "replacesKitId": "pi-cutlass-rack",
+      "name": "two crossed pirate cutlasses mounted on a wooden wall plaque",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "보물",
+        "벽걸이",
+        "칼"
+      ],
+      "desc": "나무 판에 X자로 건 해적 칼 둘. 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-candelabra",
+      "replacesKitId": "pi-candelabra",
+      "name": "tall iron candle stand seen from above at 3/4: a wide round drip tray on top hol",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "촛대",
+        "보물",
+        "동굴"
+      ],
+      "desc": "쇠 촛대(위 둥근 촛농받이에 굵은 초 셋). 보물 방·선장실 구석. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-treasure-urn",
+      "replacesKitId": "pi-treasure-urn",
+      "name": "ornate clay urn with gold bands seen from above at 3/4, its wide open mouth full",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "container",
+        "보물",
+        "항아리"
+      ],
+      "desc": "금테 두른 보물 항아리(넓은 아가리에 보석·금화 가득). 보물 동굴. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-captain-bed",
+      "replacesKitId": "pi-captain-bed",
+      "name": "captain's large wooden bed seen from above at 3/4: carved headboard against the",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선장실",
+        "침대",
+        "배"
+      ],
+      "desc": "선장 큰 침대(조각 머리판 = 북벽, 베개 둘, 금테 붉은 담요, 발판). 머리를 북벽에 붙인다. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bed-straw",
+      "replacesKitId": "pi-bed-straw",
+      "name": "simple hut bed seen from above at 3/4: low bamboo frame with a straw-stuffed mat",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "오두막",
+        "침대",
+        "짚"
+      ],
+      "desc": "오두막 짚 침대(낮은 대나무 틀, 짚 매트리스, 천 베개, 무늬 담요). 머리 = 북쪽. 2×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-shelf-hut",
+      "replacesKitId": "pi-shelf-hut",
+      "name": "tall bamboo shelf seen from above at 3/4 with clay pots, gourds and a basket, a",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "오두막",
+        "선반",
+        "대나무"
+      ],
+      "desc": "대나무 선반(토기·박·바구니, 윗면에 물 박). 오두막 북벽에 붙인다. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-tavern-table",
+      "replacesKitId": "pi-tavern-table",
+      "name": "long rectangular wooden tavern table seen from above at 3/4: deep plank top with",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "술집",
+        "탁자"
+      ],
+      "desc": "술집 긴 사각 탁자(술잔·음식 접시·촛불). 긴 의자·걸상을 양옆에. 3×2 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-chest-big",
+      "replacesKitId": "pi-chest-big",
+      "name": "big ornate closed treasure chest seen from above at 3/4: deep domed lid with gol",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "box",
+        "보물",
+        "상자"
+      ],
+      "desc": "큰 장식 보물 상자(닫힘, 둥근 뚜껑·금 띠·큰 자물쇠). 보물 동굴·선장실. 2칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-stalagmite",
+      "replacesKitId": "pi-stalagmite",
+      "name": "cave stalagmite seen from above at 3/4: a broad flat rock ledge (top surface vis",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "other",
+        "동굴",
+        "석순",
+        "바위"
+      ],
+      "desc": "동굴 석순(넓은 바위 턱 위 굵은 석순, 물 고인 납작한 꼭대기). 동굴 바닥. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-rock-pillar",
+      "replacesKitId": "pi-rock-pillar",
+      "name": "broken natural cave rock column seen from above at 3/4: flat rough top cut face",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "동굴",
+        "바위 기둥"
+      ],
+      "desc": "부러진 동굴 바위 기둥(납작한 윗면, 휜 층 결, 퍼진 밑동). 동굴 안. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-torch-stand",
+      "replacesKitId": "pi-torch-stand",
+      "name": "standing iron brazier seen from above at 3/4: wide round fire bowl full of glowi",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "횃불",
+        "화로",
+        "동굴"
+      ],
+      "desc": "쇠 화로대(넓은 둥근 불 그릇에 숯불·불꽃, 세발 받침). 동굴·요새·보물 방. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-porthole",
+      "replacesKitId": "pi-porthole",
+      "name": "round brass ship porthole with rivets showing the blue sea and sky outside",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "배",
+        "벽걸이",
+        "현창"
+      ],
+      "desc": "둥근 놋쇠 현창(바다·하늘이 보임). 배 선실 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-ship-window",
+      "replacesKitId": "pi-ship-window",
+      "name": "stern-cabin leaded window: dark wood frame with small glass panes showing the se",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "배",
+        "벽걸이",
+        "창문"
+      ],
+      "desc": "선미 선실 납틀 창(작은 유리 칸 너머 바다, 놋쇠 장식, 창턱). 선장실 벽 앞면 위에 겹쳐 놓는다(2칸 폭). 통행.",
+      "source": "today-cull"
+    }
+  ]
+}

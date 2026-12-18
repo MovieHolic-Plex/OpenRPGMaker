@@ -5,6 +5,8 @@ import type { PlaceSpec } from "@/ai/v2/shared/types";
 import { DEFAULT_PLACE_STYLE, PLACE_STYLE_IDS, placeStyleCard, placeStyleOf, presetOf, unknownPlaceStyle, unknownPreset } from "@/ai/v2/place/placeStyles";
 import { builderFor } from "@/ai/v2/place/builders";
 import { JOSEON_BUILDER, JOSEON_OUTDOOR_PRESETS, JOSEON_ROOM_PRESETS, joseonPlaceFor } from "@/ai/v2/place/builders/joseon";
+import { joseonSeededVillageCanvas } from "@/ai/v2/place/builders/joseonSeededCanvas";
+import { worldById, worldCard } from "@/ai/v2/place/world";
 import { WIZARDING_BUILDER, WIZARDING_OUTDOOR_PRESETS, WIZARDING_ROOM_PRESETS } from "@/ai/v2/place/builders/wizarding";
 import { MODERN_KR_BUILDER } from "@/ai/v2/place/builders/modernCity";
 import { JP_CITY_BUILDER } from "@/ai/v2/place/builders/jpCity";
@@ -50,7 +52,8 @@ describe("builder dispatch reads style, never the name", () => {
     [{ type: "interior", name: "한양 주막", style: "joseon" }, JOSEON_BUILDER.id],
     [{ type: "village", name: "호그스미드" }, undefined],
     [{ type: "village", name: "호그스미드", style: "wizarding" }, WIZARDING_BUILDER.id],
-    [{ type: "interior", name: "Great Hall", style: "wizarding" }, WIZARDING_BUILDER.id],
+    // 자동 견본 복사 배제(2026-12-02): 테마 실내(type:"interior")도 interiorBuilder 로 보내 spec.layout 직접 설계를 요구한다.
+    [{ type: "interior", name: "Great Hall", style: "wizarding" }, "interior"],
     [{ type: "street", name: "서울 골목" }, undefined],
     [{ type: "street", name: "서울 골목", style: "kr-modern" }, MODERN_KR_BUILDER.id],
     [{ type: "street", name: "Shibuya", style: "jp-modern" }, JP_CITY_BUILDER.id],
@@ -79,5 +82,13 @@ describe("joseon preset", () => {
   it("lists room and outdoor presets for wizarding", () => {
     expect(WIZARDING_ROOM_PRESETS.map((p) => p.id)).toContain("great-hall");
     expect(WIZARDING_OUTDOOR_PRESETS.map((p) => p.id)).toEqual(expect.arrayContaining(["courtyard", "hogsmeade", "quidditch"]));
+  });
+
+  it("marks joseon_baram as staticOutdoor and varies pool canvas archetypes by seed", () => {
+    const joseon = worldById("joseon_baram")!;
+    expect(joseon.staticOutdoor).toBe(true);
+    expect(worldCard(joseon)).toContain("spec.villageCanvas");
+    const archetypes = new Set([0, 1, 2, 3].map((seed) => joseonSeededVillageCanvas(seed).archetype));
+    expect(archetypes.size).toBe(4);
   });
 });

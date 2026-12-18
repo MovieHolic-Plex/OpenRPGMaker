@@ -33,14 +33,17 @@ import { spaceChecks } from "./interiorSpace";
 import { carpetMiss, isInteriorDoorLeaf, knownObject, unknownWordLines } from "./unknownWords";
 import { cellFrontNote, floorChecks, isPrisonCell, requiredCheck, varietyNotes, type RequiredEntry, type RequiredResult } from "../judge/interiorRoomChecks";
 
-const WINDOW = /window|stained glass/u;
+const isWindowId = (id: string): boolean => {
+  const low = id.toLowerCase();
+  return low.includes("window") || low.includes("stained glass");
+};
 const SIZED = /^([a-z-]+) (\d+)x(\d+)$/u;
 const N4: readonly (readonly [number, number])[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
 export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: TilesetDef, opts: { dropObjects?: ReadonlySet<number> } = {}): LayoutCheck {
   const errors: string[] = [], warnings: string[] = [];
   const badObjects = new Set<number>();
-  const L = (raw ?? {}) as WallsLayoutFields & { map?: { w?: number; h?: number }; entrance?: { x?: number; y?: number }; landmark?: WallItem; objects?: readonly LayoutObject[]; carpets?: readonly { id: string; x: number; y: number; w: number; h: number }[] };
+  const L = (raw ?? {}) as WallsLayoutFields & { map?: { w?: number; h?: number }; entrance?: { x?: number; y?: number; width?: number }; landmark?: WallItem; objects?: readonly LayoutObject[]; carpets?: readonly { id: string; x: number; y: number; w: number; h: number }[] };
   const num = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v);
   const unknownLines: string[] = [];
   const out = (extra: Partial<LayoutCheck> = {}): LayoutCheck => ({ errors: [...unknownLines, ...errors], warnings, badObjects, objects: [], ...extra });
@@ -125,12 +128,36 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
   }
   let interiorN = 0; for (let i = 0; i < W * H; i++) if (!outside[i] && wallOf[i]! < 0) interiorN++;
   if (!interiorN) { errors.push("outer wall encloses no interior cells — the ring must surround the building (its inside must be at least 1 cell from the ring on every side)."); return out(); }
-  for (const w of walls) if (!w.outer) {
+  for (let wi = 0; wi < walls.length; wi++) {
+    const w = walls[wi]!;
+    if (w.outer) continue;
     const bad = w.cells.filter((i) => { const x = i % W, y = (i - x) / W; return N4.some(([dx, dy]) => inMap(x + dx, y + dy) && outside[idx(x + dx, y + dy)]); });
     const self = new Set(w.cells);
     const onOuter = w.cells.filter((i) => walls[wallOf[i]!]!.outer);
     if (bad.length) errors.push(`wall "${w.id}" runs outside the outer wall near ${P(bad[0]! % W, Math.floor(bad[0]! / W))} — partitions must stay inside the outer ring.`);
     if (onOuter.length > 2) warnings.push(`wall "${w.id}" lies on the outer wall for ${onOuter.length} cells — partitions should only touch the outer wall at their ends.`);
+    // 세로 칸막이(또는 stub)의 남쪽 끝이 아래 벽과 1칸만 띄워져 있으면 그 1칸은 3/4 투시상 반쪽 높이 벽면으로 깨지고 보행도 못한다 → T자 접합으로 자동 잇는다.
+    for (const [ex, ey] of w.ends) {
+      const ei = idx(ex, ey);
+      const isVertEnd = w.vert.has(ei) && !w.horiz.has(ei);
+      if (isVertEnd && inMap(ex, ey + 2) && !outside[idx(ex, ey + 1)] && wallOf[idx(ex, ey + 1)]! < 0 && wallOf[idx(ex, ey + 2)]! >= 0) {
+        const gapIdx = idx(ex, ey + 1);
+        w.cells.push(gapIdx);
+        w.vert.add(gapIdx);
+        self.add(gapIdx);
+        wallOf[gapIdx] = wi;
+        warnings.push(`fixed — vertical wall "${w.id}" stopped 1 cell short of the wall at ${P(ex, ey + 2)} (which creates a broken 1-row front wall face); extended through ${P(ex, ey + 1)} into a clean T-junction.`);
+      } else if (isVertEnd && w.stub && inMap(ex, ey + 3) && !outside[idx(ex, ey + 1)] && !outside[idx(ex, ey + 2)] && wallOf[idx(ex, ey + 1)]! < 0 && wallOf[idx(ex, ey + 2)]! < 0 && wallOf[idx(ex, ey + 3)]! >= 0) {
+        for (const dy of [1, 2]) {
+          const gi = idx(ex, ey + dy);
+          w.cells.push(gi);
+          w.vert.add(gi);
+          self.add(gi);
+          wallOf[gi] = wi;
+        }
+        warnings.push(`fixed — stub wall "${w.id}" stopped 2 cells short of the wall at ${P(ex, ey + 3)} (leaving 2 blocked face-only rows with no walkable passage); extended into a clean T-junction.`);
+      }
+    }
     if (!w.stub) for (const [ex, ey] of w.ends) {
       const touch = N4.some(([dx, dy]) => { const X = ex + dx, Y = ey + dy; return inMap(X, Y) && wallOf[idx(X, Y)]! >= 0 && !self.has(idx(X, Y)); }) || walls[wallOf[idx(ex, ey)]!]!.id !== w.id;
       // 벽 끝이 다른 벽에 닿지 않는 칸막이는 선 벽(stub)으로 깐다 — 두 방이 트여 하나로 읽힐 뿐 게임은 깨지지 않는다(그 경우 아래 «한 공간» 알림이 따른다).
@@ -139,20 +166,102 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
   }
   const grid: string[][] = Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => (outside[idx(x, y)] || wallOf[idx(x, y)]! >= 0 ? "#" : ".")));
 
-  // ---- 문 ----
+  // ---- 문 (칸막이 문 + 선택적 외벽 보조 출구) ----
+  type OuterPortal = { side: "south" | "north" | "west" | "east"; cells: number[]; passages: { x: number; y: number }[]; start: { x: number; y: number }[]; roomCell: number; width: number };
   type Door = { wall: string; cells: number[]; piece?: string; x: number; y: number; vertical: boolean; a: number; b: number };
   const doors: Door[] = [];
+  const outerPortals: OuterPortal[] = [];
   const doorCell = new Set<number>();
   const doorSoft: string[] = [];
   const isDoorPiece = (id: string) => isInteriorDoorLeaf(S, id);
-  // 문 하나의 흠(모르는 벽 · 바깥 벽 위 · 벽 밖 · 두 방을 잇지 않음)은 그 문만 빼고 깔고 까닭을 적는다 — 그 문이 없어 방이 닿지 않으면 아래 «닿지 않는 방» 이 거절한다.
   const leftOutDoor = (msg: string) => warnings.push(`left out — ${msg}`);
+  const outerWallIdx = walls.findIndex((w) => w.outer);
+  const outerWallSet = new Set<number>(outerWallIdx >= 0 ? walls[outerWallIdx]!.cells : []);
+
+  /** 외벽 개구부(남/북/서/동 4방향, 가로 폭 1..3 또는 세로 3칸 높이) 검증 및 좌표 계산. */
+  const parseOuterOpening = (x: number, y: number, rawWidth: number | undefined, label: string): { portal?: OuterPortal; error?: string } => {
+    if (!inMap(x, y) || !outerWallSet.has(idx(x, y))) {
+      return { error: `${label} ${P(x, y)} must be a cell on the outer_wall along a map edge (south y=${H - 1}, north y=0, west x=0, or east x=${W - 1}).` };
+    }
+    const ew = Math.max(1, Math.min(3, Math.floor(Number(rawWidth) || 1)));
+    const onSouth = y === H - 1 && inMap(x, y - 1) && grid[y - 1]![x] === ".";
+    const onNorth = y === 0 && inMap(x, 1) && grid[1]![x] === ".";
+    const onWest = x === 0 && inMap(1, y) && grid[y]![1] === ".";
+    const onEast = x === W - 1 && inMap(W - 2, y) && grid[y]![W - 2] === ".";
+    if (onSouth) {
+      const cells: number[] = [];
+      const start: { x: number; y: number }[] = [];
+      for (let s = 0; s < ew; s++) {
+        const cx = x + s;
+        if (!inMap(cx, y) || !outerWallSet.has(idx(cx, y)) || grid[y - 1]![cx] !== ".") {
+          return { error: `${label} ${P(x, y)} (width ${ew}) on south outer wall needs outer_wall cells with room floor directly above at y=${y - 1}.` };
+        }
+        cells.push(idx(cx, y));
+        start.push({ x: cx, y });
+      }
+      return { portal: { side: "south", cells, passages: [], start, roomCell: idx(x, y - 1), width: ew } };
+    }
+    if (onNorth) {
+      const cells: number[] = [];
+      const passages: { x: number; y: number }[] = [];
+      const start: { x: number; y: number }[] = [];
+      for (let s = 0; s < ew; s++) {
+        const cx = x + s;
+        if (!inMap(cx, 0) || !outerWallSet.has(idx(cx, 0)) || !inMap(cx, 3) || grid[1]![cx] !== "." || grid[2]![cx] !== "." || grid[3]![cx] !== ".") {
+          return { error: `${label} ${P(x, y)} (width ${ew}) on north outer wall needs outer_wall at y=0 and 3 open interior rows below it (y=1..3).` };
+        }
+        cells.push(idx(cx, 0));
+        passages.push({ x: cx, y: 0 }, { x: cx, y: 1 });
+        start.push({ x: cx, y: 0 });
+      }
+      return { portal: { side: "north", cells, passages, start, roomCell: idx(x, 1), width: ew } };
+    }
+    if (onWest || onEast) {
+      const side = onWest ? "west" : "east";
+      const inX = onWest ? 1 : W - 2;
+      const vh = Math.max(1, Math.min(2, Math.floor(Number(rawWidth) || 1)));
+      // 서/동 외벽 출구: (x, y..y+vh-1) 이 실제 보행 통로(바닥), 바로 위 (x, y-2) 와 (x, y-1) 은 3/4 시점 북벽면 2줄(face=1,2)로 남겨
+      // 천장 캡 바로 아래 바닥이 뚫리는 결함과 안쪽 1칸 돌출 벽면 불일치를 막는다.
+      if (y < 3 || !outerWallSet.has(idx(x, y - 1)) || !outerWallSet.has(idx(x, y - 2))) {
+        return { error: `${label} ${P(x, y)} on ${side} outer wall needs outer_wall at ${P(x, y - 2)}, ${P(x, y - 1)}, and ${P(x, y)} (y >= 3 so the 2-row north wall face sits above the walkable opening).` };
+      }
+      const cells: number[] = [idx(x, y - 2), idx(x, y - 1)];
+      const start: { x: number; y: number }[] = [];
+      for (let s = 0; s < vh; s++) {
+        const cy = y + s;
+        const innerFloorOk = inMap(inX, cy) && grid[cy]![inX] === "." && cy >= 2 && grid[cy - 1]![inX] === "." && grid[cy - 2]![inX] === ".";
+        if (!inMap(x, cy) || !outerWallSet.has(idx(x, cy)) || !innerFloorOk) {
+          return { error: `${label} ${P(x, y)} (height ${vh}) on ${side} outer wall needs outer_wall at ${P(x, cy)} directly beside walkable room floor ${P(inX, cy)} (at least 3 rows below any north wall at x=${inX}).` };
+        }
+        cells.push(idx(x, cy));
+        start.push({ x, y: cy });
+      }
+      return {
+        portal: {
+          side,
+          cells,
+          passages: [],
+          start,
+          roomCell: idx(inX, y),
+          width: vh,
+        },
+      };
+    }
+    return { error: `${label} ${P(x, y)} must sit on a map-edge segment of outer_wall (south y=${H - 1}, north y=0, west x=0, or east x=${W - 1}) directly adjacent to an interior room.` };
+  };
+
   for (const d of Array.isArray(L.doors) ? L.doors : []) {
     const k = wallByName.get(d?.wall);
-    if (k === undefined) { leftOutDoor(`door ${P(d?.x, d?.y)}: unknown wall "${d?.wall}" — use the id of a partition wall.`); continue; }
+    if (k === undefined) { leftOutDoor(`door ${P(d?.x, d?.y)}: unknown wall "${d?.wall}" — use a partition wall id or "outer".`); continue; }
     if (!num(d.x) || !num(d.y)) { leftOutDoor(`door on "${d.wall}": x,y must be integers.`); continue; }
     const w = walls[k]!;
-    if (w.outer) { leftOutDoor(`door ${P(d.x, d.y)} is on the outer wall — the only opening in the outer wall is the "entrance" (bottom map row). Interior doors go on partition walls.`); continue; }
+    if (w.outer) {
+      const res = parseOuterOpening(d.x, d.y, d.width, "outer door");
+      if (res.error || !res.portal) { leftOutDoor(res.error ?? `outer door ${P(d.x, d.y)} invalid.`); continue; }
+      outerPortals.push(res.portal);
+      for (const ci of res.portal.cells) doorCell.add(ci);
+      continue;
+    }
     const i0 = idx(d.x, d.y);
     if (!inMap(d.x, d.y) || !w.cells.includes(i0)) { leftOutDoor(`door ${P(d.x, d.y)} is not on wall "${w.id}" — x,y must be a cell of that wall's path.`); continue; }
     const vertical = w.vert.has(i0) && !w.horiz.has(i0);
@@ -164,35 +273,40 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
       warnings.push(`adjusted — door ${P(d.x, d.y)} "${d.piece}" uses its exact ${pieceW}-cell piece width instead of width ${d.width}.`);
     }
     const hWidth = isCatalogDoor ? pieceW : Math.max(1, d.width ?? 1);
+    const vHeight = vertical ? Math.max(1, Math.min(3, d.width ?? 1)) : 1;
     const cells: number[] = [];
     if (!vertical) { for (let s = 0; s < hWidth; s++) for (let t = 0; t < w.thickness; t++) cells.push(idx(d.x + s, d.y + t)); }
-    else for (let t = 0; t < w.thickness; t++) for (const dy of [0, -1, -2]) cells.push(idx(d.x + t, d.y + dy));
+    else {
+      for (let t = 0; t < w.thickness; t++) {
+        for (const dy of [-2, -1]) cells.push(idx(d.x + t, d.y + dy));
+        for (let s = 0; s < vHeight; s++) cells.push(idx(d.x + t, d.y + s));
+      }
+    }
     const off = cells.filter((i) => !w.cells.includes(i));
     if (off.length) {
       leftOutDoor(vertical
-        ? `door ${P(d.x, d.y)} in vertical wall "${w.id}": a vertical-wall doorway is 3 cells tall — (x,y) is the walkable bottom cell, and (x,y-1),(x,y-2) above it (they become wall face) must also be cells of "${w.id}"; ${off.map((i) => P(i % W, Math.floor(i / W))).join(" ")} are not. Move the door down or lengthen the wall.`
+        ? `door ${P(d.x, d.y)} in vertical wall "${w.id}": a vertical-wall doorway needs (x,y-2),(x,y-1) above it (which become the 2-row 3/4 wall face) plus walkable row(s) y..${d.y + vHeight - 1} on "${w.id}"; ${off.map((i) => P(i % W, Math.floor(i / W))).join(" ")} are not. Move the door down or lengthen the wall.`
         : `door ${P(d.x, d.y)} width ${hWidth} runs off wall "${w.id}" at ${off.map((i) => P(i % W, Math.floor(i / W))).join(" ")}.`);
       continue;
     }
     const [a, b] = vertical ? [[d.x - 1, d.y], [d.x + w.thickness, d.y]] : [[d.x, d.y - 1], [d.x, d.y + w.thickness]];
     const open = (p: number[]) => inMap(p[0]!, p[1]!) && grid[p[1]!]![p[0]!] === ".";
     const spanOpen = vertical
-      ? open(a!) && open(b!)
+      ? Array.from({ length: vHeight }, (_, s) => open([d.x - 1, d.y + s]) && open([d.x + w.thickness, d.y + s])).every(Boolean)
       : Array.from({ length: hWidth }, (_, s) => open([d.x + s, d.y - 1]) && open([d.x + s, d.y + w.thickness])).every(Boolean);
     if (!spanOpen) { leftOutDoor(`door ${P(d.x, d.y)} on "${w.id}" does not join two rooms: ${P(a![0]!, a![1]!)} and ${P(b![0]!, b![1]!)} (across width ${vertical ? 1 : hWidth}) must all be room cells (not wall).`); continue; }
     if (badLeaf) warnings.push(`fixed — door ${P(d.x, d.y)}: "${d.piece}" is not a door piece, laid as an open doorway.`);
     for (const i of cells) doorCell.add(i);
-    // 문짝(잠긴 문·쇠창살 문)은 남쪽을 보고 그려져 가로 벽 틈에만 맞는다 — 세로 벽에선 엉뚱한 타일로 보이고 길을 막았다(bbox-walls-5).
-    // 고칠 말로 돌려보내고, 고치기를 다 쓰면 열린 문 틈으로 깐다.
     let piece = badLeaf ? undefined : d.piece ?? undefined;
     if (vertical && piece) { doorSoft.push(`door ${P(d.x, d.y)} in vertical wall "${w.id}": a "${piece}" leaf is drawn facing south, so it only fits a doorway in a horizontal wall — in a side wall it shows as a stray tile and blocks the way. Leave this doorway open ("piece": null), or move the door to a horizontal wall.`); piece = undefined; }
     doors.push({ wall: w.id, cells, ...(piece ? { piece } : {}), x: d.x, y: d.y, vertical, a: idx(a![0]!, a![1]!), b: idx(b![0]!, b![1]!) });
   }
   const ent = L.entrance;
-  if (!ent || !num(ent.x) || !num(ent.y)) { errors.push("entrance {x,y} is missing — one cell of the outer wall on the bottom map row."); return out(); }
-  if (ent.y !== H - 1) { errors.push(`entrance ${P(ent.x, ent.y)} must be on the bottom map row y=${H - 1}, in the outer wall (so the outer wall's south side must run along y=${H - 1} there).`); return out(); }
-  if (!inMap(ent.x, ent.y) || wallOf[idx(ent.x, ent.y)]! < 0 || !walls[wallOf[idx(ent.x, ent.y)]!]!.outer) { errors.push(`entrance ${P(ent.x, ent.y)} must be a cell of the outer wall on the bottom map row.`); return out(); }
-  if (grid[ent.y - 1]![ent.x] !== ".") { errors.push(`entrance ${P(ent.x, ent.y)} must have a room cell directly above it ${P(ent.x, ent.y - 1)}.`); return out(); }
+  if (!ent || !num(ent.x) || !num(ent.y)) { errors.push("entrance {x,y,width?} is missing — a doorway on any map-edge side of outer_wall (south, west, east, or north)."); return out(); }
+  const entRes = parseOuterOpening(ent.x, ent.y, ent.width, "entrance");
+  if (entRes.error || !entRes.portal) { errors.push(entRes.error ?? "entrance is invalid."); return out(); }
+  const mainPortal = entRes.portal;
+  const allOuterPortals: OuterPortal[] = [mainPortal, ...outerPortals];
 
   // ---- 방 = 벽으로 닫힌 공간(문은 닫힌 채로 센다) ----
   const comp = new Int32Array(W * H).fill(-1); const comps: number[][] = [];
@@ -236,7 +350,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
   if (!roomOfComp.size || errors.length) return out();
 
   for (const i of doorCell) grid[Math.floor(i / W)]![i % W] = ".";
-  grid[ent.y]![ent.x] = ".";
+  for (const p of allOuterPortals) for (const ci of p.cells) grid[Math.floor(ci / W)]![ci % W] = ".";
   const plan = grid.map((r) => r.join(""));
   const A = analyseHandInteriorPlan(plan);
   const wallAbove = (x: number, y: number): number => { for (let k = 1; k <= 2; k++) { const Y = y - k; if (Y < 0) return -1; if (grid[Y]![x] === "#") return wallOf[idx(x, Y)]!; } return -1; };
@@ -273,14 +387,33 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
       const fits = (x: number, y: number, kk: number) => Array.from({ length: Math.max(1, d.w) }, (_, i) => x + i).every((c) => d.kind === "hang" ? A.face[y]?.[c] === 1 && wallOf[idx(c, y - 1)] === kk : A.face[y - 1]?.[c] === 2 && wallOf[idx(c, y - 3)] === kk);
       if (k === undefined || !fits(o.x, o.y, k)) {
         const taken = new Set<number>();
-        srcList.forEach(({ o: q }, s2) => { if (s2 === src || opts.dropObjects?.has(s2) || typeof q?.id !== "string" || !num(q.x) || !num(q.y)) return; const f = fp(q.id); const n = Math.max(1, Math.min(40, Number(q.repeat?.count ?? 1) || 1));
-          for (let r = 0; r < n; r++) for (let yy = 0; yy < f.h; yy++) for (let xx = 0; xx < f.w; xx++) taken.add(idx(q.x + r * (Number(q.repeat?.dx ?? 0) || 0) + xx, q.y + r * (Number(q.repeat?.dy ?? 0) || 0) + yy)); });
+        srcList.forEach(({ o: q }, s2) => {
+          if (s2 === src || opts.dropObjects?.has(s2) || typeof q?.id !== "string" || !num(q.x) || !num(q.y)) return;
+          const qd = S.objects[q.id];
+          if (qd?.kind === "flat") return;
+          const f = fp(q.id);
+          const n = Math.max(1, Math.min(40, Number(q.repeat?.count ?? 1) || 1));
+          const rdx = Number(q.repeat?.dx ?? 0) || 0, rdy = Number(q.repeat?.dy ?? 0) || 0;
+          for (let r = 0; r < n; r++) {
+            const qx = q.x + r * rdx, qy = q.y + r * rdy;
+            if (qd?.cells?.length) {
+              for (const [cdx, cdy] of qd.cells) {
+                if (inMap(qx + cdx, qy + cdy)) taken.add(idx(qx + cdx, qy + cdy));
+              }
+            } else {
+              for (let yy = 0; yy < f.h; yy++) for (let xx = 0; xx < f.w; xx++) if (inMap(qx + xx, qy + yy)) taken.add(idx(qx + xx, qy + yy));
+            }
+          }
+        });
         const home = roomIdAt(o.x, o.y) ?? roomIdAt(o.x, o.y + 1) ?? roomIdAt(o.x, o.y + 2);
         let best: { x: number; y: number; k: number; cost: number } | undefined;
         for (let y = 1; y < H; y++) for (let x = 0; x + Math.max(1, d.w) <= W; x++) {
           const kk = wallOf[idx(x, d.kind === "hang" ? y - 1 : y - 3)] ?? -1;
           const row = (yy: number) => Array.from({ length: Math.max(1, d.w) }, (_, i) => ({ x: x + i, y: yy }));
-          if (kk < 0 || !fits(x, y, kk) || row(y).some((c) => taken.has(idx(c.x, c.y)) || doorCell.has(idx(c.x, c.y)))) continue;
+          const visualBlocked = d.cells?.length
+            ? d.cells.some(([cdx, cdy]) => inMap(x + cdx, y + cdy) && taken.has(idx(x + cdx, y + cdy)))
+            : row(y).some((c) => taken.has(idx(c.x, c.y)));
+          if (kk < 0 || !fits(x, y, kk) || visualBlocked || row(y).some((c) => doorCell.has(idx(c.x, c.y)))) continue;
           // 계단은 남쪽 한 줄로 들어선다 — 그 줄이 비어 있는 바닥이어야 한다
           if (d.stairs && row(y + Math.max(1, d.h)).some((c) => !inMap(c.x, c.y) || !A.isFloor(c.x, c.y) || taken.has(idx(c.x, c.y)) || doorCell.has(idx(c.x, c.y)))) continue;
           const cost = Math.abs(x - o.x) + Math.abs(y - o.y) + (home && roomIdAt(x, d.kind === "hang" ? y + 2 : y) !== home ? 100 : 0);
@@ -294,7 +427,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
       }
     }
     if (k === undefined) return bad(`wall_item "${o.id}" at ${P(o.x, o.y)}: unknown wall "${o.wall ?? ""}" — name the wall it hangs on / stands against.`);
-    if (WINDOW.test(o.id) && !walls[k]!.outer) bad(`"${o.id}" at ${P(o.x, o.y)} is a window on interior wall "${wname}" — windows go on the outer wall only.`);
+    if (isWindowId(o.id) && !walls[k]!.outer) bad(`"${o.id}" at ${P(o.x, o.y)} is a window on interior wall "${wname}" — windows go on the outer wall only.`);
     for (const p of expand({ ...o, wall: wname }, src)) {
       const cols = Array.from({ length: Math.max(1, d.w) }, (_, i) => p.x + i);
       const hang = d.kind === "hang";
@@ -409,7 +542,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
       const ids = Object.keys(S.objects).filter((id) => S.objects[id]!.stairs === want);
       if (!ids.length) continue;
       if (want === "up") {
-        const id = ids.find((i) => /wood/u.test(i)) ?? ids[0]!;
+        const id = ids.find((i) => i.includes("wood")) ?? ids[0]!;
         const spots = upSpots(id).filter((s) => cells.has(idx(s.x, s.y)));
         const xs = comps[c]!.map((i) => i % W), ys = comps[c]!.map((i) => Math.floor(i / W));
         stairSoft.push(`room "${r.id}" says "stairs": "up" but has no stairs up (${ids.map((i) => `"${i}"`).join(" / ")}, a ${S.objects[id]!.w}x3 kit on a north wall, in "wall_items").${spots.length ? fixedUp(id, spots[0]!.x, spots[0]!.y, spots[0]!.k) : fixedUp(id, Math.round((Math.min(...xs) + Math.max(...xs)) / 2), Math.max(...ys))}`);
@@ -427,17 +560,24 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     const x = i % W, y = (i - x) / W; const nb = d.vertical ? idx(x + 1, y) : idx(x, y + 1);
     roomAt[i] = roomAt[nb]! >= 0 ? roomAt[nb]! : roomAt[d.vertical ? idx(x - 1, y) : idx(x, y - 1)]!;
   }
-  roomAt[idx(ent.x, ent.y)] = roomAt[idx(ent.x, ent.y - 1)]!;
+  for (const p of allOuterPortals) {
+    const rk = roomAt[p.roomCell]!;
+    for (const ci of p.cells) roomAt[ci] = rk;
+    for (const ps of p.passages) if (roomAt[idx(ps.x, ps.y)]! < 0) roomAt[idx(ps.x, ps.y)] = rk;
+  }
   for (let y = 0; y < H; y++) { let x = 0; while (x < W) { const k = roomAt[idx(x, y)]!; let x1 = x; while (x1 + 1 < W && roomAt[idx(x1 + 1, y)] === k) x1++; if (k >= 0) zones.push({ x0: x, y0: y, x1, y1: y, floor: roomList[k]![1].floor }); x = x1 + 1; } }
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (A.face[y]![x]) { const k = wallAbove(x, y); if (k >= 0) zones.push({ x0: x, y0: y, x1: x, y1: y, wall: walls[k]!.material }); }
   zones.push(...floorZones);
 
-  // 세로 칸막이 문 틈 위 두 칸은 트인 통로로 그린다(bbox-walls-4: 벽면으로 그리면 «벽판»으로 읽혔다).
-  const passages = doors.filter((d) => d.vertical).flatMap((d) => d.cells.map((i) => ({ x: i % W, y: Math.floor(i / W) })).filter((c) => c.y < d.y));
-  const input: HandInteriorInput = { plan, floor: roomList[0]![1].floor, wall: ow.material, zones, objects: objs.map(({ id, x, y }) => ({ id, x, y })), lines, ...(daises.length ? { daises } : {}), start: [{ x: ent.x, y: ent.y }], ...(passages.length ? { passages } : {}) };
+  // 북쪽 외벽 출구만 상단 2줄(y=0,1)을 열린 바닥 통로로 그린다 — 세로 칸막이 문과 서/동 외벽 출구는 위 2줄을 3/4 시점 남향 벽면(face=1,2)으로 유지해
+  // 천장 캡 바로 아래 벽면 없이 바닥이 뚫리는 투시 깨짐을 막는다.
+  const passages = allOuterPortals.filter((p) => p.side === "north").flatMap((p) => p.passages);
+  const southExitPortal = allOuterPortals.find((p) => p.side === "south");
+  const exitWidth = southExitPortal ? southExitPortal.width : 0;
+  const input: HandInteriorInput = { plan, floor: roomList[0]![1].floor, wall: ow.material, exitWidth, zones, objects: objs.map(({ id, x, y }) => ({ id, x, y })), lines, ...(daises.length ? { daises } : {}), start: mainPortal.start, ...(passages.length ? { passages } : {}), strictVisualOverlap: true };
   const built = buildHandInteriorLayers(input, tileset, S);
   const EN: Record<string, string> = {
-    overlap: "two pieces overlap on this cell — move one of them",
+    overlap: "two pieces overlap visually or on the floor — move one apart (leave 1-2 rows north of tall ^1/^2 pieces clear, and do not hang wall items over tall wall furniture)",
     "not-on-floor": "this footprint cell is not walkable floor (it is wall, or one of the 2 face rows under a wall)",
     "hang-not-on-face": "wall-mounted piece is not on the upper face row",
     "wall-piece-needs-face": "against-wall piece must stand on the first floor row right below a 2-row wall face",
@@ -449,12 +589,40 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     "travel-landing-unreached": "the cell in front of the stairs cannot be reached",
   };
   const hits = (x?: number, y?: number) => x === undefined || y === undefined ? [] : objs.filter((p) => { const { w, h } = fp(p.id); return x >= p.x && x < p.x + w && y >= p.y && y < p.y + h; });
-  const who = (x?: number, y?: number) => { const h = hits(x, y); return h.length ? ` [${h.map((p) => `"${p.id}"@${P(p.x, p.y)}`).join(", ")}]` : ""; };
+  const visualHits = (x?: number, y?: number) => x === undefined || y === undefined ? [] : objs.filter((p) => {
+    const d = S.objects[p.id];
+    if (d?.cells?.length) {
+      if (d.kind === "flat") return false;
+      const lift = d.kind === "wall" && d.h === 1 && d.cells.every(([, dy]) => dy <= 0) && (d.use?.includes("travel") || Boolean(d.stairs)) ? 1 : 0;
+      return d.cells.some(([dx, dy]) => p.x + dx === x && p.y + dy - lift === y);
+    }
+    const { w, h } = fp(p.id);
+    const s = SIZED.exec(p.id);
+    const upRows = s && S.tables[s[1]!] ? Math.ceil((S.tables[s[1]!]!.up ?? 0) / 16) : 0;
+    return x >= p.x && x < p.x + w && y >= p.y - upRows && y < p.y + h;
+  });
+  const who = (x?: number, y?: number) => {
+    const h = visualHits(x, y);
+    const list = h.length ? h : hits(x, y);
+    return list.length ? ` [${list.map((p) => `"${p.id}"@${P(p.x, p.y)}`).join(", ")}]` : "";
+  };
   const stuck: string[] = [];
   for (const i of built.issues) {
     const at = i.x !== undefined ? ` at ${P(i.x, i.y!)}` : "";
-    if (i.severity === "error") { errors.push((EN[i.code] ?? i.code) + at + who(i.x, i.y)); for (const p of hits(i.x, i.y)) if (p.src >= 0) badObjects.add(p.src); }
-    else if (i.code === "unreachable-piece") { const m = /\(([^()]+)\) @\((\d+),(\d+)\)/u.exec(i.message) ?? /@\((\d+),(\d+)\)/u.exec(i.message); stuck.push(m ? (m.length === 4 ? `"${m[1]}"@(${m[2]},${m[3]})` : `a table @(${m[1]},${m[2]})`) : `a piece${at}${who(i.x, i.y)}`); }
+    if (i.severity === "error") {
+      errors.push((EN[i.code] ?? i.code) + at + who(i.x, i.y));
+      const offender = i.offenderIndex !== undefined ? objs[i.offenderIndex] : undefined;
+      if (offender && offender.src >= 0) {
+        badObjects.add(offender.src);
+      } else {
+        const list = visualHits(i.x, i.y);
+        for (const p of (list.length ? list : hits(i.x, i.y))) if (p.src >= 0) badObjects.add(p.src);
+      }
+    }
+    else if (i.code === "unreachable-piece") {
+      const piece = hits(i.x, i.y)[0];
+      stuck.push(piece ? `"${piece.id}"@${P(piece.x, piece.y)}` : i.x !== undefined && i.y !== undefined ? `a table @${P(i.x, i.y)}` : `a piece${at}${who(i.x, i.y)}`);
+    }
     else if (i.code === "too-many-layers") warnings.push(`too many stacked pieces${at}${who(i.x, i.y)}`);
   }
   if (stuck.length) warnings.push(`${stuck.length} piece${stuck.length === 1 ? " has" : "s have"} no free side you can walk up to (each needs one reachable floor cell beside it — a seat beside it counts): ${stuck.slice(0, 12).join(", ")}${stuck.length > 12 ? ", …" : ""}.`);
@@ -463,10 +631,15 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
   for (const p of objs) { const d = S.objects[p.id]; if (d && (d.kind === "hang" || d.kind === "flat")) continue; if (isDoorPiece(p.id)) continue;
     const { w, h } = fp(p.id); for (let dy = 0; dy < h; dy++) for (let dx = 0; dx < w; dx++) if (inMap(p.x + dx, p.y + dy)) block[idx(p.x + dx, p.y + dy)] = 1; }
   for (const i of railCells) block[i] = 1;
+  const outerWalkSet = new Set<number>([
+    ...allOuterPortals.flatMap((p) => p.start.map((s) => idx(s.x, s.y))),
+    ...allOuterPortals.filter((p) => p.side === "north").flatMap((p) => p.passages.map((ps) => idx(ps.x, ps.y))),
+  ]);
+  const isWalkableForBfs = (x: number, y: number): boolean => A.isFloor(x, y) || outerWalkSet.has(idx(x, y));
   const seen = new Uint8Array(W * H);
-  { const q = [idx(ent.x, ent.y)]; seen[q[0]!] = 1;
+  { const q = mainPortal.start.map((s) => idx(s.x, s.y)); for (const si of q) seen[si] = 1;
     while (q.length) { const i = q.pop()!, x = i % W, y = (i - x) / W;
-      for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; const j = idx(X, Y); if (inMap(X, Y) && !seen[j] && A.isFloor(X, Y) && !block[j]) { seen[j] = 1; q.push(j); } } } }
+      for (const [dx, dy] of N4) { const X = x + dx, Y = y + dy; const j = idx(X, Y); if (inMap(X, Y) && !seen[j] && isWalkableForBfs(X, Y) && !block[j]) { seen[j] = 1; q.push(j); } } } }
   // 닿지 않는 방: 입구 쪽에서 그 방까지 가장 적게 막힌 길(0-1 BFS, 막힌 칸 = 1)을 찾아 그 길을 막는 기물·난간을 이름으로 짚는다.
   // 왜(2026-11-04 조수 대조 B1 Argon): 가로 벽 문은 북벽 아래 벽면 두 줄을 지나 드나드는데, 그 줄 끝 (5,11) 의 화로가 감방 문 앞을 막았고
   // 거절 글은 「문 곁 칸을 비워라」뿐이라 무엇을 옮길지 몰라 감방을 끝내 못 지었다.
@@ -526,7 +699,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     for (const cp of Array.isArray(L.carpets) ? L.carpets : []) { const id = num(cp?.x) && num(cp?.y) && inMap(cp.x, cp.y) ? compRoom(idx(cp.x, cp.y)) : undefined; if (id) rugs.set(id, (rugs.get(id) ?? 0) + 1); }
     for (const p of objs) {
       const d = S.objects[p.id]; const id = roomIdAt(p.x, p.y + fp(p.id).h - 1) ?? roomIdAt(p.x, p.y); if (!id) continue;
-      if (d?.kind === "flat") { if (/rug|runner|carpet/u.test(p.id)) rugs.set(id, (rugs.get(id) ?? 0) + 1); continue; }
+      if (d?.kind === "flat") { const low = p.id.toLowerCase(); if (low.includes("rug") || low.includes("runner") || low.includes("carpet")) rugs.set(id, (rugs.get(id) ?? 0) + 1); continue; }
       if (d?.kind === "hang" || isDoorPiece(p.id)) continue;
       pieces.set(id, (pieces.get(id) ?? 0) + 1);
     }
@@ -549,16 +722,35 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     for (const p of objs) { const d = S.objects[p.id]; if (isDoorPiece(p.id) || d?.kind === "flat") continue; const id = roomIdAt(p.x, p.y + fp(p.id).h - 1) ?? roomIdAt(p.x, d?.kind === "hang" ? p.y + 2 : p.y); if (id) byRoom.set(id, [...(byRoom.get(id) ?? []), p.id]); }
     const vr = varietyNotes(roomList.map(([, r]) => ({ id: r.id, ...(r.purpose ? { purpose: String(r.purpose) } : {}), ...(r.repeat ? { repeat: true } : {}), pieces: byRoom.get(r.id) ?? [] })), S);
     // 감방 앞: 가로 벽 문의 쇠창살 문짝 또는 bars 난간이 방에 맞닿아야 한다
-    const barred = (cells: Set<number>) => doors.some((d) => d.piece && /iron gate|bars/u.test(d.piece) && d.cells.some((j) => near(cells, j))) || [...railCells].some((j) => near(cells, j) && lines.some((l) => l.id === "bars" && l.cells?.some((c) => idx(c.x, c.y) === j)));
+    const barred = (cells: Set<number>) => doors.some((d) => d.piece && (d.piece.includes("iron gate") || d.piece.includes("bars")) && d.cells.some((j) => near(cells, j))) || [...railCells].some((j) => near(cells, j) && lines.some((l) => l.id === "bars" && l.cells?.some((c) => idx(c.x, c.y) === j)));
     const near = (cells: Set<number>, j: number) => { const x = j % W, y = (j - x) / W; return ([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dy]) => inMap(x + dx, y + dy) && cells.has(idx(x + dx, y + dy))); };
     let barredN = 0, openN = 0; const cellNotes: string[] = [];
     for (const [c, r] of roomList) if (isPrisonCell({ id: r.id, ...(r.purpose ? { purpose: String(r.purpose) } : {}) })) { if (barred(new Set(comps[c]!))) barredN++; else { openN++; cellNotes.push(cellFrontNote(r.id)); } }
     // 공간·바닥 문제(빈 바닥·성긴 방·깔개 상한·바닥 재질)는 짓기를 막지 않는다 — 깐 뒤 그림을 보며 자기 검토 바퀴에서 고친다. 막는 것은 문·계단·닿지 않는 바닥·요청 물건뿐이다.
     // 전에는 고치기 두 번 동안 거절해, 싼 모델의 실내 첫 짓기 12번 중 10번이 거절로 시작했고 그 뒤 고치기 고리에서 장소가 서지 못한 판이 나왔다(2026-11-11 map-vqa 깔기 weapon-shop 0장).
     const open = [...res.problems, ...fl.problems].map((p) => `open (the room is laid; fix it in a review_layout round) — ${p}`);
+    // 외곽 ㅁ자 단순 직사각형 검사: 큰/다중 방 실내가 4꼭짓점 네모 외곽이고 stub 알코브도 없으면 review_layout 개선 항목으로 알린다.
+    let owMinX = W, owMaxX = -1, owMinY = H, owMaxY = -1, filledArea = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!outside[idx(x, y)]) {
+      filledArea++; owMinX = Math.min(owMinX, x); owMaxX = Math.max(owMaxX, x); owMinY = Math.min(owMinY, y); owMaxY = Math.max(owMaxY, y);
+    }
+    const boxArea = owMaxX >= owMinX ? (owMaxX - owMinX + 1) * (owMaxY - owMinY + 1) : 0;
+    const hasStubAlcove = walls.some((w) => !w.outer && w.stub);
+    if (interiorN >= 110 && boxArea > 0 && filledArea === boxArea && !hasStubAlcove) {
+      open.push("open (architecture — fix in review_layout) — outer_wall is a plain 4-corner rectangle (ㅁ) with no notches or stub alcoves. Reshape outer_wall into an L/T/U/stepped-foyer silhouette (6–10 vertices) or add a stub:true alcove.");
+    }
+    // 같은 방 안에 동일 히어로/벽붙이 가구 복제 경고
+    const HERO_DUP_RE = /fireplace|bookcase|bookshelf|organ|throne|altar|sideboard|backbar|clock|desk|hearth|stove|counter/iu;
+    for (const [rid, pids] of byRoom) {
+      const counts = new Map<string, number>();
+      for (const pid of pids) if (HERO_DUP_RE.test(pid)) counts.set(pid, (counts.get(pid) ?? 0) + 1);
+      for (const [pid, cnt] of counts) if (cnt >= 2) {
+        open.push(`open (duplication — fix in review_layout) — room "${rid}" repeats identical hero/wall piece "${pid}" ×${cnt}; replace duplicates with distinct pieces from find_pieces.`);
+      }
+    }
     soft = [...doorSoft, ...stairSoft, ...unreachedSoft, ...req.problems]; notes = [...open, ...res.notes, ...fl.notes, ...vr.notes, ...cellNotes];
     space = { emptyPct: res.emptyPct, roomCV: res.roomCV, rooms: res.rooms, islands: fl.islands, tatamiMats: fl.tatamiMats, distinctPerRoom: vr.distinctPerRoom, repetition: vr.repetition, cellFronts: { barred: barredN, open: openN }, daises: daises.length };
   }
   const connections = doors.flatMap((d) => { const a = compRoom(d.a), b = compRoom(d.b); return a && b && a !== b ? [{ a, b, type: "door" }] : []; });
-  return { errors, warnings: [...warnings, ...notes], soft, ...(space ? { space } : {}), ...(requiredOut?.length ? { required: requiredOut } : {}), badObjects, input, built, objects: objectsOut, sources: srcList.map((x) => x.o), rooms: roomsOut, connections, entranceRoom: compRoom(idx(ent.x, ent.y - 1)) };
+  return { errors, warnings: [...warnings, ...notes], soft, ...(space ? { space } : {}), ...(requiredOut?.length ? { required: requiredOut } : {}), badObjects, input, built, objects: objectsOut, sources: srcList.map((x) => x.o), rooms: roomsOut, connections, entranceRoom: compRoom(mainPortal.roomCell) };
 }

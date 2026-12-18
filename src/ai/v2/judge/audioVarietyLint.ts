@@ -8,8 +8,6 @@ import type { Project } from "@/project/types";
 
 type Cmd = { kind?: unknown; commandId?: unknown; troopId?: unknown; resourceId?: unknown; channel?: unknown; loop?: unknown; fields?: Record<string, unknown>; [key: string]: unknown };
 
-/** 보스전 이름 낱말 — set_game_audio role:boss 와 같다(src/editor/tools/musicAuthoringTools.ts BOSS_NAME). */
-const BOSS_NAME = /보스|boss|마왕|魔王|드래곤|dragon|용왕|수문장|두목|우두머리|대장|관장|군주|lord|king|queen|ボス/i;
 const USE_OF: Readonly<Record<string, string>> = {
   changeItem: "받기", changeGold: "받기", changeWeapon: "받기", changeArmor: "받기",
   changeEquipment: "장비", changeParty: "합류", transfer: "장소 이동", moveEvent: "움직임", setMoveRoute: "움직임",
@@ -65,11 +63,15 @@ function collect(project: Project): { battles: Battle[]; se: Map<string, { calls
   return { battles, se };
 }
 
+const BOSS_ID_TOKENS = ["boss", "king", "queen", "lord", "demon", "dragon"] as const;
+
 export function looksLikeBoss(project: Project, troopId: string): boolean {
   const troop = project.database.troops.find((t) => t.id === troopId);
   if (!troop) return false;
-  // 이름(「동굴의 과부 거미」처럼 낱말이 없는 보스)만으로 못 알아본 판이 있었다(2026-11-26 조수 JRPG: 부대 id troop_dg_cave_boss) — id 의 boss 도 본다.
-  if (BOSS_NAME.test(troop.name) || /boss/i.test(troop.id)) return true;
+  const meta = troop as unknown as { isBoss?: boolean; role?: string };
+  if (meta.isBoss === true || meta.role === "boss") return true;
+  const lowId = troop.id.toLowerCase();
+  if (BOSS_ID_TOKENS.some((tok) => lowId.includes(tok))) return true;
   const enemyIds = troop.members?.map((m) => m.enemyId) ?? troop.enemyIds;
   return enemyIds.some((id) => project.database.enemies.find((e) => e.id === id)?.collapseEffect === "bossSink");
 }

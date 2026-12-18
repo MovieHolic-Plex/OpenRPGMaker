@@ -1,11 +1,12 @@
 import { normalizeEnemyRecord, normalizeTroopRecord } from "@/project/databaseEnemyTroopRecordModel";
-import { normalizeActionCombatConfig, normalizeEnemyActionProfile } from "@/project/actionCombat";
+import { applyActionRuleset, isActionCombatRuleset, normalizeActionCombatConfig, normalizeEnemyActionProfile } from "@/project/actionCombat";
+import { applyBattleMethod } from "@/project/battleMethod";
 import { normalizeProjectFactions, PLAYER_FACTION_ID } from "@/project/factions";
 import { requireMap } from "./mapHelpers";
 import { ensureMonsterGraphic } from "./monsterGraphicAssignment";
 import { validateArgs } from "./jsonSchema";
 import { ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
-import type { EnemyActionProfile, EnemyRecord, FactionDef, FactionRelationDef, FieldSpawnDef, Project } from "@/project/types";
+import type { Command, EnemyActionProfile, EnemyRecord, EventPage, FactionDef, FactionRelationDef, FieldSpawnDef, GameEvent, Project } from "@/project/types";
 import { isTimePhase, TIME_PHASES, type TimePhase } from "@/project/gameTime";
 
 const enemyHpBarsSchema: JsonSchema = { type: "string", enum: ["always", "damaged", "never"] };
@@ -23,6 +24,11 @@ const actionAttackSchema: JsonSchema = {
     range: { type: "integer" },
     cooldownMs: { type: "integer" },
     projectileSpeedTilesPerSec: { type: "integer" },
+    comboNextIndex: { type: "integer", description: "소울라이크 보스 콤보 연계: 이 공격 직후 근접 시 즉시 이어질 다음 패턴 번호(0=기본공격, 1..3=extraAttacks)." },
+    turnTrackingRatio: { type: "number", description: "선딜 중 플레이어 이동 방향으로 회전 추적하는 비율(0..0.85)." },
+    lungeTiles: { type: "integer", description: "타격 순간 전방으로 파고드는 도약 거리(칸, 0..4)." },
+    healPunish: { type: "boolean", description: "true면 플레이어가 에스트(회복약)를 마시는 틈을 포착해 최우선 발동한다." },
+    delayFeint: { type: "boolean", description: "true면 선딜 말미에 엇박 정지 연출을 넣어 이른 패닉 구르기를 롤캐치한다." },
   },
   required: ["kind", "windupMs", "recoverMs", "damage", "range"],
 };
@@ -37,35 +43,68 @@ const actionProfileSchema: JsonSchema = {
     knockbackResist: { type: "number" },
     attack: actionAttackSchema,
     extraAttacks: { type: "array", maxItems: 3, items: actionAttackSchema, description: "attack에 더해 번갈아 쓰는 공격(최대 3개). 쓸 수 있는 공격이 여럿이면 직전 공격 다음 것부터 돈다. 한 몬스터가 근접+돌진+원거리를 섞거나, 반피 이하에서 패턴이 바뀌게 할 때 쓴다." },
+    boss: { type: "boolean", description: "보스 여부(상단 보스 체력/강인도 바 및 페이즈 전환 활성)." },
+    bossTitle: { type: "string", description: "상단 보스 바 칭호(예: 고대 유적의 수호자)." },
+    maxPoise: { type: "integer", description: "보스 최대 강인도(10..9999). 0 도달 시 3.4초 BREAK 그로기(받는 피해 1.6배)." },
+    phaseThresholds: { type: "array", items: { type: "integer" }, maxItems: 4, description: "페이즈 전환 체력 비율(%, 예: [65, 30])." },
   },
 };
 
 const setActionCombat: ToolDefinition = {
   name: "set_action_combat",
-  description: "실시간 액션 전투 패키지를 설정한다. system.actionCombat을 쓰고, mapId가 있으면 그 맵의 액션 전투 옵트인(actionCombat)을 함께 전환한다.",
+  description: "실시간 액션 전투 패키지를 설정한다. system.actionCombat(F8 손맛 프리셋·역경직·패링 허용창·회피 무적·스태미나·동료 AI)을 쓰고, mapId가 있으면 그 맵 하나를, allMaps:true면 모든 맵의 액션 전투 옵트인(actionCombat)을 일괄 전환하며 주 전투 방식을 실시간 액션으로 맞춘다.",
   mode: "write",
   domains: ["map", "database"],
   parameters: {
     type: "object",
     properties: {
       enabled: { type: "boolean" },
-      mapId: { type: "string" },
+      mapId: { type: "string", description: "특정 맵 하나만 액션 전투로 켜거나 끌 때 지정." },
+      allMaps: { type: "boolean", description: "true면 프로젝트의 모든 맵에 actionCombat을 일괄 동기화하고 주 전투 방식을 실시간 액션으로 전환한다(게임 전체를 액션 RPG로 바꿀 때 사용)." },
+      ruleset: { type: "string", enum: ["arcade", "soulslike"], description: "물리 룰셋: arcade=경쾌 젤다풍(기본), soulslike=엘든링·다크소울식 3단 선후딜 커밋먼트·구르기 롤캐치·방패 가드붕괴·에스트(H)·화톳불·안개문." },
+      feelPreset: { type: "string", enum: ["arcade", "standard", "heavy", "custom"], description: "원클릭 손맛 프리셋(arcade=경쾌, standard=표준, heavy=묵직, custom=직접 조절)." },
       playerIframesMs: { type: "integer" },
       swingCooldownMs: { type: "integer" },
       swingDamageBonus: { type: "integer" },
       dodgeStaminaCost: { type: "integer" },
       dodgeIframesMs: { type: "integer" },
+      dodgeRecoveryMs: { type: "integer", description: "구르기 무적 종료 후 열리는 피격 가능 후딜(롤캐치 창, ms)." },
+      staminaRegenDelayMs: { type: "integer", description: "스태미나 소비 후 회복 재개까지 정지 지연(ms)." },
+      guardStability: { type: "integer", description: "방패 기본 안정도(0~85). 0 도달 시 1.2초 GUARD BREAK." },
+      estusMaxCharges: { type: "integer", description: "실시간 에스트 플라스크(H키) 최대 충전 수(0~15)." },
+      noCombatPause: { type: "boolean", description: "true면 교전 중 ESC 메뉴를 열어도 전투 시간이 흐른다." },
+      telegraphStyle: { type: "string", enum: ["floor", "spriteTell"], description: "적 예고 방식: floor=바닥 장판, spriteTell=도트 예비동작·안광(장판 제거)." },
+      bonfireRespawn: { type: "boolean", description: "true면 사망 시 Game Over 대신 화톳불 부활 및 사망 지점 혈흔 회수 루프를 사용한다." },
       guardDamageReductionPercent: { type: "integer" },
       guardStaminaDrainPerSec: { type: "integer" },
+      hitstopMs: { type: "integer", description: "적 타격 시 역경직 ms (0~250)." },
+      hurtHitstopMs: { type: "integer", description: "플레이어 피격 시 역경직 ms (0~300)." },
+      cameraShakePercent: { type: "integer", description: "화면 흔들림 배율 % (0~300)." },
+      parryWindowMs: { type: "integer", description: "패링 입력 허용 창 ms (40~500)." },
+      counterMultiplier: { type: "number", description: "패링·극한 회피 직후 카운터 배율 (1.0~4.0)." },
+      knockbackScale: { type: "number", description: "전역 넉백 강도 배율 (0~2.5)." },
+      staminaRegenPerSec: { type: "integer", description: "초당 스태미나 회복량 (1~100)." },
+      swingStaminaCost: { type: "integer", description: "평타 1회 스태미나 소모량 (0~50)." },
+      allies: { type: "boolean", description: "true면 파티 동료 AI 동행 참전 및 V키 리더 교대를 활성화한다." },
+      fourDirectionOnly: { type: "boolean", description: "true면 4방향 고정 이동, false면 8방향 대각선 이동을 허용한다." },
       hearts: { type: "boolean" },
       stamina: { type: "boolean" },
       enemyHpBars: enemyHpBarsSchema,
+      arenaClearSwitchId: { type: "string", description: "mapId 지정 시, 해당 맵의 액션 적이 전멸했을 때 자동으로 켤 스위치 ID." },
+      arenaClearBannerText: { type: "string", description: "아레나 전멸 배너 문구." },
     },
     required: ["enabled"],
   },
   run(draft, args): ToolExecResult {
     const map = typeof args.mapId === "string" && args.mapId.length > 0 ? requireMap(draft, args.mapId) : undefined;
-    const existing: Partial<import("@/project/types").SystemActionCombat> = draft.system.actionCombat ?? {};
+    const allMaps = args.allMaps === true;
+    if (args.enabled === true && allMaps) {
+      applyBattleMethod(draft, "action");
+    }
+    const existingBase: Partial<import("@/project/types").SystemActionCombat> = draft.system.actionCombat ?? {};
+    const existing: Partial<import("@/project/types").SystemActionCombat> = isActionCombatRuleset(args.ruleset)
+      ? applyActionRuleset(existingBase, args.ruleset)
+      : existingBase;
     const hud = {
       ...(existing.hud ?? {}),
       ...(args.hearts !== undefined ? { hearts: args.hearts === true } : {}),
@@ -75,24 +114,55 @@ const setActionCombat: ToolDefinition = {
     const normalized = normalizeActionCombatConfig({
       ...existing,
       enabled: args.enabled === true,
+      ...(isActionCombatRuleset(args.ruleset) ? { ruleset: args.ruleset } : {}),
+      ...(typeof args.feelPreset === "string" ? { feelPreset: args.feelPreset as import("@/project/types").ActionFeelPresetId } : {}),
       ...(args.playerIframesMs !== undefined ? { playerIframesMs: args.playerIframesMs as number } : {}),
       ...(args.swingCooldownMs !== undefined ? { swingCooldownMs: args.swingCooldownMs as number } : {}),
       ...(args.swingDamageBonus !== undefined ? { swingDamageBonus: args.swingDamageBonus as number } : {}),
       ...(typeof args.dodgeStaminaCost === "number" ? { dodgeStaminaCost: args.dodgeStaminaCost } : {}),
       ...(typeof args.dodgeIframesMs === "number" ? { dodgeIframesMs: args.dodgeIframesMs } : {}),
+      ...(typeof args.dodgeRecoveryMs === "number" ? { dodgeRecoveryMs: args.dodgeRecoveryMs } : {}),
+      ...(typeof args.staminaRegenDelayMs === "number" ? { staminaRegenDelayMs: args.staminaRegenDelayMs } : {}),
+      ...(typeof args.guardStability === "number" ? { guardStability: args.guardStability } : {}),
+      ...(typeof args.estusMaxCharges === "number" ? { estusMaxCharges: args.estusMaxCharges } : {}),
+      ...(typeof args.noCombatPause === "boolean" ? { noCombatPause: args.noCombatPause } : {}),
+      ...(args.telegraphStyle === "floor" || args.telegraphStyle === "spriteTell" ? { telegraphStyle: args.telegraphStyle } : {}),
+      ...(typeof args.bonfireRespawn === "boolean" ? { bonfireRespawn: args.bonfireRespawn } : {}),
       ...(typeof args.guardDamageReductionPercent === "number" ? { guardDamageReductionPercent: args.guardDamageReductionPercent } : {}),
       ...(typeof args.guardStaminaDrainPerSec === "number" ? { guardStaminaDrainPerSec: args.guardStaminaDrainPerSec } : {}),
+      ...(typeof args.hitstopMs === "number" ? { hitstopMs: args.hitstopMs } : {}),
+      ...(typeof args.hurtHitstopMs === "number" ? { hurtHitstopMs: args.hurtHitstopMs } : {}),
+      ...(typeof args.cameraShakePercent === "number" ? { cameraShakePercent: args.cameraShakePercent } : {}),
+      ...(typeof args.parryWindowMs === "number" ? { parryWindowMs: args.parryWindowMs } : {}),
+      ...(typeof args.counterMultiplier === "number" ? { counterMultiplier: args.counterMultiplier } : {}),
+      ...(typeof args.knockbackScale === "number" ? { knockbackScale: args.knockbackScale } : {}),
+      ...(typeof args.staminaRegenPerSec === "number" ? { staminaRegenPerSec: args.staminaRegenPerSec } : {}),
+      ...(typeof args.swingStaminaCost === "number" ? { swingStaminaCost: args.swingStaminaCost } : {}),
+      ...(typeof args.allies === "boolean" ? { allies: args.allies } : {}),
+      ...(typeof args.fourDirectionOnly === "boolean" ? { fourDirectionOnly: args.fourDirectionOnly } : {}),
       ...(Object.keys(hud).length > 0 ? { hud } : {}),
     });
     draft.system.actionCombat = normalized;
     let mapNote = "";
-    if (map) {
+    if (allMaps) {
+      const list = Object.values(draft.maps);
+      for (const m of list) m.actionCombat = args.enabled === true;
+      mapNote = `, 전체 ${list.length}개 맵 액션 전투 ${args.enabled === true ? "일괄 활성화" : "일괄 해제"}`;
+    } else if (map) {
       map.actionCombat = args.enabled === true;
+      if (typeof args.arenaClearSwitchId === "string" && args.arenaClearSwitchId.trim().length > 0) {
+        map.actionArena = {
+          onClearSwitchId: args.arenaClearSwitchId.trim(),
+          ...(typeof args.arenaClearBannerText === "string" && args.arenaClearBannerText.trim().length > 0
+            ? { clearBannerText: args.arenaClearBannerText.trim() }
+            : {}),
+        };
+      }
       mapNote = `, 맵 '${map.name}' 액션 전투 ${map.actionCombat ? "옵트인" : "옵트아웃"}`;
     }
     return {
       summary: `액션 전투 패키지 ${normalized?.enabled === true ? "활성" : "비활성"}${mapNote}`,
-      data: { actionCombat: normalized ?? null },
+      data: { actionCombat: normalized ?? null, allMaps },
     };
   },
 };
@@ -193,6 +263,20 @@ const makeActionEnemy: ToolDefinition = {
         },
         required: ["mapId", "area"],
       },
+      eventPlacement: {
+        type: "object",
+        description: "FieldSpawn 우회 없이 고정 좌표에 일반 맵 이벤트 적/보스(EventPage.actionEnemy)를 직접 배치한다.",
+        properties: {
+          mapId: { type: "string" },
+          x: { type: "integer" },
+          y: { type: "integer" },
+          eventId: { type: "string" },
+          boss: { type: "boolean" },
+          onDefeatSwitchId: { type: "string" },
+          onDefeatSelfSwitch: { type: "string", enum: ["A", "B", "C", "D"] },
+        },
+        required: ["mapId", "x", "y"],
+      },
     },
     required: ["enemyId", "actionProfile"],
   },
@@ -274,9 +358,81 @@ const makeActionEnemy: ToolDefinition = {
     const enemyIndex = draft.database.enemies.findIndex((entry) => entry.id === enemy.id);
     if (enemyIndex >= 0) draft.database.enemies[enemyIndex] = enemy;
     else draft.database.enemies.push(enemy);
+
+    const placement = args.eventPlacement as Record<string, unknown> | undefined;
+    let placedEventId: string | undefined;
+    if (placement && typeof placement === "object" && !Array.isArray(placement)) {
+      const map = requireMap(draft, placement.mapId as string);
+      const px = Math.trunc(placement.x as number);
+      const py = Math.trunc(placement.y as number);
+      if (px < 0 || py < 0 || px >= map.width || py >= map.height) {
+        throw new ToolError(`eventPlacement 좌표(${px},${py})가 맵 범위를 벗어납니다.`, { code: "out-of-bounds" });
+      }
+      const evId = typeof placement.eventId === "string" && placement.eventId.trim().length > 0
+        ? placement.eventId.trim()
+        : `ev_action_${enemy.id}_${px}_${py}`;
+      const selfSw = (placement.onDefeatSelfSwitch as "A" | "B" | "C" | "D" | undefined) ?? "A";
+      const isBoss = placement.boss === true || enemy.actionProfile?.boss === true;
+      const graphicSprite = { type: "bundled" as const, id: "tex_easyrpg_charset_monster1" };
+      const combatPage: import("@/project/types").EventPage = {
+        id: `${evId}_p1`,
+        name: isBoss ? "보스 교전" : "액션 적 교전",
+        conditions: [],
+        graphic: { sprite: graphicSprite, direction: "down", pattern: 1, ...(isBoss ? { scale: 1.35, scaleMode: "manual" as const } : {}) },
+        trigger: { kind: "action" },
+        priority: "same",
+        ...(isBoss ? { footprint: { width: 2, height: 2 }, passRows: 1 } : {}),
+        actionEnemy: {
+          enemyId: enemy.id,
+          ...(isBoss ? { boss: true } : {}),
+          onDefeatSelfSwitch: selfSw,
+          ...(typeof placement.onDefeatSwitchId === "string" && placement.onDefeatSwitchId.length > 0
+            ? { onDefeatSwitchId: placement.onDefeatSwitchId }
+            : {}),
+        },
+        movement: { type: "approach", speed: isBoss ? 3 : 4, frequency: 5, sightRange: enemy.actionProfile?.aggroRange ?? 7 },
+        commands: [],
+      };
+      const defeatedPage: import("@/project/types").EventPage = {
+        id: `${evId}_p2`,
+        name: "처치됨",
+        conditions: [{ kind: "selfSwitch", key: selfSw, value: true }],
+        graphic: { transparent: true },
+        trigger: { kind: "action" },
+        priority: "below",
+        overlapForbidden: false,
+        movement: { type: "fixed", speed: 3, frequency: 3 },
+        commands: [],
+      };
+      const newEvent: import("@/project/types").GameEvent = {
+        id: evId,
+        name: enemy.name,
+        x: px,
+        y: py,
+        trigger: { kind: "action" },
+        commands: [],
+        pages: [combatPage, defeatedPage],
+      };
+      const existingEvIdx = map.events.findIndex((entry) => entry.id === evId);
+      if (existingEvIdx >= 0) map.events[existingEvIdx] = newEvent;
+      else map.events.push(newEvent);
+      placedEventId = evId;
+      notes.push(`맵 '${map.name}' (${px},${py})에 직접 이벤트 ${isBoss ? "보스" : "적"} '${evId}' 배치`);
+      if (map.actionCombat !== true) {
+        map.actionCombat = true;
+      }
+      if (draft.system.actionCombat?.enabled !== true) {
+        draft.system.actionCombat = normalizeActionCombatConfig({
+          ...(draft.system.actionCombat ?? {}),
+          enabled: true,
+          hud: { stamina: true, ...(draft.system.actionCombat?.hud ?? {}) },
+        });
+      }
+    }
+
     return {
       summary: notes.join(" / "),
-      data: { enemyId: enemy.id, actionProfile: enemy.actionProfile ?? null, ...spawnChange },
+      data: { enemyId: enemy.id, actionProfile: enemy.actionProfile ?? null, ...spawnChange, ...(placedEventId ? { placedEventId } : {}) },
       ...(warnings.length > 0 ? { warnings } : {}),
     };
   },
@@ -385,7 +541,172 @@ const setFactions: ToolDefinition = {
   },
 };
 
-export const ACTION_TOOLS: readonly ToolDefinition[] = [setActionCombat, makeActionEnemy, removeFieldSpawn, setFactions];
+const authorTacticsBattle: ToolDefinition = {
+  name: "author_tactics_battle",
+  description: "주 전투 방식을 덮어쓰지 않고 특정 맵 이벤트에서 8×6 전술 격자 SRPG 교전(tacticsBattle: 아군 턴↔적군 턴 이동력+인접 공격 격자 전장)을 한 호출로 배치하거나 기존 이벤트에 연결한다. 승리 시 winSwitchId(또는 자동 생성 스위치)와 셀프스위치 A를 켜 재전투를 막고 승리 후 대사를 둔다.",
+  mode: "write",
+  domains: ["map", "database"],
+  parameters: {
+    type: "object",
+    additionalProperties: false,
+    properties: {
+      mapId: { type: "string", description: "배치할 맵 ID(생략 시 시작 맵)." },
+      eventId: { type: "string", description: "기존 이벤트에 전술 격자전을 입힐 때 지정. 생략 시 x,y에 새 이벤트를 만든다." },
+      name: { type: "string", description: "전술전 지휘관·수문장 이벤트 이름(기본: 전술 수비대장)." },
+      x: { type: "integer", description: "새 이벤트 배치 X 좌표." },
+      y: { type: "integer", description: "새 이벤트 배치 Y 좌표." },
+      troopId: { type: "string", description: "격자 전장에 출격할 적 그룹(troop) ID. 생략 시 enemyIds로 트룹을 자동 생성하거나 첫 트룹을 쓴다." },
+      enemyIds: { type: "array", items: { type: "string" }, maxItems: 6, description: "troopId 생략 시 격자 전장 적 그룹을 구성할 적 ID 목록(1~6기)." },
+      width: { type: "integer", description: "전술 격자 가로 칸 수(기본 8, 범위 5~14)." },
+      height: { type: "integer", description: "전술 격자 세로 칸 수(기본 6, 범위 4~10)." },
+      canLose: { type: "boolean", description: "패배해도 게임 오버 없이 진행할지(기본 false)." },
+      beforeLines: { type: "array", items: { type: "string" }, description: "교전 시작 직전 대사(1~3줄)." },
+      victoryLines: { type: "array", items: { type: "string" }, description: "격자전 승리 직후 대사(1~3줄)." },
+      afterLines: { type: "array", items: { type: "string" }, description: "승리 후 다시 말을 걸었을 때 대사(1~2줄)." },
+      winSwitchId: { type: "string", description: "승리 시 켤 스위치 ID(문 개방·다음 스토리 진행용). 생략 시 자동 생성해 반환한다." },
+      spriteSheetId: { type: "string", description: "새 이벤트 보행 칩셋 ID(기본 tex_easyrpg_charset_monster2 또는 people1)." },
+      pattern: { type: "integer", description: "보행 칩셋 패턴 번호(기본 1)." },
+    },
+  },
+  run(draft, args): ToolExecResult {
+    const errors = validateArgs(authorTacticsBattle.parameters, args);
+    if (errors.length > 0) throw new ToolError(errors.join(" / "), { code: "invalid-args" });
+    const targetMapId = typeof args.mapId === "string" && args.mapId.trim().length > 0 ? args.mapId.trim() : draft.startMapId;
+    const map = requireMap(draft, targetMapId);
+    const gridW = typeof args.width === "number" ? Math.max(5, Math.min(14, Math.trunc(args.width))) : 8;
+    const gridH = typeof args.height === "number" ? Math.max(4, Math.min(10, Math.trunc(args.height))) : 6;
+
+    let troopId = typeof args.troopId === "string" && args.troopId.trim().length > 0 ? args.troopId.trim() : "";
+    const enemyIds = Array.isArray(args.enemyIds)
+      ? args.enemyIds.filter((id): id is string => typeof id === "string" && id.trim().length > 0)
+      : [];
+    if (!troopId && enemyIds.length > 0) {
+      for (const eid of enemyIds) {
+        if (!draft.database.enemies.some((e) => e.id === eid)) {
+          throw new ToolError(`존재하지 않는 enemyId '${eid}'입니다. get_database_records(enemies)로 확인하세요.`, { code: "enemy-not-found" });
+        }
+      }
+      const genId = `troop_tactics_${map.id}_${map.events.length + 1}`;
+      const leadName = draft.database.enemies.find((e) => e.id === enemyIds[0])?.name ?? "전술 부대";
+      const created = normalizeTroopRecord({
+        id: genId,
+        name: `${leadName} 전술대`,
+        enemyIds,
+      });
+      draft.database.troops.push(created);
+      troopId = created.id;
+    }
+    if (!troopId) {
+      troopId = draft.database.troops[0]?.id ?? "";
+    }
+    const troop = draft.database.troops.find((t) => t.id === troopId);
+    if (!troop) {
+      throw new ToolError(`존재하지 않는 troopId '${troopId}'입니다. troopId 또는 enemyIds를 지정하세요.`, { code: "troop-not-found" });
+    }
+
+    const existingEv = typeof args.eventId === "string" && args.eventId.trim().length > 0
+      ? map.events.find((e) => e.id === args.eventId)
+      : undefined;
+    const px = existingEv ? existingEv.x : (typeof args.x === "number" ? Math.trunc(args.x) : Math.floor(map.width / 2));
+    const py = existingEv ? existingEv.y : (typeof args.y === "number" ? Math.trunc(args.y) : Math.floor(map.height / 2));
+    if (px < 0 || py < 0 || px >= map.width || py >= map.height) {
+      throw new ToolError(`좌표 (${px},${py})가 맵 '${map.id}'(${map.width}×${map.height}) 범위를 벗어납니다.`, { code: "out-of-bounds" });
+    }
+
+    const evId = existingEv?.id
+      ?? (typeof args.eventId === "string" && args.eventId.trim().length > 0 ? args.eventId.trim() : `ev_tactics_${px}_${py}`);
+    const evName = (typeof args.name === "string" && args.name.trim().length > 0 ? args.name.trim() : undefined)
+      ?? existingEv?.name
+      ?? `${troop.name}`;
+    const winSwitchId = typeof args.winSwitchId === "string" && args.winSwitchId.trim().length > 0
+      ? args.winSwitchId.trim()
+      : `sw_tactics_won_${evId}`;
+    if (!draft.switches.some((s) => s.id === winSwitchId)) {
+      draft.switches.push({ id: winSwitchId, name: `${evName} 격자전 승리` });
+    }
+
+    const beforeLines = Array.isArray(args.beforeLines) && args.beforeLines.length > 0
+      ? args.beforeLines.filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+      : [`${evName}: 진형을 갖춰라! 이곳을 지나려면 전술 대결에서 승리해야 한다.`];
+    const victoryLines = Array.isArray(args.victoryLines) && args.victoryLines.length > 0
+      ? args.victoryLines.filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+      : [`${evName}의 진형을 무너뜨렸다!`];
+    const afterLines = Array.isArray(args.afterLines) && args.afterLines.length > 0
+      ? args.afterLines.filter((l): l is string => typeof l === "string" && l.trim().length > 0)
+      : [`(${evName}의 부대는 이미 물러났다.)`];
+
+    const victoryBranch: Command[] = [
+      ...victoryLines.map((body): Command => ({ kind: "text", body })),
+      { kind: "setSwitch", switchId: winSwitchId, value: true },
+      { kind: "setSelfSwitch", key: "A", value: true },
+    ];
+    const battleCommands: Command[] = [
+      ...beforeLines.map((body): Command => ({ kind: "text", body })),
+      {
+        kind: "tacticsBattle",
+        troopId: troop.id,
+        width: gridW,
+        height: gridH,
+        canLose: args.canLose === true,
+        victoryBranch,
+      },
+    ];
+
+    const baseGraphic = existingEv?.pages?.[0]?.graphic ?? {
+      sprite: {
+        type: "bundled" as const,
+        id: typeof args.spriteSheetId === "string" && args.spriteSheetId.trim().length > 0
+          ? args.spriteSheetId.trim()
+          : "tex_easyrpg_charset_monster2",
+      },
+      direction: "down" as const,
+      pattern: typeof args.pattern === "number" ? Math.max(0, Math.trunc(args.pattern)) : 1,
+    };
+
+    const p1: EventPage = {
+      id: `${evId}_p1`,
+      name: "전술 격자 교전",
+      conditions: existingEv?.pages?.[0]?.conditions ?? [],
+      graphic: structuredClone(baseGraphic),
+      trigger: { kind: "action" },
+      priority: "same",
+      overlapForbidden: true,
+      movement: { type: "fixed", speed: 3, frequency: 3 },
+      commands: battleCommands,
+    };
+    const p2: EventPage = {
+      id: `${evId}_p2`,
+      name: "격자전 승리 후",
+      conditions: [{ kind: "switch", switchId: winSwitchId, value: true }],
+      graphic: structuredClone(baseGraphic),
+      trigger: { kind: "action" },
+      priority: "same",
+      overlapForbidden: true,
+      movement: { type: "fixed", speed: 3, frequency: 3 },
+      commands: afterLines.map((body): Command => ({ kind: "text", body })),
+    };
+
+    const nextEv: GameEvent = {
+      id: evId,
+      name: evName,
+      x: px,
+      y: py,
+      trigger: { kind: "action" },
+      commands: [],
+      pages: [p1, p2],
+    };
+    const idx = map.events.findIndex((e) => e.id === evId);
+    if (idx >= 0) map.events[idx] = nextEv;
+    else map.events.push(nextEv);
+
+    return {
+      summary: `맵 '${map.name}' (${px},${py})에 ${gridW}×${gridH} 전술 격자 교전 '${evName}'(${troop.id}) 배치 (승리 스위치: ${winSwitchId})`,
+      data: { mapId: map.id, eventId: evId, troopId: troop.id, width: gridW, height: gridH, winSwitchId },
+    };
+  },
+};
+
+export const ACTION_TOOLS: readonly ToolDefinition[] = [setActionCombat, makeActionEnemy, removeFieldSpawn, setFactions, authorTacticsBattle];
 
 function parseSpawnTimePhases(value: unknown): TimePhase[] {
   if (!Array.isArray(value) || value.length === 0 || !value.every(isTimePhase)) {

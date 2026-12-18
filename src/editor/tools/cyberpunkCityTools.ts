@@ -1,4 +1,5 @@
 // 사이버펑크 네온 시티 (cyberpunk_city v1) 야외 구성 도구 — compose_cyberpunk_city_map, link_cyberpunk_city_interior.
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { canMove, isPassable } from "@/project/collision";
 import { isCyberpunkCityTileset } from "@/project/defaults/cyberpunkCity";
 import { cropExtraLayers, setLayerTileAt } from "@/project/mapLayers";
@@ -62,6 +63,7 @@ function writeAndCheck(next: Project, target: GameMap, r: CyberpunkResult): stri
   }
   target.lowerTiles = [...r.lower];
   target.upperTiles = [...r.upper];
+  applyComposerPlacements(target, next.tilesets[target.tilesetId], r.placements);
   const errs: string[] = [];
   const W = target.width;
   if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);

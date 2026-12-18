@@ -1,0 +1,874 @@
+{
+  "code": "W03",
+  "slug": "w03_herbology_forest_grounds",
+  "nameKo": "약초학 온실·금지된 숲·호수·성채 경내",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "w03_b01": {
+      "title": "약초학 온실 화분·마법식물·선반 (10)",
+      "items": [
+        {
+          "id": "wz-w03-hrb-mandrake",
+          "nameKo": "온실 맨드레이크 테라코타 화분 모음",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden greenhouse table lined with terracotta pots sprouting leafy wiggling mandrake roots."
+        },
+        {
+          "id": "wz-w03-hrb-venom-pl",
+          "nameKo": "이빨 달린 마법 식충식물 대형 화분",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy mossy stone planter containing a curled purple-and-emerald snap-vine magical plant."
+        },
+        {
+          "id": "wz-w03-hrb-glow-lily",
+          "nameKo": "달빛 발광 수정 백합 유리 온상",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brass-framed glass bell terrarium glowing with luminous pale-cyan moonlight blossoms."
+        },
+        {
+          "id": "wz-w03-hrb-soil-bin",
+          "nameKo": "온실 배양토·비료 목재 흙통",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slatted timber compost and potting soil bin with iron shovel and burlap peat bags."
+        },
+        {
+          "id": "wz-w03-hrb-tier-rack",
+          "nameKo": "온실 연철 3단 화분 계단 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "White-painted wrought-iron stepped greenhouse stand overflowing with herbs and ivy pots."
+        },
+        {
+          "id": "wz-w03-hrb-water-can",
+          "nameKo": "구리 물뿌리개·호스·원예 도구통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low wooden garden bench holding gleaming copper watering cans, pruning shears, and clay pots."
+        },
+        {
+          "id": "wz-w03-hrb-devil-sn",
+          "nameKo": "온실 철제 우리 덩굴 마법식물",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark-iron trellis cage entangled with thick writhing dark-emerald creeping vines."
+        },
+        {
+          "id": "wz-w03-hrb-seed-cab",
+          "nameKo": "약초 종자·라벨 원목 서랍장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered oak botanical seed cabinet with tiny labeled drawers and dried seed pods."
+        },
+        {
+          "id": "wz-w03-hrb-rain-bar",
+          "nameKo": "온실 빗물받이 오크통·국자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mossy iron-banded oak rain barrel brimming with clear water beside a wooden dipper."
+        },
+        {
+          "id": "wz-w03-hrb-dirt-dc",
+          "nameKo": "온실 바닥 엎질러진 흙·화분조각(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable greenhouse floor decal of spilled dark potting soil and broken terracotta shards.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b02": {
+      "title": "금지된 숲 고목·발광버섯·마법덩굴 (10)",
+      "items": [
+        {
+          "id": "wz-w03-fst-ancient-tr",
+          "nameKo": "금지된 숲 뒤틀린 고대 마법 참나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Gnarled ancient dark-bark forest oak with sprawling roots and dense layered emerald canopy."
+        },
+        {
+          "id": "wz-w03-fst-pine-dark",
+          "nameKo": "금지된 숲 짙은 침엽수 거목",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Tall dark-needle primeval spruce tree with mossy trunk and cool deep forest shadows."
+        },
+        {
+          "id": "wz-w03-fst-glow-mush",
+          "nameKo": "숲속 푸른 발광 거대 버섯 군락",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of oversized luminous cyan-and-indigo spotted magical toadstools on mossy loam."
+        },
+        {
+          "id": "wz-w03-fst-hollow-lg",
+          "nameKo": "이끼 덮인 쓰러진 고목 통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen hollow mossy forest log sprouting tiny golden fungi and woodland ferns."
+        },
+        {
+          "id": "wz-w03-fst-spider-wb",
+          "nameKo": "금지된 숲 거대 거미줄 고사목",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Twisted dead forest branches draped in thick silvery-white giant spider webbing."
+        },
+        {
+          "id": "wz-w03-fst-fairy-rg",
+          "nameKo": "요정 버섯 원형 고리 군락(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable forest floor decal forming a neat fairy ring of pale red-capped mushrooms.",
+          "decal": true
+        },
+        {
+          "id": "wz-w03-fst-moon-bush",
+          "nameKo": "은빛 열매 맺힌 마법 숲 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dense dark forest shrub dotted with shimmering pale-blue moonberries."
+        },
+        {
+          "id": "wz-w03-fst-moss-rock",
+          "nameKo": "고대 덩굴 감긴 이끼 거석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Large weathered granite forest boulder draped in emerald moss and creeping ivy."
+        },
+        {
+          "id": "wz-w03-fst-lantern-tr",
+          "nameKo": "숲길 등불 매달린 나무 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crooked timber forest trail post hung with a warm glowing brass lantern."
+        },
+        {
+          "id": "wz-w03-fst-root-dc",
+          "nameKo": "금지된 숲 땅 위로 솟은 나무뿌리(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable forest trail decal of gnarled mossy surface roots and fallen pine needles.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b03": {
+      "title": "신비동물 사육장·둥지·먹이통·울타리 (10)",
+      "items": [
+        {
+          "id": "wz-w03-cr-hippo-nest",
+          "nameKo": "히포그리프 짚·나뭇가지 거대 둥지",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Large woven circular nest of twigs, golden straw, and silver feathers on forest earth."
+        },
+        {
+          "id": "wz-w03-cr-paddock-fn",
+          "nameKo": "사육장 통나무 가로 목책 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy split-rail timber paddock fence with lashed posts and stone footings."
+        },
+        {
+          "id": "wz-w03-cr-paddock-gt",
+          "nameKo": "신비동물 사육장 이중 나무 문",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy double timber ranch gate with wrought-iron hinges and hanging warning plaque."
+        },
+        {
+          "id": "wz-w03-cr-meat-trough",
+          "nameKo": "신비동물 먹이 석조 구유·양동이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved stone animal feeding trough filled with hay and iron water pail beside it."
+        },
+        {
+          "id": "wz-w03-cr-saddle-rk",
+          "nameKo": "비행 생물 가죽 안장·고삐 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden trestle stand holding an ornate strapped leather winged-beast saddle."
+        },
+        {
+          "id": "wz-w03-cr-crate-beast",
+          "nameKo": "신비동물 운송 철제 보강 나무 우리",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy iron-reinforced timber transport crate with breathing slits and warning stencils."
+        },
+        {
+          "id": "wz-w03-cr-unicorn-sh",
+          "nameKo": "유니콘 은빛 샘물 돌물웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Moss-rimmed natural forest spring basin shimmering with luminous silver-cyan water."
+        },
+        {
+          "id": "wz-w03-cr-niffler-br",
+          "nameKo": "보물 모으는 신비동물 굴·동전더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mossy earthen burrow mound beneath tree roots glinting with pilfered gold coins."
+        },
+        {
+          "id": "wz-w03-cr-hay-stack",
+          "nameKo": "사육장 황금 건초 원뿔 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall stacked golden hay mound with a wooden pitchfork leaning against it."
+        },
+        {
+          "id": "wz-w03-cr-claw-dc",
+          "nameKo": "사육장 바닥 발톱·말발굽 자국(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable mud decal stamped with giant talons and hoof prints.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b04": {
+      "title": "검은 호수 부두·나룻배·갈대·돌다리 (10)",
+      "items": [
+        {
+          "id": "wz-w03-lk-pier-sec",
+          "nameKo": "검은 호수 이끼 낀 목조 선착장 잔교",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered plank wooden lakeside pier supported on dark mossy pilings with mooring cleats."
+        },
+        {
+          "id": "wz-w03-lk-rowboat",
+          "nameKo": "검은 호수 나무 노·등불 나룻배",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark-timber flat-bottomed school lake boat with wooden oars and brass bow lantern."
+        },
+        {
+          "id": "wz-w03-lk-dock-lamp",
+          "nameKo": "선착장 밧줄 감긴 등불 계류 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy timber mooring piling wrapped with coiled hemp rope and topped by a glowing lantern."
+        },
+        {
+          "id": "wz-w03-lk-stone-br",
+          "nameKo": "호수 개울 고딕 아치 돌다리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Humped grey cobblestone footbridge with low crenellated parapets and mossy keystones."
+        },
+        {
+          "id": "wz-w03-lk-reeds",
+          "nameKo": "검은 호수 물가 갈대·부들 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tall lakeside cattails and swaying dark-green reeds emerging from shallow pebbles."
+        },
+        {
+          "id": "wz-w03-lk-lilypads",
+          "nameKo": "호수 수련 잎·하얀 연꽃 무리(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable water-surface decal of clustered green lily pads and pale white blossoms.",
+          "decal": true
+        },
+        {
+          "id": "wz-w03-lk-boathouse-r",
+          "nameKo": "선착장 나무 노·구명환 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Lakeside wooden rack holding spare oars, coiled mooring rope, and brass bell."
+        },
+        {
+          "id": "wz-w03-lk-mer-statue",
+          "nameKo": "호수 물가 인어 석조 분수 조각상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy carved stone statue of a lake merperson holding a carved stone trident."
+        },
+        {
+          "id": "wz-w03-lk-shore-rock",
+          "nameKo": "검은 호수 물가 이끼 바위 무더기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of damp slate lakeside boulders fringed with dark moss and pebbles."
+        },
+        {
+          "id": "wz-w03-lk-ripples-dc",
+          "nameKo": "호수 수면 잔물결 반짝임(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable calm water surface glint and gentle ripple decal.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b05": {
+      "title": "퀴디치 경기장·락커룸·응원깃발·벤치 (10)",
+      "items": [
+        {
+          "id": "wz-w03-st-scoreboard",
+          "nameKo": "퀴디치 경기장 대형 점수 전광탑",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall timber stadium scoreboard framed with brass trim and flipping house-score panels."
+        },
+        {
+          "id": "wz-w03-st-commentary",
+          "nameKo": "경기장 해설위원 목조 방송 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Canopied wooden commentator box with brass megaphone horn and draped house bunting."
+        },
+        {
+          "id": "wz-w03-st-banner-red",
+          "nameKo": "사자 기숙사 붉은 경기장 깃대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden stadium flagpole flying a bold crimson-and-gold pennant."
+        },
+        {
+          "id": "wz-w03-st-banner-grn",
+          "nameKo": "뱀 기숙사 초록 경기장 깃대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden stadium flagpole flying a bold emerald-and-silver pennant."
+        },
+        {
+          "id": "wz-w03-st-banner-blu",
+          "nameKo": "독수리 기숙사 파란 경기장 깃대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden stadium flagpole flying a bold sapphire-and-bronze pennant."
+        },
+        {
+          "id": "wz-w03-st-banner-ylw",
+          "nameKo": "오소리 기숙사 노란 경기장 깃대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden stadium flagpole flying a bold gold-and-black pennant."
+        },
+        {
+          "id": "wz-w03-st-locker",
+          "nameKo": "퀴디치 선수 락커룸 원목 사물함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Row of slatted oak team lockers storing broomsticks, pads, and folded team robes."
+        },
+        {
+          "id": "wz-w03-st-team-bench",
+          "nameKo": "퀴디치 경기장 선수 대기 벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long covered timber sideline team bench with water jug and spare beater bats."
+        },
+        {
+          "id": "wz-w03-st-chalk-box",
+          "nameKo": "경기장 잔디 백선 도포 수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two-wheeled wooden field line-marker cart filled with white chalk powder."
+        },
+        {
+          "id": "wz-w03-st-pitch-ln",
+          "nameKo": "경기장 잔디 중앙 백선 원(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable crisp white chalk center-circle marking for a grass Quidditch pitch.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b06": {
+      "title": "마법 정원·분수·미로생울타리·해시계 (10)",
+      "items": [
+        {
+          "id": "wz-w03-grd-hedge-w",
+          "nameKo": "마법 미로 높은 사각 생울타리 벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall dense clipped yew hedge wall dusted with tiny pale flowers and stone curb."
+        },
+        {
+          "id": "wz-w03-grd-hedge-ar",
+          "nameKo": "정원 생울타리 아치 통로 입구",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sculpted green topiary archway framing a cobbled garden entrance."
+        },
+        {
+          "id": "wz-w03-grd-topiary",
+          "nameKo": "사자·부엉이 모양 정원 토피어리",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Manicured emerald bush sculpted into a perched owl sitting on a carved stone plinth."
+        },
+        {
+          "id": "wz-w03-grd-sundial",
+          "nameKo": "안뜰 청동·대리석 마법 해시계",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Octagonal limestone pedestal topped with an engraved bronze sundial gnomon."
+        },
+        {
+          "id": "wz-w03-grd-gazebo",
+          "nameKo": "성채 정원 연철 유리 팔각 정자",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Airy wrought-iron gothic garden pavilion with dark slate cupola roof and stone floor."
+        },
+        {
+          "id": "wz-w03-grd-rose-arch",
+          "nameKo": "붉은 장미 덩굴 연철 정원 아치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved black wrought-iron garden trellis covered in blooming crimson climbing roses."
+        },
+        {
+          "id": "wz-w03-grd-stone-bn",
+          "nameKo": "정원 조각 석조 반원형 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered pale-stone curved courtyard bench shaded by small mossy base tufts."
+        },
+        {
+          "id": "wz-w03-grd-birdbath",
+          "nameKo": "정원 조각 석조 새 목욕 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved limestone pedestal basin filled with clear blue rainwater."
+        },
+        {
+          "id": "wz-w03-grd-flowerbed",
+          "nameKo": "정원 석조 테두리 라벤더·장미 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low cut-stone rectangular garden bed bursting with purple lavender and white roses."
+        },
+        {
+          "id": "wz-w03-grd-step-dc",
+          "nameKo": "정원 잔디 위 둥근 석조 디딤돌(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable row of mossy weathered flat limestone garden stepping stones.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b07": {
+      "title": "숲지기 오두막·호박밭·장작·마법가마솥 (10)",
+      "items": [
+        {
+          "id": "wz-w03-hut-pumpkin-p",
+          "nameKo": "숲지기 텃밭 거대 황금 호박 무리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush creeping pumpkin patch bearing oversized plump orange magical prize pumpkins."
+        },
+        {
+          "id": "wz-w03-hut-woodpile",
+          "nameKo": "오두막 처마 밑 장작 더미·도끼",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neatly stacked split oak firewood under a small plank roof beside a chopping stump and axe."
+        },
+        {
+          "id": "wz-w03-hut-scarecrow",
+          "nameKo": "호박밭 마법사 모자 허수아비",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Straw-stuffed wooden scarecrow wearing a tattered black robe and pointed wizard hat."
+        },
+        {
+          "id": "wz-w03-hut-well",
+          "nameKo": "오두막 이끼 낀 석조 두레박 우물",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Round cobblestone farm well with timber shingle roof, windlass rope, and oak bucket."
+        },
+        {
+          "id": "wz-w03-hut-doghouse",
+          "nameKo": "사냥개 거대 통나무 개집·밥그릇",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy plank kennel with pitched dark-wood roof, straw bedding, and iron water bowl."
+        },
+        {
+          "id": "wz-w03-hut-cauldron",
+          "nameKo": "오두막 마당 삼각대 야외 가마솥",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy iron stew kettle hung on a wooden tripod over a crackling stone campfire."
+        },
+        {
+          "id": "wz-w03-hut-wheelbar",
+          "nameKo": "텃밭 흙·호박 실은 나무 외바퀴 수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered timber garden wheelbarrow loaded with orange pumpkins and a hand trowel."
+        },
+        {
+          "id": "wz-w03-hut-washline",
+          "nameKo": "오두막 마당 빨랫줄·로브 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Twin wooden posts strung with rope drying oversized patched cloaks and blankets."
+        },
+        {
+          "id": "wz-w03-hut-stone-wl",
+          "nameKo": "오두막 밭 낮은 돌담 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic dry-stacked grey fieldstone garden wall dotted with moss tufts."
+        },
+        {
+          "id": "wz-w03-hut-straw-dc",
+          "nameKo": "오두막 마당 흩어진 짚·낙엽(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable farmyard decal of scattered golden straw wisps and autumn leaves.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b08": {
+      "title": "고대 룬 유적·스톤헨지·부유수정·제단 (10)",
+      "items": [
+        {
+          "id": "wz-w03-ruin-arch",
+          "nameKo": "고대 마법 스톤헨지 거석 삼석문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Monumental weathered granite standing-stone trilithon arch carved with faint glowing runes."
+        },
+        {
+          "id": "wz-w03-ruin-obelisk",
+          "nameKo": "이끼 낀 고대 룬 석조 오벨리스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall cracked monolith etched with shimmering pale-cyan ancient arcane glyphs."
+        },
+        {
+          "id": "wz-w03-ruin-pillar-b",
+          "nameKo": "부러진 고딕 대리석 폐허 기둥",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Fractured stone temple column base surrounded by mossy marble rubble."
+        },
+        {
+          "id": "wz-w03-ruin-altar",
+          "nameKo": "숲속 폐허 고대 달빛 석조 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Moss-covered carved stone altar slab glowing softly at its etched lunar crest."
+        },
+        {
+          "id": "wz-w03-ruin-waystone",
+          "nameKo": "부유 에테르 결정 고대 경계석",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ringed rune stone base levitating a faceted glowing turquoise mana crystal."
+        },
+        {
+          "id": "wz-w03-ruin-wall",
+          "nameKo": "무너진 고대 성채 이끼 돌벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Jagged ruined castle wall section overgrown with dark ivy and scattered stones."
+        },
+        {
+          "id": "wz-w03-ruin-statue",
+          "nameKo": "풍화된 날개 달린 석조 수호상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ancient moss-streaked stone guardian statue missing half a wing on a cracked plinth."
+        },
+        {
+          "id": "wz-w03-ruin-brazier",
+          "nameKo": "유적지 꺼지지 않는 푸른 화로대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered stone pedestal basin burning with eternal pale-cyan mystical fire."
+        },
+        {
+          "id": "wz-w03-ruin-chest",
+          "nameKo": "유적 속 이끼 낀 고대 철제 보물함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ancient rusted-iron and oak chest half-buried in moss with glowing rune clasp."
+        },
+        {
+          "id": "wz-w03-ruin-slab-dc",
+          "nameKo": "폐허 바닥 금 간 룬 석판(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable cracked ancient floor flagstones with faint recessed rune grooves.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b09": {
+      "title": "마법 역·증기기관차 플랫폼·짐수레 (10)",
+      "items": [
+        {
+          "id": "wz-w03-stn-trolley",
+          "nameKo": "9와 4분의 3 승강장 가방·새장 짐수레",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brass luggage trolley stacked with leather wizard trunk, books, and white owl cage."
+        },
+        {
+          "id": "wz-w03-stn-clock",
+          "nameKo": "마법 기차역 주철 양면 승강장 시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark-green cast-iron station post with ornate double-sided Victorian clockface."
+        },
+        {
+          "id": "wz-w03-stn-bench",
+          "nameKo": "승강장 고딕 주철·원목 대기 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic British railway station oak slat bench with scrolled cast-iron armrests."
+        },
+        {
+          "id": "wz-w03-stn-sign",
+          "nameKo": "호그스미드 역 목재 승강장 역명판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cream-and-crimson wooden railway station nameplate board mounted on twin posts."
+        },
+        {
+          "id": "wz-w03-stn-lamp",
+          "nameKo": "기차역 승강장 쌍등 빅토리아 가로등",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate dark-green iron station lamppost topped with twin glowing globe lanterns."
+        },
+        {
+          "id": "wz-w03-stn-ticket",
+          "nameKo": "마법역 목조 매표소·개찰 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Small Victorian timber station ticket booth with barred brass window and slate awning."
+        },
+        {
+          "id": "wz-w03-stn-signal",
+          "nameKo": "철로변 붉은 팔목 기계식 신호기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall iron railway semaphore signal post with red-and-white arm and glowing signal lamp."
+        },
+        {
+          "id": "wz-w03-stn-coal-bin",
+          "nameKo": "증기기관차 석탄 보급 벙커·삽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy timber station coal bunker brimming with dark glistening coal lumps and shovel."
+        },
+        {
+          "id": "wz-w03-stn-water-cr",
+          "nameKo": "증기기관차 주철 급수 기둥 크레인",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall cast-iron railway water tower crane with hinged canvas filler spout."
+        },
+        {
+          "id": "wz-w03-stn-track-dc",
+          "nameKo": "증기기관차 침목·철제 선로(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable horizontal standard-gauge iron railway tracks on weathered timber sleepers.",
+          "decal": true
+        }
+      ]
+    },
+    "w03_b10": {
+      "title": "야외 캠핑·마법천막·모닥불·바닥데칼 (10)",
+      "items": [
+        {
+          "id": "wz-w03-cmp-wiz-tent",
+          "nameKo": "퀴디치 월드컵 줄무늬 마법 천막",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Conical crimson-and-gold striped medieval canvas wizard tent with fluttering pennant."
+        },
+        {
+          "id": "wz-w03-cmp-grn-tent",
+          "nameKo": "탐험대 에메랄드 뾰족 캠핑 천막",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pointed dark-emerald canvas pavilion tent with guy ropes and glowing lantern inside."
+        },
+        {
+          "id": "wz-w03-cmp-campfire",
+          "nameKo": "돌 두른 야외 모닥불·주전자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ring of river stones encircling a warm crackling campfire with copper kettle."
+        },
+        {
+          "id": "wz-w03-cmp-log-seat",
+          "nameKo": "모닥불 주변 껍질 벗긴 통나무 의자",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Rough-hewn timber log bench sitting beside a folded tartan wool camp blanket."
+        },
+        {
+          "id": "wz-w03-cmp-supply",
+          "nameKo": "야영지 식량 궤짝·가죽 배낭 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Travelers camp stack of strapped leather rucksack, rolled bedroll, and wooden crate."
+        },
+        {
+          "id": "wz-w03-cmp-post-sgn",
+          "nameKo": "야영지 마법 보호 결계 말뚝",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved rune-topped wooden camp perimeter stake emitting a faint protective spark."
+        },
+        {
+          "id": "wz-w03-cmp-picnic",
+          "nameKo": "성채 잔디밭 체크무늬 피크닉 돗자리",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable red-and-cream tartan picnic blanket laid with wicker basket and apple pie.",
+          "decal": true
+        },
+        {
+          "id": "wz-w03-cmp-leaves",
+          "nameKo": "경내 잔디 위 단풍·낙엽 무리(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of crisp scattered amber and russet autumn oak leaves.",
+          "decal": true
+        },
+        {
+          "id": "wz-w03-cmp-snow-pt",
+          "nameKo": "겨울 잔디 위 눈 뭉치·발자국(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of light snowdrifts and boot tracks.",
+          "decal": true
+        },
+        {
+          "id": "wz-w03-cmp-flower-p",
+          "nameKo": "성채 언덕 들꽃·민들레 무리(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of dainty yellow, white, and blue wildflower blossoms.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

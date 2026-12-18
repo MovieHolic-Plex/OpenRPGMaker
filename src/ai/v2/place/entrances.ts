@@ -27,6 +27,13 @@ const LAYERS = ["lowerTiles", "lowerOverlayTiles", "upperTiles", "upperOverlayTi
 /** 쓰기 도구가 타일셋을 복제하므로 객체가 아니라 id·크기로 기억한다. */
 const cache = new Map<string, Map<number, string>>();
 
+/** 통과형 아치·성문·다리(걸어서 지나가는 통로)가 아니라 건물 안으로 들어가는 문인가. */
+function isPassThroughPart(partId: string | undefined): boolean {
+  if (!partId) return false;
+  const low = partId.toLowerCase();
+  return low === "walk" || low === "gate" || low.startsWith("gate-") || low.startsWith("postern");
+}
+
 /** 키트의 entrance 부품 칸에 놓이는 그림 타일 → 그 키트 이름. 그 칸 밑에 깔리는 땅 타일(걷는 바닥)은 문 그림이 아니다. */
 function entranceTiles(tileset: TilesetDef | undefined): Map<number, string> {
   const kits = ((tileset as { structureKits?: readonly Kit[] } | undefined)?.structureKits ?? []) as readonly Kit[];
@@ -35,15 +42,33 @@ function entranceTiles(tileset: TilesetDef | undefined): Map<number, string> {
   const hit = cache.get(key);
   if (hit) return hit;
   const out = new Map<number, string>();
+  const isSolidDoorTile = (t: number | undefined): t is number => {
+    if (typeof t !== "number" || t < 0) return false;
+    const m = meta[t];
+    if (m && (m.passage === "passable" || m.role === "terrain" || m.role === "empty")) return false;
+    return true;
+  };
   for (const kit of kits) for (const part of kit.parts ?? []) {
     if (part.kind !== "entrance" || typeof part.dx !== "number" || typeof part.dy !== "number") continue;
-    for (let y = part.dy; y < part.dy + (part.h ?? 1); y++) for (let x = part.dx; x < part.dx + (part.w ?? 1); x++) {
+    const w = part.w ?? 1, h = part.h ?? 1;
+    let added = false;
+    for (let y = part.dy; y < part.dy + h; y++) for (let x = part.dx; x < part.dx + w; x++) {
       const row = kit.rows?.[y];
       for (const t of [row?.tiles?.[x], row?.upperTiles?.[x]]) {
-        if (typeof t !== "number" || t < 0 || out.has(t)) continue;
-        const m = meta[t];
-        if (m && (m.passage === "passable" || m.role === "terrain" || m.role === "empty")) continue;
+        if (!isSolidDoorTile(t) || out.has(t)) continue;
         out.set(t, String(kit.name ?? kit.id ?? ""));
+        added = true;
+      }
+    }
+    // 조선(joseon_baram)·버들항 v5 건물(bd-v5-bld-*)처럼 entrance 부품이 문 바로 앞 디딤돌(passable) 칸에 찍힌 키트:
+    // 바로 위 칸(part.dy - 1)의 막힌 문 그림 타일을 건물 문으로 등록해 buildingEntrances·isEntranceArt 가 모두 잡히게 한다.
+    if (!added && part.dy > 0 && !isPassThroughPart((part as { id?: string }).id)) {
+      const aboveRow = kit.rows?.[part.dy - 1];
+      for (let x = part.dx; x < part.dx + w; x++) {
+        for (const t of [aboveRow?.tiles?.[x], aboveRow?.upperTiles?.[x]]) {
+          if (!isSolidDoorTile(t) || out.has(t)) continue;
+          out.set(t, String(kit.name ?? kit.id ?? ""));
+        }
       }
     }
   }
@@ -77,6 +102,20 @@ export function buildingEntrances(project: Project, map: GameMap): Entrance[] {
 type RoomTiles = { readonly doors: ReadonlySet<number>; readonly stairs: ReadonlySet<number>; readonly seats: ReadonlySet<number>; readonly windows: ReadonlySet<number> };
 const roomCache = new Map<string, RoomTiles>();
 
+const hasLowerWord = (text: string, word: string): boolean => {
+  let from = 0;
+  const isAlpha = (c: string) => c >= "a" && c <= "z";
+  while (from <= text.length - word.length) {
+    const idx = text.indexOf(word, from);
+    if (idx < 0) return false;
+    const before = idx > 0 ? text[idx - 1]! : "";
+    const after = idx + word.length < text.length ? text[idx + word.length]! : "";
+    if (!isAlpha(before) && !isAlpha(after)) return true;
+    from = idx + 1;
+  }
+  return false;
+};
+
 function roomKitTiles(tileset: TilesetDef | undefined): RoomTiles {
   const S = roomSpecOf(tileset);
   const key = `${tileset?.id}|${S ? Object.keys(S.objects).length : 0}`;
@@ -84,9 +123,8 @@ function roomKitTiles(tileset: TilesetDef | undefined): RoomTiles {
   if (hit) return hit;
   const doors = new Set<number>(), stairs = new Set<number>(), seats = new Set<number>(), windows = new Set<number>();
   for (const [id, d] of Object.entries(S?.objects ?? {})) {
-    // 창 = 갈래가 window 이거나, 벽에 거는 기물인데 키트가 붙인 이름(id)이 window 인 것(「tall stained window」 — 이름표는 「큰 색유리창」 한 낱말이다).
     const into = d.stairs ? stairs : d.kind === "door" || d.kind === "sidedoor" || d.use?.includes("travel") ? doors
-      : d.use?.includes("sit") ? seats : d.category === "window" || (d.kind === "hang" && /(^|[^a-z])window($|[^a-z])/u.test(id)) ? windows : undefined;
+      : d.use?.includes("sit") ? seats : d.category === "window" || (d.kind === "hang" && hasLowerWord(id, "window")) ? windows : undefined;
     if (into) for (const cell of d.cells) { const t = cell[2]; if (typeof t === "number" && t >= 0) into.add(t); }
   }
   const out = { doors, stairs, seats, windows };

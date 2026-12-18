@@ -42,7 +42,7 @@ export const HIGHLIGHT_LIMIT = 5;
 /** 이 메시지들은 릴리스 노트에서 뺀다 — 이력 자체를 서술할 뿐 사용자에게 하는 약속이 아니다. */
 const SKIP_PATTERNS = [/^merge\b/i, /^chore\(release\)/i, /^revert "merge/i];
 
-const TYPE_RANK = { feat: 0, fix: 1, perf: 2 };
+const TYPE_RANK = { feat: 0, fix: 1, perf: 2, revert: 3 };
 
 export const RELEASE_KINDS = ["major", "minor", "patch"];
 
@@ -233,7 +233,7 @@ function highlightScore(item) {
  */
 export function pickHighlights(items, { limit = HIGHLIGHT_LIMIT } = {}) {
   const pool = (items ?? []).filter(
-    (item) => item.breaking || item.type === "feat" || item.type === "fix" || item.type === "perf",
+    (item) => item.breaking || item.type === "feat" || item.type === "fix" || item.type === "perf" || item.type === "revert",
   );
   const ranked = pool.map((item, index) => ({ item, index })).sort((a, b) => {
     const score = highlightScore(a.item) - highlightScore(b.item);
@@ -336,10 +336,10 @@ export function bumpVersion(version, kind) {
  * 문서·테스트·잡무만 쌓였으면 null 이다.
  * 규약 밖 메시지는 PATCH 로 센다.
  */
-export function decideReleaseKind(commits) {
+export function decideReleaseKind(commits, { hasShippedAppChanges = false } = {}) {
   const items = collectReleaseItems(commits);
-  if (items.length === 0) return null;
+  if (items.length === 0) return hasShippedAppChanges ? "patch" : null;
   if (items.some((item) => item.breaking || item.type === "feat")) return "minor";
-  const patchy = items.some((item) => item.type === null || ["fix", "perf", "refactor"].includes(item.type));
-  return patchy ? "patch" : null;
+  const patchy = items.some((item) => item.type === null || ["fix", "perf", "refactor", "revert"].includes(item.type));
+  return patchy || hasShippedAppChanges ? "patch" : null;
 }

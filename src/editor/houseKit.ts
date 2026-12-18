@@ -299,6 +299,26 @@ export interface RectHouseStampResult {
   /** 문 배치 권장 위치(남쪽 벽 하단 중앙). */
   readonly doorAt?: { readonly x: number; readonly y: number };
   readonly height?: number;
+  /** 시공된 건물의 외접 사각형(인라인 조립 기물 배치 기록용). */
+  readonly rect?: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
+}
+
+/** 날개 사각형 목록의 외접 사각형을 계산한다. 날개가 비었으면 null. */
+export function footprintHouseBounds(
+  wings: readonly FootprintWing[],
+): { readonly x: number; readonly y: number; readonly w: number; readonly h: number } | null {
+  if (wings.length === 0) return null;
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const wing of wings) {
+    if (wing.x < minX) minX = wing.x;
+    if (wing.y < minY) minY = wing.y;
+    if (wing.x + wing.w > maxX) maxX = wing.x + wing.w;
+    if (wing.y + wing.h > maxY) maxY = wing.y + wing.h;
+  }
+  return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
 }
 
 export function rectHouseHeight(
@@ -870,7 +890,8 @@ export function stampFootprintHouseKit(map: GameMap, plan: FootprintHousePlan): 
       }));
     }
   }
-  return { ok: true, doorAt };
+  const rect = footprintHouseBounds(plan.wings) ?? undefined;
+  return { ok: true, doorAt, ...(rect ? { rect } : {}) };
 }
 
 function upsertEvent(map: GameMap, event: GameEvent): void {
@@ -963,5 +984,5 @@ export function stampRectHouseKit(map: GameMap, plan: RectHousePlan): RectHouseS
     ? [{ x0: left, x1: right, y: wallTopY }]
     : rectWallWindowRuns(left, right, wallTopY, plan.stories), plan.windows, doorAt);
 
-  return { ok: true, doorAt, height };
+  return { ok: true, doorAt, height, rect: { x: plan.x, y: plan.y, w: plan.width, h: height } };
 }

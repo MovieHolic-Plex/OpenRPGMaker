@@ -1,0 +1,5069 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "고딕 저택 홀·지하묘·공동묘지 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 고딕 저택 홀·지하묘·공동묘지 기물 20종 (20종, gothic-manor.json)",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_fantasy-280-t3-gothic": {
+        "id": "tex_fantasy-280-t3-gothic",
+        "name": "fantasy-280-t3-gothic.png",
+        "kind": "tileset",
+        "blob": "c7bc2fa2c4219ae769f23f1a94e477fe127ce083b8b2776d2e6fbab71e44580e",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 96,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 141
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-280-t3-gothic": {
+        "id": "ts_fantasy-280-t3-gothic",
+        "name": "고딕 저택 홀·지하묘·공동묘지 기물 20종",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-280-t3-gothic"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 141,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (1,1)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (2,1)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (3,1)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (4,1)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (1,2)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (2,2)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (3,2)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (4,2)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (1,3)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (2,3)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (3,3)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 파이프와 진홍 벨벳 고딕 오르간 (4,3)",
+            "description": "Part of kit gm-ogv2-pipe-organ-crimson-velvet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "오르간",
+              "파이프오르간",
+              "악기",
+              "뱀파이어",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "진홍 공단 안감 흑장미 뱀파이어 관 (1,1)",
+            "description": "Part of kit gm-ogv2-vampire-rose-coffin-open. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "관",
+              "뱀파이어",
+              "지하묘",
+              "장미",
+              "침구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "진홍 공단 안감 흑장미 뱀파이어 관 (2,1)",
+            "description": "Part of kit gm-ogv2-vampire-rose-coffin-open. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "관",
+              "뱀파이어",
+              "지하묘",
+              "장미",
+              "침구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "진홍 공단 안감 흑장미 뱀파이어 관 (1,2)",
+            "description": "Part of kit gm-ogv2-vampire-rose-coffin-open. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "관",
+              "뱀파이어",
+              "지하묘",
+              "장미",
+              "침구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "진홍 공단 안감 흑장미 뱀파이어 관 (2,2)",
+            "description": "Part of kit gm-ogv2-vampire-rose-coffin-open. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "관",
+              "뱀파이어",
+              "지하묘",
+              "장미",
+              "침구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "진홍 공단 안감 흑장미 뱀파이어 관 (1,3)",
+            "description": "Part of kit gm-ogv2-vampire-rose-coffin-open. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "관",
+              "뱀파이어",
+              "지하묘",
+              "장미",
+              "침구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "진홍 공단 안감 흑장미 뱀파이어 관 (2,3)",
+            "description": "Part of kit gm-ogv2-vampire-rose-coffin-open. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "관",
+              "뱀파이어",
+              "지하묘",
+              "장미",
+              "침구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창백한 백작 부부 은장 초상화 쌍 (1,1)",
+            "description": "Part of kit gm-ogv2-ancestor-cursed-portrait-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "초상화",
+              "액자",
+              "백작",
+              "벽장식",
+              "고딕저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창백한 백작 부부 은장 초상화 쌍 (2,1)",
+            "description": "Part of kit gm-ogv2-ancestor-cursed-portrait-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "초상화",
+              "액자",
+              "백작",
+              "벽장식",
+              "고딕저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창백한 백작 부부 은장 초상화 쌍 (3,1)",
+            "description": "Part of kit gm-ogv2-ancestor-cursed-portrait-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "초상화",
+              "액자",
+              "백작",
+              "벽장식",
+              "고딕저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창백한 백작 부부 은장 초상화 쌍 (1,2)",
+            "description": "Part of kit gm-ogv2-ancestor-cursed-portrait-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "초상화",
+              "액자",
+              "백작",
+              "벽장식",
+              "고딕저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창백한 백작 부부 은장 초상화 쌍 (2,2)",
+            "description": "Part of kit gm-ogv2-ancestor-cursed-portrait-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "초상화",
+              "액자",
+              "백작",
+              "벽장식",
+              "고딕저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창백한 백작 부부 은장 초상화 쌍 (3,2)",
+            "description": "Part of kit gm-ogv2-ancestor-cursed-portrait-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "초상화",
+              "액자",
+              "백작",
+              "벽장식",
+              "고딕저택"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 촛농 흐르는 칠지 은제 대촛대 (1,1)",
+            "description": "Part of kit gm-ogv2-silver-candelabra-floor-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "촛대",
+              "대촛대",
+              "은촛대",
+              "조명",
+              "양초"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 촛농 흐르는 칠지 은제 대촛대 (1,2)",
+            "description": "Part of kit gm-ogv2-silver-candelabra-floor-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "촛대",
+              "대촛대",
+              "은촛대",
+              "조명",
+              "양초"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 촛농 흐르는 칠지 은제 대촛대 (1,3)",
+            "description": "Part of kit gm-ogv2-silver-candelabra-floor-tall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "촛대",
+              "대촛대",
+              "은촛대",
+              "조명",
+              "양초"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은해골 마개 약병 흑단 비약 진열장 (1,1)",
+            "description": "Part of kit gm-ogv2-apothecary-poison-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "약장",
+              "진열장",
+              "비약",
+              "독약병",
+              "연금술"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은해골 마개 약병 흑단 비약 진열장 (2,1)",
+            "description": "Part of kit gm-ogv2-apothecary-poison-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "약장",
+              "진열장",
+              "비약",
+              "독약병",
+              "연금술"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은해골 마개 약병 흑단 비약 진열장 (3,1)",
+            "description": "Part of kit gm-ogv2-apothecary-poison-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "약장",
+              "진열장",
+              "비약",
+              "독약병",
+              "연금술"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은해골 마개 약병 흑단 비약 진열장 (1,2)",
+            "description": "Part of kit gm-ogv2-apothecary-poison-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "약장",
+              "진열장",
+              "비약",
+              "독약병",
+              "연금술"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은해골 마개 약병 흑단 비약 진열장 (2,2)",
+            "description": "Part of kit gm-ogv2-apothecary-poison-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "약장",
+              "진열장",
+              "비약",
+              "독약병",
+              "연금술"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은해골 마개 약병 흑단 비약 진열장 (3,2)",
+            "description": "Part of kit gm-ogv2-apothecary-poison-cabinet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "약장",
+              "진열장",
+              "비약",
+              "독약병",
+              "연금술"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 거미줄 걸린 고풍 흑단 물레 (1,1)",
+            "description": "Part of kit gm-ogv2-spiderweb-spinning-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "물레",
+              "거미줄",
+              "흑단가구",
+              "방적기",
+              "고딕소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 거미줄 걸린 고풍 흑단 물레 (2,1)",
+            "description": "Part of kit gm-ogv2-spiderweb-spinning-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "물레",
+              "거미줄",
+              "흑단가구",
+              "방적기",
+              "고딕소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 거미줄 걸린 고풍 흑단 물레 (1,2)",
+            "description": "Part of kit gm-ogv2-spiderweb-spinning-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "물레",
+              "거미줄",
+              "흑단가구",
+              "방적기",
+              "고딕소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 거미줄 걸린 고풍 흑단 물레 (2,2)",
+            "description": "Part of kit gm-ogv2-spiderweb-spinning-wheel. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "물레",
+              "거미줄",
+              "흑단가구",
+              "방적기",
+              "고딕소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "달빛 타원 은거울 귀부인 화장대 (1,1)",
+            "description": "Part of kit gm-ogv2-silver-vanity-cracked-mirror. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "화장대",
+              "거울",
+              "은거울",
+              "침실가구",
+              "향수병"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "달빛 타원 은거울 귀부인 화장대 (2,1)",
+            "description": "Part of kit gm-ogv2-silver-vanity-cracked-mirror. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "화장대",
+              "거울",
+              "은거울",
+              "침실가구",
+              "향수병"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "달빛 타원 은거울 귀부인 화장대 (1,2)",
+            "description": "Part of kit gm-ogv2-silver-vanity-cracked-mirror. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "화장대",
+              "거울",
+              "은거울",
+              "침실가구",
+              "향수병"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "달빛 타원 은거울 귀부인 화장대 (2,2)",
+            "description": "Part of kit gm-ogv2-silver-vanity-cracked-mirror. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "화장대",
+              "거울",
+              "은거울",
+              "침실가구",
+              "향수병"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "달빛 타원 은거울 귀부인 화장대 (1,3)",
+            "description": "Part of kit gm-ogv2-silver-vanity-cracked-mirror. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "화장대",
+              "거울",
+              "은거울",
+              "침실가구",
+              "향수병"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "달빛 타원 은거울 귀부인 화장대 (2,3)",
+            "description": "Part of kit gm-ogv2-silver-vanity-cracked-mirror. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "화장대",
+              "거울",
+              "은거울",
+              "침실가구",
+              "향수병"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아치 석벽 해골과 촛불 지하 납골벽 (1,1)",
+            "description": "Part of kit gm-ogv2-crypt-ossuary-skull-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "납골벽",
+              "해골",
+              "지하묘지",
+              "석벽",
+              "카타콤"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아치 석벽 해골과 촛불 지하 납골벽 (2,1)",
+            "description": "Part of kit gm-ogv2-crypt-ossuary-skull-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "납골벽",
+              "해골",
+              "지하묘지",
+              "석벽",
+              "카타콤"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아치 석벽 해골과 촛불 지하 납골벽 (3,1)",
+            "description": "Part of kit gm-ogv2-crypt-ossuary-skull-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "납골벽",
+              "해골",
+              "지하묘지",
+              "석벽",
+              "카타콤"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아치 석벽 해골과 촛불 지하 납골벽 (1,2)",
+            "description": "Part of kit gm-ogv2-crypt-ossuary-skull-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "납골벽",
+              "해골",
+              "지하묘지",
+              "석벽",
+              "카타콤"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아치 석벽 해골과 촛불 지하 납골벽 (2,2)",
+            "description": "Part of kit gm-ogv2-crypt-ossuary-skull-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "납골벽",
+              "해골",
+              "지하묘지",
+              "석벽",
+              "카타콤"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아치 석벽 해골과 촛불 지하 납골벽 (3,2)",
+            "description": "Part of kit gm-ogv2-crypt-ossuary-skull-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "납골벽",
+              "해골",
+              "지하묘지",
+              "석벽",
+              "카타콤"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 은흑요석 체스 응접탁 (1,1)",
+            "description": "Part of kit gm-ogv2-gothic-chess-raven-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "체스판",
+              "응접탁",
+              "까마귀",
+              "탁자",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 은흑요석 체스 응접탁 (2,1)",
+            "description": "Part of kit gm-ogv2-gothic-chess-raven-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "체스판",
+              "응접탁",
+              "까마귀",
+              "탁자",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 은흑요석 체스 응접탁 (1,2)",
+            "description": "Part of kit gm-ogv2-gothic-chess-raven-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "체스판",
+              "응접탁",
+              "까마귀",
+              "탁자",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 은흑요석 체스 응접탁 (2,2)",
+            "description": "Part of kit gm-ogv2-gothic-chess-raven-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "체스판",
+              "응접탁",
+              "까마귀",
+              "탁자",
+              "저택홀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박쥐 날개 조각 백작 부부 쌍옥좌 (1,1)",
+            "description": "Part of kit gm-ogv2-crimson-brocade-throne-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "옥좌",
+              "왕좌",
+              "의자",
+              "뱀파이어성",
+              "단상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박쥐 날개 조각 백작 부부 쌍옥좌 (2,1)",
+            "description": "Part of kit gm-ogv2-crimson-brocade-throne-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "옥좌",
+              "왕좌",
+              "의자",
+              "뱀파이어성",
+              "단상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박쥐 날개 조각 백작 부부 쌍옥좌 (3,1)",
+            "description": "Part of kit gm-ogv2-crimson-brocade-throne-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "옥좌",
+              "왕좌",
+              "의자",
+              "뱀파이어성",
+              "단상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박쥐 날개 조각 백작 부부 쌍옥좌 (1,2)",
+            "description": "Part of kit gm-ogv2-crimson-brocade-throne-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "옥좌",
+              "왕좌",
+              "의자",
+              "뱀파이어성",
+              "단상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박쥐 날개 조각 백작 부부 쌍옥좌 (2,2)",
+            "description": "Part of kit gm-ogv2-crimson-brocade-throne-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "옥좌",
+              "왕좌",
+              "의자",
+              "뱀파이어성",
+              "단상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박쥐 날개 조각 백작 부부 쌍옥좌 (3,2)",
+            "description": "Part of kit gm-ogv2-crimson-brocade-throne-pair. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "옥좌",
+              "왕좌",
+              "의자",
+              "뱀파이어성",
+              "단상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼굴 가린 창백한 통곡 천사 묘비상 (1,1)",
+            "description": "Part of kit gm-ogv2-weeping-angel-grave-monument. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "천사상",
+              "판타지묘비",
+              "석상",
+              "공동묘지",
+              "추모비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼굴 가린 창백한 통곡 천사 묘비상 (2,1)",
+            "description": "Part of kit gm-ogv2-weeping-angel-grave-monument. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "천사상",
+              "판타지묘비",
+              "석상",
+              "공동묘지",
+              "추모비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼굴 가린 창백한 통곡 천사 묘비상 (1,2)",
+            "description": "Part of kit gm-ogv2-weeping-angel-grave-monument. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "천사상",
+              "판타지묘비",
+              "석상",
+              "공동묘지",
+              "추모비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼굴 가린 창백한 통곡 천사 묘비상 (2,2)",
+            "description": "Part of kit gm-ogv2-weeping-angel-grave-monument. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "천사상",
+              "판타지묘비",
+              "석상",
+              "공동묘지",
+              "추모비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼굴 가린 창백한 통곡 천사 묘비상 (1,3)",
+            "description": "Part of kit gm-ogv2-weeping-angel-grave-monument. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "천사상",
+              "판타지묘비",
+              "석상",
+              "공동묘지",
+              "추모비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼굴 가린 창백한 통곡 천사 묘비상 (2,3)",
+            "description": "Part of kit gm-ogv2-weeping-angel-grave-monument. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "천사상",
+              "판타지묘비",
+              "석상",
+              "공동묘지",
+              "추모비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (1,1)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (2,1)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (3,1)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (4,1)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (1,2)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (2,2)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (3,2)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (4,2)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (1,3)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (2,3)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (3,3)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은제 등불과 진홍 휘장 사륜 영구마차 (4,3)",
+            "description": "Part of kit gm-ogv2-black-hearse-carriage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "영구마차",
+              "마차",
+              "장례마차",
+              "고딕저택",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (1,1)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (2,1)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (3,1)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (4,1)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (1,2)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (2,2)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (3,2)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (4,2)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (1,3)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (2,3)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (3,3)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "창끝 연철 창살과 등불 묘지 정문아치 (4,3)",
+            "description": "Part of kit gm-ogv2-wrought-iron-cemetery-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "정문아치",
+              "철문",
+              "공동묘지",
+              "가고일",
+              "입구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석주 위 날개 접은 성채 가고일 석상 (1,1)",
+            "description": "Part of kit gm-ogv2-gargoyle-perched-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "가고일",
+              "석상",
+              "석주",
+              "괴수상",
+              "성채장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석주 위 날개 접은 성채 가고일 석상 (2,1)",
+            "description": "Part of kit gm-ogv2-gargoyle-perched-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "가고일",
+              "석상",
+              "석주",
+              "괴수상",
+              "성채장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석주 위 날개 접은 성채 가고일 석상 (1,2)",
+            "description": "Part of kit gm-ogv2-gargoyle-perched-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "가고일",
+              "석상",
+              "석주",
+              "괴수상",
+              "성채장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석주 위 날개 접은 성채 가고일 석상 (2,2)",
+            "description": "Part of kit gm-ogv2-gargoyle-perched-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "가고일",
+              "석상",
+              "석주",
+              "괴수상",
+              "성채장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석주 위 날개 접은 성채 가고일 석상 (1,3)",
+            "description": "Part of kit gm-ogv2-gargoyle-perched-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "가고일",
+              "석상",
+              "석주",
+              "괴수상",
+              "성채장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석주 위 날개 접은 성채 가고일 석상 (2,3)",
+            "description": "Part of kit gm-ogv2-gargoyle-perched-plinth. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "가고일",
+              "석상",
+              "석주",
+              "괴수상",
+              "성채장식"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (1,1)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (2,1)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (3,1)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (1,2)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (2,2)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (3,2)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (1,3)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (2,3)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검붉은 장미잎 떠 있는 고딕 팔각수반 (3,3)",
+            "description": "Part of kit gm-ogv2-blood-moon-sundial-fountain. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "분수",
+              "수반",
+              "팔각분수",
+              "해시계",
+              "정원구조물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (1,1)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (2,1)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (3,1)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (1,2)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (2,2)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (3,2)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (2,3)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (1,4)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (2,4)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "까마귀 앉은 뒤틀린 고사목과 옹이굴 (3,4)",
+            "description": "Part of kit gm-ogv2-raven-dead-willow-tree. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "고사목",
+              "죽은나무",
+              "버드나무",
+              "까마귀",
+              "묘지나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "담쟁이 감긴 켈트 십자가 고묘비 군 (1,1)",
+            "description": "Part of kit gm-ogv2-celtic-cross-tombstone-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "판타지묘비",
+              "십자가비석",
+              "고묘비",
+              "공동묘지",
+              "등불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "담쟁이 감긴 켈트 십자가 고묘비 군 (2,1)",
+            "description": "Part of kit gm-ogv2-celtic-cross-tombstone-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "판타지묘비",
+              "십자가비석",
+              "고묘비",
+              "공동묘지",
+              "등불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "담쟁이 감긴 켈트 십자가 고묘비 군 (3,1)",
+            "description": "Part of kit gm-ogv2-celtic-cross-tombstone-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "판타지묘비",
+              "십자가비석",
+              "고묘비",
+              "공동묘지",
+              "등불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "담쟁이 감긴 켈트 십자가 고묘비 군 (1,2)",
+            "description": "Part of kit gm-ogv2-celtic-cross-tombstone-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "판타지묘비",
+              "십자가비석",
+              "고묘비",
+              "공동묘지",
+              "등불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "담쟁이 감긴 켈트 십자가 고묘비 군 (2,2)",
+            "description": "Part of kit gm-ogv2-celtic-cross-tombstone-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "판타지묘비",
+              "십자가비석",
+              "고묘비",
+              "공동묘지",
+              "등불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "담쟁이 감긴 켈트 십자가 고묘비 군 (3,2)",
+            "description": "Part of kit gm-ogv2-celtic-cross-tombstone-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "판타지묘비",
+              "십자가비석",
+              "고묘비",
+              "공동묘지",
+              "등불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "쇠사슬 철제 새장 흔들리는 경고 기둥 (1,1)",
+            "description": "Part of kit gm-ogv2-iron-cage-hanging-gibbet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "철제우리",
+              "경고기둥",
+              "쇠사슬",
+              "교수대기둥",
+              "묘지소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "쇠사슬 철제 새장 흔들리는 경고 기둥 (2,1)",
+            "description": "Part of kit gm-ogv2-iron-cage-hanging-gibbet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "철제우리",
+              "경고기둥",
+              "쇠사슬",
+              "교수대기둥",
+              "묘지소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "쇠사슬 철제 새장 흔들리는 경고 기둥 (1,2)",
+            "description": "Part of kit gm-ogv2-iron-cage-hanging-gibbet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "철제우리",
+              "경고기둥",
+              "쇠사슬",
+              "교수대기둥",
+              "묘지소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "쇠사슬 철제 새장 흔들리는 경고 기둥 (2,2)",
+            "description": "Part of kit gm-ogv2-iron-cage-hanging-gibbet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "철제우리",
+              "경고기둥",
+              "쇠사슬",
+              "교수대기둥",
+              "묘지소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "쇠사슬 철제 새장 흔들리는 경고 기둥 (1,3)",
+            "description": "Part of kit gm-ogv2-iron-cage-hanging-gibbet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "철제우리",
+              "경고기둥",
+              "쇠사슬",
+              "교수대기둥",
+              "묘지소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "쇠사슬 철제 새장 흔들리는 경고 기둥 (2,3)",
+            "description": "Part of kit gm-ogv2-iron-cage-hanging-gibbet. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "철제우리",
+              "경고기둥",
+              "쇠사슬",
+              "교수대기둥",
+              "묘지소품"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검푸른 가시덩굴과 핏빛 장미 생울타리 (1,1)",
+            "description": "Part of kit gm-ogv2-thorn-briar-rose-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "생울타리",
+              "가시덩굴",
+              "흑장미",
+              "울타리",
+              "정원식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검푸른 가시덩굴과 핏빛 장미 생울타리 (2,1)",
+            "description": "Part of kit gm-ogv2-thorn-briar-rose-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "생울타리",
+              "가시덩굴",
+              "흑장미",
+              "울타리",
+              "정원식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검푸른 가시덩굴과 핏빛 장미 생울타리 (3,1)",
+            "description": "Part of kit gm-ogv2-thorn-briar-rose-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "생울타리",
+              "가시덩굴",
+              "흑장미",
+              "울타리",
+              "정원식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검푸른 가시덩굴과 핏빛 장미 생울타리 (1,2)",
+            "description": "Part of kit gm-ogv2-thorn-briar-rose-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "생울타리",
+              "가시덩굴",
+              "흑장미",
+              "울타리",
+              "정원식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검푸른 가시덩굴과 핏빛 장미 생울타리 (2,2)",
+            "description": "Part of kit gm-ogv2-thorn-briar-rose-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "생울타리",
+              "가시덩굴",
+              "흑장미",
+              "울타리",
+              "정원식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "검푸른 가시덩굴과 핏빛 장미 생울타리 (3,2)",
+            "description": "Part of kit gm-ogv2-thorn-briar-rose-hedge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "생울타리",
+              "가시덩굴",
+              "흑장미",
+              "울타리",
+              "정원식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (1,1)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (2,1)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (3,1)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (1,2)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (2,2)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (3,2)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (1,3)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (2,3)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "박공 석조 지붕 지하묘지 하강 계단구 (3,3)",
+            "description": "Part of kit gm-ogv2-crypt-stairwell-stone-hood. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "gothic_manor",
+              "object-gen-v2",
+              "지하묘지입구",
+              "하강계단",
+              "석조계단",
+              "납골당입구",
+              "횃불"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "gm-ogv2-pipe-organ-crimson-velvet",
+            "kind": "section",
+            "name": "은빛 파이프와 진홍 벨벳 고딕 오르간",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "박쥐 조각 흑단 몸체에 은빛 관과 진홍 의자를 갖춘 대오르간",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "오르간",
+                "파이프오르간",
+                "악기",
+                "뱀파이어",
+                "저택홀",
+                "은빛 파이프와 진홍 벨벳 고딕 오르간",
+                "gm-ogv2-pipe-organ-crimson-velvet"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-vampire-rose-coffin-open",
+            "kind": "section",
+            "name": "진홍 공단 안감 흑장미 뱀파이어 관",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  14,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "진홍 공단 베개와 붉은 장미가 놓인 반쯤 열린 육각 흑단 관",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "관",
+                "뱀파이어",
+                "지하묘",
+                "장미",
+                "침구",
+                "진홍 공단 안감 흑장미 뱀파이어 관",
+                "gm-ogv2-vampire-rose-coffin-open"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-ancestor-cursed-portrait-pair",
+            "kind": "section",
+            "name": "창백한 백작 부부 은장 초상화 쌍",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19,
+                  20
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  21,
+                  22,
+                  23
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붉은 눈빛이 감도는 창백한 백작 부부의 은테 벽걸이 초상화 쌍",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "초상화",
+                "액자",
+                "백작",
+                "벽장식",
+                "고딕저택",
+                "창백한 백작 부부 은장 초상화 쌍",
+                "gm-ogv2-ancestor-cursed-portrait-pair"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-silver-candelabra-floor-tall",
+            "kind": "section",
+            "name": "붉은 촛농 흐르는 칠지 은제 대촛대",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  24
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  25
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  26
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "일곱 갈래 은빛 가지마다 붉은 촛농과 호박빛 불꽃이 타는 촛대",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "촛대",
+                "대촛대",
+                "은촛대",
+                "조명",
+                "양초",
+                "붉은 촛농 흐르는 칠지 은제 대촛대",
+                "gm-ogv2-silver-candelabra-floor-tall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-apothecary-poison-cabinet",
+            "kind": "section",
+            "name": "은해골 마개 약병 흑단 비약 진열장",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  27,
+                  28,
+                  29
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31,
+                  32
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "은해골 마개 독약병과 고서를 수납한 뾰족아치 흑단 약장",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "약장",
+                "진열장",
+                "비약",
+                "독약병",
+                "연금술",
+                "은해골 마개 약병 흑단 비약 진열장",
+                "gm-ogv2-apothecary-poison-cabinet"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-spiderweb-spinning-wheel",
+            "kind": "section",
+            "name": "은빛 거미줄 걸린 고풍 흑단 물레",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  33,
+                  34
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  35,
+                  36
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "진홍 실타래와 달빛 거미줄이 얽힌 고풍스러운 흑단 바퀴 물레",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "물레",
+                "거미줄",
+                "흑단가구",
+                "방적기",
+                "고딕소품",
+                "은빛 거미줄 걸린 고풍 흑단 물레",
+                "gm-ogv2-spiderweb-spinning-wheel"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-silver-vanity-cracked-mirror",
+            "kind": "section",
+            "name": "달빛 타원 은거울 귀부인 화장대",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  37,
+                  38
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  39,
+                  40
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  41,
+                  42
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "금 간 달빛 타원 은거울과 루비 향수병이 놓인 흑단 화장대",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "화장대",
+                "거울",
+                "은거울",
+                "침실가구",
+                "향수병",
+                "달빛 타원 은거울 귀부인 화장대",
+                "gm-ogv2-silver-vanity-cracked-mirror"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-crypt-ossuary-skull-niche",
+            "kind": "section",
+            "name": "아치 석벽 해골과 촛불 지하 납골벽",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  44,
+                  45
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  46,
+                  47,
+                  48
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "세 칸 아치 석조 감실에 창백한 해골과 촛불을 안치한 납골벽",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "납골벽",
+                "해골",
+                "지하묘지",
+                "석벽",
+                "카타콤",
+                "아치 석벽 해골과 촛불 지하 납골벽",
+                "gm-ogv2-crypt-ossuary-skull-niche"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-gothic-chess-raven-table",
+            "kind": "section",
+            "name": "까마귀 앉은 은흑요석 체스 응접탁",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  50
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  51,
+                  52
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "은과 흑요석 체스판 옆에 루비 잔과 까마귀가 앉은 팔각 탁자",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "체스판",
+                "응접탁",
+                "까마귀",
+                "탁자",
+                "저택홀",
+                "까마귀 앉은 은흑요석 체스 응접탁",
+                "gm-ogv2-gothic-chess-raven-table"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-crimson-brocade-throne-pair",
+            "kind": "section",
+            "name": "박쥐 날개 조각 백작 부부 쌍옥좌",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54,
+                  55
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  57,
+                  58
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "은테 단상 위에 나란히 놓인 진홍 양단 박쥐 조각 흑단 쌍옥좌",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "옥좌",
+                "왕좌",
+                "의자",
+                "뱀파이어성",
+                "단상",
+                "박쥐 날개 조각 백작 부부 쌍옥좌",
+                "gm-ogv2-crimson-brocade-throne-pair"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-weeping-angel-grave-monument",
+            "kind": "section",
+            "name": "얼굴 가린 창백한 통곡 천사 묘비상",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  61,
+                  62
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  64
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "이끼 낀 석단과 붉은 장미 위에서 항아리에 기대 우는 천사상",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "천사상",
+                "판타지묘비",
+                "석상",
+                "공동묘지",
+                "추모비",
+                "얼굴 가린 창백한 통곡 천사 묘비상",
+                "gm-ogv2-weeping-angel-grave-monument"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-black-hearse-carriage",
+            "kind": "section",
+            "name": "은제 등불과 진홍 휘장 사륜 영구마차",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  65,
+                  66,
+                  67,
+                  68
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  69,
+                  70,
+                  71,
+                  72
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74,
+                  75,
+                  76
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "유리창 너머 관이 비치고 은등불이 달린 흑단 사륜 영구마차",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "영구마차",
+                "마차",
+                "장례마차",
+                "고딕저택",
+                "탈것",
+                "은제 등불과 진홍 휘장 사륜 영구마차",
+                "gm-ogv2-black-hearse-carriage"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-wrought-iron-cemetery-arch",
+            "kind": "section",
+            "name": "창끝 연철 창살과 등불 묘지 정문아치",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78,
+                  79,
+                  80
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  81,
+                  82,
+                  83,
+                  84
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86,
+                  87,
+                  88
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "가고일 석주 사이로 연철 창살 아치와 호박빛 등불이 걸린 정문",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "정문아치",
+                "철문",
+                "공동묘지",
+                "가고일",
+                "입구",
+                "창끝 연철 창살과 등불 묘지 정문아치",
+                "gm-ogv2-wrought-iron-cemetery-arch"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-gargoyle-perched-plinth",
+            "kind": "section",
+            "name": "석주 위 날개 접은 성채 가고일 석상",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  89,
+                  90
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  91,
+                  92
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  93,
+                  94
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "세로 홈 파인 어두운 석주 위에서 붉은 눈을 번뜩이는 가고일상",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "가고일",
+                "석상",
+                "석주",
+                "괴수상",
+                "성채장식",
+                "석주 위 날개 접은 성채 가고일 석상",
+                "gm-ogv2-gargoyle-perched-plinth"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-blood-moon-sundial-fountain",
+            "kind": "section",
+            "name": "검붉은 장미잎 떠 있는 고딕 팔각수반",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  95,
+                  96,
+                  97
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  98,
+                  99,
+                  100
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  102,
+                  103
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "장미 꽃잎이 뜬 핏빛 물과 박쥐 해시계 기둥이 솟은 팔각 분수",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "분수",
+                "수반",
+                "팔각분수",
+                "해시계",
+                "정원구조물",
+                "검붉은 장미잎 떠 있는 고딕 팔각수반",
+                "gm-ogv2-blood-moon-sundial-fountain"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-raven-dead-willow-tree",
+            "kind": "section",
+            "name": "까마귀 앉은 뒤틀린 고사목과 옹이굴",
+            "width": 3,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105,
+                  106
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  107,
+                  108,
+                  109
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  110,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  111,
+                  112,
+                  113
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "기괴한 옹이 구멍과 창백한 이끼 가지에 까마귀가 앉은 고사목",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "고사목",
+                "죽은나무",
+                "버드나무",
+                "까마귀",
+                "묘지나무",
+                "까마귀 앉은 뒤틀린 고사목과 옹이굴",
+                "gm-ogv2-raven-dead-willow-tree"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-celtic-cross-tombstone-trio",
+            "kind": "section",
+            "name": "담쟁이 감긴 켈트 십자가 고묘비 군",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  114,
+                  115,
+                  116
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  117,
+                  118,
+                  119
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "담쟁이 얽힌 원형 십자가 비석과 등불 놓인 평묘석이 모인 묘비",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "판타지묘비",
+                "십자가비석",
+                "고묘비",
+                "공동묘지",
+                "등불",
+                "담쟁이 감긴 켈트 십자가 고묘비 군",
+                "gm-ogv2-celtic-cross-tombstone-trio"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-iron-cage-hanging-gibbet",
+            "kind": "section",
+            "name": "쇠사슬 철제 새장 흔들리는 경고 기둥",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  120,
+                  121
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  122,
+                  123
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  124,
+                  125
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "돌기단 위 목재 가로대에 쇠사슬로 빈 철제 우리가 매달린 기둥",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "철제우리",
+                "경고기둥",
+                "쇠사슬",
+                "교수대기둥",
+                "묘지소품",
+                "쇠사슬 철제 새장 흔들리는 경고 기둥",
+                "gm-ogv2-iron-cage-hanging-gibbet"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-thorn-briar-rose-hedge",
+            "kind": "section",
+            "name": "검푸른 가시덩굴과 핏빛 장미 생울타리",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  126,
+                  127,
+                  128
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  129,
+                  130,
+                  131
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "뾰족한 연철 창끝과 핏빛 흑장미가 촘촘히 박힌 가시 생울타리",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "생울타리",
+                "가시덩굴",
+                "흑장미",
+                "울타리",
+                "정원식물",
+                "검푸른 가시덩굴과 핏빛 장미 생울타리",
+                "gm-ogv2-thorn-briar-rose-hedge"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "gm-ogv2-crypt-stairwell-stone-hood",
+            "kind": "section",
+            "name": "박공 석조 지붕 지하묘지 하강 계단구",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  132,
+                  133,
+                  134
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  135,
+                  136,
+                  137
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  138,
+                  139,
+                  140
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "양옆 횃불이 타오르는 박공 석조 지붕 아래 어둠으로 내려가는 입구",
+              "placementRules": "",
+              "tags": [
+                "gothic_manor",
+                "object-gen-v2",
+                "지하묘지입구",
+                "하강계단",
+                "석조계단",
+                "납골당입구",
+                "횃불",
+                "박공 석조 지붕 지하묘지 하강 계단구",
+                "gm-ogv2-crypt-stairwell-stone-hood"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "bc706f47ee888dcf37fc25dd30336ff1af3aacfe2e798ff443063823494c5cf7"
+  ],
+  "blobs": [
+    {
+      "sha256": "c7bc2fa2c4219ae769f23f1a94e477fe127ce083b8b2776d2e6fbab71e44580e",
+      "mime": "image/png",
+      "bytes": 22340
+    },
+    {
+      "sha256": "bc706f47ee888dcf37fc25dd30336ff1af3aacfe2e798ff443063823494c5cf7",
+      "mime": "image/png",
+      "bytes": 26647
+    }
+  ]
+}

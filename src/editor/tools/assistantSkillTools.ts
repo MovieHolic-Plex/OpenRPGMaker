@@ -53,7 +53,7 @@ const listAssistantSkills: ToolDefinition = {
   name: "list_assistant_skills",
   description:
     "조수 스킬 목록(id·언제 쓰는가)을 돌려준다. 스킬은 데모 게임·실전 연출 교훈을 정리한 작업 지침이다 — " +
-    "이야기·이벤트·컷신·NPC 등장/퇴장·문/이동/계단·대화창·BGM 은 game-scene-polish, 트럭 충돌·괴수 난입·추격 횡단 등 픽처 무대 컷신 연출은 staged-cutscene-choreography, 배·비행선·초코보·광산 수레·뗏목 배치와 도시 교통·버스·노면전차·지하철 노선 설치는 vehicle-and-transit-authoring, 오프닝·타이틀·애니메틱·무대 오프닝은 opening-sequence-directing, 퍼즐·던전 기믹·잠긴 문·시간 탈출·생존/사망 함정은 puzzle-and-dungeon-gimmicks, 보스전·페이즈·전조·배경·밸런스 시뮬레이션은 boss-and-battle-choreography, 공포·추격·은신·손전등·단서 조사는 horror-and-chase-directing, BGM·BGS·SE·조명·날씨·색조 5겹 페어링은 atmosphere-and-sound-design, 대사·자막·선택지·아이템 설명 윤문은 dialogue-polish, 156종 실원본 상호작용 오브젝트 배치는 interactive-props, 손 도트 실내는 interior-room-authoring, 일본 상가 거리는 jp-city-building-authoring. " +
+    "이야기·이벤트·컷신·NPC 등장/퇴장·문/이동/계단·대화창·BGM 은 game-scene-polish, 트럭 충돌·괴수 난입·추격 횡단 등 픽처 무대 컷신과 대화 중 인게임 흑백 회상 맵 왕복 연출은 staged-cutscene-choreography, 배·비행선·초코보·광산 수레·뗏목 배치와 도시 교통·버스·노면전차·지하철 노선 설치는 vehicle-and-transit-authoring, 오프닝·타이틀·애니메틱·무대 오프닝은 opening-sequence-directing, 퍼즐·던전 기믹·잠긴 문·시간 탈출·생존/사망 함정은 puzzle-and-dungeon-gimmicks, 보스전·페이즈·전조·배경·밸런스 시뮬레이션은 boss-and-battle-choreography, 공포·추격·은신·손전등·단서 조사는 horror-and-chase-directing, BGM·BGS·SE·조명·HD-2D PostFX·날씨·색조 5겹 페어링은 atmosphere-and-sound-design, FF/옥토패스급 UI 룩·메뉴/DB·선택지·엔딩·적대적 QA/VQA 최종 마감은 rpg-prestige-and-playtest, 대사·자막·선택지·아이템 설명 윤문은 dialogue-polish, 156종 실원본 상호작용 오브젝트 배치는 interactive-props, 손 도트 실내는 interior-room-authoring, 일본 상가 거리는 jp-city-building-authoring. " +
     "본문은 read_assistant_skill 로 읽는다.",
   mode: "read",
   parameters: { type: "object", properties: {}, additionalProperties: false },

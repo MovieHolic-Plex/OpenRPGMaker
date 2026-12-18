@@ -1,0 +1,298 @@
+{
+  "batchId": "jp_city-b12",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b12.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b12",
+  "items": [
+    {
+      "id": "jp-in-ml-shelf-goods",
+      "replacesKitId": "jp-in-ml-shelf-goods",
+      "replacesSpecId": "ml-shelf-goods",
+      "name": "잡화 벽 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "잡화점",
+        "선반",
+        "진열"
+      ],
+      "desc": "벽에 붙인 흰 틀 나무 선반 2×1(키 1.8m). 윗면 4px·앞 가장자리 밝은 줄·처마 그림자 아래로 세 단에 컵·작은 상자·문구·쿠션이 색색으로 빽빽하다. 가게 북쪽 벽을 따라 줄지어.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ml-tray-return",
+      "replacesKitId": "jp-in-ml-tray-return",
+      "replacesSpecId": "ml-tray-return",
+      "name": "식기 반납대",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "푸드코트",
+        "반납대",
+        "식기"
+      ],
+      "desc": "푸드코트 식기 반납대 2×1. 스테인리스 선반 칸에 쟁반·그릇이 포개져 있고, 가운데 어두운 반납 구멍 위에 초록 띠(글자 없음), 아래 분리 쓰레기통 문.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ml-tv-shelf",
+      "replacesKitId": "jp-in-ml-tv-shelf",
+      "replacesSpecId": "ml-tv-shelf",
+      "name": "전자 매장 TV 진열 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "전자 매장",
+        "TV",
+        "가전"
+      ],
+      "desc": "벽 진열 선반 2×1 — 위 단에 켜진 TV 두 대(파랑·초록 빛 화면, 그림·글자 없음), 아래 단에 상자째 쌓인 가전. 전자 매장 북쪽 벽을 따라.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ml-escalator-down",
+      "replacesKitId": "jp-in-ml-escalator-down",
+      "name": "에스컬레이터(아래로)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "에스컬레이터",
+        "エスカレーター",
+        "이동"
+      ],
+      "desc": "움직이는 내려가는 에스컬레이터 2×2. 발판에서 북쪽으로 은색 디딤판이 아래층 쪽 어둠으로 내려가며 좁아지고, 양옆 유리 난간·검은 손잡이, 북쪽 끝 유리 칸막이. 윗줄은 막히고 아랫줄 빗살 발판 두 칸을 밟으면 아",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ml-escalator-up",
+      "replacesKitId": "jp-in-ml-escalator-up",
+      "name": "에스컬레이터(위로)",
+      "w": 2,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "에스컬레이터",
+        "エスカレーター",
+        "이동"
+      ],
+      "desc": "움직이는 오르는 에스컬레이터 2×2. 은색 디딤판이 노란 테를 달고 북쪽 벽 속(위층 바닥 끝)으로 올라가고, 양옆 유리 난간과 검은 손잡이, 아래 끝 손잡이가 둥글게 감긴다. 윗줄(경사)은 막히고 아랫줄 빗살 발판",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-ml-shopfront-clothes",
+      "replacesKitId": "jp-in-ml-shopfront-clothes",
+      "replacesSpecId": "ml-shopfront-clothes",
+      "name": "가게 앞 진열창(옷)",
+      "w": 3,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "가게 앞",
+        "진열창",
+        "옷가게"
+      ],
+      "desc": "옷가게 앞 쇼윈도 3×1. 분홍 간판 상자(글자 없음) 아래 유리창 안에 옷 입힌 토르소 셋(머리·팔 없음)과 옷 걸린 봉. 가게 칸막이 벽(통로 쪽) 아래에, 옆에 2칸 입구 틈.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ml-shopfront-goods",
+      "replacesKitId": "jp-in-ml-shopfront-goods",
+      "replacesSpecId": "ml-shopfront-goods",
+      "name": "가게 앞 진열창(잡화)",
+      "w": 3,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "가게 앞",
+        "진열창",
+        "잡화점"
+      ],
+      "desc": "잡화점 앞 쇼윈도 3×1. 초록 간판 상자(글자 없음) 아래 유리창 안에 나무 선반 세 단 — 색색 컵·상자·문구가 빽빽하다. 가게 칸막이 벽 아래에, 옆에 입구 틈.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-ml-shopfront-tech",
+      "replacesKitId": "jp-in-ml-shopfront-tech",
+      "replacesSpecId": "ml-shopfront-tech",
+      "name": "가게 앞 진열창(전자)",
+      "w": 3,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "쇼핑몰",
+        "ショッピングモール",
+        "몰",
+        "가게 앞",
+        "진열창",
+        "전자 매장"
+      ],
+      "desc": "전자 매장 앞 쇼윈도 3×1. 감색 간판 상자(글자 없음) 아래 유리창 안에 켜진 TV 셋(파란 화면, 그림 없음)과 아래 단 휴대폰·태블릿 줄. 가게 칸막이 벽 아래에, 옆에 입구 틈.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-of-desk-chair-n",
+      "replacesKitId": "jp-in-of-desk-chair-n",
+      "replacesSpecId": "of-desk-chair-n",
+      "name": "사무 의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "의자"
+      ],
+      "desc": "남색 메시 등받이에 팔걸이·가스 기둥·검은 별 다리의 사무 회전 의자. 책상의 남쪽.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-of-desk-chair-s",
+      "replacesKitId": "jp-in-of-desk-chair-s",
+      "replacesSpecId": "of-desk-chair-s",
+      "name": "사무 의자(남향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "사무실",
+        "사무 빌딩",
+        "オフィス",
+        "office",
+        "의자"
+      ],
+      "desc": "남색 메시 등받이에 팔걸이·가스 기둥·검은 별 다리의 사무 회전 의자. 책상·과장 책상의 북쪽.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

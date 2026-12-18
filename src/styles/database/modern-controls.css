@@ -29,6 +29,7 @@
 /* ── select: OS 위젯 → 에디터 chevron ──────────────────────────────────── */
 
 .database-modal-backdrop .database-modal-window select {
+  -webkit-appearance: none;
   appearance: none;
   cursor: pointer;
   /* chevron 을 순수 CSS 로 그린다. currentColor 라서 글자색(및 disabled 흐림)을
@@ -46,6 +47,23 @@
      그래서 짧은 단축을 쓰는 탭 규칙마다 바로 뒤에 select 전용 `padding-right: 24px`
      보정을 붙여 뒀다(`.left-panel-stack select` 의 선례와 같은 형태). 새 탭을 추가할
      때도 같이 붙여야 하며, 빠뜨리면 위 가드 테스트가 파일:행과 함께 실패한다. */
+  padding-right: 24px;
+}
+
+/* states.css sets appearance: auto + shorthand background on .db-state-panel-base selects,
+   stacking the OS native arrow over our custom chevron. Keep the custom chevron skin consistent. */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-field select,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-state-panel-base .db-field select:not(:focus):not(:hover):not(:disabled) {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: var(--db-studio-surface);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 12px center, right 7px center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  border-color: var(--db-studio-border-default);
   padding-right: 24px;
 }
 
@@ -80,8 +98,17 @@
   box-shadow: 0 0 0 100px var(--db-studio-surface) inset;
 }
 
-/* Numeric spinner suppression belongs only to the composite in studio-v2.css.
-   Bare change-committed Life/actor numbers keep their native increment UI. */
+/* Skin bare number inputs consistently without native OS spin arrows. */
+.database-modal-backdrop .database-modal-window input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.database-modal-backdrop .database-modal-window input[type="number"]::-webkit-inner-spin-button,
+.database-modal-backdrop .database-modal-window input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
 /* Disabled native controls retain their own baseline; composite interiors are
    owned by studio-v2.css. */

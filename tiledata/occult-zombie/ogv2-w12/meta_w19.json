@@ -119,7 +119,7 @@
   },
   {
     "id": "oz-str-chainlink-fence-h",
-    "name": "감염위험 철망 가로 펜스",
+    "name": "생물재해 경고 철망 가로 펜스",
     "type": "structure",
     "w": 4,
     "h": 2,
@@ -131,7 +131,7 @@
       "barricade",
       "outdoor"
     ],
-    "description": "노란 감염위험 경고판과 통제선이 걸린 철망 가로 펜스"
+    "description": "생물재해(☣)·느낌표(!) 삼각 경고판과 통제선이 걸린 철망 가로 펜스"
   },
   {
     "id": "oz-str-chainlink-fence-v",
@@ -197,6 +197,6 @@
       "emergency",
       "outdoor"
     ],
-    "description": "파란 플라스틱 대형 급수통과 비상식량 배급 테이블"
+    "description": "파란 대형 급수통과 에메랄드 의료 십자·물방울 구호 픽토그램이 붙은 비상식량 배급 테이블"
   }
 ]

@@ -1,0 +1,639 @@
+{
+  "packId": "fantasy-ogv2-gemination-r016",
+  "title": "Gemination 판타지 기물 r016 (31종)",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 기물 31종 — Gemination 경유 gemini-web-carbon, object-gate workshop 적대적 VQA 통과분만",
+  "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2",
+    "carbon",
+    "fantasy",
+    "gemination"
+  ],
+  "items": [
+    {
+      "id": "fa-forge-trip-hammer",
+      "name": "들보 단조 망치",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "들보 단조 망치",
+        "fa-forge-trip-hammer"
+      ],
+      "description": "들보 단조 망치 — A thick oak beam balances on a squat iron pivot, with a square black hammerhead at one end and a broad three-lobed cam visible beneath the other.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-forge-leg-vise",
+      "name": "외다리 죔쇠",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "외다리 죔쇠",
+        "fa-forge-leg-vise"
+      ],
+      "description": "외다리 죔쇠 — Two blunt iron jaws rise above an oak mounting block, with a thick screw hub on the front and a single tapered iron leg reaching the floor.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-forge-pouring-ladle",
+      "name": "주물 국자 받침틀",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "주물 국자 받침틀",
+        "fa-forge-pouring-ladle"
+      ],
+      "description": "주물 국자 받침틀 — A deep black pouring bowl rests between two low iron forks, with orange metal visible inside its pinched lip and a thick counterweight projecting behind it.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b00-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-forge-hoop-bundle",
+      "name": "쇠테 묶음",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "쇠테 묶음",
+        "fa-forge-hoop-bundle"
+      ],
+      "description": "쇠테 묶음 — Four broad iron hoops stand upright between wedge-shaped oak chocks, with a tan binding across their upper rims and open ground visible through the front hoop.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b01-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-forge-chain-coil",
+      "name": "굵은 쇠사슬 타래",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "굵은 쇠사슬 타래",
+        "fa-forge-chain-coil"
+      ],
+      "description": "굵은 쇠사슬 타래 — Oversized charcoal iron links form a low oval coil on the ground, with silver upper edges and one open-centered end link jutting out in front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b01-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-forge-coal-scuttle",
+      "name": "석탄 주둥이통",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "석탄 주둥이통",
+        "fa-forge-coal-scuttle"
+      ],
+      "description": "석탄 주둥이통 — A sloped black iron scuttle carries chunky coal under a rigid copper handle, with a long scoop-shaped mouth and a riveted near cheek.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b02-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-forge-sheet-fan",
+      "name": "부채꼴 철판 더미",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "부채꼴 철판 더미",
+        "fa-forge-sheet-fan"
+      ],
+      "description": "부채꼴 철판 더미 — Five broad sheets of hammered iron lie fanned across the floor, with one clipped corner on each blue-gray top and a stepped row of bright front edges.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b03-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-forge-bending-cone",
+      "name": "원뿔 성형쇠",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "원뿔 성형쇠",
+        "fa-forge-bending-cone"
+      ],
+      "description": "원뿔 성형쇠 — A tall solid iron cone rises from a square bolted foot, with a polished silver tip and a broad band of hammer marks around its dark lower face.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b03-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-forge-wheel-jig",
+      "name": "수레바퀴 조립대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "수레바퀴 조립대",
+        "fa-forge-wheel-jig"
+      ],
+      "description": "수레바퀴 조립대 — An oak wagon wheel lies flat across three low iron feet, with its chunky hub raised in the middle and a bright steel tire fitted halfway around the near rim.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b04-r0.py",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-forge-apron-peg",
+      "name": "가죽 앞치마 걸이",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "가죽 앞치마 걸이",
+        "fa-forge-apron-peg"
+      ],
+      "description": "가죽 앞치마 걸이 — A broad russet smith's apron drapes from the crosspiece of a floor-standing oak peg, with a square steel-gray lap patch and two splayed feet visible below the hem.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b04-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-lodge-snowshoes",
+      "name": "설피 한 쌍",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "설피 한 쌍",
+        "fa-lodge-snowshoes"
+      ],
+      "description": "설피 한 쌍 — Two broad teardrop snowshoes lean against the wall on their tapered tails, with amber bentwood rims, open rawhide lattice and dark leather toe loops facing forward.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b05-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-lodge-skis",
+      "name": "사냥용 나무 스키",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "사냥용 나무 스키",
+        "fa-lodge-skis"
+      ],
+      "description": "사냥용 나무 스키 — Two broad ash skis lean side by side against the wall, with upturned red tips splayed apart at the top and chunky leather bindings midway down their pale faces.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b05-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-lodge-pack-saddle",
+      "name": "짐안장 받침대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "짐안장 받침대",
+        "fa-lodge-pack-saddle"
+      ],
+      "description": "짐안장 받침대 — A chestnut pack saddle straddles a short oak trestle, with two high wooden forks above a green saddle blanket and a broad girth strap across the near flap.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b05-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-lodge-folding-stool",
+      "name": "접이식 사냥 걸상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "접이식 사냥 걸상",
+        "fa-lodge-folding-stool"
+      ],
+      "description": "접이식 사냥 걸상 — A sagging square of russet leather forms the seat above two crossed ash frames, with a large brass pivot at the center of the near X.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b06-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-lodge-boot-jack",
+      "name": "장화 건조대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "장화 건조대",
+        "fa-lodge-boot-jack"
+      ],
+      "description": "장화 건조대 — Two tall brown riding boots stand inverted on a low wooden peg rack, with chunky soles uppermost, toes pointing apart and the oak base visible below their cuffs.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b06-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-lodge-trail-creel",
+      "name": "뚜껑 낚시망태",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "뚜껑 낚시망태",
+        "fa-lodge-trail-creel"
+      ],
+      "description": "뚜껑 낚시망태 — A broad wicker fishing creel sits flat on the floor, with a square opening in its domed lid and a wide green shoulder strap looped down its bulging front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b06-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-lodge-rope-mat",
+      "name": "밧줄 매듭 발판",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "밧줄 매듭 발판",
+        "fa-lodge-rope-mat"
+      ],
+      "description": "밧줄 매듭 발판 — A thick honey-colored rope lies in a flat oval sailor's knot, with three large open gaps between the woven turns and both blunt ends tucked along the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b07-r0.py",
+      "gateKind": "flat"
+    },
+    {
+      "id": "fa-lodge-butter-churn",
+      "name": "버터 교동이",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "버터 교동이",
+        "fa-lodge-butter-churn"
+      ],
+      "description": "버터 교동이 — A tall tapered oak churn stands on its broad base, with a thick dasher shaft rising through the cream-colored lid and two dark hoops crossing its front staves.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b07-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-lodge-rocking-chair",
+      "name": "버드나무 흔들의자",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "버드나무 흔들의자",
+        "fa-lodge-rocking-chair"
+      ],
+      "description": "버드나무 흔들의자 — A high willow rocking chair has a broad woven back and green seat pad, with two curved runners extending visibly beyond the front legs.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b08-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-lodge-berry-riddle",
+      "name": "산딸기 선별체",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "산딸기 선별체",
+        "fa-lodge-berry-riddle"
+      ],
+      "description": "산딸기 선별체 — A shallow sloping sieve rests on wedge-shaped feet, with a bank of crimson berries across its upper mesh and a narrow wooden discharge lip projecting in front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b08-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-lodge-field-panniers",
+      "name": "쌍둥이 짐바구니",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "쌍둥이 짐바구니",
+        "fa-lodge-field-panniers"
+      ],
+      "description": "쌍둥이 짐바구니 — Two tall D-shaped wicker panniers sit upright with a leather yoke sagging between them, their flat backs facing inward and their dark open mouths visible from above.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b08-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-lodge-quilt-horse",
+      "name": "누비이불 걸이",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "누비이불 걸이",
+        "fa-lodge-quilt-horse"
+      ],
+      "description": "누비이불 걸이 — A thick pine-green quilt folds over a low freestanding rail, with a bold cream diamond across the near flap and forked wooden feet projecting at both ends.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b09-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-lodge-crooked-bench",
+      "name": "반통나무 긴걸상",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "hunting-lodge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "반통나무 긴걸상",
+        "fa-lodge-crooked-bench"
+      ],
+      "description": "반통나무 긴걸상 — A split log rests flat-side up on two short branch forks, with a honey-colored seat, a dark bark apron and a prominent forked knot at one end.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b09-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-wilds-fan-palm",
+      "name": "부채잎 야자",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "부채잎 야자",
+        "fa-wilds-fan-palm"
+      ],
+      "description": "부채잎 야자 — Three broad pleated green fans spread from a squat brown trunk, with the lowest fan turned forward to show its pale ribs and sawtooth edge.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b10-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-wilds-stump-shelves",
+      "name": "층버섯 그루터기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "층버섯 그루터기",
+        "fa-wilds-stump-shelves"
+      ],
+      "description": "층버섯 그루터기 — A low chestnut stump shows pale growth rings across its broken top and three broad cream-edged bracket fungi stepping down one side.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b10-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-wilds-basalt-fan",
+      "name": "부채꼴 판상바위",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "부채꼴 판상바위",
+        "fa-wilds-basalt-fan"
+      ],
+      "description": "부채꼴 판상바위 — Three thick slate fins jut diagonally from one gravel bed, with narrow silver top edges and broad indigo faces overlapping like tilted books.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b10-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-wilds-root-plate",
+      "name": "들린 뿌리판",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "들린 뿌리판",
+        "fa-wilds-root-plate"
+      ],
+      "description": "들린 뿌리판 — A fallen birch rests behind its upright fan of ochre roots, with dark clods wedged in the forks and a short length of white trunk visible to one side.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b11-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-wilds-agave",
+      "name": "용설란 포기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "용설란 포기",
+        "fa-wilds-agave"
+      ],
+      "description": "용설란 포기 — Thick blue agave leaves form a low star on the ground, with a tight upright central spear and two broad pale-edged leaves curling toward the viewer.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b11-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-wilds-cushion-moss",
+      "name": "방석이끼 바위",
+      "type": "prop",
+      "w": 1,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "방석이끼 바위",
+        "fa-wilds-cushion-moss"
+      ],
+      "description": "방석이끼 바위 — A single domed stone wears a thick lime-green moss cushion across its crown, with a ragged lower fringe exposing a dark granite face.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b11-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-wilds-scree-fan",
+      "name": "너덜 돌무지",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "너덜 돌무지",
+        "fa-wilds-scree-fan"
+      ],
+      "description": "너덜 돌무지 — A wedge of fallen rust-red scree spreads from one large angular slab at the back to three flat chips at the front, each with a pale sunlit top.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b13-r0.py",
+      "gateKind": "debris"
+    },
+    {
+      "id": "fa-wilds-lotus-pods",
+      "name": "연밥 군락",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "연밥 군락",
+        "fa-wilds-lotus-pods"
+      ],
+      "description": "연밥 군락 — Two oversized ochre lotus pods rise from marsh mud beside a folded green leaf, with their flat tilted tops showing clusters of dark seed holes.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r016/p1b13-r0.py",
+      "gateKind": "organic"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "si-f18-veh-corvette-airship",
+    "name": "계류된 천공 코르벳 비공정",
+    "type": "vehicle",
+    "w": 8,
+    "h": 5,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "airship",
+      "corvette",
+      "aether-crystal",
+      "sail"
+    ],
+    "description": "황동 조타륜과 에테르 채광창이 있는 3/4 티크 갑판, 양현 시안 에테르 수정 추진기와 크림·셀레스트 아웃리거 돛, 청동 함수 충각을 갖춘 천공 코르벳 비공정."
+  },
+  {
+    "id": "si-f18-veh-cloud-skiff-h",
+    "name": "2인승 운해 윈드 스키프 곤돌라",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "skiff",
+      "gondola",
+      "levitation",
+      "rune-core"
+    ],
+    "description": "매끄럽게 마감된 천공 삼나무 선체와 접이식 날개 핀, 용골 아래 발광하는 시안 부유 룬 코어 및 2열 조종석을 갖춘 가로형 윈드 스키프."
+  },
+  {
+    "id": "si-f18-veh-cargo-barge",
+    "name": "중장갑 부유 광석·수정 화물 바지선",
+    "type": "vehicle",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "barge",
+      "cargo",
+      "crystal-geode",
+      "propeller"
+    ],
+    "description": "강철 보강띠 갑판 위에 그물로 결속한 목재 화물 상자와 대형 시안 에테르 수정 정동을 가득 싣고 선미 쌍발 청동 프로펠러로 추진하는 중화물 바지선."
+  },
+  {
+    "id": "si-f18-veh-balloon-cruiser",
+    "name": "셀레스트·크림 열에테르 열기구 순항선",
+    "type": "vehicle",
+    "w": 5,
+    "h": 6,
+    "tags": [
+      "sky-island",
+      "vehicle",
+      "balloon",
+      "hot-aether",
+      "gondola",
+      "wicker"
+    ],
+    "description": "정수리 황동 밸브와 적도 장식띠가 돋보이는 구형 주름 셀레스트·크림 기낭, 발광 열에테르 황동 버너 링, 마호가니 테두리 등나무 바구니를 갖춘 열기구 순항선."
+  },
+  {
+    "id": "si-f18-veh-glider-rack",
+    "name": "천공 정찰대 델타 윙글라이더 발진 거치대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "prop",
+      "glider",
+      "wing-glider",
+      "launch-rack",
+      "trestle"
+    ],
+    "description": "경사진 목재·황동 발진 트레슬 거치대 위에 청동 앞전 스파와 크림·셀레스트 캔버스 날개를 펼친 쌍발 정찰용 델타 글라이더."
+  },
+  {
+    "id": "si-f18-str-mooring-gangplank",
+    "name": "신축식 황동·삼나무 비공정 탑승 현문교",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "structure",
+      "mooring",
+      "gangplank",
+      "bridge",
+      "bollard"
+    ],
+    "description": "밧줄이 감긴 쌍발 계선주와 계선 클리트, 기어 윈치가 설치된 천공석 부두 기단에서 뻗어 나오는 신축식 황동·삼나무 비공정 탑승 다리."
+  }
+]

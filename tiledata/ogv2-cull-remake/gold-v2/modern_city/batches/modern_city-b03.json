@@ -1,0 +1,231 @@
+{
+  "batchId": "modern_city-b03",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b03",
+  "items": [
+    {
+      "id": "mc-in-opus-mart-promo-endcap",
+      "replacesKitId": "mc-in-opus-mart-promo-endcap",
+      "name": "행사 통조림 피라미드",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "마트",
+        "행사",
+        "할인"
+      ],
+      "desc": "팔레트 위 빨강·노랑 통조림을 피라미드로 쌓고 노란 할인 팻말을 꽂은 행사 매대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mci-armchair-e",
+      "replacesKitId": "mc-in-opus-mci-armchair-e",
+      "replacesSpecId": "mci-armchair-e",
+      "name": "1인 안락의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "거실",
+        "라운지"
+      ],
+      "desc": "옆모습 장밋빛 안락의자 - 오른쪽(동쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-armchair-n",
+      "replacesKitId": "mc-in-opus-mci-armchair-n",
+      "replacesSpecId": "mci-armchair-n",
+      "name": "1인 안락의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "거실",
+        "라운지"
+      ],
+      "desc": "등판이 보이는 장밋빛 안락의자 - 위(북쪽) 탁자·TV 를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-armchair-w",
+      "replacesKitId": "mc-in-opus-mci-armchair-w",
+      "replacesSpecId": "mci-armchair-w",
+      "name": "1인 안락의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "거실",
+        "라운지"
+      ],
+      "desc": "옆모습 장밋빛 안락의자 - 왼쪽(서쪽) 탁자를 본다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-office-e",
+      "replacesKitId": "mc-in-opus-mci-chair-office-e",
+      "replacesSpecId": "mci-chair-office-e",
+      "name": "사무용 의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "사무실",
+        "회의실"
+      ],
+      "desc": "옆모습 남색 회전의자 - 오른쪽(동쪽) 탁자를 본다. 탁자 서쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-office-n",
+      "replacesKitId": "mc-in-opus-mci-chair-office-n",
+      "replacesSpecId": "mci-chair-office-n",
+      "name": "사무용 의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "사무실",
+        "회의실"
+      ],
+      "desc": "등받이가 보이는 남색 회전의자 - 위(북쪽) 책상·회의 탁자 쪽을 본다. 탁자 남쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-office-w",
+      "replacesKitId": "mc-in-opus-mci-chair-office-w",
+      "replacesSpecId": "mci-chair-office-w",
+      "name": "사무용 의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "사무실",
+        "회의실"
+      ],
+      "desc": "옆모습 남색 회전의자 - 왼쪽(서쪽) 탁자를 본다. 탁자 동쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-wood-e",
+      "replacesKitId": "mc-in-opus-mci-chair-wood-e",
+      "replacesSpecId": "mci-chair-wood-e",
+      "name": "나무 의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "식탁",
+        "교실"
+      ],
+      "desc": "옆모습 나무 의자 - 오른쪽(동쪽) 식탁을 본다. 탁자 서쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-wood-n",
+      "replacesKitId": "mc-in-opus-mci-chair-wood-n",
+      "replacesSpecId": "mci-chair-wood-n",
+      "name": "나무 의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "식탁",
+        "교실"
+      ],
+      "desc": "등받이 뒷면이 보이는 나무 의자 - 위(북쪽) 식탁·책상을 본다. 탁자 남쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-mci-chair-wood-w",
+      "replacesKitId": "mc-in-opus-mci-chair-wood-w",
+      "replacesSpecId": "mci-chair-wood-w",
+      "name": "나무 의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "식탁",
+        "교실"
+      ],
+      "desc": "옆모습 나무 의자 - 왼쪽(서쪽) 식탁을 본다. 탁자 동쪽에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

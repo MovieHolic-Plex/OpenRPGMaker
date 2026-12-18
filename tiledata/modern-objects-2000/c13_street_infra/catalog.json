@@ -1,0 +1,857 @@
+{
+  "category": "c13_street_infra",
+  "nameKo": "거리 인프라·도로 시설",
+  "total": 100,
+  "batches": {
+    "c13_b01": {
+      "title": "신호등·가로등·전봇대·도로조명 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-traffic-light-v",
+          "nameKo": "교차로 차량용 수직 신호등 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Urban charcoal-steel street traffic signal pole mounting a glowing red/amber/green vehicle signal head and crosswalk box"
+        },
+        {
+          "id": "mo2k-c13-traffic-light-h",
+          "nameKo": "대로변 4구 가로형 신호등 암",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Cantilevered Korean boulevard horizontal 4-lens traffic signal arm (red/amber/left-arrow/green) on sleek steel mast"
+        },
+        {
+          "id": "mo2k-c13-ped-signal-post",
+          "nameKo": "횡단보도 보행자 신호등(녹색인간)",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Crisp pedestrian crosswalk signal pole with glowing green walking-person icon, countdown timer, and acoustic push-button"
+        },
+        {
+          "id": "mo2k-c13-streetlight-mod",
+          "nameKo": "도심 모던 LED 가로등 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Sleek matte-charcoal modern avenue LED cobra-head streetlight casting warm golden lamp glow from curved arm"
+        },
+        {
+          "id": "mo2k-c13-streetlight-dbl",
+          "nameKo": "중앙분리대 양면 트윈 가로등",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Symmetrical boulevard median dual-arm streetlight with warm glowing glass diffusers and cast-iron fluted base"
+        },
+        {
+          "id": "mo2k-c13-antique-lamp-st",
+          "nameKo": "문화의거리 클래식 장식 가로등",
+          "w": 1,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Charming European/Korean historic street wrought-iron lamppost topped with a glowing warm-amber hexagonal glass lantern"
+        },
+        {
+          "id": "mo2k-c13-utility-pole-tr",
+          "nameKo": "골목길 콘크리트 전봇대 & 변압기",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Iconic East-Asian neighborhood concrete utility pole fitted with twin grey cylindrical transformers, crossarms, and yellow guy-guard"
+        },
+        {
+          "id": "mo2k-c13-solar-park-lamp",
+          "nameKo": "태양광 스마트 보행로 볼라드등",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Eco-modern urban walkway light pole topped with a tilted blue photovoltaic solar panel and warm LED ring"
+        },
+        {
+          "id": "mo2k-c13-street-banner-pl",
+          "nameKo": "거리 축제 배너 가로등 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Downtown boulevard lamppost flying colorful vertical red-and-teal city festival street banners from twin brackets"
+        },
+        {
+          "id": "mo2k-c13-crosswalk-shade",
+          "nameKo": "횡단보도 여름 대형 그늘막 파라솔",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic Korean crosswalk summer sun-shelter giant deep-green octagonal canopy umbrella mounted on a concrete street base"
+        }
+      ]
+    },
+    "c13_b02": {
+      "title": "볼라드·가드레일·펜스·도로표지판 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-bollard-steel-3",
+          "nameKo": "인도 스테인리스 볼라드 3열",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Row of 3 brushed-stainless cylindrical sidewalk bollards banded with bright yellow-and-white reflective stripes"
+        },
+        {
+          "id": "mo2k-c13-bollard-stone-ch",
+          "nameKo": "광장 화강암 볼라드 & 쇠사슬",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of carved grey granite plaza bollards linked by a heavy black wrought-iron draped security chain"
+        },
+        {
+          "id": "mo2k-c13-guardrail-ped",
+          "nameKo": "보행자 도로 안전 가드레일 펜스",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clean white-and-navy urban sidewalk pedestrian guard fence with geometric bar lattice separating road from curb"
+        },
+        {
+          "id": "mo2k-c13-schoolzone-fence",
+          "nameKo": "어린이보호구역 노란 안전펜스",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Bright canary-yellow Korean school-zone tubular sidewalk safety railing with '30 SCHOOL ZONE' emblem plaque"
+        },
+        {
+          "id": "mo2k-c13-convex-road-mir",
+          "nameKo": "골목 사거리 주황색 반사경 거울",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic East-Asian street-corner orange-hooded circular convex traffic safety mirror mounted on a striped steel pole"
+        },
+        {
+          "id": "mo2k-c13-road-sign-stop",
+          "nameKo": "교차로 일시정지·일방통행 표지판",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Galvanized roadside sign pole mounting a bold red octagonal STOP sign above a blue one-way directional arrow"
+        },
+        {
+          "id": "mo2k-c13-road-sign-blue",
+          "nameKo": "대로변 파란 도로명 이정표 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall urban intersection highway direction signpost holding crisp blue-and-white avenue destination arrow boards"
+        },
+        {
+          "id": "mo2k-c13-highway-median-b",
+          "nameKo": "도로 콘크리트 중앙분리대 방호벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Interlocking concrete Jersey traffic barrier wall topped with amber reflective delineator blades"
+        },
+        {
+          "id": "mo2k-c13-water-barrier-o",
+          "nameKo": "도로 통제 주황·흰 PE 방호벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Linked bright-orange and white plastic water-filled road-diversion barriers with reflective chevron bands"
+        },
+        {
+          "id": "mo2k-c13-alley-mirror-lamp",
+          "nameKo": "골목길 벽면 주소판 & 보안등",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Charming urban alley wall fixture combining a dark-blue Korean street-address plaque with a warm gooseneck wall lamp"
+        }
+      ]
+    },
+    "c13_b03": {
+      "title": "소화전·배전함·맨홀·공중전화·우체통 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-fire-hydrant-red",
+          "nameKo": "인도 빨간 지상식 소화전",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic bright-crimson cast-iron sidewalk fire hydrant with brass side nozzle caps, top pentagon nut, and yellow curb mark"
+        },
+        {
+          "id": "mo2k-c13-transformer-box",
+          "nameKo": "인도 한전 지상 개폐기·배전함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sage-green municipal sidewalk electrical utility transformer cabinet with yellow high-voltage lightning decal & vents"
+        },
+        {
+          "id": "mo2k-c13-phone-booth-mod",
+          "nameKo": "거리 멀티 공중전화·WiFi 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Retro-modern glass-and-blue sidewalk public telephone & emergency-call booth with silver payphone and glowing roof sign"
+        },
+        {
+          "id": "mo2k-c13-phone-booth-red",
+          "nameKo": "클래식 레드 빈티지 전화박스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic crimson paneled glass-grid vintage British/photo-spot telephone box with warm interior glow and domed roof"
+        },
+        {
+          "id": "mo2k-c13-manhole-steam",
+          "nameKo": "도로 주철 맨홀뚜껑 & 김 모락모락",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Detailed patterned cast-iron urban street manhole cover releasing wisps of pale white subterranean steam"
+        },
+        {
+          "id": "mo2k-c13-street-newsstand",
+          "nameKo": "거리 가로판매대·신문가판대 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Seoul-style sidewalk dark-green metal street newsstand booth displaying newspapers, drinks, snacks, and umbrellas"
+        },
+        {
+          "id": "mo2k-c13-shoe-repair-bth",
+          "nameKo": "인도 구두수선·열쇠복사 미니부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Nostalgic compact Korean sidewalk cobbler & key-duplicating street kiosk with brass key board and shoe display"
+        },
+        {
+          "id": "mo2k-c13-gas-meter-bank",
+          "nameKo": "건물 외벽 도시가스 계량기 & 배관",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Realistic urban alley building-wall utility cluster of yellow-piped gas meters, shutoff valves, and conduit box"
+        },
+        {
+          "id": "mo2k-c13-ac-outdoor-stack",
+          "nameKo": "골목 에어컨 실외기 2단 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered off-white commercial air-conditioner outdoor condenser units stacked on a steel wall/ground rack with dark fan grilles"
+        },
+        {
+          "id": "mo2k-c13-water-drain-grate",
+          "nameKo": "도로변 빗물받이 스틸 그레이팅",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Slotted galvanized steel roadside stormwater gutter drain grate accented with a couple of fallen autumn leaves"
+        }
+      ]
+    },
+    "c13_b04": {
+      "title": "거리 쓰레기통·분리수거·의류수거함 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-street-trash-duo",
+          "nameKo": "가로변 일반·재활용 2구 쓰레기통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek charcoal-and-silver municipal street dual-compartment trash & cup-recycling bin with arched rain hood"
+        },
+        {
+          "id": "mo2k-c13-clothes-donate-bn",
+          "nameKo": "골목길 초록 의류수거함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic forest-green Korean neighborhood metal clothing-donation drop box with tilted chute handle and shirt icon"
+        },
+        {
+          "id": "mo2k-c13-apt-recycle-row",
+          "nameKo": "아파트 분리수거장 4색 마대 거치대",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tubular metal apartment recycling frame holding 4 color-coded sorting sacks (paper, plastic, vinyl, cans) brimming neatly"
+        },
+        {
+          "id": "mo2k-c13-dumpster-green",
+          "nameKo": "뒷골목 대형 철제 폐기물 덤프스터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered industrial dark-green steel alley commercial trash dumpster with black hinged lids and tied garbage bags beside it"
+        },
+        {
+          "id": "mo2k-c13-wheelie-bin-trio",
+          "nameKo": "바퀴달린 대형 쓰레기통 3색 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of 3 rolling municipal plastic wheelie waste bins in forest green, royal blue, and mustard yellow"
+        },
+        {
+          "id": "mo2k-c13-foodwaste-rfid",
+          "nameKo": "아파트 음식물쓰레기 RFID 종량기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white-and-orange Korean smart apartment RFID food-waste weighing disposal bin with card reader and top lid"
+        },
+        {
+          "id": "mo2k-c13-battery-drop-box",
+          "nameKo": "폐건전지·폐형광등 전용 수거함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Yellow-and-green municipal eco-recycling drop station for spent batteries and fluorescent tubes with clear icon slots"
+        },
+        {
+          "id": "mo2k-c13-trash-bag-pile",
+          "nameKo": "골목 종량제봉투 & 재활용 박스더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Gritty realistic urban alley pickup cluster of tied sky-blue/white trash bags, flattened cardboard boxes, and milk crates"
+        },
+        {
+          "id": "mo2k-c13-smoking-ashtray",
+          "nameKo": "흡연구역 스텐 재떨이 기둥 & 안내판",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Brushed-steel outdoor smoking-zone cigarette butt disposal pillar topped with a small blue cigarette symbol plaque"
+        },
+        {
+          "id": "mo2k-c13-smart-compactor",
+          "nameKo": "태양광 스마트 압축 쓰레기통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Futuristic navy-and-green solar-powered smart street waste compactor bin with tilted photovoltaic top and foot pedal"
+        }
+      ]
+    },
+    "c13_b05": {
+      "title": "거리 자판기·무인기·포토부스·뽑기 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-vending-jp-red",
+          "nameKo": "거리 빨간 캔음료 자판기(야간발광)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic glowing crimson East-Asian street beverage vending machine showcasing 3 bright rows of colorful cans and bottles"
+        },
+        {
+          "id": "mo2k-c13-vending-jp-blue",
+          "nameKo": "거리 파란 이온음료·생수 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crisp sky-blue and white refreshing street drink vending machine beside a small matching side bottle-recycle bin"
+        },
+        {
+          "id": "mo2k-c13-vending-coffee-kr",
+          "nameKo": "레트로 율무차·밀크커피 종이컵 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Nostalgic cream-and-brown Korean street hot-coffee & job's-tears tea vending machine with glowing drink buttons"
+        },
+        {
+          "id": "mo2k-c13-vending-flower",
+          "nameKo": "거리 꽃다발 무인 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming pastel-pink glass locker vending machine displaying fresh wrapped rose and sunflower bouquets inside cubbies"
+        },
+        {
+          "id": "mo2k-c13-photo-booth-4cut",
+          "nameKo": "인생네컷·즉석 네컷 포토부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Trendy lavender-and-cream Korean 4-cut self-photo booth with draped entry curtain, glowing '4CUT' marquee, and sample strips"
+        },
+        {
+          "id": "mo2k-c13-gacha-row-4",
+          "nameKo": "거리 캡슐토이 가챠폰 4연식",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked 2x3 bank of colorful clear-globe street capsule-toy gachapon machines packed with rainbow plastic capsules"
+        },
+        {
+          "id": "mo2k-c13-claw-street-mini",
+          "nameKo": "상가 앞 미니 인형뽑기 기계",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright pink-and-yellow storefront claw crane arcade machine illuminated inside with pastel plush dolls and joystick"
+        },
+        {
+          "id": "mo2k-c13-icecream-vm",
+          "nameKo": "거리 24시 아이스크림·디저트 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mint-and-white glowing street ice-cream & macaron vending machine with colorful flavor illustrations"
+        },
+        {
+          "id": "mo2k-c13-book-swap-box",
+          "nameKo": "동네 공원 작은 무료 도서관 우체통",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Charming miniature wooden roofed Little Free Library neighborhood book-exchange box on a timber post filled with books"
+        },
+        {
+          "id": "mo2k-c13-news-box-trio",
+          "nameKo": "거리 무료신문·지역지 배포함 3구",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of 3 vibrant red, blue, and yellow sidewalk newspaper dispenser boxes displaying folded headline front pages"
+        }
+      ]
+    },
+    "c13_b06": {
+      "title": "상가 간판·입간판·네온·전광판 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-sign-air-dancer",
+          "nameKo": "상가 입구 에어간판(풍선 입간판)",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic glowing cylindrical yellow-and-red Korean storefront inflatable air-tube column sign on a black blower base"
+        },
+        {
+          "id": "mo2k-c13-sign-neon-open",
+          "nameKo": "번화가 벽면 네온사인 보드(OPEN·BAR)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Vibrant glowing magenta-and-cyan electric neon storefront wall sign framing a bright 'OPEN' script tube"
+        },
+        {
+          "id": "mo2k-c13-sign-vertical-jp",
+          "nameKo": "번화가 돌출 세로 조명간판(2단)",
+          "w": 1,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Glowing East-Asian downtown vertical projecting bracket lightbox sign in bold crimson, amber, and teal panels"
+        },
+        {
+          "id": "mo2k-c13-sign-aframe-cafe",
+          "nameKo": "인도 원목 칠판 A형 입간판",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Trendy sidewalk wooden A-frame chalkboard menu sign with hand-drawn coffee cup & daily special chalk text"
+        },
+        {
+          "id": "mo2k-c13-sign-led-totem",
+          "nameKo": "도심 광장 대형 디지털 사이니지 탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Sleek matte-black double-sided downtown digital DOOH advertising totem glowing vibrant fashion/tech poster art"
+        },
+        {
+          "id": "mo2k-c13-sign-barber-pole",
+          "nameKo": "이용원·바버숍 회전 삼색 사인볼",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic glowing red, white, and blue spiraled glass cylinder barbershop pole with gleaming chrome endcaps"
+        },
+        {
+          "id": "mo2k-c13-sign-retro-round",
+          "nameKo": "골목 감성 원형 돌출 간판",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Minimalist backlit cream-and-navy circular projecting boutique wall sign on black wrought-iron bracket"
+        },
+        {
+          "id": "mo2k-c13-sign-billboard-m",
+          "nameKo": "상가 가로형 LED 전광판 사인",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide dark urban storefront scrolling LED matrix signboard flashing bright amber/crimson/emerald promotional banners"
+        },
+        {
+          "id": "mo2k-c13-sign-alley-arch",
+          "nameKo": "전통시장·먹자골목 입구 아치 사인",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Festive warm-lit steel alleyway shopping-street entrance archway decorated with colorful lantern strings & signboard"
+        },
+        {
+          "id": "mo2k-c13-sign-flag-feather",
+          "nameKo": "거리 상점 페더 깃발 배너(스우퍼)",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Curved tall teardrop/feather storefront sidewalk advertising flag in vibrant orange and white on weighted base"
+        }
+      ]
+    },
+    "c13_b07": {
+      "title": "보행자 광장·조형물·야외 안내·쉼터 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-plaza-sculpture",
+          "nameKo": "도심 빌딩 앞 현대 추상 조형물",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Bold crimson-red twisted geometric steel contemporary urban public-art sculpture set on a white granite plinth"
+        },
+        {
+          "id": "mo2k-c13-street-bench-mod",
+          "nameKo": "대로변 목재·스틸 곡선 스트리트벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Contemporary urban plaza slatted cedar-and-charcoal steel sidewalk bench with sleek side armrest"
+        },
+        {
+          "id": "mo2k-c13-street-planter-b",
+          "nameKo": "광장 벤치 일체형 대형 석재 화단",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Architectural light-grey granite plaza planter box integrated with wooden bench ledge and lush ornamental grasses"
+        },
+        {
+          "id": "mo2k-c13-tourist-map-st",
+          "nameKo": "관광특구 다국어 거리 관광안내도",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Refined bronze-and-glass historic district street map stand with glowing red 'YOU ARE HERE' pin and landmark icons"
+        },
+        {
+          "id": "mo2k-c13-drinking-fnt-st",
+          "nameKo": "도심 보행로 아리수 야외 음수대",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Modern blue-and-stainless municipal street drinking fountain pedestal with upper human bubbler and lower pet water bowl"
+        },
+        {
+          "id": "mo2k-c13-smart-shelter-sm",
+          "nameKo": "도심 미세먼지 쉼터·흡연 유리부스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek transparent-glass and dark-steel urban sidewalk climate shelter booth with AC vent, bench, and glowing info sign"
+        },
+        {
+          "id": "mo2k-c13-street-clock-mod",
+          "nameKo": "번화가 만남의광장 디지털 시계탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sleek brushed-steel downtown meeting-point square clock tower with glowing analog dial and digital temperature bar"
+        },
+        {
+          "id": "mo2k-c13-bike-repair-post",
+          "nameKo": "자전거도로 무료 공기주입·정비기둥",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Bright blue riverside bike-path public repair totem with hanging hand pump, coiled air hose, and tethered wrenches"
+        },
+        {
+          "id": "mo2k-c13-plaza-mist-pole",
+          "nameKo": "여름 도심 쿨링포그 안개분사 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sleek silver summer urban cooling-fog misting arch/pole spraying delicate cool white water vapor wisps"
+        },
+        {
+          "id": "mo2k-c13-wayfind-fingerp",
+          "nameKo": "관광지 다방향 이정표 핑거포스트",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic dark-iron urban pedestrian wayfinding signpost sprouting 4 stacked directional arrow blades"
+        }
+      ]
+    },
+    "c13_b08": {
+      "title": "도로 공사·안전·맨홀 작업·우회 시설 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-roadwork-barric",
+          "nameKo": "도로공사 노란 A형 바리케이드 2개",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of yellow-and-black diagonal striped sawhorse roadwork barricades topped with flashing amber warning beacons"
+        },
+        {
+          "id": "mo2k-c13-traffic-cones-3",
+          "nameKo": "주황 라바콘 3개 & 연결 바",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Three bright fluorescent-orange rubber traffic cones with crisp white reflective collars linked by a striped bar"
+        },
+        {
+          "id": "mo2k-c13-arrow-board-trl",
+          "nameKo": "도로공사 이동식 LED 화살표 안내판",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Wheeled yellow roadwork arrow-board trailer flashing bright amber chevron arrows directing traffic lanes"
+        },
+        {
+          "id": "mo2k-c13-manhole-guard",
+          "nameKo": "맨홀 작업 안전펜스 & 환기 송풍기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Open urban street manhole surrounded by a folding yellow safety cage and bright orange flexible ventilation duct"
+        },
+        {
+          "id": "mo2k-c13-temp-traffic-lt",
+          "nameKo": "공사구간 이동식 태양광 임시신호등",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Compact wheeled roadwork temporary solar traffic light post with battery box and glowing red/green lens"
+        },
+        {
+          "id": "mo2k-c13-steel-road-plate",
+          "nameKo": "도로 굴착 복공판 철판 & 경사받침",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy weathered checker-plate steel road-trench cover slab edged with yellow safety paint and warning cone"
+        },
+        {
+          "id": "mo2k-c13-cable-ramp-spd",
+          "nameKo": "노란·검정 고무 과속방지턱·케이블보호",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Alternating yellow-and-charcoal heavy-duty modular rubber street speed bump & outdoor event cable protector ramp"
+        },
+        {
+          "id": "mo2k-c13-work-tent-road",
+          "nameKo": "통신·전력 맨홀작업 팝업 텐트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High-visibility white-and-orange striped utility repair pop-up work tent pitched cleanly over a sidewalk cable pit"
+        },
+        {
+          "id": "mo2k-c13-pipe-stack-road",
+          "nameKo": "상수도 공사 대형 배수관 적재",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neatly chocked curbside stack of ribbed black/orange underground utility conduit pipes strapped for installation"
+        },
+        {
+          "id": "mo2k-c13-road-sign-work",
+          "nameKo": "전방 공사중·우회 삼각 표지 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Folding tripod road-construction warning frame holding an orange diamond worker-digging icon placard"
+        }
+      ]
+    },
+    "c13_b09": {
+      "title": "주차장·차고·건물 외벽·옥상 설비 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-rooftop-water-tk",
+          "nameKo": "옥상 대형 파란·스텐 물탱크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic Korean/Japanese rooftop cylindrical stainless-steel water storage tank on steel cradle with side ladder"
+        },
+        {
+          "id": "mo2k-c13-rooftop-hvac-ch",
+          "nameKo": "옥상 대형 중앙공조 냉각탑 유닛",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial rooftop galvanized-steel HVAC chiller box featuring twin circular top exhaust fans and louvered sides"
+        },
+        {
+          "id": "mo2k-c13-rooftop-solar-p",
+          "nameKo": "옥상 태양광 발전 패널 어레이",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tilted steel-rack rooftop array of gleaming deep-blue gridded photovoltaic solar panels with inverter box"
+        },
+        {
+          "id": "mo2k-c13-rooftop-sat-dish",
+          "nameKo": "옥상 대형 위성안테나 & 통신중계탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Rooftop white parabolic satellite communication dish paired with a slim 5G cellular relay mast and red aviation beacon"
+        },
+        {
+          "id": "mo2k-c13-rooftop-vent-fan",
+          "nameKo": "옥상 회전 무동력 벤틸레이터 2구",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of classic gleaming aluminum rooftop whirlybird turbine exhaust vents mounted on square sheet-metal ducts"
+        },
+        {
+          "id": "mo2k-c13-rooftop-access-h",
+          "nameKo": "옥상 배관 덕트 & 금속 비상사다리",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial rooftop galvanized sheet-metal air duct run with flanged joints, valve wheel, and roof hatch door"
+        },
+        {
+          "id": "mo2k-c13-parking-mirror-c",
+          "nameKo": "지하주차장 코너 안전거울 & 기둥범퍼",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Underground garage concrete pillar wrapped in yellow-and-black corner rubber guards with convex mirror and 'B2' stencil"
+        },
+        {
+          "id": "mo2k-c13-garage-exit-bell",
+          "nameKo": "주차장 출차주의 경광등 & 반사경",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sidewalk driveway safety pole mounting a flashing red/amber rotating car-exit beacon and 'WATCH FOR CARS' box"
+        },
+        {
+          "id": "mo2k-c13-fire-dept-conn",
+          "nameKo": "건물 외벽 소방 연결송수구(쌍구)",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Polished brass twin-inlet building exterior fire-department standpipe siamese connection with red sign plate"
+        },
+        {
+          "id": "mo2k-c13-electric-panel-w",
+          "nameKo": "외벽 방수 분전반 & 누전차단함",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered grey outdoor waterproof steel electrical breaker cabinet with padlock clasp and lightning warning sticker"
+        }
+      ]
+    },
+    "c13_b10": {
+      "title": "도시 골목·보도 디테일 소품 10종",
+      "items": [
+        {
+          "id": "mo2k-c13-alley-flower-pot",
+          "nameKo": "골목길 다육·고추 화분 & 스티로폼 텃밭",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Endearing Korean alley sidewalk mini-garden: white foam box sprouting red chili peppers beside terracotta geranium pots"
+        },
+        {
+          "id": "mo2k-c13-parking-no-cone",
+          "nameKo": "가게 앞 주차금지 물통 & 라바콘",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Quintessential Korean neighborhood 'NO PARKING' sidewalk marker: yellow plastic jerrycan beside a red cone and small sign"
+        },
+        {
+          "id": "mo2k-c13-bottle-crates-al",
+          "nameKo": "식당 뒷골목 소주·맥주 공병 궤짝",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked yellow and crimson plastic restaurant crates neatly packed with green glass soju and amber beer bottles"
+        },
+        {
+          "id": "mo2k-c13-folding-stool-al",
+          "nameKo": "골목길 빨간 플라스틱 의자 & 바가지",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Cozy Korean alleyway vignette of stacked crimson plastic stools beside a blue rubber tub and broom"
+        },
+        {
+          "id": "mo2k-c13-milk-box-wall",
+          "nameKo": "대문 앞 우유·신문 배달함 & 초인종",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charming residential gate-wall insulated white-and-blue milk delivery box beside a brass intercom bell"
+        },
+        {
+          "id": "mo2k-c13-delivery-helmet",
+          "nameKo": "배달존 오토바이 헬멧 & 보온가방",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Urban rider break-spot grouping: mint insulated food-delivery backpack cube beside a glossy white scooter helmet"
+        },
+        {
+          "id": "mo2k-c13-street-cat-bowl",
+          "nameKo": "골목 길고양이 급식소 미니하우스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heartwarming weatherproof wooden neighborhood stray-cat feeding shelter with tiny pitched roof and twin steel bowls"
+        },
+        {
+          "id": "mo2k-c13-graffiti-elec-bx",
+          "nameKo": "스티커·그래피티 도배 거리 배전함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Edgy downtown Hongdae-style sidewalk utility box covered in vibrant street-art stickers, colorful paste-ups, and tags"
+        },
+        {
+          "id": "mo2k-c13-puddle-cone-wet",
+          "nameKo": "비온뒤 빗물 웅덩이 & 버려진 투명우산",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Atmospheric rainy-city curb vignette: sky-reflecting rain puddle beside a slightly crumpled clear vinyl umbrella"
+        },
+        {
+          "id": "mo2k-c13-street-tree-grt",
+          "nameKo": "보도 가로수 주철 보호덮개 그레이트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Square dark-iron geometric sidewalk tree-pit protective grate frame with central soil opening ready for any tree"
+        }
+      ]
+    }
+  }
+}

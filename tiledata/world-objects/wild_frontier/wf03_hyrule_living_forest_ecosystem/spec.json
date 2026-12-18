@@ -1,0 +1,3434 @@
+{
+  "packId": "world-obj-wild-frontier-wf03",
+  "title": "야생의 대지 WF03 — 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계 (92종)",
+  "summary": "Carbon Medium 1-pass 3/4 야생의 대지 RPG objects (대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계, 92 sprites)",
+  "description": "야생의 대지 WF03 (대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계), 92 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wild_frontier",
+    "야생의 대지",
+    "wf03",
+    "3/4",
+    "object-gen-v2",
+    "대자연",
+    "다층",
+    "수림",
+    "바이옴",
+    "거목",
+    "통나무다리",
+    "요정샘"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wf-w03-tree-faron-kapok",
+      "name": "필로네 열대 이끼 카폭나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "필로네 열대 이끼 카폭나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Towering 3/4 Faron jungle tree with flared buttress roots, hanging moss vines, and lush tiered emerald canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "필로네 열대 이끼 카폭나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-zonai-banyan",
+      "name": "고대 유적 휘감은 반얀수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "고대 유적 휘감은 반얀수 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Broad 3/4 banyan canopy whose chunky aerial roots grip a carved mossy stone block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "고대 유적 휘감은 반얀수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-korok-willow",
+      "name": "미지의 숲 안개 수양버들",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "미지의 숲 안개 수양버들 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Mystical 3/4 drooping sage-and-emerald willow with a warm lantern-lit hollow knot in its trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "미지의 숲 안개 수양버들"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-cherry-satori",
+      "name": "사토리 산 만개 벚나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사토리 산 만개 벚나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Luminous 3/4 pink-and-cream blossom canopy over warm cedar bark with petal drifts at the roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "사토리 산 만개 벚나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-akkala-crimson",
+      "name": "추낙 진홍 단풍거목",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "추낙 진홍 단풍거목 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Rich 3/4 crimson-and-scarlet multi-lobed autumn maple crown over sturdy darkwood trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "추낙 진홍 단풍거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-akkala-amber",
+      "name": "추낙 황금 은행나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "추낙 황금 은행나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Bright 3/4 golden-amber and yellow canopy clusters with fallen gold leaf carpet around root flare.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "추낙 황금 은행나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-hebra-cedar",
+      "name": "헤브라 설원 대삼나무",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "헤브라 설원 대삼나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Grand 3/4 alpine cedar loaded with chunky coolwhite snow cushions over deep pine-teal boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "헤브라 설원 대삼나무"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-tabantha-fir",
+      "name": "타반타 고원 청전나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "타반타 고원 청전나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Crisp 3/4 conical highland fir with blue-green needle tiers and mossy rock base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "타반타 고원 청전나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-hyrule-beech",
+      "name": "하이랄 평원 너도밤나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "하이랄 평원 너도밤나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Classic 3/4 sunlit meadow beech with 6 sculpted green leaf lobes and smooth pale-wood trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "하이랄 평원 너도밤나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-twin-birch",
+      "name": "쌍둥이 흰자작나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "쌍둥이 흰자작나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Two leaning 3/4 cream-white birch trunks with dark bark notches and fresh spring-green crown.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "쌍둥이 흰자작나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-lurelin-palm",
+      "name": "나크시 해변 쌍야자수",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "나크시 해변 쌍야자수 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Curving twin 3/4 coastal coconut palms with arching green frond stars and brown coconuts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "나크시 해변 쌍야자수"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-banana-palm",
+      "name": "열대 칼날바나나 나무",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "열대 칼날바나나 나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Broad 3/4 paddle-leaved tropical banana tree with a hanging golden fruit bunch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "열대 칼날바나나 나무"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-gerudo-date",
+      "name": "오아시스 대추야자수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "오아시스 대추야자수 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Sturdy 3/4 diamond-patterned palm trunk topped by rich green feather fronds and amber dates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "오아시스 대추야자수"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-malice-snag",
+      "name": "원념 침식 비틀린 고사목",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "원념 침식 비틀린 고사목 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Twisted 3/4 blackened snag streaked with magenta-crimson malice veins at the base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "원념 침식 비틀린 고사목"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-lightning-oak",
+      "name": "벼락 맞은 반생 참나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "벼락 맞은 반생 참나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Split 3/4 veteran oak—one half jagged pale deadwood, one half lush living green foliage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "벼락 맞은 반생 참나무"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-wind-cypress",
+      "name": "해안 언덕 바람 편백",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "해안 언덕 바람 편백 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Slender 3/4 columnar cypress sculpted in overlapping deep-green vertical tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "해안 언덕 바람 편백"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-hearty-durian",
+      "name": "맥스두리안 열매나무",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "맥스두리안 열매나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) —  Lush 3/4 round jungle crown bearing chunky spiky yellow-green durian fruits under the boughs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "맥스두리안 열매나무"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-meadow-sapling",
+      "name": "초원 참나무 어린나무",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "초원 참나무 어린나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Cheerful 3/4 young two-lobe green sapling with exposed root flare.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "초원 참나무 어린나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-oak-triad",
+      "name": "하이랄 참나무 3주 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "하이랄 참나무 3주 군상 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Three overlapping 3/4 broadleaf oaks of varied heights forming a cohesive sunlit forest clump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "하이랄 참나무 3주 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-deep-woodland",
+      "name": "대삼림 중첩 활엽 군락",
+      "w": 6,
+      "h": 5,
+      "type": "prop",
+      "description": "대삼림 중첩 활엽 군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Dense 3/4 five-tree temperate forest grove with deep canopy crevices, ferns, and mossy boulders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "대삼림 중첩 활엽 군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-arch-korok-tunnel",
+      "name": "코로그 생목 아치 숲문",
+      "w": 6,
+      "h": 5,
+      "type": "prop",
+      "description": "코로그 생목 아치 숲문 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Two ancient 3/4 mossy oaks arching overhead into a living green tunnel hung with tiny yellow forest blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "코로그 생목 아치 숲문"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-akkala-autumn",
+      "name": "추낙 홍황 단풍림 군상",
+      "w": 6,
+      "h": 4,
+      "type": "prop",
+      "description": "추낙 홍황 단풍림 군상 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Vibrant 3/4 multi-tree autumn stand blending crimson maples, golden ginkgos, and white birch trunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "추낙 홍황 단풍림 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-hebra-snowpine",
+      "name": "설원 침엽수 방풍 군락",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "설원 침엽수 방풍 군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Cluster of four 3/4 snow-laden alpine pines and frosted rocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "설원 침엽수 방풍 군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-faron-jungle",
+      "name": "필로네 열대 우림 밀림군상",
+      "w": 6,
+      "h": 5,
+      "type": "prop",
+      "description": "필로네 열대 우림 밀림군상 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Layered 3/4 jungle copse combining moss-draped kapok crowns, palm fronds, and giant broad ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "필로네 열대 우림 밀림군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-birch-copse",
+      "name": "고원 자작나무 오솔길 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "고원 자작나무 오솔길 군상 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Four slender 3/4 white-barked birches with bright olive-green crowns and wildflower base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "고원 자작나무 오솔길 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-pine-ridge",
+      "name": "산마루 소나무 수림대",
+      "w": 6,
+      "h": 4,
+      "type": "prop",
+      "description": "산마루 소나무 수림대 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Horizontal 3/4 windbreak of rugged dark-green highland pines gripping a rocky ledge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "산마루 소나무 수림대"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-elder-korok-hollow",
+      "name": "숲의 정령 안식처 공동 대거목",
+      "w": 6,
+      "h": 6,
+      "type": "prop",
+      "description": "숲의 정령 안식처 공동 대거목 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Monumental 3/4 ancient hollow forest patriarch with mossy root stairs, warm glowing interior alcove, and sprawling crown.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "숲의 정령 안식처 공동 대거목"
+      ],
+      "block": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-elder-twin-fused",
+      "name": "천년 연리지 쌍둥치 거목",
+      "w": 5,
+      "h": 5,
+      "type": "prop",
+      "description": "천년 연리지 쌍둥치 거목 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Two thick 3/4 trunks fused into one vast layered emerald canopy wrapped with a sacred rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "천년 연리지 쌍둥치 거목"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-palm-oasis",
+      "name": "야자수 해변 오아시스 군락",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "야자수 해변 오아시스 군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Three 3/4 leaning palms with lush underbrush and mossy sand rocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "야자수 해변 오아시스 군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-apple-orchard",
+      "name": "야생 사과나무 과수 군상",
+      "w": 5,
+      "h": 4,
+      "type": "prop",
+      "description": "야생 사과나무 과수 군상 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Pair of 3/4 round fruit trees dotted with bright red apples and a fallen fruit basket bush.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "야생 사과나무 과수 군상"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-bamboo-stand",
+      "name": "카카리코 대나무 숲군락",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "카카리코 대나무 숲군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Dense 3/4 stand of chunky 3px green bamboo culms, layered leaf plumes, and mossy stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "카카리코 대나무 숲군락"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-grove-sapling-thicket",
+      "name": "어린나무·관목 가장자리 수풀",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "어린나무·관목 가장자리 수풀 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Feathered 3/4 forest-edge cluster of saplings, berry bushes, and ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "어린나무·관목 가장자리 수풀"
+      ],
+      "block": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-log-moss-bridge-ew",
+      "name": "이끼 고목 통나무 다리(가로)",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 고목 통나무 다리(가로) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Massive 3/4 fallen trunk bridge spanning east-west with flattened bark top walk, moss pads, and shelf fungi.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "이끼 고목 통나무 다리(가로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-log-moss-bridge-ns",
+      "name": "이끼 고목 통나무 다리(세로)",
+      "w": 2,
+      "h": 5,
+      "type": "prop",
+      "description": "이끼 고목 통나무 다리(세로) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Massive 3/4 fallen trunk bridge spanning north-south with visible hollow end and mossy bark walkways.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "이끼 고목 통나무 다리(세로)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-log-crawl-tunnel",
+      "name": "속빈 거목 통나무 굴",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "속빈 거목 통나무 굴 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Huge 3/4 hollow fallen tree trunk wide enough to frame a dark mossy tunnel opening draped in ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "속빈 거목 통나무 굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-log-uprooted-rootball",
+      "name": "폭풍 도복 뿌리패 거목",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "폭풍 도복 뿌리패 거목 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Toppled 3/4 oak trunk with tall vertical earth-and-root disk and sprouting moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "폭풍 도복 뿌리패 거목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-log-shroom-nurse",
+      "name": "버섯 군생 숙주 통나무",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버섯 군생 숙주 통나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Moss-blanketed 3/4 nurse log sprouting amber chanterelles and pale bracket mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "버섯 군생 숙주 통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-stump-giant-ring",
+      "name": "나이테 넓은 고목 그루터기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나이테 넓은 고목 그루터기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Broad 3/4 ancient cut stump showing concentric wood-ring top plane, root buttresses, and clover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "나이테 넓은 고목 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-stump-korok-leaf",
+      "name": "나뭇잎 표식 숨은 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "나뭇잎 표식 숨은 그루터기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 flat-topped woodland stump carved with a bright leaf emblem on its warm wood top plane.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "나뭇잎 표식 숨은 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-log-birch-fallen",
+      "name": "쓰러진 흰자작 통나무",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "쓰러진 흰자작 통나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 fallen white-bark birch log nestled in green grass tufts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "쓰러진 흰자작 통나무"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-stump-hollow-pool",
+      "name": "빗물 고인 속빈 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빗물 고인 속빈 그루터기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 rotted hollow stump holding a tiny clear blue rainwater mirror inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "빗물 고인 속빈 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-stump-axe-wood",
+      "name": "나무꾼 옛 그루터기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "나무꾼 옛 그루터기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Compact 3/4 mossy oak stump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "나무꾼 옛 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fern-faron-giant",
+      "name": "필로네 대왕 고사리 수풀",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "필로네 대왕 고사리 수풀 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Lush 3/4 tropical fern cluster with broad 4px arching emerald fronds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "필로네 대왕 고사리 수풀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fern-woodland-clump",
+      "name": "온대 숲 양치류 포기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "온대 숲 양치류 포기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Sculpted 3/4 forest fern rosette with sunlit top-left fronds and deep green core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "온대 숲 양치류 포기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-bramble-raspberry",
+      "name": "야생 산딸기 가시덤불",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야생 산딸기 가시덤불 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Chunky 3/4 arching green bramble hedge dotted with ruby berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "야생 산딸기 가시덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-bush-hazel-thick",
+      "name": "개암나무 짙은 덤불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "개암나무 짙은 덤불 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Multi-lobed 3/4 woodland shrub with distinct sunlit top clusters and grounded shadow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "개암나무 짙은 덤불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-bush-autumn-gold",
+      "name": "추낙 황금 덤불 관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "추낙 황금 덤불 관목 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 autumn golden-orange leaf shrub.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "추낙 황금 덤불 관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-bush-snow-berry",
+      "name": "설원 눈덮인 열매관목",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 눈덮인 열매관목 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 dark evergreen bush capped with chunky white snow and red winter berries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "설원 눈덮인 열매관목"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-flora-silent-princess",
+      "name": "고요한 공주 야생화 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고요한 공주 야생화 군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Walkable 3/4 sacred pale-blue and white five-petal forest lilies glowing gently on lush moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "고요한 공주 야생화 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w03-flora-blue-nightshade",
+      "name": "푸른 달맞이 숲꽃 포기",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "푸른 달맞이 숲꽃 포기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Walkable 3/4 cluster of azure woodland bell-flowers in dark fern leaves.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "푸른 달맞이 숲꽃 포기"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w03-reeds-cattail-bank",
+      "name": "호숫가 부들·창포 수초대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호숫가 부들·창포 수초대 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Chunky 3/4 green iris blades and brown cattail spikes anchored in wet pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "호숫가 부들·창포 수초대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-flora-clover-carpet",
+      "name": "토끼풀·들꽃 숲바닥",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "토끼풀·들꽃 숲바닥 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Walkable 3/4 low clover pad dotted with tiny cream and yellow meadow blooms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "토끼풀·들꽃 숲바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w03-flora-lilypad-bloom",
+      "name": "수련 연잎·연꽃 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수련 연잎·연꽃 군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Walkable/water-surface 3/4 notched green lilypads with a pink-cream lotus flower.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "수련 연잎·연꽃 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w03-sprout-oak-seedling",
+      "name": "도토리 떡잎 새싹",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "도토리 떡잎 새싹 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Walkable 3/4 cute chunky oak seedling sprouting beside an acorn.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "도토리 떡잎 새싹"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w03-fungi-fairy-ring",
+      "name": "숲속 요정고리 버섯원",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "숲속 요정고리 버섯원 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Walkable 3/4 ring of warm cream-and-red woodland toadstools around a mossy center.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "숲속 요정고리 버섯원"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w03-fungi-stamella-clump",
+      "name": "활력버섯 초록 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "활력버섯 초록 군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Cluster of chunky 3/4 bright-green domed forest mushrooms on mossy soil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "활력버섯 초록 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fungi-hearty-truffle",
+      "name": "고목 밑 맥스트러플 버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고목 밑 맥스트러플 버섯 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Dark earthy 3/4 lobed truffle mushrooms nestled among mossy roots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "고목 밑 맥스트러플 버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fungi-glow-shroom",
+      "name": "밤숲 은광 발광버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "밤숲 은광 발광버섯 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Three 3/4 cyan-teal glowing forest mushrooms casting soft light onto dark moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "밤숲 은광 발광버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fungi-sunshroom-red",
+      "name": "따끈버섯 주홍 군집",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "따끈버섯 주홍 군집 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Warm 3/4 scarlet-and-orange flat-capped forest mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "따끈버섯 주홍 군집"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fungi-zapshroom-gold",
+      "name": "찌릿버섯 노란 우산군락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "찌릿버섯 노란 우산군락 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Crisp 3/4 golden-yellow zig-zag rimmed mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "찌릿버섯 노란 우산군락"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fungi-rushroom-ledge",
+      "name": "절벽 바위 고고버섯",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "절벽 바위 고고버섯 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Mossy stone block sprouting purple-and-pink tiered cliff mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "절벽 바위 고고버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fungi-hylian-pair",
+      "name": "하이랄 버섯 쌍포기",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "하이랄 버섯 쌍포기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Pair of 3/4 classic orange-tan woodland mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "하이랄 버섯 쌍포기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-rock-root-giant",
+      "name": "뿌리 휘감긴 숲 대암석",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "뿌리 휘감긴 숲 대암석 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Monumental 3/4 mossy limestone boulder gripped tightly by thick brown tree roots and ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "뿌리 휘감긴 숲 대암석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-water-fairy-spring",
+      "name": "작은 요정 옹달샘 연못",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "작은 요정 옹달샘 연못 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 natural mossy rock spring basin filled with crystal-blue water, floating petals, and bright rim highlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "작은 요정 옹달샘 연못"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-rock-moss-arch",
+      "name": "이끼 자연석 작은 바위문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 자연석 작은 바위문 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Sculpted 3/4 mossy boulder arch overgrown with trailing vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "이끼 자연석 작은 바위문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-rock-stepped-outcrop",
+      "name": "층진 숲이끼 바위턱",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "층진 숲이끼 바위턱 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Two-level 3/4 limestone ledge blanketed in velvet green moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "층진 숲이끼 바위턱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-rock-hollow-den",
+      "name": "여우 은신처 바위굴",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "여우 은신처 바위굴 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 mossy boulder shelf framing a cozy dark animal burrow hollow at base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "여우 은신처 바위굴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-water-brook-stones",
+      "name": "시냇물 이끼 징검돌",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시냇물 이끼 징검돌 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Walkable 3/4 rounded mossy river stones with white-blue water ripples.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "시냇물 이끼 징검돌"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wf-w03-rock-snow-boulder",
+      "name": "설원 숲 눈덮인 바위",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "설원 숲 눈덮인 바위 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 dark alpine boulder topped with a thick coolwhite snow cap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "설원 숲 눈덮인 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-rock-pebble-moss",
+      "name": "숲길 이끼 조약돌 무리",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "숲길 이끼 조약돌 무리 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Cluster of 3/4 smooth mossy grey stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "숲길 이끼 조약돌 무리"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-ruin-zonai-owl",
+      "name": "이끼 낀 고대 부엉이 석상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이끼 낀 고대 부엉이 석상 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Carved 3/4 mossy stone owl totem statue half-hidden in forest ferns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "이끼 낀 고대 부엉이 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-ruin-goddess-wayside",
+      "name": "숲속 작은 여신상 성소",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲속 작은 여신상 성소 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Miniature 3/4 mossy winged goddess stone statue with offering apples at base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "숲속 작은 여신상 성소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-ruin-moss-pillar",
+      "name": "덩굴 감긴 무너진 신전 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 감긴 무너진 신전 기둥 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Broken 3/4 fluted limestone column with clear top ellipse draped in green ivy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "덩굴 감긴 무너진 신전 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-ruin-wood-signpost",
+      "name": "숲갈림길 이끼 목재 이정표",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숲갈림길 이끼 목재 이정표 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Rustic 3/4 timber directional signpost with mossy cap and wildflower base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "숲갈림길 이끼 목재 이정표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-ruin-traveler-cairn",
+      "name": "나그네 숲길 돌탑 케언",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "나그네 숲길 돌탑 케언 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Balanced stack of 5 3/4 mossy stones marking a deep forest trail.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "나그네 숲길 돌탑 케언"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fauna-honey-tree",
+      "name": "원기벌꿀 매달린 참나무",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "원기벌꿀 매달린 참나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 leafy forest oak with a plump golden ribbed beehive hanging from its lower bough.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "원기벌꿀 매달린 참나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fauna-bird-nest-stump",
+      "name": "새알 품은 둥지 그루터기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "새알 품은 둥지 그루터기 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 mossy fork stump cradling a woven twig nest with three speckled blue bird eggs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "새알 품은 둥지 그루터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fauna-boar-wallow",
+      "name": "산짐승 도토리 먹이통나무",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "산짐승 도토리 먹이통나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 mossy hollowed trough log heaped with acorns and chestnuts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "산짐승 도토리 먹이통나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fauna-antler-rub",
+      "name": "사슴 뿔자국 영역 나무",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사슴 뿔자국 영역 나무 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — 3/4 young pine with pale rubbed bark patch and a shed deer antler lying in moss at base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "사슴 뿔자국 영역 나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-fauna-acorn-cache",
+      "name": "다람쥐 도토리 저장 바위",
+      "w": 1,
+      "h": 1,
+      "type": "prop",
+      "description": "다람쥐 도토리 저장 바위 (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Small 3/4 mossy stone hollow piled with plump brown acorns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "다람쥐 도토리 저장 바위"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-faron-kapok-v2",
+      "name": "필로네 열대 이끼 카폭나무 (개체변형 B)",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "필로네 열대 이끼 카폭나무 (개체변형 B) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v2 of wf-w03-tree-faron-kapok (Towering 3/4 Faron jungle tree with flared buttress roots, hanging moss vines, and lush tiered emerald canopy.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "필로네 열대 이끼 카폭나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-faron-kapok-v3",
+      "name": "필로네 열대 이끼 카폭나무 (개체변형 C)",
+      "w": 4,
+      "h": 5,
+      "type": "prop",
+      "description": "필로네 열대 이끼 카폭나무 (개체변형 C) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v3 of wf-w03-tree-faron-kapok (Towering 3/4 Faron jungle tree with flared buttress roots, hanging moss vines, and lush tiered emerald canopy.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "필로네 열대 이끼 카폭나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-korok-willow-v2",
+      "name": "미지의 숲 안개 수양버들 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "미지의 숲 안개 수양버들 (개체변형 B) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v2 of wf-w03-tree-korok-willow (Mystical 3/4 drooping sage-and-emerald willow with a warm lantern-lit hollow knot in its trunk.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "미지의 숲 안개 수양버들 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-korok-willow-v3",
+      "name": "미지의 숲 안개 수양버들 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "미지의 숲 안개 수양버들 (개체변형 C) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v3 of wf-w03-tree-korok-willow (Mystical 3/4 drooping sage-and-emerald willow with a warm lantern-lit hollow knot in its trunk.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "미지의 숲 안개 수양버들 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-cherry-satori-v2",
+      "name": "사토리 산 만개 벚나무 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사토리 산 만개 벚나무 (개체변형 B) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v2 of wf-w03-tree-cherry-satori (Luminous 3/4 pink-and-cream blossom canopy over warm cedar bark with petal drifts at the roots.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "사토리 산 만개 벚나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-cherry-satori-v3",
+      "name": "사토리 산 만개 벚나무 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "사토리 산 만개 벚나무 (개체변형 C) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v3 of wf-w03-tree-cherry-satori (Luminous 3/4 pink-and-cream blossom canopy over warm cedar bark with petal drifts at the roots.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "사토리 산 만개 벚나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-akkala-crimson-v2",
+      "name": "추낙 진홍 단풍거목 (개체변형 B)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "추낙 진홍 단풍거목 (개체변형 B) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v2 of wf-w03-tree-akkala-crimson (Rich 3/4 crimson-and-scarlet multi-lobed autumn maple crown over sturdy darkwood trunk.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "추낙 진홍 단풍거목 (개체변형 B)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-akkala-crimson-v3",
+      "name": "추낙 진홍 단풍거목 (개체변형 C)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "추낙 진홍 단풍거목 (개체변형 C) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v3 of wf-w03-tree-akkala-crimson (Rich 3/4 crimson-and-scarlet multi-lobed autumn maple crown over sturdy darkwood trunk.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "추낙 진홍 단풍거목 (개체변형 C)"
+      ],
+      "block": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-hyrule-beech-v2",
+      "name": "하이랄 평원 너도밤나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "하이랄 평원 너도밤나무 (개체변형 B) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v2 of wf-w03-tree-hyrule-beech (Classic 3/4 sunlit meadow beech with 6 sculpted green leaf lobes and smooth pale-wood trunk.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "하이랄 평원 너도밤나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-hyrule-beech-v3",
+      "name": "하이랄 평원 너도밤나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "하이랄 평원 너도밤나무 (개체변형 C) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v3 of wf-w03-tree-hyrule-beech (Classic 3/4 sunlit meadow beech with 6 sculpted green leaf lobes and smooth pale-wood trunk.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "하이랄 평원 너도밤나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-twin-birch-v2",
+      "name": "쌍둥이 흰자작나무 (개체변형 B)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "쌍둥이 흰자작나무 (개체변형 B) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v2 of wf-w03-tree-twin-birch (Two leaning 3/4 cream-white birch trunks with dark bark notches and fresh spring-green crown.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "쌍둥이 흰자작나무 (개체변형 B)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wf-w03-tree-twin-birch-v3",
+      "name": "쌍둥이 흰자작나무 (개체변형 C)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "쌍둥이 흰자작나무 (개체변형 C) (야생의 대지 · 대자연 다층 수림·바이옴 거목·통나무다리·요정샘 생태계) — Distinct non-mirrored sibling variant -v3 of wf-w03-tree-twin-birch (Two leaning 3/4 cream-white birch trunks with dark bark notches and fresh spring-green crown.) preserving occupied 16x16 cell mask.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wild_frontier",
+        "야생의 대지",
+        "wf03_hyrule_living_forest_ecosystem",
+        "대자연",
+        "다층",
+        "수림",
+        "바이옴",
+        "거목",
+        "통나무다리",
+        "요정샘",
+        "생태계",
+        "쌍둥이 흰자작나무 (개체변형 C)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  ]
+}

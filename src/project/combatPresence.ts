@@ -19,6 +19,7 @@ type Presence = { combat: boolean; money: boolean };
 function measure(project: Project): Presence {
   const system = project.system as unknown as Record<string, unknown>;
   let combat = (project.system.actionCombat as { enabled?: boolean } | undefined)?.enabled === true
+    || (project.system.fieldCommand as { enabled?: boolean } | undefined)?.enabled === true
     || system.battleParty === "monsters" || system.monsterBattleParty === true;
   let money = false;
   const scan = (value: unknown) => {

@@ -129,7 +129,7 @@
     border-bottom: 3px solid transparent;
     border-radius: 0;
     color: var(--text-1);
-    font: 500 14px/1 var(--font-ui);
+    font: 500 14px/1.25 var(--font-ui);
     height: 58px;
     min-width: auto;
     padding: 0 0 2px;
@@ -227,7 +227,7 @@
     border: 1px solid var(--border-default);
     border-radius: var(--radius-s);
     color: var(--text-1);
-    font: 600 14px/1 var(--font-ui);
+    font: 600 14px/1.25 var(--font-ui);
     min-height: 44px;
   }
 

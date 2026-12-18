@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "source": "scripts/content/ogv2-gold-wave3/bake_wave3_all.py — 헌터·던전 게이트 Carbon 골드 방 견본",
+  "templates": {
+    "hunter_gate": [
+      {
+        "id": "hg-awakening-center:awakening_test_chamber#0",
+        "map": "hg-awakening-center",
+        "building": "hg_awakening",
+        "kind": "awakening_test_chamber",
+        "w": 13,
+        "h": 9,
+        "floor": "hg-f18-ter-sterile-lab-floor",
+        "wall": "hg-f18-in-wall-lab",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-awakening-capsule-row",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-mana-output-screen",
+            "x": 6,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-rank-reader-monolith",
+            "x": 10,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-in-mana-orb-chamber",
+            "x": 3,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-observer-control-console",
+            "x": 8,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "hg-awakening-center:license_lobby#0",
+        "map": "hg-awakening-center",
+        "building": "hg_awakening",
+        "kind": "license_lobby",
+        "w": 11,
+        "h": 8,
+        "floor": "hg-ter-guild-marble",
+        "wall": "hg-in-wall-guild",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-license-issue-desk",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-security-scanner-gate",
+            "x": 6,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-waiting-bench-row",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-glass-partition",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "hg-guild-lobby:guild_atrium#0",
+        "map": "hg-guild-lobby",
+        "building": "hg_guild_lobby",
+        "kind": "guild_atrium",
+        "w": 14,
+        "h": 9,
+        "floor": "hg-ter-guild-marble",
+        "wall": "hg-in-wall-guild",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-in-reception-counter",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-in-quest-board",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-guild-emblem-carpet",
+            "x": 4,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-neon-pub-bar",
+            "x": 1,
+            "y": 6
+          },
+          {
+            "t": "o",
+            "id": "hg-in-lounge-sofa-set",
+            "x": 9,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "hg-guild-lobby:guildmaster_office#0",
+        "map": "hg-guild-lobby",
+        "building": "hg_guild_lobby",
+        "kind": "guildmaster_office",
+        "w": 12,
+        "h": 8,
+        "floor": "hg-f18-ter-guild-parquet-floor",
+        "wall": "hg-f18-in-wall-auction",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-executive-bookshelf",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-trophy-monster-head",
+            "x": 5,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-espresso-wet-bar",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-in-guildmaster-desk",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-vip-contract-table",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "hg-raid-briefing:gate_command_room#0",
+        "map": "hg-raid-briefing",
+        "building": "hg_raid_briefing",
+        "kind": "gate_command_room",
+        "w": 13,
+        "h": 9,
+        "floor": "hg-f18-ter-containment-tarmac",
+        "wall": "hg-f18-in-wall-armory",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-server-mainframe-rack",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-world-gate-wallmap",
+            "x": 5,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-drone-feed-monitors",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-in-raid-holo-table",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-tactical-briefing-rows",
+            "x": 7,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "hg-raid-briefing:squad_locker_gym#0",
+        "map": "hg-raid-briefing",
+        "building": "hg_raid_briefing",
+        "kind": "squad_locker_gym",
+        "w": 12,
+        "h": 8,
+        "floor": "hg-f18-ter-sterile-lab-floor",
+        "wall": "hg-f18-in-wall-armory",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-squad-gear-lockers",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-hunter-bunk-pod",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-gravity-chamber-pod",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-heavy-weight-rack",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "hg-in-training-dps-dummy",
+            "x": 8,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "hg-rune-armory:rune_forge_hall#0",
+        "map": "hg-rune-armory",
+        "building": "hg_rune_armory",
+        "kind": "rune_forge_hall",
+        "w": 13,
+        "h": 8,
+        "floor": "hg-ter-abyss-slate",
+        "wall": "hg-f18-in-wall-armory",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-mana-furnace-core",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-weapon-wall-display",
+            "x": 5,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "hg-in-mana-refiner",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-rune-engraving-bench",
+            "x": 4,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "hg-rune-armory:weapon_showcase#0",
+        "map": "hg-rune-armory",
+        "building": "hg_rune_armory",
+        "kind": "weapon_showcase",
+        "w": 12,
+        "h": 8,
+        "floor": "hg-f18-ter-guild-parquet-floor",
+        "wall": "hg-f18-in-wall-armory",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-armor-mannequin-trio",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-in-artifact-glass-case",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-gun-relic-cabinet",
+            "x": 9,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-legendary-sword-stand",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-smuggler-crate-table",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "hg-relic-exchange:relic_auction_hall#0",
+        "map": "hg-relic-exchange",
+        "building": "hg_relic_exchange",
+        "kind": "relic_auction_hall",
+        "w": 13,
+        "h": 9,
+        "floor": "hg-f18-ter-guild-parquet-floor",
+        "wall": "hg-f18-in-wall-auction",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-auction-rostrum-stage",
+            "x": 4,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-sealed-relic-pedestal",
+            "x": 1,
+            "y": 3
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-command-podium",
+            "x": 10,
+            "y": 3
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-velvet-bidding-seats",
+            "x": 2,
+            "y": 6
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-leather-booth-set",
+            "x": 8,
+            "y": 6
+          }
+        ]
+      },
+      {
+        "id": "hg-relic-exchange:crystal_teller_vault#0",
+        "map": "hg-relic-exchange",
+        "building": "hg_relic_exchange",
+        "kind": "crystal_teller_vault",
+        "w": 12,
+        "h": 8,
+        "floor": "hg-ter-guild-marble",
+        "wall": "hg-f18-in-wall-auction",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-armored-vault-door",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-crystal-ticker-board",
+            "x": 4,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-bullion-safe-rack",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-teller-glass-booth",
+            "x": 1,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-appraisal-counter",
+            "x": 6,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "hg-hunter-ward:mana_trauma_ward#0",
+        "map": "hg-hunter-ward",
+        "building": "hg_hunter_ward",
+        "kind": "mana_trauma_ward",
+        "w": 12,
+        "h": 8,
+        "floor": "hg-f18-ter-sterile-lab-floor",
+        "wall": "hg-f18-in-wall-clinic",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-in-healing-pod",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-mana-iv-ward-bed",
+            "x": 5,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-bio-scan-gantry",
+            "x": 8,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-nurse-triage-desk",
+            "x": 2,
+            "y": 5
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-privacy-curtain-screen",
+            "x": 7,
+            "y": 5
+          }
+        ]
+      },
+      {
+        "id": "hg-hunter-ward:elixir_alchemy_lab#0",
+        "map": "hg-hunter-ward",
+        "building": "hg_hunter_ward",
+        "kind": "elixir_alchemy_lab",
+        "w": 11,
+        "h": 8,
+        "floor": "hg-f18-ter-sterile-lab-floor",
+        "wall": "hg-f18-in-wall-lab",
+        "items": [
+          {
+            "t": "o",
+            "id": "hg-f18-in-elixir-storage-fridge",
+            "x": 1,
+            "y": 2
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-bounty-poster-wall",
+            "x": 4,
+            "y": 1
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-centrifuge-potion-bench",
+            "x": 6,
+            "y": 4
+          },
+          {
+            "t": "o",
+            "id": "hg-f18-in-slate-runner-rug",
+            "x": 2,
+            "y": 5
+          }
+        ]
+      }
+    ]
+  },
+  "programs": {
+    "hunter_gate": {
+      "hg_awakening": [
+        {
+          "map": "hg-awakening-center",
+          "kinds": [
+            "awakening_test_chamber",
+            "license_lobby"
+          ]
+        }
+      ],
+      "hg_guild_lobby": [
+        {
+          "map": "hg-guild-lobby",
+          "kinds": [
+            "guild_atrium",
+            "guildmaster_office"
+          ]
+        }
+      ],
+      "hg_raid_briefing": [
+        {
+          "map": "hg-raid-briefing",
+          "kinds": [
+            "gate_command_room",
+            "squad_locker_gym"
+          ]
+        }
+      ],
+      "hg_rune_armory": [
+        {
+          "map": "hg-rune-armory",
+          "kinds": [
+            "rune_forge_hall",
+            "weapon_showcase"
+          ]
+        }
+      ],
+      "hg_relic_exchange": [
+        {
+          "map": "hg-relic-exchange",
+          "kinds": [
+            "relic_auction_hall",
+            "crystal_teller_vault"
+          ]
+        }
+      ],
+      "hg_hunter_ward": [
+        {
+          "map": "hg-hunter-ward",
+          "kinds": [
+            "mana_trauma_ward",
+            "elixir_alchemy_lab"
+          ]
+        }
+      ]
+    }
+  }
+}

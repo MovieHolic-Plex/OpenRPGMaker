@@ -1,0 +1,238 @@
+{
+  "batchId": "sky_island-b04",
+  "tileset": "sky_island",
+  "paletteAbs": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sky_island/batches/sky_island-b04.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/qa/sky_island-b04",
+  "items": [
+    {
+      "id": "si-flowers-a",
+      "replacesKitId": "si-flowers-a",
+      "name": "꽃밭(분홍·흰)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "꽃",
+        "바닥 장식",
+        "prop"
+      ],
+      "desc": "꽃밭(분홍·흰). 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-flowers-b",
+      "replacesKitId": "si-flowers-b",
+      "name": "꽃밭(노랑·파랑)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "꽃",
+        "바닥 장식",
+        "prop"
+      ],
+      "desc": "꽃밭(노랑·파랑). 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-globe",
+      "replacesKitId": "si-globe",
+      "name": "지구본",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "천문대",
+        "서재",
+        "prop"
+      ],
+      "desc": "지구본. 하늘섬 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-hammock",
+      "replacesKitId": "si-hammock",
+      "name": "그물 침대",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "비공정",
+        "선실",
+        "침대",
+        "prop"
+      ],
+      "desc": "그물 침대. 하늘섬 실내, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-haybale",
+      "replacesKitId": "si-haybale",
+      "name": "건초 더미",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "밭",
+        "건초",
+        "prop"
+      ],
+      "desc": "건초 더미. 하늘섬 섬 소품, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-hearth",
+      "replacesKitId": "si-hearth",
+      "name": "무쇠 난로(불)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "난로",
+        "화덕",
+        "오두막",
+        "애니메이션 3프레임"
+      ],
+      "desc": "무쇠 난로(불). 하늘섬 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-helm",
+      "replacesKitId": "si-helm",
+      "name": "비공정 키",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "비공정",
+        "선실",
+        "prop"
+      ],
+      "desc": "비공정 키. 하늘섬 실내, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-incense",
+      "replacesKitId": "si-incense",
+      "name": "향로",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "신전",
+        "prop"
+      ],
+      "desc": "향로. 하늘섬 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-ladder",
+      "replacesKitId": "si-ladder",
+      "name": "사다리",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "사다리",
+        "천문대",
+        "prop"
+      ],
+      "desc": "사다리. 하늘섬 실내, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-lamp",
+      "replacesKitId": "si-lamp",
+      "name": "선 등",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "등불",
+        "prop"
+      ],
+      "desc": "선 등. 하늘섬 실내, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

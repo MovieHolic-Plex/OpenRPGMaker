@@ -19,6 +19,8 @@ import { usesMonsterParty } from "@/player/playerMonsterPartyModel";
 import type { PlayerStatusMenuOptions } from "@/player/playerStatusMenuTypes";
 import { statusMenuDetailOptions } from "@/player/playerStatusMenu";
 import { isTouchUiHost } from "@/player/touchTap";
+import { menuSkinFor } from "@/player/menuSkins/registry";
+import { effectiveMenuUiStyle } from "@/project/uiLook";
 import { isEmeraldMonsterStyle } from "@/project/emeraldMonsterStyle";
 import { usesRelationshipMenu } from "@/project/relationshipMenu";
 import { gameHasCombat } from "@/project/combatPresence";
@@ -213,7 +215,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   if (board.offsetY) stage.style.top = `${board.offsetY}px`;
   if (Math.abs(board.zoom - 1) > 1e-4) stage.style.transform = `scale(${board.zoom})`;
 
-  const ctx: Ctx = { options, snapshot, board, stage, page };
+  const ctx: Ctx = { options, snapshot, board, stage, page, pendingWalkers: [] };
   if (page === "hub") drawHub(ctx);
   else if (page === "items") drawItems(ctx);
   else if (page === "skills") drawSkills(ctx);
@@ -221,6 +223,7 @@ export function renderHubMenu(options: HubMenuOptions): HTMLElement {
   else if (page === "status") drawStatus(ctx);
   else if (page === "plugin") drawPluginTab(ctx);
   else drawGeneric(ctx);
+  flushWalkers(ctx);
 
   // 알림 줄 — 사용 결과·거절 사유(컨트롤러 rejectInput 도 이 칸에 쓴다).
   const message = document.createElement("div");
@@ -292,6 +295,7 @@ type Ctx = {
   readonly board: HubBoard;
   readonly stage: HTMLElement;
   readonly page: HubPage;
+  readonly pendingWalkers: Array<{ readonly id: string; readonly actorId: string; readonly name: string; readonly scale: 1 | 2 }>;
 };
 
 function markFocus(panel: HTMLElement, page: HubPage, focus: string | undefined): void {
@@ -319,7 +323,121 @@ function box(ctx: Ctx, cls: string, x: number, y: number, w: number, h: number, 
   return node;
 }
 
+const HUB_SKIN_PALETTES: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+  classic: {
+    "--hub-win": "rgba(22, 54, 134, 1)",
+    "--hub-accent": "#f6d470",
+    "--hub-ink": "#f7f9ff",
+    "--hub-dim": "#cddbf8",
+    "--hub-faint": "#92aad8",
+    "--hub-line": "rgba(232, 198, 118, 0.56)",
+    "--hub-pw-bg": "rgba(14, 34, 92, 0.94)",
+    "--hub-pw-foc-bg": "rgba(24, 58, 146, 0.98)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(232, 198, 118, 0.62)",
+  },
+  journal: {
+    "--hub-win": "rgba(232, 218, 184, 1)",
+    "--hub-accent": "#b33a24",
+    "--hub-ink": "#291c11",
+    "--hub-dim": "#5f4733",
+    "--hub-faint": "#876c52",
+    "--hub-line": "rgba(128, 96, 62, 0.45)",
+    "--hub-cell": "rgba(128, 96, 62, 0.12)",
+    "--hub-track": "rgba(62, 42, 24, 0.22)",
+    "--hub-gain": "#1f7a44",
+    "--hub-loss": "#b82d2d",
+    "--hub-hp": "#2f9e59",
+    "--hub-mp": "#2e6ec4",
+    "--hub-pw-bg": "rgba(244, 236, 214, 0.96)",
+    "--hub-pw-foc-bg": "rgba(252, 246, 228, 0.99)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(128, 96, 62, 0.58)",
+    "--hub-text-shadow": "none",
+  },
+  "field-list": {
+    "--hub-win": "rgba(232, 238, 248, 1)",
+    "--hub-accent": "#187a5e",
+    "--hub-ink": "#182235",
+    "--hub-dim": "#475874",
+    "--hub-faint": "#6f809b",
+    "--hub-line": "rgba(74, 98, 134, 0.36)",
+    "--hub-cell": "rgba(46, 68, 102, 0.09)",
+    "--hub-track": "rgba(30, 48, 76, 0.2)",
+    "--hub-gain": "#157a47",
+    "--hub-loss": "#c23232",
+    "--hub-hp": "#289c5a",
+    "--hub-mp": "#2970d1",
+    "--hub-pw-bg": "rgba(246, 249, 254, 0.96)",
+    "--hub-pw-foc-bg": "rgba(255, 255, 255, 0.99)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(74, 98, 134, 0.48)",
+    "--hub-text-shadow": "none",
+  },
+  "party-first-warm": {
+    "--hub-win": "rgba(38, 28, 34, 1)",
+    "--hub-accent": "#f2c15a",
+    "--hub-ink": "#f9f1e2",
+    "--hub-dim": "#d8c3a0",
+    "--hub-faint": "#a68e6c",
+    "--hub-line": "rgba(232, 186, 104, 0.4)",
+    "--hub-pw-bg": "rgba(20, 15, 20, 0.95)",
+    "--hub-pw-foc-bg": "rgba(38, 28, 30, 0.98)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(242, 193, 90, 0.45)",
+  },
+  "retro-2003": {
+    "--hub-win": "rgba(18, 72, 84, 1)",
+    "--hub-accent": "#7ceef5",
+    "--hub-ink": "#eefcff",
+    "--hub-dim": "#b2dce4",
+    "--hub-faint": "#7eaeb8",
+    "--hub-line": "rgba(124, 238, 245, 0.38)",
+    "--hub-pw-bg": "rgba(10, 42, 52, 0.95)",
+    "--hub-pw-foc-bg": "rgba(18, 66, 78, 0.98)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(146, 236, 246, 0.46)",
+  },
+  workbench: {
+    "--hub-win": "rgba(12, 26, 28, 1)",
+    "--hub-accent": "#46f0a8",
+    "--hub-ink": "#e6fff4",
+    "--hub-dim": "#8ad4b8",
+    "--hub-faint": "#579982",
+    "--hub-line": "rgba(70, 240, 168, 0.36)",
+    "--hub-pw-bg": "rgba(8, 16, 18, 0.95)",
+    "--hub-pw-foc-bg": "rgba(14, 34, 34, 0.98)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(70, 240, 168, 0.46)",
+  },
+  sheet: {
+    "--hub-win": "rgba(32, 26, 36, 1)",
+    "--hub-accent": "#e8b698",
+    "--hub-ink": "#f4eff6",
+    "--hub-dim": "#c2b6ca",
+    "--hub-faint": "#8f8399",
+    "--hub-line": "rgba(218, 194, 224, 0.32)",
+    "--hub-pw-bg": "rgba(18, 15, 22, 0.92)",
+    "--hub-pw-foc-bg": "rgba(34, 28, 40, 0.96)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(226, 200, 184, 0.42)",
+  },
+  "classic-vx": {
+    "--hub-win": "rgba(52, 28, 88, 1)",
+    "--hub-accent": "#e5c2ff",
+    "--hub-line": "rgba(208, 166, 255, 0.42)",
+    "--hub-pw-bg": "rgba(26, 14, 48, 0.94)",
+    "--hub-pw-foc-bg": "rgba(46, 24, 78, 0.98)",
+    "--hub-pw-edge": "inset 0 0 0 1px rgba(214, 178, 255, 0.48)",
+  },
+  "classic-xp": {
+    "--hub-win": "rgba(38, 52, 72, 1)",
+    "--hub-accent": "#9ed8ff",
+    "--hub-pw-bg": "rgba(20, 28, 42, 0.92)",
+    "--hub-pw-foc-bg": "rgba(34, 48, 68, 0.96)",
+  },
+};
+
 function applyHubTheme(panel: HTMLElement, project: Project): void {
+  const skinId = effectiveMenuUiStyle(project, menuSkinFor(project).id);
+  panel.dataset.menuSkin = skinId;
+  const preset = HUB_SKIN_PALETTES[skinId];
+  if (preset) {
+    for (const [k, v] of Object.entries(preset)) panel.style.setProperty(k, v);
+  }
   const theme = project.system.menuTheme;
   if (theme?.window && CSS_COLOR.test(theme.window)) panel.style.setProperty("--hub-win", theme.window);
   if (theme?.accent && CSS_COLOR.test(theme.accent)) panel.style.setProperty("--hub-accent", theme.accent);
@@ -329,7 +447,11 @@ const CSS_COLOR = /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|hsla?\([\d\s.,%deg]+\))$
 function faceHtml(project: Project, row: PlayerStatusMenuPartyRow, size: number): string {
   const src = url(project, row.faceResourceId);
   if (!src) return `<span class="hub-face missing" style="width:${size}px;height:${size}px">${esc(row.name.slice(0, 1))}</span>`;
-  return `<span class="hub-face" role="img" aria-label="${esc(row.name)}" style="width:${size}px;height:${size}px;background-image:${esc(cssUrl(src))};background-size:${size}px ${size}px"></span>`;
+  const isBust = Boolean(row.faceResourceId && /(?:^appearance-bust|-bust(?:-|$))/iu.test(row.faceResourceId));
+  const bgFit = isBust
+    ? "background-size:cover;background-position:center 15%"
+    : `background-size:${size}px ${size}px`;
+  return `<span class="hub-face" role="img" aria-label="${esc(row.name)}" style="width:${size}px;height:${size}px;background-image:${esc(cssUrl(src))};${bgFit}"></span>`;
 }
 
 function iconHtml(project: Project, resourceId: string | undefined, size: 16 | 32, alt = ""): string {
@@ -355,13 +477,21 @@ function vitals(session: PlaySession, actorId: string): { hp: number; maxHp: num
 }
 
 function walker(ctx: Ctx, actorId: string, name: string, scale: 1 | 2): string {
-  const id = `hub-walker-${actorId}-${Math.random().toString(36).slice(2, 8)}`;
-  queueMicrotask(() => {
-    const slot = ctx.stage.querySelector<HTMLElement>(`[data-walker="${id}"]`);
-    const node = partyWalker(ctx.options.project, ctx.options.session, actorId, name, { className: "hub-walker" });
-    if (slot && node) { slot.append(node); slot.style.setProperty("--walk-scale", String(scale)); }
-  });
+  const id = `hub-walker-${ctx.pendingWalkers.length}`;
+  ctx.pendingWalkers.push({ id, actorId, name, scale });
   return `<span class="hub-walker-slot" data-walker="${id}"></span>`;
+}
+
+function flushWalkers(ctx: Ctx): void {
+  for (const item of ctx.pendingWalkers) {
+    const slot = ctx.stage.querySelector<HTMLElement>(`[data-walker="${item.id}"]`);
+    const node = partyWalker(ctx.options.project, ctx.options.session, item.actorId, item.name, { className: "hub-walker" });
+    if (slot && node) {
+      slot.append(node);
+      slot.style.setProperty("--walk-scale", String(item.scale));
+    }
+  }
+  ctx.pendingWalkers.length = 0;
 }
 
 const STAT_ROWS = [["attack", "공격"], ["defense", "방어"], ["mind", "정신"], ["agility", "민첩"]] as const;

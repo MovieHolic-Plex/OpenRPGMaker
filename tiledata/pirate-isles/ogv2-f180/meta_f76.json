@@ -1,0 +1,112 @@
+[
+  {
+    "id": "pi-f18-in-wall-galleon-cabin",
+    "name": "해적 갤리온 선장실 티크 격벽·고물 아치창·쌍커틀러스 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "indoor",
+      "interior",
+      "wall",
+      "galleon",
+      "captains-cabin",
+      "stern-window",
+      "cutlass",
+      "gimbal-lamp",
+      "seamless"
+    ],
+    "description": "3/4 티크 갑판 들보 헤더(y=0..4) 아래 만곡된 선체 늑재 기둥과 카리브 청록 바다가 비치는 아치형 격자 고물창, 방패 명패 위 교차된 강철 커틀러스 쌍검과 황동 짐벌 선실 램프, 마호가니 웨인스코팅을 갖춘 좌우 심리스(mod 64) 갤리온 선장실 격벽."
+  },
+  {
+    "id": "pi-f18-in-captain-sea-chart-table",
+    "name": "마호가니 선장의 보물 해도 탁자·단검·망원경·육분의",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "indoor",
+      "interior",
+      "furniture",
+      "captains-cabin",
+      "chart-table",
+      "treasure-map",
+      "dagger",
+      "spyglass",
+      "sextant"
+    ],
+    "description": "황동 모서리 장식과 난간 턱을 두른 조각 마호가니 3/4 해도 탁자 위로 섬 실루엣과 진홍 점선 항로가 그려진 양피지 보물 지도(문자 없음), 목적지 섬에 수직으로 꽂힌 루비 폼멜 단검, 접이식 황동 망원경·육분의·촛농이 흐르는 수지 양초와 하단 해도 두루마리 선반을 갖춘 선장 탁자."
+  },
+  {
+    "id": "pi-f18-in-rum-barrel-tavern-bar",
+    "name": "난파선 티크 널빤지·조타륜 해적 주점 바 카운터·럼주통·해골잔",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "indoor",
+      "interior",
+      "furniture",
+      "tavern",
+      "bar-counter",
+      "rum-barrel",
+      "ship-wheel",
+      "skull-mug",
+      "tankard"
+    ],
+    "description": "인양한 난파선 선체 널빤지와 전면 중앙 목제 조타륜 메달리온·황동 발걸이 봉으로 꾸민 3/4 주점 바 카운터 위로 황동 꼭지에서 럼주가 똑똑 떨어지는 참나무 럼주 오크통, 에메랄드 유리 럼주병과 등나무 데미존, 조각 상아 해골잔 및 거품이 넘치는 백랍 맥주잔 두 개를 진열한 해적 선술집 카운터."
+  },
+  {
+    "id": "pi-f18-in-ship-wheel-chandelier-hang",
+    "name": "목제 조타륜 6등 수지 촛대 천장 샹들리에",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": true,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "indoor",
+      "interior",
+      "furniture",
+      "chandelier",
+      "ceiling",
+      "ship-wheel",
+      "candles",
+      "chains",
+      "hanging"
+    ],
+    "description": "단조 쇠사슬 네 줄과 중앙 강철 봉으로 천장에 매단 수평 8스포크 목제 선박 조타륜 테두리에 촛농이 흘러내리는 6개의 수지 양초 등잔과 하단 황동 닻 장식 추를 결합한 해적 선실·주점용 천장 샹들리에."
+  },
+  {
+    "id": "pi-f18-in-pirate-gambling-barrel-table",
+    "name": "대형 오크통 선창 뚜껑 해적 주사위 도박 탁자·금화·화승총",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "indoor",
+      "interior",
+      "furniture",
+      "tavern",
+      "gambling-table",
+      "barrel-table",
+      "dice",
+      "doubloons",
+      "flintlock"
+    ],
+    "description": "거대한 철테 참나무 오크통 받침대 위에 둥근 선박 화물창 해치 뚜껑을 얹고, 가죽·뼈 주사위 컵과 굴러간 상아 주사위 세 개, 반짝이는 금화 더블룬 탑과 진홍 금화 주머니, 판돈으로 내려놓은 해적 화승총 및 좌우 소형 술통 스툴 두 개를 배치한 해적 주점 도박 탁자."
+  }
+]

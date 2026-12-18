@@ -1,0 +1,3288 @@
+{
+  "packId": "jp-j14-konbini-vending-infra",
+  "title": "일본 오브젝트 J14 — 콘비니·편의점·자판기·생활인프라 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (콘비니·편의점·자판기·생활인프라, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J14 (콘비니·편의점·자판기·생활인프라), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j14",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "콘비니",
+    "편의점",
+    "자판기",
+    "생활인프라"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j14-konbini-register",
+      "name": "콘비니 2구 POS 계산대와 비닐막",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 2구 POS 계산대와 비닐막 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Unmanned bright Japanese convenience-store counter with dual POS registers, barcode scanner, clear splash guard, candy tray and shopping basket. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 2구 POS 계산대와 비닐막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-hot-snack",
+      "name": "치킨·가라아게·코로케 핫스낵 진열장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "치킨·가라아게·코로케 핫스낵 진열장 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Illuminated glass heated Japanese konbini counter showcase displaying crispy fried chicken, karaage cups, croquettes and paper tongs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "치킨·가라아게·코로케 핫스낵 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-nikuman",
+      "name": "호빵·니쿠만·피자만 유리 찜기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "호빵·니쿠만·피자만 유리 찜기 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Classic Japanese convenience-store steaming glass nikuman bun warmer tower holding plump white pork buns, yellow curry buns and red-bean buns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "호빵·니쿠만·피자만 유리 찜기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-oden-case",
+      "name": "콘비니 겨울 사각 오뎅 솥과 덮개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 겨울 사각 오뎅 솥과 덮개 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Divided stainless-steel Japanese convenience-store winter oden simmering pot with sneeze shield filled with radish, boiled egg, konnyaku and fishcakes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 겨울 사각 오뎅 솥과 덮개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-coffee-mc",
+      "name": "콘비니 셀프 드립·아이스 커피 머신",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 셀프 드립·아이스 커피 머신 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Sleek Japanese convenience-store self-serve black-and-silver bean-to-cup coffee machine station with cup dispenser, lids, syrup pump and straws.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 셀프 드립·아이스 커피 머신"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-copy-fax",
+      "name": "콘비니 대형 멀티복합기·티켓 단말",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 대형 멀티복합기·티켓 단말 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Modern Japanese convenience-store white multi-function copier/printer/ticket kiosk with glowing green touchscreen and stacked paper trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 대형 멀티복합기·티켓 단말"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-atm-booth",
+      "name": "콘비니 은행 ATM 기기와 프라이버시 칸막이",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 은행 ATM 기기와 프라이버시 칸막이 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Compact indoor Japanese convenience-store bank ATM terminal framed by side privacy panels, glowing blue touchscreen and metal keypad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 은행 ATM 기기와 프라이버시 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-microwave",
+      "name": "셀프 전자레인지·온수포트·젓가락대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "셀프 전자레인지·온수포트·젓가락대 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Konbini customer service table holding dual commercial microwaves, hot-water kettle for cup noodles, disposable chopsticks and condiment packets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "셀프 전자레인지·온수포트·젓가락대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-eatin-bar",
+      "name": "콘비니 창가 이트인 바 카운터와 의자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 창가 이트인 바 카운터와 의자 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Bright wood-grain convenience-store window eat-in bar with three high stools, power outlets, iced coffee cup and bento tray. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 창가 이트인 바 카운터와 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-basket-st",
+      "name": "콘비니 녹색·파란 쇼핑 바구니 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 녹색·파란 쇼핑 바구니 더미 (콘비니·편의점·자판기·생활인프라 · j14_b01) — Tidy stack of green-and-navy plastic Japanese convenience-store shopping baskets resting on a wheeled floor dolly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 녹색·파란 쇼핑 바구니 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-bento-ch",
+      "name": "콘비니 도시락·삼각김밥·샌드위치 오픈 냉장대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 도시락·삼각김밥·샌드위치 오픈 냉장대 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Brightly lit open chilled Japanese convenience-store multi-tier deli cooler packed with bento boxes, triangular onigiri, chilled pasta and fruit sandwiches.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 도시락·삼각김밥·샌드위치 오픈 냉장대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-drink-wl",
+      "name": "콘비니 유리문 음료·맥주 냉장고 벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 유리문 음료·맥주 냉장고 벽 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Tall multi-door glass-front convenience-store beverage refrigerator glowing with rows of green tea, canned coffee, soda and golden beer cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 유리문 음료·맥주 냉장고 벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-ice-chest",
+      "name": "콘비니 아이스크림·냉동식품 슬라이드 냉동고",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 아이스크림·냉동식품 슬라이드 냉동고 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Low wide glass-sliding convenience-store freezer chest stocked with popsicles, ice cream cups, frozen ramen and ice bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 아이스크림·냉동식품 슬라이드 냉동고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-snack-gl",
+      "name": "콘비니 과자·컵라면·빵 진열대 곤돌라",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 과자·컵라면·빵 진열대 곤돌라 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Double-tiered convenience-store grocery gondola shelving packed with colorful potato chips, cup ramen tubs, chocolate snacks and bagged bread.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 과자·컵라면·빵 진열대 곤돌라"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-mag-rack",
+      "name": "콘비니 창가 만화·주간지 잡지 가판대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 창가 만화·주간지 잡지 가판대 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Long window-facing slanted Japanese konbini magazine rack bursting with colorful manga anthologies, weekly journals and comics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 창가 만화·주간지 잡지 가판대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-daily-rk",
+      "name": "콘비니 생필품·화장품·충전기 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 생필품·화장품·충전기 선반 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Compact convenience-store essentials shelf holding travel toiletries, folding umbrellas, pocket tissues, batteries and smartphone cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 생필품·화장품·충전기 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-cig-wall",
+      "name": "콘비니 계산대 뒤 번호 담배 진열벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 계산대 뒤 번호 담배 진열벽 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Numbered metallic backlit konbini tobacco wall cabinet arranged in neat color-coded cigarette pack columns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 계산대 뒤 번호 담배 진열벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-kuji-tbl",
+      "name": "콘비니 제일복권(이치방쿠지) 경품 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 제일복권(이치방쿠지) 경품 진열대 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Promotional convenience-store lottery prize display table showing boxed anime figures, plush prizes and a red ticket draw box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 제일복권(이치방쿠지) 경품 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-trash-3b",
+      "name": "콘비니 입구 3구 분리수거 쓰레기통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 입구 3구 분리수거 쓰레기통 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Classic Japanese convenience-store triple-slot recycling bin labeled for burnables, PET bottles and aluminum cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 입구 3구 분리수거 쓰레기통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-entry-mt",
+      "name": "콘비니 자동문 앞 줄무늬 현관 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 자동문 앞 줄무늬 현관 매트 (콘비니·편의점·자판기·생활인프라 · j14_b02) — Walkable ground decal of a dark charcoal-and-green ribbed rubber Japanese convenience-store entrance welcome mat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 자동문 앞 줄무늬 현관 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j14-konbini-pole-sgn",
+      "name": "콘비니 3색 줄무늬 야간 폴 간판",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "콘비니 3색 줄무늬 야간 폴 간판 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Tall illuminated Japanese convenience-store roadside pylon sign displaying tri-color orange-green-red horizontal stripes and glowing '24H' badge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 3색 줄무늬 야간 폴 간판"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-facade-w",
+      "name": "콘비니 3색 어닝과 밝은 쇼윈도 정면",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 3색 어닝과 밝은 쇼윈도 정면 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Clean bright Japanese convenience-store front entrance facade with tri-color striped fascia, glowing glass sliding doors and 'OPEN 24H' sticker. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 3색 어닝과 밝은 쇼윈도 정면"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-umbrella",
+      "name": "콘비니 입구 비닐우산 판매 스탠드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 입구 비닐우산 판매 스탠드 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Metal convenience-store entrance stand filled with crisp clear plastic Japanese vinyl umbrellas and folded blue raincoats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 입구 비닐우산 판매 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-ash-bin",
+      "name": "콘비니 외부 재떨이와 금연 안내판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 외부 재떨이와 금연 안내판 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Tall silver outdoor Japanese convenience-store standing smoking ashtray bin beside a blue-and-white smoking zone placard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 외부 재떨이와 금연 안내판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-wheel-st",
+      "name": "콘비니 주차장 콘크리트 차바퀴 스토퍼",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "콘비니 주차장 콘크리트 차바퀴 스토퍼 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Walkable ground decal of twin weathered concrete Japanese parking-lot wheel-stop blocks with yellow reflective stripes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 주차장 콘크리트 차바퀴 스토퍼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j14-konbini-bike-rk",
+      "name": "콘비니 앞 자전거 거치대와 마마차리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 앞 자전거 거치대와 마마차리 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Low metal convenience-store bicycle parking rail holding a parked cream Japanese mamachari basket bicycle and silver commuter bike.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 앞 자전거 거치대와 마마차리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-flag-ban",
+      "name": "콘비니 '신상품·치킨·커피' 노보리 깃발",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 '신상품·치킨·커피' 노보리 깃발 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Pair of vibrant convenience-store sidewalk nobori promotional flags fluttering on white weighted plastic water stands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 '신상품·치킨·커피' 노보리 깃발"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-bug-zap",
+      "name": "콘비니 처마 아래 파란 전격 살충등",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 처마 아래 파란 전격 살충등 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Glowing electric-blue UV insect zapper box mounted beneath a late-night Japanese convenience-store awning.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 처마 아래 파란 전격 살충등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-parcel-b",
+      "name": "콘비니 앞 택배 무인 보관함(PUDO)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "콘비니 앞 택배 무인 보관함(PUDO) (콘비니·편의점·자판기·생활인프라 · j14_b03) — Modern pastel-pink and slate Japanese outdoor automated parcel pickup locker bank with touch screen and numbered compartment doors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 앞 택배 무인 보관함(PUDO)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-wheel-dc",
+      "name": "콘비니 주차장 야간 형광등 반사 웅덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "콘비니 주차장 야간 형광등 반사 웅덩이 (콘비니·편의점·자판기·생활인프라 · j14_b03) — Walkable ground decal of an asphalt rain puddle reflecting cool fluorescent white and tri-color convenience-store neon light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 주차장 야간 형광등 반사 웅덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j14-vending-red-drk",
+      "name": "빨간 클래식 일본 음료 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "빨간 클래식 일본 음료 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Iconic glossy crimson Japanese street beverage vending machine showing illuminated rows of cold blue and hot red canned drinks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "빨간 클래식 일본 음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-blue-tea",
+      "name": "파란·흰색 녹차·스포츠음료 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "파란·흰색 녹차·스포츠음료 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Clean white-and-sky-blue Japanese street vending machine stocked with bottled green tea, mineral water and sports drinks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "파란·흰색 녹차·스포츠음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-icecream",
+      "name": "세븐틴 아이스크림 파스텔 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "세븐틴 아이스크림 파스텔 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Charming pastel-cream and mint Japanese Seventeen-style cone and stick ice-cream vending machine with colorful flavor chart.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "세븐틴 아이스크림 파스텔 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-hot-food",
+      "name": "레트로 컵라면·우동·토스트 자판기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "레트로 컵라면·우동·토스트 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Nostalgic Showa yellow-and-orange highway rest-stop hot udon/ramen and toasted sandwich vending machine with glowing 'HOT' marquee.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "레트로 컵라면·우동·토스트 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-frozen-r",
+      "name": "24시간 냉동 라멘·교자 도히에몬 자판기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "24시간 냉동 라멘·교자 도히에몬 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Modern matte-black and red Japanese 24-hour gourmet frozen ramen and gyoza vending machine with large appetizing dish panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "24시간 냉동 라멘·교자 도히에몬 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-beer-sk",
+      "name": "동네 골목 레트로 맥주·사케 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 골목 레트로 맥주·사케 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Weathered cream-and-gold vintage Japanese neighborhood liquor-shop beer and one-cup sake vending machine with age-check card slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 골목 레트로 맥주·사케 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-coffee-c",
+      "name": "원두 컵커피·옥수수수프 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원두 컵커피·옥수수수프 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Warm brown-and-cream Japanese freshly-ground cup-coffee and hot corn-soup vending machine with glowing dispensing hatch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "원두 컵커피·옥수수수프 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-battery",
+      "name": "시골·관광지 우산·건전지·기념품 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골·관광지 우산·건전지·기념품 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Quirky compact green Japanese sightseeing and station utility vending machine stocked with folded umbrellas, snacks and local souvenirs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "시골·관광지 우산·건전지·기념품 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-pair-bn",
+      "name": "골목 나란히 선 자판기 2대와 캔통",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "골목 나란히 선 자판기 2대와 캔통 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Pair of mismatched white and red Japanese alley vending machines standing side-by-side beside a slotted empty-can recycling bin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "골목 나란히 선 자판기 2대와 캔통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-vending-can-bin",
+      "name": "자판기 옆 캔·페트병 전용 수거통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "자판기 옆 캔·페트병 전용 수거통 (콘비니·편의점·자판기·생활인프라 · j14_b04) — Classic rounded white-and-blue Japanese vending-machine companion recycling bin with twin circular bottle and can openings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "자판기 옆 캔·페트병 전용 수거통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-wash-row",
+      "name": "코인런드리 대형 드럼세탁기 3열",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "코인런드리 대형 드럼세탁기 3열 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Clean bright white-and-cyan Japanese 24-hour coin-laundry wall bank of three stainless front-loading drum washing machines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "코인런드리 대형 드럼세탁기 3열"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-dryer-2t",
+      "name": "코인런드리 2단 대형 가스 건조기",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "코인런드리 2단 대형 가스 건조기 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Tall twin-stack stainless-and-cream commercial gas tumble dryers with large round glass doors and red coin slots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "코인런드리 2단 대형 가스 건조기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-sneaker",
+      "name": "코인런드리 운동화 전용 세탁·건조기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "코인런드리 운동화 전용 세탁·건조기 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Compact sky-blue Japanese coin-laundry stacked sneaker washer and dedicated shoe dryer unit with spiral brush graphic.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "코인런드리 운동화 전용 세탁·건조기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-fold-tbl",
+      "name": "빨래방 중앙 빨래 개는 테이블과 바구니",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "빨래방 중앙 빨래 개는 테이블과 바구니 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Wide pale-wood coin-laundry folding table holding a neatly folded stack of pastel towels and two round plastic laundry baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "빨래방 중앙 빨래 개는 테이블과 바구니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-change-m",
+      "name": "코인런드리 100엔 동전 교환기·세제 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "코인런드리 100엔 동전 교환기·세제 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Wall-mounted mint-and-white Japanese coin-laundry 1000-yen bill changer and boxed detergent packet dispenser.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "코인런드리 100엔 동전 교환기·세제 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-bench-mg",
+      "name": "빨래방 대기 벤치와 잡지 꽂이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빨래방 대기 벤치와 잡지 꽂이 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Cozy retro coin-laundry padded green vinyl waiting bench beside a small wire rack of worn weekly magazines. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "빨래방 대기 벤치와 잡지 꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-cart-wl",
+      "name": "빨래방 바퀴 달린 철제 빨래 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빨래방 바퀴 달린 철제 빨래 카트 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Rolling chrome wire Japanese coin-laundry basket cart with tall overhead garment hanger bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "빨래방 바퀴 달린 철제 빨래 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-sign-gl",
+      "name": "코인런드리 '24H LAUNDRY' 복고 네온 간판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "코인런드리 '24H LAUNDRY' 복고 네온 간판 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Warm glowing retro Japanese coin-laundry storefront signboard featuring a cheerful spinning bubble-drum icon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "코인런드리 '24H LAUNDRY' 복고 네온 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-dryclean-counter",
+      "name": "동네 드라이클리닝 세탁소 카운터와 옷걸이",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 드라이클리닝 세탁소 카운터와 옷걸이 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Unmanned neighborhood Japanese cleaning-shop counter with hanging plastic-wrapped dress shirts on overhead conveyor rail. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 드라이클리닝 세탁소 카운터와 옷걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-detergnt",
+      "name": "섬유유연제·세제 통·빨래집게 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "섬유유연제·세제 통·빨래집게 선반 (콘비니·편의점·자판기·생활인프라 · j14_b05) — Small coin-laundry utility shelf holding pastel bottles of liquid detergent, fabric softener and colorful clothespins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "섬유유연제·세제 통·빨래집게 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-postbox-red-sq",
+      "name": "일본 빨간 2구 사각 우체통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 빨간 2구 사각 우체통 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Iconic glossy crimson Japanese square dual-slot street postbox marked with the classic red-white '〒' postal mark.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 빨간 2구 사각 우체통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-postbox-round-r",
+      "name": "쇼와 레트로 원통형 빨간 우체통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 레트로 원통형 빨간 우체통 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Nostalgic cast-iron Showa cylindrical red Japanese pillar postbox with domed cap and weathered stone base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "쇼와 레트로 원통형 빨간 우체통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-phonebooth-green",
+      "name": "일본 유리 공중전화 부스와 녹색 전화기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 유리 공중전화 부스와 녹색 전화기 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Classic aluminum-and-glass Japanese street telephone booth housing an iconic emerald-green NTT card payphone and warm interior light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 유리 공중전화 부스와 녹색 전화기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-payphone-pink-w",
+      "name": "동네 가게 앞 핑크 동전 공중전화",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 가게 앞 핑크 동전 공중전화 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Retro pastel-pink tabletop or wall-mounted Japanese 10-yen coin payphone above a tiny phonebook shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 가게 앞 핑크 동전 공중전화"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-postoffice-cnt",
+      "name": "동네 우체국 창구와 번호표 기계",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 우체국 창구와 번호표 기계 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Unmanned friendly red-accented Japanese local post-office service counter with glass divider, parcel scale and ticket dispenser. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 우체국 창구와 번호표 기계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-bank-atm-corner",
+      "name": "일본 지방은행 2구 ATM 코너 부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 지방은행 2구 ATM 코너 부스 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Clean navy-and-white Japanese street-corner bank ATM vestibule housing two touchscreen cash machines and receipt tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 지방은행 2구 ATM 코너 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-koban-notice-bd",
+      "name": "동네 회람판·수배 전단 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 회람판·수배 전단 게시판 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Roofed wooden Japanese neighborhood community bulletin board (keijiban) pinned with festival flyers, maps and safety notices.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 회람판·수배 전단 게시판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-disaster-radio",
+      "name": "마을 방재 행정 무선 스피커 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "마을 방재 행정 무선 스피커 기둥 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Tall silver Japanese municipal disaster-warning loudspeaker pole with four directional megaphone horns and solar panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "마을 방재 행정 무선 스피커 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-fire-hydrant-jp",
+      "name": "일본 빨간 소화전 호스 보관함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 빨간 소화전 호스 보관함 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Bright red Japanese roadside steel fire-hose cabinet topped with a round red hydrant plaque.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 빨간 소화전 호스 보관함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-aed-wall-box",
+      "name": "공공시설 벽면 AED 자동심장충격기 함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "공공시설 벽면 AED 자동심장충격기 함 (콘비니·편의점·자판기·생활인프라 · j14_b06) — Clean white-and-orange Japanese public wall-mounted AED emergency defibrillator cabinet with heart-bolt emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "공공시설 벽면 AED 자동심장충격기 함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-drugstore-shelf",
+      "name": "일본 드럭스토어 할인 팝과 약품·화장품 매대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 드럭스토어 할인 팝과 약품·화장품 매대 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Vibrant yellow-and-red promotional Japanese drugstore display shelving crammed with medicine boxes, masks, skincare and loud sale price tags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 드럭스토어 할인 팝과 약품·화장품 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-drugstore-basket",
+      "name": "드럭스토어 매장 앞 특가 와곤 매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "드럭스토어 매장 앞 특가 와곤 매대 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Overflowing wire sidewalk bargain bin outside a Japanese drugstore piled with tissue packs, detergent refills and red discount banners.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "드럭스토어 매장 앞 특가 와곤 매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-100yen-shop-rk",
+      "name": "100엔샵 문구·주방·잡화 상품 벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "100엔샵 문구·주방·잡화 상품 벽 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Cheerful pink-and-white Japanese 100-yen shop pegboard and shelf unit packed with colorful stationery, ceramic bowls and kitchen gadgets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "100엔샵 문구·주방·잡화 상품 벽"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-super-produce-b",
+      "name": "동네 슈퍼마켓 야채·과일 경사 진열대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 슈퍼마켓 야채·과일 경사 진열대 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Bright Japanese neighborhood supermarket angled wooden produce stand brimming with apples, mikan oranges, daikon radish and green cabbages.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 슈퍼마켓 야채·과일 경사 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-super-bento-dsc",
+      "name": "슈퍼 마감 반값(半額) 도시락·반찬 냉장대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "슈퍼 마감 반값(半額) 도시락·반찬 냉장대 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Evening supermarket chilled island counter displaying sushi trays and karaage bento packs marked with bright yellow half-price discount stickers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "슈퍼 마감 반값(半額) 도시락·반찬 냉장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-super-register",
+      "name": "슈퍼마켓 계산대 컨베이어와 셀프 포장대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "슈퍼마켓 계산대 컨베이어와 셀프 포장대 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Unmanned Japanese supermarket checkout lane with scanner terminal, red shopping baskets and plastic-bag roll stand. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "슈퍼마켓 계산대 컨베이어와 셀프 포장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-super-cart-row",
+      "name": "슈퍼 입구 쇼핑카트 줄과 유아용 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "슈퍼 입구 쇼핑카트 줄과 유아용 카트 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Nested row of gleaming chrome Japanese supermarket shopping carts parked beside a cute yellow kid-sized mini cart.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "슈퍼 입구 쇼핑카트 줄과 유아용 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-clinic-recept",
+      "name": "동네 내과·치과 접수 카운터와 약국 창구",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 내과·치과 접수 카운터와 약국 창구 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Unmanned calm pale-mint Japanese neighborhood clinic reception desk with sliding glass window, patient basket and sanitizer pump. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 내과·치과 접수 카운터와 약국 창구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-dental-wait-sf",
+      "name": "병원 대기실 민트색 소파와 잡지 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "병원 대기실 민트색 소파와 잡지 선반 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Tidy Japanese clinic waiting-room pastel vinyl bench beside a small wood shelf holding health pamphlets and kids' picture books. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "병원 대기실 민트색 소파와 잡지 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-pharmacy-bag-rk",
+      "name": "조제약국 의약품 조제 선반과 약봉투",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "조제약국 의약품 조제 선반과 약봉투 (콘비니·편의점·자판기·생활인프라 · j14_b07) — Clean white Japanese dispensing pharmacy shelf packed with neatly labeled medicine bottles, ointment jars and white prescription paper bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "조제약국 의약품 조제 선반과 약봉투"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-coin-parking-sg",
+      "name": "일본 코인주차장 노란 'P' 만공차 간판",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "일본 코인주차장 노란 'P' 만공차 간판 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Tall bright yellow-and-black Japanese coin-parking pylon sign displaying illuminated blue vacant lamp and hourly fee table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 코인주차장 노란 'P' 만공차 간판"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-coin-parking-py",
+      "name": "코인주차장 무인 정산기와 차단봉",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "코인주차장 무인 정산기와 차단봉 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Compact yellow-and-grey Japanese coin-parking automated payment machine with glowing bill slot and striped entry barrier gate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "코인주차장 무인 정산기와 차단봉"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-parking-flap-dc",
+      "name": "코인주차장 바닥 노란 잠금 플랩판",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "코인주차장 바닥 노란 잠금 플랩판 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Walkable ground decal of a classic Japanese coin-parking yellow steel under-car wheel lock flap plate recessed in asphalt.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "코인주차장 바닥 노란 잠금 플랩판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j14-util-pole-xfmr",
+      "name": "일본 콘크리트 전신주·변압기·전선",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "일본 콘크리트 전신주·변압기·전선 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Authentic Japanese grey concrete street utility pole fitted with cylindrical grey pole transformer, white insulators and neighborhood streetlamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 콘크리트 전신주·변압기·전선"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-curb-mirror-jp",
+      "name": "골목 교차로 주황색 반사경(커브미러)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "골목 교차로 주황색 반사경(커브미러) (콘비니·편의점·자판기·생활인프라 · j14_b08) — Iconic Japanese street-corner bright orange-hooded convex traffic safety mirror mounted on a yellow-and-black striped steel pole.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "골목 교차로 주황색 반사경(커브미러)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-guardrail-wh-jp",
+      "name": "일본 하얀 보도 가드레일과 볼라드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 하얀 보도 가드레일과 볼라드 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Classic crisp white Japanese roadside tubular pedestrian guardrail with amber reflective studs along a concrete curb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 하얀 보도 가드레일과 볼라드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-garbage-net-st",
+      "name": "동네 쓰레기 수거장 파란 까마귀 방지 그물",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동네 쓰레기 수거장 파란 까마귀 방지 그물 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Authentic Japanese neighborhood morning trash collection station draped with a blue crow-proof mesh net over translucent white garbage bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "동네 쓰레기 수거장 파란 까마귀 방지 그물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-meter-box-wall",
+      "name": "주택 외벽 전기·수도·가스 계량기함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주택 외벽 전기·수도·가스 계량기함 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Detailed Japanese residential exterior wall cluster featuring glass electric meter, grey gas regulator pipe and coiled garden hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "주택 외벽 전기·수도·가스 계량기함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-ac-outdoor-stk",
+      "name": "2단 적재된 에어컨 실외기와 배관",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "2단 적재된 에어컨 실외기와 배관 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Stacked pair of beige-white Japanese residential air-conditioner outdoor condenser units linked by taped insulated copper piping.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "2단 적재된 에어컨 실외기와 배관"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-road-manhole-jp",
+      "name": "일본 지역 문양 주철 맨홀 뚜껑",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 지역 문양 주철 맨홀 뚜껑 (콘비니·편의점·자판기·생활인프라 · j14_b08) — Walkable ground decal of an ornate circular cast-iron Japanese municipal manhole cover engraved with cherry blossoms and wave crests.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 지역 문양 주철 맨홀 뚜껑"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j14-gas-pump-jp-red",
+      "name": "일본 셀프 주유소 주유기와 노즐 3색",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 셀프 주유소 주유기와 노즐 3색 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Bright red-and-white Japanese self-serve gas station fuel island pump with red regular, yellow high-octane and green diesel nozzles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 셀프 주유소 주유기와 노즐 3색"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-gas-price-board",
+      "name": "주유소 LED 유가 전광판 스탠드",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "주유소 LED 유가 전광판 스탠드 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Tall blue-and-red Japanese gas station digital fuel price totem displaying glowing orange LED numbers for Regular, High-Octane and Diesel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "주유소 LED 유가 전광판 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-gas-towel-rack",
+      "name": "주유소 타이어 공기압·물통·걸레대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주유소 타이어 공기압·물통·걸레대 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Service-island metal stand holding a coiled air-pressure hose, blue windshield wash bucket, squeegee and folded red/blue wiping towels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "주유소 타이어 공기압·물통·걸레대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-gas-oil-display",
+      "name": "주유소 엔진오일 깡통·워셔액 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "주유소 엔진오일 깡통·워셔액 진열대 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Outdoor gas-station wire rack stacked with bright metallic 4L motor-oil cans and blue windshield washer jugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "주유소 엔진오일 깡통·워셔액 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-carwash-arch-jp",
+      "name": "자동 세차기 브러시 게이트 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "자동 세차기 브러시 게이트 아치 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Japanese self-service gas station blue-and-white automated drive-through car-wash gantry arch with spinning blue nylon brush rollers. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "자동 세차기 브러시 게이트 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-bikeshare-dock",
+      "name": "도심 빨간 공유 전기자전거 거치대 3대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도심 빨간 공유 전기자전거 거치대 3대 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Modern Tokyo-style street bike-share charging dock lined with three compact red electric-assist city bicycles and solar kiosk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "도심 빨간 공유 전기자전거 거치대 3대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-bike-shop-pump",
+      "name": "자전거 가게 앞 무료 공기주입기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "자전거 가게 앞 무료 공기주입기 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Retro green Japanese neighborhood bicycle-shop outdoor electric air-pump stand with coiled hose and tire-pressure sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "자전거 가게 앞 무료 공기주입기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-delivery-locker",
+      "name": "아파트·맨션 로비 무인 택배함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아파트·맨션 로비 무인 택배함 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Sleek brushed-steel Japanese apartment entrance multi-compartment delivery locker bank with keypad and parcel slots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "아파트·맨션 로비 무인 택배함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-water-disp-sup",
+      "name": "슈퍼 입구 정수 무료 급수 자판기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "슈퍼 입구 정수 무료 급수 자판기 (콘비니·편의점·자판기·생활인프라 · j14_b09) — Clean sky-blue and white Japanese supermarket entrance filtered drinking-water refill station with reusable jug shelf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "슈퍼 입구 정수 무료 급수 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-photo-booth-id",
+      "name": "거리 증명사진 즉석 부스(Ki-Re-i)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거리 증명사진 즉석 부스(Ki-Re-i) (콘비니·편의점·자판기·생활인프라 · j14_b09) — Iconic Japanese street-side automated ID-photo booth with pastel-blue privacy curtain, glowing lightbox header and stool inside. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "거리 증명사진 즉석 부스(Ki-Re-i)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-konbini-bag-bnt",
+      "name": "콘비니 봉투·삼각김밥·캔커피",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "콘비니 봉투·삼각김밥·캔커피 (콘비니·편의점·자판기·생활인프라 · j14_b10) — White plastic konbini shopping bag beside a nori onigiri triangle and tiny silver canned coffee.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 봉투·삼각김밥·캔커피"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-famichiki-cup-n",
+      "name": "콘비니 종이봉투 치킨·컵라면·아이스커피",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "콘비니 종이봉투 치킨·컵라면·아이스커피 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Warm yellow-striped paper pouch of fried konbini chicken beside a cup noodle and iced coffee tumbler.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 종이봉투 치킨·컵라면·아이스커피"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-nikuman-oden-cp",
+      "name": "호빵 종이받침·컵오뎅·녹차병",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "호빵 종이받침·컵오뎅·녹차병 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Fluffy steamed pork nikuman bun on paper square beside a winter konbini oden cup and green tea bottle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "호빵 종이받침·컵오뎅·녹차병"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-soda-cans-pack",
+      "name": "자판기 캔음료·페트병·아이스바",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "자판기 캔음료·페트병·아이스바 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Tiny cluster of colorful Japanese vending-machine drink cans, clear melon soda bottle and popsicle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "자판기 캔음료·페트병·아이스바"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-laundry-basket",
+      "name": "빨래 바구니·세제·100엔 동전",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨래 바구니·세제·100엔 동전 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Mint plastic laundry basket piled with folded pastel clothes beside a tiny detergent bottle and silver coins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "빨래 바구니·세제·100엔 동전"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-parcel-cardboard",
+      "name": "일본 택배 상자·송장·테이프",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "일본 택배 상자·송장·테이프 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Taped brown Japanese courier cardboard box with bright orange-pink shipping label and packing tape roll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 택배 상자·송장·테이프"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-clear-umbrella",
+      "name": "콘비니 투명 비닐우산·접이식 우산",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "콘비니 투명 비닐우산·접이식 우산 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Crisp folded clear Japanese vinyl convenience-store umbrella resting beside a compact navy folding umbrella.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "콘비니 투명 비닐우산·접이식 우산"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-traffic-cone-jp",
+      "name": "일본 빨간 꼬깔콘·안전봉",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "일본 빨간 꼬깔콘·안전봉 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Pair of bright red-and-white reflective Japanese street safety traffic cones and a yellow curb weight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "일본 빨간 꼬깔콘·안전봉"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-gas-can-sponge",
+      "name": "빨간 등유통·펌프·세차 스펀지",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨간 등유통·펌프·세차 스펀지 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Iconic Japanese winter bright-red plastic kerosene poly-tank with manual siphon pump and yellow wash sponge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "빨간 등유통·펌프·세차 스펀지"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j14-firstaid-exting",
+      "name": "빨간 소화기·구급함·비상손전등",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "빨간 소화기·구급함·비상손전등 (콘비니·편의점·자판기·생활인프라 · j14_b10) — Compact red Japanese fire extinguisher resting beside a white cross first-aid tin and emergency flashlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j14_konbini_vending_infra",
+        "일본",
+        "콘비니",
+        "편의점",
+        "자판기",
+        "생활인프라",
+        "빨간 소화기·구급함·비상손전등"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

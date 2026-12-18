@@ -1,0 +1,128 @@
+[
+  {
+    "id": "fm-f18-prop-cider-screw-press",
+    "name": "사과즙 참나무 압착기",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "cider-press",
+      "apple",
+      "orchard",
+      "processing",
+      "oak",
+      "harvest"
+    ],
+    "description": "주철 스크류 핸드휠과 으깬 사과 과육이 가득 담긴 참나무 살대 바스켓, 황금빛 사과즙이 흘러내리는 나무 통을 갖춘 3/4 시점 사과즙 참나무 압착기."
+  },
+  {
+    "id": "fm-f18-prop-syrup-evaporator",
+    "name": "단풍 시럽 증발 화덕",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "evaporator",
+      "maple-syrup",
+      "firebox",
+      "brick",
+      "cordwood",
+      "processing"
+    ],
+    "description": "붉은 벽돌 화덕 아치 위에 하얀 김이 피어오르는 격벽형 스테인리스 수액 증발 팬과 연통, 황동 추출 밸브 및 쪼갠 장작 더미를 갖춘 3/4 단풍 시럽 증발 화덕."
+  },
+  {
+    "id": "fm-f18-prop-outdoor-brick-oven",
+    "name": "야외 적벽돌 화덕 오븐",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "brick-oven",
+      "bakery",
+      "hearth",
+      "pizza-oven",
+      "bread",
+      "masonry"
+    ],
+    "description": "장작 보관 아치가 있는 강돌 기단 위에 둥근 적벽돌 돔과 철제 연통, 타오르는 화덕 불꽃 속 구워지는 빵, 긴 나무 화덕 삽(peel)을 갖춘 3/4 야외 적벽돌 화덕 오븐."
+  },
+  {
+    "id": "fm-f18-prop-grain-winnower",
+    "name": "수동 곡물 풍구 탈곡기",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "winnower",
+      "fan-mill",
+      "grain",
+      "wheat",
+      "harvest",
+      "processing"
+    ],
+    "description": "황금 밀알이 수북한 상단 나무 호퍼와 주철 스포크 수동 크랭크 휠, 전통 붉은 도장·참나무 골조 송풍 통, 정선된 곡물이 쏟아져 담기는 마대 자루를 갖춘 3/4 수동 곡물 풍구 탈곡기."
+  },
+  {
+    "id": "fm-f18-prop-compost-tumbler",
+    "name": "유기농 퇴비통·나무 상자",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "compost",
+      "tumbler",
+      "cedar-bin",
+      "pitchfork",
+      "organic",
+      "gardening"
+    ],
+    "description": "강철 A자 스탠드 위의 회전식 배럴 퇴비 텀블러와 기름진 부엽토·채소 부산물이 담긴 삼나무 통풍 살대 퇴비 상자, 4지 쇠스랑을 나란히 배치한 3/4 유기농 퇴비통 세트."
+  },
+  {
+    "id": "fm-f18-prop-handpump-well",
+    "name": "무쇠 수동 펌프 우물",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "well",
+      "handpump",
+      "cast-iron",
+      "cobblestone",
+      "bucket",
+      "water"
+    ],
+    "description": "이끼 낀 원형 강돌 우물턱과 참나무 덮개 위에 설치된 초록 에나멜 무쇠 수동 펌프와 맑은 물줄기가 튀며 가득 차오르는 참나무 물통을 그린 3/4 무쇠 수동 펌프 우물."
+  },
+  {
+    "id": "fm-f18-prop-rainwater-cistern",
+    "name": "빗물 저장 참나무 물탱크",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "prop",
+      "cistern",
+      "rainwater",
+      "water-barrel",
+      "trestle",
+      "watering-can",
+      "irrigation"
+    ],
+    "description": "튼튼한 X자 목재 가대 위에 얹힌 철제 테 참나무 대형 빗물 저장통과 홈통 유입관, 황동 수도꼭지, 아연도금 물뿌리개를 함께 구성한 3/4 빗물 저장 참나무 물탱크."
+  }
+]

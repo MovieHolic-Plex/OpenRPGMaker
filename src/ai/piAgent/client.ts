@@ -8,7 +8,7 @@ import { companionAuthUrl } from "@/ai/chatgptOAuthClient";
 import { describeCompanionFailure, fetchCompanion } from "@/ai/companionConnection";
 import { createPiAgentLineDecoder, PI_AGENT_HEARTBEAT_MS, PI_AGENT_STALE_MS, restoreCheckpointProject, slimCheckpointProject, type PiAgentDoneEvent, type PiAgentEvent, type PiAgentRequest, type PiCheckpointHeavyKey } from "./protocol";
 import { piRequestBody } from "./requestBody";
-import { forgetHeavySent, markHeavySent, planHeavyWire, withHeavyBlobs } from "./heavyWire";
+import { forgetHeavySent, isTilesetDiffsUnsupported, markHeavySent, markTilesetDiffsUnsupported, planHeavyWire, tilesetsHeavyWireView, withHeavyBlobs } from "./heavyWire";
 import { defaultYieldToUi } from "../yieldToUi";
 import { loadAiConfig } from '../llmClient';
 import { resolvePixelModel } from '../pixelModel';
@@ -73,25 +73,43 @@ function newRunId(): string {
 async function openRun(request: PiAgentRequest, runId: string, readerId: string, doFetch: typeof fetch, signal: AbortSignal | undefined): Promise<Response> {
   const url = companionAuthUrl("/v1/agent/run", request.provider) + "&reader=" + encodeURIComponent(readerId);
   const origin = new URL(url, typeof location !== "undefined" ? location.href : "http://local").origin;
-  const plan = await planHeavyWire(request);
   const post = async (body: unknown) => {
     const wire = await piRequestBody(body, signal);
     return fetchCompanion(url, { method: "POST", ...wire, headers: wire.headers, ...(signal ? { signal } : {}) }, { fetchImpl: doFetch, notifyProblems: !request.smallTask });
   };
-  if (!plan) return post({ ...request, runId });
-  let response = await post({ ...(await withHeavyBlobs(plan, origin, [])), runId });
-  if (response.status === 409) {
-    const payload = await readError(response.clone());
-    if (payload.error === "heavy-missing" && Array.isArray(payload.missing)) {
-      forgetHeavySent(origin, payload.missing);
-      response = await post({ ...(await withHeavyBlobs(plan, origin, payload.missing)), runId });
+  const sendWithMode = async (inlineBundledTilesets: boolean): Promise<Response> => {
+    const plan = await planHeavyWire(request, { inlineBundledTilesets });
+    if (!plan) {
+      const tilesets = request.project?.tilesets;
+      const slimProject = !inlineBundledTilesets && tilesets && typeof tilesets === "object"
+        ? { ...request.project, tilesets: tilesetsHeavyWireView(tilesets as Record<string, unknown>) as Project["tilesets"] }
+        : request.project;
+      return post({ ...request, project: slimProject, runId });
     }
-  }
-  if (response.ok && response.headers.get("X-Oprn-Run-Id")) markHeavySent(origin, plan);
-  else if (response.ok) {
-    // 실행 기록을 모르는 옛 호스트 — heavy 를 무시했으므로 빈 키로 돌고 있다. 끊고 예전 방식으로 다시 보낸다.
-    void response.body?.cancel().catch(() => undefined);
-    response = await post({ ...request, runId });
+    let response = await post({ ...(await withHeavyBlobs(plan, origin, [])), runId });
+    if (response.status === 409) {
+      const payload = await readError(response.clone());
+      if (payload.error === "heavy-missing" && Array.isArray(payload.missing)) {
+        forgetHeavySent(origin, payload.missing);
+        response = await post({ ...(await withHeavyBlobs(plan, origin, payload.missing)), runId });
+      }
+    }
+    if (response.ok && response.headers.get("X-Oprn-Run-Id")) markHeavySent(origin, plan);
+    else if (response.ok) {
+      // 실행 기록을 모르는 옛 호스트 — heavy 를 무시했으므로 빈 키로 돌고 있다. 끊고 예전 방식으로 다시 보낸다.
+      void response.body?.cancel().catch(() => undefined);
+      response = await post({ ...request, runId });
+    }
+    return response;
+  };
+  const inlineInitial = isTilesetDiffsUnsupported(origin);
+  let response = await sendWithMode(inlineInitial);
+  if (!inlineInitial && response.status === 409) {
+    const payload = await readError(response.clone());
+    if (payload.error === "tileset-diffs-unsupported") {
+      markTilesetDiffsUnsupported(origin);
+      response = await sendWithMode(true);
+    }
   }
   return response;
 }
@@ -225,40 +243,7 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
           still = await generateMapPanoramaLayer(event.data as Record<string, unknown>, { signal: options.signal });
           if (!still.ok) { issue = still.summary; still = undefined; }
         } else if (event.toolName === 'generate_walk_chip') {
-          // 조수 generate_walk_chip — 공방 작업 줄에 char-gen 작업을 세운다(수 분 뒤 줄이 외형 칩을 바꾼다).
-          // 시작 요청 자체(POST /workshop/gen)의 성공·실패는 짧은 시한(15초) 안에서 확인해 돌려준다 —
-          // 예전처럼 확인 없이 1×1 PNG 성공을 돌려주면 char-gen 이 못 떠도 워커가 새 얼굴만 그려 임시 칩과 어긋났다.
-          const WALK_CHIP_START_TIMEOUT_MS = 15_000;
-          let startTimer: ReturnType<typeof setTimeout> | undefined;
-          let timedOut = false;
-          try {
-            const { startWalkChipJob } = await import('../../editor/walkChipGeneration');
-            const jobPromise = startWalkChipJob(event.data as { appearanceId: string; description: string; name?: string });
-            // 15초 시한 뒤 늦게 등록된 고아 작업은 바로 취소·삭제해 롤백된 외형이나 저장소를 오염시키지 않는다.
-            void jobPromise.then(async (jobId) => {
-              if (!timedOut) return;
-              const { workshopQueue } = await import('../../editor/workshop/queue/workshopQueue');
-              const queue = workshopQueue();
-              await queue.cancel(jobId).catch(() => undefined);
-              await queue.remove(jobId).catch(() => undefined);
-            }, () => undefined);
-            await Promise.race([
-              jobPromise,
-              new Promise<never>((_, reject) => {
-                startTimer = setTimeout(() => {
-                  timedOut = true;
-                  reject(new Error('걷기 칩 작업 시작 응답이 15초 안에 오지 않았습니다.'));
-                }, WALK_CHIP_START_TIMEOUT_MS);
-              }),
-            ]);
-            // 워커는 render 응답을 PNG 로만 받는다(resolvePiRender) — 「세웠다」는 확인으로 1×1 투명 PNG 를 보낸다.
-            png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==';
-          } catch (error) {
-            issue = error instanceof Error ? error.message : String(error);
-            console.warn('[walk-chip] 공방 작업을 세우지 못했습니다:', error);
-          } finally {
-            clearTimeout(startTimer);
-          }
+          issue = '에디터 공방이 종료되어 원격 걷기 칩 생성을 지원하지 않습니다. 번들 캐릭터칩이나 에셋 스토어 팩을 사용해 주세요.';
         } else if (event.toolName === 'generate_opening_image') {
           const { generateOpeningStill } = await import('../../editor/openingImageGeneration');
           still = await generateOpeningStill(event.data as Record<string, unknown>, { project: draft, signal: options.signal });
@@ -271,7 +256,8 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
             : event.toolName === 'show_opening_image'
             ? await (await import('../../editor/openingImageGeneration')).renderOpeningImage(draft, event.data, options.signal)
             : await (await import('../toolImageRenderer')).renderPiToolImage(draft, event.toolName, event.data);
-          png = url.replace(/^data:image\/png;base64,/, '');
+          const pngPrefix = 'data:image/png;base64,';
+          png = url.startsWith(pngPrefix) ? url.slice(pngPrefix.length) : url;
           // 워커는 512×512 를 넘는 PNG 를 거절하고(409) 그 거절은 턴 전체를 끊는다 — 큰 그림은 보내지 않고 그 도구만 실패로 알린다.
           const tooBig = pngLargerThan(png, 512);
           if (tooBig) { issue = `render is ${tooBig} — larger than 512×512, not sent`; png = undefined; }

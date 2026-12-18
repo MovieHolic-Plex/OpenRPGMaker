@@ -2,6 +2,8 @@
 // Pure project layer: zero editor/player/DOM imports (safe for player bundle, store server, AI worker).
 // Spec: openwiki/plugins.md.
 
+import type { WeatherKind } from "@/project/types/events";
+
 export const PLUGIN_API_VERSION = 1 as const;
 
 export const PLUGIN_ID_PATTERN = /^[a-z][a-z0-9-]{1,47}$/u;
@@ -208,6 +210,37 @@ export interface PluginLintIssue {
   readonly targetId?: string;
 }
 
+export type PluginBattleSide = "actor" | "enemy";
+
+export interface PluginBattleBattlerSnapshot {
+  readonly id: string;
+  readonly recordId: string;
+  readonly side: PluginBattleSide;
+  readonly name: string;
+  readonly hp: number;
+  readonly maxHp: number;
+  readonly mp: number;
+  readonly maxMp: number;
+  readonly alive: boolean;
+  readonly states: readonly string[];
+}
+
+/** Declarative battle commands queued by `ctx.battle.*` inside sandboxed plugins (requires `"runtime:battle"`). */
+export type PluginBattleAction =
+  | { readonly kind: "changeMp"; readonly side: PluginBattleSide; readonly id: string; readonly delta: number }
+  | { readonly kind: "applyState"; readonly side: PluginBattleSide; readonly id: string; readonly stateId: string }
+  | { readonly kind: "removeState"; readonly side: PluginBattleSide; readonly id: string; readonly stateId: string }
+  | { readonly kind: "log"; readonly message: string }
+  | { readonly kind: "playFx"; readonly animationId: string; readonly targetSide: PluginBattleSide; readonly targetId: string };
+
+export type PluginFieldOverlayLayer = "lower" | "upper";
+
+/** Declarative field presentation commands queued by `ctx.field.*` inside sandboxed plugins (requires `"runtime:state"`). */
+export type PluginFieldAction =
+  | { readonly kind: "playFx"; readonly animationId: string; readonly x: number; readonly y: number }
+  | { readonly kind: "setOverlayTile"; readonly x: number; readonly y: number; readonly tileId: number; readonly layer: PluginFieldOverlayLayer }
+  | { readonly kind: "setWeather"; readonly weather: WeatherKind; readonly intensity: number; readonly transitionMs: number };
+
 /** Hard security and resource limits (Defense-in-Depth L1–L5). */
 export const PLUGIN_LIMITS = {
   maxPluginsPerProject: 64,
@@ -241,6 +274,9 @@ export const PLUGIN_LIMITS = {
   maxUiDepth: 10,
   maxUiTextChars: 500,
   maxFilePickerBytes: 5 * 1024 * 1024,
+  maxQueuedBattleActions: 64,
+  maxQueuedFieldActions: 128,
+  maxBattleLogChars: 240,
   minMoveSpeedMultiplier: 0.25,
   maxMoveSpeedMultiplier: 3.0,
 } as const;

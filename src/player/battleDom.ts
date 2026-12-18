@@ -13,7 +13,7 @@ import type {
   BattleSnapshot,
   TargetedActorCommand,
 } from "@/battle/runtime";
-import { mountOnFieldBackdrop, type OnFieldAnchors } from "@/player/battleOnField";
+import { mountOnFieldBackdrop, isLiveOnFieldCanvas, type OnFieldAnchors } from "@/player/battleOnField";
 import { concreteTargetCommand } from "@/battle/runtime";
 import { BATTLE_START_FORMATION_BANNERS } from "@/battle/battleFormation";
 import { createInputSequenceTracker, inputKeyLabel, type SkillInputResult } from "@/battle/battleInputSequence";
@@ -55,9 +55,13 @@ import { createBattleImpactController, type BattleHitFlashTint } from "@/player/
 import { stateAttackElementId } from "@/battle/battleStates";
 import { resolveBattleHitFeel } from "@/project/battleHitFeel";
 import { resolveBattleLook } from "@/project/battleLook";
+import { effectiveBattleLookSettings } from "@/project/uiLook";
 import { applyBattleLook, applyMonsterBattleLook, syncBattleTurnOrder } from "@/player/battleLookDom";
 import { battlerSpriteNode } from "@/player/battleFieldDom";
 import { playBattleImpactLayer, playBattleSfx } from "@/player/battleSfx";
+import { stopLowHpAlarm, syncLowHpAlarm } from "@/player/audio/lowHpAlarm";
+import { playMonsterCry, type MonsterCrySpecies } from "@/player/audio/monsterCrySynth";
+import { switchToPinchBattleBgm } from "@/player/battleAudio";
 import { usesMonsterSfxSet } from "@/assets/monsterSfxAssets";
 import { monsterTimelineCue, playMonsterSfx } from "@/player/monsterSfx";
 import { pokemonActionMotion, pokemonDamageBlink, pokemonHitPower, pokemonHudBuzz, preloadPokemonMotionSounds, type PokemonMoveContext } from "@/player/battlePokemonMotion";
@@ -85,7 +89,7 @@ import { keepResultPanelOffParty } from "@/player/battleResultPlacement";
 import { runtimeUiText } from "@/player/runtimeUiStrings";
 
 /** 포켓몬 스킨의 동작 템포(배율). 05-poses-motion.css·20-pokemon-skin.css 의 포켓몬 전환 길이도 이 배율로 줄여 두었다. */
-export const POKEMON_MOTION_TEMPO = 1.5;
+export const POKEMON_MOTION_TEMPO = 1.75;
 
 export interface BattleDomOptions {
   readonly host: HTMLElement;
@@ -333,6 +337,89 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   // Shift 단독 토글 감지용 — Shift 가 눌린 동안 다른 키가 함께 눌리면 조합키로 본다.
   let shiftHeld = false;
   let shiftCombined = false;
+  let pinchBgmActivated = false;
+
+  const activeBattleProject = (): Project => options.project ?? store.getCurrent();
+
+  function inferCryStage(project: Project, speciesId: string): number {
+    const list = project.database.monsterSpecies ?? [];
+    const target = list.find((sp) => sp.id === speciesId);
+    if (!target) return 1;
+    const hasPrev = list.some((sp) => sp.evolutions?.some((evo) => evo.toSpeciesId === speciesId));
+    const hasNext = (target.evolutions?.length ?? 0) > 0;
+    if (!hasPrev && hasNext) return 1;
+    if (hasPrev && hasNext) return 2;
+    if (hasPrev && !hasNext) return 3;
+    return 2;
+  }
+
+  function resolveCrySpeciesForBattler(
+    battler: { readonly speciesId?: string; readonly recordId?: string } | undefined,
+  ): MonsterCrySpecies | undefined {
+    if (!battler) return undefined;
+    const project = activeBattleProject();
+    const enemyRec = !battler.speciesId && battler.recordId
+      ? project.database.enemies.find((e) => e.id === battler.recordId)
+      : undefined;
+    const speciesId = battler.speciesId ?? enemyRec?.speciesId;
+    if (!speciesId) return undefined;
+    const species = project.database.monsterSpecies?.find((sp) => sp.id === speciesId);
+    return {
+      id: speciesId,
+      ...(species?.types?.length ? { types: species.types } : {}),
+      stage: inferCryStage(project, speciesId),
+    };
+  }
+
+  function playBattlerEntryCry(snapshot: BattleSnapshot, battlerId: string | undefined, side?: "actor" | "enemy"): void {
+    if (destroyed || !battlerId) return;
+    const list = side === "enemy" ? snapshot.enemies : side === "actor" ? snapshot.actors : [...snapshot.enemies, ...snapshot.actors];
+    const battler = list.find((b) => b.id === battlerId || b.recordId === battlerId)
+      ?? snapshot.departedEnemies?.find((b) => b.id === battlerId || b.recordId === battlerId);
+    const cry = resolveCrySpeciesForBattler(battler);
+    if (cry) playMonsterCry(cry);
+  }
+
+  function maybeTriggerPinchBattleBgm(snapshot: BattleSnapshot): void {
+    if (pinchBgmActivated || destroyed || snapshot.result) return;
+    const project = activeBattleProject();
+    const troop = project.database.troops.find((t) => t.id === snapshot.troopId) as
+      | (Project["database"]["troops"][number] & { readonly pinchBgmResourceId?: string })
+      | undefined;
+    const pinchId = troop?.pinchBgmResourceId?.trim();
+    if (!troop?.trainerBattle || !pinchId) return;
+    const total = Math.max(
+      troop.members?.length ?? troop.enemyIds.length,
+      snapshot.enemies.length + (snapshot.departedEnemies?.length ?? 0),
+    );
+    const defeatedIds = new Set<string>([
+      ...(snapshot.departedEnemies ?? []).map((enemy) => enemy.id),
+      ...snapshot.enemies.filter((enemy) => enemy.defeated).map((enemy) => enemy.id),
+    ]);
+    const remaining = Math.max(0, total - defeatedIds.size);
+    if (remaining === 1 && total >= 2) {
+      pinchBgmActivated = true;
+      switchToPinchBattleBgm(pinchId, project, options.audioContext?.session);
+    }
+  }
+
+  function updateLowHpAlarm(snapshot: BattleSnapshot, showingResult: boolean): void {
+    if (destroyed || showingResult || snapshot.result) {
+      stopLowHpAlarm();
+      return;
+    }
+    const activeActor = snapshot.actors.find((actor) => actor.recordId === snapshot.activeActorId)
+      ?? snapshot.actors.find((actor) => !actor.defeated)
+      ?? snapshot.actors[0];
+    if (!activeActor || (!activeActor.speciesId && root.dataset.battleUiStyle !== "pokemon")) {
+      stopLowHpAlarm();
+      return;
+    }
+    const vitals = presentation?.vitalsFor(activeActor.id) ?? activeActor;
+    const maxHp = Math.max(1, vitals.maxHp);
+    const activeHpRatio = vitals.hp / maxHp;
+    syncLowHpAlarm(activeHpRatio > 0 && activeHpRatio <= 0.20);
+  }
 
   const field = battleField(initialSnapshot);
   const impactContact = createBattleImpactController(field);
@@ -394,7 +481,8 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   playbackStatus.setAttribute("aria-atomic", "true");
   root.append(field, animationLayer, messageWindow, enemyPanel, commandHost, partyPanel, resultHost, playbackStatus);
   // 전투 화면 분위기(project/battleLook.ts) — 측면 파티는 전체 축, 몬스터 대치는 전용 분위기·글꼴·강조색만 적용.
-  const resolvedLook = resolveBattleLook(store.getCurrent().system.battleLook);
+  // battleLook 이 비어 있거나 이름표·HP 바만 켠 경우에도 게임의 uiLook 전투 창을 폴백해 공장 기본 RM2000 파란 창 누출을 막는다.
+  const resolvedLook = resolveBattleLook(effectiveBattleLookSettings(store.getCurrent()));
   const battleLook = retroMotion ? resolvedLook : undefined;
   if (battleLook) applyBattleLook(root, field, battleLook);
   else if (skin.id === "pokemon") applyMonsterBattleLook(root, resolvedLook);
@@ -412,15 +500,21 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   }
   // 필드가 루트에 붙은 뒤에만 배경 변수를 비출 수 있다(battleField 생성 시점에는 부모가 없다).
   syncSceneBackdropVar(field);
+  const liveOnField = Boolean(options.onField && isLiveOnFieldCanvas(options.host, options.onField.canvas));
+  const activeOnField = options.onField && (liveOnField || Boolean(options.fieldBackdropUrl)) ? options.onField : undefined;
   if (options.fieldBackdropUrl) {
     applyFieldBackdrop(field, options.fieldBackdropUrl, initialSnapshot.backdropResourceId);
     root.dataset.battleBackdropKind = "field";
   }
-  if (options.onField && options.fieldBackdropUrl) {
+  if (activeOnField) {
     root.dataset.battlePresentation = "onField";
-    // 스테이지 전체에 스냅샷을 캔버스 사각형 그대로 깐다 — 필드 배경(cover)은 전장 박스에 맞춰 잘리므로
-    // 필드 위 전투에서는 전장 배경을 비우고 스테이지 뒤판이 캔버스와 같은 자리에 그린다.
-    mountOnFieldBackdrop(stage, options.onField.canvas, options.fieldBackdropUrl);
+    if (liveOnField) {
+      stage.dataset.onfieldLive = "true";
+      root.dataset.onfieldLive = "true";
+    } else if (options.fieldBackdropUrl) {
+      // 라이브 캔버스가 바깥에 있을 때의 폴백: 스테이지 전체에 스냅샷을 캔버스 사각형 그대로 깐다.
+      mountOnFieldBackdrop(stage, activeOnField.canvas, options.fieldBackdropUrl);
+    }
   }
 
   // 개시 진형 배너: 첫 인트로 메시지에 한 줄만 덧붙인다(보통 개시는 그대로).
@@ -595,14 +689,29 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       });
     },
     onCaptureCinematic(targetId, success, shakes) {
-      return playCaptureCinematic(field, targetId, success, shakes);
+      const durationMs = playCaptureCinematic(field, targetId, success, shakes);
+      if (success) {
+        const snapshotNow = options.runtime.snapshot();
+        scheduleBattleTimer(() => {
+          playBattlerEntryCry(snapshotNow, targetId, "enemy");
+        }, Math.max(220, durationMs - 140));
+      }
+      return durationMs;
     },
     onDirectorState(state) {
       directorState = withFormationBanner(state);
     },
     onTimelineEntry(entry) {
-      setBattleMotionContext(field, options.runtime.snapshot());
+      const entrySnapshot = options.runtime.snapshot();
+      setBattleMotionContext(field, entrySnapshot);
       captureEntryActive = entry.kind === "capture";
+      if (entry.kind === "switch" && entry.success !== false) {
+        playBattlerEntryCry(entrySnapshot, entry.targetId, entry.side);
+        if (entry.side === "enemy") maybeTriggerPinchBattleBgm(entrySnapshot);
+      }
+      if ((entry as { readonly eventKind?: string }).eventKind === "acePhaseTrigger") {
+        maybeTriggerPinchBattleBgm(entrySnapshot);
+      }
       // 도감 등록 문장이 뜨는 순간의 징글.
       if (entry.kind === "special" && entry.aside === "dex") playBattleSfx("dex");
       // 몬스터 장르: 상태 이상 걸림·능력 단계 변화·날씨 시작 소리(다른 장르는 playMonsterSfx 가 false 라 무음 변화 없음).
@@ -687,6 +796,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
         // 원장 객체는 applyFeedback 이 제자리에서 고친다 — 맞기 전 HP 는 지금 떠 둔다.
         const hpBefore = vitalsBefore?.hp;
         presentation?.applyFeedback(feedback);
+        updateLowHpAlarm(options.runtime.snapshot(), false);
         // 파티 몬스터는 런타임 id(mon:…)로 맞는다 — 직접 조회하면 null 이라 내 몬스터가 맞을 때 깜빡임·넉백이 빠졌다(2026-10-02 실측).
         const targetNode = findBattlerNode(field, feedback.targetId);
         // 같은 대상의 앞 피해 박자가 아직 돌면(배속 전환·연속 타격·회복) 먼저 끝낸다 — 숫자 세기·HP 지연·쓰러짐 보류가 겹치지 않게.
@@ -850,6 +960,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       return Math.max(0, animation.durationMs - skipped);
     },
     onEscapeOutcome(success) {
+      if (success) stopLowHpAlarm();
       // 도주음·BGM 정지는 성공이 **화면에 도달한** 순간에만. 예전엔 명령 확정 시점에 울려
       // 실패해도 "도주음 → 그러나 도망칠 수 없었다" 순서가 됐고 남은 전투가 무음이었다.
       const actorNode = options.runtime.snapshot().activeActorId
@@ -858,6 +969,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       emitBattleJuice(success ? "escape" : "hit-miss", actorNode ?? undefined);
     },
     onResultPending(result) {
+      stopLowHpAlarm();
       if (retroMotion && result === "victory") retroVictory(field);
       showFinaleStamp(result);
     },
@@ -1542,7 +1654,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
         ? lastDamageFeedback.targetId
         : undefined,
       ...(impactGroupIds ? { hitTargetIds: impactGroupIds } : {}),
-      onField: options.fieldBackdropUrl ? options.onField : undefined,
+      onField: activeOnField,
       rollingHp,
       stateView: sequenceBusy ? pendingStateView(snapshot) : undefined,
       stageView: sequenceBusy ? pendingStageView(snapshot) : undefined,
@@ -1575,7 +1687,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
     messageWindow.style.visibility = eventSurfaceOpen ? "hidden" : "";
     playbackStatus.hidden = eventSurfaceOpen || showingResult;
     syncPlaybackStatus();
-    syncEnemyListPanel(enemyPanel, snapshot.enemies, presentation, sequenceBusy);
+    syncEnemyListPanel(enemyPanel, snapshot.enemies, presentation, sequenceBusy, snapshot);
     rebuildCommandPanelIfNeeded(snapshot);
     applyBattleDirectorState(root, directorState, snapshot);
     syncResultHost(snapshot, showingResult);
@@ -1598,6 +1710,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
     root.dataset.battleEventPause = snapshot.eventPause?.kind ?? "";
     root.dataset.battleEventRequest = snapshot.eventPause ? String(snapshot.eventPause.id) : "";
     root.dataset.battleBgmActive = showingResult ? "false" : "true";
+    updateLowHpAlarm(snapshot, showingResult);
     checkAutoBattleStep(snapshot);
   }
 
@@ -2295,18 +2408,33 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
   // 인트로는 startIntro 가 인트로 상태로 syncView 를 부른다. 그 앞에 명령 상태로 한 번 더 그리면 전투 DOM 전체를
   // 명령 화면으로 만들고 포커스·레이아웃까지 한 뒤 곧바로 인트로로 갈아엎는다(첫 전투 진입 115–128ms 의 절반 가량).
   let started = false;
+  let initialCriesPlayed = false;
+  function playInitialBattleCries(snapshot: BattleSnapshot): void {
+    if (initialCriesPlayed || destroyed) return;
+    initialCriesPlayed = true;
+    const leadEnemy = snapshot.enemies.find((e) => !e.defeated);
+    const leadActor = snapshot.actors.find((a) => !a.defeated);
+    if (leadEnemy) playBattlerEntryCry(snapshot, leadEnemy.id, "enemy");
+    if (leadActor) {
+      scheduleBattleTimer(() => {
+        playBattlerEntryCry(options.runtime.snapshot(), leadActor.id, "actor");
+      }, 360);
+    }
+  }
   function beginBattle(): void {
     if (started) return;
     started = true;
+    const snap = options.runtime.snapshot();
     if (options.introHold !== false) {
-      sequencer.startIntro(options.runtime.snapshot());
+      sequencer.startIntro(snap);
       // 16칸 도트 적 시트의 전투 시작 포효(intro 칸). startIntro 가 적 노드를 그린 뒤다.
       if (retroMotion) retroBattleIntro(field);
     }
+    playInitialBattleCries(snap);
   }
   if (options.deferStart) syncView();
   else if (options.introHold !== false) beginBattle();
-  else { started = true; syncView(); }
+  else { started = true; syncView(); playInitialBattleCries(options.runtime.snapshot()); }
 
   function battleTick(): void {
     if (!started || sequenceBusy || inputPrompt) return;
@@ -2363,6 +2491,7 @@ export function mountBattleScene(options: BattleDomOptions): BattleDomController
       // 멱등 — 여러 경로(onResult, teardown, 재마운트)에서 중복 호출돼도 안전해야 한다.
       if (destroyed) return;
       destroyed = true;
+      stopLowHpAlarm();
       window.clearTimeout(playbackStatusTimer);
       playbackStatusTimer = 0;
       animationBlendObserver.disconnect();

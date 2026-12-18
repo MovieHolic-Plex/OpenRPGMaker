@@ -40,8 +40,7 @@ import {
 } from "@/editor/structureObjectEditorModel";
 import { restampStructurePlacement } from "@/editor/structurePlacementActions";
 import { showConfirm } from "@/editor/ui/modal";
-import { currentDrawTarget } from "@/editor/workshop/mapObjectTarget";
-import { isCounterTile, setCounterTile } from "@/project/counterTiles";
+import { isCounterTile, isTableOrDeskKit, isTableOrDeskTile, setCounterTile } from "@/project/counterTiles";
 import { TILE } from "@/project/defaults/constants";
 import { store } from "@/project/store";
 import { structurePlacementsOf } from "@/project/structurePlacements";
@@ -122,30 +121,6 @@ export interface OpenStructureObjectEditorOptions {
 export function isStructureObjectEditorOpen(): boolean {
   if (typeof document === "undefined") return false;
   return document.querySelector(`[data-testid="${OBJECT_EDITOR_TESTID}"]`) !== null;
-}
-
-/** 공방(map-objects / interior-props)을 이 기물 변형/재생성 초안으로 바로 연다. */
-export async function openWorkshopForKitVariant(
-  tilesetId: TilesetId,
-  kit: SectionStructureKitDef,
-): Promise<boolean> {
-  const tileset = store.getCurrent().tilesets[tilesetId];
-  const target = currentDrawTarget();
-  if (!target.harnessId) {
-    toast(target.reason, "info");
-    return false;
-  }
-  const baseName = (kit.name ?? kit.id).trim();
-  const tilePx = kit.tileSize ?? tileset?.tileSize ?? TILE_SIZE;
-  const description = [
-    `'${baseName}' (${kit.width}×${kit.height}칸 · ${kit.width * tilePx}×${kit.height * tilePx}px) 변형 또는 새 버전`,
-    kit.ai?.description?.trim() ? `기존 설명: ${kit.ai.description.trim()}` : "",
-  ].filter(Boolean).join("\n");
-  const { openWorkshop } = await import("@/editor/workshop/workshopWorkspace");
-  await openWorkshop(target.harnessId, {
-    newItem: { title: `${baseName} 변형`, description },
-  });
-  return true;
 }
 
 /** 기물 배치의 기준 칸에 기존 이벤트를 열거나 새 상호작용 이벤트를 생성해 연다. */
@@ -288,25 +263,37 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
   };
 
   const toggleCounter = (tile: number, nextOn: boolean): void => {
-    recordEdit("기물 카운터 속성");
+    const state = requireState();
+    if (!state) return;
+    if (nextOn && !isTableOrDeskTile(state.tileset, tile) && !isTableOrDeskKit(state.tileset, state.kit)) {
+      toast("너머로 말 걸기는 '테이블'·'탁자'·'책상' 기물에만 설정할 수 있습니다.", "info");
+      redraw();
+      return;
+    }
+    recordEdit("기물 탁자·책상 너머 대화 속성");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (target) setCounterTile(target, tile, nextOn);
-    }, { scope: "project", label: "기물 카운터 속성" });
+    }, { scope: "project", label: "기물 탁자·책상 너머 대화 속성" });
     redraw();
   };
 
   const toggleAllCounters = (nextOn: boolean): void => {
     const state = requireState();
     if (!state) return;
+    if (nextOn && !isTableOrDeskKit(state.tileset, state.kit)) {
+      toast("너머로 말 걸기는 '테이블'·'탁자'·'책상' 기물에만 설정할 수 있습니다.", "info");
+      redraw();
+      return;
+    }
     const tiles = kitUniqueTileIds(state.kit);
     if (tiles.length === 0) return;
-    recordEdit("기물 카운터 일괄 설정");
+    recordEdit("기물 탁자·책상 너머 대화 일괄 설정");
     store.update((project) => {
       const target = project.tilesets[tilesetId];
       if (!target) return;
       for (const tile of tiles) setCounterTile(target, tile, nextOn);
-    }, { scope: "project", label: "기물 카운터 일괄 설정" });
+    }, { scope: "project", label: "기물 탁자·책상 너머 대화 일괄 설정" });
     redraw();
   };
 
@@ -692,21 +679,6 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
                 on: { click: () => { void applyLayerToCurrentMap(); } },
               }),
             ] : []),
-            el("button", {
-              class: "soe-action-btn is-accent",
-              attrs: { type: "button" },
-              dataset: { testid: "structure-object-editor-ai-variant" },
-              children: [
-                el("span", { text: "✦ AI로 변형 / 다시 그리기" }),
-                el("span", { class: "soe-action-tag", text: "공방" }),
-              ],
-              on: {
-                click: () => {
-                  closeDialog();
-                  void openWorkshopForKitVariant(tilesetId, kit);
-                },
-              },
-            }),
             ...(mapId && placementId && eventAnchor ? [
               el("button", {
                 class: "soe-action-btn",
@@ -825,7 +797,8 @@ function buildQuickPresets(
 
   if (tab === "layer") {
     const tiles = kitUniqueTileIds(kit);
-    const anyCounter = tiles.some((tile) => isCounterTile(tileset, tile));
+    const tableKit = isTableOrDeskKit(tileset, kit);
+    const anyCounter = tableKit && tiles.some((tile) => isCounterTile(tileset, tile));
     return el("div", {
       class: "soe-presets",
       children: [
@@ -843,13 +816,15 @@ function buildQuickPresets(
           dataset: { testid: "structure-object-editor-layer-all-lower" },
           on: { click: () => onAllLayer("lower") },
         }),
-        el("button", {
-          class: "soe-preset-btn",
-          attrs: { type: "button" },
-          text: anyCounter ? "카운터 모두 끄기" : "카운터 모두 켜기",
-          dataset: { testid: "structure-object-editor-counter-all" },
-          on: { click: () => onAllCounter(!anyCounter) },
-        }),
+        ...(tableKit ? [
+          el("button", {
+            class: "soe-preset-btn",
+            attrs: { type: "button" },
+            text: anyCounter ? "탁자 너머 대화 모두 끄기" : "탁자 너머 대화 모두 켜기",
+            dataset: { testid: "structure-object-editor-counter-all" },
+            on: { click: () => onAllCounter(!anyCounter) },
+          }),
+        ] : []),
       ],
     });
   }
@@ -974,7 +949,11 @@ function buildLayerInspector(
     });
 
   const counterInput = el("input", {
-    attrs: info.counter ? { type: "checkbox", checked: "" } : { type: "checkbox" },
+    attrs: {
+      type: "checkbox",
+      ...(info.counter ? { checked: "" } : {}),
+      ...(!info.counterAllowed ? { disabled: "" } : {}),
+    },
     dataset: { testid: "structure-object-editor-counter" },
     on: {
       change: (event: Event) => {
@@ -1012,8 +991,13 @@ function buildLayerInspector(
           el("span", {
             class: "soe-toggle-text",
             children: [
-              el("span", { class: "soe-toggle-title", text: "카운터 (너머로 말 걸기)" }),
-              el("span", { class: "soe-toggle-help", text: "상점 계산대·식탁 너머 NPC와 조사 버튼으로 대화 가능" }),
+              el("span", { class: "soe-toggle-title", text: "탁자·책상 너머로 말 걸기" }),
+              el("span", {
+                class: "soe-toggle-help",
+                text: info.counterAllowed
+                  ? "테이블·탁자·책상 건너편 NPC와 조사 버튼으로 대화 가능"
+                  : "'테이블'·'탁자'·'책상' 기물에만 적용할 수 있습니다",
+              }),
             ],
           }),
           counterInput,

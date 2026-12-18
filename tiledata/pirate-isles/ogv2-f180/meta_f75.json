@@ -1,0 +1,107 @@
+[
+  {
+    "id": "pi-f18-prop-coastal-cannon-battery",
+    "name": "산호석 총안 해안 24파운드 함포 포대·포탄 피라미드",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "outdoor",
+      "prop",
+      "coastal",
+      "cannon",
+      "battery",
+      "parapet",
+      "cannonballs",
+      "powder-keg"
+    ],
+    "description": "풍화된 산호 석회암 흉벽 총안과 목재 반동 갑판 위에 바퀴 달린 티크 포가와 주철제 24파운드 중함포를 거치하고, 굵은 완충 밧줄, 구리 테 화약통, 포솔 장대, 무쇠 포탄 피라미드를 함께 배치한 해안 방어 포대."
+  },
+  {
+    "id": "pi-f18-tree-twin-coconut-palm-hammock",
+    "name": "해적 그물 해먹이 걸린 쌍둥이 야자수·불가사리",
+    "type": "prop",
+    "w": 5,
+    "h": 5,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "outdoor",
+      "prop",
+      "tree",
+      "coconut-palm",
+      "hammock",
+      "beach",
+      "starfish",
+      "tropical"
+    ],
+    "description": "양옆으로 우아하게 휘어 자란 두 그루 열대 코코넛 야자수 줄기 사이에 붉은 담요와 베개가 놓인 매듭 그물 해먹을 매달고, 수관 아래 푸른·익은 코코넛 송이와 모래톱의 산호 불가사리·소라 껍데기를 더한 해변 휴식처."
+  },
+  {
+    "id": "pi-f18-prop-buried-treasure-dig-site",
+    "name": "파헤친 모래톱 스페인 금화 보물상자 발굴 구덩이",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "outdoor",
+      "prop",
+      "treasure",
+      "chest",
+      "doubloons",
+      "dig-site",
+      "shovel",
+      "skull-lantern"
+    ],
+    "description": "파헤쳐진 해변 모래 구덩이 속에 황동 장식 스페인 보물상자가 반쯤 드러나 금화와 보석, 루비 황금 성배가 쏟아져 나오고, 모래언덕에 꽂힌 철삽과 해골·철제 등불이 놓인 비밀 은닉처 발굴 현장."
+  },
+  {
+    "id": "pi-f18-prop-rum-smuggler-market-stall",
+    "name": "진홍 줄무늬 차양 밀수 럼주 노점·마코앵무새",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "outdoor",
+      "prop",
+      "market-stall",
+      "rum",
+      "smuggler",
+      "demijohn",
+      "macaw",
+      "parrot"
+    ],
+    "description": "글자 없는 진홍·범포 줄무늬 차양 아래 오크 럼주 통과 황동 꼭지, 밧줄 그물로 감싼 청록 유리 데미존 병, 파인애플·라임 향신 과일 상자를 진열하고 횃대에 화려한 홍금강 앵무새가 앉은 항구 밀수 노점."
+  },
+  {
+    "id": "pi-f18-prop-harbor-bell-gallows-post",
+    "name": "선박 마스트 항구 황동 경보종·철창 등불 기둥",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "outdoor",
+      "prop",
+      "harbor",
+      "bell",
+      "watch-post",
+      "lantern",
+      "hawser",
+      "bollard"
+    ],
+    "description": "이끼 낀 산호석 부두 초석 위에 재활용 범선 마스트 기둥과 가로 들보를 세워 반짝이는 대형 황동 선박 경보종과 주철 보호창 등불을 매달고, 하단 계선주 옆에 굵은 대마 홋줄을 사려 놓은 항구 경계 기둥."
+  }
+]

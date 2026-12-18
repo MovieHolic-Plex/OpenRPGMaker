@@ -1,0 +1,24 @@
+{
+  "cells": {
+    "wl-bus2-shelter:0,0": 8193,
+    "wl-bus2-shelter:0,1": 8199,
+    "wl-bus2-shelter:0,2": 8205,
+    "wl-bus2-shelter:1,0": 8194,
+    "wl-bus2-shelter:1,1": 8200,
+    "wl-bus2-shelter:1,2": 8206,
+    "wl-bus2-shelter:2,0": 8195,
+    "wl-bus2-shelter:2,1": 8201,
+    "wl-bus2-shelter:2,2": 8207,
+    "wl-bus2-shelter:3,0": 8196,
+    "wl-bus2-shelter:3,1": 8202,
+    "wl-bus2-shelter:3,2": 8208,
+    "wl-bus2-shelter:4,0": 8197,
+    "wl-bus2-shelter:4,1": 8203,
+    "wl-bus2-shelter:4,2": 8209,
+    "wl-bus2-shelter:5,0": 8198,
+    "wl-bus2-shelter:5,1": 8204,
+    "wl-bus2-shelter:5,2": 8210
+  },
+  "kitId": "wl-bus2-shelter",
+  "world": "wasteland_ruins"
+}

@@ -102,7 +102,8 @@ function reduceEchoedDatabaseRecord(
   if (keys.length < ECHO_MIN_FIELDS) return unchanged;
   const differs = keys.filter(key => !jsonEqual(patch[key], existing[key]));
   if ((keys.length - differs.length) / keys.length < ECHO_SAME_RATIO) return unchanged;
-  const added = differs.filter(key => existing[key] === undefined);
+  const EXPLICIT_ALLOW_ADD = new Set(["previewBackgroundResourceId", "battleBackground", "appearanceId", "faceResourceId"]);
+  const added = differs.filter(key => existing[key] === undefined && !EXPLICIT_ALLOW_ADD.has(key));
   const retyped = differs.filter(key => existing[key] !== undefined && jsonKind(existing[key]) !== jsonKind(patch[key]));
   const applied = differs.filter(key => !added.includes(key) && !retyped.includes(key));
   const dropped = [

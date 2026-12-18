@@ -79,6 +79,12 @@ describe("Antigravity ACP (agy) adapter", () => {
     expect(shouldApproveAgyPermission({ toolCall: { title: "write_file", kind: "edit" } })).toBe(false);
     // 도구를 연결하지 않은 세션(보조 complete)은 oprn 도구 요청도 허용하지 않는다.
     expect(shouldApproveAgyPermission({ toolCall: { title: "mcp__oprn__paint_tiles", kind: "mcp" } }, false)).toBe(false);
+    // 내장 search_web 은 서버 식별이 없고 toolName/name 이 정확히 search_web 이며 webSearch 허용일 때만 통과한다.
+    expect(shouldApproveAgyPermission({ toolCall: { name: "search_web", kind: "search" } }, true, { webSearch: true })).toBe(true);
+    expect(shouldApproveAgyPermission({ toolCall: { name: "search_web", kind: "search" } }, true, { webSearch: false })).toBe(false);
+    expect(shouldApproveAgyPermission({ toolCall: { name: "search_web", kind: "search" } }, false, { webSearch: true })).toBe(false);
+    expect(shouldApproveAgyPermission({ toolCall: { title: "search_web", kind: "execute" } }, true, { webSearch: true })).toBe(false);
+    expect(shouldApproveAgyPermission({ toolCall: { name: "search_web", serverName: "other" } }, true, { webSearch: true })).toBe(false);
   });
 
   it("maps ACP session/update notifications into LocalCliEvent stream", () => {
@@ -103,6 +109,14 @@ describe("Antigravity ACP (agy) adapter", () => {
     expect(started.snapshot().toolCalls).toBe(1);
     started.handleUpdate("sess-2", { sessionUpdate: "tool_call_update", toolCallId: "w1", status: "completed" });
     expect(started.snapshot().toolCalls).toBe(1);
+
+    // 내장 search_web 호출은 native_tool_start/end(name:"web_search") 로도 브리지된다.
+    const wsEvents: LocalCliEvent[] = [];
+    const wsHandler = createAgyUpdateHandler((ev) => wsEvents.push(ev));
+    wsHandler.handleUpdate("sess-3", { sessionUpdate: "tool_call", toolCallId: "c1", name: "search_web", args: { query: "Node.js LTS" }, status: "in_progress" });
+    wsHandler.handleUpdate("sess-3", { sessionUpdate: "tool_call_update", toolCallId: "c1", name: "search_web", status: "completed" });
+    expect(wsEvents).toContainEqual({ kind: "native_tool_start", id: "c1", name: "web_search", args: { query: "Node.js LTS" } });
+    expect(wsEvents).toContainEqual({ kind: "native_tool_end", id: "c1", name: "web_search", ok: true, summary: "웹 검색: Node.js LTS" });
   });
 
   it.skipIf(process.platform === "win32")("verifies model selection, permission allow/deny outcomes, stopReason handling, and not-installed detection", async () => {

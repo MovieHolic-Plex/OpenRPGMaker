@@ -21,7 +21,7 @@ import { pickPersonGraphic } from "../place/people";
 import { serviceNeeds, serviceRoom } from "../place/program";
 import { incomingLandings } from "../place/where";
 import type { BuildRun } from "../shared/types";
-import { victoryGatedSwitches } from "./blueprint";
+import { victoryGatedSwitches, walk } from "./blueprint";
 
 const HEALING_SPRING_ID = "ev_heal_spring";
 const HEALING_SPRING_NAME = "회복의 샘";
@@ -41,9 +41,9 @@ export function startHealingItem(project: Project): string | undefined {
   const amount = (i: Project["database"]["items"][number]) => (i.hpRecovery?.flat ?? 0) + Math.floor(((i.hpRecovery?.percentMax ?? 0) / 100) * heroHp);
   const items = project.database.items.filter((i) => heals.has(i.id) && (i.price ?? 0) > 0 && (i.price ?? 0) <= 1000 && amount(i) > 0)
     .sort((a, b) => (a.price ?? 0) - (b.price ?? 0) || a.id.localeCompare(b.id));
-  // 약(medicine)을 먼저 — 음식(파이·사과)보다 회복약이 「회복 수단」으로 읽힌다.
-  // 이름이 「…약」·potion 인 것 먼저(같은 medicine 이라도 「왕실 사과 파이」보다 「상급 회복약」).
-  const potions = items.filter((i) => i.type === "medicine" && /약$|potion/iu.test(`${i.name ?? ""} ${i.id}`));
+  const isPotion = (i: Project["database"]["items"][number]) =>
+    i.type === "medicine" && ((i.name ?? "").endsWith("약") || i.id.toLowerCase().includes("potion"));
+  const potions = items.filter(isPotion);
   const medicine = items.filter((i) => i.type === "medicine");
   const pick = (list: typeof items) => list.find((i) => amount(i) >= heroHp / 4) ?? [...list].sort((a, b) => amount(b) - amount(a) || (a.price ?? 0) - (b.price ?? 0))[0];
   return (pick(potions) ?? pick(medicine) ?? pick(items))?.id;
@@ -78,7 +78,8 @@ function springCell(project: Project, map: GameMap, accept: (cell: { x: number; 
 /** 목표 글 끝에 샘 자리를 붙인다 — 괄호가 있으면 그 안에 「/」로, 없으면 새 괄호로. */
 function withSpringHint(message: string, hint: string): string {
   if (message.includes(hint.split(":")[0]!)) return message;
-  return /\)\s*$/u.test(message) ? message.replace(/\)\s*$/u, ` / ${hint})`) : `${message} (${hint})`;
+  const trimmed = message.trimEnd();
+  return trimmed.endsWith(")") ? `${trimmed.slice(0, -1)} / ${hint})` : `${message} (${hint})`;
 }
 
 /**
@@ -200,32 +201,54 @@ function bossEvents(project: Project): { map: GameMap; x: number; y: number; id:
   const gated = victoryGatedSwitches(project);
   // 다른 이벤트의 페이지 조건으로 쓰이는 스위치만 「길을 연다」 — 잡몹이 자기 자신을 숨기는 _clear 스위치는 빼야 한다.
   const conditionUsers = new Map<string, Set<string>>();
-  for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) for (const page of ev.pages ?? []) {
-    for (const m of JSON.stringify((page as unknown as { conditions?: unknown }).conditions ?? []).matchAll(/"switchId":"([^"]+)"/gu)) {
-      const set = conditionUsers.get(m[1]!) ?? new Set<string>();
-      set.add(`${map.id}/${ev.id}`);
-      conditionUsers.set(m[1]!, set);
+  const collectCondSwitches = (node: unknown, owner: string): void => {
+    if (Array.isArray(node)) { for (const n of node) collectCondSwitches(n, owner); return; }
+    if (!node || typeof node !== "object") return;
+    const rec = node as Record<string, unknown>;
+    if (typeof rec.switchId === "string") {
+      const set = conditionUsers.get(rec.switchId) ?? new Set<string>();
+      set.add(owner);
+      conditionUsers.set(rec.switchId, set);
     }
+    for (const v of Object.values(rec)) if (v && typeof v === "object") collectCondSwitches(v, owner);
+  };
+  for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) for (const page of ev.pages ?? []) {
+    collectCondSwitches((page as unknown as { conditions?: unknown }).conditions, `${map.id}/${ev.id}`);
   }
-  // 싸우는 단계의 상대와 마지막 단계의 이벤트 — 길 위 전투 맞추기(pathBattles)가 보스로 재는 것과 같은 것. 이긴 뒤 스위치 대신 쪽지를 떨어뜨리는 상대도 보스다
-  // (2026-11-13 r2s-fun: 번호 쪽지를 주는 인형 앞의 쉼터가 사라졌다).
   const steps = project.gameBlueprint?.steps ?? [];
   const stepBoss = new Set(steps.flatMap((step, i) => step.built?.eventId && (step.kind === "battle" || i === steps.length - 1) ? [`${step.built.mapId}/${step.built.eventId}`] : []));
   const out: { map: GameMap; x: number; y: number; id: string }[] = [];
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
-    const text = JSON.stringify(ev.pages ?? []);
-    if (!text.includes('"battleProcessing"')) continue;
+    let hasBattle = false;
+    let opensOther = false;
+    for (const page of ev.pages ?? []) {
+      walk(page.commands, (c) => {
+        if (c.kind === "battleProcessing") hasBattle = true;
+        if (c.kind === "setSwitch" && typeof c.switchId === "string" && gated.has(c.switchId) && [...(conditionUsers.get(c.switchId) ?? [])].some((u) => u !== `${map.id}/${ev.id}`)) {
+          opensOther = true;
+        }
+      });
+    }
+    if (!hasBattle) continue;
     if (stepBoss.has(`${map.id}/${ev.id}`)) { out.push({ map, x: ev.x, y: ev.y, id: ev.id }); continue; }
-    const opensOther = [...text.matchAll(/"kind":"setSwitch"[^}]*?"switchId":"([^"]+)"/gu)].some((m) => gated.has(m[1]!) && [...(conditionUsers.get(m[1]!) ?? [])].some((u) => u !== `${map.id}/${ev.id}`));
-    if (/_boss$/u.test(ev.id) || opensOther) out.push({ map, x: ev.x, y: ev.y, id: ev.id });
+    if (ev.id.endsWith("_boss") || opensOther) out.push({ map, x: ev.x, y: ev.y, id: ev.id });
   }
-  return out.sort((a, b) => Number(!/_boss$/u.test(a.id)) - Number(!/_boss$/u.test(b.id)));
+  return out.sort((a, b) => Number(!a.id.endsWith("_boss")) - Number(!b.id.endsWith("_boss")));
 }
 
 /** 그 맵 안에 전원 회복(여관·recoverAll)이 있나. */
 function mapHasFullRecovery(map: GameMap): boolean {
-  // 보스 싸움 앞의 회복(restBeforeBoss — REST_LINE)은 쉼터가 아니다: 그것을 쉼터로 치면 다음 바퀴에 쉼터 결정을 걷어 회복의 근거가 사라진다.
-  return (map.events ?? []).some((ev) => { const text = JSON.stringify(ev.pages ?? []); return /"kind":"(?:recoverAll|inn)"/u.test(text) && !text.includes(REST_LINE); });
+  return (map.events ?? []).some((ev) => {
+    let hasRecovery = false;
+    let hasRestLine = false;
+    for (const page of ev.pages ?? []) {
+      walk(page.commands, (c) => {
+        if (c.kind === "recoverAll" || c.kind === "inn") hasRecovery = true;
+        if (c.kind === "text" && typeof c.body === "string" && c.body.includes(REST_LINE)) hasRestLine = true;
+      });
+    }
+    return hasRecovery && !hasRestLine;
+  });
 }
 
 /**
@@ -341,16 +364,16 @@ function supplyGoods(project: Project): string[] {
   const actor = lead ? normalizeActorRecord(lead) : undefined;
   const heroHp = actor ? parameterValueAtLevel(actor.parameterCurves.maxHp, actor.initialLevel) : 500;
   const amount = (i: Project["database"]["items"][number]) => (i.hpRecovery?.flat ?? 0) + Math.floor(((i.hpRecovery?.percentMax ?? 0) / 100) * heroHp);
-  const named = priced.filter((i) => heals.has(i.id) && amount(i) > 0 && /약$|potion/iu.test(`${i.name ?? ""} ${i.id}`));
+  const named = priced.filter((i) => heals.has(i.id) && amount(i) > 0 && ((i.name ?? "").endsWith("약") || i.id.toLowerCase().includes("potion")));
   const pool = named.length ? named : priced.filter((i) => heals.has(i.id) && amount(i) > 0);
-  // 싼 약 하나(최대 HP 10분의 1 이상) + 보스전에 쓸 큰 약 하나(4분의 1 이상) — 「붉은 사과」 같은 HP 15 짜리는 팔지 않는다.
+  // 싼 약 하나(최대 HP 10분의 1 이상) + 보스전에 쓸 큰 약 하나(4분의 1 이상)
   const small = pool.find((i) => amount(i) >= heroHp / 10) ?? pool[0];
   const big = pool.find((i) => amount(i) >= heroHp / 4 && i.id !== small?.id);
   const out = [small, big].filter((i): i is NonNullable<typeof i> => !!i).map((i) => i.id);
   const inflicted = new Set<string>();
   const skillIds = new Set(project.database.enemies.flatMap((e) => [...(e.skillIds ?? []), ...(e.actions ?? []).map((a) => a.skillId)]));
   for (const s of project.database.skills) if (skillIds.has(s.id)) for (const fx of s.stateEffects ?? []) if (fx.operation !== "remove") inflicted.add(fx.stateId);
-  const lasting = [...inflicted].filter((id) => /전투 종료 후 유지/u.test(project.database.states.find((st) => st.id === id)?.removalCondition ?? ""));
+  const lasting = [...inflicted].filter((id) => (project.database.states.find((st) => st.id === id)?.removalCondition ?? "").includes("전투 종료 후 유지"));
   for (const stateId of lasting) {
     if (out.some((id) => (project.database.items.find((i) => i.id === id)?.healStateIds ?? []).includes(stateId))) continue;
     const cure = priced.find((i) => (i.healStateIds ?? []).includes(stateId));
@@ -381,10 +404,24 @@ export function ensureSupplyShop(run: BuildRun): string[] {
     return res.ok ? [`${room.name ?? room.id} (${cell.x},${cell.y}) 가게 주인(${goods.join("·")})`] : [];
   }
   if (!serviceNeeds(project, "built").supply) return [];
+  // 이미 상점(shop)이나 직접 만든 장비/물품 구매 이벤트(changeGold "-=")·장비 보급 이벤트(changeEquipment)가 있으면 미요청 떠돌이 상인을 중복 세우지 않는다.
+  if (allCommands(project).some((r) => r.cmd.kind === "shop" || r.cmd.kind === "changeEquipment" || (r.cmd.kind === "changeGold" && r.cmd.op === "-="))) return [];
   const map = project.maps[project.startMapId];
   if (!map || map.events.some((e) => e.id === SUPPLY_SHOP_ID)) return [];
+  // 선박·갑판·선실·우주선·잠수함·열차·옥상 같은 폐쇄/특수 무대에는 중세 떠돌이 상인 NPC 를 억지로 세우지 않는다(시작 회복약·샘으로 회복 경로 보장).
+  if (/(?:해적선|갑판|선실|선창|우주선|잠수함|기차|열차|비공정|옥상|ship|deck|cabin|airship|train|submarine|rooftop)/iu.test(
+    `${map.name ?? ""} ${project.meta.title ?? ""}`,
+  )) return [];
   const goods = supplyGoods(project);
   if (!goods.length) return [];
+  const isModernMap = /(?:modern|jp_city|hunter|city|station|office|cafe|school|hospital|bunker|sf|서울|현대|도시|헌터|편의점|학교|병원|연구실|로비|지하철)/iu.test(
+    `${map.tilesetId ?? ""} ${map.name ?? ""} ${project.meta.title ?? ""}`,
+  );
+  const shopName = isModernMap ? "보급 담당관" : SUPPLY_SHOP_NAME;
+  const shopLooks = isModernMap ? "현대 정장 남성" : "중년 남성 주민";
+  const shopLine = isModernMap
+    ? "출발하기 전에 응급약부터 챙겨 두세요. 현장에서는 회복 수단이 생명입니다."
+    : "먼 길 떠나기 전에 약부터 챙기게. 다치면 돌아올 길도 멀다네.";
   // 상인은 길을 막는 사람이다(회복의 샘과 달리 밟고 지나갈 수 없다) — 세웠을 때 걸어 닿는 칸이 그 칸 하나만 줄어드는 자리만 쓴다.
   // 왜(2026-10-29 vm3 flash jrpg 재생): 이웃 셋이 트인 (5,3) 이 시작 주머니의 유일한 목이었다 — 세우자 닿는 칸 734 → 22, 동굴 문까지 자동 플레이가 끊겼다.
   // 닿는 칸은 시작 자리 하나에서 센다 — 여러 입구에서 세면(reachWithout) 목 너머가 다른 입구로 닿아 보여 목을 못 잡는다.
@@ -407,12 +444,12 @@ export function ensureSupplyShop(run: BuildRun): string[] {
   const cell = springCell(project, map, (c) => reachFrom(`${c.x},${c.y}`) >= base - 1);
   if (!cell) return [];
   const res = run.call("place_npc", {
-    mapId: map.id, x: cell.x, y: cell.y, name: SUPPLY_SHOP_NAME, id: SUPPLY_SHOP_ID, movement: "fixed",
-    graphic: keeperGraphic(project, map, "상인", "중년 남성 주민"),
+    mapId: map.id, x: cell.x, y: cell.y, name: shopName, id: SUPPLY_SHOP_ID, movement: "fixed",
+    graphic: keeperGraphic(project, map, isModernMap ? "보급 담당관" : "상인", shopLooks),
     // 싸움터가 어디인지(동굴·설원·정거장) 이 단계는 모른다 — 대사에 장소 이름을 넣지 않는다.
-    pages: [{ name: `${SUPPLY_SHOP_NAME} · 기본`, lines: ["먼 길 떠나기 전에 약부터 챙기게. 다치면 돌아올 길도 멀다네."], commands: [{ kind: "shop", shopType: "normal", itemIds: goods, allowSell: true }] }],
+    pages: [{ name: `${shopName} · 기본`, lines: [shopLine], commands: [{ kind: "shop", shopType: "normal", itemIds: goods, allowSell: true }] }],
   });
-  return res.ok ? [`${map.name ?? map.id} (${cell.x},${cell.y}) ${SUPPLY_SHOP_NAME}(${goods.join("·")})`] : [];
+  return res.ok ? [`${map.name ?? map.id} (${cell.x},${cell.y}) ${shopName}(${goods.join("·")})`] : [];
 }
 
 /**
@@ -435,7 +472,8 @@ export function ensureStartingGold(run: BuildRun): string[] {
   const potions = priced.filter((i) => heals.has(i.id)).map((i) => i.price ?? 0).sort((a, b) => a - b);
   const prices = potions.length ? potions : priced.filter((i) => i.type === "medicine").map((i) => i.price ?? 0).sort((a, b) => a - b);
   const had = project.session.gold ?? 0, cheapest = prices[0];
-  if (cheapest === undefined || had >= cheapest) return [];
+  // 저자가 공장 기본값(0G·100G)이 아닌 특정 시작 골드(예: 1렙 짠내 용사의 5G)를 명시했으면 덮어쓰지 않는다.
+  if (cheapest === undefined || had >= cheapest || (had > 0 && had !== 100)) return [];
   const want = Math.max(cheapest, Math.min(300, Math.max(100, Math.ceil((cheapest * 2) / 10) * 10)));
   run.ctx.project = { ...project, session: { ...project.session, gold: want } };
   return [`시작 돈 ${had}G → ${want}G (첫 상점의 가장 싼 ${potions.length ? "회복약" : "약"} ${cheapest}G 둘 값)`];

@@ -1,0 +1,133 @@
+{
+  "batchId": "sky_island-b07",
+  "tileset": "sky_island",
+  "paletteAbs": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sky_island/batches/sky_island-b07.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sky_island/qa/sky_island-b07",
+  "items": [
+    {
+      "id": "si-tree-round",
+      "replacesKitId": "si-tree-round",
+      "name": "둥근 활엽수",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "나무",
+        "숲",
+        "나무",
+        "prop"
+      ],
+      "desc": "둥근 활엽수. 하늘섬 섬 소품, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-tree-young",
+      "replacesKitId": "si-tree-young",
+      "name": "어린 나무",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "나무",
+        "나무",
+        "prop"
+      ],
+      "desc": "어린 나무. 하늘섬 섬 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-wardrobe",
+      "replacesKitId": "si-wardrobe",
+      "name": "옷장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "실내",
+        "수납",
+        "오두막",
+        "prop"
+      ],
+      "desc": "옷장. 하늘섬 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-well",
+      "replacesKitId": "si-well",
+      "name": "돌 우물(지붕)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "우물",
+        "마을",
+        "prop"
+      ],
+      "desc": "돌 우물(지붕). 하늘섬 섬 소품, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "si-windsock",
+      "replacesKitId": "si-windsock",
+      "name": "바람 자루 기둥",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "하늘섬",
+        "섬 소품",
+        "부두",
+        "바람",
+        "prop"
+      ],
+      "desc": "바람 자루 기둥. 하늘섬 섬 소품, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

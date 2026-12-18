@@ -51,6 +51,9 @@ const FOREIGN_KIND_HINT: Readonly<Record<string, string>> = {
   fadein: `m2Command {commandId:"m2-202-screen-effect", fields:{effect:"fadeIn", durationMs}}`, fadeinscreen: `m2Command {commandId:"m2-202-screen-effect", fields:{effect:"fadeIn", durationMs}}`,
   setmoveroute: `moveEvent {eventId, route:{moves:[{kind:"move"|"turn", dir}], wait}}`, moveroute: `moveEvent {eventId, route:{moves:[…], wait}}`,
   recoverall: `recoverAll {}`,
+  weightedbranch: `chance {branches:[{label?, weight, then:[…]}], resultVariableId?}`,
+  randombranch: `chance {branches:[{label?, weight, then:[…]}], resultVariableId?}`,
+  probability: `chance {branches:[{label?, weight, then:[…]}], resultVariableId?}`,
 };
 /** 알 수 없는 kind 에 붙일 「이걸 뜻했나」 목록 — 다른 엔진 이름의 정본 모양, 그다음 글자가 가까운 kind 셋. */
 function unknownKindHint(kind: string): string {
@@ -65,7 +68,7 @@ function unknownKindHint(kind: string): string {
     return { k, score: shared * 10 - editDistance(norm, kl) };
   }).sort((a, b) => b.score - a.score).slice(0, 3).map((e) => e.k);
   if (foreign) return ` — this engine's equivalent is ${foreign}`;
-  return ` — did you mean: ${scored.join(", ")}? (full list and shapes: event_command_assist)`;
+  return ` — did you mean: ${scored.join(", ")}? (check the command schema for exact kind and field names)`;
 }
 function editDistance(a: string, b: string): number {
   const row = Array.from({ length: b.length + 1 }, (_, j) => j);
@@ -120,6 +123,9 @@ function validateCommandShape(label: string, value: unknown): void {
       if (command.appearanceId !== undefined && !requireString(`${label}.appearanceId`, command.appearanceId).trim()) {
         throw new ProjectFormatError(`${label}.appearanceId is blank`);
       }
+      if (command.expression !== undefined && !requireString(`${label}.expression`, command.expression).trim()) {
+        throw new ProjectFormatError(`${label}.expression is blank`);
+      }
       if (command.presentation !== undefined && command.presentation !== "face" && command.presentation !== "bust" && command.presentation !== "full") {
         throw new ProjectFormatError(`${label}.presentation must be face, bust or full`);
       }
@@ -148,6 +154,24 @@ function validateCommandShape(label: string, value: unknown): void {
       validateCommandArray(`${label}.then`, command.then);
       if (command.else !== undefined) validateCommandArray(`${label}.else`, command.else);
       return;
+    case "chance": {
+      if (!Array.isArray(command.branches)) {
+        throw new Error(`${label}.branches must be an array`);
+      }
+      for (const [index, branch] of command.branches.entries()) {
+        const row = `${label}.branches[${index}]`;
+        if (!branch || typeof branch !== "object") throw new Error(`${row} must be an object`);
+        if (branch.label !== undefined) requireString(`${row}.label`, branch.label);
+        requireNumber(`${row}.weight`, branch.weight);
+        if (!(branch.weight >= 0)) throw new Error(`${row}.weight must be >= 0`);
+        validateCommandArray(`${row}.then`, branch.then);
+      }
+      if (command.resultVariableId !== undefined) requireString(`${label}.resultVariableId`, command.resultVariableId);
+      if (command.resultIndexBase !== undefined && command.resultIndexBase !== 0 && command.resultIndexBase !== 1) {
+        throw new Error(`${label}.resultIndexBase must be 0 or 1`);
+      }
+      return;
+    }
     case "loop":
       validateCommandArray(`${label}.body`, command.body);
       return;
@@ -905,7 +929,7 @@ function requireTransferFade(label: string, value: unknown): void {
 
 function requireWeatherKind(label: string, value: unknown): void {
   const kind = requireString(label, value);
-  if (kind === "none" || kind === "rain" || kind === "storm" || kind === "snow" || kind === "fog") return;
+  if (kind === "none" || kind === "rain" || kind === "storm" || kind === "snow" || kind === "fog" || kind === "meteor" || kind === "petals") return;
   throw new ProjectFormatError(`${label}가 잘못되었습니다.`);
 }
 

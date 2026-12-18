@@ -1,0 +1,33 @@
+{
+  "note": "object-gate owner-waive manifest for owner-track3-bus-shelters-2026-12-14 (Track 3: 4 orthographic 3/4 bus shelters).",
+  "items": [
+    {
+      "png": "tiledata/track3-bus-shelters/fm_bus2/fm-bus2-shelter.png",
+      "kind": "structure",
+      "id": "fm-bus2-shelter",
+      "label": "farm_valley/fm-bus2-shelter",
+      "chipset": "farm_valley"
+    },
+    {
+      "png": "tiledata/track3-bus-shelters/hg_bus2/hg-bus2-shelter.png",
+      "kind": "structure",
+      "id": "hg-bus2-shelter",
+      "label": "hunter_gate/hg-bus2-shelter",
+      "chipset": "hunter_gate"
+    },
+    {
+      "png": "tiledata/track3-bus-shelters/oz_bus2/oz-bus2-shelter.png",
+      "kind": "structure",
+      "id": "oz-bus2-shelter",
+      "label": "occult_zombie/oz-bus2-shelter",
+      "chipset": "occult_zombie"
+    },
+    {
+      "png": "tiledata/track3-bus-shelters/wl_bus2/wl-bus2-shelter.png",
+      "kind": "structure",
+      "id": "wl-bus2-shelter",
+      "label": "wasteland_ruins/wl-bus2-shelter",
+      "chipset": "wasteland_ruins"
+    }
+  ]
+}

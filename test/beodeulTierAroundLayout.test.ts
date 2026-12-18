@@ -47,49 +47,26 @@ const transfersFrom = (p: Project, mapId: string) => {
   return out;
 };
 
-describe("r8 대성당 — 모델의 배치가 큰 건물의 본당이 되고 구성의 방 · 맵이 둘레에 선다", () => {
+describe("r8 대성당 — 자동 견본·티어 덧붙이기 배제: 모델이 보낸 spec.layout 을 그대로 깐다", () => {
   const cathedral = F.calls["001.7"]!;
 
-  it("청사진에 대성당 지하의 던전이 있으면: 방 여덟 이상 · 모델의 본당 기물은 제자리(옮긴 만큼) · 지하 맵을 따로 짓지 않는다", async () => {
+  it("초대형 성당 문 뒤라도 모델의 배치를 그대로 깔고, 템플릿 부속 방·지하 묘·종탑 맵을 몰래 붙이지 않는다", async () => {
     const t = turn();
     await t.start(true);
     const r = await t.make(cathedral);
     expect(r.ok, r.summary).toBe(true);
-    expect(r.summary).toMatch(/the building outside is xlarge \(bd-house-cathedral\), so your layout is laid as its main hall and the xlarge plan is built around it — (\d+) rooms on \d+ map\(s\)/u);
-    const rooms = r.mapIds.reduce((n, id) => n + roomsOn(t.ctx.project, id), 0);
-    expect(rooms, r.summary).toBeGreaterThanOrEqual(8);
-    // 모델의 배치: 방 · 랜드마크 · 기물이 그대로 — 좌표만 옮긴 만큼
-    const shift = /every coordinate moved by \(\+(\d+),\+(\d+)\)/u.exec(r.summary)!;
-    const [dx, dy] = [Number(shift[1]), Number(shift[2])];
+    expect(r.mapIds).toHaveLength(1);
+    expect(roomsOn(t.ctx.project, r.mapIds[0]!)).toBe(3);
     const decl = declOf(t.ctx.project, r.mapIds[0]!);
     const L = cathedral.layout as { landmark: { id: string; x: number; y: number }; objects: { id: string; x: number; y: number; repeat?: { count?: number; dx?: number; dy?: number } }[] };
-    expect(decl.landmark).toMatchObject({ id: L.landmark.id, x: L.landmark.x + dx, y: L.landmark.y + dy });
-    const pews = L.objects.filter((o) => o.id === "pew").flatMap((o) => Array.from({ length: o.repeat?.count ?? 1 }, (_, k) => `${o.x + dx + k * (o.repeat?.dx ?? 0)},${o.y + dy + k * (o.repeat?.dy ?? 0)}`));
+    expect(decl.landmark).toMatchObject({ id: L.landmark.id, x: L.landmark.x, y: L.landmark.y });
+    const pews = L.objects.filter((o) => o.id === "pew").flatMap((o) => Array.from({ length: o.repeat?.count ?? 1 }, (_, k) => `${o.x + k * (o.repeat?.dx ?? 0)},${o.y + k * (o.repeat?.dy ?? 0)}`));
     const laid = new Set(decl.objects.filter((o) => o.id === "pew").map((o) => `${o.x},${o.y}`));
     expect(pews.length).toBeGreaterThan(10);
     for (const p of pews) expect(laid.has(p), p).toBe(true);
-    for (const id of ["nave", "stairroom", "vestry"]) expect(r.summary).toContain(id);
-    // 내려가는 길은 하나 — 청사진의 «옛 지하 묘지» 가 그 아래다(구성의 지하 묘 맵은 짓지 않고 그렇게 적는다)
-    expect(r.summary).toContain("your blueprint's «옛 지하 묘지» is reached from this place");
-    expect(r.mapIds.map((id) => t.ctx.project.maps[id]!.name)).not.toContain("갈매나루 대성당 · 지하 묘");
-    // 결과 글은 영어로 붙인 방과 문 자리를 적는다
-    expect(r.summary).toMatch(/Added rooms [^:]*: [a-z /]+ at \(\d+,\d+\)–\(\d+,\d+\), door \(\d+,\d+\)/u);
     expect(t.ctx.project.maps[r.mapIds[0]!]!.tilesetId).toBe("beodeul_city");
-  }, SLOW);
-
-  it("청사진에 그 아래 던전이 없으면 구성의 지하 묘 맵을 짓고 모델의 «stairs down» 하나로만 잇는다 — 내려가는 길은 하나다", async () => {
-    const t = turn();
-    await t.start(false);
-    const r = await t.make(cathedral);
-    expect(r.ok, r.summary).toBe(true);
-    const crypt = r.mapIds.find((id) => t.ctx.project.maps[id]!.name === "갈매나루 대성당 · 지하 묘");
-    expect(crypt, r.summary).toBeTruthy();
-    const rooms = r.mapIds.reduce((n, id) => n + roomsOn(t.ctx.project, id), 0);
-    expect(rooms, r.summary).toBeGreaterThanOrEqual(8);
-    const down = () => [...transfersFrom(t.ctx.project, r.mapIds[0]!)].filter(([id]) => /지하 묘/u.test(t.ctx.project.maps[id]?.name ?? ""));
-    expect(down()).toHaveLength(1);
-    expect(down()[0]![1]).toBe(1);
-    expect(r.summary).toMatch(/crypt map «갈매나루 대성당 · 지하 묘» \(map_[^)]+\) — reached by the stairs down at \(\d+,\d+\)/u);
+    expect(r.warnings.join(" ")).toContain("the building outside is xlarge (bd-house-cathedral)");
+    expect(r.warnings.join(" ")).not.toContain("again without layout");
   }, SLOW);
 
   it("hints.rooms 1 이면 모델의 배치 그대로 — 겉은 초대형이지만 안은 청한 대로라고 적는다", async () => {
@@ -103,23 +80,16 @@ describe("r8 대성당 — 모델의 배치가 큰 건물의 본당이 되고 �
   }, SLOW);
 });
 
-describe("r9t 실모델 대성당(같은 요청 다시 짓기) — 계단 방 문이 계단을 빼지 않고, 큰 배치의 선언도 온전한 JSON 이다", () => {
-  it("모델의 배치에 계단이 없어도 붙인 계단 방의 «stairs down» · «spiral stairs» 로 지하 묘 · 종탑 맵을 잇는다", async () => {
+describe("r9t 실모델 대성당(같은 요청 다시 짓기) — 모델의 배치 그대로 깔고 선언이 온전한 JSON 이다", () => {
+  it("자동 티어 지하 묘·종탑 맵을 덧붙이지 않고 모델의 대성당 배치 1장을 그대로 깐다", async () => {
     const t = turn();
     await t.start(false);
-    // r9t-b 마을의 성당 문(32,24) 대신 이 녹화 마을의 성당 문(8,27) — 배치는 모델이 보낸 그대로
     const r = await t.make({ ...F.calls["r9t-b.cathedral"], hints: { door: [8, 27] } });
     expect(r.ok, r.summary).toBe(true);
-    expect(r.mapIds.map((id) => t.ctx.project.maps[id]!.name).sort()).toEqual(["대성당", "대성당 · 종탑", "대성당 · 지하 묘"]);
-    expect(r.summary).not.toContain("Not added");
+    expect(r.mapIds).toHaveLength(1);
     const loc = (t.ctx.project.maps[r.mapIds[0]!]!.locations ?? []).find((l) => (l.tags ?? []).includes("interior-layout") && (l.tags ?? []).includes("decl"))!;
-    expect(loc.note!.length).toBeGreaterThan(8000);   // 전에는 8,000자에서 잘려 JSON 이 깨졌다
     const decl = JSON.parse(loc.note!) as { regions: unknown[]; objects: { id: string }[] };
-    for (const id of ["nave", "belltower", "baptistery", "sacristy", "sidechapel"]) expect((decl.regions as { id: string }[]).some((q) => q.id === id), id).toBe(true);
-    expect(decl.regions.length).toBeGreaterThanOrEqual(10);
-    expect(decl.objects.some((o) => o.id === "stairs down")).toBe(true);
-    const rooms = r.mapIds.reduce((n, id) => n + roomsOn(t.ctx.project, id), 0);
-    expect(rooms).toBeGreaterThanOrEqual(8);
+    expect(decl.regions.length).toBeGreaterThanOrEqual(1);
   }, SLOW);
 });
 

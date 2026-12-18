@@ -1,0 +1,3159 @@
+{
+  "packId": "mo2k-c09-school-lab",
+  "title": "현대 오브젝트 2000 C09 — 학교·캠퍼스·도서관·랩 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 modern RPG objects (학교·캠퍼스·도서관·랩, 100 sprites, fable-city palette locked)",
+  "description": "Modern Objects 2000 category C09 (학교·캠퍼스·도서관·랩), 100 blank-slate 1-pass sprites generated with gemini-4-carbon (medium) and 100% locked to fable-city.json.",
+  "tags": [
+    "modern-city",
+    "mo2k",
+    "c09",
+    "3/4",
+    "object-gen-v2",
+    "교육",
+    "학교",
+    "도서관",
+    "연구실"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "cXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "mo2k-c09-student-desk-set",
+      "name": "학교 학생용 책상 & 의자 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 학생용 책상 & 의자 세트 (학교·캠퍼스·도서관·랩 · c09_b01) — Classic Korean/Japanese school student wood-top steel-frame desk with hanging side bookbag, open textbook, and matching chair",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 학생용 책상 & 의자 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-student-desk-pair",
+      "name": "짝꿍 2인 교실 책걸상 세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "짝꿍 2인 교실 책걸상 세트 (학교·캠퍼스·도서관·랩 · c09_b01) — Side-by-side pair of wooden classroom student desks and chairs with colorful pencil cases, notebooks, and backpacks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "짝꿍 2인 교실 책걸상 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-chalkboard-green",
+      "name": "교실 대형 녹색 칠판 & 분필받이",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 대형 녹색 칠판 & 분필받이 (학교·캠퍼스·도서관·랩 · c09_b01) — Wide classic dark-green classroom chalkboard with light-oak frame, chalk math formulas, felt eraser, and chalk tray",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 대형 녹색 칠판 & 분필받이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-teacher-podium-cls",
+      "name": "교실 교탁 & 교사용 책상",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 교탁 & 교사용 책상 (학교·캠퍼스·도서관·랩 · c09_b01) — Warm-oak classroom teacher's podium/desk stacked with attendance register, red grading pen, pointer stick, and chalk box",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 교탁 & 교사용 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-classroom-lockers",
+      "name": "교실 뒤편 학생 사물함 6칸",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 뒤편 학생 사물함 6칸 (학교·캠퍼스·도서관·랩 · c09_b01) — Row of light-blue and cream school classroom cubby lockers with number plates, slightly ajar door, and textbooks on top",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 뒤편 학생 사물함 6칸"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-shoe-cubby-hall",
+      "name": "현관 실내화 신발장 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "현관 실내화 신발장 선반 (학교·캠퍼스·도서관·랩 · c09_b01) — School entrance shoe-locker cabinet neatly filled with white indoor sneakers, name strips, and top trophy shelf",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "현관 실내화 신발장 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-cleaning-closet",
+      "name": "교실 청소도구함(빗자루·밀대)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교실 청소도구함(빗자루·밀대) (학교·캠퍼스·도서관·랩 · c09_b01) — Wooden classroom janitor cabinet with slightly open door showing broom, mop, blue bucket, and chalkboard dusters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 청소도구함(빗자루·밀대)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-class-bulletin-brd",
+      "name": "교실 뒤편 학급 게시판·시간표",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 뒤편 학급 게시판·시간표 (학교·캠퍼스·도서관·랩 · c09_b01) — Cork classroom wall bulletin board pinned with weekly timetable, student drawings, duty chart, and exam calendar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 뒤편 학급 게시판·시간표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-classroom-tv-wall",
+      "name": "교실 전면 대형 전자칠판·TV",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 전면 대형 전자칠판·TV (학교·캠퍼스·도서관·랩 · c09_b01) — Modern slim smart classroom display board showing a glowing world-geography slide with stylus ledge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 전면 대형 전자칠판·TV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-hallway-water-fnt",
+      "name": "학교 복도 스텐 음수대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 복도 스텐 음수대 (학교·캠퍼스·도서관·랩 · c09_b01) — Classic brushed stainless-steel school hallway twin drinking fountain basin with arched chrome bubblers",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 복도 스텐 음수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lecture-bench-row",
+      "name": "대학교 계단강의실 3인 장책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대학교 계단강의실 3인 장책상 (학교·캠퍼스·도서관·랩 · c09_b02) — Continuous university lecture-hall birch desk bench with 3 attached fold-down seats, open laptop, and iced coffee",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대학교 계단강의실 3인 장책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lecture-desk-prof",
+      "name": "대학 강의실 교수용 멀티미디어 교탁",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대학 강의실 교수용 멀티미디어 교탁 (학교·캠퍼스·도서관·랩 · c09_b02) — Modern university smart lectern desk with recessed slim monitor, gooseneck mic, document camera, and laser pointer",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대학 강의실 교수용 멀티미디어 교탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-faculty-desk-clut",
+      "name": "교무실 선생님 책상(시험지 더미)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교무실 선생님 책상(시험지 더미) (학교·캠퍼스·도서관·랩 · c09_b02) — Busy school faculty-room grey desk piled high with graded exam stacks, textbooks, slim PC monitor, and red pen cup",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교무실 선생님 책상(시험지 더미)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-auditorium-seats",
+      "name": "대강당 접이식 레드 객석 4연좌",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대강당 접이식 레드 객석 4연좌 (학교·캠퍼스·도서관·랩 · c09_b02) — Row of 4 crimson plush-upholstered university auditorium/theater folding chairs with wooden armrests",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대강당 접이식 레드 객석 4연좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-trophy-case-sch",
+      "name": "학교 복도 우승컵·교기 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 복도 우승컵·교기 진열장 (학교·캠퍼스·도서관·랩 · c09_b02) — Illuminated wood-and-glass school corridor trophy display case bursting with gold cups, plaques, and signed balls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 복도 우승컵·교기 진열장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-campus-notice-ksk",
+      "name": "캠퍼스 동아리 대자보 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "캠퍼스 동아리 대자보 게시판 (학교·캠퍼스·도서관·랩 · c09_b02) — Outdoor/hallway university student club poster board layered with colorful festival flyers, band posters, and sign-up sheets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "캠퍼스 동아리 대자보 게시판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-student-council-t",
+      "name": "학생회실·동아리방 회의 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "학생회실·동아리방 회의 테이블 (학교·캠퍼스·도서관·랩 · c09_b02) — Lively club-room wooden table cluttered with festival banners, megaphone, scissors, notebooks, and snack bags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학생회실·동아리방 회의 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-school-bell-pa",
+      "name": "방송실 교내 방송 앰프 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방송실 교내 방송 앰프 랙 (학교·캠퍼스·도서관·랩 · c09_b02) — School broadcast-room PA audio rack cabinet with zone switches, cassette/CD deck, and glowing green VU meters",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "방송실 교내 방송 앰프 랙"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-exam-clock-banner",
+      "name": "교실 급훈 액자 & 아날로그 시계",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "교실 급훈 액자 & 아날로그 시계 (학교·캠퍼스·도서관·랩 · c09_b02) — Classic school front-wall pairing of a round classroom clock beside a framed calligraphy motto plaque",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 급훈 액자 & 아날로그 시계"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-campus-cert-kiosk",
+      "name": "대학 무인 증명서 발급기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "대학 무인 증명서 발급기 (학교·캠퍼스·도서관·랩 · c09_b02) — University admin hall automated transcript & student-ID certificate dispenser kiosk with slim touchscreen",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대학 무인 증명서 발급기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-bookshelf-tall",
+      "name": "도서관 대형 5단 양면 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도서관 대형 5단 양면 서가 (학교·캠퍼스·도서관·랩 · c09_b03) — Tall warm-oak public/campus library bookshelf packed with color-sorted Dewey-labeled books and steel endplate sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 대형 5단 양면 서가"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-reading-table",
+      "name": "도서관 4인 열람실 스탠드 책상",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 4인 열람실 스탠드 책상 (학교·캠퍼스·도서관·랩 · c09_b03) — Classic library oak study table with center divider, twin green banker lamps, open reference books, and 4 wooden chairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 4인 열람실 스탠드 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-carrel-booth",
+      "name": "독서실·도서관 1인 칸막이 열람석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "독서실·도서관 1인 칸막이 열람석 (학교·캠퍼스·도서관·랩 · c09_b03) — Enclosed birch study carrel booth with top book hutch, warm LED strip light, open workbook, and tumbler",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "독서실·도서관 1인 칸막이 열람석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-circulation-d",
+      "name": "도서관 사서 대출·반납 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 사서 대출·반납 데스크 (학교·캠퍼스·도서관·랩 · c09_b03) — Welcoming oak library circulation desk with slim librarian monitor, barcode scanner, stacked returned books, and sign",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 사서 대출·반납 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-self-checkout",
+      "name": "도서관 무인 자가대출반납기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도서관 무인 자가대출반납기 (학교·캠퍼스·도서관·랩 · c09_b03) — Sleek white-and-oak RFID library self-checkout kiosk with flatbed book scanner pad, slim screen, and receipt slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 무인 자가대출반납기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-book-cart",
+      "name": "도서관 사서용 이동식 북트럭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 사서용 이동식 북트럭 (학교·캠퍼스·도서관·랩 · c09_b03) — Rolling forest-green steel 3-tier library book-return cart filled with neatly tilted hardcovers ready for reshelving",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 사서용 이동식 북트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-book-drop",
+      "name": "도서관 무인 도서 반납함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 무인 도서 반납함 (학교·캠퍼스·도서관·랩 · c09_b03) — Sturdy navy-blue steel library book-return drop box with brushed-chrome deposit slot and book icon badge",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 무인 도서 반납함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-periodical-rk",
+      "name": "도서관 정기간행물·신문 열람대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도서관 정기간행물·신문 열람대 (학교·캠퍼스·도서관·랩 · c09_b03) — Slanted oak periodical library rack displaying academic journals, colorful magazines, and wooden newspaper rods",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 정기간행물·신문 열람대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-opac-terminal",
+      "name": "도서관 도서검색 전용 데스크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 도서검색 전용 데스크 (학교·캠퍼스·도서관·랩 · c09_b03) — Standing oak library catalog search station with twin slim OPAC search monitors and call-number memo slips",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 도서검색 전용 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lib-microfilm-rd",
+      "name": "도서관 희귀자료·지도 보관함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도서관 희귀자료·지도 보관함 (학교·캠퍼스·도서관·랩 · c09_b03) — Wide wooden flat-file archival map drawer cabinet topped with a brass library globe and unrolled historic map",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도서관 희귀자료·지도 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-chem-lab-bench",
+      "name": "과학실 검은 상판 화학 실험대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "과학실 검은 상판 화학 실험대 (학교·캠퍼스·도서관·랩 · c09_b04) — Heavy black-epoxy school chemistry lab bench fitted with brass gas taps, glassware flasks, blue/amber beakers, and burner",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "과학실 검은 상판 화학 실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-fume-hood-lab",
+      "name": "화학실 대형 흄후드 배기챔버",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "화학실 대형 흄후드 배기챔버 (학교·캠퍼스·도서관·랩 · c09_b04) — White-and-charcoal laboratory chemical fume hood with glowing interior sash window, bubbling green flask, and gauge panel",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "화학실 대형 흄후드 배기챔버"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-reagent-cabinet",
+      "name": "과학실 유리문 시약병 보관장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과학실 유리문 시약병 보관장 (학교·캠퍼스·도서관·랩 · c09_b04) — Tall safety reagent storage cabinet behind glass doors lined with amber/blue chemical bottles and hazard diamonds",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "과학실 유리문 시약병 보관장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-microscope-bench",
+      "name": "생물실 현미경·슬라이드 실험대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생물실 현미경·슬라이드 실험대 (학교·캠퍼스·도서관·랩 · c09_b04) — Clean laboratory bench holding twin brass-and-white optical microscopes, petri dishes, specimen jars, and lab notebook",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "생물실 현미경·슬라이드 실험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-skeleton-stand",
+      "name": "과학실 인체 해골 모형 스탠드",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "과학실 인체 해골 모형 스탠드 (학교·캠퍼스·도서관·랩 · c09_b04) — Iconic school biology-room full-height cream anatomical skeleton model suspended on a rolling chrome stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "과학실 인체 해골 모형 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-torso-anatomy",
+      "name": "생물실 인체 장기 모형 & 표본대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생물실 인체 장기 모형 & 표본대 (학교·캠퍼스·도서관·랩 · c09_b04) — Lab side cabinet displaying a colorful removable-organ human torso model alongside preserved botanical glass jars",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "생물실 인체 장기 모형 & 표본대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-periodic-table",
+      "name": "화학실 대형 원소주기율표 차트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화학실 대형 원소주기율표 차트 (학교·캠퍼스·도서관·랩 · c09_b04) — Crisp color-coded wall-mounted Periodic Table of Elements educational chart in clean aluminum frame",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "화학실 대형 원소주기율표 차트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-eyewash-shower",
+      "name": "실험실 비상 샤워 & 세안기",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "실험실 비상 샤워 & 세안기 (학교·캠퍼스·도서관·랩 · c09_b04) — Bright yellow-and-green laboratory safety emergency drench shower and eyewash bowl pole",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "실험실 비상 샤워 & 세안기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-centrifuge-incu",
+      "name": "바이오랩 원심분리기·배양기 대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바이오랩 원심분리기·배양기 대 (학교·캠퍼스·도서관·랩 · c09_b04) — University bio-lab counter equipped with a white tabletop centrifuge, digital incubator oven, and pipette rack",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "바이오랩 원심분리기·배양기 대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lab-stool-pair",
+      "name": "실험실 원형 스툴 2개 & 가운걸이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "실험실 원형 스툴 2개 & 가운걸이 (학교·캠퍼스·도서관·랩 · c09_b04) — Pair of classic round steel-and-oak science lab stools beside a hook holding a crisp white lab coat and goggles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "실험실 원형 스툴 2개 & 가운걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-electronics-bench",
+      "name": "전자공학 오실로스코프 납땜 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전자공학 오실로스코프 납땜 작업대 (학교·캠퍼스·도서관·랩 · c09_b05) — Engineering lab workbench with glowing green-waveform oscilloscope, bench power supply, soldering iron, and circuit boards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "전자공학 오실로스코프 납땜 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-robot-arm-cell",
+      "name": "로보틱스랩 소형 협동 로봇팔 대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "로보틱스랩 소형 협동 로봇팔 대 (학교·캠퍼스·도서관·랩 · c09_b05) — University robotics workbench mounting an orange-and-white articulated 6-axis educational robotic arm over a test grid",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "로보틱스랩 소형 협동 로봇팔 대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-comp-lab-row3",
+      "name": "학교 컴퓨터실 3인 PC 실습대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 컴퓨터실 3인 PC 실습대 (학교·캠퍼스·도서관·랩 · c09_b05) — School computer-lab row with 3 slim desktop monitors showing code/diagrams, keyboards, headsets, and blue chairs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 컴퓨터실 3인 PC 실습대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-laser-cutter-lab",
+      "name": "메이커스페이스 레이저 커터기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "메이커스페이스 레이저 커터기 (학교·캠퍼스·도서관·랩 · c09_b05) — Enclosed white-and-orange university FabLab desktop laser cutter with clear top lid revealing plywood sheet inside",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "메이커스페이스 레이저 커터기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-parts-drawer-wall",
+      "name": "전자부품·저항·센서 멀티 서랍장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "전자부품·저항·센서 멀티 서랍장 (학교·캠퍼스·도서관·랩 · c09_b05) — Tall blue-steel engineering lab cabinet with dozens of tiny translucent component drawers for resistors, LEDs, and ICs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "전자부품·저항·센서 멀티 서랍장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-charging-cart-tab",
+      "name": "학교 스마트패드·노트북 충전함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 스마트패드·노트북 충전함 (학교·캠퍼스·도서관·랩 · c09_b05) — Rolling white school IT charging cart with ventilated front slots and green charging-status LEDs for 20 tablets",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 스마트패드·노트북 충전함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-telescope-astro",
+      "name": "과학동 천체관측 굴절망원경",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "과학동 천체관측 굴절망원경 (학교·캠퍼스·도서관·랩 · c09_b05) — Classic white-tube astronomical refractor telescope mounted on a sturdy wooden/steel equatorial tripod",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "과학동 천체관측 굴절망원경"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-solar-system-orr",
+      "name": "지구과학 행성 모형 & 천구의 대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지구과학 행성 모형 & 천구의 대 (학교·캠퍼스·도서관·랩 · c09_b05) — Wooden science-room display pedestal holding a brass solar-system orrery model and glowing earth globe",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "지구과학 행성 모형 & 천구의 대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-wind-tunnel-mini",
+      "name": "물리랩 반데그라프·역학 실험기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물리랩 반데그라프·역학 실험기 (학교·캠퍼스·도서관·랩 · c09_b05) — Physics lab table holding a gleaming silver Van de Graaff static generator sphere beside a Newton's cradle and prism",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "물리랩 반데그라프·역학 실험기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-vr-dev-station",
+      "name": "미디어랩 VR·모션캡처 체험대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "미디어랩 VR·모션캡처 체험대 (학교·캠퍼스·도서관·랩 · c09_b05) — University digital-media lab stand displaying a VR headset on mannequin mount, twin controllers, and slim PC monitor",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "미디어랩 VR·모션캡처 체험대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-grand-piano-mus",
+      "name": "음악실 블랙 그랜드 피아노",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "음악실 블랙 그랜드 피아노 (학교·캠퍼스·도서관·랩 · c09_b06) — Glossy dark-charcoal grand piano with propped open lid showing golden harp strings, crisp ivory keys, and bench",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "음악실 블랙 그랜드 피아노"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-upright-piano",
+      "name": "연습실 원목 업라이트 피아노",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "연습실 원목 업라이트 피아노 (학교·캠퍼스·도서관·랩 · c09_b06) — Warm walnut upright practice piano with sheet music open on rack, crisp black-and-white keyboard, and cushioned bench",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "연습실 원목 업라이트 피아노"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-drum-kit-band",
+      "name": "밴드부 동아리방 풀 드럼세트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "밴드부 동아리방 풀 드럼세트 (학교·캠퍼스·도서관·랩 · c09_b06) — Crimson-red acoustic 5-piece rock drum kit with kick drum, snare, toms, gleaming brass cymbals, and drum throne",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "밴드부 동아리방 풀 드럼세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-music-stand-orch",
+      "name": "오케스트라 보면대 & 첼로/기타",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "오케스트라 보면대 & 첼로/기타 (학교·캠퍼스·도서관·랩 · c09_b06) — Matte-black folding music stand holding open orchestral sheet music beside a warm-wood cello/acoustic guitar on stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "오케스트라 보면대 & 첼로/기타"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-art-easel-canvas",
+      "name": "미술실 원목 이젤 & 유화 캔버스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미술실 원목 이젤 & 유화 캔버스 (학교·캠퍼스·도서관·랩 · c09_b06) — Tall studio wooden A-frame easel holding a vibrant half-painted landscape canvas with palette and brush jar",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "미술실 원목 이젤 & 유화 캔버스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-plaster-bust-std",
+      "name": "미술실 아그리파·비너스 석고상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미술실 아그리파·비너스 석고상 (학교·캠퍼스·도서관·랩 · c09_b06) — White classical plaster sculpture bust set atop a paint-splattered wooden art-room pedestal with draped cloth",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "미술실 아그리파·비너스 석고상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-art-supply-table",
+      "name": "미술실 물감·붓·화지 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "미술실 물감·붓·화지 작업대 (학교·캠퍼스·도서관·랩 · c09_b06) — Paint-speckled wooden art-room worktable cluttered with rainbow paint tubes, water jars, sketch pads, and wooden stools",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "미술실 물감·붓·화지 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-drying-rack-art",
+      "name": "미술실 작품 건조 랙(다단)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "미술실 작품 건조 랙(다단) (학교·캠퍼스·도서관·랩 · c09_b06) — Multi-shelf wire art-studio drying rack layered with colorful watercolor paintings and poster boards",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "미술실 작품 건조 랙(다단)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-pottery-wheel-sch",
+      "name": "도예실 전기 물레 & 흙 반죽",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도예실 전기 물레 & 흙 반죽 (학교·캠퍼스·도서관·랩 · c09_b06) — Studio ceramic pottery wheel with wet clay vase being thrown on spinning head, sponge bowl, and wooden stool",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "도예실 전기 물레 & 흙 반죽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-composer-portraits",
+      "name": "음악실 클래식 작곡가 초상 액자열",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "음악실 클래식 작곡가 초상 액자열 (학교·캠퍼스·도서관·랩 · c09_b06) — Nostalgic row of 3 gold-framed school music-room classical composer portrait plaques (Beethoven/Mozart/Bach vibe)",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "음악실 클래식 작곡가 초상 액자열"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-infirmary-bed",
+      "name": "학교 보건실 침대 & 커튼 칸막이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 보건실 침대 & 커튼 칸막이 (학교·캠퍼스·도서관·랩 · c09_b07) — Clean white school-nurse infirmary cot with pale-blue blanket, crisp pillow, and light-mint privacy curtain rail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 보건실 침대 & 커튼 칸막이"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-height-weight-sc",
+      "name": "보건실 신장계·체중계 측정기",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "보건실 신장계·체중계 측정기 (학교·캠퍼스·도서관·랩 · c09_b07) — Classic white school infirmary stadiometer height-and-weight scale with sliding head bar and digital platform",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "보건실 신장계·체중계 측정기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-eye-chart-medcab",
+      "name": "보건실 시력검사표 & 구급약품장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보건실 시력검사표 & 구급약품장 (학교·캠퍼스·도서관·랩 · c09_b07) — White medical-supply wall cabinet with red-cross emblem beside a wall-mounted glowing vision-test eye chart",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "보건실 시력검사표 & 구급약품장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-cafeteria-serve",
+      "name": "학교 급식실 스텐 배식대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 급식실 스텐 배식대 (학교·캠퍼스·도서관·랩 · c09_b07) — Brushed stainless school-cafeteria serving line with sneeze guard, steam pans of curry/kimchi/soup, and metal trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 급식실 스텐 배식대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-cafeteria-bench",
+      "name": "급식실·학식 6인 일체형 식탁",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "급식실·학식 6인 일체형 식탁 (학교·캠퍼스·도서관·랩 · c09_b07) — Long bright school-cafeteria dining table with attached blue stools and stainless 5-compartment lunch trays",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "급식실·학식 6인 일체형 식탁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-tray-return-sch",
+      "name": "급식실 식판 반납 & 잔반 처리대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "급식실 식판 반납 & 잔반 처리대 (학교·캠퍼스·도서관·랩 · c09_b07) — Stainless school-cafeteria tray-return station with stacked silver lunch trays, utensil soak tub, and food-waste chute",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "급식실 식판 반납 & 잔반 처리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-canteen-snack-cnt",
+      "name": "학교 매점 빵·우유·과자 판매대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 매점 빵·우유·과자 판매대 (학교·캠퍼스·도서관·랩 · c09_b07) — Nostalgic school tuck-shop counter piled with packaged melon/cream breads, triangle milk packs, and snacks",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 매점 빵·우유·과자 판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-milk-crate-stack",
+      "name": "교실 앞 우유급식 박스 스택",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "교실 앞 우유급식 박스 스택 (학교·캠퍼스·도서관·랩 · c09_b07) — Stacked blue plastic school-milk crates packed with tiny white-and-sky-blue 200ml milk cartons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교실 앞 우유급식 박스 스택"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-cafeteria-menu-b",
+      "name": "학식 오늘의 메뉴 샘플 쇼케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "학식 오늘의 메뉴 샘플 쇼케이스 (학교·캠퍼스·도서관·랩 · c09_b07) — University cafeteria glass display case exhibiting 3 realistic plastic meal samples (tonkatsu, ramen, bibimbap) with prices",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학식 오늘의 메뉴 샘플 쇼케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-uv-cup-steril",
+      "name": "급식실 자외선 컵 소독기 & 정수기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "급식실 자외선 컵 소독기 & 정수기 (학교·캠퍼스·도서관·랩 · c09_b07) — Stainless cafeteria UV sanitizing cabinet glowing violet-blue through glass doors filled with neat metal drinking cups",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "급식실 자외선 컵 소독기 & 정수기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-basketball-hoop",
+      "name": "학교 체육관 이동식 농구골대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 체육관 이동식 농구골대 (학교·캠퍼스·도서관·랩 · c09_b08) — Indoor gym portable basketball hoop with clear acrylic backboard, orange rim, white net, and padded blue base",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 체육관 이동식 농구골대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-ball-cage-gym",
+      "name": "체육관 농구공·배구공 보관 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "체육관 농구공·배구공 보관 카트 (학교·캠퍼스·도서관·랩 · c09_b08) — Rolling metal wire school-gym ball cage overflowing with orange basketballs, white-yellow volleyballs, and soccer balls",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "체육관 농구공·배구공 보관 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-vaulting-box-gym",
+      "name": "체육관 뜀틀 & 파란 착지매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "체육관 뜀틀 & 파란 착지매트 (학교·캠퍼스·도서관·랩 · c09_b08) — Classic stacked wooden school-gym gymnastics vaulting horse with cream leather top beside a thick blue safety mat",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "체육관 뜀틀 & 파란 착지매트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-gym-bleachers",
+      "name": "체육관 접이식 관람석 스탠드",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "체육관 접이식 관람석 스탠드 (학교·캠퍼스·도서관·랩 · c09_b08) — Three-tier varnished maple gymnasium spectator bleachers with clean steel frame and safety side rail",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "체육관 접이식 관람석 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-scoreboard-gym",
+      "name": "체육관 벽걸이 디지털 전광판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "체육관 벽걸이 디지털 전광판 (학교·캠퍼스·도서관·랩 · c09_b08) — Dark wall-mounted indoor sports LED scoreboard glowing crisp amber clock and red/green HOME vs GUEST scores",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "체육관 벽걸이 디지털 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-soccer-goal-sch",
+      "name": "학교 운동장 축구 골대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 운동장 축구 골대 (학교·캠퍼스·도서관·랩 · c09_b08) — Crisp white tubular schoolyard soccer goal frame strung with diagonal diamond mesh netting",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 운동장 축구 골대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-pullup-bar-yard",
+      "name": "운동장 3단 철봉 기구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "운동장 3단 철봉 기구 (학교·캠퍼스·도서관·랩 · c09_b08) — Classic school playground triple-height outdoor steel horizontal pull-up bars in weathered blue/yellow paint",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "운동장 3단 철봉 기구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-school-podium-yd",
+      "name": "운동장 조회대·구령대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "운동장 조회대·구령대 (학교·캠퍼스·도서관·랩 · c09_b08) — Concrete-and-wood schoolyard morning-assembly rostrum platform with side steps, railing, and microphone stand",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "운동장 조회대·구령대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-hurdle-cones-set",
+      "name": "육상 허들·라바콘·라인기 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "육상 허들·라바콘·라인기 세트 (학교·캠퍼스·도서관·랩 · c09_b08) — Track-and-field PE equipment grouping: striped hurdle, orange agility cones, and white chalk field-line roller",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "육상 허들·라바콘·라인기 세트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-archery-target-cl",
+      "name": "동아리 양궁 과녁판 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "동아리 양궁 과녁판 스탠드 (학교·캠퍼스·도서관·랩 · c09_b08) — Wooden tripod archery range stand holding a crisp concentric yellow-red-blue-white straw target butt with arrows",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "동아리 양궁 과녁판 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-school-gate-post",
+      "name": "학교 정문 교명석·현판 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "학교 정문 교명석·현판 기둥 (학교·캠퍼스·도서관·랩 · c09_b09) — Red-brick and granite school entrance gate pillar inlaid with a polished bronze school-name plaque and lamp topper",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 정문 교명석·현판 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-campus-map-sign",
+      "name": "대학교 캠퍼스 건물 안내 지도판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대학교 캠퍼스 건물 안내 지도판 (학교·캠퍼스·도서관·랩 · c09_b09) — Freestanding navy-and-steel university campus wayfinding map kiosk showing color-coded buildings and 'YOU ARE HERE'",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대학교 캠퍼스 건물 안내 지도판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-bike-rack-campus",
+      "name": "학교 자전거 거치대(자전거 3대)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 자전거 거치대(자전거 3대) (학교·캠퍼스·도서관·랩 · c09_b09) — Galvanized campus bicycle parking rack holding 3 colorful commuter bikes in red, teal, and cream",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 자전거 거치대(자전거 3대)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-campus-clock-twr",
+      "name": "캠퍼스 광장 시계탑 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "캠퍼스 광장 시계탑 기둥 (학교·캠퍼스·도서관·랩 · c09_b09) — Iconic red-brick and limestone university quad landmark clock pillar with brass clock face and lantern cap",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "캠퍼스 광장 시계탑 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-statue-founder",
+      "name": "교정 독서 소녀·설립자 동상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교정 독서 소녀·설립자 동상 (학교·캠퍼스·도서관·랩 · c09_b09) — Verdigris-bronze campus memorial statue of a seated reading figure atop a clean tiered granite plinth",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교정 독서 소녀·설립자 동상"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-flagpole-trio",
+      "name": "학교 운동장 국기게양대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "학교 운동장 국기게양대 (학교·캠퍼스·도서관·랩 · c09_b09) — White campus flagpole on stepped concrete base flying colorful school and national pennants in the breeze",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 운동장 국기게양대"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-campus-bench-tbl",
+      "name": "캠퍼스 잔디밭 야외 피크닉 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "캠퍼스 잔디밭 야외 피크닉 벤치 (학교·캠퍼스·도서관·랩 · c09_b09) — Warm cedar campus lawn picnic table with attached benches, scattered college textbooks, and iced-coffee cups",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "캠퍼스 잔디밭 야외 피크닉 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-incinerator-shed",
+      "name": "학교 뒤뜰 체육창고 공구·매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 뒤뜰 체육창고 공구·매트 (학교·캠퍼스·도서관·랩 · c09_b09) — Weathered outdoor schoolyard utility locker/box storing garden hoses, rakes, chalk bags, and watering cans",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 뒤뜰 체육창고 공구·매트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-campus-banner-st",
+      "name": "대학 축제·입학식 현수막 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대학 축제·입학식 현수막 아치 (학교·캠퍼스·도서관·랩 · c09_b09) — Festive blue-and-yellow university festival welcome truss arch strung with pennant flags and bold banner",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대학 축제·입학식 현수막 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-flowerbed-school",
+      "name": "교정 벽돌 화단(튤립·수국)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "교정 벽돌 화단(튤립·수국) (학교·캠퍼스·도서관·랩 · c09_b09) — Low red-brick schoolyard garden planter bursting with blooming spring tulips, green foliage, and wooden plant tags",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "교정 벽돌 화단(튤립·수국)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-dorm-bunk-desk",
+      "name": "대학 기숙사 벙커침대·책상 일체형",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대학 기숙사 벙커침대·책상 일체형 (학교·캠퍼스·도서관·랩 · c09_b10) — Compact university dorm oak loft bed with ladder, cozy striped duvet on top, and integrated study desk & shelf underneath",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대학 기숙사 벙커침대·책상 일체형"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-dorm-wardrobe-2p",
+      "name": "기숙사 2인용 옷장 & 신발함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기숙사 2인용 옷장 & 신발함 (학교·캠퍼스·도서관·랩 · c09_b10) — Dual-door birch dormitory wardrobe closet with school hoodie hanging on side hook and laundry hamper beside it",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "기숙사 2인용 옷장 & 신발함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-study-lamp-stack",
+      "name": "전공서적 탑·독서대·스탠드 소품",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "전공서적 탑·독서대·스탠드 소품 (학교·캠퍼스·도서관·랩 · c09_b10) — Student exam-week vignette: tilted wooden bookstand, thick colorful textbook stacks, highlighter pens, and warm lamp",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "전공서적 탑·독서대·스탠드 소품"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-backpack-pile",
+      "name": "학생 백팩·실내화주머니·우산 묶음",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "학생 백팩·실내화주머니·우산 묶음 (학교·캠퍼스·도서관·랩 · c09_b10) — Cluster of colorful student backpacks, gym drawstring bag, and rolled poster tubes resting neatly by a wall",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학생 백팩·실내화주머니·우산 묶음"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-recycle-bin-sch",
+      "name": "학교 복도 3구 분리수거함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 복도 3구 분리수거함 (학교·캠퍼스·도서관·랩 · c09_b10) — Color-coded school hallway 3-compartment recycling station (Paper blue, Plastic yellow, Cans green) with clear icons",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 복도 3구 분리수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-grad-cap-scroll",
+      "name": "졸업식 포토존·꽃다발·학사모 대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "졸업식 포토존·꽃다발·학사모 대 (학교·캠퍼스·도서관·랩 · c09_b10) — Celebratory graduation display table holding a black mortarboard cap, rolled red-ribbon diploma, and flower bouquet",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "졸업식 포토존·꽃다발·학사모 대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-globe-atlas-stand",
+      "name": "지리실 대형 스탠드 지구본 & 지도통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지리실 대형 스탠드 지구본 & 지도통 (학교·캠퍼스·도서관·랩 · c09_b10) — Floor-standing brass-meridian illuminated school globe beside a wooden bin holding rolled wall maps",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "지리실 대형 스탠드 지구본 & 지도통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-vending-school",
+      "name": "캠퍼스 복도 음료·두유 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "캠퍼스 복도 음료·두유 자판기 (학교·캠퍼스·도서관·랩 · c09_b10) — Classic sky-blue and white campus hallway canned-drink vending machine glowing with colorful cans and coin slot",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "캠퍼스 복도 음료·두유 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-copy-kiosk-campus",
+      "name": "대학 복사실 카드결제 복사기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대학 복사실 카드결제 복사기 (학교·캠퍼스·도서관·랩 · c09_b10) — Campus self-serve card-reader photocopier beside a neat stack of bound lecture course-packs",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "대학 복사실 카드결제 복사기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mo2k-c09-lost-found-box",
+      "name": "학교 분실물 보관함(우산·체육복)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "학교 분실물 보관함(우산·체육복) (학교·캠퍼스·도서관·랩 · c09_b10) — Open wooden school lost-and-found crate overflowing with umbrellas, a baseball cap, water bottle, and spectacles",
+      "rule": "바닥 위층에 키트 단위로 배치. 낱칸 분할 금지.",
+      "tags": [
+        "modern-city",
+        "mo2k",
+        "c09_school_lab",
+        "교육",
+        "학교",
+        "도서관",
+        "연구실",
+        "학교 분실물 보관함(우산·체육복)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

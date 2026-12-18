@@ -1,0 +1,3765 @@
+{
+  "packId": "world-obj-occult-zombie-oz01",
+  "title": "K-오컬트 OZ01 — 무당 신당·골목길·편의점·지하철·폐가 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 K-오컬트 RPG objects (무당 신당·골목길·편의점·지하철·폐가, 100 sprites)",
+  "description": "K-오컬트 OZ01 (무당 신당·골목길·편의점·지하철·폐가), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "occult_zombie",
+    "K-오컬트",
+    "oz01",
+    "3/4",
+    "object-gen-v2",
+    "무당",
+    "신당",
+    "골목길",
+    "편의점",
+    "지하철",
+    "폐가"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "oz-w01-shm-alt",
+      "name": "오색 깃발·촛대·신령 탱화 무당 신당",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오색 깃발·촛대·신령 탱화 무당 신당 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Korean shaman shrine altar draped with red cloth, brass candlesticks, rice bowls, and deity painting.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "오색 깃발·촛대·신령 탱화 무당 신당"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-flag",
+      "name": "오방기(청·적·황·백·흑) 꽂힌 굿판 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오방기(청·적·황·백·흑) 꽂힌 굿판 기둥 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Bundle of five traditional colored Korean shaman ritual flags planted in a rice-filled jar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "오방기(청·적·황·백·흑) 꽂힌 굿판 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-drum",
+      "name": "굿판 장구·징·방울 놓인 퇴마 연주대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "굿판 장구·징·방울 놓인 퇴마 연주대 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Low wooden table holding a Korean janggu hourglass drum, brass gong, and shaman bells.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "굿판 장구·징·방울 놓인 퇴마 연주대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-tali",
+      "name": "노란 부적·붉은 경면주사 퇴마 작성 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노란 부적·붉은 경면주사 퇴마 작성 책상 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Cluttered wooden desk covered with hand-painted red-on-yellow Korean talismans and brushes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "노란 부적·붉은 경면주사 퇴마 작성 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-jar",
+      "name": "소금·팥·쑥 담은 액막이 옹기 항아리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소금·팥·쑥 담은 액막이 옹기 항아리 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dark glazed Korean onggi earthenware crocks brimming with coarse salt and red beans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "소금·팥·쑥 담은 액막이 옹기 항아리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-tree",
+      "name": "오색 천 감긴 당산나무·서낭당 돌무더기",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "오색 천 감긴 당산나무·서낭당 돌무더기 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Ancient village guardian tree with layered dark foliage wrapped in colored prayer ribbons atop stacked stones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "오색 천 감긴 당산나무·서낭당 돌무더기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-cand",
+      "name": "붉은 양초 수십 개 켜진 촛불 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 양초 수십 개 켜진 촛불 제단 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Wax-dripped wooden ledge blazing with dozens of flickering red and white prayer candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "붉은 양초 수십 개 켜진 촛불 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-swd",
+      "name": "칠성검·오방방울·부채 퇴마 도구함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "칠성검·오방방울·부채 퇴마 도구함 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Open lacquered exorcism trunk displaying brass bells, painted fan, and ceremonial knife.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "칠성검·오방방울·부채 퇴마 도구함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-rope",
+      "name": "부적·고추·숯 끼운 금줄 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부적·고추·숯 끼운 금줄 바리케이드 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Twisted straw taboo rope hung with charcoal, dried red peppers, and yellow talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "부적·고추·숯 끼운 금줄 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-shm-salt",
+      "name": "바닥에 뿌린 굵은 소금 결계 원진(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "바닥에 뿌린 굵은 소금 결계 원진(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable protective circle of coarse white salt and yellow talisman papers on dark floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "바닥에 뿌린 굵은 소금 결계 원진(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-aly-pole",
+      "name": "전선·전단지 덕지덕지 붙은 콘크리트 전봇대",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "전선·전단지 덕지덕지 붙은 콘크리트 전봇대 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered grey Korean concrete utility pole wrapped in tangled cables and flyers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "전선·전단지 덕지덕지 붙은 콘크리트 전봇대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-bins",
+      "name": "종량제 봉투·재활용 박스 쌓인 골목 쓰레기장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "종량제 봉투·재활용 박스 쌓인 골목 쓰레기장 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Cluster of tied blue trash bags, flattened cardboard boxes, and green recycling crates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "종량제 봉투·재활용 박스 쌓인 골목 쓰레기장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-ac",
+      "name": "녹슨 철제 앵글 위 낡은 에어컨 실외기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 철제 앵글 위 낡은 에어컨 실외기 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Grimy beige outdoor air-conditioner unit streaked with rust and dripping hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "녹슨 철제 앵글 위 낡은 에어컨 실외기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-pot",
+      "name": "스티로폼 상자·고무대야 골목 텃밭 화분",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스티로폼 상자·고무대야 골목 텃밭 화분 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Classic Korean alley row of white foam boxes and red plastic tubs growing green peppers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "스티로폼 상자·고무대야 골목 텃밭 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-moped",
+      "name": "철가방 달린 낡은 배달용 오토바이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "철가방 달린 낡은 배달용 오토바이 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered red-and-grey delivery scooter fitted with a dented silver metal food box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "철가방 달린 낡은 배달용 오토바이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-coal",
+      "name": "골목 처마 밑 쌓인 검은 구멍 연탄 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "골목 처마 밑 쌓인 검은 구멍 연탄 더미 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Neatly stacked cylindrical black Korean coal briquettes under a corrugated awning.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "골목 처마 밑 쌓인 검은 구멍 연탄 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-meter",
+      "name": "벽부형 도시가스 배관·전기 계량기함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "벽부형 도시가스 배관·전기 계량기함 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Yellow-painted Korean city gas pipes running beside rusted grey electric meter boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "벽부형 도시가스 배관·전기 계량기함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-bench",
+      "name": "낡은 플라스틱 의자·평상 골목 쉼터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낡은 플라스틱 의자·평상 골목 쉼터 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered wooden Korean pyeongsang alley platform with faded plastic stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "낡은 플라스틱 의자·평상 골목 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-sign",
+      "name": "깜빡이는 깨진 세로 네온 간판 잔해",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "깜빡이는 깨진 세로 네온 간판 잔해 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Flickering weathered Korean vertical alley signboard with cracked acrylic face.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "깜빡이는 깨진 세로 네온 간판 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-aly-man",
+      "name": "빗물 고인 골목 아스팔트 맨홀·균열(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "빗물 고인 골목 아스팔트 맨홀·균열(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable cracked wet dark asphalt with iron storm drain and scattered flyers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "빗물 고인 골목 아스팔트 맨홀·균열(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-cvs-shelf",
+      "name": "절반쯤 털린 편의점 라면·과자 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "절반쯤 털린 편의점 라면·과자 진열대 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Disheveled convenience store gondola with scattered cup noodles and empty gaps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "절반쯤 털린 편의점 라면·과자 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-frid",
+      "name": "불 꺼지고 금 간 유리문 음료 냉장고",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "불 꺼지고 금 간 유리문 음료 냉장고 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dimly flickering cracked glass convenience cooler with tipped bottles inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "불 꺼지고 금 간 유리문 음료 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-cash",
+      "name": "편의점 계산대·POS 단말기·담배 진열장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 계산대·POS 단말기·담배 진열장 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Cluttered checkout counter with glowing register screen, scanner, and barrier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "편의점 계산대·POS 단말기·담배 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-table",
+      "name": "편의점 야외 흰색 플라스틱 파라솔 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "편의점 야외 흰색 플라스틱 파라솔 테이블 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Iconic Korean convenience store outdoor plastic table with mismatched chairs and cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "편의점 야외 흰색 플라스틱 파라솔 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-hot",
+      "name": "전원 나간 호빵 찜기·전자레인지 코너",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전원 나간 호빵 찜기·전자레인지 코너 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Countertop glass bun warmer beside a stained microwave and hot-water dispenser.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "전원 나간 호빵 찜기·전자레인지 코너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-ice",
+      "name": "열려 있는 아이스크림 냉동고·성애",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "열려 있는 아이스크림 냉동고·성애 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Sliding-glass frozen chest ajar with frost haze and scattered wrappers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "열려 있는 아이스크림 냉동고·성애"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-vend",
+      "name": "기울어진 캔커피·음료 길거리 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기울어진 캔커피·음료 길거리 자판기 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Flickering vintage Korean beverage vending machine with scratched front panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "기울어진 캔커피·음료 길거리 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-atm",
+      "name": "파손된 편의점 코너 현금인출기(ATM)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "파손된 편의점 코너 현금인출기(ATM) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Damaged dark-blue bank ATM terminal with glitching screen and scattered receipts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "파손된 편의점 코너 현금인출기(ATM)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-cart",
+      "name": "생수·통조림 가득 실은 마트 쇼핑카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생수·통조림 가득 실은 마트 쇼핑카트 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Steel supermarket cart packed with bottled water packs and emergency canned food.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "생수·통조림 가득 실은 마트 쇼핑카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cvs-mess",
+      "name": "깨진 유리병·흘린 물품 매장 바닥(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깨진 유리병·흘린 물품 매장 바닥(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable tiled store floor scattered with spilled boxes, wrappers, and glass shards.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "깨진 유리병·흘린 물품 매장 바닥(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-sub-gate",
+      "name": "적색 정지등 켜진 지하철 자동 개찰구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "적색 정지등 켜진 지하철 자동 개찰구 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Row of metallic Seoul-style subway turnstiles glowing red with emergency warning light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "적색 정지등 켜진 지하철 자동 개찰구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-tkt",
+      "name": "지하철 일회용 교통카드 발매·충전기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 일회용 교통카드 발매·충전기 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Blue-and-steel subway ticket vending kiosk with dark cracked touchscreen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "지하철 일회용 교통카드 발매·충전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-scr",
+      "name": "금 간 지하철 승강장 스크린도어 벽체",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금 간 지하철 승강장 스크린도어 벽체 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Partially jammed subway platform screen door with cracked tempered glass and hazard tape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "금 간 지하철 승강장 스크린도어 벽체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-mask",
+      "name": "비상 방독면·소화기 보관함(지하철)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비상 방독면·소화기 보관함(지하철) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Iconic Korean subway green-and-red emergency gas mask cabinet with smashed glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "비상 방독면·소화기 보관함(지하철)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-bnch",
+      "name": "승강장 스테인리스 벤치·버려진 배낭",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "승강장 스테인리스 벤치·버려진 배낭 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Cold metallic subway waiting bench with an abandoned dark backpack and flashlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "승강장 스테인리스 벤치·버려진 배낭"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-sign",
+      "name": "비상등 켜진 지하철 노선도·출구 안내판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비상등 켜진 지하철 노선도·출구 안내판 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Flickering backlit subway station directional sign pointing to exits and shelter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "비상등 켜진 지하철 노선도·출구 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-lock",
+      "name": "지하철역 코인 물품보관함(일부 개방)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철역 코인 물품보관함(일부 개방) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Bank of grey-and-yellow metro storage lockers with two doors forced ajar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "지하철역 코인 물품보관함(일부 개방)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-car",
+      "name": "탈선 정지한 지하철 전동차 출입문 섹션",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "탈선 정지한 지하철 전동차 출입문 섹션 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered stainless subway train side with dark blood-streaked windows and open door.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "탈선 정지한 지하철 전동차 출입문 섹션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-hyd",
+      "name": "지하철 옥내 소화전·비상벨 박스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 옥내 소화전·비상벨 박스 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Red steel wall fire-hose cabinet with flashing emergency alarm strobe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "지하철 옥내 소화전·비상벨 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-sub-line",
+      "name": "승강장 노란 점자블록·피 묻은 발자국(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "승강장 노란 점자블록·피 묻은 발자국(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable yellow subway tactile safety strip stained with faint dark tracks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "승강장 노란 점자블록·피 묻은 발자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-fud-poja",
+      "name": "주황색 비닐 천막 한국 포장마차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "주황색 비닐 천막 한국 포장마차 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Classic glowing orange-tarp Korean street pojangmacha stall with steaming fishcake pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "주황색 비닐 천막 한국 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-drk",
+      "name": "드럼통 고깃집 원형 숯불 테이블·의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "드럼통 고깃집 원형 숯불 테이블·의자 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Round stainless Korean BBQ drum table with recessed grill, tongs, and green bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "드럼통 고깃집 원형 숯불 테이블·의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-bun",
+      "name": "떡볶이 철판·어묵통 분식집 조리대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "떡볶이 철판·어묵통 분식집 조리대 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Street snack bar stainless counter with red tteokbokki pan and skewered broth vat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "떡볶이 철판·어묵통 분식집 조리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-crate",
+      "name": "초록 소주병·맥주병 짝 쌓인 플라스틱 박스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "초록 소주병·맥주병 짝 쌓인 플라스틱 박스 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Stacked yellow and blue plastic beverage crates full of green glass bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "초록 소주병·맥주병 짝 쌓인 플라스틱 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-menu",
+      "name": "식당 벽면 세로 나무·아크릴 메뉴판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 벽면 세로 나무·아크릴 메뉴판 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Classic weathered Korean diner wall menu board with hand-lettered price columns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "식당 벽면 세로 나무·아크릴 메뉴판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-frid",
+      "name": "업소용 대형 스테인리스 주방 냉장고",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "업소용 대형 스테인리스 주방 냉장고 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Double-door brushed stainless commercial restaurant fridge with magnetic notes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "업소용 대형 스테인리스 주방 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-hood",
+      "name": "고깃집 천장 자바라 연기 흡입 환기통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고깃집 천장 자바라 연기 흡입 환기통 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Hanging accordion-flex metallic Korean BBQ exhaust duct pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "고깃집 천장 자바라 연기 흡입 환기통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-tab",
+      "name": "호프집 원목 4인 테이블·생맥주잔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "호프집 원목 4인 테이블·생맥주잔 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Scuffed dark pub table with overturned beer mugs, peanut bowl, and stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "호프집 원목 4인 테이블·생맥주잔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-sign",
+      "name": "풍선 에어간판·입간판 쓰러진 잔해",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "풍선 에어간판·입간판 쓰러진 잔해 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered lighted Korean street A-frame signboard flickering dimly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "풍선 에어간판·입간판 쓰러진 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-fud-spill",
+      "name": "식당 바닥 쏟아진 국물·깨진 접시(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "식당 바닥 쏟아진 국물·깨진 접시(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable scuffed linoleum diner floor with spilled soup stain and porcelain shards.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "식당 바닥 쏟아진 국물·깨진 접시(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-mkt-hdw",
+      "name": "도끼·빠루·망치 걸린 철물점 공구 진열벽",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "도끼·빠루·망치 걸린 철물점 공구 진열벽 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Hardware store pegboard stocked with crowbars, axes, flashlights, and chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "도끼·빠루·망치 걸린 철물점 공구 진열벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-meat",
+      "name": "정육점 유리 냉장 쇼케이스·도마",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정육점 유리 냉장 쇼케이스·도마 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dimly lit butcher glass display counter beside a heavy stained chopping block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "정육점 유리 냉장 쇼케이스·도마"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-veg",
+      "name": "시장 야채·배추·무 쌓인 파란 천막 좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시장 야채·배추·무 쌓인 파란 천막 좌판 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Traditional market vegetable stand piled with napa cabbages, radishes, and baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "시장 야채·배추·무 쌓인 파란 천막 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-elec",
+      "name": "오래된 전파사 고장난 TV·라디오 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오래된 전파사 고장난 TV·라디오 선반 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Cluttered repair-shop shelf stacked with vintage radios, batteries, and tangled wires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "오래된 전파사 고장난 TV·라디오 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-lock",
+      "name": "열쇠 복사기·자물쇠 진열 열쇠가게 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "열쇠 복사기·자물쇠 진열 열쇠가게 작업대 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Compact locksmith bench with key-cutting machine and hanging brass key blanks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "열쇠 복사기·자물쇠 진열 열쇠가게 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-rice",
+      "name": "방앗간 쌀가마니·고춧가루 통 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방앗간 쌀가마니·고춧가루 통 진열대 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Stacked grain sacks and red-lidded plastic pepper bins on wooden duckboards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "방앗간 쌀가마니·고춧가루 통 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-cloth",
+      "name": "시장 의류·작업복·장화 걸린 천막 행거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시장 의류·작업복·장화 걸린 천막 행거 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Market garment stall hung with padded work jackets and rubber rain boots below.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "시장 의류·작업복·장화 걸린 천막 행거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-scale",
+      "name": "시장 빨간 바구니 달린 스프링 저울",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시장 빨간 바구니 달린 스프링 저울 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Hanging spring scale over a weathered stall counter with plastic bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "시장 빨간 바구니 달린 스프링 저울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-cart",
+      "name": "시장 짐 실은 파란 철제 핸드카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시장 짐 실은 파란 철제 핸드카트 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Folded-handle blue steel flatbed market trolley piled with duct tape and canned boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "시장 짐 실은 파란 철제 핸드카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-mkt-wet",
+      "name": "시장 통로 배수 트렌치·젖은 시멘트(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "시장 통로 배수 트렌치·젖은 시멘트(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable wet grey market aisle concrete with slotted iron drainage grate.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "시장 통로 배수 트렌치·젖은 시멘트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-cem-mound",
+      "name": "한국 전통 잔디 봉분 무덤·상석·비석",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "한국 전통 잔디 봉분 무덤·상석·비석 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Traditional rounded Korean grass burial mound fronted by a granite altar slab and stele.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "한국 전통 잔디 봉분 무덤·상석·비석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-col",
+      "name": "납골당 유리 안치단 벽면 유골함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "납골당 유리 안치단 벽면 유골함 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Grid of dimly lit glass columbarium niches holding white ceramic urns and dried flowers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "납골당 유리 안치단 벽면 유골함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-alt",
+      "name": "장례식장 국화 영정 제단·향로",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "장례식장 국화 영정 제단·향로 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Solemn white chrysanthemum funeral altar with black-ribboned frame and incense bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "장례식장 국화 영정 제단·향로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-wrea",
+      "name": "장례식장 근조 화환 스탠드 한 쌍",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "장례식장 근조 화환 스탠드 한 쌍 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Tall tripod mourning flower wreaths draped with black-lettered white ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "장례식장 근조 화환 스탠드 한 쌍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-cof",
+      "name": "반쯤 열린 낡은 목재 관·못자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "반쯤 열린 낡은 목재 관·못자국 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered dark-wood coffin resting on trestles with its lid pushed eerily askew.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "반쯤 열린 낡은 목재 관·못자국"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-cros",
+      "name": "폐성당 금 간 대형 목재 십자가 제단",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "폐성당 금 간 대형 목재 십자가 제단 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered stone chapel altar backed by a tall dark wooden cross and melted candles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "폐성당 금 간 대형 목재 십자가 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-pew",
+      "name": "부서지고 엎어진 폐성당 나무 장의자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부서지고 엎어진 폐성당 나무 장의자 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dusty dark-oak church pew knocked slightly askew with scattered hymnals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "부서지고 엎어진 폐성당 나무 장의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-lamp",
+      "name": "공동묘지 안개 속 녹슨 철제 가로등",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "공동묘지 안개 속 녹슨 철제 가로등 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Corroded cemetery lamp post casting a sickly pale-yellow cone of light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "공동묘지 안개 속 녹슨 철제 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-gate",
+      "name": "녹슨 철창 공동묘지 대문 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 철창 공동묘지 대문 기둥 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Weathered stone cemetery pillar with bent rusted wrought-iron gate leaf.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "녹슨 철창 공동묘지 대문 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-cem-dirt",
+      "name": "파헤쳐진 무덤 흙더미·녹슨 삽(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "파헤쳐진 무덤 흙더미·녹슨 삽(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable freshly disturbed dark graveyard soil mound with scattered withered petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "파헤쳐진 무덤 흙더미·녹슨 삽(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-apt-grd",
+      "name": "아파트 경비실 창문·CCTV 모니터 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "아파트 경비실 창문·CCTV 모니터 책상 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Cramped security guard desk with four-split static CCTV monitor and key rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "아파트 경비실 창문·CCTV 모니터 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-mail",
+      "name": "벽부형 낡은 아파트 우편함 뭉치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부형 낡은 아파트 우편함 뭉치 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Grid of dented beige apartment mailboxes stuffed with overdue flyers and bills.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "벽부형 낡은 아파트 우편함 뭉치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-elvd",
+      "name": "고장 경고 테이프 붙은 엘리베이터 문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고장 경고 테이프 붙은 엘리베이터 문 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Brushed-steel apartment elevator doors criss-crossed with yellow out-of-order tape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "고장 경고 테이프 붙은 엘리베이터 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-hyd",
+      "name": "복도 벽면 빨간 옥내 소화전·방화문",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "복도 벽면 빨간 옥내 소화전·방화문 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Red Korean corridor fire-hydrant box next to a dented steel fire-exit door.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "복도 벽면 빨간 옥내 소화전·방화문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-bike",
+      "name": "복도 난간에 묶인 낡은 자전거·유모차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "복도 난간에 묶인 낡은 자전거·유모차 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dusty chained commuter bicycle parked beside a folded stroller in a hallway.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "복도 난간에 묶인 낡은 자전거·유모차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-noti",
+      "name": "아파트 승강기 옆 관리 공고·대피 안내판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "아파트 승강기 옆 관리 공고·대피 안내판 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Glass-fronted apartment notice board pinned with quarantine evacuation orders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "아파트 승강기 옆 관리 공고·대피 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-tank",
+      "name": "옥상 대형 파란색 플라스틱 물탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 대형 파란색 플라스틱 물탱크 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Iconic Korean rooftop ribbed blue polyethylene water storage tank with PVC pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "옥상 대형 파란색 플라스틱 물탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-ant",
+      "name": "옥상 낡은 공청 TV 안테나·위성접시",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 낡은 공청 TV 안테나·위성접시 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Rusted rooftop steel antenna mast with bent aluminum elements and cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "옥상 낡은 공청 TV 안테나·위성접시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-gate",
+      "name": "아파트 주차장 부러진 자동 차단기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "아파트 주차장 부러진 자동 차단기 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Yellow-and-black striped apartment parking boom gate bent sharply upward.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "아파트 주차장 부러진 자동 차단기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-apt-mat",
+      "name": "현관 앞 낡은 고무 발판·택배 상자(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "현관 앞 낡은 고무 발판·택배 상자(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable faded brown apartment doormat with an unopened damp cardboard parcel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "현관 앞 낡은 고무 발판·택배 상자(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-hnt-cab",
+      "name": "먼지·거미줄 쌓인 자개 고가구 장롱",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "먼지·거미줄 쌓인 자개 고가구 장롱 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Eerie antique Korean mother-of-pearl wardrobe with one cracked door slightly ajar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "먼지·거미줄 쌓인 자개 고가구 장롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-mir",
+      "name": "금 가고 얼룩진 대형 전신 거울",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "금 가고 얼룩진 대형 전신 거울 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Tarnished wood-framed standing mirror spider-webbed with dark cracks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "금 가고 얼룩진 대형 전신 거울"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-tv",
+      "name": "치직거리는 노이즈 켜진 구형 브라운관 TV",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "치직거리는 노이즈 켜진 구형 브라운관 TV (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Old chunky CRT television on a low cabinet glowing eerie pale static white.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "치직거리는 노이즈 켜진 구형 브라운관 TV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-doll",
+      "name": "섬뜩한 인형·부적 붙은 봉인 나무 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "섬뜩한 인형·부적 붙은 봉인 나무 상자 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Chain-wrapped dark cedar box plastered with faded red-inked yellow sealing talismans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "섬뜩한 인형·부적 붙은 봉인 나무 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-alt",
+      "name": "지하실 금지된 강령술 촛불·원진 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하실 금지된 강령술 촛불·원진 제단 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dim cellar table strewn with melted black candles, skull, and tattered occult grimoire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "지하실 금지된 강령술 촛불·원진 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-clk",
+      "name": "멈춰 선 낡은 괘종시계(유리 파손)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "멈춰 선 낡은 괘종시계(유리 파손) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Tall weathered pendulum grandfather clock frozen at midnight with cracked glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "멈춰 선 낡은 괘종시계(유리 파손)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-well",
+      "name": "폐가 마당 뚜껑 덮인 음산한 옛 우물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "폐가 마당 뚜껑 덮인 음산한 옛 우물 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Mossy stone courtyard well sealed with rotting planks and a heavy rusted padlock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "폐가 마당 뚜껑 덮인 음산한 옛 우물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-scr",
+      "name": "찢어지고 얼룩진 낡은 한지 병풍",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "찢어지고 얼룩진 낡은 한지 병풍 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Faded torn paper folding screen casting crooked eerie shadows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "찢어지고 얼룩진 낡은 한지 병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-chr",
+      "name": "혼자 흔들릴 듯한 낡은 나무 흔들의자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "혼자 흔들릴 듯한 낡은 나무 흔들의자 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Creaky dark-wood rocking chair draped with a dusty tattered knit shawl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "혼자 흔들릴 듯한 낡은 나무 흔들의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-hnt-sig",
+      "name": "지하실 바닥 분필·붉은 먹 강령진(바닥)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하실 바닥 분필·붉은 먹 강령진(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable eerie occult summoning circle drawn in chalk and dark crimson on cellar floor.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "지하실 바닥 분필·붉은 먹 강령진(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w01-pc-desk",
+      "name": "PC방 모니터 2대·헤드셋 칸막이 좌석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "PC방 모니터 2대·헤드셋 칸막이 좌석 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Partitioned Korean PC-bang gaming desk with flickering dual monitors and headsets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "PC방 모니터 2대·헤드셋 칸막이 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-cnt",
+      "name": "PC방 선불 무인 정산기·카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "PC방 선불 무인 정산기·카운터 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — PC-cafe counter with credit kiosk, instant-ramen stack, and glowing price sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "PC방 선불 무인 정산기·카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-kara",
+      "name": "노래방 소파·미러볼·반주기 테이블",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "노래방 소파·미러볼·반주기 테이블 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dimly lit Korean noraebang room table with songbook, glowing karaoke machine, and sofa.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "노래방 소파·미러볼·반주기 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-book",
+      "name": "만화방 천장까지 쌓인 만화책 서가",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "만화방 천장까지 쌓인 만화책 서가 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Dense wooden comic-cafe bookshelf overflowing with colorful numbered paperbacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "만화방 천장까지 쌓인 만화책 서가"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-bed",
+      "name": "고시원 초소형 침대·책상 일체형 방",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고시원 초소형 침대·책상 일체형 방 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Cramped Korean goshiwon single cot squeezed beside a tiny study desk and mini-fridge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "고시원 초소형 침대·책상 일체형 방"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-chair",
+      "name": "넘어진 빨간 게이밍 의자·키보드",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "넘어진 빨간 게이밍 의자·키보드 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Black-and-red racing-style PC-bang swivel chair beside scattered energy cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "넘어진 빨간 게이밍 의자·키보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-mic",
+      "name": "노래방 스탠드 마이크·탬버린 거치대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "노래방 스탠드 마이크·탬버린 거치대 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Chrome microphone stand with foam cover beside a colorful plastic tambourine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "노래방 스탠드 마이크·탬버린 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-ramen",
+      "name": "PC방 라면 조리기·음료 컵 디스펜서",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "PC방 라면 조리기·음료 컵 디스펜서 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Self-serve instant noodle induction cooker station with stacked paper bowls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "PC방 라면 조리기·음료 컵 디스펜서"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-sign",
+      "name": "노래방·PC방 깜빡이는 실내 네온 간판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "노래방·PC방 깜빡이는 실내 네온 간판 (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Compact flickering magenta-and-blue indoor Korean room signboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "노래방·PC방 깜빡이는 실내 네온 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w01-pc-flr",
+      "name": "PC방 밟힌 전선·엎질러진 컵 바닥(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "PC방 밟힌 전선·엎질러진 컵 바닥(바닥) (K-오컬트 · 무당 신당·골목길·편의점·지하철·폐가) — Walkable dark patterned cafe carpet with spilled soda cup and tangled mouse cord.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz01_shaman_alley_market_subway",
+        "무당",
+        "신당",
+        "골목길",
+        "편의점",
+        "지하철",
+        "폐가",
+        "PC방 밟힌 전선·엎질러진 컵 바닥(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

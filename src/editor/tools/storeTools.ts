@@ -2,7 +2,7 @@
 // 에셋 스토어 조수 도구(2026-10-07). 위키: openwiki/asset-store.md 「조수와 스토어」.
 //
 // 흐름(사용자 결정): 프로젝트에 맞는 타일이 없으면 ask_missing_tiles 로 묻는다 → 카드가 스토어 검색 결과를 보여 준다 →
-// 사용자가 넣기를 누르거나, 스토어에도 없으면 직접 그리기·있는 타일로 대신하기를 고른다.
+// 사용자가 넣기를 누르거나, 스토어에도 없으면 있는 타일로 대신하기를 고른다.
 //
 // 스토어 통신은 데스크톱 다리(window.oprn.store)가 한다. run 은 동기라서 prepare 에서 미리 받아 두고 run 이 꺼내 쓴다.
 // 올리기·숨기기는 도구가 직접 하지 않는다 — 제안만 돌려주고, 패널 카드(aiStoreCard.ts)에서 사용자가 눌러야 실행된다.
@@ -14,7 +14,6 @@ import type { MyStoreItem } from "@/assetStore/bridgeTypes";
 import type { PreparedStoreItem } from "@/editor/assetStore/storeApply";
 import { addStoreProfiles } from "@/editor/assetStore/storeProfiles";
 import { aiMadeAssets, applyPackToProject, storeAppearanceId } from "@/assetStore/pack";
-import { isObjectGenRequest, type ObjectGenRequest } from "@/editor/workshop/objectRequest";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import type { Project } from "@/project/types";
 import { registerSfxStyleApply } from "./musicAuthoringTools";
@@ -385,8 +384,8 @@ const storeFindMusic: ToolDefinition = {
   description: "에셋 스토어의 음악 팩에서 장면(scene)·장르(query)·분위기(mood)에 맞는 곡을 곡 단위로 찾는다. 곡마다 실제로 들어 보고 적은 장르·장면·분위기·빠르기·루프 여부가 있다. "
     + "프로젝트에 있는 곡(recommend_bgm)으로 요청에 꼭 맞는 것이 없을 때, 특히 장르 곡(조선풍·무협·호러·16비트 레트로·피아노 …)이 필요할 때 쓴다. "
     + "사용자가 「크로노트리거 느낌」「투더문 같은 피아노」처럼 게임 이름으로 말하면 그 이름을 query 에 그대로 넣는다 — 도구가 들리는 결(16비트 SNES·심포닉·잔잔한 피아노 …)로 바꿔 찾는다. 장르를 지어내 바꿔 넣지 않는다. 곡 메타에는 게임 이름이 없으니 사용자에게 「그 게임 곡」이라 하지 말고 「그런 느낌의 곡」이라 말한다. "
-    + "후보는 점수 순이고 1위에 recommended:true 와 이유(why)가 붙는다 — 사용자가 다른 곡을 고르지 않았으면 recommended 곡을 쓴다(fallback:true 는 게임 결 줄이 아닌 대신 곡). "
-    + "결과 autoInstall:true(기본)면 묻지 말고 recommended 곡을 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결한다 — 화면에 「넣었어요 (바꾸기)」 쪽지가 뜬다. "
+    + "후보는 점수 순이고 1위에 recommended:true 와 이유(why)가 붙는다 — 각 후보의 genre·mood·summary를 요청 분위기와 대조해 가장 잘 맞는 곡을 고른다(기본은 1위, 1위의 분위기·장르가 어긋나면 2~6위 중 더 맞는 곡을 선택; fallback:true 는 대신 곡). "
+    + "결과 autoInstall:true(기본)면 묻지 말고 고른 곡을 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결한다 — 화면에 「넣었어요 (바꾸기)」 쪽지가 뜬다. "
     + "false 면 사용자가 「먼저 묻기」를 켠 것이다 — 미리듣기 카드가 뜨니 넣지 말고 이 턴을 끝내라(고르면 리소스 id 와 함께 후속 요청이 온다).",
   mode: "read",
   domains: ["core"],
@@ -437,7 +436,7 @@ project.meta?.title ?? "", ...Object.values(project.maps).map((map) => map.name 
     const head = read + (sceneOnly ? `이 장면(${scene})으로 적힌 곡이 없어 장르·분위기만 맞는 곡을 골랐다. ` : "");
     return {
       summary: head + (choice.autoInstall
-        ? `스토어 곡 ${picked.length}개를 찾았다(점수 순). 묻지 말고 1위(recommended:true) 「${choice.tracks[0]!.title}」(slug ${picked[0]!.slug}, assetId ${picked[0]!.assetId})를 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결하라 — 사용자가 다른 곡을 말하지 않았으면 다른 후보로 바꾸지 않는다.`
+        ? `스토어 곡 ${picked.length}개를 찾았다(점수 순). 각 후보의 genre·mood·summary를 대조해 요청 분위기에 가장 맞는 곡을 골라(기본 1위 recommended:true 「${choice.tracks[0]!.title}」, slug ${picked[0]!.slug}, assetId ${picked[0]!.assetId}; 1위 설명이 요청과 어긋나면 2~${picked.length}위 중 선택) 묻지 말고 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결하라.`
           + (choice.tracks[0]!.fallback ? ` 1위도 「${feelFrom.games[0] ?? ""}」 결 줄의 곡이 아니라 대신 곡이다 — 보고에 「그 결의 곡이 아직 없어 가까운 곡」이라고 적는다.` : "")
         : `사용자가 「먼저 묻기」를 켰다. 스토어 곡 ${picked.length}개를 미리듣기 카드로 보여 준다. 넣지 말고 이 턴을 끝내라 — 사용자가 고르면 후속 요청이 온다.`),
       data: { ...choice, ...(feelFrom.games.length ? { feelFrom: { games: feelFrom.games, heardAs: feelFrom.query, line: feelFrom.lines[0], note: "게임 이름은 들리는 결로 바꿔 찾았다. 곡은 그 게임 곡이 아니다 — 「그런 느낌의 곡」이라고 말한다." } } : {}), note: UNTRUSTED_NOTE },
@@ -708,20 +707,20 @@ export interface StoreReviewReplyProposal {
   readonly author: string;
 }
 
-/** 조수 카드 요청 — 스토어 넷 + 없는 기물 그리기(generate_missing_object, objectGenTool.ts). 카드는 aiStoreCard.ts 가 갈라 띄운다. */
-export type StoreCardRequest = MissingTilesQuestion | StoreMusicChoice | StoreSoundChoice | StorePublishProposal | StoreVisibilityProposal | StoreGamePostProposal | StoreReviewReplyProposal | ObjectGenRequest;
+/** 조수 카드 요청 — 스토어 제안/질문 카드. 카드는 aiStoreCard.ts 가 갈라 띄운다. */
+export type StoreCardRequest = MissingTilesQuestion | StoreMusicChoice | StoreSoundChoice | StorePublishProposal | StoreVisibilityProposal | StoreGamePostProposal | StoreReviewReplyProposal;
 
 export function isStoreCardRequest(value: unknown): value is StoreCardRequest {
   const kind = (value as { kind?: unknown } | null)?.kind;
   if (kind === "store-music-choice") return (value as StoreMusicChoice).autoInstall !== true && Array.isArray((value as StoreMusicChoice).tracks) && (value as StoreMusicChoice).tracks.length > 0;
   if (kind === "store-sound-choice") return (value as StoreSoundChoice).autoInstall !== true && Array.isArray((value as StoreSoundChoice).sounds) && (value as StoreSoundChoice).sounds.length > 0;
-  return kind === "store-missing-tiles" || kind === "store-publish-proposal" || kind === "store-visibility-proposal" || kind === "store-game-post-proposal" || kind === "store-review-reply-proposal" || isObjectGenRequest(value);
+  return kind === "store-missing-tiles" || kind === "store-publish-proposal" || kind === "store-visibility-proposal" || kind === "store-game-post-proposal" || kind === "store-review-reply-proposal";
 }
 
 const askMissingTiles: ToolDefinition = {
   name: "ask_missing_tiles",
   description: "요청을 만들 타일·그림이 프로젝트에 없을 때 사용자에게 묻는다. 화면에 질문 카드가 뜨고, 카드가 스토어를 검색해 결과를 보여 준다 — "
-    + "사용자는 스토어 것을 넣거나, 직접 그리기나 있는 타일로 대신하기를 고른다. 직접 그리기는 공방을 연다(손 도트 실내 맵은 실내 기물, 그 밖의 16px 맵은 그 맵 칩셋의 맵 기물) — 사용자가 칩셋에 넣으면 물체 id(workshop:…)가 후속 요청으로 온다. "
+    + "사용자는 스토어 것을 넣거나 있는 타일로 대신하기를 고른다. "
     + "부른 뒤에는 더 칠하지 말고 이 턴을 끝내라 — 사용자의 답이 다음 요청으로 온다. "
     + "프로젝트의 타일셋·참고문서·공용 장소로 만들 수 있으면 부르지 말고 그걸 써라.",
   mode: "read",
@@ -730,7 +729,7 @@ const askMissingTiles: ToolDefinition = {
     type: "object",
     properties: {
       need: { type: "string", description: "무엇이 없는지 사용자에게 보여 줄 쉬운 한국어 한두 문장(예: 「눈 덮인 신전을 만들 타일이 프로젝트에 없어요.」)" },
-      query: { type: "string", description: "스토어 검색어(짧게, 예: 신전, 설원, 상점 실내). 공방에서 그릴 때 새 기물 이름으로도 쓴다" },
+      query: { type: "string", description: "스토어 검색어(짧게, 예: 신전, 설원, 상점 실내)" },
       kind: { type: "string", enum: STORE_ITEM_KINDS, description: "찾을 종류. 맵 타일이면 tileset" },
       purpose: { type: "string", description: "만들려는 것의 용도(예: snow_temple). 후속 요청에 그대로 돌려준다." },
     },

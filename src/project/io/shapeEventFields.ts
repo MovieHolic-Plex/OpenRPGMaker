@@ -43,6 +43,13 @@ export function validateMaps(value: unknown, skipValidatedMapIds?: ReadonlySet<s
     const width = requireNumber(`map ${id}.width`, map.width);
     const height = requireNumber(`map ${id}.height`, map.height);
     requireString(`map ${id}.tilesetId`, map.tilesetId);
+    if (map.tilesetLook !== undefined) {
+      const look = requireRecord(`map ${id}.tilesetLook`, map.tilesetLook);
+      assert(requireString(`map ${id}.tilesetLook.textureKey`, look.textureKey).length > 0, `map ${id}: tilesetLook.textureKey 는 빈 문자열일 수 없습니다.`);
+      for (const part of ["surface", "trees", "woods", "houses", "plaza", "stand", "meadow", "grain", "standKey", "water", "waterKey", "cliff", "dungeon"]) {
+        if (look[part] !== undefined) requireString(`map ${id}.tilesetLook.${part}`, look[part]);
+      }
+    }
     requireNumber(`map ${id}.tileSize`, map.tileSize);
     const expected = width * height;
     assert(requireArray(`map ${id}.lowerTiles`, map.lowerTiles).length === expected, `map ${id}: lowerTiles 길이 불일치.`);
@@ -61,6 +68,14 @@ export function validateMaps(value: unknown, skipValidatedMapIds?: ReadonlySet<s
     if (map.mapRole !== undefined && !isMapRoleKind(map.mapRole)) {
       console.warn(`[맵 성격] map ${id}: mapRole ${JSON.stringify(map.mapRole)} 은 모르는 값이라 버리고 불러온다(town/dungeon/field/interior/world).`);
       delete map.mapRole;
+    }
+    if (map.fieldCommandPreset !== undefined && map.fieldCommandPreset !== "off" && map.fieldCommandPreset !== "classic" && map.fieldCommandPreset !== "tacticalMove" && map.fieldCommandPreset !== "terrainPhysics") {
+      console.warn(`[현장 전투] map ${id}: fieldCommandPreset ${JSON.stringify(map.fieldCommandPreset)} 은 모르는 값이라 버리고 불러온다.`);
+      delete map.fieldCommandPreset;
+    }
+    if (map.movementMode !== undefined && map.movementMode !== "inherit" && map.movementMode !== "grid" && map.movementMode !== "pixel") {
+      console.warn(`[이동 모드] map ${id}: movementMode ${JSON.stringify(map.movementMode)} 은 모르는 값이라 버리고 불러온다.`);
+      delete map.movementMode;
     }
     if (map.note !== undefined) {
       if (typeof map.note !== "string") {

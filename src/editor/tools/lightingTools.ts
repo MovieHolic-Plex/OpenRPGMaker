@@ -149,7 +149,7 @@ const setSceneMood: ToolDefinition = {
       mapId: { type: "string" },
       weather: {
         type: "object",
-        description: "{kind:'none'|'rain'|'storm'|'snow'|'fog', intensity?:0~1, transitionMs?:number}",
+        description: "{kind:'none'|'rain'|'storm'|'snow'|'fog'|'meteor'|'petals', intensity?:0~1, transitionMs?:number}",
         additionalProperties: true,
       },
       lighting: {
@@ -253,12 +253,22 @@ const setSceneMood: ToolDefinition = {
         if (nextFx.preset === "none") delete map.postFx;
         else map.postFx = nextFx;
       }
+      let indoorWeatherNote: string | undefined;
+      if (effectiveWeather && (effectiveWeather.weather === "rain" || effectiveWeather.weather === "snow" || effectiveWeather.weather === "storm")) {
+        const isIndoorRoom = map.climate?.mode === "indoor"
+          || /(?:실내|내부|객잔|카페|찻집|연습실|사무실|편의점|도서관|선장실|킷사텐|연회장|재즈\s*바|라운지|관측실|포장마차\s*내부)/iu.test(map.name ?? "");
+        if (isIndoorRoom) {
+          indoorWeatherNote = `실내 맵(「${map.name || map.id}」)에는 야외 강수(${effectiveWeather.weather})가 바닥 위로 새지 않도록 weather:"none" 으로 보정했습니다(빗소리는 BGS·창문 연출로 표현).`;
+          effectiveWeather = { kind: "setWeather", weather: "none", intensity: 0, transitionMs: effectiveWeather.transitionMs ?? 300 };
+        }
+      }
       const casters = (map.structurePlacements?.length ?? 0) + (map.doodadGroups?.length ?? 0);
       const lock = activeToolLockRegion(draft);
       const lockPos = lock && lock.mapId === map.id ? { x: lock.x, y: lock.y } : { x: 0, y: 0 };
       const moodEventId = effectiveWeather ? upsertSceneMoodAutoEvent(map, [effectiveWeather], lockPos) : undefined;
       return {
         summary: `${map.name} 분위기 설정${comboId ? ` [콤보: ${CINEMATIC_COMBO_PRESETS[comboId].label}]` : ""} — ${effectiveWeather ? `날씨 ${effectiveWeather.weather}` : "날씨 유지"}, ${lighting || map.defaultLighting ? `ambient ${(lighting ?? map.defaultLighting)!.ambient.toFixed(2)}` : "조명 유지"}${map.sunlight && (sun || comboId) ? `, 태양 그림자 방향 ${map.sunlight.azimuth}°·고도 ${map.sunlight.altitude}°${casters ? "" : " (이 맵엔 그림자를 던질 집·나무 기록이 없다 — 마을·숲 도구로 지은 맵에서 보인다)"}` : ""}${postFxArg || comboId ? `, 후처리 ${map.postFx ? POST_FX_PRESETS[map.postFx.preset].label : "없음(원본)"}` : ""}`,
+        ...(indoorWeatherNote ? { warnings: [indoorWeatherNote] } : {}),
         data: { mapId: map.id, applyMode, combo: comboId, weatherKind: effectiveWeather?.weather, lightCount: (lighting ?? map.defaultLighting)?.sources.length ?? 0, postFxPreset: map.postFx?.preset ?? "none", eventIds: moodEventId ? [moodEventId] : [] },
       };
     }
@@ -506,8 +516,8 @@ function weatherCommandArg(value: unknown): Extract<Command, { kind: "setWeather
 }
 
 function weatherKindArg(value: unknown): WeatherKind {
-  if (value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog") return value;
-  throw new ToolError("weather.kind는 none/rain/storm/snow/fog 중 하나여야 합니다.", { code: "scene-mood-weather-kind" });
+  if (value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog" || value === "meteor" || value === "petals") return value;
+  throw new ToolError("weather.kind는 none/rain/storm/snow/fog/meteor/petals 중 하나여야 합니다.", { code: "scene-mood-weather-kind" });
 }
 
 function sceneMoodAreaArg(lighting: unknown): Rect {

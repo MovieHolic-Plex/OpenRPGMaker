@@ -1,0 +1,1318 @@
+{
+  "packId": "world-obj-sky-island-si04",
+  "title": "하늘섬 SI04 — 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단 (30종)",
+  "summary": "Carbon Medium 1-pass 3/4 하늘섬 RPG objects (천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단, 30 sprites)",
+  "description": "하늘섬 SI04 (천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단), 30 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sky_island",
+    "하늘섬",
+    "si04",
+    "3/4",
+    "object-gen-v2",
+    "천공성",
+    "연금",
+    "공방",
+    "에테르",
+    "동력로",
+    "귀족",
+    "정원"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "si-w04-alc-ref",
+      "name": "에테르 결정 정제 황동 증류탑",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "에테르 결정 정제 황동 증류탑 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Tall gleaming brass-and-glass alchemical column distilling luminous cyan liquid aether.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "에테르 결정 정제 황동 증류탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-tbl",
+      "name": "유리 플라스크 천공 연금 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 플라스크 천공 연금 작업대 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — White-marble alchemy bench crowded with coiled glass retorts, glowing cyan vials, and scales.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "유리 플라스크 천공 연금 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-frn",
+      "name": "태양석 용해 백색 수정 용광로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "태양석 용해 백색 수정 용광로 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Domed white-ceramic and brass furnace glowing vibrant cyan-gold through crystal sight glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "태양석 용해 백색 수정 용광로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-shf",
+      "name": "에테르 영약·광물 유리 진열장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 영약·광물 유리 진열장 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Tall cream-and-gold apothecary cabinet lined with luminous sky-blue, gold, and rose flasks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "에테르 영약·광물 유리 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-vat",
+      "name": "구름 정수 발효 유리 수조",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "구름 정수 발효 유리 수조 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Cylindrical brass-capped glass vat bubbling with swirling translucent sky-blue essence.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "구름 정수 발효 유리 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-mrt",
+      "name": "대리석 연금 절구·황금 저울대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 연금 절구·황금 저울대 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Polished white-marble mortar crushing cyan crystal dust beside a delicate brass balance.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "대리석 연금 절구·황금 저울대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-gen",
+      "name": "소형 부유장 발생기 황동 코일",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "소형 부유장 발생기 황동 코일 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Spinning copper-ring levitation coil suspending a shimmering sky-blue crystal core.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "소형 부유장 발생기 황동 코일"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-crt",
+      "name": "완성 에테르 영약 궤짝 묶음",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "완성 에테르 영약 궤짝 묶음 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Padded wooden crate packed neatly with corked glowing azure crystal vials.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "완성 에테르 영약 궤짝 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-chr",
+      "name": "연금술사 회전 황동 실험 의자",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "연금술사 회전 황동 실험 의자 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Compact brass-framed drafting stool with azure leather seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "연금술사 회전 황동 실험 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-alc-brd",
+      "name": "에테르 변환 도식 칠판·이젤",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "에테르 변환 도식 칠판·이젤 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Dark-navy slate blackboard on cedar easel chalked with celestial alchemy circles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "에테르 변환 도식 칠판·이젤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-prg",
+      "name": "백대리석 꽃덩굴 정원 파고라",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "백대리석 꽃덩굴 정원 파고라 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Airy white-marble garden pergola trellised with lush emerald vines and pink sky-roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "백대리석 꽃덩굴 정원 파고라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-tea",
+      "name": "귀족 정원 다과용 백색 티테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "귀족 정원 다과용 백색 티테이블 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Delicate white-and-gold garden table set with fine azure porcelain tea service and pastries.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "귀족 정원 다과용 백색 티테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-bnc",
+      "name": "곡선 백대리석 장미 정원 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "곡선 백대리석 장미 정원 벤치 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Curved classical white-marble garden bench framed by blooming sky-blue flower pots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "곡선 백대리석 장미 정원 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-bon",
+      "name": "대리석 받침 천공 구름 분재",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대리석 받침 천공 구름 분재 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Miniature wind-swept flowering sky-tree cultivated in a gilded azure ceramic bowl.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "대리석 받침 천공 구름 분재"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-urn",
+      "name": "백조 조각 대리석 대형 꽃화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "백조 조각 대리석 대형 꽃화분 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Sculpted white-marble swan planter overflowing with pastel pink and cyan blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "백조 조각 대리석 대형 꽃화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-lnt",
+      "name": "정원 오솔길 황금 유리 등불",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "정원 오솔길 황금 유리 등불 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Delicate gilded-brass garden lamp post topped with a frosted crystal blossom globe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "정원 오솔길 황금 유리 등불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-tre",
+      "name": "아치형 장미 덩굴 정원 시렁",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "아치형 장미 덩굴 정원 시렁 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — White-painted filigree iron garden trellis bursting with sky-blue and cream roses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "아치형 장미 덩굴 정원 시렁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-fnt",
+      "name": "작은 천사 조각 정원 벽분수",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "작은 천사 조각 정원 벽분수 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Charming white-marble courtyard wall fountain trickling clear turquoise water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "작은 천사 조각 정원 벽분수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-chs",
+      "name": "정원 야외 대리석 체스 탁자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정원 야외 대리석 체스 탁자 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Carved white-and-navy checkered marble garden chess table with tiny gold pieces.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "정원 야외 대리석 체스 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-grd-swg",
+      "name": "귀족 정원 흰 천막 흔들의자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "귀족 정원 흰 천막 흔들의자 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Cushioned white-wood garden swing bench shaded by a fringed powder-blue canopy.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "귀족 정원 흰 천막 흔들의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-arm",
+      "name": "백은·황금 날개 비행기사 갑주대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "백은·황금 날개 비행기사 갑주대 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Marble stand displaying gleaming silver-white plate armor with gilded wing pauldrons and azure cape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "백은·황금 날개 비행기사 갑주대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-lnc",
+      "name": "천공 기창·마창 6자루 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천공 기창·마창 6자루 거치대 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Ornate blue-and-gold timber rack holding spiraling jousting sky-lances and feathered pennons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "천공 기창·마창 6자루 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-dum",
+      "name": "회전 팔 달린 기사단 훈련 인형",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "회전 팔 달린 기사단 훈련 인형 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Padded wooden quintain training dummy painted with azure crest and swinging shield arm.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "회전 팔 달린 기사단 훈련 인형"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-tgt",
+      "name": "궁수·석궁 천공 과녁 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "궁수·석궁 천공 과녁 스탠드 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Woven straw archery target painted in blue-and-gold concentric rings on tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "궁수·석궁 천공 과녁 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-sad",
+      "name": "그리핀·페가수스 황금 안장대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "그리핀·페가수스 황금 안장대 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Padded cedar saddle horse draped with an ornate azure-and-gold winged-mount riding saddle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "그리핀·페가수스 황금 안장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-shd",
+      "name": "날개 문장 기사단 방패 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "날개 문장 기사단 방패 진열대 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Marble-and-brass shield rack displaying three gleaming white-and-gold heraldic kite shields.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "날개 문장 기사단 방패 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-trp",
+      "name": "기사단 마상대회 황금 우승 트로피",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "기사단 마상대회 황금 우승 트로피 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Velvet-draped marble stand showcasing a winged golden tournament chalice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "기사단 마상대회 황금 우승 트로피"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-bnr",
+      "name": "비행기사단 사열 쌍둥이 깃발대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "비행기사단 사열 쌍둥이 깃발대 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Matched gilded lance poles flying crisp white-and-azure winged knighthood standards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "비행기사단 사열 쌍둥이 깃발대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-chs",
+      "name": "기사단 무구·마구 보관 대궤짝",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기사단 무구·마구 보관 대궤짝 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Heavy azure-lacquered and brass-bound armory chest stacked with folded cloaks and reins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "기사단 무구·마구 보관 대궤짝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "si-w04-knt-map",
+      "name": "천공 방위 작전 지휘 탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천공 방위 작전 지휘 탁자 (하늘섬 · 천공성 연금 공방·에테르 동력로·귀족 정원·비행 기사단) — Broad white-marble war-room table bearing floating-island tactical models and golden markers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sky_island",
+        "하늘섬",
+        "si04_sky_citadel_alchemy",
+        "천공성",
+        "연금",
+        "공방",
+        "에테르",
+        "동력로",
+        "귀족",
+        "정원",
+        "비행",
+        "기사단",
+        "천공 방위 작전 지휘 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    }
+  ]
+}

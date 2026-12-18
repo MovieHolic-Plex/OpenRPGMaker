@@ -1,0 +1,57 @@
+{
+  "schema": "oprn-store-pack/1",
+  "world": "gothic_manor",
+  "totalPacks": 4,
+  "totalSprites": 350,
+  "totalTiles": 2657,
+  "packs": [
+    {
+      "category": "gm01_victorian_manor_salon",
+      "packId": "world-obj-gothic-manor-gm01",
+      "nameKo": "고딕 대저택 응접실·연회장·서재·미술관·귀족 침실",
+      "sprites": 100,
+      "tiles": 685,
+      "sheetSize": [
+        384,
+        464
+      ],
+      "distDir": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/dist-pack"
+    },
+    {
+      "category": "gm02_crypt_cathedral_cemetery",
+      "packId": "world-obj-gothic-manor-gm02",
+      "nameKo": "대성당·지하 납골당·공동묘지·석관·가고일·오르간",
+      "sprites": 100,
+      "tiles": 795,
+      "sheetSize": [
+        384,
+        544
+      ],
+      "distDir": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/dist-pack"
+    },
+    {
+      "category": "gm03_vampire_alchemy_occult",
+      "packId": "world-obj-gothic-manor-gm03",
+      "nameKo": "흑마법 연금실·혈액 의식·시계탑 태엽·강령술 연구실",
+      "sprites": 100,
+      "tiles": 720,
+      "sheetSize": [
+        384,
+        480
+      ],
+      "distDir": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/dist-pack"
+    },
+    {
+      "category": "gm04_cursed_forest_carriage",
+      "packId": "world-obj-gothic-manor-gm04",
+      "nameKo": "저주받은 고목 숲·검은 장미 정원·고딕 마차·안개 마을 거리",
+      "sprites": 50,
+      "tiles": 457,
+      "sheetSize": [
+        384,
+        320
+      ],
+      "distDir": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/dist-pack"
+    }
+  ]
+}

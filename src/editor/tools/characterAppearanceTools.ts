@@ -66,7 +66,8 @@ export function linkActorsToAppearance(draft: Project, appearanceId: string, act
     const actor = draft.database.actors.find((entry) => entry.id === id);
     if (!actor) throw new ToolError(`배우를 찾을 수 없습니다: ${id}`, { code: "actor-not-found" });
     actor.appearanceId = record.id;
-    if (record.face) actor.faceResourceId = record.face.resourceId;
+    const syncedPortrait = record.face?.resourceId ?? record.bust?.resourceId;
+    if (syncedPortrait) actor.faceResourceId = syncedPortrait;
     if (record.charset) {
       actor.characterResourceId = record.charset.resourceId;
       actor.characterIndex = record.charset.characterIndex;

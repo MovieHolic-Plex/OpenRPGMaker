@@ -1,0 +1,202 @@
+[
+  {
+    "id": "fm-f18-in-canopy-patchwork-bed",
+    "name": "패치워크 캐노피 시골 침대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "bedroom",
+      "bed",
+      "canopy-bed",
+      "patchwork",
+      "quilt",
+      "pine"
+    ],
+    "description": "선반 세공한 꿀빛 소나무 4기둥 캐노피 프레임에 스캘럽 레이스 밸런스와 자수 베개, 8각 별무늬 패치워크 퀼트 이불을 갖춘 아늑한 시골 침대."
+  },
+  {
+    "id": "fm-f18-in-pine-wardrobe",
+    "name": "소나무 조각 농가 옷장",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "bedroom",
+      "wardrobe",
+      "armoire",
+      "pine",
+      "wheat-carving",
+      "linen"
+    ],
+    "description": "황금 밀단 부조 조각을 새긴 아치형 크라운 몰딩과 양문 아치 패널 도어, 하단 대형 리넨 서랍을 갖춘 꿀빛 소나무 농가 옷장."
+  },
+  {
+    "id": "fm-f18-in-almanac-bookshelf",
+    "name": "농사력·원예 서재 책장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "study",
+      "bookshelf",
+      "almanac",
+      "herbs",
+      "barometer",
+      "oak"
+    ],
+    "description": "다채로운 가죽 양장 농사력·원예 도감과 코르크 마개 건조 허브 유리병, 원형 황동 기압계 및 늘어진 아이비 화분이 어우러진 참나무 서재 책장."
+  },
+  {
+    "id": "fm-f18-in-washstand-pitcher",
+    "name": "도자기 물주전자 세면대",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "bedroom",
+      "washstand",
+      "porcelain",
+      "pitcher",
+      "basin",
+      "towel"
+    ],
+    "description": "청화백자 문양 도자기 세면 수반과 물주전자, 장미 비누, 가지런히 개어 둔 줄무늬 리넨 수건을 갖춘 컨트리 원목 세면대."
+  },
+  {
+    "id": "fm-f18-in-grandfather-clock",
+    "name": "농가 추시계 괘종시계",
+    "type": "tall_furniture",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "parlor",
+      "clock",
+      "grandfather-clock",
+      "walnut",
+      "pendulum",
+      "brass"
+    ],
+    "description": "스완넥 크라운 호두나무 케이스 상단에 밤하늘 문페이즈 다이얼을 얹고 유리문 너머로 반짝이는 황동 추가 흔들리는 농가 괘종시계."
+  },
+  {
+    "id": "fm-f18-in-sunflower-window",
+    "name": "해바라기 화분 격자 창문",
+    "type": "wall_mounted",
+    "w": 2,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "wall-mounted",
+      "hanging",
+      "window",
+      "sunflower",
+      "lace-curtain",
+      "cottage"
+    ],
+    "description": "햇살이 스며드는 격자 유리창 양옆으로 리본 묶음 크림 레이스 커튼을 드리우고 테라코타 창틀 화분에 노란 해바라기 세 송이가 만개한 벽걸이 창문."
+  },
+  {
+    "id": "fm-f18-in-cast-iron-cookstove",
+    "name": "무쇠 장작 조리 스토브",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "kitchen",
+      "cookstove",
+      "cast-iron",
+      "copper-kettle",
+      "skillet",
+      "hearth"
+    ],
+    "description": "연통과 니켈 테두리 상판 위에 김이 모락모락 나는 구리 주전자와 달걀 프라이 무쇠 스킬렛을 얹고 화구 격자 사이로 이글거리는 장작 숯불이 비치는 무쇠 조리 스토브."
+  },
+  {
+    "id": "fm-f18-in-farmhouse-sink-pump",
+    "name": "도자기 에이프런 싱크대·펌프",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "kitchen",
+      "sink",
+      "apron-sink",
+      "hand-pump",
+      "porcelain",
+      "dishes"
+    ],
+    "description": "비누거품 어린 맑은 물이 담긴 순백 에이프런 도자기 싱크볼과 엔틱 황동 수동 물펌프, 청화 접시꽂이 원목 물받이 상판·깅엄 행주를 갖춘 농가 싱크대."
+  },
+  {
+    "id": "fm-f18-in-pie-pantry-hutch",
+    "name": "잼·파이 식료품 찬장",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "kitchen",
+      "pantry",
+      "hutch",
+      "welsh-dresser",
+      "jam-jars",
+      "berry-pie"
+    ],
+    "description": "세이지 비드보드 상부 선반에 과일 잼 유리병 4종과 청화 도자기 접시를 진열하고 원목 허리 상판 위에 갓 구운 격자 크러스트 베리 파이를 올린 웰시 드레서 찬장."
+  },
+  {
+    "id": "fm-f18-in-floral-settee-sofa",
+    "name": "꽃무늬 시골 거실 소파",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "parlor",
+      "living-room",
+      "sofa",
+      "settee",
+      "floral",
+      "chintz"
+    ],
+    "description": "호두나무 카멜백 조각 테두리와 둥글게 말린 팔걸이, 크림·로즈 플로럴 친츠 패브릭 위에 머스터드 꽈배기 니트 쿠션을 곁들인 아늑한 시골 거실 소파."
+  },
+  {
+    "id": "fm-f18-in-sunburst-oval-rug",
+    "name": "해바라기 타원 직조 깔개",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "place": "ground",
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "rug",
+      "braided-rug",
+      "oval-rug",
+      "sunflower",
+      "harvest-gold",
+      "ground"
+    ],
+    "description": "따뜻한 수확 황금빛 해바라기 방사형 중심 문양을 세이지 그린·오트밀·테라코타 땋은 양모 띠로 감싸 캐릭터가 자유롭게 밟고 지나갈 수 있는 타원형 직조 깔개."
+  }
+]

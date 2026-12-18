@@ -2,6 +2,8 @@
 // 포크 PR 과 pull_request_target 이 호스티드 러너로 가는지 검사하는 게이트.
 //
 // 모든 워크플로의 `runs-on` 에서 호스티드 라벨과 포크를 거르는 mdc2 선택식만 허용한다.
+// 예외 하나: 소유자 맥(`mac-owner`) 고정 라벨은 job `if` 가 신뢰 이벤트(push·workflow_dispatch·schedule·release)
+// 허용 목록으로 시작할 때만 허용한다. release 는 저장소 쓰기 권한자만 만들고 기본 브랜치 워크플로로 돈다(데스크톱 맥 dmg). PR·pull_request_target·issue_comment 같은 외부 이벤트는 그 맥에 닿지 않는다.
 //
 // 사용: node scripts/check-self-hosted-workflows.mjs
 import { readFileSync, readdirSync } from "node:fs";
@@ -33,18 +35,51 @@ const MDC2_EXPRESSION = new RegExp([
   String.raw`\}\}$`,
 ].join(String.raw`\s*`));
 
+const OWNER_MAC_LABELS = new Set(["self-hosted", "macos", "arm64", "mac-owner"]);
+const TRUSTED_EVENTS = new Set(["push", "workflow_dispatch", "schedule", "release"]);
+// `contains(fromJSON('["push",...]'), github.event_name)` 로 시작하고, 뒤에는 `||` 없는 AND 항만 붙을 수 있다.
+const OWNER_MAC_CONDITION = new RegExp([
+  String.raw`^(?:\$\{\{)?`,
+  String.raw`contains\s*\(\s*fromJSON\s*\(\s*'(?<events>[^']*)'\s*\)\s*,\s*github\.event_name\s*\)`,
+  String.raw`(?:&&[^|]+?)?`,
+  String.raw`(?:\}\})?$`,
+].join(String.raw`\s*`));
+
 export function runsOnValues(source) {
   const workflow = load(source);
   return Object.entries(workflow?.jobs ?? {})
     .filter(([, job]) => job != null && Object.hasOwn(job, "runs-on"))
-    .map(([job, definition]) => ({ job, value: definition["runs-on"] }));
+    .map(([job, definition]) => ({ job, value: definition["runs-on"], condition: definition.if }));
+}
+
+function isTrustedEventCondition(condition) {
+  if (typeof condition !== "string") return false;
+  const match = OWNER_MAC_CONDITION.exec(condition.trim());
+  if (!match) return false;
+  let events;
+  try {
+    events = JSON.parse(match.groups.events);
+  } catch {
+    return false;
+  }
+  return Array.isArray(events) && events.length > 0 && events.every((event) => TRUSTED_EVENTS.has(event));
+}
+
+function isOwnerMacRunsOn(value, condition) {
+  if (!Array.isArray(value) || !value.every((label) => typeof label === "string")) return false;
+  const normalized = value.map((label) => label.toLowerCase());
+  return normalized.includes("self-hosted")
+    && normalized.includes("mac-owner")
+    && normalized.every((label) => OWNER_MAC_LABELS.has(label))
+    && isTrustedEventCondition(condition);
 }
 
 function isHosted(label) {
   return typeof label === "string" && HOSTED.test(label);
 }
 
-export function isAllowedRunsOn(value) {
+export function isAllowedRunsOn(value, condition) {
+  if (isOwnerMacRunsOn(value, condition)) return true;
   if (Array.isArray(value)) return value.length > 0 && value.every(isHosted);
   if (isHosted(value)) return true;
   if (typeof value !== "string") return false;
@@ -77,9 +112,9 @@ function main() {
   for (const name of files) {
     const path = join(DIR, name);
     try {
-      for (const { job, value } of runsOnValues(readFileSync(path, "utf8"))) {
+      for (const { job, value, condition } of runsOnValues(readFileSync(path, "utf8"))) {
         checked += 1;
-        if (!isAllowedRunsOn(value)) violations.push(`${path}  jobs.${job}.runs-on`);
+        if (!isAllowedRunsOn(value, condition)) violations.push(`${path}  jobs.${job}.runs-on`);
       }
     } catch (error) {
       violations.push(`${path}  ${error.message}`);
@@ -90,6 +125,7 @@ function main() {
     console.error(`\n러너 선택 계약 위반 ${violations.length}건:\n`);
     for (const violation of violations) console.error(`  ${violation}`);
     console.error("\n호스티드 라벨 또는 ci-fast.yml 과 같이 포크 PR 과 pull_request_target 을 호스티드로 보내는 mdc2 선택식을 써야 한다.");
+    console.error("소유자 맥은 runs-on: [self-hosted, macOS, ARM64, mac-owner] 와 if: contains(fromJSON('[\"push\",\"workflow_dispatch\",\"schedule\",\"release\"]'), github.event_name) 로만 쓴다.");
     return 1;
   }
 

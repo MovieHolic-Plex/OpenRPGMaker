@@ -1,0 +1,4322 @@
+{
+  "packId": "world-obj-hunter-gate-hg03",
+  "title": "헌터 게이트 HG03 — 블루/레드/이중/악마성/개미굴/그림자 던전·보스방 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 헌터 게이트 RPG objects (블루/레드/이중/악마성/개미굴/그림자 던전·보스방, 100 sprites)",
+  "description": "헌터 게이트 HG03 (블루/레드/이중/악마성/개미굴/그림자 던전·보스방), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "hunter_gate",
+    "헌터 게이트",
+    "hg03",
+    "3/4",
+    "object-gen-v2",
+    "블루",
+    "레드",
+    "이중",
+    "악마성",
+    "개미굴",
+    "그림자",
+    "던전"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "hg-w03-blu-cry",
+      "name": "거대 발광 청색 마정석 기둥",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 발광 청색 마정석 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Towering faceted glowing cyan-blue mana crystal cluster erupting from dark stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 발광 청색 마정석 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-blu-stg",
+      "name": "수정 석순 군락 바위",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "수정 석순 군락 바위 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Jagged cave stalagmite formation studded with glowing blue mana veins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "수정 석순 군락 바위"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-blu-ven",
+      "name": "마광석 맥이 박힌 암석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마광석 맥이 박힌 암석 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Dark slate cavern boulder striped with luminous blue crystal ore.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "마광석 맥이 박힌 암석"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-blu-shd",
+      "name": "부유하는 차원 균열 파편",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부유하는 차원 균열 파편 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Hovering jagged cyan dimensional shard pulsing above a rocky base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "부유하는 차원 균열 파편"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-blu-brg",
+      "name": "수정 다리 석판 통로",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "수정 다리 석판 통로 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Natural flat blue-veined cavern stone bridge slab.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "수정 다리 석판 통로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-blu-crt",
+      "name": "버려진 채굴단 장비 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버려진 채굴단 장비 상자 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Cracked modern guild supply crate dusted with cave grit.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "버려진 채굴단 장비 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-blu-lnt",
+      "name": "동굴 탐사 마력 랜턴 말뚝",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "동굴 탐사 마력 랜턴 말뚝 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Driven metal stake hanging a bright cyan portable raid lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "동굴 탐사 마력 랜턴 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-blu-geo",
+      "name": "쪼개진 거대 마정석 정동",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쪼개진 거대 마정석 정동 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Split rocky geode revealing an intense glowing cyan crystal interior.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "쪼개진 거대 마정석 정동"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-blu-bon",
+      "name": "수정 결정에 갇힌 유골",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수정 결정에 갇힌 유골 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Weathered armor and bones half-encrusted in glowing blue crystal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "수정 결정에 갇힌 유골"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-blu-dst",
+      "name": "빛나는 마력 수정 바닥 가루",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "빛나는 마력 수정 바닥 가루 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat shimmering cyan crystal shards and dust patch decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "빛나는 마력 수정 바닥 가루"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ice-pil",
+      "name": "거대 빙하 수정 기둥",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 빙하 수정 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Sharp translucent pale-blue glacier ice spire jutting from snow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 빙하 수정 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ice-tnt",
+      "name": "눈 덮인 헌터 조난 텐트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 덮인 헌터 조난 텐트 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Frost-crusted orange expedition dome tent half-buried in snowdrift.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "눈 덮인 헌터 조난 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ice-tre",
+      "name": "설원 침엽수(눈 덮인 소나무)",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "설원 침엽수(눈 덮인 소나무) (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Snow-laden evergreen pine with irregular multi-lobed dark-teal and snow foliage clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "설원 침엽수(눈 덮인 소나무)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ice-obl",
+      "name": "서리 낀 룬 오벨리스크",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "서리 낀 룬 오벨리스크 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ancient dark stone obelisk frosted with ice and glowing cyan runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "서리 낀 룬 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ice-sta",
+      "name": "얼음에 봉인된 마수 석상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "얼음에 봉인된 마수 석상 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ferocious beast silhouette frozen solid inside a jagged ice block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "얼음에 봉인된 마수 석상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ice-fir",
+      "name": "꺼져가는 설원 야영 모닥불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "꺼져가는 설원 야영 모닥불 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ring of frosted stones cradling glowing orange embers in snow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "꺼져가는 설원 야영 모닥불"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ice-rck",
+      "name": "눈 쌓인 빙하 암벽 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 쌓인 빙하 암벽 바위 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Dark jagged glacial rock crowned with crisp white snow caps.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "눈 쌓인 빙하 암벽 바위"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ice-arc",
+      "name": "고드름 매달린 얼음 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "고드름 매달린 얼음 아치 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Natural curving blue-ice cavern arch hung with sharp icicles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "고드름 매달린 얼음 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ice-chs",
+      "name": "서리 봉인 던전 보물상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 봉인 던전 보물상자 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Iron-bound ancient chest glazed in glittering blue frost.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "서리 봉인 던전 보물상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ice-crk",
+      "name": "갈라진 푸른 빙판 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "갈라진 푸른 빙판 바닥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat cracked translucent blue glacier ice decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "갈라진 푸른 빙판 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-tmp-alt",
+      "name": "신전 중앙 의식 제단",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "신전 중앙 의식 제단 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Grand stepped dark-stone temple altar glowing with faint blue runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "신전 중앙 의식 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-sta",
+      "name": "거대 신전 수호 석상 좌대",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 신전 수호 석상 좌대 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Imposing carved stone knight-sentinel statue standing on a tall plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 신전 수호 석상 좌대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-brz",
+      "name": "신전 청동 푸른 불꽃 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신전 청동 푸른 불꽃 화로 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ornate stone-and-bronze pedestal brazier burning spectral blue fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "신전 청동 푸른 불꽃 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-tab",
+      "name": "신전 계율 거대 석판",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "신전 계율 거대 석판 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Towering ancient carved stone tablet glowing with pale blue script.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "신전 계율 거대 석판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-pil",
+      "name": "금이 간 대리석 신전 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "금이 간 대리석 신전 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Tall fluted ancient temple column with weathered cracks and gold band.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "금이 간 대리석 신전 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-swd",
+      "name": "의식용 대검 석조 받침대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "의식용 대검 석조 받침대 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Carved stone altar stand holding a colossal ritual greatsword upright.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "의식용 대검 석조 받침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-bwl",
+      "name": "신전 제물 석조 수반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "신전 제물 석조 수반 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Wide shallow carved marble offering basin on clawed feet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "신전 제물 석조 수반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-arc",
+      "name": "무너진 신전 석조 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "무너진 신전 석조 아치 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Monumental ancient temple doorway frame with crumbling lintel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "무너진 신전 석조 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-cnd",
+      "name": "신전 다단 촛대 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "신전 다단 촛대 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Tall wrought-iron temple candelabra flickering with pale blue flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "신전 다단 촛대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-tmp-mos",
+      "name": "신전 바닥 룬 모자이크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "신전 바닥 룬 모자이크 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat inlaid marble-and-slate ancient temple mosaic floor decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "신전 바닥 룬 모자이크"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-dem-brz",
+      "name": "흑요석 화염 지옥 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "흑요석 화염 지옥 화로 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Jagged obsidian iron brazier roaring with bright crimson-orange fire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "흑요석 화염 지옥 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-pil",
+      "name": "악마 룬 소환 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "악마 룬 소환 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Spiked dark basalt obelisk pulsing with fiery red-orange runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "악마 룬 소환 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-lav",
+      "name": "용암 분출 균열 암석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "용암 분출 균열 암석 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Charred volcanic rock vent glowing bright molten orange inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "용암 분출 균열 암석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-chn",
+      "name": "사슬 걸린 흑철 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "사슬 걸린 흑철 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Spiked blackened iron post wrapped in glowing heated chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "사슬 걸린 흑철 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-cry",
+      "name": "진홍 혈정석 군락",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "진홍 혈정석 군락 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Cluster of razor-sharp glowing crimson demon crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "진홍 혈정석 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-thr",
+      "name": "흑요석 마왕의 옥좌",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "흑요석 마왕의 옥좌 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — High-backed jagged obsidian throne adorned with glowing ember trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "흑요석 마왕의 옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-bnn",
+      "name": "찢어진 악마성 붉은 군기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 악마성 붉은 군기 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Iron-pike war banner flying scorched dark-crimson tattered cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "찢어진 악마성 붉은 군기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-gat",
+      "name": "흑철 성채 거대 철문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "흑철 성채 거대 철문 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Massive spiked black-iron demon castle gate glowing at the seam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "흑철 성채 거대 철문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-dem-rck",
+      "name": "현무암 화산 암석 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현무암 화산 암석 더미 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Angular dark basalt boulders dusted with glowing orange embers.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "현무암 화산 암석 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-dem-mag",
+      "name": "용암 균열 화산 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "용암 균열 화산 바닥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat cracked obsidian ground glowing bright molten orange decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "용암 균열 화산 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ant-mnd",
+      "name": "거대 키틴 개미탑 둥지",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 키틴 개미탑 둥지 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Towering organic mud-and-chitin insect hive spire with tunnel holes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 키틴 개미탑 둥지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ant-egg",
+      "name": "반투명 발광 마수 알주머니",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "반투명 발광 마수 알주머니 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Cluster of pulsing pale-teal translucent giant insect egg sacs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "반투명 발광 마수 알주머니"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ant-web",
+      "name": "끈적한 수지 격벽 막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "끈적한 수지 격벽 막 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Organic webbed chitin barrier stretched across a cavern opening.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "끈적한 수지 격벽 막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ant-arc",
+      "name": "곤충 군락 유기체 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "곤충 군락 유기체 아치 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ribbed resin-and-earth hive tunnel arch dripping amber sap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "곤충 군락 유기체 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ant-shl",
+      "name": "거대 갑각 파편 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 갑각 파편 더미 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Pile of dark-violet iridescent giant ant carapace plates.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 갑각 파편 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ant-pod",
+      "name": "산성 점액 분비 포자 주머니",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산성 점액 분비 포자 주머니 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Bulbous organic hive pod oozing bright green acidic fluid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "산성 점액 분비 포자 주머니"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ant-ger",
+      "name": "버려진 헌터 장비·해골 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "버려진 헌터 장비·해골 더미 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Tangled broken hunter armor and backpack half-stuck in hive resin.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "버려진 헌터 장비·해골 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ant-fng",
+      "name": "지하 굴 발광 균류 군락",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 굴 발광 균류 군락 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Cluster of bioluminescent cyan-green cavern hive mushrooms.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "지하 굴 발광 균류 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-ant-pil",
+      "name": "유기체 수지 지지 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "유기체 수지 지지 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Twisted organic resin pillar linking cave floor to ceiling.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "유기체 수지 지지 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-ant-slm",
+      "name": "끈적한 군락 점액 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "끈적한 군락 점액 바닥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat glossy dark resin and slime trail decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "끈적한 군락 점액 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-orc-pal",
+      "name": "가시 목책 오크 방벽",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "가시 목책 오크 방벽 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Sharpened heavy timber palisade wall bound with iron straps and hide.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "가시 목책 오크 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-tnt",
+      "name": "오크 주술사·군주 군막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "오크 주술사·군주 군막 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Spiked crimson-hide war tent framed with curved tusks and banners.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "오크 주술사·군주 군막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-pot",
+      "name": "대형 무쇠 전쟁 솥 화덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 무쇠 전쟁 솥 화덕 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Oversized blackened iron stew cauldron bubbling over bright embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "대형 무쇠 전쟁 솥 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-twr",
+      "name": "거친 목재 오크 감시탑",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "거친 목재 오크 감시탑 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Rough-hewn timber watchtower platform lashed with rope and iron spikes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거친 목재 오크 감시탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-wpn",
+      "name": "오크 대검·도끼 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오크 대검·도끼 거치대 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Crude timber weapon rack holding massive notched cleavers and axes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "오크 대검·도끼 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-drm",
+      "name": "거대 가죽 전쟁 북",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거대 가죽 전쟁 북 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Huge stretched-hide war drum mounted on crossed timber frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 가죽 전쟁 북"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-cag",
+      "name": "철창 포로 감옥 우리",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "철창 포로 감옥 우리 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Crude bolted iron-bar cage holding tattered cloth and chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "철창 포로 감옥 우리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-tot",
+      "name": "붉은 오크 부족 토템 폴",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "붉은 오크 부족 토템 폴 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Tall wooden war totem topped with iron spikes and crimson cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "붉은 오크 부족 토템 폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-orc-lut",
+      "name": "약탈품 현대 보급품 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약탈품 현대 보급품 더미 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Piled dented crates, packs, and shields taken from raided parties.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "약탈품 현대 보급품 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-orc-mud",
+      "name": "짓밟힌 진흙·족적 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "짓밟힌 진흙·족적 바닥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat trampled mud and heavy boot-print patch decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "짓밟힌 진흙·족적 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-run-obl",
+      "name": "고대 사암 룬 오벨리스크",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "고대 사암 룬 오벨리스크 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Weathered carved stone obelisk glowing with subtle amber-blue glyphs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "고대 사암 룬 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-gol",
+      "name": "휴면 중인 고대 석조 골렘",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "휴면 중인 고대 석조 골렘 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Massive moss-flecked stone golem torso half-embedded in rubble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "휴면 중인 고대 석조 골렘"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-ger",
+      "name": "회전 마력 톱니 제단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "회전 마력 톱니 제단 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Interlocking stone-and-bronze arcane gear mechanism on low dais.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "회전 마력 톱니 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-pil",
+      "name": "이끼 낀 고대 회랑 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "이끼 낀 고대 회랑 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Broken carved ruin pillar draped with dark mossy vines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "이끼 낀 고대 회랑 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-sar",
+      "name": "봉인된 고대 석관",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "봉인된 고대 석관 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Heavy carved limestone sarcophagus sealed with glowing blue straps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "봉인된 고대 석관"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-cnd",
+      "name": "지맥 마력 도관 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지맥 마력 도관 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ancient stone relay conduit channeling a vertical beam of cyan light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "지맥 마력 도관 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-plt",
+      "name": "고대 함정 압력 발판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고대 함정 압력 발판 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Slightly raised carved square stone trigger plate with rune border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "고대 함정 압력 발판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-run-arc",
+      "name": "무너진 유적 석조 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "무너진 유적 석조 아치 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Weathered ancient stone arch half-swallowed by creeping moss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "무너진 유적 석조 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-bnc",
+      "name": "이끼 낀 석조 유적 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 석조 유적 벤치 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Cracked carved stone corridor bench resting on lion-paw blocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "이끼 낀 석조 유적 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-run-flg",
+      "name": "금이 간 고대 석판 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금이 간 고대 석판 바닥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat cracked mossy ancient ruin flagstones decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "금이 간 고대 석판 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-shd-brz",
+      "name": "보랏빛 그림자 화로 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보랏빛 그림자 화로 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Black-iron Gothic brazier burning ethereal violet-blue shadow flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "보랏빛 그림자 화로 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-obl",
+      "name": "부유하는 암흑 마력 오벨리스크",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "부유하는 암흑 마력 오벨리스크 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Hovering split black obsidian obelisk glowing bright purple inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "부유하는 암흑 마력 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-thr",
+      "name": "그림자 군주의 암흑 옥좌",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "그림자 군주의 암흑 옥좌 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Tall jagged midnight-steel throne radiating violet-blue arcane mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "그림자 군주의 암흑 옥좌"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-lnt",
+      "name": "영혼 등불 흑철 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "영혼 등불 흑철 가로등 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Twisted dark-iron lamp post hanging a glowing violet soul lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "영혼 등불 흑철 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-pil",
+      "name": "사슬 감긴 암흑 룬 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "사슬 감긴 암흑 룬 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Dark stone crypt pillar bound in iron chains with glowing purple runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "사슬 감긴 암흑 룬 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-sar",
+      "name": "군주의 석관·무덤 제단",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "군주의 석관·무덤 제단 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ornate dark-slate royal crypt sarcophagus edged in silver and violet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "군주의 석관·무덤 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-alt",
+      "name": "암흑 수정 소환 제단",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "암흑 수정 소환 제단 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Stepped black stone pedestal holding a levitating violet soul crystal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "암흑 수정 소환 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-bnn",
+      "name": "그림자 군단 흑자색 군기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "그림자 군단 흑자색 군기 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Dark steel banner pole hanging a frayed midnight-and-violet standard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "그림자 군단 흑자색 군기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-gat",
+      "name": "암흑 성채 주철 대문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "암흑 성채 주철 대문 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Tall Gothic black-iron fortress gate glowing with violet rune seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "암흑 성채 주철 대문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-shd-cir",
+      "name": "그림자 소환 마법진 바닥",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "그림자 소환 마법진 바닥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat luminous violet-blue necromantic summoning circle decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "그림자 소환 마법진 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-jng-msh",
+      "name": "거대 발광 포자 버섯",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 발광 포자 버섯 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Oversized bioluminescent teal-and-violet dungeon mushroom cap cluster.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 발광 포자 버섯"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-tre",
+      "name": "거대 밀림 마수림 나무",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 밀림 마수림 나무 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Gnarled primeval jungle tree with lush irregular multi-lobed dark-emerald foliage clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 밀림 마수림 나무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-flw",
+      "name": "거대 식충 마수 꽃",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 식충 마수 꽃 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Open toothed crimson-and-violet giant carnivorous flower pod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 식충 마수 꽃"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-rck",
+      "name": "덩굴 감긴 이끼 바위",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 감긴 이끼 바위 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Large damp jungle boulder wrapped in thick gnarled roots and moss.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "덩굴 감긴 이끼 바위"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-jng-bog",
+      "name": "독성 늪지 기포 분출구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "독성 늪지 기포 분출구 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Mucky rocky pool bubbling with luminous toxic green-violet gas.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "독성 늪지 기포 분출구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-idl",
+      "name": "덩굴 덮인 밀림 석상 우상",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 덮인 밀림 석상 우상 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Weathered mossy jungle totem idol with faint glowing blue eyes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "덩굴 덮인 밀림 석상 우상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-log",
+      "name": "속 빈 거목 통나무 다리",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "속 빈 거목 통나무 다리 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Massive mossy fallen hollow tree trunk serving as a jungle path.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "속 빈 거목 통나무 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-pod",
+      "name": "발광 꽃봉오리 등불 줄기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 꽃봉오리 등불 줄기 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Arching jungle stalk suspending a bright glowing cyan spore pod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "발광 꽃봉오리 등불 줄기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-brb",
+      "name": "가시 덩굴 자연 방벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "가시 덩굴 자연 방벽 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Dense tangled wall of dark thorny jungle brambles and blossoms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "가시 덩굴 자연 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-jng-mos",
+      "name": "발광 포자 이끼 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 포자 이끼 바닥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat damp moss decal speckled with glowing teal spores.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "발광 포자 이끼 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-bos-ret",
+      "name": "푸른 던전 귀환 포털석",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "푸른 던전 귀환 포털석 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Floating glowing cyan return-stone monolith hovering over a rune plinth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "푸른 던전 귀환 포털석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-chs",
+      "name": "S급 보스 황금 보상 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "S급 보스 황금 보상 상자 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ornate dark-steel and gold boss treasure chest radiating cyan light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "S급 보스 황금 보상 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-gat",
+      "name": "거대 룬 봉인 보스방 대문",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "거대 룬 봉인 보스방 대문 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Monumental carved dark-stone boss chamber gate sealed with glowing blue runes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "거대 룬 봉인 보스방 대문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-key",
+      "name": "보스 열쇠 부유 제단",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "보스 열쇠 부유 제단 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Carved marble pedestal holding a hovering glowing crystal boss key.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "보스 열쇠 부유 제단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-pil",
+      "name": "보스방 수호 쌍화염 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "보스방 수호 쌍화염 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Tall carved guardian pillar topped with blazing blue-gold mana flame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "보스방 수호 쌍화염 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-wel",
+      "name": "마력 회복 신비 샘물",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 회복 신비 샘물 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Ornate stone dungeon fountain brimming with radiant luminous cyan water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "마력 회복 신비 샘물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-swd",
+      "name": "바위에 꽂힌 전설 유물검",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바위에 꽂힌 전설 유물검 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Glowing ornate greatsword embedded deep in a rune-carved boulder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "바위에 꽂힌 전설 유물검"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-brk",
+      "name": "부서진 보스 아레나 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부서진 보스 아레나 기둥 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Shattered colossal marble arena pillar surrounded by rubble chunks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "부서진 보스 아레나 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w03-bos-drp",
+      "name": "전리품 발광 보급 큐브",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "전리품 발광 보급 큐브 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Compact metallic boss-drop loot cube pulsing with violet-blue seams.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "전리품 발광 보급 큐브"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w03-bos-cir",
+      "name": "보스방 대형 결계 마법진",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "보스방 대형 결계 마법진 (헌터 게이트 · 블루/레드/이중/악마성/개미굴/그림자 던전·보스방) — Flat intricate glowing cyan-and-gold boss arena magic circle decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg03_dungeon_rift_dimensions",
+        "블루",
+        "레드",
+        "이중",
+        "악마성",
+        "개미굴",
+        "그림자",
+        "던전",
+        "보스방",
+        "보스방 대형 결계 마법진"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

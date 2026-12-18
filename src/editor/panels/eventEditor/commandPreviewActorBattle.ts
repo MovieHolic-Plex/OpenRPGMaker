@@ -235,9 +235,11 @@ export function vitalGaugeStage(
   const percentMode = cmd.amountMode === "percent";
   const label = kind === "hp" ? "HP" : "MP";
   const amountText = percentMode ? `${cmd.amount}%` : String(cmd.amount);
+  const opText = cmd.op === "+=" ? "더하기" : cmd.op === "-=" ? "빼기" : "이 값으로";
+  const targets = cmd.actorId.trim() ? previewActorTargets(project, cmd.actorId) : [];
   return actorGaugeStage(
     `ecp-${kind}-gauge-stage`,
-    previewActorTargets(project, cmd.actorId),
+    targets,
     (actor) => {
       const vitals = previewActorVitals(project, actor);
       const max = kind === "hp" ? vitals.maxHp : vitals.maxMp;
@@ -245,7 +247,7 @@ export function vitalGaugeStage(
       const delta = percentMode ? Math.round((max * cmd.amount) / 100) : cmd.amount;
       return [gaugeRow({ kind, label, before, after: applyAmountOp(before, cmd.op, delta), max })];
     },
-    `${label} ${cmd.op} ${amountText}${percentMode ? " · 최대치 비율" : ""}`
+    `${label} ${opText} ${amountText}${percentMode ? " · 최대치 비율" : ""}`
   );
 }
 

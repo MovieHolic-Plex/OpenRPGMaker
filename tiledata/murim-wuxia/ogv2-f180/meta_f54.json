@@ -1,0 +1,127 @@
+[
+  {
+    "id": "mu-f18-in-inn-wine-counter",
+    "name": "강호 객잔 화류목·청자 주대 및 봉인 주단지·만두 찜기",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "inn",
+      "wine-counter",
+      "celadon",
+      "wine-jars",
+      "steamed-buns"
+    ],
+    "description": "홍포로 입구를 봉인한 대형 도기 주단지 세 독과 대나무 술국자 걸이를 뒷선반에 두고, 청자 상판이 감입된 화류목 카운터 위에 개봉한 소홍주 독·청자 주병과 술잔 쟁반·김이 피어오르는 오색 고기만두 대나무 찜기·산판과 황동 발걸이를 갖춘 강호 객잔 주대."
+  },
+  {
+    "id": "mu-f18-in-sword-casting-furnace",
+    "name": "신검장 청석·청동 주검 용해로 및 검신 석형 거푸집·뿔모루",
+    "type": "furniture",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "forge",
+      "swordsmith",
+      "furnace",
+      "jian-mold",
+      "anvil"
+    ],
+    "description": "청동 수문장 부조와 풀무 송풍관을 갖춘 청화강석 주검 용해로 화구에서 백열·황금빛 쇳물이 쏟아져 나와 양날 보검(검신) 모양으로 판 청석 거푸집 골을 채우고, 우측에 쇠테 나무 그루터기 위 단조 뿔모루와 망치·집게를 배치한 신검 단조 화로."
+  },
+  {
+    "id": "mu-f18-in-zhuge-mechanism-console",
+    "name": "문파 밀실 청동 톱니·팔괘 옥원반 기관 제어반",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "mechanism",
+      "zhuge",
+      "bagua",
+      "jade-dial",
+      "gears"
+    ],
+    "description": "청석 기단 위 리벳 청동 함체 상판 중앙에 태극 음양 핵과 팔괘 기하 눈금이 새겨진 회전식 팔각 비취·청자 옥원반과 맞물림 청동 기어를 얹고, 좌우 철제 래칫 작동 레버 3자루와 전면 개방창 속 맞물린 삼중 청동·강철 톱니바퀴 기구부를 드러낸 밀실 기관 제어반."
+  },
+  {
+    "id": "mu-f18-in-scholar-calligraphy-desk",
+    "name": "장문인 조각 화류목 서안과 산수화 화선지·필가·청동 옥새",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "study",
+      "calligraphy-desk",
+      "scroll",
+      "brush-rack",
+      "inkstone",
+      "bronze-seal"
+    ],
+    "description": "운문 투각 앞치마와 황동 서랍 손잡이를 갖춘 화류목 서안 위에 글자 없이 순수 수묵 산수화만 그린 백색 화선지 두루마리와 비취 문진을 펼치고, 좌측 조각 화류목 붓걸이(필가)에 걸린 세 자루의 붓과 우측 단계석 벼루·먹·청자 연적·청동 인장 및 인주함을 갖춘 서재 책상."
+  },
+  {
+    "id": "mu-f18-in-palace-silk-chandelier",
+    "name": "진홍 유수 술 장식 육각 화류목·채화 비단 궁등 샹들리에",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": true,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "chandelier",
+      "palace-lantern",
+      "silk-lantern",
+      "tassel",
+      "hanging"
+    ],
+    "description": "금동 연꽃 천장 반자와 비취 구슬 사슬에 매달려 여섯 귀솟음 처마 끝에 소형 홍사 술을 드리우고, 은은한 등불이 비치는 홍매화 채화 비단 육각 등롱 아래 길상 매듭·청자 옥환·풍성한 진홍 비단 유수 술이 늘어진 천장 육각 궁등."
+  },
+  {
+    "id": "mu-f18-in-peony-brocade-carpet",
+    "name": "진홍·청자 운문 연화·모란 보상의 메달리온 비단 융단",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "place": "decal",
+    "passage": "walkable",
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "rug",
+      "carpet",
+      "brocade",
+      "lotus",
+      "peony"
+    ],
+    "description": "양끝에 상아·금사 매듭 술 장식을 달고 청자색 뇌문 금사 테두리와 모서리 모란 화문 안에 진홍 비단 바탕과 여의 운문 넝쿨, 팔엽 연화·모란 보상의 중앙 메달리온을 평직으로 직조한 강호 대전 바닥 융단."
+  }
+]

@@ -9,6 +9,11 @@
 
 const decoded = new Map<string, Promise<AudioBuffer>>();
 
+export interface GaplessLoopPoints {
+  readonly startSec: number;
+  readonly endSec?: number;
+}
+
 export function canUseGaplessLoop(context: AudioContext | null): context is AudioContext {
   return context !== null && typeof context.createBufferSource === "function" && typeof context.decodeAudioData === "function" && typeof fetch === "function";
 }
@@ -25,7 +30,11 @@ export class GaplessLoopAudio extends EventTarget {
   private offset = 0;
   private stopped = false;
 
-  constructor(private readonly context: AudioContext, private url: string) {
+  constructor(
+    private readonly context: AudioContext,
+    private url: string,
+    private loopPoints?: GaplessLoopPoints,
+  ) {
     super();
     this.gain = context.createGain();
     this.gain.gain.value = 0;
@@ -47,7 +56,8 @@ export class GaplessLoopAudio extends EventTarget {
   get currentTime(): number {
     const duration = this.buffer?.duration ?? 0;
     if (!this.source || duration <= 0) return this.offset;
-    return (this.offset + (this.context.currentTime - this.startedAt) * this.rate) % duration;
+    const raw = this.offset + (this.context.currentTime - this.startedAt) * this.rate;
+    return this.normalizePosition(raw, duration);
   }
   set currentTime(value: number) { this.offset = Math.max(0, value); if (this.source) this.restart(); }
 
@@ -60,6 +70,30 @@ export class GaplessLoopAudio extends EventTarget {
   }
 
   setPan(pan: number): void { if (this.panner) this.panner.pan.value = pan; }
+
+  setLoopPoints(loopPoints?: GaplessLoopPoints): void {
+    this.loopPoints = loopPoints;
+    if (this.source && this.buffer) this.restart();
+  }
+
+  private resolvedLoopBounds(duration: number): { readonly start: number; readonly end: number } {
+    if (duration <= 0) return { start: 0, end: 0 };
+    const start = this.loopPoints ? Math.max(0, Math.min(this.loopPoints.startSec, duration)) : 0;
+    const rawEnd = this.loopPoints?.endSec !== undefined ? Math.min(this.loopPoints.endSec, duration) : duration;
+    const end = rawEnd > start ? rawEnd : duration;
+    return { start, end };
+  }
+
+  private normalizePosition(position: number, duration: number): number {
+    if (duration <= 0) return 0;
+    const clamped = Math.max(0, position);
+    if (!this.loop) return Math.min(clamped, duration);
+    const { start, end } = this.resolvedLoopBounds(duration);
+    if (clamped < end) return clamped;
+    const loopLen = end - start;
+    if (loopLen <= 0) return clamped % duration;
+    return start + ((clamped - start) % loopLen);
+  }
 
   async play(): Promise<void> {
     this.stopped = false;
@@ -99,10 +133,15 @@ export class GaplessLoopAudio extends EventTarget {
     const source = this.context.createBufferSource();
     source.buffer = this.buffer;
     source.loop = this.loop;
+    if (this.loop && this.loopPoints && this.buffer.duration > 0) {
+      const { start, end } = this.resolvedLoopBounds(this.buffer.duration);
+      source.loopStart = start;
+      source.loopEnd = end;
+    }
     source.playbackRate.value = this.rate;
     source.connect(this.gain);
     source.onended = () => { if (this.source === source && !this.loop) { this.source = null; this.dispatchEvent(new Event("ended")); } };
-    const at = this.buffer.duration > 0 ? this.offset % this.buffer.duration : 0;
+    const at = this.normalizePosition(this.offset, this.buffer.duration);
     source.start(0, at);
     this.source = source;
     this.startedAt = this.context.currentTime;

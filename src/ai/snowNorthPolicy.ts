@@ -21,31 +21,13 @@ export function isSnowNorthTilesetDef(tileset: Pick<TilesetDef, "image"> | undef
   return tileset?.image.type === "bundled" && tileset.image.id === SNOW_NORTH_TEXTURE;
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_SNOW_NORTH_RE = /\bsnow_north\b|oprn-snow|북방\s*설원\s*(?:칩셋|타일셋)?/iu;
-/** 북방 낱말(이것만으로 잡는다 — 버들항 맵 위에서도). */
-const NORTH_RE = /북방|북쪽\s*(?:끝\s*)?(?:마을|땅|나라|부족|요새)|북녘|북국|극지|바이킹|노르딕|노르드|스칸디나비아|시베리아|툰드라|오로라|통널\s*교회|벌꿀술\s*회관|\b(?:nordic|norse|viking|siberia\w*|tundra|aurora|arctic|boreal|frozen\s+north|far\s+north)\b/iu;
-/** 일반 눈 낱말(버들항 문맥이 아닐 때만 잡는다). */
-const SNOW_RE = /설원|눈\s*(?:덮인|쌓인|내린|오는)?\s*(?:마을|촌|부락|들판|땅|숲|호수|요새)|눈마을|겨울\s*(?:마을|장터|시장|호수)|얼어붙은\s*(?:호수|강|폭포|마을)|언\s*호수|빙판\s*호수|얼음\s*(?:낚시|구멍|호수|동굴\s*(?:입구|앞)|집|성채)|\b(?:snow(?:y|bound|field)?\s+(?:village|town|lake)|frozen\s+lake|ice\s*fishing|winter\s+village)\b/iu;
-const ICE_CAVE_RE = /얼음\s*동굴|빙굴|ice\s*cave/iu;
-const DUNGEON_RE = /던전|미궁|광산|지하\s*감옥|dungeon|labyrinth|mine\b/iu;
-const BEODEUL_RE = /버들항|버들\s*항|beodeul/iu;
-const SETTLEMENT_RE = /마을|촌|읍|부락|고을|town|village/iu;
-
 export function namesSnowNorthTileset(text: string | undefined): boolean {
-  return !!text && NAMES_SNOW_NORTH_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("snow_north") || low.includes("snow-north") || low.includes("oprn-snow");
 }
-/** 북방 설원 풍경을 말한 문장인가. onBeodeul = 지금 맵이 버들항 칩셋이다. */
-export function describesSnowNorth(text: string | undefined, onBeodeul = false): boolean {
-  if (!text) return false;
-  // «얼어붙은 호수를 건너는 빙굴 던전» 같은 던전 요청은 author_dungeon(type ice) 몫 — 설원 한 장 맵으로 가로채지 않는다(dt r2 ice-b).
-  if (DUNGEON_RE.test(text)) return false;
-  if (NORTH_RE.test(text)) return true;
-  if (BEODEUL_RE.test(text)) return false;
-  // 버들항 맵 위의 «눈 마을»은 버들항 마을 문법(theme:"snow") 몫 — 호수 낚시터·동굴 입구·장터처럼 마을이 아닌 설원 풍경은 여기서 짓는다.
-  if (onBeodeul && SETTLEMENT_RE.test(text)) return false;
-  if (SNOW_RE.test(text)) return true;
-  return ICE_CAVE_RE.test(text);
+/** 북방 설원 칩셋 식별자 일치 판정 — 자연어 키워드 정규식 제거. */
+export function describesSnowNorth(text: string | undefined, _onBeodeul = false): boolean {
+  return namesSnowNorthTileset(text);
 }
 export function hasSnowNorthTileset(project: Pick<Project, "tilesets">): boolean {
   const def = project.tilesets[SNOW_NORTH_TILESET_ID];
@@ -61,34 +43,24 @@ export interface SnowNorthTarget {
   readonly outdoor?: SnowNorthOutdoor;
 }
 
-const INDOOR_RE = /실내|안\s*(?:쪽|모습)|내부|방\s*안|interior|indoor|inside/iu;
-const OUTDOOR_RE = /마을|호수|낚시터|입구|앞|장터|시장|들판|숲|강가|부락|야영지|village|lake|market|entrance/iu;
+const SNOW_OUTDOORS: ReadonlySet<string> = new Set<SnowNorthOutdoor>(["village", "lake", "cave", "market"]);
+const SNOW_ROOMS: ReadonlySet<string> = new Set<SnowNorthRoom>(["cabin", "longhall", "tavern", "sauna", "ice-cave"]);
 
-/** 문장 → 야외 구성(마을 · 얼어붙은 호수 · 얼음 동굴 입구 · 겨울 장터). */
 export function snowNorthOutdoorStyleFor(text: string): SnowNorthOutdoor {
-  if (/동굴|빙굴|폭포|cave|waterfall/iu.test(text)) return "cave";
-  if (/장터|시장|노점|교역|market|bazaar|fair/iu.test(text)) return "market";
-  if (/호수|낚시|빙판|얼음\s*구멍|lake|fishing/iu.test(text) && !/마을|village/iu.test(text)) return "lake";
-  return "village";
+  const low = text.trim().toLowerCase();
+  return SNOW_OUTDOORS.has(low) ? (low as SnowNorthOutdoor) : "village";
 }
-/** 문장 → 실내 종류. */
 export function snowNorthRoomFor(text: string): SnowNorthRoom | null {
-  if (/사우나|한증|sauna/iu.test(text)) return "sauna";
-  if (/선술집|주점|여관|술집|tavern|inn/iu.test(text)) return "tavern";
-  if (/회관|긴\s*집|롱하우스|족장|대전당|longhall|longhouse|mead\s*hall/iu.test(text)) return "longhall";
-  if (/얼음\s*동굴\s*(?:안|속|내부)|빙굴\s*(?:안|속)|ice\s*cave\s*(?:interior|inside)/iu.test(text)) return "ice-cave";
-  if (/오두막|통나무\s*집|cabin|hut/iu.test(text)) return "cabin";
-  return null;
+  const low = text.trim().toLowerCase();
+  return SNOW_ROOMS.has(low) ? (low as SnowNorthRoom) : null;
 }
 
 /**
- * 이 요청이 북방 설원 칩셋 작업인가.
- *  - 대상 맵이 이미 snow_north 이면 그 맵(생성·수정만).
- *  - 아니면 «생성» 요청이 칩셋 이름·북방·설원 낱말을 말했을 때 새 맵 — **프로젝트에 칩셋이 있을 때만**, 버들항 문맥이면 북방 낱말만.
+ * 이 요청이 북방 설원 칩셋 작업인가 — 대상 맵이 snow_north 이거나 LLM 의도 선언이 compose_snow_north_map / snow_north 식별자를 가리킬 때.
  */
 export function snowNorthTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
-  intent: Pick<IntentDeclaration, "mode" | "space" | "source">,
+  intent: Pick<IntentDeclaration, "mode" | "space" | "source"> & { readonly tools?: readonly string[] },
   requestText: string | undefined,
   mapId: string | null | undefined,
   lived: boolean,
@@ -98,13 +70,13 @@ export function snowNorthTargetFor(
   const text = requestText ?? "";
   const map = mapId ? project.maps[mapId] : undefined;
   const room = snowNorthRoomFor(text);
-  const indoorAsk = intent.space === "interior" || (!!room && (INDOOR_RE.test(text) || !OUTDOOR_RE.test(text)));
+  const indoorAsk = intent.space === "interior" || !!room;
   if (map && isSnowNorthTilesetDef(project.tilesets[map.tilesetId])) {
     return indoorAsk && room ? { mapId: map.id, lived, room } : { mapId: map.id, lived, outdoor: snowNorthOutdoorStyleFor(text) };
   }
   if (intent.mode !== "create") return null;
-  const onBeodeul = !!map && /^beodeul_/u.test(map.tilesetId);
-  if (!NAMES_SNOW_NORTH_RE.test(text) && !describesSnowNorth(text, onBeodeul)) return null;
+  const pickedTool = intent.tools?.includes("compose_snow_north_map") === true;
+  if (!pickedTool && !namesSnowNorthTileset(text)) return null;
   if (indoorAsk) return { room: room ?? "cabin" };
   return { outdoor: snowNorthOutdoorStyleFor(text) };
 }

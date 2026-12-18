@@ -1,0 +1,342 @@
+[
+  {
+    "id": "si-ogv2-aether-compass-pedestal",
+    "name": "천공 에테르 나침반 팔각 석대",
+    "desc": "백대리석 팔각 석대 위에 황금 링과 하늘빛 마석이 회전하는 천공 나침반",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "하늘섬",
+      "천공성소",
+      "나침반",
+      "에테르마석",
+      "백대리석석대"
+    ]
+  },
+  {
+    "id": "si-ogv2-skyship-brass-mooring-post",
+    "name": "비공정 황동 고리 계류 기둥",
+    "desc": "금장 백석 기단 위에 굵은 마법 밧줄과 고리를 감은 비공정 계류 기둥",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "하늘섬",
+      "비공정선착장",
+      "계류기둥",
+      "황동고리",
+      "마법밧줄"
+    ]
+  },
+  {
+    "id": "si-ogv2-winged-valkyrie-marble-statue",
+    "name": "날개 수호여신 백대리석 조각상",
+    "desc": "금빛 창을 든 날개 달린 천공 수호여신 백대리석 조각상과 꽃 기단",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "하늘섬",
+      "천공성소",
+      "수호여신상",
+      "백대리석",
+      "황금창"
+    ]
+  },
+  {
+    "id": "si-ogv2-celestial-armillary-orrery",
+    "name": "백대리석 원형 단상 황동 천구의",
+    "desc": "대리석 원형 단상 위 세 겹의 황동 궤도 고리와 푸른 에테르 구체 천구의",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "하늘섬",
+      "천문관측",
+      "천구의",
+      "황동궤도",
+      "에테르구체"
+    ]
+  },
+  {
+    "id": "si-ogv2-wind-chime-golden-harp",
+    "name": "날개 조각 백석 바람 공명 하프",
+    "desc": "날개 조각 백석 프레임에 황금 현이 달린 바람의 공명 하프",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "하늘섬",
+      "천공성소",
+      "공명하프",
+      "황금현",
+      "바람종"
+    ]
+  },
+  {
+    "id": "si-ogv2-levitating-mana-crystal-spire",
+    "name": "금테 대리석 받침 부유 마석 기둥",
+    "desc": "금테 대리석 받침 위로 공중에 떠서 하늘빛 광채를 뿜는 부유 마석 기둥",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "하늘섬",
+      "부유마석",
+      "결계석",
+      "하늘빛수정",
+      "대리석받침"
+    ]
+  },
+  {
+    "id": "si-ogv2-cloud-cascade-marble-basin",
+    "name": "백대리석 이단 구름 안개 분수",
+    "desc": "하얀 백대리석 이단 수반에서 맑은 하늘빛 물줄기와 구름 안개가 흐르는 분수",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "하늘섬",
+      "천공분수",
+      "백대리석수반",
+      "구름안개",
+      "하늘빛물결"
+    ]
+  },
+  {
+    "id": "si-ogv2-airship-propeller-engine-rig",
+    "name": "황동 프로펠러 비공정 정비 엔진",
+    "desc": "나무 거치대 위에 황동 날개 프로펠러와 에테르 실린더를 얹은 정비 엔진",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "하늘섬",
+      "비공정정비",
+      "프로펠러",
+      "에테르엔진",
+      "목재거치대"
+    ]
+  },
+  {
+    "id": "si-ogv2-sunlit-marble-colonnette-bench",
+    "name": "금빛 덩굴 백대리석 정원 벤치",
+    "desc": "금빛 덩굴 부조를 새긴 반원형 백대리석 정원 벤치와 화분 쌍",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "하늘섬",
+      "천공정원",
+      "대리석벤치",
+      "금빛덩굴",
+      "화분쌍"
+    ]
+  },
+  {
+    "id": "si-ogv2-skyfarer-cargo-parachute-crates",
+    "name": "흰 낙하산과 에테르 보급 화물 더미",
+    "desc": "접힌 흰 낙하산 천과 황동 자물쇠 보급 상자 에테르 통을 묶은 화물 더미",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "tags": [
+      "하늘섬",
+      "비공정화물",
+      "낙하산보급품",
+      "보급상자",
+      "에테르통"
+    ]
+  },
+  {
+    "id": "si-ogv2-astral-sundial-mosaic-plinth",
+    "name": "별자리 원판 천공 해시계 석대",
+    "desc": "황금 바늘과 푸른 별자리 눈금 원판을 올린 천공 해시계 석대",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "하늘섬",
+      "천문관측",
+      "해시계",
+      "별자리원판",
+      "백대리석석대"
+    ]
+  },
+  {
+    "id": "si-ogv2-feather-crest-wayfinder-post",
+    "name": "흰 날개 장식 항로 이정표 기둥",
+    "desc": "흰 날개 장식과 하늘빛 수정 등불이 매달린 백대리석 항로 이정표",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "하늘섬",
+      "항로이정표",
+      "날개장식",
+      "수정등불",
+      "백대리석기둥"
+    ]
+  },
+  {
+    "id": "si-ogv2-golden-archway-cloud-trellis",
+    "name": "하늘꽃 덩굴 금장 천공 회랑 아치문",
+    "desc": "금장 코린트식 쌍기둥과 푸른 하늘꽃 덩굴이 얽힌 천공 회랑 아치문",
+    "w": 3,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "arch",
+    "gate_kind": "structure",
+    "tags": [
+      "하늘섬",
+      "천공회랑",
+      "아치문",
+      "코린트기둥",
+      "하늘꽃덩굴"
+    ]
+  },
+  {
+    "id": "si-ogv2-aether-lantern-brazier-pair",
+    "name": "백대리석 성화 에테르 불꽃 화로",
+    "desc": "백대리석 잔 받침 위에서 청백색 에테르 불꽃이 타오르는 성화 화로",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "하늘섬",
+      "천공성소",
+      "성화화로",
+      "에테르불꽃",
+      "백대리석받침"
+    ]
+  },
+  {
+    "id": "si-ogv2-starlight-mosaic-round-seal",
+    "name": "황금 팔각 별 청옥 광장 바닥 문장",
+    "desc": "백대리석과 황금 팔각 별 문양 청옥 타일을 정교하게 맞춘 천공 광장 바닥 문장",
+    "w": 3,
+    "h": 3,
+    "foot_h": 0,
+    "mode": "decal",
+    "gate_kind": "other",
+    "tags": [
+      "하늘섬",
+      "천공광장",
+      "바닥문장",
+      "별빛모자이크",
+      "청옥타일"
+    ]
+  },
+  {
+    "id": "si-ogv2-griffin-roost-perch-stand",
+    "name": "황금 횃대와 안장 그리핀 계류대",
+    "desc": "황금 횃대와 가죽 안장 깃털 둥지를 갖춘 하늘섬 그리핀 계류대",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "하늘섬",
+      "그리핀계류대",
+      "황금횃대",
+      "가죽안장",
+      "깃털둥지"
+    ]
+  },
+  {
+    "id": "si-ogv2-cloudberry-nectar-market-cart",
+    "name": "하늘빛 차양 구름열매 다과 수레",
+    "desc": "하늘빛 차양 수레 위에 구름열매 바구니와 황금 주전자를 진열한 다과 수레",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "하늘섬",
+      "천공시장",
+      "다과수레",
+      "구름열매",
+      "황금주전자"
+    ]
+  },
+  {
+    "id": "si-ogv2-ancient-sky-tablet-lectern",
+    "name": "날개 부조 대리석 석판 기록대",
+    "desc": "날개 부조 대리석 독서대 위에 황금 문양 석판을 펼쳐 둔 천공 기록대",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "하늘섬",
+      "천공성소",
+      "석판기록대",
+      "날개부조",
+      "대리석독서대"
+    ]
+  },
+  {
+    "id": "si-ogv2-gilded-wing-treasure-coffer",
+    "name": "황금 날개 청옥 자물쇠 천공 보물함",
+    "desc": "백은색 몸체에 황금 날개 장식과 청옥 자물쇠를 단 천공 보물함",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "tags": [
+      "하늘섬",
+      "천공보물함",
+      "황금날개",
+      "청옥자물쇠",
+      "백은색상자"
+    ]
+  },
+  {
+    "id": "si-ogv2-wind-vane-anemometer-tower",
+    "name": "황동 풍배 대리석 기상 풍속 관측탑",
+    "desc": "황동 풍배와 방향 날개가 회전하는 대리석 기상 풍속 관측탑",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "하늘섬",
+      "기상관측탑",
+      "풍속계",
+      "황동풍배",
+      "백대리석탑"
+    ]
+  }
+]

@@ -6,7 +6,7 @@
 // - analyze_map_tile_usage: 사람이 깐 맵에서 사용된 타일·설명 커버리지·인접 통계를 추출.
 // - highlight_map_region: 질문 대상 영역을 에디터 화면에 강조(패널이 selection으로 반영).
 
-import { isCounterTile, setCounterTile } from "@/project/counterTiles";
+import { isCounterTile, isTableOrDeskTile, setCounterTile } from "@/project/counterTiles";
 import { markUserTileRuntimeMetadata, setTileLayerOverride } from "@/editor/runtimeTileMetadata";
 import { bundledTileSemantics } from "@/assets/resourceSearch";
 import { COMBINED_TOWN_TILE_SEMANTICS } from "@/project/defaults/tileSemanticsCombinedTown";
@@ -382,7 +382,7 @@ const setTileMetadata: ToolDefinition = {
 const setTileRules: ToolDefinition = {
   name: "set_tile_rules",
   description:
-    "타일의 규칙을 설정한다: layer(auto/lower/upper — 홈 레이어 확정), passable(통행 가능 여부), terrainTag(지면 종류), ledge(한 방향 턱: up/down/left/right 방향으로 들어서면 주인공이 2칸 뛰어내리고 다른 방향은 막힌다, none=해제), counter(RPG Maker 카운터 속성: true 면 주인공이 이 칸을 마주 보고 조사할 때 너머 칸(연속 카운터 최대 2칸 너머)의 이벤트에 말이 걸린다 — 상점 카운터·식탁. 이름표에 카운터/탁자/책상이 있는 막힘 칸은 기본으로 켜져 있다). 레이어 변경은 사용자가 요청/확인한 경우에만 confirmedByUser=true로 호출하라. 여러 타일은 entries로 한 번에.",
+    "타일의 규칙을 설정한다: layer(auto/lower/upper — 홈 레이어 확정), passable(통행 가능 여부), terrainTag(지면 종류), ledge(한 방향 턱: up/down/left/right 방향으로 들어서면 주인공이 2칸 뛰어내리고 다른 방향은 막힌다, none=해제), counter(탁자·책상 너머 대화 속성: '테이블'·'탁자'·'책상' 타일에만 한정하며, true 면 주인공이 이 칸을 마주 보고 조사할 때 너머 칸의 인물에게 말이 걸린다. 일반 오브젝트·상점 계산대/카운터·선반에는 적용할 수 없다). 레이어 변경은 사용자가 요청/확인한 경우에만 confirmedByUser=true로 호출하라. 여러 타일은 entries로 한 번에.",
   mode: "write",
   parameters: {
     type: "object",
@@ -451,8 +451,14 @@ const setTileRules: ToolDefinition = {
         }
       }
       if (typeof entry.counter === "boolean") {
+        if (entry.counter && !isTableOrDeskTile(tileset, tile)) {
+          throw new ToolError(
+            `타일 ${tile}은(는) '테이블'·'탁자'·'책상'이 아니므로 너머로 말 걸기(counter)를 켤 수 없습니다.`,
+            { code: "invalid-args" },
+          );
+        }
         setCounterTile(tileset, tile, entry.counter);
-        changes.push(`타일 ${tile} 카운터→${entry.counter ? "켬(너머로 말 걸기)" : "끔"}`);
+        changes.push(`타일 ${tile} 탁자·책상 너머 대화→${entry.counter ? "켬" : "끔"}`);
       }
       if (typeof entry.terrainTag === "number" && Number.isInteger(entry.terrainTag)) {
         tileset.terrain[tile] = entry.terrainTag;

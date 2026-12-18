@@ -1,0 +1,556 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "pirate_isles",
+  "category": "pi05_tortuga_harbor_tavern_town_life",
+  "animatedKits": 16,
+  "changingCells": 57,
+  "tailTilesNeeded": 171,
+  "countsByArchetype": {
+    "water": 6,
+    "fire": 6,
+    "breeze": 4
+  },
+  "entries": {
+    "pi-pi05-harbor-rum-mooring-buoy": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-harbor-rum-mooring-buoy/f1.png",
+        "animations/pi-pi05-harbor-rum-mooring-buoy/f2.png",
+        "animations/pi-pi05-harbor-rum-mooring-buoy/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5
+      }
+    },
+    "pi-pi05-skull-torch-brazier": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-skull-torch-brazier/f1.png",
+        "animations/pi-pi05-skull-torch-brazier/f2.png",
+        "animations/pi-pi05-skull-torch-brazier/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "pi-pi05-buccaneer-pennant-pole": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-buccaneer-pennant-pole/f1.png",
+        "animations/pi-pi05-buccaneer-pennant-pole/f2.png",
+        "animations/pi-pi05-buccaneer-pennant-pole/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "1,0": 3.9,
+        "1,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9
+      }
+    },
+    "pi-pi05-cannonball-forge-hearth": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-cannonball-forge-hearth/f1.png",
+        "animations/pi-pi05-cannonball-forge-hearth/f2.png",
+        "animations/pi-pi05-cannonball-forge-hearth/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "cellFps": {
+        "0,1": 6.8,
+        "1,1": 6.8,
+        "0,2": 6.8,
+        "1,2": 6.8
+      }
+    },
+    "pi-pi05-moored-harbor-rowboat-dinghy": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-moored-harbor-rowboat-dinghy/f1.png",
+        "animations/pi-pi05-moored-harbor-rowboat-dinghy/f2.png",
+        "animations/pi-pi05-moored-harbor-rowboat-dinghy/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 6.0,
+        "1,1": 6.0,
+        "2,1": 6.0
+      }
+    },
+    "pi-pi05-tavern-wheel-lantern-sign": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-tavern-wheel-lantern-sign/f1.png",
+        "animations/pi-pi05-tavern-wheel-lantern-sign/f2.png",
+        "animations/pi-pi05-tavern-wheel-lantern-sign/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "pi-pi05-sharkjaw-fishing-net-rack": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-sharkjaw-fishing-net-rack/f1.png",
+        "animations/pi-pi05-sharkjaw-fishing-net-rack/f2.png",
+        "animations/pi-pi05-sharkjaw-fishing-net-rack/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "pi-pi05-shipwright-tar-cauldron-fire": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-shipwright-tar-cauldron-fire/f1.png",
+        "animations/pi-pi05-shipwright-tar-cauldron-fire/f2.png",
+        "animations/pi-pi05-shipwright-tar-cauldron-fire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 7.4,
+        "0,1": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "pi-pi05-bubbling-tidepool-conch-basin": {
+      "modes": [
+        "water"
+      ],
+      "fps": 5.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-bubbling-tidepool-conch-basin/f1.png",
+        "animations/pi-pi05-bubbling-tidepool-conch-basin/f2.png",
+        "animations/pi-pi05-bubbling-tidepool-conch-basin/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 5.5,
+        "0,1": 5.5,
+        "1,1": 5.5
+      }
+    },
+    "pi-pi05-wet-dock-puddle-decal": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-wet-dock-puddle-decal/f1.png",
+        "animations/pi-pi05-wet-dock-puddle-decal/f2.png",
+        "animations/pi-pi05-wet-dock-puddle-decal/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    },
+    "pi-pi05-harbor-rum-mooring-buoy-v2": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-harbor-rum-mooring-buoy-v2/f1.png",
+        "animations/pi-pi05-harbor-rum-mooring-buoy-v2/f2.png",
+        "animations/pi-pi05-harbor-rum-mooring-buoy-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0,
+        "1,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0
+      }
+    },
+    "pi-pi05-harbor-rum-mooring-buoy-v3": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-harbor-rum-mooring-buoy-v3/f1.png",
+        "animations/pi-pi05-harbor-rum-mooring-buoy-v3/f2.png",
+        "animations/pi-pi05-harbor-rum-mooring-buoy-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 6.5,
+        "1,1": 6.5
+      }
+    },
+    "pi-pi05-skull-torch-brazier-v2": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-skull-torch-brazier-v2/f1.png",
+        "animations/pi-pi05-skull-torch-brazier-v2/f2.png",
+        "animations/pi-pi05-skull-torch-brazier-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "pi-pi05-skull-torch-brazier-v3": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-skull-torch-brazier-v3/f1.png",
+        "animations/pi-pi05-skull-torch-brazier-v3/f2.png",
+        "animations/pi-pi05-skull-torch-brazier-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8
+      }
+    },
+    "pi-pi05-buccaneer-pennant-pole-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-buccaneer-pennant-pole-v2/f1.png",
+        "animations/pi-pi05-buccaneer-pennant-pole-v2/f2.png",
+        "animations/pi-pi05-buccaneer-pennant-pole-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 2.4,
+        "1,1": 2.4
+      }
+    },
+    "pi-pi05-buccaneer-pennant-pole-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/pi-pi05-buccaneer-pennant-pole-v3/f1.png",
+        "animations/pi-pi05-buccaneer-pennant-pole-v3/f2.png",
+        "animations/pi-pi05-buccaneer-pennant-pole-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "0,2": 3.9,
+        "1,2": 3.9,
+        "1,3": 3.9
+      }
+    }
+  }
+}

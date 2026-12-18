@@ -8,12 +8,19 @@ import type { StructureKitDef } from "@/project/types";
 
 /** 허용·검수 건물(bd-house-rv-* · bd-house-mk-*)의 문 부위는 두 칸 높이(dy = 문 윗칸)다 — 시공기(beodeulVillage kitIndex)와 같은 셈. */
 const TALL_DOOR = /^bd-house-(rv|mk)-/u;
+/** building-gen 조립형 건물의 토폴로지 접미사 — 예: coaching-inn-courtyard 에서 inn 이 끝 토막(세기 2)으로도 걸리게 한다. */
+const BGEN_TOPOLOGY_TAIL = /-(courtyard|cloister|skybridge|arcade|portico|canopy|rotunda|terrace)$/u;
 
-/** 마을 시공기가 문 앞을 잡을 수 있는 건물 킷인가 — 문(입구 부위)이 하나이고 그 문이 그림 맨 아랫줄에 있다. */
+const isRetired = (kit: StructureKitDef): boolean => Boolean((kit as { ai?: { supersededBy?: string } }).ai?.supersededBy);
+
+/** 마을 시공기가 문 앞을 잡을 수 있는 건물 킷인가 — 문(입구 부위)이 하나이고 아랫줄에 있거나, 남쪽 진입로가 내장된 building-gen 건물이다. */
 export function isSeatableBuilding(kit: StructureKitDef): boolean {
+  if (isRetired(kit)) return false;
   const doors = (kit.parts ?? []).filter((p) => p.kind === "entrance");
-  if (doors.length !== 1) return false;
+  if (!doors.length) return false;
   const d = doors[0]!;
+  if (kit.id.includes("-bgen-") && d.dy >= 0 && d.dy < kit.height) return true;
+  if (doors.length !== 1) return false;
   return (TALL_DOOR.test(kit.id) ? d.dy + Math.max(1, d.h ?? 1) - 1 : d.dy) === kit.height - 1;
 }
 
@@ -24,11 +31,12 @@ const tagsOf = (kit: StructureKitDef): string[] => ((kit as { ai?: { tags?: read
  * 낱말 하나가 킷에 걸리는 세기(작을수록 세다, 안 걸리면 0): 1 id 그대로 · 2 id 의 끝 토막(bd-house-cathedral ← cathedral) · 3 id 의 가운데 토막 ·
  * 4 꼬리표 · 5 이름에 든 낱말(성당 · 여관 · 시청) · 6 이름의 낱말로 끝나는 낱말(대성당 ← 성당).
  */
-function strength(kit: StructureKitDef, word: string): number {
-  const id = kit.id.toLowerCase();
-  if (id === word) return 1;
-  if (id.endsWith(`-${word}`)) return 2;
-  if (id.includes(`-${word}-`)) return 3;
+function strength(kit: StructureKitDef, word: string, stripBgenTopology = false): number {
+  const rawId = kit.id.toLowerCase();
+  const id = stripBgenTopology && rawId.includes("-bgen-") ? rawId.replace(BGEN_TOPOLOGY_TAIL, "") : rawId;
+  if (rawId === word) return 1;
+  if (rawId.endsWith(`-${word}`) || id.endsWith(`-${word}`)) return 2;
+  if (rawId.includes(`-${word}-`)) return 3;
   if (tagsOf(kit).includes(word)) return 4;
   if (word.length < 2) return 0;
   const name = (kit.name ?? "").toLowerCase();
@@ -42,24 +50,40 @@ export const FEATURE_WORD_STRENGTH = 2;
 
 /**
  * 청한 낱말(킷 id — 앞의 `kit:<칩셋>/` 는 떼고 — 또는 종류 낱말 한둘)에 맞는 건물 킷. 여러 낱말이면 더 많은 낱말에 걸리는 킷, 같으면 더 세게 걸리는 킷만 남긴다.
+ * 동점 후보들 안에서는 고품질 조립 건물(`-bgen-`)을 앞세우고 작은 기본 건물을 뒤에 두어 자리가 좁을 때 폴백되게 한다.
  * maxStrength = 이 세기까지만 받는다(기본 6 = 전부).
  */
 export function askedBuildingKits(kits: readonly StructureKitDef[], asked: string, maxStrength = 6, any = false): StructureKitDef[] {
   const whole = norm(asked);
   if (!whole) return [];
+  const stripTopo = maxStrength > FEATURE_WORD_STRENGTH;
   const words = [...new Set([whole, ...whole.split(/[\s,·]+/u)].filter(Boolean))];
+  const scored: { kit: StructureKitDef; hits: number; key: number }[] = [];
   let best: StructureKitDef[] = [], bestHits = 0, bestSum = Infinity;
   for (const kit of kits) {
+    if (isRetired(kit)) continue;
     if (!any && !isSeatableBuilding(kit)) continue;
     let hits = 0, sum = 0;
-    for (const w of words) { const s = strength(kit, w); if (s && s <= maxStrength) { hits += 1; sum += s; } }
+    for (const w of words) { const s = strength(kit, w, stripTopo); if (s && s <= maxStrength) { hits += 1; sum += s; } }
     if (!hits) continue;
     // 통째로 걸린 것(낱말 전체가 id·이름)은 토막 몇 개가 걸린 것보다 앞선다
-    const s0 = strength(kit, whole); const key = s0 && s0 <= maxStrength ? s0 - 10 : sum / hits;
+    const s0 = strength(kit, whole, stripTopo); const key = s0 && s0 <= maxStrength ? s0 - 10 : sum / hits;
+    scored.push({ kit, hits, key });
     if (hits > bestHits || (hits === bestHits && key < bestSum)) { best = [kit]; bestHits = hits; bestSum = key; }
     else if (hits === bestHits && key === bestSum) best.push(kit);
   }
-  return best;
+  const sorted = best.sort((a, b) => Number(b.id.includes("-bgen-")) - Number(a.id.includes("-bgen-")));
+  // 최상위 후보가 전부 초대형(폭 14 이상)이면 좁은 마을 터에서도 앉힐 수 있도록 중소형(폭 11 이하) 일치 후보를 뒤에 폴백으로 붙인다.
+  if (sorted.length && sorted.every((k) => k.width >= 14)) {
+    const seen = new Set(sorted.map((k) => k.id));
+    const compactFallback = scored
+      .filter((e) => !seen.has(e.kit.id) && e.kit.width <= 11 && e.hits === bestHits)
+      .sort((a, b) => a.key - b.key || Number(b.kit.id.includes("-bgen-")) - Number(a.kit.id.includes("-bgen-")) || a.kit.width * a.kit.height - b.kit.width * b.kit.height)
+      .slice(0, 4)
+      .map((e) => e.kit);
+    return [...sorted, ...compactFallback];
+  }
+  return sorted;
 }
 
 const nameWords = (kit: StructureKitDef): string[] => (kit.name ?? "").toLowerCase().split(/[\s·,()]+/u).filter((t) => t.length >= 2 && !/[0-9×]/u.test(t));

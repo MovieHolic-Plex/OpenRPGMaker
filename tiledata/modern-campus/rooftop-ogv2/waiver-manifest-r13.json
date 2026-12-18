@@ -1,0 +1,65 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-r13-cabin-fences-pojang-sky-2026-12-07 (R13→R14 12 polish pieces).",
+  "items": [
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-cabin-candelabra.png",
+      "kind": "column",
+      "label": "ogv2_r13/pi-cabin-candelabra"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-cabin-door-arch.png",
+      "kind": "structure",
+      "label": "ogv2_r13/pi-cabin-door-arch"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-cabin-pistol-table.png",
+      "kind": "low_furniture",
+      "label": "ogv2_r13/pi-cabin-pistol-table"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-deck-notice-board.png",
+      "kind": "tall_furniture",
+      "label": "ogv2_r13/pi-deck-notice-board"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-fence-w.png",
+      "kind": "structure",
+      "label": "ogv2_r13/mc-roof-fence-w"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-fence-e.png",
+      "kind": "structure",
+      "label": "ogv2_r13/mc-roof-fence-e"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-roof-fence-n-1w.png",
+      "kind": "structure",
+      "label": "ogv2_r13/mc-roof-fence-n-1w"
+    },
+    {
+      "png": "tiledata/modern-campus/rooftop-ogv2/pieces/mc-kr-pojangmacha-stall.png",
+      "kind": "structure",
+      "label": "ogv2_r13/mc-kr-pojangmacha-stall"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-sky-bridge-ew.png",
+      "kind": "structure",
+      "label": "ogv2_r13/si-sky-bridge-ew"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-dock-notice-board.png",
+      "kind": "tall_furniture",
+      "label": "ogv2_r13/si-dock-notice-board"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-dock-pier-railing-ns.png",
+      "kind": "structure",
+      "label": "ogv2_r13/si-dock-pier-railing-ns"
+    },
+    {
+      "png": "tiledata/sky-island/dock-ogv2/pieces/si-ruin-broken-arch.png",
+      "kind": "structure",
+      "label": "ogv2_r13/si-ruin-broken-arch"
+    }
+  ]
+}

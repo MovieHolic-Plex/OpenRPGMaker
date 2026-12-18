@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkDesktopAssets, highestReleaseTag, mergeGraphqlDraftReleases, requiredDesktopAssets, requiredUpdateAssets } from "../scripts/lib/releaseAssets.mjs";
+import { checkDesktopAssets, highestReleaseTag, mergeGraphqlDraftReleases, requiredDesktopAssets, requiredUpdateAssets, selectPublishedBaseline } from "../scripts/lib/releaseAssets.mjs";
 import { appVersionLabel, parseDescribe } from "../scripts/lib/appVersion.mjs";
 import { DEV_GROUP_TITLE, HIGHLIGHTS_TITLE, SECTION_TITLES, buildReleaseSections, bumpVersion, collectReleaseItems, decideReleaseKind, enrichReleaseItems, extractPrNumber, extractReleaseNotesFromPrBody, parseCommitSubject, pickHighlights, renderReleaseNotes } from "../scripts/lib/releaseNotes.mjs";
 import { changelogEntryFor, ghReleaseCreateArgs, gitAnnotateTagArgs, writeReleaseNotesFile } from "../scripts/lib/releaseFiles.mjs";
@@ -12,10 +12,14 @@ import {
   evaluateReleaseCiFastReuse,
   evaluateStaleAutoReleasePrRecovery,
   isManifestDiffOnlyRootVersion,
+  isRunnerDisconnectJob,
+  isShippedAppPath,
   isTransientGhError,
   layerBaselines,
+  parseDisconnectRecoveryAttempts,
   parseRecoveryAttemptedShas,
   runCompleteness,
+  selectShippedAppFiles,
   selectUserFacingCommits,
   summarizeShardReports,
 } from "../scripts/lib/releaseGate.mjs";
@@ -24,6 +28,7 @@ import {
   isDemoCacheInputRelevant,
   normalizePackageLockForHash,
   prunePerDemoCache,
+  readCgroupResourceLimits,
   resolveDemoCacheScope,
   shouldRunPrDemoBake,
   sortDemosByWeight,
@@ -164,6 +169,30 @@ describe("releaseAssets", () => {
         { databaseId: 102, tagName: "  ", isDraft: true, createdAt: "2026-12-02T17:42:00Z", publishedAt: null },
       ];
       expect(mergeGraphqlDraftReleases(rest, gql)).toEqual(rest);
+    });
+  });
+  describe("selectPublishedBaseline", () => {
+    it("옛 초안이 더 높은 버전보다 늦게 발행돼도 sinceTag 는 최고 semver 를 유지한다 (2026-12-02 v0.514.0/v0.515.0)", () => {
+      const releases = [
+        { tag_name: "v0.515.0", draft: false, published_at: "2026-12-02T18:57:20Z" },
+        { tag_name: "v0.514.0", draft: false, published_at: "2026-12-02T19:02:59Z" },
+        { tag_name: "v0.516.0", draft: true, published_at: null },
+      ];
+      expect(selectPublishedBaseline(releases)).toEqual({
+        sinceTag: "v0.515.0",
+        lastPublishedAt: "2026-12-02T19:02:59Z",
+        tagPublishedAt: "2026-12-02T18:57:20Z",
+      });
+    });
+
+    it("초안·비버전 태그·published_at 누락 항목은 제외하고, 발행된 판이 없으면 null 을 돌려준다", () => {
+      expect(
+        selectPublishedBaseline([
+          { tag_name: "v0.516.0", draft: true, published_at: "2026-12-02T19:10:00Z" },
+          { tag_name: "nightly", draft: false, published_at: "2026-12-02T19:11:00Z" },
+          { tag_name: "v0.515.0", draft: false, published_at: null },
+        ]),
+      ).toBeNull();
     });
   });
 });
@@ -546,7 +575,7 @@ describe("releaseTooling", () => {
     });
   });
   describe("조건 기반 자동 릴리스 판정 (releaseGate)", () => {
-    it("사용자 체감 변경은 feat·fix 만, 시험·CI 범위는 빼고 센다", () => {
+    it("사용자 체감 변경은 feat·fix·perf·revert·breaking 을 포함하고 시험·CI 범위는 빼고 센다", () => {
       const picked = selectUserFacingCommits([
         { sha: "a", subject: "feat(database): 자료집 머리줄" },
         { sha: "b", subject: "fix: 저장 오류" },
@@ -555,8 +584,60 @@ describe("releaseTooling", () => {
         { sha: "e", subject: "perf(test): 픽스처" },
         { sha: "f", subject: "chore(release): v0.419.0" },
         { sha: "g", subject: "feat(editor)!: 깨지는 변경" },
+        { sha: "h", subject: "perf(ai,editor): 렉 개선" },
+        { sha: "i", subject: "revert(editor): 회귀 되돌림" },
+        { sha: "j", subject: "refactor(ai-ui): UI 정리" },
+        { sha: "k", subject: "refactor(editor)!: 깨지는 정리" },
       ]);
-      expect(picked.map((commit) => commit.sha)).toEqual(["a", "b", "g"]);
+      expect(picked.map((commit) => commit.sha)).toEqual(["a", "b", "g", "h", "i", "k"]);
+    });
+
+    it("실제 앱 번들 경로(src/electron/public 등)만 추리고 테스트·문서·하네스·버전 전용 manifest 는 제외한다", () => {
+      expect(isShippedAppPath("src/components/AiPanel.tsx")).toBe(true);
+      expect(isShippedAppPath("electron/main/appUpdate.ts")).toBe(true);
+      expect(isShippedAppPath("public/assets/tiles.png")).toBe(true);
+      expect(isShippedAppPath("src/harnesses/building-gen/index.ts")).toBe(false);
+      expect(isShippedAppPath("src/components/AiPanel.test.tsx")).toBe(false);
+      expect(isShippedAppPath("openwiki/release-and-version.md")).toBe(false);
+
+      expect(
+        selectShippedAppFiles(
+          [
+            "openwiki/release-and-version.md",
+            "test/release.test.ts",
+            "src/harnesses/foo/bar.ts",
+            "package.json",
+            "package-lock.json",
+            "src/components/AiPanel.tsx",
+          ],
+          { packageManifestDiffOnlyVersion: true, lockfileDiffOnlyVersion: true },
+        ),
+      ).toEqual(["src/components/AiPanel.tsx"]);
+
+      expect(
+        selectShippedAppFiles(["package.json", "openwiki/a.md"], {
+          packageManifestDiffOnlyVersion: false,
+          lockfileDiffOnlyVersion: true,
+        }),
+      ).toEqual(["package.json"]);
+    });
+
+    it("커밋 말머리가 refactor·style 이더라도 실제 앱 경로가 바뀌면 자동 릴리스를 통과시키고 patch 를 낸다", () => {
+      const decision = decideAutoRelease({
+        userCommits: [],
+        shippedAppFiles: ["src/components/AiPanel.tsx"],
+        sinceTag: "v0.510.1",
+        ciDiff: null,
+        lastPublishedAt: "2026-12-02T09:00:00Z",
+        recentReleaseTags: ["v0.510.1"],
+        holdPrs: [],
+        draftTags: [],
+        openReleasePr: null,
+        now: "2026-12-02T09:20:00Z",
+      });
+      expect(decision.release).toBe(true);
+      expect(decideReleaseKind([{ sha: "1", subject: "style(editor): 간격 조정" }], { hasShippedAppChanges: true })).toBe("patch");
+      expect(decideReleaseKind([{ sha: "2", subject: "revert(editor): 되돌림" }])).toBe("patch");
     });
 
     it("플레이크(단독 재실행 통과)는 실패에서 빠지고, 기준 판에서 통과한 파일의 실패만 새 실패다", () => {
@@ -1007,6 +1088,196 @@ describe("releaseTooling", () => {
       ).toBe(false);
     });
 
+    it("isRunnerDisconnectJob 과 evaluateDraftRecovery 는 러너 통신 끊김일 때만 새 커밋 없이 1회 즉시 재시도한다", () => {
+      const tagSha = "6".repeat(40);
+      const fixedSha = "7".repeat(40);
+      const green = { missing: [], pending: [], failed: [] };
+      const noCiOnTagCommit = { missing: ["fast", "fast-static"], pending: [], failed: [] };
+      const draft = { tag: "v0.510.0", createdAt: "2026-12-02T08:17:40Z" };
+      const disconnectMsg = "The self-hosted runner lost communication with the server.";
+
+      // 1) isRunnerDisconnectJob 판별: 실패 스텝 0 + 러너 끊김 annotation 일 때만 true
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "failure", steps: [{ conclusion: "success" }, { conclusion: null }] },
+          [{ message: disconnectMsg }],
+        ),
+      ).toBe(true);
+      // 실제 스텝 실패가 있으면 인프라 끊김으로 오인하지 않는다
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "failure", steps: [{ conclusion: "success" }, { conclusion: "failure" }] },
+          [{ message: disconnectMsg }],
+        ),
+      ).toBe(false);
+      // 수동 취소(cancelled) 또는 일반 annotation 은 false
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "cancelled", steps: [{ conclusion: "success" }] },
+          [{ message: disconnectMsg }],
+        ),
+      ).toBe(false);
+      expect(
+        isRunnerDisconnectJob(
+          { conclusion: "failure", steps: [{ conclusion: "success" }] },
+          [{ message: "Process completed with exit code 1." }],
+        ),
+      ).toBe(false);
+
+      // 2) 태그 커밋 직후 러너 끊김 (main === tagSha 라 ci-fast 가 아예 없는 실전 케이스) → 원래 태그(sourceRef=null) 1회 즉시 재시도
+      const disconnectRun = {
+        id: 46839982898,
+        status: "completed",
+        conclusion: "failure",
+        headSha: tagSha,
+        event: "workflow_dispatch",
+        createdAt: "2026-12-02T08:17:50Z",
+        runnerDisconnect: true,
+      };
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:32:00Z",
+        }),
+      ).toMatchObject({
+        recover: true,
+        disconnectRetry: true,
+        failedRunId: 46839982898,
+        tag: "v0.510.0",
+        sourceRef: null,
+      });
+
+      // 3) 이미 새 초록 origin/main 커밋이 들어왔으면 기존 경로 A(source_ref=fixedSha)를 우선한다
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:42:00Z",
+        }),
+      ).toMatchObject({
+        recover: true,
+        tag: "v0.510.0",
+        sourceRef: fixedSha,
+      });
+
+      // 4) source_ref 복구 런 도중 러너가 끊긴 경우(attemptedSourceShas=[fixedSha]) → 깨진 태그가 아닌 fixedSha 로 1회 재시도
+      const disconnectAfterSourceRecovery = {
+        id: 46839990000,
+        status: "completed",
+        conclusion: "failure",
+        headSha: fixedSha,
+        event: "workflow_dispatch",
+        createdAt: "2026-12-02T08:43:00Z",
+        runnerDisconnect: true,
+      };
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: fixedSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: green,
+          desktopRuns: [disconnectAfterSourceRecovery],
+          attemptedSourceShas: [fixedSha],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:47:00Z",
+        }),
+      ).toMatchObject({
+        recover: true,
+        disconnectRetry: true,
+        failedRunId: 46839990000,
+        tag: "v0.510.0",
+        sourceRef: fixedSha,
+      });
+
+      // 5) 외부 위조 마커는 무시하고 자동화 계정(github-actions[bot]) 마커만 횟수로 인정한다
+      expect(
+        parseDisconnectRecoveryAttempts(
+          [{ author: "external-user", body: "<!-- draft-recovery-disconnect tag=v0.510.0 run_id=46839982898 -->" }],
+          "v0.510.0",
+        ).count,
+      ).toBe(0);
+      const trustedDisconnectAttempts = parseDisconnectRecoveryAttempts(
+        [{ author: "github-actions[bot]", body: "<!-- draft-recovery-disconnect tag=v0.510.0 run_id=46839982898 -->" }],
+        "v0.510.0",
+      );
+      expect(trustedDisconnectAttempts.count).toBe(1);
+
+      // 6) 이미 1회 재시도 마커가 있으면 무한 재시도 차단
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: trustedDisconnectAttempts.count,
+          now: "2026-12-02T08:37:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 7) 마커가 누락됐더라도 동일 초안에서 러너 끊김 실패가 2회 쌓였으면 물리적으로 차단
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [
+            { ...disconnectRun, id: 46839982999, createdAt: "2026-12-02T08:33:00Z" },
+            disconnectRun,
+          ],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:40:00Z",
+        }).recover,
+      ).toBe(false);
+
+      // 8) 직전 실패가 일반 코드 실패(runnerDisconnect=false)이거나 조회 실패(attemptedDisconnectRetries=null)면 보류
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [{ ...disconnectRun, runnerDisconnect: false }],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: 0,
+          now: "2026-12-02T08:32:00Z",
+        }).recover,
+      ).toBe(false);
+      expect(
+        evaluateDraftRecovery({
+          draftReleases: [draft],
+          holdPrs: [],
+          currentMainSha: tagSha,
+          draftTagCommitSha: tagSha,
+          mainChecksEvaluation: noCiOnTagCommit,
+          desktopRuns: [disconnectRun],
+          attemptedSourceShas: [],
+          attemptedDisconnectRetries: null,
+          now: "2026-12-02T08:32:00Z",
+        }).recover,
+      ).toBe(false);
+    });
+
     it("evaluateStaleAutoReleasePrRecovery 는 뒤처진 실패 자동 PR 뒤 새 초록 origin/main 이 들어오면 안전하게 정리한다", () => {
       const brokenSha = "3".repeat(40);
       const fixedSha = "4".repeat(40);
@@ -1082,10 +1353,55 @@ describe("releaseTooling", () => {
       expect(computeDemoConcurrency({ missCount: 5, cpuCount: 8, totalMemBytes: 16 * GiB, envConcurrency: undefined })).toBe(1);
       expect(computeDemoConcurrency({ missCount: 2, cpuCount: 40, totalMemBytes: 251 * GiB, envConcurrency: undefined })).toBe(2);
       expect(computeDemoConcurrency({ missCount: 5, cpuCount: 40, totalMemBytes: 251 * GiB, envConcurrency: "3" })).toBe(3);
+      // 호스트 40코어/251GiB 여도 mdc2-ci-fast systemd cgroup(4코어/18GiB) 상한을 따른다
+      expect(computeDemoConcurrency({
+        missCount: 6,
+        cpuCount: 40,
+        totalMemBytes: 251 * GiB,
+        cgroupLimits: { cpuLimit: 4, memLimitBytes: 18 * GiB },
+        envConcurrency: undefined,
+      })).toBe(1);
+      expect(computeDemoConcurrency({
+        missCount: 6,
+        cpuCount: 40,
+        totalMemBytes: 251 * GiB,
+        cgroupLimits: { cpuLimit: 12, memLimitBytes: 36 * GiB },
+        envConcurrency: undefined,
+      })).toBe(3);
+    });
+
+    it("readCgroupResourceLimits 는 systemd cgroup v2 경로와 상위 슬라이스 상한 중 최솟값을 읽는다", () => {
+      const GiB = 1024 ** 3;
+      const files: Record<string, string> = {
+        "/proc/self/cgroup": "0::/ghrunner.slice/ghrunner-mdc2-10.service\n",
+        "/sys/fs/cgroup/ghrunner.slice/ghrunner-mdc2-10.service/memory.max": `${18 * GiB}\n`,
+        "/sys/fs/cgroup/ghrunner.slice/ghrunner-mdc2-10.service/cpu.max": "400000 100000\n",
+        "/sys/fs/cgroup/ghrunner.slice/memory.max": `${120 * GiB}\n`,
+        "/sys/fs/cgroup/ghrunner.slice/cpu.max": "2400000 100000\n",
+      };
+      expect(readCgroupResourceLimits({ readText: (p) => files[p] ?? null })).toEqual({
+        cpuLimit: 4,
+        memLimitBytes: 18 * GiB,
+      });
+
+      const unlimited: Record<string, string> = {
+        "/proc/self/cgroup": "0::/user.slice/app.scope\n",
+        "/sys/fs/cgroup/user.slice/app.scope/memory.max": "max\n",
+        "/sys/fs/cgroup/user.slice/app.scope/cpu.max": "max 100000\n",
+      };
+      expect(readCgroupResourceLimits({ readText: (p) => unlimited[p] ?? null })).toEqual({
+        cpuLimit: null,
+        memLimitBytes: null,
+      });
+
+      expect(readCgroupResourceLimits({ readText: () => null })).toEqual({
+        cpuLimit: null,
+        memLimitBytes: null,
+      });
     });
 
     it("sortDemosByWeight 는 가장 무거운 chrono-bell 을 맨 앞에 둔다", () => {
-      expect(sortDemosByWeight(["maou-konbini", "chrono-bell", "first-love"])).toEqual(["chrono-bell", "first-love", "maou-konbini"]);
+      expect(sortDemosByWeight(["emerald-crown", "chrono-bell", "first-love"])).toEqual(["chrono-bell", "first-love", "emerald-crown"]);
     });
 
     it("isDemoCacheInputRelevant 는 에디터·Electron·타입 전용 경로를 제외하고 flagship 스코프에서는 데모 핵심 경로만 추적한다", () => {

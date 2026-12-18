@@ -42,6 +42,7 @@ export const LAYOUT_CRITIQUE_ROUNDS = 2;
 export const LAYOUT_REPAIRS = 3;
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const stripRejectedPrefix = (s: string): string => { const idx = s.indexOf("Rejected:"); return idx >= 0 ? s.slice(idx + 9).trimStart() : s; };
 export const hasDungeonLayout = (spec: PlaceSpec): boolean => isObj(spec.dungeonLayout) && Array.isArray((spec.dungeonLayout as BboxDungeonLayout).rooms) && (spec.dungeonLayout as BboxDungeonLayout).rooms!.length >= 2;
 export const hasVillageLayout = (spec: PlaceSpec): boolean => isObj(spec.villageLayout) && (((spec.villageLayout as BboxVillageLayout).roads as unknown[] | undefined)?.length ?? 0) + (((spec.villageLayout as BboxVillageLayout).buildings as unknown[] | undefined)?.length ?? 0) > 0;
 /** 칸 배치 던전을 받는 명세(type dungeon — 동굴은 옛 빌더). */
@@ -91,7 +92,7 @@ function buildDungeon(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): P
   if (previous) for (const id of previous.result.mapIds.slice(1)) if (run.ctx.project.maps[id]) run.call("remove_map", { mapId: id });
   const laid = run.call("lay_dungeon_layout", { layout: L, name: spec.name, ...(mapId ? { mapId } : {}), ...(gate ? { entrance: gate } : {}) });
   if (!laid.ok) {
-    const errors = [String(laid.summary ?? "").replace(/^.*?Rejected:\s*/su, "")];
+    const errors = [stripRejectedPrefix(String(laid.summary ?? ""))];
     return { ok: false, mapIds: [], summary: `Rejected: ${errors.length} problem(s) in dungeonLayout`, warnings: errors, missingArt: [], calls: run.calls.slice(firstCall), state: { bbox: "dungeon", rejected: errors } };
   }
   const data = (laid.data ?? {}) as { mapId: string; entrance: { x: number; y: number }; entryStair: { x: number; y: number; front: { x: number; y: number } }; enemies: { x: number; y: number }[]; chests: { x: number; y: number }[]; boss: { x: number; y: number } | null; anchors: Record<string, unknown>; rooms: unknown[] };
@@ -129,7 +130,7 @@ function buildDungeon(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): P
   if (data.boss && troops.boss) {
     const r = run.call("place_field_enemy", { mapId: floor, x: data.boss.x, y: data.boss.y, troopId: troops.boss, behavior: "stationary", canEscape: false, alert: "anger", id: `ev_${floor}_boss` });
     if (r.ok) {
-      const big = enlargeBoss(run, floor, { entryStair: data.entryStair }, /_boss$/, 2.5, warnings, false);
+      const big = enlargeBoss(run, floor, { entryStair: data.entryStair }, (id) => id.endsWith("_boss"), 2.5, warnings, false);
       bossNote = ` · boss at (${data.boss.x},${data.boss.y})${big ? " (drawn large)" : ""}`;
     } else warnings.push(`boss at (${data.boss.x},${data.boss.y}) was not placed: ${String(r.summary).slice(0, 160)}`);
   }
@@ -177,7 +178,7 @@ function buildVillage(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): P
   if (!pre.ok) return { ok: false, mapIds: [], summary: `Rejected: ${pre.errors.length} problem(s) in villageLayout`, warnings: pre.errors, missingArt: [], calls: [], state: { bbox: "village", rejected: pre.errors, terrain: T } };
   const laid = run.call("lay_village_layout", { layout: spec.villageLayout, terrain: T, name: spec.name, ...(mapId ? { mapId } : {}) });
   if (!laid.ok) {
-    const errors = [String(laid.summary ?? "").replace(/^.*?Rejected:\s*/su, "")];
+    const errors = [stripRejectedPrefix(String(laid.summary ?? ""))];
     return { ok: false, mapIds: [], summary: `Rejected: ${errors.length} problem(s) in villageLayout`, warnings: errors, missingArt: [], calls: run.calls.slice(firstCall), state: { bbox: "village", rejected: errors, terrain: T } };
   }
   const data = (laid.data ?? {}) as { mapId: string; entrance: { x: number; y: number } | null; stats: Record<string, number> };
@@ -349,12 +350,12 @@ export async function villageLayoutCard(env: PiAssistantV2Env, spec: PlaceSpec, 
   return res;
 }
 
-/** 거절된 배치: 문제 목록(칸 좌표) + 고친 호출. 남은 횟수가 없으면 undefined(부른 쪽이 옛 빌더로 짓는다). */
+/** 거절된 배치: 문제 목록(칸 좌표) + 고친 호출. 자동 빌더 폴백은 비활성화되어 있으므로 배치를 고쳐 다시 보낸다. */
 export function layoutRejectText(kind: "dungeon" | "village", spec: PlaceSpec, errors: readonly string[], left: number): PiToolExecResult {
   const field = kind === "dungeon" ? "dungeonLayout" : "villageLayout";
   return textRes({
     ok: false, notFailure: true,
-    summary: `Rejected: the checker found ${errors.length} problem(s) in spec.${field} of "${spec.name}" — nothing was built. Fixed call: fix every problem below and call make_place again with the same spec and the full corrected ${field} (same format). ${left} repair(s) left; after that the old automatic builder is used instead of your layout.`,
+    summary: `Rejected: the checker found ${errors.length} problem(s) in spec.${field} of "${spec.name}" — nothing was built. Fixed call: fix every problem below and call make_place again with the same spec and the full corrected ${field} (same format). Automatic builder fallback is disabled${left > 0 ? ` (${left} guided repair check(s) remaining)` : ""} — resend a valid ${field}.`,
     problems: errors.slice(0, 40),
   });
 }
@@ -493,11 +494,15 @@ export function placeLayoutProblems(project: Project, session: object, fixable: 
     if (!decl) { add("items", `the layout declaration is gone from the map — re-lay the place with edit_place {patch:{mapId:"${mapId}", set:{${field}: <full layout>}}}.`); continue; }
     if (st.kind === "dungeon") {
       const d = decl.decl as { boss?: { x: number; y: number } | null; enemies?: { x: number; y: number }[]; chests?: { x: number; y: number }[]; pieces?: [string, number, number, string][]; stairsUp?: { front: { x: number; y: number } }; rooms?: { id: string; purpose: string; x: number; y: number; w: number; h: number }[] };
-      const evAt = (x: number, y: number, re: RegExp) => map.events.some((e) => re.test(e.id) && Math.abs(e.x - x) + Math.abs(e.y - y) <= 2);
+      const evAt = (x: number, y: number, match: (id: string) => boolean) => map.events.some((e) => match(e.id) && Math.abs(e.x - x) + Math.abs(e.y - y) <= 2);
       const missing: string[] = [];
-      if (d.boss && !evAt(d.boss.x, d.boss.y, /_boss$/)) missing.push(`boss at (${d.boss.x},${d.boss.y})`);
-      for (const c of d.chests ?? []) if (!map.events.some((e) => /chest/.test(e.id) && e.x === c.x && e.y === c.y)) missing.push(`chest at (${c.x},${c.y})`);
-      const foes = map.events.filter((e) => /_v2foe\d/.test(e.id)).length;
+      if (d.boss && !evAt(d.boss.x, d.boss.y, (id) => id.endsWith("_boss"))) missing.push(`boss at (${d.boss.x},${d.boss.y})`);
+      for (const c of d.chests ?? []) if (!map.events.some((e) => e.id.includes("chest") && e.x === c.x && e.y === c.y)) missing.push(`chest at (${c.x},${c.y})`);
+      const foes = map.events.filter((e) => {
+        const idx = e.id.indexOf("_v2foe");
+        const next = idx >= 0 ? e.id[idx + "_v2foe".length] : undefined;
+        return next !== undefined && next >= "0" && next <= "9";
+      }).length;
       if (foes < (d.enemies ?? []).length) missing.push(`${(d.enemies ?? []).length - foes} enemy(ies)`);
       if (missing.length) add("items", `layout items missing on the map: ${missing.slice(0, 6).join(", ")} — move them to free walkable cells in your layout and re-lay with edit_place set.${field}.`);
       // 이어짐·보스 앞방: 입구 착지에서 걸어 닿는지(지금 맵 기준 — 뒤에 놓인 이벤트·물건이 길을 막았나).

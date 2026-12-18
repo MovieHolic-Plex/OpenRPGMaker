@@ -40,7 +40,7 @@ const RESIDENT_CHIPS_MAX = 6;
 const LINE_CHAR_LIMIT = 110;
 
 function authored(tag: "span" | "strong" | "p" | "blockquote", text: string, className?: string): HTMLElement {
-  return el(tag, { ...(className ? { class: className } : {}), attrs: { "data-i18n-skip": "" }, text });
+  return el(tag, { ...(className ? { class: className } : {}), attrs: { translate: "no" }, text });
 }
 
 function closeModalAndFocusMap(mapId: MapId, x: number, y: number, eventId?: string): void {

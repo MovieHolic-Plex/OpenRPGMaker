@@ -1,0 +1,873 @@
+{
+  "code": "J20",
+  "slug": "j20_jp_seasons_nature_vignette",
+  "nameKo": "사계절·벚꽃·대숲·수국·눈사람",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j20_b01": {
+      "title": "봄 벚꽃(Sakura)·하나미(Hanami)·유채꽃 (10)",
+      "items": [
+        {
+          "id": "jp-j20-sakura-weeping",
+          "nameKo": "만개한 수양벚나무(시다레자쿠라)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Lush full-bloom Japanese weeping cherry tree (shidarezakura) with cascading soft-pink blossom boughs and dark bark."
+        },
+        {
+          "id": "jp-j20-sakura-yoshino",
+          "nameKo": "만개한 소메이요시노 왕벚나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Iconic full-bloom Japanese Somei-Yoshino cherry blossom tree with multi-clustered pale-pink canopy clouds."
+        },
+        {
+          "id": "jp-j20-sakura-sapling",
+          "nameKo": "가로수 어린 벚나무 묘목·지주목",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "urbanClass": "tree-sidewalk",
+          "brief": "Young blooming Japanese roadside cherry sapling braced neatly by a triangular bamboo tree-support frame."
+        },
+        {
+          "id": "jp-j20-hanami-blue-mt",
+          "nameKo": "벚꽃놀이(하나미) 파란 돗자리·도시락",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Unmanned bright-blue hanami picnic tarp spread beneath blossoms with tiered bento box, tricolor dango, and tea thermos."
+        },
+        {
+          "id": "jp-j20-sakura-bench",
+          "nameKo": "벚꽃잎 소복이 쌓인 공원 나무벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm wooden Japanese park bench dusted across its slats and ground base with soft pink cherry-blossom petals."
+        },
+        {
+          "id": "jp-j20-sakura-canal-r",
+          "nameKo": "벚꽃 가지 드리운 운하 돌난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional Japanese riverside stone balustrade railing (Meguro-style) draped with overhanging pink sakura twigs."
+        },
+        {
+          "id": "jp-j20-nanohana-bed",
+          "nameKo": "봄노랑 유채꽃(나노하나) 화단 군락",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Vibrant golden-yellow Japanese spring rapeseed (nanohana) flowerbed clustered with crisp leafy stems."
+        },
+        {
+          "id": "jp-j20-spring-flower-arch",
+          "nameKo": "봄 벚꽃 화환 목재 산책 아치(통과)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Walkthrough wooden Japanese park garden arch twined with blooming pink cherry blossoms and open center passage."
+        },
+        {
+          "id": "jp-j20-hanami-lantern",
+          "nameKo": "대나무 기둥 분홍·흰 벚꽃축제 초롱줄",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pair of green bamboo poles suspending glowing pink-and-white Japanese hanami paper lanterns overhead."
+        },
+        {
+          "id": "jp-j20-sakura-petal-dc",
+          "nameKo": "바람에 흩날린 분홍 벚꽃잎 융단(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of drifted soft-pink cherry-blossom petals carpeting a stone park path."
+        }
+      ]
+    },
+    "j20_b02": {
+      "title": "봄 신학기·고이노보리(Koinobori)·녹차밭·분재 (10)",
+      "items": [
+        {
+          "id": "jp-j20-koinobori-pole",
+          "nameKo": "푸른 하늘 잉어 연(고이노보리) 장대",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall bamboo pole topped with a spinning brass pinwheel flying colorful black, red, and blue Japanese koinobori carp streamers."
+        },
+        {
+          "id": "jp-j20-nyugaku-board",
+          "nameKo": "입학식 기념 목재 세로 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic Japanese spring school entrance white wooden vertical welcome signboard framed by tiny cherry blossoms."
+        },
+        {
+          "id": "jp-j20-tea-field-row",
+          "nameKo": "시즈오카풍 둥근 계단식 녹차밭 이랑",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Manicured rounded emerald-green Japanese green-tea bush hedgerows (chabatake) with crisp leaf highlights."
+        },
+        {
+          "id": "jp-j20-azalea-steps",
+          "nameKo": "진달래·철쭉(츠츠지) 핀 공원 돌계단",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Short mossy park stone stairs flanked on both sides by blooming magenta and coral Japanese azalea shrubs."
+        },
+        {
+          "id": "jp-j20-spring-cart",
+          "nameKo": "튤립·팬지 가득한 목재 꽃수레",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming wooden wheeled garden flower cart overflowing with bright red, yellow, and purple spring tulips."
+        },
+        {
+          "id": "jp-j20-viewpoint-bin",
+          "nameKo": "언덕 전망대 나무난간·동전 망원경",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber hillside overlook fence paired with a classic silver Japanese coin-operated scenic binocular stand."
+        },
+        {
+          "id": "jp-j20-bamboo-fern-f",
+          "nameKo": "대나무 사목 울타리(요츠메가키)·고사리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional Japanese tied-bamboo lattice garden fence (yotsume-gaki) bordered by fresh unfurling green ferns."
+        },
+        {
+          "id": "jp-j20-park-map-kiosk",
+          "nameKo": "목재 공원 안내지도 키오스크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shingled-roof timber Japanese park trail-map kiosk displaying a colorful walking route illustration."
+        },
+        {
+          "id": "jp-j20-bonsai-rack",
+          "nameKo": "정원 목재 분재 진열 선반(소나무·단풍)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Two-tier cedar outdoor bonsai display bench holding three sculpted miniature pine and maple bonsai pots."
+        },
+        {
+          "id": "jp-j20-clover-turf-dc",
+          "nameKo": "토끼풀·민들레 핀 봄 잔디 패치(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of lush spring clover turf dotted with bright yellow dandelions and white blossoms."
+        }
+      ]
+    },
+    "j20_b03": {
+      "title": "장마철 수국(Ajisai)·우산·빗물사슬·이끼 정원 (10)",
+      "items": [
+        {
+          "id": "jp-j20-ajisai-blue",
+          "nameKo": "장마철 푸른·보라 수국(아지사이) 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush rounded Japanese rainy-season hydrangea shrub bursting with sky-blue and periwinkle flower globes."
+        },
+        {
+          "id": "jp-j20-ajisai-pink",
+          "nameKo": "사찰 담장 분홍·라벤더 수국 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Full garden hydrangea bush covered in soft pink and lavender blossom clusters amid dark green serrated leaves."
+        },
+        {
+          "id": "jp-j20-ajisai-stairs",
+          "nameKo": "수국 만발한 가마쿠라풍 이끼 돌계단",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Kamakura-style mossy stone temple staircase bordered on both sides by blooming blue and violet hydrangeas."
+        },
+        {
+          "id": "jp-j20-tsukubai-moss",
+          "nameKo": "이끼 낀 돌 수반(츠쿠바이)·대나무 물통",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Moss-draped carved Japanese garden stone water basin (tsukubai) fed by a slender bamboo spout and wooden dipper."
+        },
+        {
+          "id": "jp-j20-rain-chain-kw",
+          "nameKo": "처마 구리 빗물사슬(쿠사리도이)·물받이",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Traditional Japanese copper-cup rain chain (kusari-doi) descending gracefully into a pebble-filled stone catch basin."
+        },
+        {
+          "id": "jp-j20-umbrella-rack",
+          "nameKo": "알록달록 비닐우산 걸린 목재 건조대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Covered wooden porch rack hanging translucent clear, yellow, and indigo Japanese umbrellas drying in the rain."
+        },
+        {
+          "id": "jp-j20-teruteru-beam",
+          "nameKo": "처마 대들보에 매단 테루테루보즈 줄",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden veranda eaves beam strung with three charming white cloth teru-teru-bozu weather-charm dolls."
+        },
+        {
+          "id": "jp-j20-wet-stone-brg",
+          "nameKo": "연못 위 이끼 젖은 아치형 돌다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rain-slicked curved grey stone Japanese garden footbridge flanked by green lotus pads."
+        },
+        {
+          "id": "jp-j20-lotus-leaf-cl",
+          "nameKo": "빗방울 맺힌 거대 연잎·토란 잎 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of broad emerald lotus and taro leaves glistening with bright rainwater droplets and a pale lotus bud."
+        },
+        {
+          "id": "jp-j20-rain-puddle-dc",
+          "nameKo": "수국 꽃잎 뜬 빗물 파문 웅덩이(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of a rain-rippled dark stone puddle floating fallen blue hydrangea florets."
+        }
+      ]
+    },
+    "j20_b04": {
+      "title": "한여름 아라시야마 대숲(Bamboo)·해바라기·나팔꽃 (10)",
+      "items": [
+        {
+          "id": "jp-j20-bamboo-grove-t",
+          "nameKo": "아라시야마풍 우뚝 솟은 푸른 대숲 군락",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Towering Arashiyama-style emerald Japanese bamboo stalk cluster with segmented culms and feathery sunlit canopy."
+        },
+        {
+          "id": "jp-j20-bamboo-clump-s",
+          "nameKo": "길가 아담한 청죽 대나무 무리",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "urbanClass": "tree-sidewalk",
+          "brief": "Slender roadside clump of fresh green Japanese bamboo stalks with delicate arching leaf sprays."
+        },
+        {
+          "id": "jp-j20-bamboo-fence-a",
+          "nameKo": "대숲 산책로 전통 대나무 울타리(타케가키)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Woven dry-bamboo Kyoto temple grove fence (kurobe-takegaki) bound cleanly with black palm-fiber knots."
+        },
+        {
+          "id": "jp-j20-sunflower-row",
+          "nameKo": "한여름 황금빛 해바라기(히마와리) 밭",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall radiant summer patch of golden-yellow Japanese sunflowers with rich dark-brown seed centers and broad leaves."
+        },
+        {
+          "id": "jp-j20-asagao-trellis",
+          "nameKo": "파란·보라 나팔꽃(아사가오) 덩굴 격자",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Bamboo-and-wood summer shade trellis lushly climbed by vivid cobalt and magenta Japanese morning glories."
+        },
+        {
+          "id": "jp-j20-furin-eaves-arch",
+          "nameKo": "유리 풍경(후린) 주렁주렁 여름 아치(통과)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Walkthrough Kawagoe-style wooden summer wind-chime tunnel arch hung with colorful glass furin chimes and fluttering strips."
+        },
+        {
+          "id": "jp-j20-summer-engedai",
+          "nameKo": "붉은 천 덮은 여름 평상(엔게다이)·부채",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional Japanese wooden summer cooling bench draped in crimson cloth with a cold barley-tea carafe and bamboo fan."
+        },
+        {
+          "id": "jp-j20-firefly-reeds",
+          "nameKo": "반딧불이 깃든 계곡 갈대·이끼 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mossy stream-bank rocks and tall green reeds glowing softly with warm tiny golden firefly sparks."
+        },
+        {
+          "id": "jp-j20-watermelon-tub",
+          "nameKo": "찬물 나무통에 띄운 여름 수박·우물가",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional wooden slat tub brimming with cool clear water chilling a striped green Japanese watermelon and ramune bottles."
+        },
+        {
+          "id": "jp-j20-bamboo-shd-dc",
+          "nameKo": "대나무 잎 떨어진 산책로 디딤돌(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of cool shaded bamboo-grove stone paving scattered with slender fallen green bamboo leaves."
+        }
+      ]
+    },
+    "j20_b05": {
+      "title": "여름 계곡·유수면(Nagashi-somen)·캠핑·삼나무 (10)",
+      "items": [
+        {
+          "id": "jp-j20-nagashi-somen",
+          "nameKo": "여름 계곡 대나무 유수면(나가시소멘) 수로",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Long split-green-bamboo Japanese summer flowing-noodle chute propped on crossed bamboo trestles with shimmering water."
+        },
+        {
+          "id": "jp-j20-river-camp-dck",
+          "nameKo": "계곡 목재 데크·접이식 캠핑 의자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact riverside timber deck holding two olive canvas camp chairs, folding table, and lantern (unmanned)."
+        },
+        {
+          "id": "jp-j20-beach-umb-mat",
+          "nameKo": "줄무늬 여름 파라솔·왕골 돗자리",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright blue-and-white striped summer sun umbrella shading a woven straw mat and beach tote bag."
+        },
+        {
+          "id": "jp-j20-stream-wood-br",
+          "nameKo": "맑은 계곡 위 소박한 통나무 다리",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic Japanese mountain-stream plank footbridge supported on rough timber beams with single rope rail."
+        },
+        {
+          "id": "jp-j20-river-cairn-st",
+          "nameKo": "계곡 평평한 바위와 소원 돌탑",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Smooth grey river boulders topped with a delicately balanced stone cairn beside tufts of summer grass."
+        },
+        {
+          "id": "jp-j20-summer-cedar-t",
+          "nameKo": "매미 우는 한여름 울창한 삼나무 거목",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Majestic dark-green Japanese summer mountain cedar tree (sugi) with rich layered foliage and reddish bark."
+        },
+        {
+          "id": "jp-j20-kakigori-bnch",
+          "nameKo": "'氷' 깃발 걸린 여름 빙수 휴식 벤치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shaded wooden summer rest bench beside a hanging white-and-blue '氷' shaved-ice pennant banner."
+        },
+        {
+          "id": "jp-j20-spring-wakimiz",
+          "nameKo": "산속 약수터(와키미즈) 돌물통·바가지",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cool mossy rock mountain spring pouring clear water through a bamboo pipe into a wooden trough with ladle."
+        },
+        {
+          "id": "jp-j20-bug-net-stump",
+          "nameKo": "그루터기에 기댄 잠자리채·곤충 채집통",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mossy cedar tree stump leaned against by a bamboo-handle green butterfly net and plastic insect keeper box."
+        },
+        {
+          "id": "jp-j20-pebble-str-dc",
+          "nameKo": "햇살 비치는 계곡 조약돌 여울(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of sun-dappled shallow river pebbles and crisp translucent water ripples."
+        }
+      ]
+    },
+    "j20_b06": {
+      "title": "가을 단풍(Momiji)·은행나무(Ginkgo)·코스모스 (10)",
+      "items": [
+        {
+          "id": "jp-j20-momiji-tree-rd",
+          "nameKo": "붉게 타오르는 교토풍 단풍나무(모미지)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Fiery scarlet-and-crimson Japanese maple tree (momiji) with multi-clustered layered autumn foliage and gnarled trunk."
+        },
+        {
+          "id": "jp-j20-ginkgo-tree-gd",
+          "nameKo": "황금빛 가로수 은행나무(이초)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Radiant golden-yellow Japanese ginkgo boulevard tree (icho) with dense sunlit fan-leaf crown and grey trunk."
+        },
+        {
+          "id": "jp-j20-momiji-sapling",
+          "nameKo": "정원 어린 주황 단풍나무 묘목",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "urbanClass": "tree-sidewalk",
+          "brief": "Graceful slender young Japanese maple tree glowing in burnt-orange and vermilion autumn leaves."
+        },
+        {
+          "id": "jp-j20-autumn-rail-v",
+          "nameKo": "단풍 가지 드리운 붉은 사찰 난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Vermilion-lacquered wooden temple veranda railing framed by overhanging crimson autumn maple branches."
+        },
+        {
+          "id": "jp-j20-cosmos-bed-pk",
+          "nameKo": "가을바람 흔들리는 코스모스 꽃밭",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Airy autumn flowerbed of delicate magenta, pale-pink, and white Japanese cosmos blossoms on slender green stems."
+        },
+        {
+          "id": "jp-j20-susuki-plumes",
+          "nameKo": "은빛 가을 억새(스스키) 무리",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Graceful arching clump of silvery-cream Japanese pampas grass (susuki) plumes glowing in autumn sunlight."
+        },
+        {
+          "id": "jp-j20-autumn-lantern",
+          "nameKo": "붉은 낙엽 쌓인 정원 돌등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved mossy grey stone Japanese garden lantern dusted on its roof and base with scarlet maple leaves."
+        },
+        {
+          "id": "jp-j20-ginkgo-bench",
+          "nameKo": "노란 은행잎 수북한 산책로 벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic dark-wood park bench carpeted across its seat and surrounding stones with bright yellow ginkgo leaves."
+        },
+        {
+          "id": "jp-j20-autumn-maple-arch",
+          "nameKo": "가을 단풍 터널 목재 아치(통과)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Walkthrough Japanese autumn garden timber arch crowned with blazing crimson and amber maple boughs."
+        },
+        {
+          "id": "jp-j20-autumn-leaf-dc",
+          "nameKo": "붉은 단풍·노란 은행 낙엽 카펫(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of rich overlapping crimson maple and golden ginkgo fallen autumn leaves."
+        }
+      ]
+    },
+    "j20_b07": {
+      "title": "가을 수확·감나무·군고구마·보름달 맞이 (10)",
+      "items": [
+        {
+          "id": "jp-j20-persimmon-tree",
+          "nameKo": "주황 홍시 주렁주렁 달린 시골 감나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Nostalgic rural Japanese persimmon tree (kaki) with sparse russet autumn leaves and bright orange hanging fruit."
+        },
+        {
+          "id": "jp-j20-hoshigaki-rack",
+          "nameKo": "처마 밑 주황 곶감(호시가키) 건조대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional rural wooden eaves frame strung with neat rows of glowing orange peeled persimmons drying in autumn sun."
+        },
+        {
+          "id": "jp-j20-yakiimo-cart",
+          "nameKo": "가을 골목 군고구마(야키이모) 나무 리어카",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Nostalgic wooden-roof Japanese stone-roasted sweet-potato pushcart (yakiimo) with warm chimney and red banner."
+        },
+        {
+          "id": "jp-j20-leaf-bonfire",
+          "nameKo": "군고구마 굽는 가을 낙엽 모닥불 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mound of raked amber autumn leaves smoldering gently with orange embers and foil-wrapped sweet potatoes."
+        },
+        {
+          "id": "jp-j20-otsukimi-stand",
+          "nameKo": "추석 보름달(오츠키미) 경단·억새 제상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional Japanese wooden moon-viewing tray holding a white pyramid of tsukimi dango dumplings beside a vase of susuki."
+        },
+        {
+          "id": "jp-j20-harvest-crates",
+          "nameKo": "사과·밤·배 가득한 가을 수확 나무상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked rustic wooden orchard harvest crates overflowing with crimson apples, golden pears, and glossy chestnuts."
+        },
+        {
+          "id": "jp-j20-warabochi-stk",
+          "nameKo": "가을 논두렁 원뿔형 볏짚단(와라보치)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Conical golden Japanese autumn rice-straw sheaf stack (wara-bochi) tied tightly at the crown."
+        },
+        {
+          "id": "jp-j20-mountain-sign",
+          "nameKo": "단풍 고갯길 목재 등산 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered timber Japanese mountain trail directional signpost with two carved arrow boards amid autumn brush."
+        },
+        {
+          "id": "jp-j20-bamboo-rake-w",
+          "nameKo": "돌담에 기댄 대나무 갈퀴·낙엽 바구니",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional splayed bamboo garden leaf rake leaning against a low mossy wall beside a woven basket of leaves."
+        },
+        {
+          "id": "jp-j20-acorn-pine-dc",
+          "nameKo": "도토리·솔방울·마른 솔잎 바닥(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of forest-floor russet pine needles scattered with tiny acorns and brown pinecones."
+        }
+      ]
+    },
+    "j20_b08": {
+      "title": "겨울 설경·눈 덮인 소나무·카마쿠라·눈사람 (10)",
+      "items": [
+        {
+          "id": "jp-j20-snow-pine-tree",
+          "nameKo": "하얀 눈 소복이 얹힌 겨울 흑송 소나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Sculpted Japanese black pine tree heavily crowned with crisp white snow pillows atop dark evergreen boughs."
+        },
+        {
+          "id": "jp-j20-snow-cedar-tr",
+          "nameKo": "눈 쌓인 설국 대형 삼나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Tall conical snow-country Japanese cedar tree layered in bright white snowdrifts and deep teal-green needles."
+        },
+        {
+          "id": "jp-j20-snow-sapling",
+          "nameKo": "눈 덮인 공원 어린 소나무",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "urbanClass": "tree-sidewalk",
+          "brief": "Compact snow-dusted evergreen pine sapling standing in a clean winter snow mound."
+        },
+        {
+          "id": "jp-j20-kamakura-dome",
+          "nameKo": "촛불 은은한 겨울 눈집(카마쿠라)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cozy Akita-style domed Japanese snow hut (kamakura) with arched entry glowing warmly from an interior candle altar."
+        },
+        {
+          "id": "jp-j20-yukidaruma-sn",
+          "nameKo": "양동이 모자·빨간 목도리 일본 눈사람",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic two-tier Japanese snowman (yukidaruma) wearing a tilted red tin bucket hat, red scarf, and charcoal eyes."
+        },
+        {
+          "id": "jp-j20-yukiusagi-try",
+          "nameKo": "빨간 열매 눈·동백 귀 눈토끼(유키우사기) 쌍",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of adorable miniature snow-rabbits (yukiusagi) with red nandina-berry eyes and green leaf ears on a cedar tray."
+        },
+        {
+          "id": "jp-j20-yukimi-lantern",
+          "nameKo": "갓에 눈 쌓인 설견 돌등롱(유키미도로)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide-umbrella Japanese snow-viewing stone lantern (yukimi-doro) crowned with thick white snow and warm inner glow."
+        },
+        {
+          "id": "jp-j20-snow-red-brg",
+          "nameKo": "하얀 눈 덮인 붉은 공원 나무다리 난간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Vermilion wooden garden footbridge railing capped with a crisp ridge of fresh winter snow."
+        },
+        {
+          "id": "jp-j20-icicle-eaves",
+          "nameKo": "고드름 주렁주렁 달린 설국 나무 처마",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy timber snow-country eaves overhang laden with thick snow and shimmering translucent blue-white icicles."
+        },
+        {
+          "id": "jp-j20-snow-track-dc",
+          "nameKo": "신설 눈더미와 발자국 데칼(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of fresh powdery winter snowdrifts marked with crisp boot footprints."
+        }
+      ]
+    },
+    "j20_b09": {
+      "title": "겨울 온기·유키즈리·카도마츠·일루미네이션·제설 (10)",
+      "items": [
+        {
+          "id": "jp-j20-yukizuri-pine",
+          "nameKo": "가나자와풍 원뿔 밧줄 설해방지 소나무(유키즈리)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "urbanClass": "tree-boulevard",
+          "brief": "Iconic Kanazawa Kenrokuen pine tree braced with a graceful golden cone of radiating snow-support ropes (yukizuri)."
+        },
+        {
+          "id": "jp-j20-kadomatsu-pr",
+          "nameKo": "새해 현관 장식 카도마츠(문송) 한 쌍",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive pair of traditional Japanese New Year kadomatsu gate ornaments with angled green bamboo, pine, and straw wraps."
+        },
+        {
+          "id": "jp-j20-winter-bench",
+          "nameKo": "눈 살짝 쌓인 겨울 공원 벤치·보온병",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered timber winter park bench brushed clear on one side with a red thermos flask and knit scarf resting on it."
+        },
+        {
+          "id": "jp-j20-snow-pole-mk",
+          "nameKo": "설국 도로변 적백 적설량 표지주",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall red-and-white striped snow-country roadside snow-depth indicator pole with downward arrow reflector."
+        },
+        {
+          "id": "jp-j20-snow-shovel-b",
+          "nameKo": "제설용 노란 염화칼슘함·눈삽 거치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright yellow roadside winter de-icing grit bin leaned against by a wide red snow-pusher shovel."
+        },
+        {
+          "id": "jp-j20-winter-illum-arch",
+          "nameKo": "겨울밤 전구 일루미네이션 아치(통과)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Walkthrough dark-iron winter park illumination archway sparkling with warm gold and icy-blue LED fairy lights."
+        },
+        {
+          "id": "jp-j20-frozen-pond-k",
+          "nameKo": "가장자리 살얼음 낀 정원 비단잉어 연못",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Small stone-rimmed Japanese winter garden pond fringed with pale ice revealing bright orange koi beneath clear center water."
+        },
+        {
+          "id": "jp-j20-winter-brazier",
+          "nameKo": "겨울 야외 화로(히바치)·붉은 숯불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional glazed ceramic and iron outdoor winter brazier filled with white ash and glowing crimson charcoal embers."
+        },
+        {
+          "id": "jp-j20-snow-woodpile",
+          "nameKo": "눈 덮인 장작더미·방수포 쉼터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Neatly stacked split cedar firewood logs sheltered under a snow-capped timber eaves rack."
+        },
+        {
+          "id": "jp-j20-frost-cobble-dc",
+          "nameKo": "서리 낀 겨울 돌바닥·살얼음 웅덩이(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ground decal of frost-rimmed grey winter cobblestones with a pale frozen slush puddle."
+        }
+      ]
+    },
+    "j20_b10": {
+      "title": "사계절 자연·풍물 소품 마이크로프롭 (10)",
+      "items": [
+        {
+          "id": "jp-j20-dango-matcha-s",
+          "nameKo": "봄 삼색경단(하나미 당고)·말차 찻잔",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop pair of pink-white-green hanami dango skewers on a wooden dish beside a steaming matcha tea bowl."
+        },
+        {
+          "id": "jp-j20-furin-strip-s",
+          "nameKo": "유리 풍경(후린)과 종이 단자쿠",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a painted glass Japanese summer wind chime resting beside its red-bordered paper strip."
+        },
+        {
+          "id": "jp-j20-watermelon-slc",
+          "nameKo": "접시 위 조각 수박과 부채·풍령",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of two crisp red Japanese summer watermelon wedges on a white ceramic plate beside a tiny salt shaker."
+        },
+        {
+          "id": "jp-j20-bug-cage-mini",
+          "nameKo": "초록 곤충 채집통과 밀짚모자",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop pair of a classic green-lidded Japanese kid's summer insect cage and tiny red-ribboned straw hat."
+        },
+        {
+          "id": "jp-j20-maple-chestnut",
+          "nameKo": "가을 붉은 단풍잎·통밤 바구니",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of glossy brown autumn chestnuts and pressed scarlet maple leaves in a woven bamboo tray."
+        },
+        {
+          "id": "jp-j20-yakiimo-bag-s",
+          "nameKo": "종이봉투 군고구마·따뜻한 캔커피",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a steaming golden roasted sweet potato split open in a brown paper bag beside a warm coffee can."
+        },
+        {
+          "id": "jp-j20-mittens-cocoa",
+          "nameKo": "빨간 털장갑·김 나는 코코아 머그컵",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of cozy red knit winter mittens laid beside a steaming ceramic mug of hot cocoa."
+        },
+        {
+          "id": "jp-j20-yukiusagi-mini",
+          "nameKo": "나뭇잎 접시 위 미니 눈토끼·동백꽃",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a tiny white snow-rabbit (yukiusagi) with red berry eyes perched next to a crimson winter camellia."
+        },
+        {
+          "id": "jp-j20-kagamimochi-s",
+          "nameKo": "새해 카가미모치(거울떡)·귤 장식",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of a traditional Japanese New Year two-tier white kagami-mochi rice cake topped with a bright tangerine."
+        },
+        {
+          "id": "jp-j20-pressed-book-s",
+          "nameKo": "사계절 압화 수첩·도토리·솔방울",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Micro-prop of an open botanical nature notebook pressing a pink sakura flower beside acorns and pinecones."
+        }
+      ]
+    }
+  }
+}

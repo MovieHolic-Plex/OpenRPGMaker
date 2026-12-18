@@ -207,10 +207,14 @@ export function markMapSeen(scope: string | null, mapId: string, seenAt = Date.n
   if (!scope || !mapId) return Promise.resolve();
   const cache = getOrCreateCache(scope);
   const prev = cache.maps[mapId];
+  const prevFreshness = mapFreshnessFor(scope, mapId);
   const nextSeen = Math.max(prev?.seenAt ?? 0, seenAt);
   if (prev?.seenAt === nextSeen) return Promise.resolve();
   cache.maps[mapId] = { ...(prev ?? {}), seenAt: nextSeen };
-  emit();
+  const nextFreshness = mapFreshnessFor(scope, mapId);
+  // freshness 표시("new"/"changed" → undefined)가 실제로 바뀐 경우에만 구독자(맵 트리 재렌더)에 알린다.
+  // AI 가 건드리지 않은 일반 맵 전환마다 36+개 맵 행을 통째로 재렌더하지 않는다.
+  if (prevFreshness !== nextFreshness) emit();
   return pendingWork.track(persistScope(scope).catch((error) => {
     console.warn("[aiThreadSeen] 맵 열람 기록 저장 실패:", error);
   }));

@@ -1,0 +1,2807 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-ogv2-gold-wave3-2026-12-01",
+  "owner": "다음 테마 및 다국어간판 전부 진행해 (2026-12-01)",
+  "decidedAt": "2026-12-01",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 직접 지시 (2026-12-01)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "Floor-180 Wave-3 골드 증설 3종(farm_valley, hunter_gate, occult_zombie) Carbon Medium 피스·실내 문틀 일괄 (pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "07f1f98232f6a37bda8cc4a49c5c3d644460b836cce8fe10bdb60c65a48d48fa",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-animal-vet-clinic",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "86fbb6b982a721a44d6b6421d4d047ec91e9c3fe01d5f92abf2d1ca7792fec0e",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-cider-tavern-inn",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "6f81e390e7a7ca71265d8dafbeca642b02f4f50987205a4a0067bc75933cf6d5",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-country-smithy",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "0abfd6db5aa7c5e2a7559157bcbda85f2fd0824441ca8fa72f0ec0e099c19b3b",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-dairy-creamery",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "4396742230dfe1756f8d8f32548ef4bb2eb4b3b4616637f79b84701243d2b404",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-flower-conservatory",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "5f06f89eece1a5956a3ff98b601ef966f9fc545247732b91ee8120efec66e21e",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-honey-apiary-shed",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "0c86f2314ad4fd450d5c694c008cdd2bfac48b0acc69499131f2c49cc2ffb11e",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-horse-riding-stable",
+      "width": 128,
+      "height": 96
+    },
+    {
+      "pixelSha256": "ad2158f0e566322c13827b7624791d090cc6e8e711a8c8919d37b4bab8f7b5ba",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-riverside-millhouse",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "cdec4814e55f18daea2e4b0c4be826e84968939795ed3d9911a1ebb075585bd6",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-seed-general-store",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "2602a3d586a7a2a1be76b836ad2cfbafd16dd16fcc76851611e903114264b649",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-town-grange-hall",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "8f0c243a8be14c9e24de3bc028fffa17e4dc02f33bbcee87314ab6061e0e8e10",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-bld-village-bakery",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "108f3ac24f0ab2ff4676a9e037738993c04c151ae9bfd44f1814ec78d717c2a8",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-blueberry-row",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "35e73ea0379fc77a18481c9bc304cccb4aa91c9ffd0abb17110d5cfd502a701b",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-cabbage-patch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e86659bda28b07f74aff4da97b331b2d70bceca55a220481bbb833b878a08877",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-carrot-radish",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "59d7dc9ec75f6cdbbae77b8605261811f2357426c2fb047582e8b195e2911c9d",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-hop-trellis",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6cbc80b1992e22c73c52fc4bf991bcac6a474bc24bd0b5c9c5414f2b6bb891ec",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-lavender-rows",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "05165cff12dae39b4e5b58aa485b558d3d77e6079335f22eca2f329da5407047",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-melon-patch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e25161b97e3e6453e2befbedd4abc599756179ffc77c4dcabb783b112af62332",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-potato-ridges",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1399250a0a4886d0f3c890641fa05285354eba05780e9685c7fc94ed17e87249",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-rice-paddy-plot",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ec73ffa41d7fe93ccee7fa99718f566c716deff6ab861f428faeba105e1ecaa0",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-crop-turnip-leek",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0cc1a23baa5fae3c6e565ab06dc8cb68825cbb889bc70fe06838a3e763b2adff",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-fence-drystone-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8139a0f2e950b3b5964aeea50e7c14d6fb042884f6dc70700bd73bc92a085273",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-fence-drystone-v",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1da23e049d7074b378cf0b6a7230ec165bb34104f465e618bd69dd9eea718a29",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-fence-rose-arch-gate",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4a8bc83a65a95092e490d4a4a32a03ba5ec499dc01dfd32930273e1dc8746940",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-fence-white-picket-gate",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ecbb767905069d9805a65920e1d043ac39ed7473daa5bcd08016d6b8c6382493",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-fence-white-picket-h",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "24fc0e5b845e51b8ab2b6e28a0da2f0f25dbd6f9217eac14dc68f2d5431bd884",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-almanac-bookshelf",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a6f788b5b11a137cfc276aeb1bdb759880328515e56695d13900cf6b265f69d0",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-anvil-stump-quench",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a3a5ec6fa11b756cade3972354f8ebc2e519f1cb690d3f48780d6df3431b4410",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-bakery-glass-case",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c08fca11fed8e30114b3833e992868c3733acb73cd9cea76b122b95c67651fa5",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-bonsai-orchid-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e2d62fadd5b0c90f4c627d201cb8360eb24b43b14f960d4905e6b72c491ed3ec",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-bread-cooling-rack",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "155ed78d7bc39c9f009bae809323b0721488af11e9b21398300b93f7cce4c569",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-bulk-grain-bins",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d0fdb92d9ce3277d3db8c5cb0fab7035bdc575fce69992f6dd1faa35bad98fce",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-butter-packing-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "dcc8ed94ab6a6670cbd834afe3c41a2701c1759b7554c30e97c91cdbe6e2e8cb",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-canopy-patchwork-bed",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6c89cd4875903c9835b5f0779a363c4b4213d121934294713bf854027ea3cf3c",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-carpentry-sawbench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b47c1cc19a2a684f1a2d88b63611f4b953e34915fb9b1a66a897761662943294",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-cast-iron-cookstove",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b2698cf24634fe10ce7634866decd6a4086838769b32aa8b8019582442c7b0ae",
+      "kind": "container",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-cellar-crate-stack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2b294088af2d4b8928f912e5900853a76518a54b44983a70e65b9c02cd7c4a38",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-checkered-tea-table",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "258de56847dacb8dbb708dd34eff47e387e98039bad4b8b8788e46bf4bb85b23",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-cheese-aging-shelf",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c7fbcb7014ca84e2ef546f11dabc9a31d5406d24964aaf42fbc79728b8aeb6e6",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-coal-bellows-forge",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "27ad56255112433efd7b555efce0c1f8ee96603c1d25314c978ba7585b912896",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-community-banquet-row",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2212e7e56c4a772bb77eb56fc6af07bed0f7adae9f2c792449bf028af412e974",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-copper-alembic-still",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b20b7a77ed5f6a15671fec22fd994a506da620a3b5f69dc88a1e1c4bf353e96e",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-counter-divider",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "ac355c75441b8840d06db813eb508e7ec61612c65f0f61bee075e3faf9898700",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-country-booth-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5dd3b1859f6c6c66014c223260460adb418a0fb5c76e3c43243b74847afab882",
+      "kind": "wall_structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-door",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4a38f66efbde45cee40a309557f95b274afee9a4919c05d00939da6f173f1185",
+      "kind": "wall_mounted",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-farm-tool-wall",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "885e2419e770586785a04b4e2e8b30adbd4bafd4c162ce723304c8d3f56b80b1",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-farmhouse-sink-pump",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ede5b389ca69b7a388a17649b5112f550d799a7c7f98c0f804fb1249e23e7c67",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-floral-settee-sofa",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4e92f7f21adcc195b71eaad62ef21d9798fda2cfa024076a4d46d8ed6c75fc59",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-general-cash-counter",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b0a66d985f72f4ca3a8d6ee575dd39f58ae895f12fd94aa4282acb80d4a207f2",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-giant-oak-cask",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "461537f0db8850f1d0465bc251570a6c2e7443d37e0a394ca748e22612f3966d",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-grandfather-clock",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d3db55a23b40a26f151305df7696e4aed5ed24fa6f4599055f8b509f4b05e759",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-grange-rostrum-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2d04d7ed571962672b83b6ece5bf669555595e5a735e5bced0805719d102f748",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-grape-crusher-vat",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1608b95b3b42b3639964155d7f2b9bcb4c4bce9e52999b27aca657b066cfcabb",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-harvest-trophy-case",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7115bf94e8100b051919b920f9893850da819e256406c8ed4a9c2bf52df647eb",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-hearth-stew-cauldron",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "23aa85a183859f60ff70f41aaad6f1d5b3a420f6856c05b1ef812c96931ea61c",
+      "kind": "wall_mounted",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-horseshoe-wall-board",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "61b747962e8fba23e593bc7ad187fef8299b0a57f7f77befb2e529d1645ca9ce",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-incubator-brooder",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "78917b8907346f18ba40d3e221b7441a59511fc226e69cc57b4398368be095be",
+      "kind": "container",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-iron-ingot-crate",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2b5e37582b40a8e67f5b30837a2243d0dc3aa1bf50150fde7d4590c0ff6994a8",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-pie-pantry-hutch",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "673db1108cf37ac82f4c03d4cb030931079f5c27da5d2119a4d4e0530aa3ca66",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-pine-wardrobe",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c2d9ed302c704dbaac168bda979c18b6f6d13396e639b892730b11b06e9eb6b6",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-plowshare-rack",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "379e1bc20c478dd9c88faae196705dd9b05efc1e63db6a3ca73ae8a864d01be1",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-saddle-tack-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "09459d34ad862ac8f10349abac6f892ff85d7da5aafe2aa86a88d68d6b6d2a2e",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-seed-packet-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6842e9b51c7513464afa04715e0ffb161bfb1ebd9da072a5532a2bd026a32c2f",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-seedling-heat-lamp",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "73c0b459a7b717f50a088ce433b738debf95284edee43263f808b39c3d3a7709",
+      "kind": "wall_structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-sidedoor",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4f07cb7a3bc61bd000c84f62b230fcf2a3c236973348ce24ec5789634c4e8a3f",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-stainless-milk-vat",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5f007e2377db37026cc3cc753a73e4b31d784ceffd656d54003771e8102bf514",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-sunburst-oval-rug",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8a8f4a3663387dd76fd6c7c396a1796b8756de5f3820490785d3ad3ab364ca57",
+      "kind": "wall_mounted",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-sunflower-window",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e835459ede2c727a44f1c129d38e4e8bd0aec222c0d2c8cc5e1251f5cf93a083",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-tasting-bar-counter",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9d400ec6ace728dd4700a99f8fa5e40acccff44cd17b3262ba498a4349fd88ad",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-tavern-tap-bar",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "fb366e1e941b5b28164c15119c94847ee8c70fbc888ef7c4a41a12f33fd8716a",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-upright-country-piano",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5f41647e60c671140d561c93273e2851b28699e65d4f597c9a9f936c079a369e",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-vet-exam-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "551ee22da676b54f12f4dc91af47cf0c2c1d22fba4f68d96c4ae119e46c576cf",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-wall-creamery",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "270df25d7cd79511683c3aa44213e84a6791b8927a1ef15d02587c58501e36d6",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-wall-smithy",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "edc96d2e45550e0e413badc7e1d20083032bf7ca40ca156aaf6a6f82e6fea455",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-wall-store",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b22f46074333f7c35d27c0cdd9523a3fb330221250ce2c7096c5de57b5d90b35",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-wall-tavern",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b8fabc136a9bc804a44709afd139e6cad390e3aad0c61a345346b7f23698bc3a",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-wall-winery",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "29c12c5bb379307623c723160e83ded0be6718d0e4e8a4fd3be233f02c949e94",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-washstand-pitcher",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7138420dc8bd65c39d60dd0bd7549d286147926114e670111b670a10ba00aed6",
+      "kind": "tall_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-wine-bottle-wall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "81e53055b1ccb240835f00d84c602306fbe43e84dd663a7bd6d911880ece5029",
+      "kind": "low_furniture",
+      "label": "farm_valley/ogv2-f180/fm-f18-in-woven-runner-rug",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9568203fe836e04b288a45177c829ce29ed4df9e0b3cfa7842d24fd93a923cf2",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-autumn-scarecrow",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4e9b831a901b1331d044c0d528f5b74e8a7cd2dee3594c9291461d5060045706",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-bakery-pie-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "84d7e61aaeec33ad29bebdbf78c5eff919fd36b6b4032dee1dc8a7dd075055ac",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-birdbath-sundial",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b5318ef3a3137cf3d6bbe39674f44064fc34ceef4ce2238bda87b7e5f336cb04",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-cheese-honey-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3101ec303f79fad5b29b5d7a167b57c4e9b867ffb5f3f0e0d37661915359427a",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-cider-screw-press",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "14e996b88a6846aa4b29e8cffee9a13b7901633fadad67b4a9b96ec181991fad",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-compost-tumbler",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "62ecb8dbd6e919e448fbc4808766e1713cde573dafbad2ac483219811b54959d",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-creek-fishing-pier",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ef84ea0fbb26df535d6d030fe00fefc0e132835ee5c8fca866f489a16595e249",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-farm-bell-post",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "302ea6a0385d5ef7ba0242a2641e2f27d931fe711e53a455a569f31ec2afbc1e",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-flower-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b7d1d3c51cc857843241642396ccad95e4b6fb6372ead99b284e99f059719198",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-flowerpot-bench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "070b04b122e5de0938de0d1ac0ba0f9ba9b103b81d4f05f8bf5c0292f65a6aa1",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-giant-pumpkin-podium",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0e6898fae896f470dbd3e7f6489abb9e633a4fc3441a0001ae25026b2fdbaad0",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-grain-sack-stack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "61d5f1fdc9941b10235dd5d18a54daf5311ba28056d96453f4ee86ed871ecc09",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-grain-winnower",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "96b6c3d0f61cdf0c09cf98f5a88d3da938d991989f58c7c9dd2dcdca7856e807",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-handpump-well",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ba6fb08d2c4de78a74c6ae7c6eecfa359ca4319c29b216232f523a515b9825c6",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-irrigation-flume-h",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9bde54189fe915e3bda8e24a27faa64d310021ae0302d21393d3c11b2ccdbbfd",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-milking-stanchion",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "235f7978dcfb578e416021dee9839f569ecb042b420f0d65a4b3a663b2f7905e",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-mossy-wayshrine",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "cc7c1583c16666e57c7a23dcc34f9924fa87ed909f55fb30d71211202e650f5f",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-orchard-ladder-cart",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ac1fcf555a52f8e754813cac7e06351e7ebc760b8b8980baed20fd312a2b5421",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-outdoor-brick-oven",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3dbe8242eaaedb8a9c41173b3f98d7c6edc6e6cd5c615c1e1d02bb5508d66cd3",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-picnic-umbrella-table",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d859a41bb822434037d49d38226420a1657036f5305ba37b3179051e6db5b40c",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-quilt-clothesline",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cce50ec583d08ea24db367e47904dfa9acfc8aa3b2ba7e88fb01d28b8dfe6173",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-rabbit-hutch-pair",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "299bffd3b2ceb28abea33cb3edc112b091fae3498722855e16153fe62d190961",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-rainwater-cistern",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "37fce30471d146c321ac1d539882d1865d78ffef1acede9b88faf3aa26b2e92b",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-syrup-evaporator",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "af8505e590863a096c1e7fc5e9f4bf987b87786d5d1991e2d83253f2b475e877",
+      "kind": "front_prop",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-tool-rack-boots",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bde689dd046cca72ac4ef1a00ba30aa21b9b5570f0e87e32098078cadecea010",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-prop-wood-wheelbarrow",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "af7f54f0e8933b5e69545a92b9e080525d8948c7f18675b6ee352a5620ffb238",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-str-country-band-stage",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0c7c2d269175e8eb804df29a84978c93c807fa4e28c160a40ce58ff2932a00a0",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-str-duck-pond-coop",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f070ae307d96375cb1e4b5f8d16f94733e7903eed0ea3bf983821265c75aeb80",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-str-goat-rock-pen",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "413219584f7a52ee0653b9c80e082a443d7e9b40910afdf1924497ad8a30d887",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-str-harvest-festival-arch",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4d6880aa3dd91766b3f5413394b9290c3c47fb38ce5e353da627bb3b8b3024ca",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-str-pigpen-trough",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "2580aba3e1d6a900a75b03ddc2cd63030597e5e8c71fe9d1a2e00da7b7366a49",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-str-sheep-shearing-pen",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e0c5e66fe621a97695355d33005014a07151c89f82c25f075ecbd52cf01f7c15",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-str-stone-creek-bridge-h",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5c75b9006d32a9ed8d05a1b708935580fbf1c3f13015f1c28ae1280be60bf196",
+      "kind": "terrain",
+      "label": "farm_valley/ogv2-f180/fm-f18-ter-cellar-brick-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f351c3fbbb3266533dd4b17ab26ba54097fce4c4c1bc558e70544ef7ef4b8a6c",
+      "kind": "terrain",
+      "label": "farm_valley/ogv2-f180/fm-f18-ter-clover-pasture",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b60807946072c2d5c31be8bde8ccaa2e28b92b9a52e159796320eac36e29a440",
+      "kind": "terrain",
+      "label": "farm_valley/ogv2-f180/fm-f18-ter-flagstone-patio",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4f4cf10c00abe7e754fe6b22416d5a1c087fc4be2f090552727498ed630e4797",
+      "kind": "terrain",
+      "label": "farm_valley/ogv2-f180/fm-f18-ter-oak-plank-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3dae69f65a51b72e89f75356b51a085d991ad1405e0f18eac2fde5d80f0ea1fa",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-tree-cherry-orchard",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "769448b69c7f7ea2001e2873cac09f901b87b70fafbe708a91a088cf5754ebfa",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-tree-golden-pear",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "1b6855bbfb41c173389a1dfadad7d2d1f68c82966191f53594c38114fd1c7643",
+      "kind": "organic",
+      "label": "farm_valley/ogv2-f180/fm-f18-tree-orange-citrus",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b49d16e13f5e35821df8eea3b523c81252ea434816f83ffe7f8e7e9aadc5d3d3",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-veh-combine-harvester",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8fe9f085e69d6eb06276470128fe9b715183378f3a37cddd3a71a505a899eb46",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-veh-creek-rowboat",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8f2f84e51dd17eef93ffae5cc7336da60eec104298ed7ff0474dfd9bf31825bb",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-veh-hay-wagon",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "843188997ac7a586aa52d792264b401bd1e731b9250192b90f5dbb6993163915",
+      "kind": "structure",
+      "label": "farm_valley/ogv2-f180/fm-f18-veh-milk-delivery-van",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9aa110824b18703a3685671cc52848013bb3f929b10a0a0a2e98c4fc2b4f936c",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-black-market-den",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "f36ffa2fa1fc05eba54f533e6feb5c32771da103b69f7000b6500204473a13ee",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-elixir-alchemy-lab",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "90c03b226f6f3fec3f32bd15a3696560aca2726f16e91be7fce2371c0f466816",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-gate-monitoring-center",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "0a67c1d9ccd182bcaca8ab2c1f32abfc9b9de80ecdd68e465879ba36c9dc3fcb",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-hunter-academy",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "a8620edeac7bc652bca36a8d820e1f104c1ca422f99ec6f75e38c6bd86a81532",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-hunter-med-center",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "0595bc4eac470df1a30c53843d10ba10c42a530f0567fa81e6d41917d8f374b4",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-mercenary-pub-lounge",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "4bc7024c64183234df815368f623adc748b4d4e67de6db53a9a23efbd51ba8ef",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-relic-auction-house",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "66e81f98faa4b2d12ebb0e7c57dd3ab857e61b45e45552816ae858a25b888d71",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-bld-rune-forge-workshop",
+      "width": 112,
+      "height": 96
+    },
+    {
+      "pixelSha256": "8caa705c20a72663f8696359769ec82a74deaacca1562141c285c6650a877770",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-ancient-stele-tablet",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3f0945a587873b712e8b673889fe37c207f4bc455d22a81d15cc6e15b788f4e3",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-blood-font-chalice",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e0ae6e6dc73aa9f0de62cb7cab30934c8fb06bb94bd965556046c6aab73c240b",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-bone-pile-relic",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cae011b9dcdeea0b46795724bfff2c85b67f4be038e185d3813a8ca1cbe88538",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-broken-golem-core",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "18e94d76997a68b21e3f45381269c69eda3fc07c1bfc191bb2b27b011f572e01",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-chained-titan-sword",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "55bfaed53afb2b6dd79ad1c9c0184b1bdf35335c2e581d5049223c48abf784bf",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-charred-watchtower",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "9bd9c6e1e10a926382daeec7ff3afac2ab24132892f28af34bd020126338b4a7",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-chitin-egg-cluster",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a4cbd53eebadaf3c043e9f859eb93e7a6a2910f9f392bd0da0f7ed07140ab2cf",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-cracked-pillar-ruin",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6a311544250f53cac5318962b520a8983c614d041813c98d15faa7ae3c6ebd5a",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-crystal-weigh-station",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "04e6663256859c474c1b25aeeaf1627da0902c5edea9062657a6fc30da8e130b",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-dynamite-detonator",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "246f2f1c7a0f9b24156ed984759fc1df344500f6c4d1617e7c336e0214a98c09",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-emerald-mana-cluster",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "82e2683e9642296383bc99a7b4b072ffe4397fe0b548b3f273dd5516baddaafd",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-excavator-drill-rig",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "636f62e61efc25146337be999915acff53860de45417b128376b736397debab9",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-frost-ice-spire",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fd07a5806b139ff9df4818dd08c5089f0490a845c83cdffc1d309d2a32313d04",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-frozen-hunter-camp",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "831f2f7f09e7dd747688985bf9334bd1cf9cf4c09e58418f1ae044655ca89959",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-gargoyle-sentinel",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e30791fcb92a3477ba3d0759dab4bcfba568c69ab40e5274e63f5d7e183f0ea0",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-gold-mana-cluster",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d98344fa6f9028478657548fbee4b970d4ffc9f2d3a669be5577704bbc982375",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-grand-stairs-down",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e784907e4f096578ec484496a1bcd375e84332cd57890a7d08dbe5c12b01494e",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-grand-stairs-up",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c241e70d943368a96f69e996844664046e0d46994e633e34d42a339e7059f8a6",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-ice-crystal-arch",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a8e9d7a400f96a34c1e3e368c8f55b73c200495c24b568db2b5e9133fbf70bb3",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-magma-vent-crater",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b73096e431da96595dc0609f263c74c374faa2fd216b04bf31bc2d831644dcf2",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-mimic-cursed-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "99bf7609ec94b4aa44a9049ab78e756be19b56d982f34193be2418b9ec5d958c",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-minecart-track-h",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0de9ba7390b9c9fa6fe415a187a0ef0ea3272ee709e01d6d7fe480b529c2ca71",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-obsidian-gate-arch",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "157d99422a8a6cb69240d6dca329448ba27057686156dd1274346a5057340e17",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-obsidian-wall-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "50c95c8bf164d739679ffa0dfed5fc125b6c4524b64ab084598498294fa07724",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-rune-seal-pedestal",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "573ba290b633bf1e33064e94c806f4317eae147ce28f0cce9b2ed8fba2301bdb",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-sarcophagus-monarch",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "82fa4ca8709378ec01748bafb43f2104d9e8d72332e27aefc4d1174c59f117b9",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-shadow-obelisk",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d505efc30c791aa53a32084364e7a370d7101a22af9572f460022efddb303fbf",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-silver-chest-arank",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e957302811e61605346f38208182eaacb9c7fbb8f673d52a576069a1c9da0ba1",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-soul-brazier-trio",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "34410cb030ae18d7217a77737be34b697a1690299066da2200dab5e7c6f7c21b",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-spike-floor-trap",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5d0fc1a80c2403fed01815d165597c78aff405f2a2701e0011c4d1846d4dc0ef",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-stone-bridge-v",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "88aee72db58c88358a2697205aa755bbac211dd7119ecdd1737ee4dc3523dc89",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-summoning-magic-circle",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "fa0fe853b5c2e63a0adce1227f3929f895c9591f23999f0a0d2350fff5511bf2",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-void-lantern-post",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "78559b8f25e25542d5484900fa93611632291ffeb38b64b7c91501252eb47557",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-dng-webbed-supply-pod",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e6267f6558a10f8dcbaf9dce64c68e06774ff7ab2a17043afd5fa1a553a70b22",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-appraisal-counter",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c9771b9b9df45cd1aeaf5950cc1d53252f92429db3b7ac7d4cb4e376ab814ee6",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-armor-mannequin-trio",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cd5190ffac6f4c74e0bef85153c958e662b32e7f27f90cc04e6d10e213512de3",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-armored-vault-door",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "21491a643734f2fbacd249ce6c44e08b9b5fbf6330b95bc1ab2762a012f0326b",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-auction-rostrum-stage",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f4eebc2d347c62a8e1c2ed5c46286e8e9938ecf973f1a47c5e6eb431ed017c8f",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-awakening-capsule-row",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "16a39b28544756061b74ea8173b2c1048b2141d2a55ec00fe2005868eacbba17",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-bio-scan-gantry",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9a3ad833912f4c2d7502059bedeb326702967613b1df8ebee8aa3cec78c90fc6",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-bounty-poster-wall",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3ab923d63722eaa1952e539db67c142289f25df45eb8530826f54382ba539de4",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-bullion-safe-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b5b0d260e567f90354a44e24f4d802bd1c0ecd6509d5c872e49d8f808951344a",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-centrifuge-potion-bench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d4084b6d5fae675eae53f49fd5bd03c40d2a2a1a1d63a6b6667343799e82d35f",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-command-podium",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d3b4103e30bb36d0dbf0c4e26785e7e2ebe1286f8fbed0b7258e54095eb36fca",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-crystal-ticker-board",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c9d89ee3f316400c53bc4c9337ebdef2e00f8c36b9d92fd4b7a920bdd1c597d0",
+      "kind": "wall_structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-door",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d9d6e332af092acd367d4184e8803d7e196fd0e8975fa115a2b9bc7effab9501",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-drone-feed-monitors",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4d8a28b48cdee355b7acd6ef49d36ab49dbdc892c02cd34489ce3b6f73941655",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-elixir-storage-fridge",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "04abaefca22818cce4ac3a4f99a76775faf7c8e0a17516004135bbbbfdb6740d",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-espresso-wet-bar",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "90b9961a05048a06883ddde52f775aeca44a9cf4bdb987eddd16ccb5135cf5f0",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-executive-bookshelf",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7da30e6a730f270270418c947493331972d5d7f07ec213e3d3e2c483c06ba160",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-glass-partition",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4fba8795b53693909f2c3bcee6f0ce2d0302bc89357c37c36a851a213547fbd5",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-gravity-chamber-pod",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e95832e6baeea80c3cb4fea1db0c4f9b27b19a2a5090eb0ab8608c2c69dc1a9b",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-guild-emblem-carpet",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "78ce99c5b628c90a5cf2c9bd4cc1ffe91d218e9eb16cc93ff087e1bdec556546",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-gun-relic-cabinet",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3dde9f53ae4bb37012f4399296fbafc3a1a3c4b71941ff374087aa9dc2576481",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-heavy-weight-rack",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "497e1269933e1e9fd856f8b6f6687479548dac9975646953accfc7d15f08e5a8",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-hunter-bunk-pod",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b8fd9377362729e4b8cd022fa32b39612366d65a772f579d9b397731e8f5afb6",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-leather-booth-set",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b133e05c2915530f4f23f656a14580fe32ed9f7f2f3d352cfdd5f224900a3025",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-legendary-sword-stand",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "07098521e425d2845385557914407dc187a0799370e5b68b63de0fda6c8e6805",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-license-issue-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6e4bf241806a7baaef1a3dee1dba022e9f5f0ef320dc87f8872a22be1805b1b7",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-mana-furnace-core",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7d636335dcad30928adad53b88b69dec16a65f27d49c3066694d6a1236786771",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-mana-iv-ward-bed",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ffab4b0a62d4f15e930a7a9a219490c875f3ae1a63c0b62783e7e9e053b40ae4",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-mana-output-screen",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7fda44aa92ee53c0879b149714a5d990c5e96a8998306a0eb5b4bd987a354541",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-neon-pub-bar",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "72c1944a934e19963f7a46a9e4557c954035300816be803e88f5a37727dfabed",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-nurse-triage-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ca9e54a973eb0b2c806f6440dd229b814af28b2e039a1ed9a7c45073859ad85e",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-observer-control-console",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d0ed817b8f3808a8bc93d6ce0fc758d99eb37e978ba811bbb8a307f588ce599c",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-privacy-curtain-screen",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "79dac0b39ba23a7faa9b3e8444690ea34c1616395b63a3333475f59f0c662b29",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-rank-reader-monolith",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a661ef941b7141b79f32ebe8f22e4a70cbb4e082f2ba68cf9343eea44cb19658",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-rune-engraving-bench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a0ff14f68372e01b2ef64ef6190874e7ed32a3316b08ad4848a04e49ea52a1f5",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-sealed-relic-pedestal",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cb0206dd2857923bdaed635d13556e066ccbc1e351057620b6360d39406fea37",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-security-scanner-gate",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ab3a3fb40cca27159af379a16cb70d54ef1b52b72b4c9b2fb7cf679745e2d16e",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-server-mainframe-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bb966fcd4ee8a27fe5308604ccd6467899e52087af9ea123f16f7f46dba87553",
+      "kind": "wall_structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-sidedoor",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "08067c8f03fc6b978baadeaa89548cc8f8fcfe8ca2e613152bbe91e65d8abf4a",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-slate-runner-rug",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0b27258599a4ef1db640afc270a9193a74d98ded736c49ac73fb390157ac82a1",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-smuggler-crate-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5faaa3cfbd8dabaf9b006e4f5f90544411150a35c7329eff88e077778c0fddff",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-sparring-ring-mat",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "09dca83d73057e894afa54f117f726587113eb2c2a55c8ab5114e69af68e23ab",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-squad-gear-lockers",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d3b08e0d52da9f314001cc11e76a38faf38b478af5124f8d047bce5375ff3f91",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-tactical-briefing-rows",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5118e716fd16ce53f92bbc30cc9b1388ab51a976c039270030ce6ac465f058b6",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-teller-glass-booth",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9bcd264b812124aab034e0facc40504a7b029d9cbbe8b4b37cd2127495afe958",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-trophy-monster-head",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cb6122e3ba0d5864ca22d353c36da6b6a482e2b91bf10f8b681552715269a6d9",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-velvet-bidding-seats",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f353314ac4f4fc617e8eb8b992570c99e910f98b7db8ada86a9e0318dbd15c34",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-vip-contract-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c052c4d577759c8ec78fec1b03dbd5e5b8718fe8ac8160b3a643a962808fe591",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-waiting-bench-row",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "bf9a69c6e262d99fcea5ddeb03ca34658d2a18f99b61a1ee3dafda54df143077",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-wall-armory",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "172b94e39f941af1ab767423ee6f1346d377e72bd5fd56eb16d671874c10fc7d",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-wall-auction",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "11220a97249d8738c27f603c01e5bbc6c885cc306ecb128aee0b5a2876bfdebc",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-wall-clinic",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b515a6bd3b56e4f488ac7f0897e21a2c1bbc3178f5adc2900f60ffaef0e3abac",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-wall-lab",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "37e260151ab74c3ee9e8a745ee3134bafe0d158249ef981c1d545db755353088",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-weapon-wall-display",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5815d86a1358071bfbc45442b96a129ef88f9a9d54715e5804a2323a2263284d",
+      "kind": "wall_mounted",
+      "label": "hunter_gate/ogv2-f180/hg-f18-in-world-gate-wallmap",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0a454bc48a0dd5f19ae1dc1f3758e98f06e8fdb11d0736ad25703b2ec31d4fea",
+      "kind": "low_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-academy-archery-target",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9c7b917226a29561b8d7a8562101e06b843682079e3dedfc3449b23b21cfdd54",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-awakened-statue-plinth",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "278f4e000395f051bfc705fa39ebf7264c68ceccc44d6b473a552725ca55e780",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-broadcast-tripod-rig",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7a6c305d15cebaee065632df11875fe2600a18ee31768494621af353473cff7c",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-decon-arch-shower",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ef418fd98ec24febfb374efb91dc008a29d8cfe735585725ba4a10fb11590a5a",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-diesel-mana-generator",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "05b2a04007aaed66bd2a09ff1441b6cfac6de85ae52097865497b26bc1c7f843",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-drone-dock-pad",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a93be4e9e9596f48293e5225674653dba9fb0d308df9d26a25590f86743813d2",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-field-stretcher-station",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0885ce763332264ea735fa2416440432e351ea36d2dfd8bfa354051d565fcd86",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-granite-planter-bench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9756914652753b2d4d05f30daa1f767eb66899748b5c8d41cfb3be982514a96b",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-guild-flagpole-trio",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "1ad1a5d85e89e9dc81e906014073dacf22142eeb363b69a6cc217df28ee3921e",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-hazmat-suit-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6d563a8196afb6b0f70f4b4dd746fcb55d5e190a4b757c5a32dd76059627448f",
+      "kind": "tall_furniture",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-mana-barrier-pylon",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "66ae9c4b717d1500549a33810318c11a4cb58423d6c9cf973bfcbfe8ff7ca311",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-mana-core-crates",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f08d4a8ab49ba980a09b5aca86a6a9b2caf6ed1a42242ac5500ceced631892f8",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-mana-fountain-plaza",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "5d233425e4b1af901bba06695857b37b0d21c1f443146a85c0fcc20948606b41",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-mana-radar-tripod",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "a27565c6d481ab362c5422ab6c04fc5cd3c9e31864e55c603c8868a89ff03dbe",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-mana-turret-empl",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "79679e9a14ab56680711c9ab92d49a8f507801b4646a1e167036372e0d69aaf2",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-memorial-cenotaph",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bb5cefa649adfdedc15bffc355e0cc514092160cb8b26d7f704c1538f6f10f87",
+      "kind": "container",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-monster-corpse-cage",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "023cd967cb7701db3fd18a593565a8d439a52f1e66a33a204f25fe8ef159255b",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-portable-comm-console",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c84f28bdc2931461fdd8f1fdb175ecc2cf507a223bae7d145d6100af1dec6f8c",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-potion-vending-duo",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9601032f4376d5f8483a08c6fd97a3e0310ac6ac515f74a7a41129ce461f3f44",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-press-camera-van",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2788bab4e48def65fc4f9132b0616bf7301aed40911612e8c4679107bc339320",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-street-lamp-banner",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7f258f466d972bb53072ed5633d320bab23d919f908bd47ba933c05daf508efe",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-warning-holo-sign",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "9e83009ead04966664400b9fe07fefd982200ec33d6a0ee015b53279ec5a1f3c",
+      "kind": "front_prop",
+      "label": "hunter_gate/ogv2-f180/hg-f18-prop-weapon-field-rack",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "31719cbfd2b574f5f0554cfb79ac8b07130c66048b5bc09fb5fcf78601495d67",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-str-blast-wall-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "65cc42b10914a28376e52d3dc6de93b7f609a76698eb8f5c8d8b12e216dbab84",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-str-blast-wall-v",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5701c1a2eeb23c3174cfa24574ff0febb228f43edac9e08647f439271dfa8ce4",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-str-gate-containment-arch",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "ab86fa627da50a8f8b2a4580f48c21b6e26a105b62acd891cdfb4f24f4845a97",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-str-gold-gate-national",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "82f8c99589bcc522369a4e20bde2da57e256594427dc9fc0a2619d573ced76ec",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-str-purple-gate-chaos",
+      "width": 64,
+      "height": 80
+    },
+    {
+      "pixelSha256": "0abb3b6625e28c8d69f5c306be24ed7741f60c25e244f8de8a8822e67cfd1ee4",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-str-raid-command-tent",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "d4afa75330e20db8ff1d08943807af18a4dab93f92da17757d470eef4d87eeb4",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-ter-containment-tarmac",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "aa2211263a2e18a64ceeb94d10cd8165405c933bc0cea90ac077cd7fd7f75278",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-ter-crystal-cavern-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "08edf53f174d280efda2cb3f148d21b1e03bd0a0869f604f028e65e7ffa4b5b7",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-ter-guild-parquet-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0688138bd1f5027154d437c018f8a0fca909423b81c1862553fcee98c49a2987",
+      "kind": "terrain",
+      "label": "hunter_gate/ogv2-f180/hg-f18-ter-sterile-lab-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ea4392be7f2094c6d3931b373c5d80e7affbbddc0dde0371333fbac11f1fd25a",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-veh-armored-apc",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "780bdb17df899e1fc31fc7739f54d16882542f66b0146a587e9fa0a2228b5237",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-veh-guild-supercar",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6675a9d69a67a04fdb24f132cfc4fd3a0259360be85ea63d2cadbe9bb08c1838",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-veh-mana-ambulance",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "62f4af3c5f601aadf960b097372634072345c9f91c3a6da085411f34b1f7d723",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-veh-raid-equipment-truck",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "58f8f32bcb3cfa53c343a7ab76a9ffadf397f9be3507a0ec00ebceb18380d67f",
+      "kind": "structure",
+      "label": "hunter_gate/ogv2-f180/hg-f18-veh-recon-moto-pair",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cb656a95466c2194220dac2fd8f19f83fd14be69a0b77ca79fcfab61753abd21",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-bamboo-hermit-hut",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "9d693ff5185c7f4f66190042526270e79f767f0da527f3837cf82bf05d82c61e",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-barricaded-police-box",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "5dead4b5d5f515a61d36608f72494c15f4fb63f001890ab94ab3f3aa947625fc",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-fire-rescue-station",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "7aa9e3780d32be35bb259d4a825f6757cb7c38700cf5d333597e2845d0d0fc23",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-funeral-memorial-hall",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "e0ecf8cd56952da51521b83edba89d96d8cd36cff509269ec91ef6f652d6c681",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-mountain-bell-pavilion",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "946ebc4d1e38ed376fb9b7cda62517fce5773a6d6125e744cad7cf9ec1c11ec0",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-occult-bookshop",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "591177bef88978ed65b1361d388edbec090dc19a53fc8d885eba60ec19c96c46",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-quarantined-highschool",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "a485f467bc2eeb242775dabc95b8f27228eeefc7a6fba822daa72f8d287e9147",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-rooftop-survivor-shack",
+      "width": 96,
+      "height": 80
+    },
+    {
+      "pixelSha256": "a778cf70bc5dea352732c299e9396cd6fd4d8d47d2286303408ce12b8e10d28c",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-sealed-pharmacy",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "fe5f59487919e95548a8742c7b5843642107f233526b1982a30440c80924afef",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-bld-shuttered-convenience",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "pixelSha256": "cd031cf6e3c84b6bbe008d9f27f179ebc947eed34333b6be347470a83de3a174",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-anatomy-model-cabinet",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b09f949ec40cff38e5f3d8f21fc27234371ca9272fdeda9e173bb7fd822645aa",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-apartment-iron-door",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f8d51e22fe6c9aea5dd86677dfe9903f49a0cabcf725c2ead4bd4c83a8e0a45c",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-atm-kiosk-smashed",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0c49635d41e642e52f7e48e83a6b89c913683ac911484f5e185f0bd5fa9634c1",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-biohazard-autoclave",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "496bb9a564530674026ec19a16377c41e996db64baeb91c084665d9c3f3e46b3",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-boarded-window-wall",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "283a5f99ae8a37ca6c573aa675c6267dbd9b9234700ae8dbc24318a4264185ca",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-brass-candle-stand-pair",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8d76b3074728ef2c71228306954fc27e50b10939129e9303499fa004d88c90fd",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-camp-stove-pot-set",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5d1de1acb79cb847a9dfde36517ef57212414cbb6e72a066f08afc71e7369d2d",
+      "kind": "container",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-cardboard-box-pallet",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a5f7c02f32e4b9bea6150f6840c2c34bc01f1f059c448f571f604cd3cd63151b",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-cctv-monitor-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "948af216d11ed8cdc379facb28551621d213ce403bd50daa5da661768a1d1a33",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-chalkboard-podium",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "819fa84f5533e841cc0c4bd4a6791db882752a42e90855112df1fe26a4782d9d",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-cleaning-broom-locker",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "23da8d43cc7ab67350b58dc5712a54e833572cacae21d29bc70113178da860c7",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-closed-wooden-coffin",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1e0fe9910be6cfadc1ab1ce5216e28779142b04ab6f8eeee24e96f75cf3ca6a2",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-convenience-cup-noodle-bar",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c005528b033da2058e50424cf5f25986d7d6114456d125266491e79122343fa5",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-craft-weapon-workbench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "561fddec0e22d392d6e63e05c41bbc898f40f7ba25f4fd10be328cef37a45913",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-dairy-beverage-cooler",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8e0c4e2910c130ca8fc73813f8060936287b8b52012fe3bd2f0a77fa1dd877f4",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-desk-chair-barricade",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e243682f162882a9866647389dab7dd7aea6cb4a3c53947cd1cc8b9544b19874",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-divination-coin-cushion",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "08574f3ef71124f53e589d5f0a5d9957d1c974537c078cee02ff859949662b3f",
+      "kind": "wall_structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-door",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c3f8cfd6db6a4f18c225f0c5fab7eef9623c579a20917b10627021d9e42a5979",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-emergency-generator-in",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4f8a2782b0854bbc988bc6e6ad2de1e8db50200fe9a1b16c8d8a480536d78db1",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-emergency-mask-cabinet",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6a017bf72540c97de3f8e14bd83a51cead317313004eade3e69224f60f15bdd9",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-evidence-steel-cabinet",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fd8bff511017a22e3aec6dd56e893608a871bbce4ecef3443a2b930c9b6381a2",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-fire-turnout-gear-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d5807e48f642eb6d527afd257a2ef48c3b12152a87900d5444b85b458b9f104e",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-folding-curse-screen",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e9c56ea3e8f8c16f244980adcb5da43329b6d4f28cf8fb4a669ff29739d9eb36",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-funeral-altar-chrysanthemum",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "02875eb28beceb3225b5481c165d67f44785a7b4f6e9886dc58bff3aef6ff785",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-gun-riot-gear-cage",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fd917488f504d1e15e9f799011aad0ab70bf83cf9b1fc7dc81a6f040764696b7",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-gut-ritual-straw-mat",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "0fb0ed2dbd2410b4e3fddc9451efcadc68398b4c9ca4d83faa7e01cd6353b087",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-holding-cell-bars",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "47dbbd97eff5233928598990b1c0863a712dea60e05bed1953d04c19c66e05a1",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-ice-cream-chest-freezer",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "039b82be85c1db689e09b20f94e879d1f06a1e1806ab75e53ce5a93570f6c26f",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-icu-curtain-bed",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "721746cfee2004e9aa14407951fdf1c256bf78ab716ebb83b420c38508c3a945",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-infirmary-cot-screen",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b2c07f7db00122cbe8f92bcbd8dbb58b5eb8c877c8a79c53af8d78ea4cf4fc27",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-interrogation-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "df770205a1a3ee2aebe5a0d9e0316d5c4e8d9988461a45a49be5bc471b41ebfe",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-kimchi-fridge-pair",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b105a2485c26a383196f27ecebc8a82ea412a84066c64349d43e1ef3bdf4f6bb",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-mart-checkout-lane",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "53e41462e479abc3356931aecbdae97c0166d2ec5a01eeaf808e4c04afd5cc4a",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-mart-security-shutter-in",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4f10a7e85bbffbfe557c841591c56e005666ac8281b74bf5213a92269f629c80",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-memorial-incense-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "41388f68694cfc7f2cd5204c3d03d294dea4bd1c8ba617ed11122b5218add6bb",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-music-room-piano-bust",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6fb5dd9bca836233269952f4ebf25338689e81faefb423d33e1a5fbc224ff7ee",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-occult-book-stacks",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e65baf845b23e0ce4addde77608fc2176368fb843558af6b604fb4d47b62aae2",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-occult-circle-rug",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3796c9f4e0318755ebdf04727c2065c98b855e1dcbf32465ea2b971f53e74a37",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-ondol-low-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b4dae5e34400ae7f024ec25c06719ed99763a0fa31d25a76ce2cca6dc784a10a",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-pa-broadcast-console",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ca8855792dbde02d5ae0ff90d0386357a8be439790431ad600e1cd136ae97420",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-pharmacy-herb-cabinet",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1a137a76e95f4d5727f84f11cfc1d7f843478ea2d655e73fb856e0183a45aea9",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-pharmacy-pill-counter",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "431c86678b3fff79110b19e4278e1475a1bd83b74c47666bfaf41884e7be0185",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-police-dispatch-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "720734d7608fe1d0a6f4d707693cb0884efa407a3adcaaee5bd596d09c770728",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-portable-water-purifier",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "715e84542564687d13eecc4e95f876be6443dff1b12379dc9b401ad3dd3c7532",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-quarantine-map-whiteboard",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "aaea84eedf8000289165dca1269c33e573957f3c973fb76768fad8effeaedd48",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-ransacked-gondola-shelf",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8afbc48f1379905357962336bf7756898dcbae073f269a369958c2a6686bf6c0",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-school-steel-lockers",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "29bec6eccdda6dec22e43f749fab49cc05822d3e4279b76516fbc821337a07b0",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-science-sink-burners",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4d45800cf10e23bd684363f0c5e32374ec501a91089698ff030a8f3c05df65d1",
+      "kind": "wall_structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-sidedoor",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4974137673bab681b561d2266c44ab45f5701fdfd9d4038b1ef77aaa8d505719",
+      "kind": "container",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-spilled-rice-sack-pile",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3f451b4549a659bdb250954d78f762513d743fac60148533a5ba556a9c18ebea",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-spirit-bell-sword-rack",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7ebffc47d2a4dc759031c7a512bbcbd04d077c90ff45ccae683bb5b34179b796",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-student-desk-cluster",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "90bd9b3b22de4f8fdefd1215ea76b6e978030cfa2c8cb0c2c1e56b486d264c44",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-subway-bench-trio",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "531dcea776d1f0b8be73ead1a9290e4c337a76743c81230181e28a3043d850b3",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-subway-route-wallmap",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "039fd9eec52b3fd6f640b7f2594cad2964197a891764803e03d9a15d6d422994",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-surgical-tray-cart",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c1b71d64c05ace11b5053d6aba769d15cae5906c7edacc5fc736a980689280d1",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-survivor-sleeping-mats",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4a714ef4352a8bbcc4b24761639ee80a92d8fa243869f6af794dd421b4bad7a1",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-ticket-booth-shutter",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b09d733d0710a8ee0b06f0d4c08edaa93c24868c72642c20250fa2e2854bffb6",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-toppled-shopping-carts",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "dc11fc7e7725e1a06ffbafe87b9d10863d17ecd8fa6639677654f5130d1a20ec",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-trophy-shield-case",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7c639530e69b895da5d2b0ba191d2e72af85c246744435f769a4797142a95833",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-vaccine-centrifuge-bench",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "428ee64456af6648938c3f88980ef919614657af01363095bd239f3218650eef",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-villa-shoe-cabinet",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "65e7ca6963dd7cbdbf810dfe3a86adc21aef4d4fea97433e565904be8d5b0c42",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-wall-mart",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "263d9f61ab4d62778b03ea4a934a45a78e48e063f6f6b1685ba1a9edb313942e",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-wall-police",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "039d549ccf2d8a23530eb81a88745d52d74545e75c34dd807083593997fee211",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-wall-school",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1596d5ddde02abab50e61ee5bce9cccdb10d71a52fe9c6c7e6e9bd21834aeb4b",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-wall-subway",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "86fe878893e5caa7604db0efa0313fee05e35e1be71b840ed96cf3b27db1791c",
+      "kind": "wall_mounted",
+      "label": "occult_zombie/ogv2-f180/oz-f18-in-xray-lightboard",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a5f7520ae1ab2cb68d81f89b5bc71493d3c366468b01cd94c91070c2a0e5e18b",
+      "kind": "front_prop",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-abandoned-luggage-pile",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "dfe29a7873fd3c562f127ef59105b1323a9f521d7f45c6799f98f371d2c00a4e",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-ac-outdoor-stack",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fb7bddc04c51433146c31f68ff9bcd673c5715f2bfca1754af417d688dc7d2cd",
+      "kind": "container",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-alley-recycling-dumpster",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ab3dff40fd604c288416abeebb26ec1be7b5d1c360dacc83478978302f7c3cd9",
+      "kind": "organic",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-bamboo-obscura-grove",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "f79328d7d6afbd1b89308e3115ddc020816b78aecd3d0da04bf15df69801b00f",
+      "kind": "container",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-biohazard-drum-pallet",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bc049b325536833aef03fec1d9f574dace3b5632b8e97f62b3fc8ffb9e27fa40",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-bloodstained-gurney-out",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cc58dc74dc20ec3179a26f60a371ce6008f99fd7cf938c38b3d3abea11bae1ca",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-blue-rooftop-tank",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b8596c771682e60b617ccf48e191bb6f58205166546d918b8368a420abc74c2d",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-burning-oil-drum-pair",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "9db5659167b99a84179ddb6c2370c61dcb6a6b87e895e0959cef19f2c07a571a",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-bus-stop-shelter",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8769773110a554dcfd21d5b6debaa4eb6bd68f6ef6d54fa605f88275b7fc845e",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-convenience-parasol-set",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f8c60ad64767598948220821ffa668ae8232a8871666d9d8f11f5740d9885149",
+      "kind": "organic",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-crow-dead-tree",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "a50b8dc3c90150a0ef13dcf648fc905a0540db0f2da0263baa1d21c07c2f1f63",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-cursed-mirror-stand",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fcbd0dc4c801408ff2fd0059c075a266387d0786ce3f419c45ff5060adf44337",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-cursed-scarecrow",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bfb0efb9331664dc7a994667f0b9a12f385aa2df1510bde44669de7eddad74c0",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-decon-spray-arch",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6641ce0c5ebd1e7f41fe479986a0271e61eb9f6a51108fe95f6048a1e0f4bf5b",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-exhuma-burial-mound",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "154fd46536bd8ee7f7e9fdb7b677989565ec7ba1bc4bb72f3445d847d25c8305",
+      "kind": "front_prop",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-fire-hydrant-hose",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "816bdb50489c31792dd003d1e0f5c1745cbc10f79935cfac979ca2d537cbe840",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-five-color-flags",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b1bb91e9699ba93f630f970146302a48732596dc17420e1edf3e2ef20570d2f5",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-floodlight-generator",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4541a5025631821248d600dd8846945d9d60138a6ba739bdc7fb7143e48198c3",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-funeral-wreath-trio",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "29b3d3eacd5d82359102f9ab739eb06b47de927b3bb423c40141f4efe3e7ce44",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-granite-tombstone-pair",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "366ebb208030134e624b356323f6013d608b5b43712e4545a674bcd3b1faac96",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-gut-offering-table",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "48d1e133d8dd2c4af32c609be374233c5f682c8c21685a8910be6d2162774682",
+      "kind": "container",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-lpg-gas-cylinder-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8cbf8a5321c0f5fbe506013168b64c11801a4a758efd2f7782ed49168c8a3aae",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-manhole-steam-barricade",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6a45f7e75005a3830308b574b9b647b10be2c3d8c86ad68fbcbe5ff1ad34f227",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-missing-flyer-board",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e100b6d7800644f08f0577141bd876b8a5e481efc5c3e8bd8a82e8fcdb6628cf",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-onggi-jangdokdae",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3ec825cf7221535a73621e53f40dbda538d2ba2821e8bc4f9097dcf322b31673",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-payphone-booth-eerie",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "25b0becd8082b884dce45430db27338061f89bf5c8f46f69a9de34677fb08b4a",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-quarantine-triage-cot",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4cace47dce22878823ccbc101775a77c32ea27ac9e489919fa023962e61dd3bc",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-quarantine-watchtower",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "485648e0fe93f2a5477920499e5eedf8a71a483573de679caa14f505fec100d0",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-rainwater-tarp-collector",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6a40e6a45dcf641ada0d4b8d0b733958034fe33673e8c4fb1480afca3c928734",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-ritual-drum-buk",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f98ed4075dc81379ffef8764150ed1a1e8a5b219146b02826ab3e191d59c26fc",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-ritual-fire-brazier",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7c577749e7c7e1d21a3b28c285fa2534b4f04d609fa78f0503a4f3567dbb53e7",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-rooftop-planter-garden",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8be1c5889dc73ba5ceba2f98ae436f6a260aab7cbf026fc41c210a16403ecc85",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-salt-ash-ward-line",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "9591df37c3d2fff25b1acdc8ee53d22aac1d86e95b94b0941d6c30d841d9eb23",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-school-iron-gate",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f577971bf3c55601b1df868f7b810c6efaf45031732197c33561bd5796273497",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-school-statue-plinth",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fd552513b07457c86b6312ce1c365f9ec5ade60dbec2bb8892fee139f5068735",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-shopping-cart-barricade",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "835c30bb35a3c314c559a59f35270068324f3608258bfa6b46272a2fa656dc93",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-siren-speaker-tower",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d088f73d58bb047dab40a0e0a988181c3218e613948112ea2ce8c78c4d5f58ba",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-soccer-goal-barricade",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e7377a8e46337e56d3391a3e61fd8f85a4ed596d76ea45973ca1d934c2f291b0",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-sotdae-spirit-poles",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ebeb1b01423d79faf4b6ec01bdc61821d955f144c5df22b9cda64003c5b3487c",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-stone-lantern-seokdeung",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d2a6f9f4d44580df11866932ee4077d13399617bbfbfffbf9f699e9fd7b31d37",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-stone-pagoda-cairn",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c240f3c8589fe840056df6e8153c3693697670c04b19b65398f257a235850772",
+      "kind": "front_prop",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-straw-effigy-stake",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "374617c47f6cc4d701a0d262592c721c3e5f2039796be8b989d4810d9b04f5b1",
+      "kind": "low_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-subway-turnstile-row",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "332f3df5f2228084f5b71512b893fdd91915430af80f05d54714c99fd4474541",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-utility-pole-talisman",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "b11cdff8740c2b9c8fbd3534e68975b3d0ea76aadfdb4793931489ffce623735",
+      "kind": "tall_furniture",
+      "label": "occult_zombie/ogv2-f180/oz-f18-prop-vending-machine-smashed",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8e433bd78604f4c6010807a3381b87617aa0cf13edf6364e16761e1fc0078470",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-crimson-hongsalmun",
+      "width": 80,
+      "height": 80
+    },
+    {
+      "pixelSha256": "478aae2e5d57ab291fdaa48915de3a1aadbcbb543d5378f2a85c02f9bcfcaf5b",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-giwa-stone-wall-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "19a2532581feaa2e760b4e69c8dc9179629db2343589b460444acd34c3b24621",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-giwa-stone-wall-v",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b04f9845aa7023504749d2d76ed16db45b53310f3c22402c0eb63a093e54a6c9",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-mountain-rope-bridge-h",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bd2c9bdf6d6f4f380341e4c56fc9ef6977dba7b874ba5d5dafbbd6abb43c7fe1",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-mountain-stone-bridge-v",
+      "width": 48,
+      "height": 80
+    },
+    {
+      "pixelSha256": "9937453a46562d04cdf404d30bbe8b2d863d1e54813abd13f6ead262ef2fb1ed",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-overpass-barricade",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4c6a62ab20cc5f5d01a312a3083c8510974fceec880db6437455c2150e5ee250",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-quarantine-fence-gate",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6e04ca52b866216b67c325f747268b9f4e9aed3209972b4b2e2177d9ac04644d",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-quarantine-fence-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c69d382d7f71ce43d56c53a168f2612ce9e065c07b75bbc5e2180702e715dcc8",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-razorwire-sandbag-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0b1114d1a61759428f7c77ca145efa0de1795e8c899875accead5c4a2f4200d8",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-razorwire-sandbag-v",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6fa6df7d387302dde026d5d48bd37b8fc491eaeb000579753cc5d91d424506f5",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-str-sealed-tunnel-mouth",
+      "width": 80,
+      "height": 64
+    },
+    {
+      "pixelSha256": "452e9b059db4f36281d6a5dada36c26490b0658efa27f41066291979c6568252",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-ter-cracked-sidewalk",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "082bdfc68cef93ae92def9009c858e9c70b9f2f548d6a8997084434bb07b9f4e",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-ter-pine-needle-mountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "da2d9ade6024e2a7327cdb0b285e3ffdd099647d8ffd4ef0cbdef866baac9e73",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-ter-school-wood-floor",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "e7f65159d92de07c64bc30b14bf969ea07eb24f550ec7585784401695a2ebf02",
+      "kind": "terrain",
+      "label": "occult_zombie/ogv2-f180/oz-f18-ter-subway-concourse-tile",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0091b6ed39ceb48f5b5dee61877d55a826ffa591753c7fdebeaca40321641434",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-veh-burned-taxi-sedan",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "26b9d16ca8634e409b6852ab3a49ead998a5a4b049b2bd87a58f36ea3e4571f3",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-veh-delivery-scooter-duo",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a52ecc65660cb604669ff6af6f4f6bd382cb372df1ff3ecae0cd2905618d52a3",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-veh-military-decon-truck",
+      "width": 80,
+      "height": 48
+    },
+    {
+      "pixelSha256": "04d851fdd185d5de0d261496e4a4a9d0852994d0f3095df3a94ad8b4f37a2734",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-veh-police-cruiser-wreck",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "11d798d1e748a8464827a69b8c302cdd82189364e8ff5f0a5a5273fc57d94d55",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-veh-quarantine-ambulance",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bcc1585cde8d24eb17eafe437dbd77051fa1fb6c54f3ddc7ae7d0ff214b53680",
+      "kind": "structure",
+      "label": "occult_zombie/ogv2-f180/oz-f18-veh-quarantine-bus",
+      "width": 96,
+      "height": 48
+    }
+  ]
+}

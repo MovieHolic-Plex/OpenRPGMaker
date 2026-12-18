@@ -151,24 +151,27 @@ export function parseAgyQuotaWarning(text: string): string | undefined {
 const OPRN_TOOL_PREFIX_RE = new RegExp(`^(?:mcp__)?${AGY_MCP_SERVER_NAME}(?:_|[:/.\\s])`, "iu");
 
 /**
- * ACP 권한 요청(`session/request_permission`)에서 우리 MCP 도구만 허용하고 그 밖은 전부 거절한다(실패 시 닫힘).
+ * ACP 권한 요청(`session/request_permission`)에서 우리 MCP 도구(및 허용된 세션의 내장 `search_web`)만 허용하고 그 밖은 전부 거절한다(실패 시 닫힘).
  * - 도구를 연결하지 않은 세션(`toolsEnabled=false`, 보조 `complete`)은 어떤 도구 권한도 허용하지 않는다.
  * - `title` 은 에이전트가 쓴 표시 문구라 신뢰하지 않는다: agy 가 알려 준 서버 식별(`serverName`)이 `oprn` 이거나,
  *   도구 이름이 `oprn` 으로 «시작» 할 때만 허용한다. `kind: "mcp"` 만으로는 허용하지 않는다.
+ * - 내장 `search_web` 도구는 `serverName` 이 없고 `toolName`/`name` 이 정확히 `"search_web"` 일 때만 허용한다(`title` 은 보지 않는다).
  */
-export function shouldApproveAgyPermission(params: unknown, toolsEnabled = true): boolean {
+export function shouldApproveAgyPermission(params: unknown, toolsEnabled = true, options: { webSearch?: boolean } = {}): boolean {
   if (!toolsEnabled) return false;
   if (!params || typeof params !== "object") return false;
   const p = params as {
-    toolCall?: { title?: unknown; kind?: unknown; toolName?: unknown; serverName?: unknown; server?: unknown; _meta?: { serverName?: unknown } };
+    toolCall?: { title?: unknown; kind?: unknown; toolName?: unknown; name?: unknown; serverName?: unknown; server?: unknown; _meta?: { serverName?: unknown } };
     title?: unknown;
     toolName?: unknown;
+    name?: unknown;
     serverName?: unknown;
   };
   const server = String(p.toolCall?.serverName ?? p.toolCall?.server ?? p.toolCall?._meta?.serverName ?? p.serverName ?? "").trim();
   if (server) return server === AGY_MCP_SERVER_NAME;
   const title = String(p.toolCall?.title ?? p.title ?? "").trim();
-  const toolName = String(p.toolCall?.toolName ?? p.toolName ?? "").trim();
+  const toolName = String(p.toolCall?.toolName ?? p.toolCall?.name ?? p.toolName ?? p.name ?? "").trim();
+  if (options.webSearch !== false && toolName === "search_web") return true;
   return OPRN_TOOL_PREFIX_RE.test(toolName) || OPRN_TOOL_PREFIX_RE.test(title);
 }
 
@@ -198,6 +201,7 @@ export function createAgyUpdateHandler(
   let afterDelivery = true;
   let text = "";
   const toolNames = new Map<string, string>();
+  const nativeQueries = new Map<string, string>();
 
   const emitAssistant = (sessionId: string, blocks: LocalCliBlock[]) => {
     if (!blocks.length) return;
@@ -216,6 +220,7 @@ export function createAgyUpdateHandler(
       afterDelivery = true;
       text = "";
       toolNames.clear();
+      nativeQueries.clear();
     },
     snapshot() {
       return { calls, toolCalls, text };
@@ -235,25 +240,41 @@ export function createAgyUpdateHandler(
         }
       } else if (kind === "tool_call") {
         const id = String(update.toolCallId ?? update.id ?? "");
-        const rawName = String(update.toolName ?? update.title ?? "tool");
+        const rawName = String(update.toolName ?? update.name ?? update.title ?? "tool");
         const cleanName = rawName.replace(/^mcp__oprn__/u, "");
         if (id) toolNames.set(id, cleanName);
         // 도구는 «끝난 때» 가 아니라 «시작한 때» 센다 — 쓰기를 시작하고 아직 도는 중에 일시 오류가 나도 같은 프롬프트를 다시 보내지 않게.
         toolCalls += 1;
-        const rawInput = update.rawInput as { name?: unknown } | undefined;
+        const rawInput = (update.args ?? update.rawInput) as { name?: unknown; query?: unknown } | undefined;
         emitAssistant(sessionId, [{
           type: "tool_use",
           name: cleanName,
           ...(typeof rawInput?.name === "string" ? { callee: rawInput.name } : {}),
         }]);
+        if (cleanName === "search_web") {
+          const callId = id || `agy_ws_${toolCalls}`;
+          const query = typeof rawInput?.query === "string" ? rawInput.query.trim() : "";
+          nativeQueries.set(callId, query);
+          emit({ kind: "native_tool_start", id: callId, name: "web_search", ...(query ? { args: { query } } : {}) });
+        }
       } else if (kind === "tool_call_update") {
         const status = String(update.status ?? "");
         if (status === "completed" || status === "failed" || status === "error") {
           const id = String(update.toolCallId ?? update.id ?? "");
           const startedBefore = id !== "" && toolNames.has(id);
-          const name = toolNames.get(id) ?? String(update.toolName ?? update.title ?? "").replace(/^mcp__oprn__/u, "");
+          const name = toolNames.get(id) ?? String(update.toolName ?? update.name ?? update.title ?? "").replace(/^mcp__oprn__/u, "");
           // 시작 알림 없이 끝 알림만 온 도구도 한 번은 센다.
           if (!startedBefore) toolCalls += 1;
+          if (name === "search_web") {
+            const callId = id || `agy_ws_${toolCalls}`;
+            const query = nativeQueries.get(callId) ?? "";
+            nativeQueries.delete(callId);
+            const ok = status === "completed";
+            emit({
+              kind: "native_tool_end", id: callId, name: "web_search", ok,
+              summary: ok ? (query ? `웹 검색: ${query}` : "웹 검색 완료") : "웹 검색 실패",
+            });
+          }
           emit({ kind: "acknowledged", toolName: name, ok: status === "completed" });
           afterDelivery = true;
         }
@@ -276,6 +297,7 @@ function spawnAgyAcpClient(
   onStderr: (text: string) => void,
   onRaw?: (line: unknown) => void,
   toolsEnabled = true,
+  webSearch = true,
 ): AcpClient {
   const plan = planSpawn(binary, buildAgyAcpArgs());
   const child: ChildProcess = spawn(plan.command, [...plan.args], {
@@ -306,7 +328,7 @@ function spawnAgyAcpClient(
   };
 
   const handlePermissionRequest = (id: number | string, params: unknown) => {
-    const allowed = shouldApproveAgyPermission(params, toolsEnabled);
+    const allowed = shouldApproveAgyPermission(params, toolsEnabled, { webSearch });
     const options = Array.isArray((params as { options?: unknown } | null)?.options)
       ? ((params as { options: Array<{ optionId?: string; kind?: string }> }).options)
       : [];
@@ -423,8 +445,9 @@ function openAgySession(
 ): LocalCliSession {
   const work = emptyWorkDir("agy");
   const binary = options.binary ?? "agy";
+  const allowWebSearch = toolsEnabled && options.webSearch !== false;
   const toolNaming = toolsEnabled
-    ? `\n\n## Tool names in this session\nUse the connected '${AGY_MCP_SERVER_NAME}' MCP server tools for every editor action. Never invoke shell, terminal, or local filesystem tools.\n`
+    ? `\n\n## Tool names in this session\nUse the connected '${AGY_MCP_SERVER_NAME}' MCP server tools for every editor action.${allowWebSearch ? " Use your built-in search_web tool when web search is needed." : ""} Never invoke shell, terminal, or local filesystem tools.\n`
     : "";
   const systemAppend = options.systemPrompt + toolNaming;
 
@@ -452,6 +475,7 @@ function openAgySession(
       (text) => options.onEvent({ kind: "stderr", text }),
       options.onRaw,
       toolsEnabled,
+      allowWebSearch,
     );
     client = spawned;
     const init = await spawned.call<AcpInit>("initialize", {
@@ -752,7 +776,7 @@ export const agyAdapter: LocalCliAdapter = {
     const session = openAgySession({
       mcpUrl: "",
       mcpToken: "",
-      systemPrompt: "Answer concisely and follow the user's format instructions exactly.",
+      systemPrompt: "Answer concisely and follow the user's format instructions exactly. Do not call any tools, including web search.",
       ...(options?.model ? { model: options.model } : {}),
       ...(options?.effort ? { effort: options.effort } : {}),
       ...(options?.signal ? { signal: options.signal } : {}),

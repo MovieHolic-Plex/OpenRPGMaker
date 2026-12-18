@@ -1,0 +1,95 @@
+{
+  "schema": "oprn-object-gen-v5-batch/1",
+  "chipset": "modern_city",
+  "batch": "ul_v01",
+  "title": "UL_V01 — 도심 가로수 3수종·화단 플랜터 개체 변형 V2/V3 (8종)",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "items": [
+    {
+      "id": "mc-ul-tree-ginkgo-golden-v2",
+      "nameKo": "도심 황금 은행나무 가로수 V2",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V2 of golden ginkgo street tree in red-brick tree pit with wind-swept twin crown.",
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-ginkgo-golden",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-ginkgo-golden-v3",
+      "nameKo": "도심 황금 은행나무 가로수 V3",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V3 of golden ginkgo street tree in stone curb pit with deep amber lower foliage.",
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-ginkgo-golden",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-sakura-avenue-v2",
+      "nameKo": "도심 봄 벚꽃 가로수 화단 V2",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V2 of sakura avenue tree in warm brick planter bed with asymmetric blossom boughs.",
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-sakura-avenue",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-sakura-avenue-v3",
+      "nameKo": "도심 봄 벚꽃 가로수 화단 V3",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V3 of sakura avenue tree in cedar timber collar with late-spring leaf buds.",
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-sakura-avenue",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-zelkova-shade-v2",
+      "nameKo": "도심 느티나무 녹음 공원수 V2",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V2 of zelkova park shade tree over mossy root mound with wildflowers.",
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-zelkova-shade",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-tree-zelkova-shade-v3",
+      "nameKo": "도심 느티나무 녹음 공원수 V3",
+      "w": 2,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Site variant V3 of zelkova park shade tree in cedar bench collar with sunlit moss-green crown.",
+      "urbanClass": "tree-sidewalk",
+      "variantOf": "mc-ul-tree-zelkova-shade",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-planter-azalea-bloom-v2",
+      "nameKo": "철쭉·수국 도심 화단 플랜터 V2",
+      "w": 2,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Site variant V2 in red brick planter overflowing with blue and teal hydrangea flower globes.",
+      "variantOf": "mc-ul-planter-azalea-bloom",
+      "variantScope": "site"
+    },
+    {
+      "id": "mc-ul-planter-azalea-bloom-v3",
+      "nameKo": "철쭉·수국 도심 화단 플랜터 V3",
+      "w": 2,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Site variant V3 in cedar-and-steel planter with mixed pink, yellow, and white spring blooms.",
+      "variantOf": "mc-ul-planter-azalea-bloom",
+      "variantScope": "site"
+    }
+  ]
+}

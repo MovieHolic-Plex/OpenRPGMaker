@@ -1,5 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { advanceWeatherTransition, parseWeather, resolveMapWeather, fogOpacity, isWeatherActive, NO_WEATHER, stormFlashOpacity, weatherParticleCount } from "@/player/weather/weatherModel";
+import {
+  advanceWeatherTransition,
+  fogOpacity,
+  isWeatherActive,
+  NO_WEATHER,
+  parseWeather,
+  resolveMapWeather,
+  sampleMeteorShower,
+  samplePetalParticles,
+  stormFlashOpacity,
+  weatherParticleCount,
+} from "@/player/weather/weatherModel";
+import { normalizeMapClimate } from "@/project/mapClimate";
+import { isWeatherKind } from "@/project/p1FoundationRecords";
+import { roundtripCommands } from "./commandContracts/harness";
 import { syncWeatherLayer, weatherRenderPlan } from "@/player/playSceneWeather";
 import type { PlaySceneContext } from "@/player/playSceneTypes";
 import { isolateTimers } from "./mergedTeardown";
@@ -7,7 +21,7 @@ import { isolateTimers } from "./mergedTeardown";
 describe("feature16WorldClimate", () => {
   isolateTimers();
   describe("feature16 map climate resolution", () => {
-    it.each(["rain", "snow", "storm", "fog"])("suppresses %s indoors and restores the same global weather outside", (kind) => {
+    it.each(["rain", "snow", "storm", "fog", "meteor", "petals"])("suppresses %s indoors and restores the same global weather outside", (kind) => {
       const global = Object.freeze(parseWeather(`${kind},0.8`));
       expect(resolveMapWeather(global, { mode: "indoor" })).toEqual({ kind: "none", intensity: 0 });
       expect(resolveMapWeather(global)).toBe(global);
@@ -143,6 +157,92 @@ describe("weatherModel", () => {
         fogOpacity: 0,
         stormFlashOpacity: 0,
       });
+    });
+
+    it("supports meteor (유성우) and petals (꽃잎) parsing, kinematics, rendering, and serialization", () => {
+      // Parsing & Korean aliases
+      expect(parseWeather("meteor")).toEqual({ kind: "meteor", intensity: 0.5 });
+      expect(parseWeather("petals")).toEqual({ kind: "petals", intensity: 0.5 });
+      expect(parseWeather("유성우,8")).toEqual({ kind: "meteor", intensity: 0.8 });
+      expect(parseWeather("별똥별,0.6")).toEqual({ kind: "meteor", intensity: 0.6 });
+      expect(parseWeather("꽃잎,7")).toEqual({ kind: "petals", intensity: 0.7 });
+      expect(parseWeather("창월초")).toEqual({ kind: "petals", intensity: 0.5 });
+      expect(isWeatherKind("meteor")).toBe(true);
+      expect(isWeatherKind("petals")).toBe(true);
+      expect(normalizeMapClimate({ mode: "fixed", weather: "meteor", intensity: 0.8 })).toEqual({
+        mode: "fixed",
+        weather: "meteor",
+        intensity: 0.8,
+      });
+      expect(normalizeMapClimate({ mode: "fixed", weather: "petals", intensity: 0.6 })).toEqual({
+        mode: "fixed",
+        weather: "petals",
+        intensity: 0.6,
+      });
+
+      // Serialization roundtrip of setWeather commands
+      const cmds = [
+        { kind: "setWeather" as const, weather: "meteor" as const, intensity: 0.85, transitionMs: 600 },
+        { kind: "setWeather" as const, weather: "petals" as const, intensity: 0.65, transitionMs: 500 },
+      ];
+      expect(roundtripCommands(cmds)).toEqual(cmds);
+
+      // Particle counts scale monotonically with intensity
+      expect(weatherParticleCount({ kind: "meteor", intensity: 1 }, 180)).toBeGreaterThan(
+        weatherParticleCount({ kind: "meteor", intensity: 0.25 }, 180),
+      );
+      expect(weatherParticleCount({ kind: "petals", intensity: 1 }, 180)).toBeGreaterThan(
+        weatherParticleCount({ kind: "petals", intensity: 0.25 }, 180),
+      );
+
+      // Deterministic meteor shower kinematics (diagonal streaks + sky twinkles)
+      const showerA = sampleMeteorShower({ kind: "meteor", intensity: 0.9 }, 320, 240, 1200, 180);
+      const showerB = sampleMeteorShower({ kind: "meteor", intensity: 0.9 }, 320, 240, 1200, 180);
+      expect(showerA).toEqual(showerB);
+      expect(showerA.streaks.length).toBeGreaterThan(0);
+      expect(showerA.twinkles.length).toBeGreaterThan(0);
+      for (const s of showerA.streaks) {
+        // Upper-right -> lower-left diagonal streak
+        expect(s.headX).toBeLessThan(s.tailX);
+        expect(s.headY).toBeGreaterThan(s.tailY);
+        expect(s.alpha).toBeGreaterThanOrEqual(0);
+        expect(s.alpha).toBeLessThanOrEqual(1);
+      }
+
+      // Deterministic petals kinematics (sinusoidal sway + descent + flutter)
+      const petalsT0 = samplePetalParticles({ kind: "petals", intensity: 0.8 }, 320, 240, 0, 180);
+      const petalsT1 = samplePetalParticles({ kind: "petals", intensity: 0.8 }, 320, 240, 1000, 180);
+      expect(petalsT0.length).toBe(weatherParticleCount({ kind: "petals", intensity: 0.8 }, 180));
+      expect(petalsT0).toEqual(samplePetalParticles({ kind: "petals", intensity: 0.8 }, 320, 240, 0, 180));
+      expect(petalsT1).not.toEqual(petalsT0);
+
+      // Render pipeline draws meteor streaks/twinkles and petal polygons on Phaser Graphics
+      const drawCalls: string[] = [];
+      const graphics: object = new Proxy({}, {
+        get: (_target, prop: string) => (..._args: unknown[]) => {
+          drawCalls.push(prop);
+          return graphics;
+        },
+      });
+      const makeScene = (weatherStr: string) => ({
+        map: {},
+        session: { m2Runtime: { screen: { weather: weatherStr } } },
+        weatherLayer: { setVisible: () => undefined, setPosition: () => undefined, setScale: () => undefined },
+        weatherGraphics: graphics,
+        weatherClockMs: 1200,
+        weatherTransition: null,
+        cameras: { main: { width: 320, height: 240 } },
+      }) as unknown as PlaySceneContext;
+
+      drawCalls.length = 0;
+      syncWeatherLayer(makeScene("meteor,0.9"));
+      expect(drawCalls).toContain("lineBetween");
+      expect(drawCalls).toContain("fillCircle");
+
+      drawCalls.length = 0;
+      syncWeatherLayer(makeScene("petals,0.8"));
+      expect(drawCalls).toContain("beginPath");
+      expect(drawCalls).toContain("fillPath");
     });
   });
 });

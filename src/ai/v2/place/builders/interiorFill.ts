@@ -88,9 +88,9 @@ export const reachOk = (a: Attempt) => a.ok && Array.isArray(a.data?.unreachedFl
  */
 // 겹침(같은 칸 조각 버림·겹침)은 하나라도 늘면 안 받고, 벽 쪽 한 칸 소품이 「옆에 닿는 칸이 없다」가 되는 것은 둘까지 봐준다
 // (×0.72 병동 15×17 → 13×15: 세면대·정수기 둘이 구석에 몰린 것뿐 — 맨바닥 44% → 31%).
-const OVERLAP_WARNING = /조각 \d+개|버림|겹/u;
+const isOverlapWarning = (w: string): boolean => w.includes("겹") || w.includes("버림") || w.includes("overlap") || w.includes("조각 ");
 
-const UNUSABLE_WARNING = /닿는 칸이 없다|쓸 수 없는/u;
+const isUnusableWarning = (w: string): boolean => w.includes("닿는 칸이 없다") || w.includes("쓸 수 없는");
 
 // 줄인 방에 견본 가구가 덜 들어가는 것(furniture.dropped)도 부딪힘으로 친다 — 두 점까지 봐준다. 겹침 경고는 같은 칸 조각만 보아서,
 // 병동 견본을 ×0.62 로 줄이자 침대·커튼·모니터가 밀려 빠지고 남은 것끼리 붙었는데도 경고 0 이었다(2026-10-29 horror-ward).
@@ -98,7 +98,7 @@ const droppedOf = (a: Attempt) => (((a.data?.layout as { rooms?: { furniture?: {
 
 export const crashesOf = (a: Attempt) => {
   const ws = (a.data?.warnings as string[] | undefined) ?? [];
-  return ws.filter((w) => OVERLAP_WARNING.test(w)).length + ws.filter((w) => !OVERLAP_WARNING.test(w) && UNUSABLE_WARNING.test(w)).length / 3 + droppedOf(a) / 3;
+  return ws.filter(isOverlapWarning).length + ws.filter((w) => !isOverlapWarning(w) && isUnusableWarning(w)).length / 3 + droppedOf(a) / 3;
 };
 
 /** 칸막이 문틈(위·아래 방 사이) 바로 아래·위 칸 — 벽 가구를 걸 벽면이 없다. */
@@ -149,7 +149,7 @@ export function placeAnchor(run: BuildRun, spec: HandInteriorSpec, current: Reco
     if (part.kind === "hang") for (let i = 0; i < part.w; i++) cells.add(`hang:${at.x + i}`);
     const victims = rb.objects.filter((o) => !protectedIds.has(`${o.id}@${o.x},${o.y}`) && footprint(spec, o).some((c) => cells.has(c)));
     return { at, victims, cost: victims.length };
-  }).filter((r) => !r.victims.some((v) => /stairs|stairwell|door/u.test(v.id))).sort((a, b) => a.cost - b.cost).slice(0, 5);
+  }).filter((r) => !r.victims.some((v) => { const d = spec.objects[v.id.split(":")[0]!]; return Boolean(d?.stairs || d?.kind === "door" || d?.kind === "sidedoor"); })).sort((a, b) => a.cost - b.cost).slice(0, 5);
   for (const { at, victims } of ranked) {
     const gone = new Set(victims.map((v) => `${v.id}@${v.x},${v.y}`));
     const objects = rb.objects.filter((o) => !gone.has(`${o.id}@${o.x},${o.y}`));
@@ -162,50 +162,63 @@ export function placeAnchor(run: BuildRun, spec: HandInteriorSpec, current: Reco
 }
 
 /** 방 종류별 「쓰임 한 벌」 — 빈 바닥 덩이를 메울 때 놓는 가구 묶음(가운데 칸 기준 상대 좌표). */
-const SETS: readonly [RegExp, readonly (readonly Obj[])[]][] = [
-  // 같은 한 벌을 줄지어 찍으면 급식실처럼 읽혔다(2026-10-23 1배) — 바퀴마다 다른 벌을 돌려 쓴다.
-  [/tavern|dining|great_hall|inn/u, [
-    [{ id: "dining 2x1", x: 0, y: 1 }, { id: "chair S", x: 0, y: 0 }, { id: "chair S", x: 1, y: 0 }, { id: "chair N", x: 0, y: 2 }, { id: "chair N", x: 1, y: 2 }],
-    [{ id: "roundtable", x: 1, y: 1 }, { id: "chair E", x: 0, y: 1 }, { id: "chair W", x: 2, y: 1 }, { id: "barrel", x: 3, y: 0 }],
-    [{ id: "fur rug", x: 0, y: 0 }, { id: "armchair", x: 2, y: 0 }, { id: "candelabra", x: 3, y: 1 }],
-  ]],
-  [/library|study/u, [
-    [{ id: "desk 2x1", x: 0, y: 1 }, { id: "chair N", x: 0, y: 2 }, { id: "round rug", x: 0, y: 1 }],
-    [{ id: "armchair", x: 0, y: 0 }, { id: "book pile", x: 1, y: 0 }, { id: "candelabra", x: 2, y: 0 }],
-    [{ id: "globe", x: 0, y: 0 }, { id: "orrery", x: 1, y: 0 }, { id: "round rug", x: 0, y: 1 }],
-  ]],
-  [/bedroom|inn_room|living/u, [
-    [{ id: "round rug", x: 0, y: 0 }, { id: "armchair", x: 2, y: 0 }],
-    [{ id: "tea 2x2", x: 0, y: 0 }, { id: "chair E", x: 2, y: 0 }],
-  ]],
-  [/corridor|hall|landing/u, [
-    // 위층 계단참이 휑한 맨바닥이었다(2026-10-23 눈가림 2차: 「아래 절반이 넓은 맨 널마루」) — 쉬는 자리 한 벌(깔개·안락의자·탁자)부터.
-    [{ id: "rug red", x: 0, y: 0 }, { id: "armchair", x: 0, y: 0 }, { id: "roundtable", x: 1, y: 0 }, { id: "armchair", x: 2, y: 0 }],
-    [{ id: "potted fern", x: 0, y: 0 }, { id: "candelabra", x: 2, y: 0 }],
-    [{ id: "bench 2", x: 0, y: 0 }, { id: "potted fern", x: 3, y: 0 }],
-  ]],
-  [/storeroom|cellar|pantry|kitchen/u, [
-    [{ id: "barrel", x: 0, y: 0 }, { id: "crate", x: 1, y: 0 }, { id: "barrel", x: 0, y: 1 }],
-    [{ id: "crate", x: 0, y: 0 }, { id: "crate", x: 1, y: 0 }, { id: "barrel", x: 2, y: 0 }],
-  ]],
-  // 가게·예배당·공방은 방 종류 낱말로도 쓰임 한 벌을 준다(쓰임 낱말이 없을 때).
-  [/_shop$|^shop$/u, [[{ id: "display 2x1", x: 0, y: 0 }, { id: "crate", x: 3, y: 0 }], [{ id: "display 1x1", x: 0, y: 0 }, { id: "barrel", x: 2, y: 0 }, { id: "display 1x1", x: 3, y: 0 }]]],
-  [/chapel|vestry/u, [[{ id: "pew", x: 0, y: 0 }, { id: "pew", x: 0, y: 2 }], [{ id: "votive stand", x: 0, y: 0 }, { id: "candelabra", x: 2, y: 0 }]]],
-  [/workshop|forge|tailor_work|alchemy/u, [[{ id: "work 2x1", x: 0, y: 0 }, { id: "stool", x: 0, y: 1 }, { id: "crate", x: 3, y: 0 }], [{ id: "crate", x: 0, y: 0 }, { id: "barrel", x: 1, y: 0 }, { id: "sack", x: 2, y: 0 }]]],
+const TAVERN_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "dining 2x1", x: 0, y: 1 }, { id: "chair S", x: 0, y: 0 }, { id: "chair S", x: 1, y: 0 }, { id: "chair N", x: 0, y: 2 }, { id: "chair N", x: 1, y: 2 }],
+  [{ id: "roundtable", x: 1, y: 1 }, { id: "chair E", x: 0, y: 1 }, { id: "chair W", x: 2, y: 1 }, { id: "barrel", x: 3, y: 0 }],
+  [{ id: "fur rug", x: 0, y: 0 }, { id: "armchair", x: 2, y: 0 }, { id: "candelabra", x: 3, y: 1 }],
 ];
+const STUDY_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "desk 2x1", x: 0, y: 1 }, { id: "chair N", x: 0, y: 2 }, { id: "round rug", x: 0, y: 1 }],
+  [{ id: "armchair", x: 0, y: 0 }, { id: "book pile", x: 1, y: 0 }, { id: "candelabra", x: 2, y: 0 }],
+  [{ id: "globe", x: 0, y: 0 }, { id: "orrery", x: 1, y: 0 }, { id: "round rug", x: 0, y: 1 }],
+];
+const HOME_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "round rug", x: 0, y: 0 }, { id: "armchair", x: 2, y: 0 }],
+  [{ id: "tea 2x2", x: 0, y: 0 }, { id: "chair E", x: 2, y: 0 }],
+];
+const HALL_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "rug red", x: 0, y: 0 }, { id: "armchair", x: 0, y: 0 }, { id: "roundtable", x: 1, y: 0 }, { id: "armchair", x: 2, y: 0 }],
+  [{ id: "potted fern", x: 0, y: 0 }, { id: "candelabra", x: 2, y: 0 }],
+  [{ id: "bench 2", x: 0, y: 0 }, { id: "potted fern", x: 3, y: 0 }],
+];
+const STORAGE_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "barrel", x: 0, y: 0 }, { id: "crate", x: 1, y: 0 }, { id: "barrel", x: 0, y: 1 }],
+  [{ id: "crate", x: 0, y: 0 }, { id: "crate", x: 1, y: 0 }, { id: "barrel", x: 2, y: 0 }],
+];
+const SHOP_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "display 2x1", x: 0, y: 0 }, { id: "crate", x: 3, y: 0 }],
+  [{ id: "display 1x1", x: 0, y: 0 }, { id: "barrel", x: 2, y: 0 }, { id: "display 1x1", x: 3, y: 0 }],
+];
+const CHAPEL_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "pew", x: 0, y: 0 }, { id: "pew", x: 0, y: 2 }],
+  [{ id: "votive stand", x: 0, y: 0 }, { id: "candelabra", x: 2, y: 0 }],
+];
+const WORKSHOP_SETS: readonly (readonly Obj[])[] = [
+  [{ id: "work 2x1", x: 0, y: 0 }, { id: "stool", x: 0, y: 1 }, { id: "crate", x: 3, y: 0 }],
+  [{ id: "crate", x: 0, y: 0 }, { id: "barrel", x: 1, y: 0 }, { id: "sack", x: 2, y: 0 }],
+];
+const SETS_BY_KIND: Readonly<Record<string, readonly (readonly Obj[])[]>> = {
+  tavern: TAVERN_SETS, dining: TAVERN_SETS, great_hall: TAVERN_SETS, inn: TAVERN_SETS,
+  library: STUDY_SETS, study: STUDY_SETS,
+  bedroom: HOME_SETS, inn_room: HOME_SETS, living: HOME_SETS,
+  corridor: HALL_SETS, hall: HALL_SETS, landing: HALL_SETS,
+  storeroom: STORAGE_SETS, cellar: STORAGE_SETS, pantry: STORAGE_SETS, kitchen: STORAGE_SETS,
+  shop: SHOP_SETS, general_store: SHOP_SETS, weapon_shop: SHOP_SETS, bakery_shop: SHOP_SETS, tailor_shop: SHOP_SETS, flower_shop: SHOP_SETS, pharmacy_shop: SHOP_SETS,
+  chapel: CHAPEL_SETS, vestry: CHAPEL_SETS,
+  workshop: WORKSHOP_SETS, forge: WORKSHOP_SETS, tailor_work: WORKSHOP_SETS, alchemy: WORKSHOP_SETS,
+};
 
-/** 쓰임을 모르는 방의 한 벌 — 어느 방에 있어도 어색하지 않은 것만(거실 안락의자·양탄자는 집 방에만). 2026-10-25 J42: 예배당·가게까지 이 거실 한 벌을 받았다. */
+/** 쓰임을 모르는 방의 한 벌 — 어느 방에 있어도 어색하지 않은 것만(거실 안락의자·양탄자는 집 방에만). */
 const NEUTRAL_SETS: readonly (readonly Obj[])[] = [[{ id: "tall vase red", x: 0, y: 0 }, { id: "candelabra", x: 2, y: 0 }], [{ id: "crate", x: 0, y: 0 }, { id: "barrel", x: 1, y: 0 }]];
 
 /**
- * 방의 「쓰임 한 벌」 후보들(덧찍기 고치기도 쓴다). 쓰임(방 이름·장소 이름의 낱말: 예배당·장난감 가게·공방·교실)이 먼저,
- * 그다음 방 종류, 둘 다 모르면 중립 한 벌. 쓰임은 알지만 한 벌이 없으면(병원·학교 — 현대 칩셋 부품이 v5 와 다르다) 빈 배열 = 메우지 않는다.
+ * 방의 「쓰임 한 벌」 후보들(덧찍기 고치기도 쓴다). 정확한 방 종류 키로 조회하고, 없으면 중립 한 벌.
  */
 export function roomSetsFor(kind: string, context = ""): readonly (readonly Obj[])[] {
-  const purpose = purposeOf(`${kind.replace(/[_-]/gu, " ")} ${context}`);
-  if (purpose && !GENERIC_HOME.test(kind)) return purpose.sets ?? [];
-  const byKind = SETS.find(([re]) => re.test(kind));
-  if (byKind) return byKind[1];
+  const purpose = purposeOf(`${kind.replaceAll("_", " ").replaceAll("-", " ")} ${context}`);
+  if (purpose && !GENERIC_HOME.has(kind)) return purpose.sets ?? [];
+  const byKind = SETS_BY_KIND[kind] ?? (kind.endsWith("_shop") ? SHOP_SETS : undefined);
+  if (byKind) return byKind;
   return purpose ? purpose.sets ?? [] : NEUTRAL_SETS;
 }
 
@@ -254,13 +267,11 @@ export function fillBare(run: BuildRun, spec: HandInteriorSpec, args: Record<str
         const d = spec.objects[o.id]!, x = cx + dx + o.x, y = cy + dy + o.y;
         return x >= room.x0 && x + d.w - 1 <= room.x1 && y >= room.y0 + 2 && y + Math.max(1, d.h) - 1 <= room.y1;
       });
-      // 탁자 없는 한 벌(화분·촛대·꽃병·상자·통·벤치)은 벽을 등진 자리에만 — 홀 가운데 덩이마다 상자·통·꽃병을 흩어 놓아
-      // 「타일 견본을 펼친 임시 맵」으로 읽혔다(2026-10-28 마법학교 홀). 탁자 한 벌(식탁·책상·찻상)만 가운데에 둔다.
-      const centrePiece = set.some((o) => /dining|table|desk|tea|work|pew|roundtable|counter/u.test(o.id));
+      // 카탈로그 배치 크기 기반: 폭 2칸 이상 바닥 가구 묶음은 가운데 배치 허용, 그 외 소품 묶음은 벽을 등진 자리에만.
+      const centrePiece = set.some((o) => { const d = spec.objects[o.id]; return !!d && d.kind === "floor" && d.w >= 2; });
       const setKey = `${room.id}#${setIndex}`;
-      // 깔개가 든 한 벌은 방마다 한 번(깔개+안락의자 한 벌이 홀에 세 번 찍혀 견본처럼 보였다), 책상·장의자 줄은 세 번, 다른 탁자 한 벌은 두 번.
       const hasRug = set.some((o) => spec.objects[o.id]?.kind === "flat");
-      const cap = hasRug ? 1 : set.some((o) => /desk|pew/u.test(o.id)) ? 3 : centrePiece ? 2 : 1;
+      const cap = hasRug ? 1 : centrePiece ? 2 : 1;
       if ((usedSets.get(setKey) ?? 0) >= cap) continue;
       const byWall = (dx: number, dy: number) => {
         const xs = set.map((o) => cx + dx + o.x), ys = set.map((o) => cy + dy + o.y);
@@ -273,7 +284,7 @@ export function fillBare(run: BuildRun, spec: HandInteriorSpec, args: Record<str
         const objects = [...rb.objects, ...set.map((o) => ({ id: o.id, x: cx + dx + o.x, y: cy + dy + o.y }))];
         const next = { ...args, objects };
         const res = build(run, next);
-        if (reachOk(res) && !(res.data?.warnings as string[] | undefined ?? []).some((w) => /겹|overlap/u.test(w))) { args = next; rb = { ...rb, objects }; filled++; placed = true; usedSets.set(setKey, (usedSets.get(setKey) ?? 0) + 1); break; }
+        if (reachOk(res) && !(res.data?.warnings as string[] | undefined ?? []).some((w) => w.includes("겹") || w.includes("overlap"))) { args = next; rb = { ...rb, objects }; filled++; placed = true; usedSets.set(setKey, (usedSets.get(setKey) ?? 0) + 1); break; }
       }
     }
   }
@@ -313,8 +324,18 @@ export function rotateTemplate(tilesetId: string, kind: string, size: string | u
   return [...pool].sort((a, b) => (designUse.get(templateDesign(a)) ?? 0) - (designUse.get(templateDesign(b)) ?? 0) || (used.get(a.id) ?? 0) - (used.get(b.id) ?? 0) || Math.abs(area(a) - area(pref)) - Math.abs(area(b) - area(pref)) || a.id.localeCompare(b.id))[0];
 }
 
+const TEMPLATE_SIZE_TAGS = new Set(["xs", "s", "sq", "m", "l", "xl", "t"]);
+
 /** 견본의 «설계» — 손 견본은 크기 변형(-xs·-s·-sq·-m·-l·-l2…)을 한 설계로 친다. */
-function templateDesign(t: Pick<InteriorRoomTemplate, "map">): string { return t.map.startsWith("authored-") ? t.map.replace(/-(xs|s|sq|m|l|xl|t)\d?$/u, "") : t.map; }
+function templateDesign(t: Pick<InteriorRoomTemplate, "map">): string {
+  if (!t.map.startsWith("authored-")) return t.map;
+  const dash = t.map.lastIndexOf("-");
+  if (dash < 0) return t.map;
+  const tail = t.map.slice(dash + 1);
+  const last = tail.at(-1);
+  const tag = last && last >= "0" && last <= "9" ? tail.slice(0, -1) : tail;
+  return TEMPLATE_SIZE_TAGS.has(tag) ? t.map.slice(0, dash) : t.map;
+}
 
 /**
  * 방 종류의 견본 후보: 그 종류의 손 견본 + 같은 종류의 평범한(EXOTIC 아닌) 예제 견본(2026-10-29 「서재가 늘 같은 방」 — 손 견본이 있으면 그것만 써서

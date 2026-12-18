@@ -63,7 +63,7 @@ LegacyDb 설정은 과거 데이터 이관에만 필요하다. 제거 현황은 
 ## 1a. Mac / 개인 로컬 실행 (2026-09-21)
 
 Node.js 24 LTS와 npm을 설치하고, 본인에게 쓰기 권한이 있는 체크아웃에서 실행한다.
-`Start RPG Maker.command` 또는 `npm run mac:launch`는 SQLite 저장 브리지가 있는 로컬 호스트를 연다.
+`npm run mac:launch`(내부 체크아웃에는 같은 일을 하는 `Start RPG Maker.command` 도 있다 — 공개 저장소에서는 `scripts/oss/publicSet.mjs` 가 뺀다)는 SQLite 저장 브리지가 있는 로컬 호스트를 연다.
 처음에는 프로젝트 폴더를 선택한다. 기존 `project.sqlite` 폴더는 열고, 없는 새 폴더는 초기화한다.
 기존 일반 폴더에는 빈 프로젝트를 덮어 만들지 않는다.
 
@@ -164,6 +164,7 @@ Git에는 카탈로그·검색어·해시만, 그림은 `stills-v1` Release에 �
 | 플레이 화면 부팅·모드 전환 | `src/app/mode.ts`, `src/player/player.ts`, `src/player/createPlayGame.ts`, `src/main.ts` |
 | 전투 상태이상 추가·해제·턴 경과 | `openwiki/state-system.md`, `src/battle/battleStates.ts`, `src/project/types/database.ts` |
 | 실시간 액션 전투·필드 스폰 | `openwiki/runtime-action-combat.md`, `src/player/playSceneActionCombat.ts`, `src/player/playSceneFieldSpawns.ts` |
+| 심리스 현장 커맨드 전투·합체기·거대보스 | `openwiki/runtime-field-command.md`, `src/player/playSceneFieldCommand.ts`, `src/battle/fieldCommandPhysics.ts`, `src/project/fieldCommandCombat.ts` |
 | 전투 규칙·턴·보상 | `src/battle/runtime.ts`, `src/battle/types.ts` |
 | 전투 화면 DOM·스킨 | `src/player/battleFieldDom.ts`, `src/styles/runtime/battle/`, `src/styles/runtime/battle-skins/` |
 | 대화창·문장 표시 | `src/player/dialogue.ts`, `src/player/dialoguePresentation.ts`, `src/player/dialoguePagination.ts` |

@@ -1,0 +1,3213 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "Joseon Capital Street, Side Hanok & Night-Market Objects (object-gen-v2 Carbon M",
+  "summary": "6 authentic 3/4 Joseon/Baram capital street, side-facing hanok & night-market objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "joseon",
+    "baram",
+    "capital",
+    "hanok",
+    "night-market",
+    "object-gen-v2",
+    "3/4"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_joseon-ogv2-capital-street": {
+        "id": "tex_joseon-ogv2-capital-street",
+        "name": "joseon-ogv2-capital-street.png",
+        "kind": "tileset",
+        "blob": "c98c83855b1f2b92000b62eef5dd9d869e8eede01fd2499a391e4708343424f4",
+        "mime": "image/png",
+        "meta": {
+          "width": 256,
+          "height": 112,
+          "tileSize": 16,
+          "tilesPerRow": 16,
+          "frameCount": 107
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_joseon-ogv2-capital-street": {
+        "id": "ts_joseon-ogv2-capital-street",
+        "name": "Joseon Capital Street, Side Hanok & Night-Market Objects (object-gen-v2 Carbon Medium)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_joseon-ogv2-capital-street"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 16,
+        "count": 107,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "동·서향 측면 골목 기와집 (1,1)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (2,1)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (3,1)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (4,1)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (1,2)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (2,2)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (3,2)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (4,2)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (1,3)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (2,3)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (3,3)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (4,3)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (1,4)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (2,4)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (3,4)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (4,4)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (1,5)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (2,5)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (3,5)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (4,5)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (1,6)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (2,6)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (3,6)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 기와집 (4,6)",
+            "description": "Part of kit js-ogv2-cap-side-giwa. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "한옥",
+              "기와집",
+              "측면",
+              "골목"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (1,1)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (2,1)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (3,1)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (4,1)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (1,2)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (2,2)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (3,2)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (4,2)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (1,3)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (2,3)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (3,3)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (4,3)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (1,4)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (2,4)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (3,4)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (4,4)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (1,5)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (2,5)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (3,5)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "동·서향 측면 골목 초가집 (4,5)",
+            "description": "Part of kit js-ogv2-cap-side-thatch. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "초가집",
+              "측면",
+              "골목",
+              "민가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (1,1)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (2,1)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (3,1)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (4,1)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (5,1)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (1,2)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (2,2)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (3,2)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (4,2)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (5,2)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (1,3)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (2,3)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (3,3)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (4,3)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (5,3)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (1,4)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (2,4)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (3,4)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (4,4)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (5,4)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (1,5)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (2,5)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (3,5)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (4,5)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "도성 약재상 한의원 상가 (5,5)",
+            "description": "Part of kit js-ogv2-cap-apothecary. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "도성",
+              "약재상",
+              "한의원",
+              "상가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양반 꽃가마 (1,1)",
+            "description": "Part of kit js-ogv2-cap-palanquin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "꽃가마",
+              "가마",
+              "양반",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양반 꽃가마 (2,1)",
+            "description": "Part of kit js-ogv2-cap-palanquin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "꽃가마",
+              "가마",
+              "양반",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양반 꽃가마 (3,1)",
+            "description": "Part of kit js-ogv2-cap-palanquin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "꽃가마",
+              "가마",
+              "양반",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양반 꽃가마 (1,2)",
+            "description": "Part of kit js-ogv2-cap-palanquin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "꽃가마",
+              "가마",
+              "양반",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양반 꽃가마 (2,2)",
+            "description": "Part of kit js-ogv2-cap-palanquin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "꽃가마",
+              "가마",
+              "양반",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "양반 꽃가마 (3,2)",
+            "description": "Part of kit js-ogv2-cap-palanquin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "꽃가마",
+              "가마",
+              "양반",
+              "탈것"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (1,1)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (2,1)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (3,1)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (4,1)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (5,1)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (1,2)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (2,2)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (3,2)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (4,2)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (5,2)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (1,3)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "저잣거리 청사초롱 축제 가로줄 (5,3)",
+            "description": "Part of kit js-ogv2-cap-lantern-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "저잣거리",
+              "청사초롱",
+              "야시장",
+              "가로등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (1,1)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (2,1)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (3,1)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (4,1)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (5,1)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (1,2)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (2,2)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (3,2)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (4,2)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (5,2)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (1,3)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (2,3)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (3,3)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (4,3)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (5,3)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (1,4)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (2,4)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (3,4)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (4,4)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "장터 탈춤·광대 나무 무대 (5,4)",
+            "description": "Part of kit js-ogv2-cap-mask-stage. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "조선",
+              "장터",
+              "탈춤",
+              "무대",
+              "풍물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "js-ogv2-cap-side-giwa",
+            "kind": "section",
+            "name": "동·서향 측면 골목 기와집",
+            "width": 4,
+            "height": 6,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14,
+                  15
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17,
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21,
+                  22,
+                  23
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동·서향 측면 골목 기와집 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "한옥",
+                "기와집",
+                "측면",
+                "골목"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 5
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-cap-side-thatch",
+            "kind": "section",
+            "name": "동·서향 측면 골목 초가집",
+            "width": 4,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25,
+                  26,
+                  27
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29,
+                  30,
+                  31
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  32,
+                  33,
+                  34,
+                  35
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  36,
+                  37,
+                  38,
+                  39
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  40,
+                  41,
+                  42,
+                  43
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "동·서향 측면 골목 초가집 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "초가집",
+                "측면",
+                "골목",
+                "민가"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-cap-apothecary",
+            "kind": "section",
+            "name": "도성 약재상 한의원 상가",
+            "width": 5,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  44,
+                  45,
+                  46,
+                  47,
+                  48
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  50,
+                  51,
+                  52,
+                  53
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  54,
+                  55,
+                  56,
+                  57,
+                  58
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60,
+                  61,
+                  62,
+                  63
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  64,
+                  65,
+                  66,
+                  67,
+                  68
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "도성 약재상 한의원 상가 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "도성",
+                "약재상",
+                "한의원",
+                "상가"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-cap-palanquin",
+            "kind": "section",
+            "name": "양반 꽃가마",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  69,
+                  70,
+                  71
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  72,
+                  73,
+                  74
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "양반 꽃가마 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "꽃가마",
+                "가마",
+                "양반",
+                "탈것"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-cap-lantern-arch",
+            "kind": "section",
+            "name": "저잣거리 청사초롱 축제 가로줄",
+            "width": 5,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  76,
+                  77,
+                  78,
+                  79
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81,
+                  82,
+                  83,
+                  84
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  -1,
+                  -1,
+                  -1,
+                  86
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "저잣거리 청사초롱 축제 가로줄 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "저잣거리",
+                "청사초롱",
+                "야시장",
+                "가로등"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "js-ogv2-cap-mask-stage",
+            "kind": "section",
+            "name": "장터 탈춤·광대 나무 무대",
+            "width": 5,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  87,
+                  88,
+                  89,
+                  90,
+                  91
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93,
+                  94,
+                  95,
+                  96
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  98,
+                  99,
+                  100,
+                  101
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103,
+                  104,
+                  105,
+                  106
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "장터 탈춤·광대 나무 무대 — generated with object-gen-v2 (Carbon Medium 1-pass).",
+              "placementRules": "",
+              "tags": [
+                "조선",
+                "장터",
+                "탈춤",
+                "무대",
+                "풍물"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 3
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "52533f0af4f89dec41b6a90ea4d8fffc2443ed0749561d2d868db7b0435b77ac"
+  ],
+  "blobs": [
+    {
+      "sha256": "c98c83855b1f2b92000b62eef5dd9d869e8eede01fd2499a391e4708343424f4",
+      "mime": "image/png",
+      "bytes": 13800
+    },
+    {
+      "sha256": "52533f0af4f89dec41b6a90ea4d8fffc2443ed0749561d2d868db7b0435b77ac",
+      "mime": "image/png",
+      "bytes": 16321
+    }
+  ]
+}

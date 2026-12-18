@@ -1,0 +1,94 @@
+[
+  {
+    "id": "hg-f18-bld-black-market-den",
+    "name": "그림자 암시장 브로커 하우스",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "black-market",
+      "broker",
+      "alley",
+      "relic",
+      "smuggler"
+    ],
+    "description": "어두운 벽돌과 건메탈 장갑 외벽, 철제 보안 창살 너머 네온 블루 마나 유물 진열창, 두건 가면·단검 금화 픽토그램 현판을 갖춘 그림자 암시장 브로커 하우스"
+  },
+  {
+    "id": "hg-f18-bld-gate-monitoring-center",
+    "name": "차원 게이트 관측 통제국",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "monitoring",
+      "control-center",
+      "radar",
+      "bunker",
+      "gate"
+    ],
+    "description": "회전식 3/4 대형 마나 레이더 접시와 차원 파장 센서 어레이가 옥상을 장식하고 레이더·포털 링 픽토그램 현판이 달린 강화 벙커형 차원 게이트 관측 통제국"
+  },
+  {
+    "id": "hg-f18-bld-hunter-med-center",
+    "name": "이능력 응급 의료원",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "hospital",
+      "clinic",
+      "med-center",
+      "healing-pod",
+      "helipad"
+    ],
+    "description": "옥상 응급 헬리패드 에메랄드 십자 표식과 크라이오 마나 탱크, 발광 바이오 힐링 포드 병실, 에메랄드 그린 십자·마나 펄스 픽토그램 현판이 있는 이능력 응급 의료원"
+  },
+  {
+    "id": "hg-f18-bld-mercenary-pub-lounge",
+    "name": "헌터 용병 라운지 펍",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "pub",
+      "tavern",
+      "lounge",
+      "mercenary",
+      "barrels"
+    ],
+    "description": "옥상 비어가든 테라스와 브루 케틀 굴뚝, 야외 오크통 파티오와 호박빛 쇼윈도, 거품 맥주잔·교차 단검 픽토그램 현판이 어우러진 헌터 용병 라운지 펍"
+  }
+]

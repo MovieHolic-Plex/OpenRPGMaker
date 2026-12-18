@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
 import type { Project } from "@/project/types";
 import { classifyRequest } from "@/ai/v2/request/intent";
+import { BATTLE_WORDS } from "@/ai/v2/request/combat";
+import { clearTurnDeclaration, declareTurn } from "@/ai/v2/request/declaration";
 import { worldRequestWords, gameVariation, worldForRequest } from "@/ai/v2/request/world";
 import { WELCOME_GENRE_PRESETS, buildWelcomeFreeTextPrompt, buildWelcomeGenrePresetPrompt, textAsksForTurnBattle } from "@/editor/welcomeGenrePresets";
 import { GOAL_GENRE_PRESET_BRIEF_PREFIX } from "@/ai/genrePresetBrief";
@@ -53,15 +55,30 @@ describe("aiAssembledPromptJudges", () => {
         expect(topics).not.toContain("quest");
       });
     });
-    describe("a declined fight is not a fight", () => {
+    describe("combat intent follows declareTurn instead of natural-language negation heuristics", () => {
       const user = "전투 없이 마을 사람과 이야기만 하는 빵집 게임";
-      it("turns on no battle topic and no battle-screen guidance", () => {
-        const own = judged(user);
-        expect(own.combat).toBe(false);
-        expect(own.topics).not.toContain("battle");
-        expect(textAsksForTurnBattle(user)).toBe(false);
-        expect(buildWelcomeFreeTextPrompt(user)).not.toContain("전투 화면:");
-        expect(textAsksForTurnBattle("용사와 마왕의 전투")).toBe(true);
+      const peaceful = "마을 사람과 이야기만 하는 빵집 게임";
+      const fight = "용사와 마왕의 전투";
+      it("turns on battle only when declared via declareTurn", () => {
+        try {
+          declareTurn(user, { scope: "wholeGame" });
+          const own = judged(user);
+          expect(own.combat).toBe(false);
+          expect(own.topics).not.toContain("battle");
+          expect(BATTLE_WORDS.test(user)).toBe(false);
+
+          declareTurn(fight, { scope: "wholeGame", foes: true, boss: true });
+          const battle = judged(fight);
+          expect(battle.combat).toBe(true);
+          expect(battle.topics).toContain("battle");
+          expect(BATTLE_WORDS.test(fight)).toBe(true);
+          expect(textAsksForTurnBattle(peaceful)).toBe(false);
+          expect(buildWelcomeFreeTextPrompt(peaceful)).not.toContain("전투 화면:");
+          expect(textAsksForTurnBattle(fight)).toBe(true);
+        } finally {
+          clearTurnDeclaration(user);
+          clearTurnDeclaration(fight);
+        }
       });
     });
     describe("genre chips are judged like their label alone", () => {
@@ -211,7 +228,11 @@ describe("variationPrompt", () => {
   const marks = (text: string) => text.split("\n").filter((line) => line.includes(VARIATION_MARK)).length;
   const story = NEW_PROJECT_CHOICES.find((c) => c.id === "story-cutscene")!;
   const POSTER = buildWelcomeFreeTextPrompt("회상 스토리", { label: story.label, tone: story.tone });
-  const FREE = buildWelcomeFreeTextPrompt("회상 형 게임 만들어 줘");
+  const FREE = (() => {
+    const raw = buildWelcomeFreeTextPrompt("회상 형 게임 만들어 줘");
+    declareTurn(raw, { scope: "wholeGame", genre: "recall" });
+    return raw;
+  })();
   const monsterChoice = NEW_PROJECT_CHOICES.find((c) => c.id === "monster-collect")!;
   const MONSTER = buildWelcomeFreeTextPrompt("몬스터를 잡아 모으는 게임 만들어 줘", { label: monsterChoice.label, tone: monsterChoice.tone });
   describe("v2 system prompt", () => {
@@ -255,19 +276,29 @@ describe("variationPrompt", () => {
 
     it("a mystery or a touching story is not 'no world and no place' for every key", () => {
       const project = createBlankProject();
-      for (const text of ["추리 게임 만들어 줘", "감동적인 이야기 게임 만들어 줘"]) {
+      for (const [text, genre] of [["추리 게임 만들어 줘", "mystery"], ["감동적인 이야기 게임 만들어 줘", "warm"]] as const) {
         const task = buildWelcomeFreeTextPrompt(text);
-        const bare = Array.from({ length: 40 }, (_, i) => gameVariation(project, keyOf(i), task)).filter((r) => !r.world && !r.variation?.places.length);
-        expect(bare.length, text).toBe(0);
+        try {
+          declareTurn(task, { scope: "wholeGame", genre });
+          const bare = Array.from({ length: 40 }, (_, i) => gameVariation(project, keyOf(i), task)).filter((r) => !r.world && !r.variation?.places.length);
+          expect(bare.length, text).toBe(0);
+        } finally {
+          clearTurnDeclaration(task);
+        }
       }
     });
 
-    it("the world the user names or the key pool picks wins: the card then draws no places", () => {
+    it("the world declared by the turn wins: the card then draws no places", () => {
       const project = createBlankProject();
       const named = buildWelcomeFreeTextPrompt("사막 오아시스가 나오는 판타지 RPG 게임 만들어 줘");
-      const { variation, world } = gameVariation(project, keyOf(1), named);
-      expect(world).toBeUndefined();
-      expect(variation?.places ?? []).toEqual([]);
+      try {
+        declareTurn(named, { scope: "wholeGame", genre: "adventure", world: "desert_east" });
+        const { variation, world } = gameVariation(project, keyOf(1), named);
+        expect(world).toBeUndefined();
+        expect(variation?.places ?? []).toEqual([]);
+      } finally {
+        clearTurnDeclaration(named);
+      }
     });
   });
   describe("v1 single system prompt", () => {
@@ -309,7 +340,12 @@ describe("variationPrompt", () => {
       expect(at).toBeLessThan(free.findIndex((line) => line.startsWith("사용자 지시:")));
       const jrpg = createNewProjectSeed("adventure-jrpg");
       const preset = buildWelcomeGenrePresetPrompt(WELCOME_GENRE_PRESETS.find((p) => p.id === "adventure-jrpg")!);
-      expect(orchestrate(jrpg, preset, keyOf(1)).filter((line) => line.includes(VARIATION_MARK)).length).toBe(1);
+      try {
+        declareTurn(preset, { scope: "wholeGame", genre: "adventure" });
+        expect(orchestrate(jrpg, preset, keyOf(1)).filter((line) => line.includes(VARIATION_MARK)).length).toBe(1);
+      } finally {
+        clearTurnDeclaration(preset);
+      }
     });
 
     it("has no card without a key, for a small job, or for a monster-collect game", () => {

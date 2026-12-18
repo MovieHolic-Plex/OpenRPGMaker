@@ -55,6 +55,8 @@ export function nestedCommandLists(command: Command): readonly (readonly Command
       return presentItemBranchLists(command);
     case "fork":
       return [command.then, ...(command.else ? [command.else] : [])];
+    case "chance":
+      return command.branches.map((branch) => branch.then);
     case "loop":
       return [command.body];
     case "battleProcessing":

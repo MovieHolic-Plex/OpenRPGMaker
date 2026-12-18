@@ -18,7 +18,9 @@ import { equipmentEsperFields, equipmentEsperHasContent } from "@/editor/panels/
 import { iconChangeButton, openDatabaseResourcePickerDialog, resourcePickerControl } from "@/editor/panels/databaseResourcePickerDialog";
 import { actorDerivedStats } from "@/battle/battleBattlers";
 import { normalizeActorRecord } from "@/project/actorModel";
+import { isActionWeaponArchetype, type ActionWeaponArchetype } from "@/battle/action/weaponArchetypes";
 import { DEFAULT_SWING_COOLDOWN_MS, DEFAULT_SWING_RANGE } from "@/project/actionCombat";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../electron/shared/realtimeAction";
 import {
   canEquip,
   effectiveActorEquipment,
@@ -956,38 +958,122 @@ function toggleId(source: readonly string[], id: string, checked: boolean): stri
   return source.filter((entry) => entry !== id);
 }
 
+const ACTION_WEAPON_ARCHETYPE_OPTIONS: readonly { readonly id: ActionWeaponArchetype; readonly name: string }[] = [
+  { id: "sword", name: "한손검 — 3단 콤보" },
+  { id: "spear", name: "창·폴암 — 2칸 직선 찌르기" },
+  { id: "dagger", name: "단검 — 4연타·배후 치명타" },
+  { id: "heavy", name: "중무기·대검 — 광폭·벽격돌" },
+  { id: "ranged", name: "원거리·활 — 조준 사격" },
+];
+
 function actionWeaponFields(record: EquipmentRecord): HTMLElement[] {
   const profile = record.actionWeapon;
-  const patch = (key: keyof ActionWeaponProfile, fallback: number, value: number): void => {
+  type NumericWeaponKey =
+    | "swingRange"
+    | "swingCooldownMs"
+    | "swingDamageBonus"
+    | "finisherMultiplier"
+    | "knockbackScale"
+    | "poiseDamage"
+    | "visualScale";
+  const patch = (key: NumericWeaponKey, fallback: number, value: number): void => {
     // 폼 전역 재렌더 없이 연속 편집해도 이전 필드가 사라지지 않도록 살아 있는 레코드를 읽는다.
     const next: ActionWeaponProfile = { ...(currentEquipment(record).actionWeapon ?? {}) };
-    if (value === fallback) delete next[key];
+    if (Math.abs(value - fallback) < 0.001) delete next[key];
     else next[key] = value;
     updateDatabaseRecord("equipment", record.id, {
       actionWeapon: Object.keys(next).length > 0 ? next : undefined,
     });
   };
+  const patchArchetype = (raw: string): void => {
+    const next: ActionWeaponProfile = { ...(currentEquipment(record).actionWeapon ?? {}) };
+    if (isActionWeaponArchetype(raw)) next.archetype = raw;
+    else delete next.archetype;
+    updateDatabaseRecord("equipment", record.id, {
+      actionWeapon: Object.keys(next).length > 0 ? next : undefined,
+    });
+  };
   return [
+    ...(REALTIME_ACTION_STUDIO_ENABLED ? [el("div", {
+      class: "db-cs-db-jump-banner",
+      children: [
+        el("div", {
+          class: "db-cs-db-jump-text",
+          children: [
+            el("strong", { text: "⚔ 전투 스튜디오 스윙·손맛 공방 연동됨" }),
+            el("span", { text: "스윙 각도 미리보기·밀리초 타임라인·F8 전역 손맛 튜너는 전용 워크벤치에서 실시간 조율합니다." }),
+          ],
+        }),
+        el("button", {
+          class: "db-cs-btn is-primary",
+          attrs: { type: "button" },
+          dataset: { testid: "db-weapon-jump-combat-studio" },
+          text: "⚔ 전투 스튜디오에서 스윙 편집 ↗",
+          on: {
+            click: () => {
+              void import("@/editor/panels/combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => {
+                openCombatStudioModalLazy({ section: "actionFeel", actionFeelMode: "weapons", weaponId: record.id });
+              });
+            },
+          },
+        }),
+      ],
+    })] : []),
+    selectField(
+      "무기 모션 유형 (비우면 무기 이름·분류로 자동 판별)",
+      "db-field-equipment-action-weapon-archetype",
+      profile?.archetype ?? "",
+      ACTION_WEAPON_ARCHETYPE_OPTIONS,
+      patchArchetype,
+    ),
     numberField(
-      "스윙 범위",
+      "스윙 사거리(칸)",
       "db-field-equipment-action-weapon-swing-range",
       profile?.swingRange ?? DEFAULT_SWING_RANGE,
       (value) => patch("swingRange", DEFAULT_SWING_RANGE, value),
       { min: 1, max: 5 },
     ),
     numberField(
-      "쿨다운(ms)",
+      "스윙 주기(ms)",
       "db-field-equipment-action-weapon-swing-cooldown",
       profile?.swingCooldownMs ?? DEFAULT_SWING_COOLDOWN_MS,
       (value) => patch("swingCooldownMs", DEFAULT_SWING_COOLDOWN_MS, value),
       { min: 50, max: 5000 },
     ),
     numberField(
-      "데미지 가산",
+      "추가 피해량(+ATK)",
       "db-field-equipment-action-weapon-swing-bonus",
       profile?.swingDamageBonus ?? 0,
       (value) => patch("swingDamageBonus", 0, value),
       { min: 0, max: 9999 },
+    ),
+    numberField(
+      "콤보 막타 배율(×)",
+      "db-field-equipment-action-weapon-finisher-mult",
+      profile?.finisherMultiplier ?? 1.35,
+      (value) => patch("finisherMultiplier", 1.35, value),
+      { min: 1, max: 3.5, step: 0.05 },
+    ),
+    numberField(
+      "넉백 배율(×)",
+      "db-field-equipment-action-weapon-knockback",
+      profile?.knockbackScale ?? 1,
+      (value) => patch("knockbackScale", 1, value),
+      { min: 0, max: 2.5, step: 0.05 },
+    ),
+    numberField(
+      "보스 체간 감쇄량(Poise)",
+      "db-field-equipment-action-weapon-poise",
+      profile?.poiseDamage ?? 12,
+      (value) => patch("poiseDamage", 12, value),
+      { min: 1, max: 200 },
+    ),
+    numberField(
+      "무기 외형 배율(×)",
+      "db-field-equipment-action-weapon-visual-scale",
+      profile?.visualScale ?? 1,
+      (value) => patch("visualScale", 1, value),
+      { min: 0.5, max: 2, step: 0.05 },
     ),
   ];
 }

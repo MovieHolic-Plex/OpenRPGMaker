@@ -1,0 +1,76 @@
+[
+  {
+    "id": "se-f18-ter-ishigaki-courtyard-pave",
+    "name": "성곽 혼마루 어영석 다각 판석 마당",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "ishigaki",
+      "granite",
+      "flagstone",
+      "courtyard",
+      "castle"
+    ],
+    "description": "차가운 청은빛 어영석(御影石)을 오각·육각 다각형으로 정교하게 맞물려 깎아 깔고 정 끌자국을 살린 성곽 안마당 포석 지형 (64x64 심리스)"
+  },
+  {
+    "id": "se-f18-ter-kaido-packed-gravel",
+    "name": "에도 가도 다진 회갈색 자갈·마사토 길",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "kaido",
+      "gravel",
+      "road",
+      "highway",
+      "lane"
+    ],
+    "description": "차분한 회갈색 다짐흙과 부순 강자갈을 단단히 다지고 은은한 수레바퀴 자국을 낸 에도 가도(街道) 행길 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "se-f18-ter-igusa-tatami-mat",
+    "name": "서원조 좌식 푸른 골풀 청다다미 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "indoor",
+      "tatami",
+      "igusa",
+      "zashiki",
+      "shoin"
+    ],
+    "description": "상서로운 축의식(祝儀敷き) 8첩 정자 배치로 엇갈려 깔고 긴 변에만 청비취 비단 다다미베리(畳縁)를 두른 서원조 청다다미 실내 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "se-f18-ter-castle-moat-water",
+    "name": "성곽 해자 남록빛 깊은 수면",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "sengoku-edo",
+      "terrain",
+      "water",
+      "moat",
+      "castle",
+      "indigo",
+      "teal",
+      "blocked"
+    ],
+    "description": "석축과 노송 그림자가 깊이 어른거리는 고요한 쪽빛·비취록 성곽 해자(内堀) 물결의 통행 불가 수면 지형 (64x64 심리스)"
+  }
+]

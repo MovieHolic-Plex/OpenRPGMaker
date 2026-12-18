@@ -1,0 +1,267 @@
+{
+  "batchId": "modern_campus-b02",
+  "tileset": "modern_campus",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/batches/modern_campus-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_campus/qa/modern_campus-b02",
+  "items": [
+    {
+      "id": "mc-in-mc-book-cart",
+      "replacesKitId": "mc-in-mc-book-cart",
+      "name": "도서 반납 카트(3단)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "도서관",
+        "학교"
+      ],
+      "desc": "나무 바퀴 달린 카트 — 윗판에 책 더미 둘(빨강·파랑), 앞 3단 선반마다 색색 책등 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-book-trolley",
+      "replacesKitId": "mc-in-mc-book-trolley",
+      "name": "도서 수레(낮은 2칸, 책 더미 올림)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "도서관",
+        "학교"
+      ],
+      "desc": "낮은 나무 수레 2칸 — 깊은 윗판에 쌓인 책 더미 셋(빨강·파랑·초록), 앞 2단 선반마다 색 책등 줄, 아래 바퀴.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-cabinet-glass",
+      "replacesKitId": "mc-in-mc-cabinet-glass",
+      "name": "교실 유리문 캐비닛(교재장)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교실",
+        "교무실",
+        "학교",
+        "수납"
+      ],
+      "desc": "나무 유리문 장 2칸 — 깊은 나무 윗판, 앞 유리 속에 교재·파일 색 덩이 줄, 아래 닫힌 문 둘과 은색 손잡이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-club-shelf",
+      "replacesKitId": "mc-in-mc-club-shelf",
+      "name": "동아리방 잡동사니 선반(2칸)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "동아리방",
+        "학교",
+        "수납"
+      ],
+      "desc": "나무 선반 2칸 — 깊은 윗판 위에 상자 둘과 공, 앞 3단 칸마다 책·상자·공 색 덩이가 뒤섞여 있다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-cork-board",
+      "replacesKitId": "mc-in-mc-cork-board",
+      "name": "코르크 게시판(색 종이 덩이)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "복도",
+        "교실",
+        "동아리방",
+        "학교"
+      ],
+      "desc": "나무 틀의 코르크 게시판 2칸 — 갈색 코르크에 노랑·분홍·하늘색 종이 덩이 일곱 장과 압정 점. 글자 없음.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-dorm-desk",
+      "replacesKitId": "mc-in-mc-dorm-desk",
+      "name": "기숙사 책상 + 위 선반(스탠드·책)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "기숙사",
+        "학교",
+        "책상"
+      ],
+      "desc": "밝은 나무 책상 2칸 위에 책 선반 — 깊은 윗판에 스탠드와 노트북 덩이, 뒤 선반에 책 색 덩이 줄, 앞 서랍 하나.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-dorm-dresser",
+      "replacesKitId": "mc-in-mc-dorm-dresser",
+      "name": "기숙사 서랍장(낮고 넓은 3단, 위에 소품)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "기숙사",
+        "학교",
+        "수납"
+      ],
+      "desc": "낮고 넓은 연한 나무 서랍장 2칸 — 깊은 윗판에 화분·상자·책, 앞 3단 서랍마다 쇠 손잡이 점.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-hall-locker",
+      "replacesKitId": "mc-in-mc-hall-locker",
+      "name": "복도 사물함 줄(철제 2×3 칸, 환기구)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "복도",
+        "사물함",
+        "학교"
+      ],
+      "desc": "복도의 회청색 철제 사물함 2칸 — 윗면 넓은 철판, 앞 문 6칸에 환기 슬릿 세 줄과 작은 손잡이, 칸마다 색이 살짝 다르다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-trophy-case",
+      "replacesKitId": "mc-in-mc-trophy-case",
+      "name": "트로피 장(유리문 + 금속 컵)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "복도",
+        "동아리방",
+        "학교"
+      ],
+      "desc": "나무 유리문 진열장 — 깊은 윗판, 앞 유리 속 3단 선반에 금색 컵과 은색 방패 덩이, 아래 닫힌 문.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mc-window-class",
+      "replacesKitId": "mc-in-mc-window-class",
+      "name": "교실 창(미닫이 알루미늄, 파란 하늘)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "캠퍼스",
+        "실내",
+        "교실",
+        "복도",
+        "학교",
+        "창문"
+      ],
+      "desc": "알루미늄 틀의 미닫이 창 2칸 — 위쪽 두 장 유리에 하늘색과 구름 한 점, 가운데 세로 틀, 아래 창턱 흰 판.",
+      "source": "today-cull"
+    }
+  ]
+}

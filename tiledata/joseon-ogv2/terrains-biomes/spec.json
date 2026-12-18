@@ -1,0 +1,66 @@
+{
+  "packId": "joseon-ogv2-terrains-biomes",
+  "title": "Joseon Expanded Baram Biome Ground Terrains (object-gen-v2 Low-Contrast Grammar)",
+  "summary": "6 toroidal-seamless 64x64 (4x4 16px-tile) expanded Baram-ui Nara biome ground textures locked to fable-city.json under strict low-contrast terrain caps (dL <= 20.0, adj <= 3.2).",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["joseon", "baram", "terrain", "ground", "biomes", "snow", "ice", "seabed", "haunted", "dungeon", "volcano", "object-gen-v2"],
+  "items": [
+    {
+      "id": "js-trn-snow-field",
+      "name": "극지방 설원 눈밭",
+      "type": "terrain",
+      "place": "ground",
+      "w": 4,
+      "h": 4,
+      "tags": ["조선", "바람의나라", "지형", "극지방", "설원", "눈밭"]
+    },
+    {
+      "id": "js-trn-frozen-ice",
+      "name": "극지방 빙판",
+      "type": "terrain",
+      "place": "ground",
+      "w": 4,
+      "h": 4,
+      "tags": ["조선", "바람의나라", "지형", "극지방", "빙판", "얼음"]
+    },
+    {
+      "id": "js-trn-coral-seabed",
+      "name": "용궁 해저 모래바닥",
+      "type": "terrain",
+      "place": "ground",
+      "w": 4,
+      "h": 4,
+      "tags": ["조선", "바람의나라", "지형", "용궁", "해저", "모래바닥", "산호"]
+    },
+    {
+      "id": "js-trn-haunted-soil",
+      "name": "흉가·유령굴 저주받은 흙",
+      "type": "terrain",
+      "place": "ground",
+      "w": 4,
+      "h": 4,
+      "tags": ["조선", "바람의나라", "지형", "흉가", "유령굴", "저주받은흙"]
+    },
+    {
+      "id": "js-trn-dungeon-flagstone",
+      "name": "해골굴·지하묘지 석판",
+      "type": "terrain",
+      "place": "ground",
+      "w": 4,
+      "h": 4,
+      "tags": ["조선", "바람의나라", "지형", "해골굴", "지하묘지", "던전", "석판"]
+    },
+    {
+      "id": "js-trn-lava-basalt",
+      "name": "화산·지옥굴 현무암",
+      "type": "terrain",
+      "place": "ground",
+      "w": 4,
+      "h": 4,
+      "tags": ["조선", "바람의나라", "지형", "화산", "지옥굴", "현무암", "용암"]
+    }
+  ]
+}

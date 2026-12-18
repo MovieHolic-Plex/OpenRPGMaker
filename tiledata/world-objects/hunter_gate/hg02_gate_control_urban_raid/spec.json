@@ -1,0 +1,4054 @@
+{
+  "packId": "world-obj-hunter-gate-hg02",
+  "title": "헌터 게이트 HG02 — 게이트 통제선·레드게이트·도심 브레이크·채굴·방송 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 헌터 게이트 RPG objects (게이트 통제선·레드게이트·도심 브레이크·채굴·방송, 100 sprites)",
+  "description": "헌터 게이트 HG02 (게이트 통제선·레드게이트·도심 브레이크·채굴·방송), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "hunter_gate",
+    "헌터 게이트",
+    "hg02",
+    "3/4",
+    "object-gen-v2",
+    "게이트",
+    "통제선",
+    "레드게이트",
+    "도심",
+    "브레이크",
+    "채굴",
+    "방송"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "hg-w02-ctl-pyl",
+      "name": "게이트 안정화 마력 파일런",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "게이트 안정화 마력 파일런 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Tripod field pylon emitting a steady cyan stabilizing field beam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "게이트 안정화 마력 파일런"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-tnt",
+      "name": "헌터 협회 현장 지휘 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "헌터 협회 현장 지휘 천막 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Navy-and-white pop-up tactical command canopy with table and screens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "헌터 협회 현장 지휘 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-sns",
+      "name": "마력 농도 측정 삼각대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "마력 농도 측정 삼각대 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — High-tech tripod mana-density scanner with glowing telemetry screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마력 농도 측정 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-bar",
+      "name": "황색 게이트 통제 바리케이드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "황색 게이트 통제 바리케이드 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Yellow-and-black striped crowd barrier printed with Hunter Control tape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "황색 게이트 통제 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-brd",
+      "name": "레이드 진입 명단 보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "레이드 진입 명단 보드 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Weatherproof tactical whiteboard listing raid party slots and timer.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "레이드 진입 명단 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-lgt",
+      "name": "이동식 현장 LED 투광탑",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "이동식 현장 LED 투광탑 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Telescoping portable work-light tower with twin bright LED panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "이동식 현장 LED 투광탑"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-gen",
+      "name": "현장용 저소음 발전기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현장용 저소음 발전기 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Compact blue-and-black portable power generator with cable reels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "현장용 저소음 발전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-sat",
+      "name": "이동식 위성 통신 안테나",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 위성 통신 안테나 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Fold-out tactical parabolic dish tripod wired to a rugged laptop.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "이동식 위성 통신 안테나"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-ctl-box",
+      "name": "현장 보급 장비 케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현장 보급 장비 케이스 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Stacked black hard-shell tactical equipment pelican cases.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "현장 보급 장비 케이스"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-ctl-lin",
+      "name": "현장 통제선 바닥 마킹",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "현장 통제선 바닥 마킹 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat yellow-and-black hazard zone tape stripe decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "현장 통제선 바닥 마킹"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-red-van",
+      "name": "특수기동대 장갑 지휘차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "특수기동대 장갑 지휘차 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Matte-black armored tactical response van with blue-red roof lightbar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "특수기동대 장갑 지휘차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-tur",
+      "name": "자동 마력 포탑 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "자동 마력 포탑 거치대 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Automated tripod sentry turret with glowing blue targeting optics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "자동 마력 포탑 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-blk",
+      "name": "강화 콘크리트 방어 블록",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "강화 콘크리트 방어 블록 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Heavy beveled concrete jersey barrier with yellow reflective stripes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "강화 콘크리트 방어 블록"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-srn",
+      "name": "적색 경보 사이렌 비콘 폴",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "적색 경보 사이렌 비콘 폴 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Tall emergency alert pole flashing a bright crimson beacon light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "적색 경보 사이렌 비콘 폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-tnt",
+      "name": "비상 제염·구급 텐트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "비상 제염·구급 텐트 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Inflatable white-and-red emergency medical response shelter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "비상 제염·구급 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-amm",
+      "name": "마력탄·보급 탄약 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마력탄·보급 탄약 상자 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Reinforced dark-gray ammo crates stamped with glowing cyan emblems.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마력탄·보급 탄약 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-red-snd",
+      "name": "모래주머니 방어 진지",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "모래주머니 방어 진지 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Stacked olive tactical sandbags protecting an urban firing line.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "모래주머니 방어 진지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-shd",
+      "name": "기동대 방패 거치 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "기동대 방패 거치 랙 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Metal rack lined with transparent reinforced ballistic shields.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "기동대 방패 거치 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-com",
+      "name": "야전 군경 통신 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야전 군경 통신 콘솔 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Rugged fold-out military field desk with encrypted radios.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "야전 군경 통신 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-red-flr",
+      "name": "도로 비상 발연탄 흔적",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 비상 발연탄 흔적 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat red emergency flare markers on scorched asphalt decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "도로 비상 발연탄 흔적"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-brk-tax",
+      "name": "전복된 도심 택시 잔해",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전복된 도심 택시 잔해 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Overturned orange-and-silver city taxi with cracked windows and dents.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "전복된 도심 택시 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-brk-sgn",
+      "name": "부서진 편의점 네온 간판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부서진 편의점 네온 간판 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Fallen cracked storefront sign glowing dimly amid street rubble.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "부서진 편의점 네온 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-brk-lmp",
+      "name": "마정석 돋아난 가로등",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "마정석 돋아난 가로등 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Bent modern streetlamp pierced by glowing blue dungeon crystal growth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마정석 돋아난 가로등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-brk-bus",
+      "name": "파손된 도심 버스 정류장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "파손된 도심 버스 정류장 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Shattered glass-and-steel city bus shelter with cracked route display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "파손된 도심 버스 정류장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-brk-sct",
+      "name": "쓰러진 배달 스쿠터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 배달 스쿠터 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Toppled urban delivery scooter with spilled storage box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "쓰러진 배달 스쿠터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-brk-trf",
+      "name": "꺾인 도심 신호등 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "꺾인 도심 신호등 기둥 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Snapped modern traffic signal pole flashing broken amber light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "꺾인 도심 신호등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-brk-nws",
+      "name": "부서진 가로 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "부서진 가로 가판대 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Damaged sidewalk kiosk with bent shutter and scattered papers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "부서진 가로 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-brk-hyd",
+      "name": "파열된 소화전·물보라",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "파열된 소화전·물보라 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Cracked red city fire hydrant surrounded by splashed water foam.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "파열된 소화전·물보라"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-brk-rbl",
+      "name": "마력 균열 콘크리트 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마력 균열 콘크리트 잔해 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Heap of broken sidewalk slabs with faint cyan mana glow beneath.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마력 균열 콘크리트 잔해"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-brk-fis",
+      "name": "마력 균열 아스팔트 틈",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마력 균열 아스팔트 틈 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Cracked city asphalt decal glowing bright cyan along fissures.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마력 균열 아스팔트 틈"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-min-trk",
+      "name": "마정석 채굴 덤프 트럭",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마정석 채굴 덤프 트럭 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Heavy yellow-and-slate dump truck loaded with glowing blue mana ore.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마정석 채굴 덤프 트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-trl",
+      "name": "대형 마수 수송 트레일러",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 마수 수송 트레일러 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Reinforced flatbed cargo trailer with heavy steel tie-down chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "대형 마수 수송 트레일러"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-crn",
+      "name": "이동식 유압 크레인 유닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 유압 크레인 유닛 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Compact yellow hydraulic hoist rig lifting a sealed mana-core crate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "이동식 유압 크레인 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-tnk",
+      "name": "고압 마력 가스 탱크 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고압 마력 가스 탱크 랙 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Steel cage holding pressurized blue-striped mana-gas cylinders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "고압 마력 가스 탱크 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-tol",
+      "name": "채굴용 마력 곡괭이·드릴 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "채굴용 마력 곡괭이·드릴 랙 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Field rack organizing pneumatic rock drills, pickaxes, and helmets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "채굴용 마력 곡괭이·드릴 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-cnt",
+      "name": "전리품 밀봉 화물 컨테이너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전리품 밀봉 화물 컨테이너 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Heavy navy cargo container stamped with Hunter Mining Guild stencil.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "전리품 밀봉 화물 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-scl",
+      "name": "현장 광석 계량대 플랫폼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현장 광석 계량대 플랫폼 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Low industrial steel weighbridge platform with digital readout post.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "현장 광석 계량대 플랫폼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-wnc",
+      "name": "전동 케이블 윈치 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전동 케이블 윈치 카트 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Wheeled motorized cable winch for hauling heavy dungeon loot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "전동 케이블 윈치 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-cnv",
+      "name": "휴대용 광석 선별 컨베이어",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "휴대용 광석 선별 컨베이어 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Fold-out inclined conveyor belt carrying glittering blue mana shards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "휴대용 광석 선별 컨베이어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-min-dst",
+      "name": "흩어진 마정석 분진 자국",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흩어진 마정석 분진 자국 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat sparkling blue mana-dust and tire grime decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "흩어진 마정석 분진 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-evc-cot",
+      "name": "접이식 대피소 간이 침대 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 대피소 간이 침대 열 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Pair of neat blue folding disaster-relief cots with folded blankets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "접이식 대피소 간이 침대 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-evc-wtr",
+      "name": "구호 생수 팔레트 적재",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구호 생수 팔레트 적재 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Wooden shipping pallet stacked high with wrapped bottled water packs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "구호 생수 팔레트 적재"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-evc-dsk",
+      "name": "재난 구호 접수 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "재난 구호 접수 카운터 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Folding table with blue cloth banner, laptop, and aid boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "재난 구호 접수 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-evc-chg",
+      "name": "비상 휴대폰 충전 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비상 휴대폰 충전 키오스크 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Portable disaster charging station tower with glowing green ports.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "비상 휴대폰 충전 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-evc-med",
+      "name": "적십자 구호 천막",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "적십자 구호 천막 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — White pop-up emergency first-aid tent marked with red cross emblem.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "적십자 구호 천막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-evc-spk",
+      "name": "비상 방송 확성기 폴",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "비상 방송 확성기 폴 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Portable tripod mast topped with four white PA horn loudspeakers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "비상 방송 확성기 폴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-evc-box",
+      "name": "구호 담요·식량 상자 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구호 담요·식량 상자 더미 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Stacked cardboard relief cartons labeled with neat blue stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "구호 담요·식량 상자 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-evc-brd",
+      "name": "대피소 실종자·공지 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대피소 실종자·공지 게시판 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Standing panel board covered in neat white evacuation schedules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "대피소 실종자·공지 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-evc-toi",
+      "name": "이동식 간이 화장실 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 간이 화장실 부스 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Clean blue molded portable disaster restroom cabin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "이동식 간이 화장실 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-evc-tap",
+      "name": "대피 구역 바닥 구획선",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대피 구역 바닥 구획선 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat yellow-and-white shelter zone floor tape decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "대피 구역 바닥 구획선"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-veh-suv",
+      "name": "길드 전용 방탄 블랙 SUV",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "길드 전용 방탄 블랙 SUV (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Sleek armored matte-black guild SUV with tinted glass and roof rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "길드 전용 방탄 블랙 SUV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-veh-cmd",
+      "name": "이동식 마력 관측 트럭",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 마력 관측 트럭 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — High-tech white-and-navy mobile lab truck with roof sensor array.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "이동식 마력 관측 트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-veh-bik",
+      "name": "헌터 고속 전술 바이크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "헌터 고속 전술 바이크 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Sleek black-and-cyan sport motorcycle with reinforced fairing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "헌터 고속 전술 바이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-veh-arm",
+      "name": "마정석 호송 장갑 밴",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "마정석 호송 장갑 밴 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Reinforced silver-and-navy armored money-and-crystal transport van.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마정석 호송 장갑 밴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-veh-drn",
+      "name": "전술 드론 발사대 플랫폼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전술 드론 발사대 플랫폼 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Deployable steel launch deck carrying a sleek black recon UAV.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "전술 드론 발사대 플랫폼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-veh-rck",
+      "name": "차량 정비·예비 타이어 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "차량 정비·예비 타이어 랙 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Rolling metal rack with heavy tactical tires and hydraulic jack.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "차량 정비·예비 타이어 랙"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-veh-pmp",
+      "name": "이동식 연료·마력 충전기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 연료·마력 충전기 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Compact dual-nozzle roadside refueling and battery boost unit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "이동식 연료·마력 충전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-veh-bol",
+      "name": "유압 방호 볼라드 열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유압 방호 볼라드 열 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Row of raised brushed-steel hydraulic security bollards with LED rings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "유압 방호 볼라드 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-veh-cas",
+      "name": "차량용 루프 장비 박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "차량용 루프 장비 박스 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Aerodynamic black hard-shell roof cargo pod resting on stands.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "차량용 루프 장비 박스"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-veh-skd",
+      "name": "급제동 스키드·마력 그을음",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "급제동 스키드·마력 그을음 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat tire skid marks and faint scorch tracks decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "급제동 스키드·마력 그을음"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-rof-bcn",
+      "name": "헬기장 유도 비콘 라이트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "헬기장 유도 비콘 라이트 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Low-profile armored helipad perimeter beacon glowing bright green-amber.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "헬기장 유도 비콘 라이트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-rof-drn",
+      "name": "대형 정찰 드론 착륙대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 정찰 드론 착륙대 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Illuminated hexagonal drone pad holding a twin-rotor surveillance UAV.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "대형 정찰 드론 착륙대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-dom",
+      "name": "옥상 레이더 돔 안테나",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 레이더 돔 안테나 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — White geodesic rooftop radar radome mounted on a steel base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "옥상 레이더 돔 안테나"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-wnd",
+      "name": "항공 풍향계 깃발 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "항공 풍향계 깃발 기둥 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Metal aviation mast flying a crisp orange-and-white striped windsock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "항공 풍향계 깃발 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-ac",
+      "name": "대형 빌딩 옥상 공조기",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 빌딩 옥상 공조기 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Boxy industrial rooftop HVAC chiller unit with twin fan grilles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "대형 빌딩 옥상 공조기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-snp",
+      "name": "옥상 저격·관측 장비함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 저격·관측 장비함 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Tactical overwatch crate with spotting scope on mini-tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "옥상 저격·관측 장비함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-dor",
+      "name": "옥상 계단실 출입문 박스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 계단실 출입문 박스 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Concrete rooftop stairwell bulkhead with heavy steel exit door.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "옥상 계단실 출입문 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-lgt",
+      "name": "옥상 대형 서치라이트 뱅크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상 대형 서치라이트 뱅크 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Bank of four high-powered stadium floodlights on steel truss.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "옥상 대형 서치라이트 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-ral",
+      "name": "옥상 안전 철제 난간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "옥상 안전 철제 난간 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Clean galvanized rooftop safety railing segment with hazard kickplate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "옥상 안전 철제 난간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-rof-hmk",
+      "name": "헬기장 H 착륙 마킹",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "헬기장 H 착륙 마킹 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat painted yellow-and-white rooftop helipad H circle decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "헬기장 H 착륙 마킹"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-sub-rft",
+      "name": "지하철 블루 게이트 균열",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "지하철 블루 게이트 균열 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Swirling vertical glowing cyan-blue dimensional hunter gate portal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "지하철 블루 게이트 균열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-psd",
+      "name": "금이 간 승강장 스크린도어",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금이 간 승강장 스크린도어 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Modern subway glass platform screen door cracked by mana shockwave.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "금이 간 승강장 스크린도어"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-bnc",
+      "name": "지하철 승강장 스테인리스 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 승강장 스테인리스 벤치 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Sleek brushed-steel Seoul metro waiting bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "지하철 승강장 스테인리스 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-trn",
+      "name": "마력 서린 지하철 개찰구",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "마력 서린 지하철 개찰구 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Modern transit ticket gates glowing faint blue with frost cracks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "마력 서린 지하철 개찰구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-lcd",
+      "name": "깜빡이는 열차 도착 전광판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "깜빡이는 열차 도착 전광판 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Suspended dark-frame metro LED arrival monitor showing alert text.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "깜빡이는 열차 도착 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-fir",
+      "name": "지하철 소화전·방독면함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철 소화전·방독면함 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Red wall-mounted emergency subway fire-hose and gas-mask cabinet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "지하철 소화전·방독면함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-esc",
+      "name": "통제선 쳐진 에스컬레이터 입구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "통제선 쳐진 에스컬레이터 입구 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Metro escalator entrance blocked by yellow Hunter Control tape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "통제선 쳐진 에스컬레이터 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-lug",
+      "name": "버려진 출근 가방·캐리어",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "버려진 출근 가방·캐리어 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Toppled rolling suitcase and commuter briefcase left in panic.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "버려진 출근 가방·캐리어"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-sub-tik",
+      "name": "교통카드 무인 충전기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교통카드 무인 충전기 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Sleek blue-and-silver subway fare kiosk with lit touchscreen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "교통카드 무인 충전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-sub-til",
+      "name": "금이 간 승강장 점자 타일",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금이 간 승강장 점자 타일 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat subway tile floor with yellow tactile safety strip decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "금이 간 승강장 점자 타일"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-riv-anc",
+      "name": "교량 강철 케이블 앵커 블록",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "교량 강철 케이블 앵커 블록 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Massive angled steel-and-concrete suspension bridge cable anchor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "교량 강철 케이블 앵커 블록"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-pst",
+      "name": "강변 헌터 감시 초소",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "강변 헌터 감시 초소 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Elevated prefabricated navy guard booth overlooking the river.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "강변 헌터 감시 초소"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-buy",
+      "name": "수중 마력 탐지 부표 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "수중 마력 탐지 부표 랙 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Metal cradle holding two bright orange sonar-mana river buoys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "수중 마력 탐지 부표 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-bot",
+      "name": "구조용 고무보트·모터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "구조용 고무보트·모터 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Inflatable orange-and-gray tactical rescue zodiac boat with outboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "구조용 고무보트·모터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-gat",
+      "name": "교량 차량 차단 게이트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "교량 차량 차단 게이트 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Reinforced red-and-white striped highway bridge blockade gate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "교량 차량 차단 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-lgt",
+      "name": "강변 쌍둥이 투광기 삼각대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "강변 쌍둥이 투광기 삼각대 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Dual high-output rescue floodlights on heavy steel tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "강변 쌍둥이 투광기 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-pol",
+      "name": "수위·마력 계측기 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수위·마력 계측기 기둥 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Riverside telemetry pole with solar panel and blue sensor box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "수위·마력 계측기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-box",
+      "name": "구명조끼·구조 로프 보관함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구명조끼·구조 로프 보관함 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Bright orange riverside rescue locker box with life-ring on side.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "구명조끼·구조 로프 보관함"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-riv-ral",
+      "name": "교량 강철 가드레일",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "교량 강철 가드레일 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Clean galvanized highway bridge guardrail section with reflectors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "교량 강철 가드레일"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-riv-wet",
+      "name": "젖은 교량 콘크리트 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "젖은 교량 콘크리트 바닥 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Damp concrete bridge deck decal with lane paint stripe.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "젖은 교량 콘크리트 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-med-van",
+      "name": "위성 생중계 방송 차량",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "위성 생중계 방송 차량 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — White-and-blue TV news broadcast van with raised roof satellite dish.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "위성 생중계 방송 차량"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-cam",
+      "name": "삼각대 방송용 카메라 리그",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 방송용 카메라 리그 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Professional broadcast video camera mounted on sturdy fluid-head tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "삼각대 방송용 카메라 리그"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-dsk",
+      "name": "뉴스 속보 스튜디오 앵커석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "뉴스 속보 스튜디오 앵커석 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Curved illuminated blue-and-glass TV studio news anchor desk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "뉴스 속보 스튜디오 앵커석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-lgt",
+      "name": "스튜디오 소프트박스 조명",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "스튜디오 소프트박스 조명 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Tripod-mounted studio softbox key light glowing bright warm-white.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "스튜디오 소프트박스 조명"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-bck",
+      "name": "기자회견 인터뷰 백드롭",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "기자회견 인터뷰 백드롭 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Step-and-repeat press conference wall printed with guild logos.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "기자회견 인터뷰 백드롭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-mix",
+      "name": "음향·영상 중계 믹서 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "음향·영상 중계 믹서 콘솔 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flight-case table packed with audio faders and preview monitors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "음향·영상 중계 믹서 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-cas",
+      "name": "방송 장비 알루미늄 케이스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방송 장비 알루미늄 케이스 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Stacked silver-trimmed road cases holding boom mics and lenses.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "방송 장비 알루미늄 케이스"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "hg-w02-med-mon",
+      "name": "다중 생중계 모니터 랙",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "다중 생중계 모니터 랙 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Rolling steel rack stacked with four live-feed broadcast screens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "다중 생중계 모니터 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-rmp",
+      "name": "황흑 방송 케이블 보호 램프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황흑 방송 케이블 보호 램프 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Heavy yellow-and-black floor cable protector ramp across walkway.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "황흑 방송 케이블 보호 램프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "hg-w02-med-tap",
+      "name": "스튜디오 위치 마킹 테이프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "스튜디오 위치 마킹 테이프 (헌터 게이트 · 게이트 통제선·레드게이트·도심 브레이크·채굴·방송) — Flat dark studio floor decal with crisp gaffer-tape marks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "hunter_gate",
+        "헌터 게이트",
+        "hg02_gate_control_urban_raid",
+        "게이트",
+        "통제선",
+        "레드게이트",
+        "도심",
+        "브레이크",
+        "채굴",
+        "방송",
+        "스튜디오 위치 마킹 테이프"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

@@ -892,13 +892,14 @@
     · 편집 팝오버의 이동/복사가 조용히 죽어 있었다 → 대상 문구 + disabled 로 정직하게.
    새 색은 만들지 않는다 — 전부 기존 토큰(`--cmdcat-*`, `--control-bg`, `--danger`)이다.
    ========================================================================= */
-/* 스토리 카드 트랙: 번호 · 카테고리 배지 · 종류 · 요약 · 액션 */
+/* 스토리 카드 트랙: 번호 · 카테고리 배지 · 종류 · 요약 (액션은 hover 시 우측 오버레이) */
 .event-editor .event-storyboard-card {
-  grid-template-columns: 28px auto 52px minmax(0, 1fr) auto;
+  grid-template-columns: 26px auto minmax(64px, max-content) minmax(0, 1fr);
 }
 
 .event-editor .event-storyboard-branch-command {
-  grid-template-columns: 24px 52px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(56px, max-content) minmax(0, 1fr);
+  position: relative;
 }
 
 .event-editor .event-storyboard-branch-step {

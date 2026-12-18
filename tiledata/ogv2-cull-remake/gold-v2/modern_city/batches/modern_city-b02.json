@@ -1,0 +1,230 @@
+{
+  "batchId": "modern_city-b02",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b02",
+  "items": [
+    {
+      "id": "mc-in-mci-pallet",
+      "replacesKitId": "mc-in-mci-pallet",
+      "name": "팔레트 상자 더미",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "창고",
+        "상자"
+      ],
+      "desc": "나무 팔레트 위 상자 셋.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-toilet",
+      "replacesKitId": "mc-in-mci-toilet",
+      "name": "양변기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "화장실",
+        "욕실"
+      ],
+      "desc": "벽에 붙은 물탱크와 위에서 보이는 변기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-hosp-bed",
+      "replacesKitId": "mc-in-mci-hosp-bed",
+      "name": "병원 침대",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병실"
+      ],
+      "desc": "회색 머리판, 흰 매트, 연녹 담요, 옆 난간.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-mci-tv-stand",
+      "replacesKitId": "mc-in-mci-tv-stand",
+      "name": "TV 장",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집",
+        "거실"
+      ],
+      "desc": "낮은 나무 장 위 평면 TV와 작은 화분.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-aud-lectern",
+      "replacesKitId": "mc-in-opus-aud-lectern",
+      "name": "연설대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "강당",
+        "연단"
+      ],
+      "desc": "금빛 문장과 쌍 마이크 연설대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-dept-sign-pillar",
+      "replacesKitId": "mc-in-opus-dept-sign-pillar",
+      "name": "매장 방향 안내판",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "백화점",
+        "안내판"
+      ],
+      "desc": "금속 기둥에 엇갈려 달린 남색·와인색 화살표 안내판 세 장.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-izakaya-beer-server",
+      "replacesKitId": "mc-in-opus-izakaya-beer-server",
+      "name": "생맥주 서버",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "이자카야",
+        "맥주"
+      ],
+      "desc": "생맥주 서버와 거품 낸 잔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-izakaya-lantern",
+      "replacesKitId": "mc-in-opus-izakaya-lantern",
+      "name": "붉은 제등",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "이자카야",
+        "제등"
+      ],
+      "desc": "벽에 건 붉은 종이 제등.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-konbini-atm",
+      "replacesKitId": "mc-in-opus-konbini-atm",
+      "name": "편의점 ATM",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "매장·마트",
+        "편의점",
+        "ATM"
+      ],
+      "desc": "파란 띠 ATM.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-lecture-podium",
+      "replacesKitId": "mc-in-opus-lecture-podium",
+      "name": "강의 교탁",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "학교·대학",
+        "대학교",
+        "교탁"
+      ],
+      "desc": "마이크와 모니터가 달린 나무 교탁, 금빛 학교 문장.",
+      "source": "today-cull"
+    }
+  ]
+}

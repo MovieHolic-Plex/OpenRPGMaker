@@ -1,0 +1,3258 @@
+{
+  "packId": "world-obj-sf-station-sf04",
+  "title": "SF 정거장 SF04 — SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구 (90종)",
+  "summary": "Carbon Medium 1-pass 3/4 SF 정거장 RPG objects (SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구, 90 sprites)",
+  "description": "SF 정거장 SF04 (SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구), 90 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "sf_station",
+    "SF 정거장",
+    "sf04",
+    "3/4",
+    "object-gen-v2",
+    "SF",
+    "우주정거장",
+    "동면실",
+    "원자로",
+    "외계생물실",
+    "함교",
+    "우주항구"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "sf-w04-cry-pod",
+      "name": "청록 빛나는 수직형 승무원 극저온 동면 포드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 빛나는 수직형 승무원 극저온 동면 포드 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek metallic vertical sci-fi cryosleep stasis pod with frosted glass chamber and glowing cyan mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "청록 빛나는 수직형 승무원 극저온 동면 포드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-bed",
+      "name": "유리 캐노피 닫힌 수평형 동면 캡슐 베드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 캐노피 닫힌 수평형 동면 캡슐 베드 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Horizontal armored white-and-slate hypersleep chamber with curved transparent dome and cyan status bar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "유리 캐노피 닫힌 수평형 동면 캡슐 베드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-con",
+      "name": "생체 바이탈 파형 표시 동면실 중앙 제어 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생체 바이탈 파형 표시 동면실 중앙 제어 콘솔 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Angled sci-fi cryobay monitoring terminal displaying glowing green heartbeat waveforms and blue telemetry.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "생체 바이탈 파형 표시 동면실 중앙 제어 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-tnk",
+      "name": "서리 맺힌 액체질소 극저온 냉각수 탱크 3열",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "서리 맺힌 액체질소 극저온 냉각수 탱크 3열 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Cluster of three cylindrical silver-and-cyan liquid-nitrogen cryogenic coolant tanks with frosted pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "서리 맺힌 액체질소 극저온 냉각수 탱크 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-lkr",
+      "name": "동면 복귀 승무원용 우주복 보관 스마트 라커",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "동면 복귀 승무원용 우주복 보관 스마트 라커 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Twin illuminated metallic sci-fi crew EVA gear lockers showing folded white spacesuit inside.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "동면 복귀 승무원용 우주복 보관 스마트 라커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-crt",
+      "name": "해동 주사기·생체 젤 적재 의료 드론 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "해동 주사기·생체 젤 적재 의료 드론 카트 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Compact hovering metallic sci-fi medbay utility trolley stocked with glowing cyan revival ampoules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "해동 주사기·생체 젤 적재 의료 드론 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-scn",
+      "name": "전신 스캔 레이저 작동하는 아치형 생체 검역 게이트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전신 스캔 레이저 작동하는 아치형 생체 검역 게이트 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sci-fi white-and-steel bio-scanner arch doorway emitting a crisp horizontal cyan laser grid.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "전신 스캔 레이저 작동하는 아치형 생체 검역 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-pip",
+      "name": "서리 연기 뿜는 동면실 냉매 매니폴드 배관 유닛",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "서리 연기 뿜는 동면실 냉매 매니폴드 배관 유닛 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Industrial cryogenic cooling manifold module with pressure gauges and bright cyan frost valves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "서리 연기 뿜는 동면실 냉매 매니폴드 배관 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-cry-mon",
+      "name": "벽부착 6인 동면 상태 바이탈 홀로그램 패널",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 6인 동면 상태 바이탈 홀로그램 패널 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Wall-mounted dark-glass sci-fi telemetry screen showing six glowing cyan cryopod life-sign bars.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "벽부착 6인 동면 상태 바이탈 홀로그램 패널"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w04-cry-grd",
+      "name": "동면실 바닥 냉기 배수 격자 금속 그레이팅",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "동면실 바닥 냉기 배수 격자 금속 그레이팅 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat brushed-steel sci-fi floor vent grating rimmed with yellow-and-black caution stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "동면실 바닥 냉기 배수 격자 금속 그레이팅"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-rct-cor",
+      "name": "청록 플라즈마 맥동하는 원통형 반물질 원자로 코어",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "청록 플라즈마 맥동하는 원통형 반물질 원자로 코어 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Towering dark-steel sci-fi fusion reactor column housing a radiant glowing cyan plasma energy core.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "청록 플라즈마 맥동하는 원통형 반물질 원자로 코어"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-rct-cll",
+      "name": "고에너지 플라즈마 연료봉 교체용 보관 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고에너지 플라즈마 연료봉 교체용 보관 랙 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy armored sci-fi fuel-rod rack cradling four glowing cyan-and-gold energy containment cylinders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "고에너지 플라즈마 연료봉 교체용 보관 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-rct-con",
+      "name": "원자로 출력 제어용 듀얼 홀로그램 엔지니어링 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "원자로 출력 제어용 듀얼 홀로그램 엔지니어링 데스크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Wide reinforced engineering control console packed with warning amber indicators and reactor schematics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "원자로 출력 제어용 듀얼 홀로그램 엔지니어링 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-rct-gen",
+      "name": "고압 전류 코일 감긴 보조 양자 발전기 유닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고압 전류 코일 감긴 보조 양자 발전기 유닛 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy slate-gray quantum auxiliary power generator topped with glowing copper-and-cyan induction coils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "고압 전류 코일 감긴 보조 양자 발전기 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-rct-cnd",
+      "name": "대형 고압 플라즈마 도관 파이프 아치 모듈",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 고압 플라즈마 도관 파이프 아치 모듈 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Armored twin-tube sci-fi plasma conduit manifold with glowing cyan sight-glasses and flange bolts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "대형 고압 플라즈마 도관 파이프 아치 모듈"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-rct-bat",
+      "name": "충전 게이지 점등된 대형 리튬·양자 배터리 뱅크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "충전 게이지 점등된 대형 리튬·양자 배터리 뱅크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Modular rack of four heavy sci-fi station power capacitor cells with bright green charge LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "충전 게이지 점등된 대형 리튬·양자 배터리 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-rct-arm",
+      "name": "연료봉 취급용 원격 조작 산업용 로봇암 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "연료봉 취급용 원격 조작 산업용 로봇암 기둥 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy yellow-and-slate robotic maintenance manipulator arm anchored to an armored deck mount.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "연료봉 취급용 원격 조작 산업용 로봇암 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-rct-rad",
+      "name": "방사능 차폐복·계측기 보관 안전 캐비닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방사능 차폐복·계측기 보관 안전 캐비닛 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Yellow-trimmed hazmat engineering locker storing bright radiation suit and handheld Geiger scanner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "방사능 차폐복·계측기 보관 안전 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-rct-sgn",
+      "name": "벽부착 고전압·방사선 발광 LED 경고 사인",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "벽부착 고전압·방사선 발광 LED 경고 사인 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Wall-mounted illuminated amber-and-black high-voltage sci-fi hazard warning light panel.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "벽부착 고전압·방사선 발광 LED 경고 사인"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w04-rct-hz",
+      "name": "원자로실 바닥 황흑 방사선 안전 구역 표시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "원자로실 바닥 황흑 방사선 안전 구역 표시 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat painted yellow-and-charcoal diagonal hazard floor striping around reactor deck.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "원자로실 바닥 황흑 방사선 안전 구역 표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-xen-tnk",
+      "name": "발광 외계 촉수 표본 담긴 원통형 유리 배양 탱크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 외계 촉수 표본 담긴 원통형 유리 배양 탱크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Tall backlit cyan-liquid sci-fi glass specimen tank suspending a glowing bioluminescent alien organism.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "발광 외계 촉수 표본 담긴 원통형 유리 배양 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-hyd",
+      "name": "LED 식물등 아래 외계·우주 채소 수경재배 타워",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "LED 식물등 아래 외계·우주 채소 수경재배 타워 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Three-tier white sci-fi hydroponic bay growing bright emerald lettuce and glowing purple alien pods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "LED 식물등 아래 외계·우주 채소 수경재배 타워"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-tbl",
+      "name": "홀로그램 현미경·외계 광석 분석 실험 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로그램 현미경·외계 광석 분석 실험 작업대 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Clean white xenobiology lab bench with holographic DNA scanner, petri dishes, and glowing rock sample.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "홀로그램 현미경·외계 광석 분석 실험 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-dom",
+      "name": "외계 포자 격리용 반구형 강화 유리 테라리움",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "외계 포자 격리용 반구형 강화 유리 테라리움 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Pressurized steel-rimmed hemispherical glass alien-flora dome housing glowing turquoise mushrooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "외계 포자 격리용 반구형 강화 유리 테라리움"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-dna",
+      "name": "회전하는 이중나선 홀로그램 유전자 분석기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "회전하는 이중나선 홀로그램 유전자 분석기 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek vertical sci-fi gene-sequencer tower projecting a bright glowing cyan DNA double helix.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "회전하는 이중나선 홀로그램 유전자 분석기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-cab",
+      "name": "색색 발광 시약·외계 샘플 냉장 보관함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "색색 발광 시약·외계 샘플 냉장 보관함 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Frosted-glass sci-fi bio-sample refrigerator stocked with glowing green, blue, and amber tubes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "색색 발광 시약·외계 샘플 냉장 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-bot",
+      "name": "외계 환경 채집용 4족 탐사 로버 드론 도크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "외계 환경 채집용 4족 탐사 로버 드론 도크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Charging deck platform holding a compact wheeled sci-fi planetary sample-collector rover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "외계 환경 채집용 4족 탐사 로버 드론 도크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-shw",
+      "name": "오염 제거용 청색 미스트 격리실 에어샤워 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오염 제거용 청색 미스트 격리실 에어샤워 부스 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Glass-walled sci-fi decontamination air-shower chamber with glowing green status arch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "오염 제거용 청색 미스트 격리실 에어샤워 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-xen-mon",
+      "name": "벽부착 외계 생물 해부도 홀로그램 차트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 외계 생물 해부도 홀로그램 차트 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Wall-mounted glowing cyan xenobiology display screen illustrating alien anatomy telemetry.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "벽부착 외계 생물 해부도 홀로그램 차트"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w04-xen-spl",
+      "name": "실험실 바닥 쏟아진 형광 연두 외계 점액 자국",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "실험실 바닥 쏟아진 형광 연두 외계 점액 자국 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat glowing neon-green alien bio-slime spill on metallic sci-fi deck plating.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "실험실 바닥 쏟아진 형광 연두 외계 점액 자국"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-brg-hol",
+      "name": "성계·함대 3D 홀로그램 투영 대형 전술 테이블",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "성계·함대 3D 홀로그램 투영 대형 전술 테이블 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Circular dark-metal starship bridge holographic tactical table projecting glowing cyan planets and orbit rings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "성계·함대 3D 홀로그램 투영 대형 전술 테이블"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-brg-chr",
+      "name": "팔걸이 제어패널 내장 우주함대 사령관 함장석",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "팔걸이 제어패널 내장 우주함대 사령관 함장석 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Swivel high-back armored slate-and-crimson starship captain command chair with glowing armrest controls.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "팔걸이 제어패널 내장 우주함대 사령관 함장석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-brg-nav",
+      "name": "곡선 3면 모니터 갖춘 함교 조타·항법 콘솔",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "곡선 3면 모니터 갖춘 함교 조타·항법 콘솔 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Curved futuristic starship helm navigation desk glowing blue star-map displays and flight yoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "곡선 3면 모니터 갖춘 함교 조타·항법 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-brg-tac",
+      "name": "방어막·무기 통제용 함교 전술 사격 콘솔",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방어막·무기 통제용 함교 전술 사격 콘솔 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Angled metallic tactical weapons station glowing red targeting reticles and shield bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "방어막·무기 통제용 함교 전술 사격 콘솔"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-brg-com",
+      "name": "성간 통신 안테나 연동 함교 통신 관제 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성간 통신 안테나 연동 함교 통신 관제 데스크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek communications console displaying glowing audio wavebars, planet call-signs, and headset.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "성간 통신 안테나 연동 함교 통신 관제 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-brg-scr",
+      "name": "우주 함대 현황 띄운 벽부착 대형 메인 뷰스크린",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "우주 함대 현황 띄운 벽부착 대형 메인 뷰스크린 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Wide recessed starship bridge main viewscreen framed in steel showing stars and cyan HUD overlay.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "우주 함대 현황 띄운 벽부착 대형 메인 뷰스크린"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-brg-pod",
+      "name": "함교 비상 탈출용 해치·좌석 구명포드 입구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "함교 비상 탈출용 해치·좌석 구명포드 입구 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy circular white-and-orange sci-fi escape pod bulkhead hatch with glowing READY lights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "함교 비상 탈출용 해치·좌석 구명포드 입구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-brg-map",
+      "name": "수직 유리 홀로그램 은하 항로 정보 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수직 유리 홀로그램 은하 항로 정보 키오스크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Freestanding transparent holographic star-sector wayfinding monolith glowing crisp cyan routes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "수직 유리 홀로그램 은하 항로 정보 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-brg-drd",
+      "name": "함교 보조 AI 구형 부유 인터페이스 드론 도크",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "함교 보조 AI 구형 부유 인터페이스 드론 도크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek cylindrical dock charging a glowing cyan-eyed floating spherical AI assistant drone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "함교 보조 AI 구형 부유 인터페이스 드론 도크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-brg-flr",
+      "name": "함교 중앙 발광 청록 가이드 라인 바닥 타일",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "함교 중앙 발광 청록 가이드 라인 바닥 타일 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat brushed dark-steel bridge deck inlay bordered by recessed glowing cyan LED strips.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "함교 중앙 발광 청록 가이드 라인 바닥 타일"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-hng-fgt",
+      "name": "날개 접은 소형 우주 정찰 전투기 주기 상태",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "날개 접은 소형 우주 정찰 전투기 주기 상태 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek angular white-and-cobalt sci-fi space interceptor starfighter parked on landing struts with glowing cockpit.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "날개 접은 소형 우주 정찰 전투기 주기 상태"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-hng-lif",
+      "name": "컨테이너 들어 올리는 황흑 유압 화물 포크리프트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "컨테이너 들어 올리는 황흑 유압 화물 포크리프트 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Compact industrial yellow-and-slate sci-fi hangar cargo loader mech-forklift carrying an alloy crate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "컨테이너 들어 올리는 황흑 유압 화물 포크리프트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hng-fue",
+      "name": "호스·디지털 계량기 달린 우주선 연료 급유기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호스·디지털 계량기 달린 우주선 연료 급유기 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Tall armored orange-and-gray starship thruster refueling pump station with coiled braided fuel hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "호스·디지털 계량기 달린 우주선 연료 급유기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hng-crn",
+      "name": "엔진 코어 매단 격납고 이동식 갠트리 정비틀",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "엔진 코어 매단 격납고 이동식 갠트리 정비틀 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Yellow steel hangar overhead repair gantry frame hoisting a glowing blue starship thruster core.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "엔진 코어 매단 격납고 이동식 갠트리 정비틀"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-hng-ctr",
+      "name": "자물쇠·바코드 표시 대형 합금 우주 화물 컨테이너",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자물쇠·바코드 표시 대형 합금 우주 화물 컨테이너 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Reinforced ribbed teal-and-gray interstellar shipping cargo container with amber corner bumpers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "자물쇠·바코드 표시 대형 합금 우주 화물 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hng-tol",
+      "name": "플라즈마 용접기·스패너 정돈된 격납고 공구함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "플라즈마 용접기·스패너 정돈된 격납고 공구함 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Rolling crimson-and-steel spaceport mechanic tool chest topped with glowing plasma torch and parts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "플라즈마 용접기·스패너 정돈된 격납고 공구함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hng-bcn",
+      "name": "착륙 유도 점등되는 우주항구 활주로 비콘 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "착륙 유도 점등되는 우주항구 활주로 비콘 기둥 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Tapered black-and-yellow hangar landing guide beacon mast flashing bright amber top strobes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "착륙 유도 점등되는 우주항구 활주로 비콘 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hng-mch",
+      "name": "정비 거치대에 세워진 2족 작업용 엑소로더 슈트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "정비 거치대에 세워진 2족 작업용 엑소로더 슈트 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Yellow industrial sci-fi cargo power-loader exosuit docked upright inside a steel maintenance bay.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "정비 거치대에 세워진 2족 작업용 엑소로더 슈트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hng-bar",
+      "name": "홀로그램 정지선 투사하는 격납고 이동 방호벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로그램 정지선 투사하는 격납고 이동 방호벽 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy yellow-and-slate waist-high hangar safety blast barricade with amber warning strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "홀로그램 정지선 투사하는 격납고 이동 방호벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hng-pad",
+      "name": "격납고 바닥 대형 착륙 패드 H 마크 스텐실",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "격납고 바닥 대형 착륙 패드 H 마크 스텐실 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat painted yellow-and-white circular sci-fi shuttle landing pad zone marking on steel deck.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "격납고 바닥 대형 착륙 패드 H 마크 스텐실"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-arm-rck",
+      "name": "플라즈마 소총·펄스건 진열 보안실 스마트 총기장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "플라즈마 소총·펄스건 진열 보안실 스마트 총기장 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Backlit dark-alloy sci-fi armory gun rack lined with glowing cyan pulse rifles and stun batons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "플라즈마 소총·펄스건 진열 보안실 스마트 총기장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-tur",
+      "name": "삼각대 장착 자동 경비 쌍열 레이저 센트리 터렛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "삼각대 장착 자동 경비 쌍열 레이저 센트리 터렛 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Compact armored slate-and-red automated sci-fi security sentry turret with glowing targeting lens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "삼각대 장착 자동 경비 쌍열 레이저 센트리 터렛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-arm",
+      "name": "강화 전투 슈트·헬멧 거치된 보안대 아머 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "강화 전투 슈트·헬멧 거치된 보안대 아머 스탠드 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Illuminated metallic sci-fi armor bay displaying a matte-slate tactical space-marine exo-suit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "강화 전투 슈트·헬멧 거치된 보안대 아머 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-cel",
+      "name": "청록 에너지 장벽 작동하는 정거장 구치소 감방문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청록 에너지 장벽 작동하는 정거장 구치소 감방문 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Armored sci-fi brig doorway projecting translucent glowing cyan vertical laser containment bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "청록 에너지 장벽 작동하는 정거장 구치소 감방문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-dsk",
+      "name": "CCTV 4분할 화면 띄운 정거장 보안 관제 데스크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "CCTV 4분할 화면 띄운 정거장 보안 관제 데스크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Compact security checkpoint console showing glowing station corridor cameras and red alert button.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "CCTV 4분할 화면 띄운 정거장 보안 관제 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-drn",
+      "name": "충전 거치대 위 무장 순찰 호버 보안 드론",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "충전 거치대 위 무장 순찰 호버 보안 드론 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Hexagonal charging pad docking a hovering armored white-and-red security patrol drone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "충전 거치대 위 무장 순찰 호버 보안 드론"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-tgt",
+      "name": "홀로그램 표적 투사되는 사격 훈련장 타깃 유닛",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로그램 표적 투사되는 사격 훈련장 타깃 유닛 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Metallic sci-fi firing-range projector emitting a crisp glowing red holographic silhouette target.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "홀로그램 표적 투사되는 사격 훈련장 타깃 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-box",
+      "name": "에너지 셀·수류탄 담긴 밀봉 합금 탄약 케이스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에너지 셀·수류탄 담긴 밀봉 합금 탄약 케이스 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Rugged olive-and-slate reinforced sci-fi military ordnance crate with glowing green charge seals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "에너지 셀·수류탄 담긴 밀봉 합금 탄약 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-arm-cam",
+      "name": "벽부착 적색 렌즈 점등 정거장 감시 보안 카메라",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 적색 렌즈 점등 정거장 감시 보안 카메라 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Compact wall-mounted armored sci-fi dome security camera with tiny glowing red lens.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "벽부착 적색 렌즈 점등 정거장 감시 보안 카메라"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w04-arm-bar",
+      "name": "경계 구역 출입금지 홀로그램 바닥 경고 표시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "경계 구역 출입금지 홀로그램 바닥 경고 표시 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat glowing red-and-amber RESTRICTED floor projection strip on dark metal deck.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "경계 구역 출입금지 홀로그램 바닥 경고 표시"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-hab-bdt",
+      "name": "조명·프라이버시 셔터 내장 우주선 2단 캡슐 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "조명·프라이버시 셔터 내장 우주선 2단 캡슐 침대 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek white-and-cobalt double-deck sci-fi crew sleeping pod bunks with glowing reading strips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "조명·프라이버시 셔터 내장 우주선 2단 캡슐 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-rep",
+      "name": "영양식·커피 즉석 출력하는 우주 식당 합성음식기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "영양식·커피 즉석 출력하는 우주 식당 합성음식기 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Illuminated brushed-steel sci-fi food replicator dispenser recess glowing blue beam over a meal tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "영양식·커피 즉석 출력하는 우주 식당 합성음식기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-tbl",
+      "name": "일체형 4인 우주 정거장 식당 메탈 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "일체형 4인 우주 정거장 식당 메탈 테이블 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Rounded white-and-slate sci-fi mess hall dining table with bolted seats and glowing beverage mugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "일체형 4인 우주 정거장 식당 메탈 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-sof",
+      "name": "우주 창가 전망용 곡선 모듈러 라운지 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "우주 창가 전망용 곡선 모듈러 라운지 소파 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek curved cobalt-and-silver futuristic observation lounge sofa with glowing base trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "우주 창가 전망용 곡선 모듈러 라운지 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-vnd",
+      "name": "우주 식량 팩·에너지 드링크 판매 홀로 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "우주 식량 팩·에너지 드링크 판매 홀로 자판기 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Brightly lit cyberpunk-clean space-station ration and glowing energy-drink vending machine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "우주 식량 팩·에너지 드링크 판매 홀로 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-dsk",
+      "name": "홀로 패드·모형 우주선 놓인 승무원 개인 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로 패드·모형 우주선 놓인 승무원 개인 책상 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Compact metallic crew-quarters study desk with glowing transparent tablet and tiny starship model.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "홀로 패드·모형 우주선 놓인 승무원 개인 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-gym",
+      "name": "무중력 저항 케이블 내장 우주선 트레드밀 운동기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무중력 저항 케이블 내장 우주선 트레드밀 운동기 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Futuristic white-and-cyan zero-G resistance harness treadmill with glowing fitness HUD.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "무중력 저항 케이블 내장 우주선 트레드밀 운동기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-plt",
+      "name": "유리 원통 안 미니 산소 정화 관엽식물 화분",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 원통 안 미니 산소 정화 관엽식물 화분 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek illuminated metallic sci-fi station planter cylinder growing a lush green oxygen-fern tree.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "유리 원통 안 미니 산소 정화 관엽식물 화분"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hab-win",
+      "name": "별빛 우주 성운 보이는 벽부착 대형 우주창문",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "별빛 우주 성운 보이는 벽부착 대형 우주창문 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy riveted sci-fi observation viewport window framing deep space stars and glowing cyan nebula.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "별빛 우주 성운 보이는 벽부착 대형 우주창문"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w04-hab-rug",
+      "name": "육각형 패턴 정거장 라운지 직조 바닥 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "육각형 패턴 정거장 라운지 직조 바닥 매트 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat sleek slate-and-teal hexagonal-weave sci-fi crew lounge floor mat.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "육각형 패턴 정거장 라운지 직조 바닥 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-min-drl",
+      "name": "삼각대 고정 소행성 채굴 플라즈마 레이저 드릴",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "삼각대 고정 소행성 채굴 플라즈마 레이저 드릴 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy industrial yellow-and-steel asteroid mining laser drill rig emitting a bright cyan beam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "삼각대 고정 소행성 채굴 플라즈마 레이저 드릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-sml",
+      "name": "희귀 광물 정제하는 원통형 우주 아크 제련로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "희귀 광물 정제하는 원통형 우주 아크 제련로 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Armored sci-fi ore smelter furnace glowing molten orange core inside steel cooling ribs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "희귀 광물 정제하는 원통형 우주 아크 제련로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-hop",
+      "name": "발광 크리스탈 원석 가득한 자동 광석 분쇄 호퍼",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 크리스탈 원석 가득한 자동 광석 분쇄 호퍼 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Industrial metallic ore sorting hopper brimming with glowing violet and cyan asteroid crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "발광 크리스탈 원석 가득한 자동 광석 분쇄 호퍼"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-cnv",
+      "name": "광석 운반하는 모듈러 금속 컨베이어 벨트 구간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "광석 운반하는 모듈러 금속 컨베이어 벨트 구간 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Motorized sci-fi steel conveyor roller belt carrying gleaming raw space-ore nuggets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "광석 운반하는 모듈러 금속 컨베이어 벨트 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-rck",
+      "name": "보라·청록 희귀 결정 박힌 거대 소행성 암석",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "보라·청록 희귀 결정 박힌 거대 소행성 암석 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Craggy dark-gray asteroid boulder bursting with radiant glowing cyan-and-magenta energy crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "보라·청록 희귀 결정 박힌 거대 소행성 암석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-bot",
+      "name": "드릴 팔 장착된 원격 조종 궤도 채굴 드론",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "드릴 팔 장착된 원격 조종 궤도 채굴 드론 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Rugged tracked yellow-and-slate autonomous space mining drone fitted with rotary drill head.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "드릴 팔 장착된 원격 조종 궤도 채굴 드론"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-ing",
+      "name": "정제된 티타늄·플라티나 합금 잉곳 적재 팔레트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "정제된 티타늄·플라티나 합금 잉곳 적재 팔레트 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Heavy steel pallet stacked neatly with gleaming brushed-silver and gold refined starship ingots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "정제된 티타늄·플라티나 합금 잉곳 적재 팔레트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-lgt",
+      "name": "채굴 구역 비추는 삼각대 이동식 LED 투광기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "채굴 구역 비추는 삼각대 이동식 LED 투광기 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Telescoping yellow industrial tripod worklight blazing crisp cool-white floodlight panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "채굴 구역 비추는 삼각대 이동식 LED 투광기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-tnk",
+      "name": "압축 산소·헬륨3 가스 실린더 운반 케이지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "압축 산소·헬륨3 가스 실린더 운반 케이지 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Steel safety rack strapping four tall teal-and-yellow pressurized mining gas cylinders.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "압축 산소·헬륨3 가스 실린더 운반 케이지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-min-deb",
+      "name": "채굴 바닥 흩어진 소행성 암석 파편·수정 조각",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "채굴 바닥 흩어진 소행성 암석 파편·수정 조각 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat scatter of dark asteroid rubble chips and tiny glowing cyan mineral shards.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "채굴 바닥 흩어진 소행성 암석 파편·수정 조각"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-hub-ant",
+      "name": "회전 접시 안테나 갖춘 성간 양자 통신 중계탑",
+      "w": 3,
+      "h": 5,
+      "type": "prop",
+      "description": "회전 접시 안테나 갖춘 성간 양자 통신 중계탑 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Tall lattice white-and-steel sci-fi deep-space quantum comms dish array glowing cyan transmitter tip.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "회전 접시 안테나 갖춘 성간 양자 통신 중계탑"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-hub-ksk",
+      "name": "은하 시세·현상금 표시하는 4면 홀로 정보 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "은하 시세·현상금 표시하는 4면 홀로 정보 키오스크 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek glowing cylindrical spaceport plaza holo-directory terminal projecting blue data screens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "은하 시세·현상금 표시하는 4면 홀로 정보 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hub-rep",
+      "name": "분해된 안드로이드 수리하는 사이버 로봇 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "분해된 안드로이드 수리하는 사이버 로봇 작업대 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — High-tech droid repair workbench holding a mechanical torso, diagnostic holoscreen, and spark tools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "분해된 안드로이드 수리하는 사이버 로봇 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hub-trd",
+      "name": "외계 유물·칩 거래하는 우주항구 네온 무역 부스",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "외계 유물·칩 거래하는 우주항구 네온 무역 부스 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek metal-and-glass galactic bazaar counter displaying glowing alien relics and data crystals.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "외계 유물·칩 거래하는 우주항구 네온 무역 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hub-mon",
+      "name": "개척 기념 황금·청록 홀로그램 우주 조형물",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "개척 기념 황금·청록 홀로그램 우주 조형물 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sculpted polished-chrome interstellar monument framing a hovering glowing cyan orbital ring.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "개척 기념 황금·청록 홀로그램 우주 조형물"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "sf-w04-hub-bnc",
+      "name": "LED 간접조명 내장된 정거장 광장 곡선 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "LED 간접조명 내장된 정거장 광장 곡선 벤치 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Clean architectural white-and-slate space-concourse seating bench glowing cyan underneath.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "LED 간접조명 내장된 정거장 광장 곡선 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hub-bin",
+      "name": "자동 압축·분류 기능 우주 정거장 폐기물 처리기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "자동 압축·분류 기능 우주 정거장 폐기물 처리기 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Sleek dual-chute brushed-steel sci-fi station recycling compactor unit with green status LEDs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "자동 압축·분류 기능 우주 정거장 폐기물 처리기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hub-gat",
+      "name": "승선권 스캔하는 광장 셔틀 터미널 자동 개찰구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "승선권 스캔하는 광장 셔틀 터미널 자동 개찰구 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Pair of futuristic alloy transit turnstiles projecting glowing cyan holographic barrier beams.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "승선권 스캔하는 광장 셔틀 터미널 자동 개찰구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sf-w04-hub-sgn",
+      "name": "벽부착 우주항구 구역 안내 발광 사이니지 보드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "벽부착 우주항구 구역 안내 발광 사이니지 보드 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Wall-mounted dark-glass spaceport directional sign glowing crisp cyan dock numbers and arrows.",
+      "rule": "벽면 위층에 건다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "벽부착 우주항구 구역 안내 발광 사이니지 보드"
+      ],
+      "block": []
+    },
+    {
+      "id": "sf-w04-hub-flr",
+      "name": "우주항구 광장 바닥 발광 방향 유도 LED 화살표",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "우주항구 광장 바닥 발광 방향 유도 LED 화살표 (SF 정거장 · SF 우주정거장 동면실·원자로·외계생물실·함교·우주항구·생활구) — Flat glowing cyan directional chevron floor guide embedded in dark metallic plaza tiles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "sf_station",
+        "SF 정거장",
+        "sf04_cryo_reactor_xenolab_fleet",
+        "SF",
+        "우주정거장",
+        "동면실",
+        "원자로",
+        "외계생물실",
+        "함교",
+        "우주항구",
+        "생활구",
+        "우주항구 광장 바닥 발광 방향 유도 LED 화살표"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

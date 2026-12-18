@@ -1,0 +1,119 @@
+[
+  {
+    "id": "pr-f18-in-shaman-totem-altar",
+    "name": "주술사 매머드 상아·현무암 정령 제단",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "shaman",
+      "altar",
+      "totem",
+      "crystal",
+      "ritual"
+    ],
+    "description": "쌍둥이 매머드 상아 기둥과 적토 암각화 현무암 제단석 위로 발광 터쿼이즈·호박 정령 결정, 연기가 피어오르는 세이지 약초 뿔두개골 향로와 기하 문양 제단보를 갖춘 실내 주술 제단."
+  },
+  {
+    "id": "pr-f18-in-herbal-mortar-bench",
+    "name": "약초사 현무암 돌절구·안료 통나무 조제대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "herbalist",
+      "mortar",
+      "pigment",
+      "workbench",
+      "medicine"
+    ],
+    "description": "현무암 돌절구와 공이, 선명한 적토·황토·에메랄드 분쇄 안료 사발 3종과 자작나무 껍질 위 약초 다발, 하단 약단지와 건조 약초 선반을 갖춘 밀림 약초사 통나무 작업대."
+  },
+  {
+    "id": "pr-f18-in-clay-jar-storage-rack",
+    "name": "결속 대나무 2단 적토 항아리·바구니 수납선반",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "storage",
+      "shelf",
+      "bamboo",
+      "amphora",
+      "basket",
+      "gourd"
+    ],
+    "description": "생가죽 끈으로 단단히 결속한 2단 대나무 선반에 기하 문양 적토 암포라 항아리, 갈대 엮음 곡물 바구니, 말린 표주박 저장병을 가득 채운 원시 실내 수납장."
+  },
+  {
+    "id": "pr-f18-in-bone-weapon-workbench",
+    "name": "석기 장인 흑요석 창촉·사슴뿔 드릴 통나무 작업대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "workbench",
+      "obsidian",
+      "spearhead",
+      "whetstone",
+      "craft"
+    ],
+    "description": "점판암 숫돌과 뼈 작살촉, 사슴가죽 패드 위 예리한 흑요석 창촉 3점, 힘줄 실패 한 쌍, 사슴뿔 손드릴과 하단 흑요석 원석 상자를 갖춘 석기·뼈무기 제작 작업대."
+  },
+  {
+    "id": "pr-f18-in-dino-egg-incubator",
+    "name": "지열 잉걸불 모래석조 공룡알 모피 부화기",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "incubator",
+      "dino-egg",
+      "hatchery",
+      "geothermal",
+      "fur"
+    ],
+    "description": "지열 통풍구와 붉은 잉걸불 화산모래가 온기를 뿜는 현무암 석조 수반 안에 폭신한 동굴곰 모피로 감싼 얼룩무늬 공룡알 3개를 품은 실내 공룡 부화기."
+  },
+  {
+    "id": "pr-f18-in-saber-pelt-floor-rug",
+    "name": "줄무늬 검치호·동굴곰 통가죽 바닥 깔개",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "place": "decal",
+    "passage": "walkable",
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "rug",
+      "pelt",
+      "saber-tooth",
+      "cave-bear",
+      "fangs"
+    ],
+    "description": "탈색된 한 쌍의 거대 검치 송곳니와 네 발톱, 줄무늬 호피와 동굴곰 가죽 테두리를 적토 바느질로 마감해 바닥에 평평히 펼친 원시 부족 통가죽 융단."
+  }
+]

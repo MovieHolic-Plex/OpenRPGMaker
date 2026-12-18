@@ -20,9 +20,9 @@ const BASE_VENUES: readonly Venue[] = [
       { "house-bedroom": ["mci-wood-dark", "mci-wall-brick"], "house-kidroom": ["mci-carpet-office", "mci-wall-home"], "house-living": ["mci-stone-lobby", "mci-wall-lobby"], "house-kitchen": ["mci-wood-oak", "mci-wall-home"] },
     ] }, rooms: [
     { kind: "house-bedroom", w: 6, h: 9, floor: "mci-wood-oak", wall: "mci-wall-home", items: [
-      o("mci-window-curtain", 0, 0), o("home-wall-ac", 2, 0), o("mci-wall-clock", 4, 0),
+      o("mci-window-day-park", 0, 0), o("home-wall-ac", 2, 0), o("mci-wall-clock", 4, 0),
       o("mci-wardrobe", 0, 2), o("mci-bed-double", 2, 2), o("mci-bedside", 4, 2), o("home-floor-lamp", 5, 2),
-      o("home-laundry-basket", 0, 5), o("mci-rug", 1, 5),
+      o("home-laundry-basket", 0, 5), o("mci-rug", 1, 5), o("mci-bedroom-bench", 2, 5),
       o("mci-chair-office-s", 4, 6), o("mci-desk-pc-back", 4, 7), g("mci-g-books", 5, 7),
       o("home-cat-bed", 0, 8),
     ] },
@@ -514,7 +514,7 @@ const BASE_VENUES: readonly Venue[] = [
       { "open-office": ["mci-concrete", "mci-wall-brick"], meeting: ["mci-wood-dark", "mci-wall-brick"], pantry: ["mci-wood-oak", "mci-wall-brick"], lobby: ["mci-concrete", "mci-wall-metal"] },
     ] }, rooms: [
     { kind: "open-office", w: 27, h: 15, floor: "mci-carpet-office", wall: "mci-wall-office", items: [
-      o("mci-window-city", 1, 0), o("mci-window-city", 5, 0), o("mci-whiteboard", 9, 0), o("mci-wall-clock", 13, 0), o("mci-window-city", 17, 0), o("mci-window-city", 21, 0), o("mci-ac-wall", 24, 0),
+      o("mci-window-day-park", 1, 0), o("mci-window-day-park", 5, 0), o("mci-whiteboard", 9, 0), o("mci-wall-clock", 13, 0), o("mci-window-day-park", 17, 0), o("mci-window-day-park", 21, 0), o("mci-ac-wall", 24, 0),
       o("mci-plant-tall", 0, 2), o("mci-shelf-office", 2, 2), o("mci-filing", 4, 2), o("office-copier", 12, 2), o("mci-filing", 20, 2), o("mci-shelf-office", 22, 2), o("mci-plant-tall", 26, 2),
       // 마주 보는 책상 섬 3열 × 2줄 - 북쪽 자리 남향, 남쪽 자리 북향.
       ...[4, 9].flatMap((y) => [2, 9, 16].flatMap((x) => [
@@ -579,19 +579,19 @@ const BASE_VENUES: readonly Venue[] = [
     ] },
     { kind: "rest-bar-lounge", w: 10, h: 11, floor: "mci-wood-dark", wall: "mci-wall-brick", items: [
       o("mci-art-frame", 1, 0), o("mci-wall-clock", 7, 0),
-      o("rest-wine-rack", 0, 2), o("rest-wine-rack", 3, 2), o("rest-wine-rack", 8, 2),
-      o("izakaya-counter", 1, 5), o("izakaya-counter", 4, 5), ...row("mci-bar-stool", 1, 1, 6, 6),
+      o("rest-wine-rack", 0, 2), o("mci-jazz-turntable-rack", 3, 2), o("rest-wine-rack", 8, 2),
+      o("mci-whiskey-bar-counter", 1, 5), o("mci-whiskey-bar-counter", 4, 5), ...row("mci-bar-stool", 1, 1, 6, 6),
       o("mci-armchair-e", 1, 9), o("mci-coffee-table", 2, 9), o("mci-armchair-w", 4, 9), o("mci-plant-tall", 9, 10),
     ] },
     { kind: "rest-live-stage", w: 9, h: 11, floor: "mci-carpet-office", wall: "mci-wall-lobby", items: [
-      o("mci-window-curtain", 1, 0), o("mci-art-frame", 4, 0), o("mci-window-curtain", 6, 0),
+      o("mci-window-sunset", 1, 0), o("mci-art-frame", 4, 0), o("mci-window-sunset", 6, 0),
       o("music-amp", 0, 2), o("restaurant-piano-stage", 2, 2), o("music-amp", 8, 2),
       // 피아노 무대 앞 감상석 의자는 y=6 에 두어 남쪽 오픈 통로 앞 4줄(y=7..10)을 여유 있게 비운다.
       o("music-guitar-stand", 0, 6), ...row("mci-chair-wood-n", 2, 1, 4, 6),
       o("mci-plant-tall", 0, 10), o("mci-plant-tall", 8, 10),
     ] },
     { kind: "rest-dining-hall", w: 36, h: 14, floor: "mci-stone-lobby", wall: "mci-wall-lobby", items: [
-      o("mci-window-curtain", 1, 0), o("mci-art-frame", 8, 0), o("mci-window-curtain", 14, 0), o("mci-art-frame", 20, 0), o("mci-window-curtain", 26, 0), o("mci-art-frame", 32, 0),
+      o("mci-window-sunset", 1, 0), o("mci-art-frame", 8, 0), o("mci-window-sunset", 14, 0), o("mci-art-frame", 20, 0), o("mci-window-sunset", 26, 0), o("mci-art-frame", 32, 0),
       o("rest-coat-stand", 0, 2), o("mci-plant-tall", 35, 2),
       // 상단 4인 식탁(2×2) + 중앙 부스석 + 하단 식탁(북·동·서 의자로 상판 노출) + 입구 옆 호스트 포디움.
       ...[2, 9, 22, 29].flatMap((x, i) => [...seatedTable("mci-t-wood", "mci-chair-wood", x + 1, 4, 2, 2), g(i % 2 ? "mci-g-plate" : "mci-g-vase", x + 1, 4)]),

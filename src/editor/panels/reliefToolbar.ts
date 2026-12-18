@@ -60,6 +60,18 @@ const STYLE_LABELS: Readonly<Record<string, string>> = {
   dune: "모래 언덕", "desert-cut": "사막 깎은 길", "dune-cut": "모래 깎은 길", tundra: "툰드라", "tundra-snow": "눈 덮인 툰드라", taiga: "타이가",
   "cliff-earth": "돌 박힌 흙 둑", "cliff-strata": "켜 절벽", "cliff-rubble": "막돌 둑", "cliff-ledge": "턱진 바위", "cliff-crag": "갈비 바위벽", "cliff-rock": "바위 절벽",
   sheer: "깎아지른 절벽",
+  "sheer-beodeul-steppe": "깎아지른 절벽 · 버들 초원 단구",
+  "sheer-beodeul-coast": "깎아지른 절벽 · 버들 해안 석회벽",
+  "sheer-beodeul-mosswood": "깎아지른 절벽 · 버들 이끼숲 계곡",
+  "sheer-beodeul-terra": "깎아지른 절벽 · 버들 적토 황토벽",
+  "sheer-gerudo": "깎아지른 절벽 · 겔드 사암 협곡",
+  "sheer-eldin": "깎아지른 절벽 · 올딘 화산 현무암",
+  "sheer-hebra": "깎아지른 절벽 · 헤브라 설산 빙벽",
+  "sheer-zora": "깎아지른 절벽 · 조라 청옥 폭포",
+  "sheer-faron": "깎아지른 절벽 · 피로네 밀림 유적",
+  "sheer-akkala": "깎아지른 절벽 · 아칼라 단풍 고원",
+  "sheer-sky": "깎아지른 절벽 · 하늘섬 황금 백석",
+  "sheer-depths": "깎아지른 절벽 · 지저 심연 암벽",
   "grass-steps": "풀 둑과 돌계단", "snow-steps": "눈 둑과 돌계단", "sand-steps": "모래 둑과 돌계단", "cave-steps": "동굴 벽과 돌계단", "peat-steps": "이탄 둑과 돌계단",
   "grass-steps@ground-dry": "마른 풀 둑과 돌계단", "grass-steps@ground-clover": "토끼풀 둑과 돌계단", "grass-steps@ground-earth": "흙 둑과 돌계단",
   "grass-steps@ground-terra": "붉은 흙 둑과 돌계단", "grass-steps@ground-sand": "모랫빛 둑과 돌계단",
@@ -194,6 +206,7 @@ function reliefExampleStage(kind: ReliefExampleKind): HTMLElement {
 
 function showReliefExample(target: HTMLElement, kind: ReliefExampleKind, label: string, help: string): void {
   hideReliefExample();
+  hideDelayedTooltip();
   const popover = el("div", {
     class: "relief-example-popover",
     attrs: { role: "tooltip" },
@@ -218,6 +231,9 @@ function showReliefExample(target: HTMLElement, kind: ReliefExampleKind, label: 
 }
 
 function attachReliefExample(target: HTMLElement, kind: ReliefExampleKind, label: string, help: string): void {
+  // 예시 팝오버가 이미 이름·동작을 보여 주므로 지연 툴팁·네이티브 title 중복 표시를 막는다.
+  target.dataset.delayedTooltipAttached = "1";
+  target.removeAttribute("title");
   const schedule = (): void => {
     hideReliefExample();
     hideDelayedTooltip();

@@ -170,9 +170,13 @@ export type OprnAgentBridge = {
 export type OprnUpdateBridge = {
   status(): Promise<import("../../../electron/shared/appUpdate").AppUpdateStatus>;
   check(): Promise<import("../../../electron/shared/appUpdate").AppUpdateStatus>;
+  download?(): Promise<import("../../../electron/shared/appUpdate").AppUpdateStatus>;
+  cancel?(): Promise<import("../../../electron/shared/appUpdate").AppUpdateStatus>;
   install(): Promise<boolean>;
   openDownload(): Promise<void>;
   setEnabled(enabled: boolean): Promise<import("../../../electron/shared/appUpdate").AppUpdateStatus>;
+  setPrefs?(patch: import("../../../electron/shared/appUpdate").AppUpdatePrefsPatch): Promise<import("../../../electron/shared/appUpdate").AppUpdateStatus>;
+  clearCache?(): Promise<import("../../../electron/shared/appUpdate").AppUpdateStatus>;
   takeWhatsNew(): Promise<import("../../../electron/shared/appUpdate").AppUpdateWhatsNew | null>;
   onState(callback: (payload: unknown) => void): () => void;
 };

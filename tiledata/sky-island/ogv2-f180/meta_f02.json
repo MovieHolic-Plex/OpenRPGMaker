@@ -1,0 +1,94 @@
+[
+  {
+    "id": "si-f18-bld-aether-sanctum",
+    "name": "셀레스트 에테르 성소",
+    "type": "building",
+    "w": 8,
+    "h": 8,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "sky-island",
+      "building",
+      "sanctum",
+      "temple",
+      "aether",
+      "marble",
+      "crystal"
+    ],
+    "description": "세로 홈이 파인 순백 대리석 열주와 2단 청금 슬레이트 지붕·시안 에테르 수정 첨탑, 스테인드글라스 창과 태양광 날개 수정 픽토그램 현판이 있는 천공 대성소"
+  },
+  {
+    "id": "si-f18-bld-airship-guild-hall",
+    "name": "천공 비공정 길드 회관",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "sky-island",
+      "building",
+      "guild",
+      "airship",
+      "dome",
+      "astrolabe",
+      "navigation"
+    ],
+    "description": "청록 파티나 청동 돔과 계단식 천공석 박공 지붕, 2층 황동 아스트롤라베 발코니와 프로펠러·날개 닻 픽토그램 간판이 달린 비공정 길드 회관"
+  },
+  {
+    "id": "si-f18-bld-cloud-inn-tavern",
+    "name": "구름항구 여관 주점",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "sky-island",
+      "building",
+      "inn",
+      "tavern",
+      "half-timber",
+      "cloud",
+      "lantern"
+    ],
+    "description": "하늘삼나무 하프팀버 2층 박공 지붕과 따뜻한 등불 창문, 구름 베개·거품 맥주잔 픽토그램 현판을 갖춘 아늑한 부유섬 여관 겸 주점"
+  },
+  {
+    "id": "si-f18-bld-wind-smithy-forge",
+    "name": "풍차 하늘 대장간",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "sky-island",
+      "building",
+      "smithy",
+      "forge",
+      "wind-turbine",
+      "anvil",
+      "aether"
+    ],
+    "description": "돌 굴뚝과 지붕 위 황동 풍력 터빈 바퀴, 타오르는 시안 에테르 화덕과 모루·날개 망치 픽토그램 간판이 있는 천공 대장간"
+  }
+]

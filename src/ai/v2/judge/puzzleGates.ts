@@ -208,8 +208,6 @@ function directPassageChoices(project: Project, mapId: string): string[] {
               const go = (k: number) => [{ ...dests[k]!, direction: d[k] }] as unknown as Command[];
               const fork = (k: number, rest: Command[]): Command => ({ kind: "fork", condition: { kind: "facing", subject: "player", dir: d[k]! } as Condition, then: go(k), else: rest } as Command);
               cmds![i] = fork(0, [fork(1, [c as unknown as Command])]);
-              const prev = cmds![i - 1] as unknown as Obj | undefined;
-              if (prev?.kind === "text" && typeof prev.body === "string") prev.body = prev.body.replace(/\s*어느 쪽으로[^.?!]*[?？]\s*$/u, "").trim() || prev.body;
               changed = true;
               continue;
             }

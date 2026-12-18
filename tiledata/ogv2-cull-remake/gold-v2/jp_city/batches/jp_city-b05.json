@@ -1,0 +1,224 @@
+{
+  "batchId": "jp_city-b05",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b05.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b05",
+  "items": [
+    {
+      "id": "jp-in-desk-chair-n",
+      "replacesKitId": "jp-in-desk-chair-n",
+      "replacesSpecId": "desk-chair-n",
+      "name": "의자(북쪽 향함)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "아이방",
+        "서재",
+        "침실"
+      ],
+      "desc": "책상 의자 — 북쪽을 향한 모습. 좌판 윗면과 다리, 등받이가 3/4 시점.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-desk-chair-w",
+      "replacesKitId": "jp-in-desk-chair-w",
+      "replacesSpecId": "desk-chair-w",
+      "name": "의자(서쪽 향함)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "아이방",
+        "서재",
+        "침실"
+      ],
+      "desc": "책상 의자 — 서쪽을 향한 모습. 좌판 윗면과 다리, 등받이가 3/4 시점.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-fd-cake-case",
+      "replacesKitId": "jp-in-fd-cake-case",
+      "replacesSpecId": "fd-cake-case",
+      "name": "케이크 쇼케이스",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "킷사텐",
+        "케이크",
+        "진열"
+      ],
+      "desc": "카운터 위 유리 케이크 진열장 — 나무 뚜껑, 위 칸 조각 케이크(딸기·초콜릿), 아래 칸 통 케이크와 푸딩.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-fd-chair-e",
+      "replacesKitId": "jp-in-fd-chair-e",
+      "replacesSpecId": "fd-chair-e",
+      "name": "의자(동향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "탁자"
+      ],
+      "desc": "식당 나무 의자 4방향 중 하나.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-fd-chair-n",
+      "replacesKitId": "jp-in-fd-chair-n",
+      "replacesSpecId": "fd-chair-n",
+      "name": "의자(북향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "탁자"
+      ],
+      "desc": "식당 나무 의자 4방향 중 하나.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-fd-chair-w",
+      "replacesKitId": "jp-in-fd-chair-w",
+      "replacesSpecId": "fd-chair-w",
+      "name": "의자(서향)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "의자",
+        "탁자"
+      ],
+      "desc": "식당 나무 의자 4방향 중 하나.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-fd-coffee-machine",
+      "replacesKitId": "jp-in-fd-coffee-machine",
+      "replacesSpecId": "fd-coffee-machine",
+      "name": "에스프레소 머신",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "킷사텐",
+        "커피",
+        "카페"
+      ],
+      "desc": "카운터 위 스테인리스 에스프레소 머신 — 붉은 띠, 압력계, 추출구 아래 잔 두 개, 위에 포개 둔 잔.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-fd-neta-case",
+      "replacesKitId": "jp-in-fd-neta-case",
+      "replacesSpecId": "fd-neta-case",
+      "name": "네타 케이스",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "초밥",
+        "가게",
+        "진열"
+      ],
+      "desc": "초밥 카운터 위의 유리 생선 진열장. 안에 붉은살·흰살·새우 토막(색 띠)이 줄지어 있고 아래는 나무 카운터. 가로로 이어 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-fd-noodle-boiler",
+      "replacesKitId": "jp-in-fd-noodle-boiler",
+      "name": "면 삶는 기계",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "주방",
+        "라멘"
+      ],
+      "desc": "스테인리스 면 삶는 통. 끓는 물 + 면 소쿠리 손잡이 + 김.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-fd-siphon",
+      "replacesKitId": "jp-in-fd-siphon",
+      "replacesSpecId": "fd-siphon",
+      "name": "사이펀 커피 기구",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "킷사텐",
+        "커피",
+        "사이펀"
+      ],
+      "desc": "카운터 위 사이펀 두 대 — 철 기둥에 유리 위·아래 플라스크, 알코올 램프 불꽃. 한쪽은 끓어 오른 커피, 한쪽은 내려온 커피.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

@@ -202,10 +202,21 @@ export interface BattlePluginMutableState {
   variables: Record<string, number>;
 }
 
+export interface BattlePluginBridge {
+  getBattler(
+    side: import("@/project/plugins/types").PluginBattleSide,
+    id: string,
+  ): import("@/project/plugins/types").PluginBattleBattlerSnapshot | undefined;
+  listBattlers(
+    side?: import("@/project/plugins/types").PluginBattleSide,
+  ): readonly import("@/project/plugins/types").PluginBattleBattlerSnapshot[];
+  executeActions(actions: readonly import("@/project/plugins/types").PluginBattleAction[]): void;
+}
+
 export interface BattlePluginHooks {
-  readonly onBattleStart?: (troopId: TroopId, battleState?: BattlePluginMutableState) => void;
-  readonly onTurnStart?: (turn: number, troopId: TroopId, battleState?: BattlePluginMutableState) => void;
-  readonly onModifyDamage?: (ctx: BattlePluginDamageContext) => number;
+  readonly onBattleStart?: (troopId: TroopId, battleState?: BattlePluginMutableState, battleBridge?: BattlePluginBridge) => void;
+  readonly onTurnStart?: (turn: number, troopId: TroopId, battleState?: BattlePluginMutableState, battleBridge?: BattlePluginBridge) => void;
+  readonly onModifyDamage?: (ctx: BattlePluginDamageContext, battleBridge?: BattlePluginBridge) => number;
   readonly onBattleEnd?: (result: BattleResult, troopId: TroopId) => void;
 }
 
@@ -760,5 +771,6 @@ export interface BattleRuntime {
   holdForCombo?(): boolean;
   chooseAutoCommand(): ActorCommand | undefined;
   executeEquipmentUse(actorId: ActorId, equipmentId: string, target: EquipmentUseTarget): EquipmentUseResult;
+  readonly pluginBridge?: BattlePluginBridge;
   snapshot(): BattleSnapshot;
 }

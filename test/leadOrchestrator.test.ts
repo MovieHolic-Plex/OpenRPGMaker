@@ -426,4 +426,68 @@ describe("mapRunScope (leadOrchestrator & independentMapIds)", () => {
     if (townClaim.ok) townClaim.release();
     if (eastClaim.ok) eastClaim.release();
   });
+
+  it("buildLeadSystemPrompt forbids inter-worker waiting instructions and delegate_worker reports queuedBehind on conflicting active scopes", async () => {
+    const project = makeProject();
+    const initialWorkers: LeadWorkerSummary[] = [
+      {
+        workerId: "w_forest_active",
+        title: "동쪽 숲 몬스터 배치",
+        task: "동쪽 숲에 몬스터를 배치한다",
+        mapId: "map_east",
+        mapName: "동쪽 숲",
+        region: { x: 0, y: 0, width: 10, height: 10 },
+        status: "running",
+      },
+      {
+        workerId: "w_west_done",
+        title: "서쪽 해변 완료",
+        task: "완료된 작업",
+        mapId: "map_west",
+        mapName: "서쪽 해변",
+        status: "done",
+      },
+      {
+        workerId: "w_west_review",
+        title: "서쪽 해변 초안",
+        task: "검토 대기 작업",
+        mapId: "map_west",
+        mapName: "서쪽 해변",
+        status: "review",
+      },
+    ];
+
+    const promptText = buildLeadSystemPrompt(project, { currentMapId: "map_east", workers: initialWorkers }).join("\n");
+    expect(promptText).toContain("자동 직렬화");
+    expect(promptText).toContain("워커 간 조율·대기 지시 금지");
+
+    const tools = createLeadOrchestratorTools(project, initialWorkers, () => {});
+    const delegate = tools.find((tool) => tool.name === "delegate_worker")!;
+
+    // Non-overlapping region on the same map → runs in parallel, no queuedBehind
+    const disjoint = parseToolJson(await delegate.execute("q1", {
+      task: "동쪽 숲 우측 영역에 꽃밭 배치",
+      mapId: "map_east",
+      region: { x: 12, y: 0, width: 8, height: 8 },
+    }));
+    expect(disjoint.queuedBehind).toBeUndefined();
+
+    // Overlapping whole-map worker on map_east → reports queuedBehind with active conflicting workers
+    const sameMap = parseToolJson(await delegate.execute("q2", {
+      task: "동쪽 숲 길가에 성인 조난자 이벤트 추가",
+      mapId: "map_east",
+    }));
+    expect(Array.isArray(sameMap.queuedBehind)).toBe(true);
+    expect((sameMap.queuedBehind as Array<{ workerId: string }>).map((w) => w.workerId)).toContain("w_forest_active");
+    expect(typeof sameMap.schedulingNote).toBe("string");
+
+    // Different map with finished + review worker → no queuedBehind, but reports pendingReview notice
+    const independent = parseToolJson(await delegate.execute("q3", {
+      task: "서쪽 해변에 등대 추가",
+      mapId: "map_west",
+    }));
+    expect(independent.queuedBehind).toBeUndefined();
+    expect((independent.pendingReview as Array<{ workerId: string }>).map((w) => w.workerId)).toEqual(["w_west_review"]);
+    expect(typeof independent.reviewNotice).toBe("string");
+  });
 });

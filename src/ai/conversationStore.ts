@@ -737,14 +737,13 @@ function summarizeRegionArchetypeTitle(text: string): string | null {
   if (!text.startsWith("[대상 구역]")) return null;
   const lines = text.split(/\r?\n/u).map((line) => line.trim()).filter(Boolean);
   const memoLine = lines.find((line) => line.startsWith("[사용자 추가 요청]"));
-  const memo = memoLine ? memoLine.replace(/^\[사용자 추가 요청\]\s*/u, "").trim() : "";
+  const memo = memoLine ? memoLine.slice("[사용자 추가 요청]".length).trim() : "";
   const kindLine = lines.find((line) => line.startsWith("[작업 종류]"));
-  const kind = kindLine
-    ? kindLine
-      .replace(/^\[작업 종류\]\s*/u, "")
-      .replace(/\s*\(권장 도구:[^)]*\)\s*$/u, "")
-      .trim()
-    : "";
+  let kind = kindLine ? kindLine.slice("[작업 종류]".length).trim() : "";
+  if (kind.endsWith(")")) {
+    const toolNote = kind.lastIndexOf("(권장 도구:");
+    if (toolNote >= 0) kind = kind.slice(0, toolNote).trim();
+  }
   const combined = memo && kind ? `${kind} · ${memo}` : (memo || kind);
   if (combined) return combined;
   const zoneMatch = /^\[대상 구역\]\s*「([^」]+)」/u.exec(lines[0] ?? "");

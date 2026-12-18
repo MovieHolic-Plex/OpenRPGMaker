@@ -1,0 +1,240 @@
+{
+  "batchId": "jp_city-b04",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b04.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b04",
+  "items": [
+    {
+      "id": "jp-in-cs-shaft-hole",
+      "replacesKitId": "jp-in-cs-shaft-hole",
+      "replacesSpecId": "cs-shaft-hole",
+      "name": "엘리베이터 갱도 구멍",
+      "w": 2,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "공사장",
+        "공사 중 빌딩",
+        "工事現場",
+        "construction",
+        "던전",
+        "갱도"
+      ],
+      "desc": "엘리베이터가 들어갈 자리에 뚫린 2×2 갱도 구멍 — 북쪽 안벽이 어둠 속으로 내려가고 가이드 레일 둘과 와이어가 보인다. 둘레에 노랑·검정 단관 난간. 지나갈 수 없다(떨어지는 함정 자리).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-cv-cooler",
+      "replacesKitId": "jp-in-cv-cooler",
+      "name": "음료 쿨러(벽)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "편의점",
+        "음료",
+        "냉장",
+        "쿨러"
+      ],
+      "desc": "벽을 따라 줄지어 서는 유리문 음료 냉장 쇼케이스 한 칸. 윗면 4px 위로 밝은 간판 띠, 유리문 안 4단에 페트병·캔, 세로 손잡이, 아래 환기 그릴. 1×2 가 좌우 끊김 없이 이어져 북쪽 벽을 한 줄로 채운다",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cv-gondola-end",
+      "replacesKitId": "jp-in-cv-gondola-end",
+      "name": "엔드 진열대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "편의점",
+        "슈퍼",
+        "진열",
+        "세일"
+      ],
+      "desc": "곤돌라 끝에 놓는 1×1 엔드 진열대. 윗쪽에 붉은 세일 띠, 3단으로 쌓은 상품 더미. 줄 끝(통로가 꺾이는 자리)에 둔다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cv-register",
+      "replacesKitId": "jp-in-cv-register",
+      "name": "계산대(POS)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "편의점",
+        "계산대",
+        "레지"
+      ],
+      "desc": "카운터 위의 POS 계산대 한 칸. 위에 손님 쪽 화면이 달린 단말과 돈통, 아래는 카운터 몸통. 점원이 안쪽에서 손님을 마주 본다. 카운터 줄의 가운데에 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cv-trash",
+      "replacesKitId": "jp-in-cv-trash",
+      "name": "분리수거 쓰레기통",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "편의점",
+        "쓰레기통",
+        "분리수거"
+      ],
+      "desc": "3분류 분리수거 쓰레기통(페트병 파랑·캔 초록·일반 주황) 1×1. 각 칸 위에 투입구 틈. 입구 곁이나 음료 쿨러 끝에 둔다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cv-gondola-v",
+      "replacesKitId": "jp-in-cv-gondola-v",
+      "replacesSpecId": "cv-gondola-v",
+      "name": "진열 곤돌라(세로)",
+      "w": 1,
+      "h": 3,
+      "kind": "floor",
+      "tags": [
+        "편의점",
+        "슈퍼",
+        "진열",
+        "곤돌라"
+      ],
+      "desc": "세로 1×2 곤돌라. 윗면이 길게(10px) 보이고 남쪽 끝 앞면에 엔드 선반이 보인다. 양옆 상품 윗부분이 윗면 가장자리에 줄무늬로 보인다. 가로 곤돌라와 같이 쓰면 줄 끝을 막지 않게.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-cv-gondola",
+      "replacesKitId": "jp-in-cv-gondola",
+      "name": "진열 곤돌라(가로)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "편의점",
+        "슈퍼",
+        "진열",
+        "곤돌라"
+      ],
+      "desc": "매장 가운데 양면 진열 곤돌라, 가로 2×1. 윗면 4px에 가운데 이음선, 앞면은 3단 선반에 과자·상품이 가득. 줄지어 놓고 줄 사이 통로를 1칸 이상 남긴다. 편의점은 2~3줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cv-meat-case",
+      "replacesKitId": "jp-in-cv-meat-case",
+      "name": "정육·반찬 오픈 케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "슈퍼",
+        "정육",
+        "냉장"
+      ],
+      "desc": "슈퍼 정육·생선 코너의 오픈 냉장 케이스 2×1. 붉은 간판 띠, 열린 단에 분홍·붉은 고기 트레이. 슈퍼 북쪽·동쪽 벽에 연속으로 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-cv-open-case",
+      "replacesKitId": "jp-in-cv-open-case",
+      "name": "도시락·삼각김밥 오픈 케이스",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "편의점",
+        "도시락",
+        "삼각김밥",
+        "냉장"
+      ],
+      "desc": "앞이 열린 냉장 오픈 케이스 2×1. 위에 파란 간판 띠, 열린 3단에 도시락·삼각김밥·샌드위치, 앞판 파란 줄. 동서 벽을 따라 놓거나 쿨러 줄 끝에 이어 놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-desk-chair-e",
+      "replacesKitId": "jp-in-desk-chair-e",
+      "replacesSpecId": "desk-chair-e",
+      "name": "의자(동쪽 향함)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "아이방",
+        "서재",
+        "침실"
+      ],
+      "desc": "책상 의자 — 동쪽을 향한 모습. 좌판 윗면과 다리, 등받이가 3/4 시점.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

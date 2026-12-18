@@ -4,7 +4,7 @@ import type { CommandExecution, Frame, InterpreterState } from "@/player/interpr
 import type { ExecuteCommandFn, HostContext } from "@/player/script/hostApi";
 import { requestScriptEngine, scriptEngineLoadFailure, scriptEngineModule } from "@/player/script/engine";
 import { recordScriptLog } from "@/player/script/scriptLog";
-import { getSessionPluginHost, PluginHost, registerSessionPluginHost } from "@/player/plugins/pluginHost";
+import { applyPluginFieldActionsToSession, getSessionPluginHost, PluginHost, registerSessionPluginHost } from "@/player/plugins/pluginHost";
 import type { Command } from "@/project/types";
 
 type PluginEventCommand = Extract<Command, { kind: "pluginCommand" }>;
@@ -59,7 +59,19 @@ export function executePluginCommand(
       return { kind: "pause", pending: "wait", step: { kind: "wait", ms: 16 } };
     }
     enginePolls.delete(frame);
-    host = new PluginHost(project, state.session as import("@/project/session").PlaySession, {}, mod);
+    const playSession = state.session as import("@/project/session").PlaySession;
+    host = new PluginHost(
+      project,
+      playSession,
+      {
+        fieldBridge: {
+          executeActions: (actions) => {
+            applyPluginFieldActionsToSession(project, playSession, project.maps[playSession.currentMapId], actions);
+          },
+        },
+      },
+      mod,
+    );
     registerSessionPluginHost(state.session, host);
   }
 

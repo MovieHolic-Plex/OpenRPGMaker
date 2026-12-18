@@ -1,0 +1,882 @@
+{
+  "code": "GM03",
+  "slug": "gm03_vampire_alchemy_occult",
+  "nameKo": "흑마법 연금실·혈액 의식·시계탑 태엽·강령술 연구실",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "batches": {
+    "gm03_b01": {
+      "title": "연금술·약학 연구실 유리 증류기·시약 선반·표본 병·저울 (10)",
+      "items": [
+        {
+          "id": "gm-w03-alc-tbl",
+          "nameKo": "유리 증류기 고딕 연금 실험탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark-oak alchemist table crowded with coiled glass alembics, crimson flasks, and brass burner."
+        },
+        {
+          "id": "gm-w03-alc-shf",
+          "nameKo": "형광 약병·표본 유리병 약재 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark apothecary shelf packed with glowing emerald, crimson, and pale-cyan specimen jars."
+        },
+        {
+          "id": "gm-w03-alc-vat",
+          "nameKo": "녹색 영액 발광 거대 유리 배양조",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Brass-capped cylindrical glass laboratory vat glowing eerie emerald green with rising bubbles."
+        },
+        {
+          "id": "gm-w03-alc-dst",
+          "nameKo": "구리 코일·유리 대형 연금 증류기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate Victorian brass-and-glass distillation tower simmering glowing crimson elixir."
+        },
+        {
+          "id": "gm-w03-alc-scl",
+          "nameKo": "해골·보석 달아보는 황동 정밀저울",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tall glass-cased brass apothecary analytical balance resting on dark wood counter."
+        },
+        {
+          "id": "gm-w03-alc-frn",
+          "nameKo": "연금술 벽돌·철제 아타노르 용광로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Domed gothic alchemical furnace glowing vivid crimson-orange with copper exhaust pipes."
+        },
+        {
+          "id": "gm-w03-alc-mic",
+          "nameKo": "황동 빅토리아 현미경·슬라이드대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished brass Victorian microscope beside glass specimen slides and glowing dropper bottle."
+        },
+        {
+          "id": "gm-w03-alc-jar",
+          "nameKo": "어두운 선반 위 해부 표본 유리병군",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Row of four brass-lidded Victorian glass specimen jars preserving mysterious curiosities."
+        },
+        {
+          "id": "gm-w03-alc-mrt",
+          "nameKo": "흑요석 연금 절구·약초 다발대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy dark stone mortar and pestle surrounded by dried nightshade and crimson powder."
+        },
+        {
+          "id": "gm-w03-alc-tes",
+          "nameKo": "황동 테슬라 코일 번개 실험 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Victorian copper-coil electrostatic generator crackling with bright cyan electric arcs."
+        }
+      ]
+    },
+    "gm03_b02": {
+      "title": "흑마법·강령술 제단·촛불 원반·수정구·금서 독서대 (10)",
+      "items": [
+        {
+          "id": "gm-w03-occ-alt",
+          "nameKo": "진홍 촛불·해골 흑마법 의식 제단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark basalt occult altar draped in crimson cloth with horned skull, dagger, and red candles."
+        },
+        {
+          "id": "gm-w03-occ-orb",
+          "nameKo": "박쥐 발톱 받침 발광 점술 수정구",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall gothic wrought-iron stand cradling a swirling luminous cyan-violet fortune orb."
+        },
+        {
+          "id": "gm-w03-occ-bks",
+          "nameKo": "쇠사슬 묶인 금서 봉인 독서대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Black-iron lectern chaining shut a thick iron-clasped grimoire pulsing softly crimson."
+        },
+        {
+          "id": "gm-w03-occ-brz",
+          "nameKo": "보랏빛 영혼불 강령술 대형 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate clawed gothic cauldron brazier burning pale ghostly cyan-blue necro flames."
+        },
+        {
+          "id": "gm-w03-occ-mir",
+          "nameKo": "이계 비치는 저주받은 전신 거울",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall twisted-silver Victorian cheval mirror swirling with eerie misty blue reflections."
+        },
+        {
+          "id": "gm-w03-occ-tbl",
+          "nameKo": "타로 카드·위자보드 점술 원탁",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet-draped parlor seance table laid with tarot spread, crystal pendulum, and tapers."
+        },
+        {
+          "id": "gm-w03-occ-cnd",
+          "nameKo": "거꾸로 매단 촛불·해골 의식 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twisted wrought-iron ritual candelabrum dripping crimson wax over bone pedestal."
+        },
+        {
+          "id": "gm-w03-occ-bwl",
+          "nameKo": "의식용 은제 혈액 점술 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pedestal sculpted silver ritual scrying basin filled with shimmering dark ruby liquid."
+        },
+        {
+          "id": "gm-w03-occ-shf",
+          "nameKo": "금서·두루마리·부적 오컬트 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark carved gothic bookcase stuffed with chained grimoires, wax seals, and skulls."
+        },
+        {
+          "id": "gm-w03-occ-stf",
+          "nameKo": "해골·루비 흑마법사 지팡이 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ebony ritual stand holding twin ornate dark-wood staffs crowned with glowing red gems."
+        }
+      ]
+    },
+    "gm03_b03": {
+      "title": "뱀파이어 영주 알현실·진홍 옥좌·박쥐 문장 배너·혈주 분수 (10)",
+      "items": [
+        {
+          "id": "gm-w03-vmp-thr",
+          "nameKo": "박쥐 날개 조각 뱀파이어 영주 옥좌",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Imposing towering ebony-and-crimson throne framed by spread obsidian bat wings and gold spikes."
+        },
+        {
+          "id": "gm-w03-vmp-fnt",
+          "nameKo": "알현실 진홍빛 혈주 석조 분수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ornate dark-marble gothic fountain pouring deep shimmering crimson wine into scalloped bowls."
+        },
+        {
+          "id": "gm-w03-vmp-bnr",
+          "nameKo": "대형 진홍·흑금 영주 가문 배너",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall iron-pike crimson velvet throne-room standard emblazoned with golden bat-wing crest."
+        },
+        {
+          "id": "gm-w03-vmp-dai",
+          "nameKo": "진홍 카펫 깔린 영주 옥좌 계단단",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low dark-marble dais steps draped with plush crimson carpet and gold stair rods.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-vmp-brz",
+          "nameKo": "알현실 양옆 대형 철제 횃불 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Spired black-iron gothic hall pillar blazing high with crimson-orange flames."
+        },
+        {
+          "id": "gm-w03-vmp-chs",
+          "nameKo": "루비·금화 가득한 백작 보물궤",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy riveted ebony-and-gold chest cracked open to reveal gleaming rubies and antique coins."
+        },
+        {
+          "id": "gm-w03-vmp-tbl",
+          "nameKo": "성채 지배 영지 지도 작전 탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved mahogany gothic war table laid with parchment valley maps and red wax pawns."
+        },
+        {
+          "id": "gm-w03-vmp-cup",
+          "nameKo": "보석 박힌 백작의 황금 성배대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet-draped dark pedestal showcasing a gleaming ruby-encrusted gothic golden chalice."
+        },
+        {
+          "id": "gm-w03-vmp-crw",
+          "nameKo": "유리함 속 밤의 군주 왕관 받침",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark marble display column holding a spiked silver-and-ruby vampire lord diadem."
+        },
+        {
+          "id": "gm-w03-vmp-prf",
+          "nameKo": "벽걸이 진홍·흑단 박쥐 문장판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved gothic crest shield displaying metallic bat wings over deep ruby lacquer.",
+          "hang": true
+        }
+      ]
+    },
+    "gm03_b04": {
+      "title": "고딕 시계탑 거대 황동 톱니바퀴·진자·천문 시계·기어 장치 (10)",
+      "items": [
+        {
+          "id": "gm-w03-clk-ger",
+          "nameKo": "거대 고딕 시계탑 황동 톱니바퀴",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental spoked antique brass clockwork gear leaning against riveted iron axle frame."
+        },
+        {
+          "id": "gm-w03-clk-pnd",
+          "nameKo": "시계탑 거대 황동 진자 추 기구",
+          "w": 2,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall open dark-iron clocktower frame suspending a gleaming heavy sun-disk brass pendulum."
+        },
+        {
+          "id": "gm-w03-clk-fac",
+          "nameKo": "로마 숫자 고딕 시계탑 문자판",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive ornate gothic tower clock dial with wrought-iron Roman numerals and filigree hands.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-clk-mec",
+          "nameKo": "맞물려 도는 시계탑 기어박스 뭉치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Complex interlocking assembly of brass cogwheels, bevel gears, and oiled steel shafts."
+        },
+        {
+          "id": "gm-w03-clk-ast",
+          "nameKo": "고딕 천문·월상 대형 시계 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Elaborate medieval astronomical clock cabinet showing zodiac ring and lunar orb."
+        },
+        {
+          "id": "gm-w03-clk-wgt",
+          "nameKo": "쇠사슬 매단 시계탑 철제 분동추",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Pair of heavy cast-iron cylindrical clocktower counterweights suspended on taut chains."
+        },
+        {
+          "id": "gm-w03-clk-bnk",
+          "nameKo": "시계공 정밀 태엽·톱니 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluttered mahogany horologist workbench covered in tiny brass springs, loupes, and pocket watches."
+        },
+        {
+          "id": "gm-w03-clk-bel",
+          "nameKo": "시계탑 정각 타종 청동 대형종",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive verdigris-rimmed bronze clocktower striker bell mounted in heavy oak yoke."
+        },
+        {
+          "id": "gm-w03-clk-lvr",
+          "nameKo": "시계탑 기어 정지 대형 철제 레버",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy notched cast-iron floor brake lever controlling clocktower gear engagement."
+        },
+        {
+          "id": "gm-w03-clk-oil",
+          "nameKo": "시계공 윤활유 통·스패너 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Riveted iron stand holding long-spout brass oil cans and oversized clockwork wrenches."
+        }
+      ]
+    },
+    "gm03_b05": {
+      "title": "빅토리아 기이한 박물관·해부 모형·박제 새·화석·저주 인형 (10)",
+      "items": [
+        {
+          "id": "gm-w03-cur-skl",
+          "nameKo": "스탠드 세워둔 인체 해골 표본",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Victorian medical articulated ivory skeleton specimen suspended from a brass pole stand."
+        },
+        {
+          "id": "gm-w03-cur-cab",
+          "nameKo": "기이한 수집품 빅토리아 호기심장",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dark-wood cabinet of curiosities filled with skulls, shells, crystals, and antique masks."
+        },
+        {
+          "id": "gm-w03-cur-dol",
+          "nameKo": "유리장 속 빅토리아 도자기 인형",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eerie antique Victorian porcelain doll in burgundy lace dress seated inside glass display case."
+        },
+        {
+          "id": "gm-w03-cur-owl",
+          "nameKo": "유리 돔 박제 흰올빼미 표본대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved walnut pedestal topped with glass cloche encasing a pale taxidermy owl."
+        },
+        {
+          "id": "gm-w03-cur-but",
+          "nameKo": "액자 속 희귀 나비·나방 표본판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Mahogany wall shadowbox displaying pinned gothic death's-head moths and blue butterflies.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-cur-mum",
+          "nameKo": "장식관 속 고대 미라 유물 진열대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Upright ornate painted antique sarcophagus curiosity standing in collector's gallery."
+        },
+        {
+          "id": "gm-w03-cur-msk",
+          "nameKo": "벽걸이 은제 가면·역병의사 가면",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet wall plaque displaying a long-beaked plague doctor mask and silver masquerade masks.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-cur-glv",
+          "nameKo": "금장 유리관 속 저주받은 보석함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Velvet table display protecting an eerie pulsing ruby pendant inside brass glass box."
+        },
+        {
+          "id": "gm-w03-cur-hrs",
+          "nameKo": "유리병·고서 놓인 기이한 연구상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark desk holding skull candle, brass calipers, bottled tentacle, and open sketchbook."
+        },
+        {
+          "id": "gm-w03-cur-aut",
+          "nameKo": "태엽 기계 인형 자동장치 케이스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Victorian glass-and-mahogany clockwork automaton fortune-teller cabinet."
+        }
+      ]
+    },
+    "gm03_b06": {
+      "title": "지하 고문·심문실 철처녀·족쇄 벽·화덕·사슬 도르래 (10)",
+      "items": [
+        {
+          "id": "gm-w03-dun-irn",
+          "nameKo": "가시 돋친 철처녀(아이언 메이든)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spiked dark cast-iron medieval iron maiden cabinet standing half-open on stone floor."
+        },
+        {
+          "id": "gm-w03-dun-rck",
+          "nameKo": "밧줄 감긴 목제 중세 심문 틀",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy dark-oak dungeon tension frame with iron ratchet rollers and coiled hemp ropes."
+        },
+        {
+          "id": "gm-w03-dun-brz",
+          "nameKo": "인두 달구는 지하 숯불 화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Black iron dungeon coal brazier glowing orange-red with iron tongs resting inside."
+        },
+        {
+          "id": "gm-w03-dun-stk",
+          "nameKo": "목제 죄수 칼(차꼬) 구속틀",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered iron-hinged dark-oak medieval pillory stocks mounted on heavy timber posts."
+        },
+        {
+          "id": "gm-w03-dun-chn",
+          "nameKo": "천장 사슬 도르래·갈고리 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Heavy iron dungeon winch frame suspending thick rusted chains and forged ring."
+        },
+        {
+          "id": "gm-w03-dun-tbl",
+          "nameKo": "심문관 기록부·열쇠 꾸러미 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scarred dark timber dungeon desk with iron keys, quill, flickering candle, and ledger."
+        },
+        {
+          "id": "gm-w03-dun-wll",
+          "nameKo": "벽면 철제 족쇄·고리 구속판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Riveted iron dungeon restraint plate with twin chained wrist manacles.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-dun-bal",
+          "nameKo": "무거운 주철 족쇄 쇠공과 사슬",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Forged black cast-iron prisoner ball-and-chain resting beside damp flagstones."
+        },
+        {
+          "id": "gm-w03-dun-cag",
+          "nameKo": "바닥 고정 철제 감금 우리",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Square riveted black-iron dungeon holding cage with heavy padlock."
+        },
+        {
+          "id": "gm-w03-dun-trc",
+          "nameKo": "지하실 쇠창살 횃불 벽 브래킷",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rusted wrought-iron dungeon wall torch blazing bright orange against dark stone.",
+          "hang": true
+        }
+      ]
+    },
+    "gm03_b07": {
+      "title": "은·성수 뱀파이어 헌터 작업대·말뚝·은탄 주조기·석궁 (10)",
+      "items": [
+        {
+          "id": "gm-w03-hnt-bnk",
+          "nameKo": "뱀파이어 헌터 은탄·장비 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy oak hunter workbench with bullet molds, silver ingots, lantern, and monster bestiary."
+        },
+        {
+          "id": "gm-w03-hnt-mlt",
+          "nameKo": "은 용해 소형 도가니·주조 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact iron hunter crucible furnace pouring bright molten silver into bullet casts."
+        },
+        {
+          "id": "gm-w03-hnt-kit",
+          "nameKo": "가죽 사냥 가방·성수·말뚝 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open dark-leather hunter valise neatly strapped with ash stakes, silver dagger, and holy vials."
+        },
+        {
+          "id": "gm-w03-hnt-map",
+          "nameKo": "붉은 실 꽂힌 뱀파이어 추적 지도판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Framed gothic parish map pinned with crimson string linking crypts and castles.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-hnt-rck",
+          "nameKo": "은도금 장총·리볼버 총기 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark-walnut Victorian gun rack displaying silver-inlaid rifles and long pistols."
+        },
+        {
+          "id": "gm-w03-hnt-trp",
+          "nameKo": "은톱니 맹수·괴물 포획 덫 묶음",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy silver-edged steel hunter jaw traps and coiled silver-plated binding chains."
+        },
+        {
+          "id": "gm-w03-hnt-ltn",
+          "nameKo": "청색 성화 비추는 사냥꾼 랜턴대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brass-and-iron stand suspending a focused cyan-lens monster-revealing lantern."
+        },
+        {
+          "id": "gm-w03-hnt-dmy",
+          "nameKo": "석궁 사격 훈련용 나무 과녁대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scarred timber target dummy pierced by silver-tipped crossbow bolts."
+        },
+        {
+          "id": "gm-w03-hnt-hrb",
+          "nameKo": "마늘·은초·부적 건조 사냥 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden apothecary rack hung with garlic bulbs, wolfsbane sprigs, and silver charms."
+        },
+        {
+          "id": "gm-w03-hnt-chs",
+          "nameKo": "사냥 길드 비밀 철제 무기 트렁크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Reinforced dark-steel hunter guild field chest stamped with silver cross crest."
+        }
+      ]
+    },
+    "gm03_b08": {
+      "title": "월광 천문탑 황동 망원경·달 위상 모형·성도·점성술 탁자 (10)",
+      "items": [
+        {
+          "id": "gm-w03-ast-tel",
+          "nameKo": "월광 관측 대형 황동 고딕 망원경",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Long gleaming brass Victorian telescope mounted on a carved ebony geared pier."
+        },
+        {
+          "id": "gm-w03-ast-lun",
+          "nameKo": "붉은 달·월상 회전 황동 모형기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate brass astronomical lunarium orbiting a crimson blood-moon and silver earth."
+        },
+        {
+          "id": "gm-w03-ast-tbl",
+          "nameKo": "점성술 성좌표·컴퍼스 원형 탁자",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Inlaid dark-wood octagonal astrology table etched with golden zodiac glyphs and candles."
+        },
+        {
+          "id": "gm-w03-ast-arm",
+          "nameKo": "고딕 황동 혼천의 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Interlocking engraved brass celestial sphere perched atop a clawed dark-oak plinth."
+        },
+        {
+          "id": "gm-w03-ast-chr",
+          "nameKo": "성좌도·혜성 기록 대형 벽걸이 차트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Framed deep-navy parchment astronomical wall chart inked with gold lunar eclipses.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-ast-snd",
+          "nameKo": "월광 수정 집광 황동 프리즘대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brass observatory mount cradling a pale-blue moonstone lens focusing moonlight."
+        },
+        {
+          "id": "gm-w03-ast-clk",
+          "nameKo": "천문 위상 표시 대형 황동 벽시계",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Circular ornate brass-and-navy zodiac observatory wall dial.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-ast-shf",
+          "nameKo": "점성술 두루마리·렌즈 보관 캐비닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark mahogany observatory cabinet stocked with star-chart tubes and brass sextants."
+        },
+        {
+          "id": "gm-w03-ast-lmp",
+          "nameKo": "초승달 조각 황동 천문대 스탠드등",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender gilded moon-crescent floor lamp casting soft pale-blue light."
+        },
+        {
+          "id": "gm-w03-ast-rug",
+          "nameKo": "황금 별자리 수놓은 남색 원형 러그",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat deep-navy circular velvet observatory rug embroidered with golden zodiac ring.",
+          "decal": true
+        }
+      ]
+    },
+    "gm03_b09": {
+      "title": "비밀 통로 회전 책장·숨겨진 레버·비밀 금고·봉인 문 (10)",
+      "items": [
+        {
+          "id": "gm-w03-sec-shf",
+          "nameKo": "살짝 열린 비밀 통로 회전 책장",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Carved mahogany gothic bookcase pivoted slightly ajar revealing a shadowed secret corridor."
+        },
+        {
+          "id": "gm-w03-sec-saf",
+          "nameKo": "빅토리아 주철·황동 대형 비밀 금고",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy dark-iron Victorian vault safe with ornate gold pinstriping and brass dial wheel."
+        },
+        {
+          "id": "gm-w03-sec-lvr",
+          "nameKo": "석상·촛대 위장 비밀 장치 레버",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved stone wall bracket candlestick angled downward as a hidden mechanism lever."
+        },
+        {
+          "id": "gm-w03-sec-dor",
+          "nameKo": "붉은 보석 3구 봉인 지하 철문",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Ornate black-iron secret vault door set with three glowing crimson ruby seal sockets."
+        },
+        {
+          "id": "gm-w03-sec-trp",
+          "nameKo": "철제 고리 달린 지하 비밀 바닥문",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy iron-bound wooden cellar trapdoor set flush into stone flags with pull ring.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-sec-ped",
+          "nameKo": "보석 열쇠 꽂는 숨겨진 돌제단",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved gothic stone mechanism plinth with glowing crimson keyhole recess."
+        },
+        {
+          "id": "gm-w03-sec-sw1",
+          "nameKo": "벽면 숨겨진 철제 톱니 스위치",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Recessed stone wall niche revealing oiled brass secret-door trigger lever.",
+          "hang": true
+        },
+        {
+          "id": "gm-w03-sec-fpl",
+          "nameKo": "안쪽 통로 드러난 비밀 벽난로",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cold dark-marble gothic fireplace whose rear iron fireback slides open into darkness."
+        },
+        {
+          "id": "gm-w03-sec-box",
+          "nameKo": "암호 다이얼 은제 비밀 보석함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Small etched silver puzzle lockbox resting on dark velvet table."
+        },
+        {
+          "id": "gm-w03-sec-mir",
+          "nameKo": "빛 새어나오는 숨겨진 거울 통로문",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall gilded gothic mirror swung ajar revealing faint torchlight behind."
+        }
+      ]
+    },
+    "gm03_b10": {
+      "title": "바닥 오망성 마법진·녹은 촛농·찢어진 고서·봉인 룬 데칼 (10)",
+      "items": [
+        {
+          "id": "gm-w03-dec-pnt",
+          "nameKo": "진홍 발광 고딕 의식 오망성 마법진",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat glowing crimson arcane pentagram circle ringed by tiny ivory ritual candles.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-run",
+          "nameKo": "푸른 영기 강령술 원형 마법진",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat pale-cyan spectral necromantic summoning circle etched onto dark stone.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-pag",
+          "nameKo": "바닥 흩어진 찢어진 금서 양피지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of yellowed arcane manuscript pages inked with red diagrams.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-wax",
+          "nameKo": "두껍게 녹아 굳은 진홍·백색 촛농",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat spilled pools of crimson and ivory candle wax across flagstones.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-ash",
+          "nameKo": "의식 후 남은 재·소금 원형 흔적",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat circular white salt-and-ash protective ring broken at one edge.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-gls",
+          "nameKo": "깨진 연금 유리 플라스크·녹색 액체",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shattered laboratory glass shards pooled in glowing emerald alchemical spill.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-sig",
+          "nameKo": "바닥 새겨진 뱀파이어 가문 인장",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Flat carved dark-slate floor medallion inlaid with crimson-and-gold bat crest.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-cog",
+          "nameKo": "흩어진 시계 톱니바퀴·태엽 잔해",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of antique brass gears, tiny springs, and broken watch glass.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-key",
+          "nameKo": "바닥 떨어진 녹슨 열쇠·편지 봉투",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Single crimson-wax-sealed gothic letter lying beside an antique iron key.",
+          "decal": true
+        },
+        {
+          "id": "gm-w03-dec-shd",
+          "nameKo": "어두운 영기 스며 나오는 바닥 균열",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Jagged dark-stone floor fissure venting faint eerie cyan-violet mist.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1507 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-world-obj-occult-zombie-topoff-oz04-2026-12-11",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12 상시 면제 · world-balance Phase 3L top-off occult_zombie OZ04 30종)",
+ "decidedAt": "2026-12-11",
+ "recordedBy": "world-balance-coordinator (owner standing waiver 2026-11-12)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "items": [
+  {
+   "pixelSha256": "3534fca0b1ee9483b18d922672cd0fd5248992babe67ead03b39b468b3e4b0dc",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-alt",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "11ecc61a00447142",
+     "1bd42f7534570962",
+     "1dc7ba411d165a17",
+     "1dd3272beb7bc52a",
+     "310387e1dee57046",
+     "3fe52a8d7dd58a2b",
+     "6d83475dca077b18",
+     "888b55ccabc8968e",
+     "9386b481217fc013",
+     "beff8d819ab268dd",
+     "c6dddc61ec7d34c9",
+     "da2e4be549449360"
+    ],
+    "24": [
+     "1b806c1f41cfb341",
+     "1d0057a0e2fd6e26",
+     "37951c518c91eadd",
+     "38e56c39a8bd7db5",
+     "3b377be7c37a0097",
+     "3e00e6b24a1391dc",
+     "480ff3afa12fd39d",
+     "4ac2bb76bc42ab4d",
+     "578a6196566226d4",
+     "6535039974b566c8",
+     "6880505dd35b7d5f",
+     "73dde1a0504bc8f3",
+     "7699842d6f06e9d6",
+     "ac835dbf0ffc0aef",
+     "b2b39936ee332415",
+     "bdb334a712ab2e78",
+     "c6fea8cf1c161484",
+     "f5c34adb469550b4"
+    ],
+    "32": [
+     "4286179c9fe0a967",
+     "584e60e316ec9d44",
+     "7637158358f3e304",
+     "a962b57780315200",
+     "af3cae3499258efc",
+     "cc49773c7ced863f",
+     "e3d56def13756bd4",
+     "fae903601ca2738a"
+    ],
+    "48": [
+     "216229314f76d6d8",
+     "485ee29878c815ec",
+     "be5ceddb347d4dbe",
+     "c24ffdfc0f366b31",
+     "c37dd323482275ba",
+     "d84e2a3daea77927"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "44906c1d6d42b3421c39da6f8b72abd77e5363203e5f698ff4f4a151398bec23",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-flg",
+   "width": 32,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0e35f6237664e9c7",
+     "27003dec3555dee8",
+     "46e5b8ebd5ac4aad",
+     "498dfa45005ed640",
+     "7c46a0fd14ec95da",
+     "8b6b4954ef64e223",
+     "90be374267748491",
+     "aea3d760486f2e3d"
+    ],
+    "24": [
+     "00e7f4bddc09b75e",
+     "0a1ada7a38b2ebbd",
+     "0f4b7590faceee29",
+     "177f7a23096c3e58",
+     "193cadabcc7b8721",
+     "2660b735c431bbb4",
+     "34b379c1c803c7b9",
+     "3d7979c4db8b7083",
+     "3f5ce65779ba6286",
+     "6141aa3ca4271baa",
+     "642679db1882b507",
+     "65dc313f5a4e2d3c",
+     "68c0a409e3824f20",
+     "7181ddb73ff3667e",
+     "782c8e8fd2cace68",
+     "7c1cfe4f83e9905c",
+     "8f3841fe8e0923b7",
+     "901eb809d4a6a827",
+     "9c02e9598b14bb14",
+     "9dc0458a33bd604e",
+     "b1ec47aa2689e991",
+     "b9420915735f69a0",
+     "bcacf598c262f360",
+     "c07c7fe8bdc63a3f",
+     "c1bf26ce1ecf4b33",
+     "c34ebee1fa6db8db",
+     "c4addbe2f38eb9a7",
+     "c5f91cb1a650e3da",
+     "c8514bddc27844be",
+     "cc5876fcdf5ddd5d",
+     "d3981669b05ec852",
+     "d86d956e977ba1fa",
+     "dace7bbcd07364be",
+     "e4c3d5c863cfd5b4",
+     "f18435f8a757a457",
+     "f9eec7d261668e2e"
+    ],
+    "32": [
+     "25e6fff77a143695",
+     "f0a5e682a323f636"
+    ],
+    "48": [
+     "2fb7cf50705fcd76",
+     "792f0b7fa542457f",
+     "7bd4e8540431b3ca",
+     "7dadcb65f1cb1dbe",
+     "8b872f702ea16b90",
+     "9fdc9e22fc3ed7cd",
+     "a0cdc862861a7a55",
+     "a43a640c637f8709",
+     "c1a3bcc706e1d284",
+     "c29b0eb4159e31e1",
+     "f4f1d23395aa11fd",
+     "fd5e4b1fe22e1824"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6c9622b3f9660eb3bbe7891f9e599b1c8e16c6bd0390e5b55b4c489aa5607084",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-brz",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28c0e235dce41b96",
+     "95f639dab24853a9",
+     "9c622363409547a4",
+     "ce2da6bacbd3132d"
+    ],
+    "24": [
+     "070153b5e5a51c2d",
+     "0ab711769242b981",
+     "0fdc340925a42d68",
+     "44e27834f6bcfd86",
+     "5651a3faef0f88eb",
+     "67c0602b5f26b326",
+     "6c0abb768afc949e",
+     "6c7aae224ae0a3c5",
+     "82f7efa4f3614a66",
+     "91a2ef42c3e5f503",
+     "9cfa2944de287666",
+     "9d25662a263a74c9",
+     "c49f029d280c21c1",
+     "c7b4124ca3b149f2",
+     "c7d6ac5f6a0e1992",
+     "e129af76239c1808",
+     "e3673db7a4962263",
+     "f0b5f385f4f68bb1",
+     "f1568e2a0e9b6c2b",
+     "f1725b3231b12a10",
+     "f46db10a3e935aae",
+     "f477e83b3822fd7f"
+    ],
+    "32": [
+     "41599e2e3caae1c4"
+    ],
+    "48": [
+     "234486cd145c7056",
+     "55c6e8ee6878147d",
+     "b6a7649c93fb28a4",
+     "c7ff3e497e573958",
+     "eef9a321a7a61beb",
+     "f8d91538782e3676"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a84aac3a0b66b850ec1e55ff7add7764feda73510da4d2da24829eb0ea417d56",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-bel",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0f0c300b972e2df0",
+     "1947ea74b9f6dcc1",
+     "43396a9ecbffb6a5",
+     "78907b7f45bc1886",
+     "df1f67386c474677",
+     "f3486819cf7ce318"
+    ],
+    "24": [
+     "0bcb4f7772190b38",
+     "28351e4517d89dc9",
+     "2a151b4fccd34216",
+     "6e745bc2999dba80",
+     "7aeb8a5a77979220",
+     "8ea134493025e7bb",
+     "abff52482a6a7e11",
+     "d78c4fb1c456c53b"
+    ],
+    "32": [
+     "11a4ba38146789b9",
+     "6f8e3a9bcd02a8c6",
+     "7b90e248cd168a0a",
+     "922d786a8c52e7d0",
+     "a3b4c02e5df74031",
+     "b4039cff9c586a87"
+    ],
+    "48": [
+     "9c00348a47b1953a",
+     "c23bf87d02294183"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6fca219c42dcbea0f10abd4f4fbde846a2cc7a3bb038fb9864b37d32eb0939f4",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-shn",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1a75ff2474dddb5e",
+     "25d458b9812a72d6",
+     "41a1f6695f800e6d",
+     "593d6760bd52aff3",
+     "a78f2685b9205c26",
+     "a7e0e313ec237ae8",
+     "b2368446dee75b7f",
+     "fc13bb3507603cbd"
+    ],
+    "24": [
+     "943fff418d9e6270",
+     "ac45845501e4ee47",
+     "f4300afc2cd8a13f",
+     "ff62c8e8068e10f7"
+    ],
+    "32": [
+     "0871f74df42cb201",
+     "0a40c09670b8887a",
+     "15ce287528004d27",
+     "1b568c4a36903355",
+     "1bced1badaa31a62",
+     "1efbbd122cebd333",
+     "2314a723cc4b8eb1",
+     "26dd6c5d270103c1",
+     "341b3fb05f412459",
+     "3b32f6146e95584f",
+     "475942d63926ec67",
+     "5203a1b70de9a9bd",
+     "5935723a00ee6b76",
+     "5a669bf7d10f7747",
+     "8a9830efa303bb2a",
+     "9d05d144e20f2d61",
+     "a659bf5594add6af",
+     "c3bc5284b98453f9",
+     "cd1b2e939eaa1385",
+     "d6c5e88ce304a113",
+     "f202e20e9d6efb26",
+     "f77abf05af2abd7f",
+     "f7f75d1506052894"
+    ],
+    "48": [
+     "915f4b3b3d5067c9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f155dc6932dabd0b7934c3e184bfb0172b5d9442cad51d6dde46b2d218d5d32a",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-dor",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0a2c95844868436f",
+     "13960283a2c3406b",
+     "154869f38b09601c",
+     "41062747e09c1556",
+     "6bc9f631379bf145",
+     "d1279c4a849fec13"
+    ],
+    "24": [
+     "1a4812c7c571b873",
+     "370c924608fdcbdd",
+     "440bf817750c4256",
+     "59ffadd88a16739f",
+     "5a5c9a2836c5241c",
+     "5cd352143dc0fc94",
+     "98949e7631f3625e",
+     "a76ea23844ea4083",
+     "ad858ff19fb7e815",
+     "c25aeb58e4716e70",
+     "c94802bf1d13add5",
+     "cc5ce763f6d745d4"
+    ],
+    "32": [
+     "09d09cb8fb4f64a7",
+     "87ee9457389c1d6f",
+     "e745fb8ac70b10d2",
+     "ec29e24ba88d81d3"
+    ],
+    "48": [
+     "299a8b9e3e636c74",
+     "7f5d7e690dc98527",
+     "ec1f1060ea6fef71"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c6f7a2101cb32d68c535f74c59851f18a2f64bcc8fdc9ab3fbb3e7839aebbb78",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-cab",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "15878dd56ba4b1c7",
+     "3999ac0b207ff6f0",
+     "3caf9811088ebd21",
+     "a01929b929aac579",
+     "dd55f59685234911",
+     "f3d0c059116ad070"
+    ],
+    "24": [
+     "04393eff51cb516a",
+     "050c9c9a911a2420",
+     "18b9b8ca4d08b8dc",
+     "24b6dcbbc572043b",
+     "2c4779842b77d88d",
+     "3fc53ef405b78a03",
+     "9984b8d10f42cf31",
+     "a54471991aa17d83",
+     "a551a3d41e1fb50a",
+     "bee069c1eca9370d",
+     "e6d69e05ea05f86f",
+     "f1cd62325bf34370"
+    ],
+    "32": [
+     "1214b75c673f9fd1",
+     "1b8ed9539b5a3bf7",
+     "1dffc9d4189c3817",
+     "a48cd47a9714c20b"
+    ],
+    "48": [
+     "066fb1245c7c3ca6",
+     "3d4559f715f69361",
+     "e2a653ecbb75e30d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "44d1e60d6032b0d65cb341179fe2a81eeeb54dae7831f20bbe86aa4e867b0c55",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-mir",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "06b8ce87dac0a561",
+     "5981e49699b6c648",
+     "606fe93c195ba3f5",
+     "9e7678e4416132e8"
+    ],
+    "24": [
+     "0287676148b32f9b",
+     "0371a77b2a3b8213",
+     "0c1dc30aa5136745",
+     "1ffa7613be0c47f6",
+     "2450689438d989f9",
+     "2cd74524b5873486",
+     "33a4ca8b49b6180f",
+     "48d779f3d0503a58",
+     "4a5b4e57a16fdc22",
+     "4f05cf356e0867c2",
+     "51791a9723c34815",
+     "6469dbf3a40a4cc9",
+     "6566dd8980714b02",
+     "658a16d954a97fb4",
+     "6f95b95b49b805a8",
+     "7de71d48da5c6478",
+     "8168cffdd1ebf4b1",
+     "87a5a18084b482dc",
+     "88b5a634e5e6dcab",
+     "e203acf9b750e820",
+     "e3f5e989411fbc4a"
+    ],
+    "32": [
+     "c2884d8a5afff73e"
+    ],
+    "48": [
+     "25c897c8226e7070",
+     "33b8d6e5a5c7dd3d",
+     "4e6fb63d7dc56142",
+     "cbeb17a6958b7094",
+     "ebac1ebf2e235a06",
+     "ebb95cbcca0724a6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8337c461a6f207e4cf02ec27c6a2fa882291b12e1b8e2edb3f8ba422cab532f1",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-lnt",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0ce54226c5de1cf2",
+     "b03c8150a10f8bab"
+    ],
+    "24": [
+     "1787b704f4d1cdc0",
+     "359d80c1cd5eabc1",
+     "4113f6ee424f75c3",
+     "59c72ecdc709e636",
+     "5a06c1d1a7455caa",
+     "60de7b91b3aec05c",
+     "67843fbdb7bd961b",
+     "6926941168e92914",
+     "6edd5cd6881f5fb8",
+     "ad2e6e636cbde96c",
+     "da50eb18258a2e68",
+     "faa0c6e61825ab1d"
+    ],
+    "32": [
+     "1e141dc9e84dec33",
+     "5d38f2eed9750645",
+     "8902d2a67294332a"
+    ],
+    "48": [
+     "03ac2180d53c85f2",
+     "16eb7cf11c8151d4",
+     "470211282cc2ad55",
+     "83c3dc2900cb8d79",
+     "b8ea8b9f6fde2f49",
+     "cc8791c3697dc3c6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "72298dd5d74ca386617d89a776092067b92a0bed5fe777c8e287da79adae9952",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-exo-cir",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0edf069d74be3f8c",
+     "184e4d856f236628",
+     "2cbd84f28d1aa668",
+     "30e29920067fbc6d",
+     "3c6765dc947a2bc9",
+     "46071c9ca44562d9",
+     "5c4addfd1d21ac67",
+     "775f00a82bca4078",
+     "f50639c4c4363be8"
+    ],
+    "24": [
+     "b298c6df3d163a7f",
+     "b77ec2864024179b",
+     "bc84699b0a77b503",
+     "f9f6126bd6602cc7"
+    ],
+    "32": [
+     "1751ce15a418fdca",
+     "192e28809b900423",
+     "1f756a9c7569d2ba",
+     "241febbc2847ddaf",
+     "332ef99ef3fe7227",
+     "3effff71199dfe44",
+     "4f0e6ed8892ecc95",
+     "5a900df121daadb5",
+     "65a6a4fc8e235633",
+     "71c037a15a8083c0",
+     "73133364b5fffb45",
+     "788634e7cd15a0ed",
+     "792f92e3b7abed59",
+     "8452d511dcfdc905",
+     "ab02aa1a4e248463",
+     "b6bc3a198e08534e",
+     "b87008378f89817e",
+     "cd97329f2afb3a13",
+     "cfc91345b32eed98",
+     "db7427778303559c",
+     "e6a07ca7dae9f804",
+     "efc343e7dcfdff3e",
+     "f69d71f34d6ae8e3",
+     "f84ef3ecceb5ef26"
+    ],
+    "48": [
+     "824f1b4a56869942"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3756059d779898e501f1616f6280acc5c73124d939904d4e61d0dac4b6b4ab30",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-rad",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5dfd7a40c0f8149a",
+     "62b88c2035c82f68",
+     "630b9c84128dac5b",
+     "af0a8c293c510398",
+     "cfacf80bc69be99c",
+     "f799b316f1c60980"
+    ],
+    "24": [
+     "690b18605e184874",
+     "6b3366a2a0859c82",
+     "7d5be26610ae5041",
+     "81ab96181e3425eb",
+     "c79a94456cd4ce97",
+     "d5d16c71af84bdbc",
+     "d832ace87c8156f9",
+     "ef7d0f1498fb2b51"
+    ],
+    "32": [
+     "05099383a7e22d14",
+     "58eefae61b09c9dd",
+     "71288cfcc11d6e8d",
+     "a3ba19d2e4360faf",
+     "c18d66d4d50f90f1",
+     "e1f23681f77fbe0d"
+    ],
+    "48": [
+     "48dc473fdefff6d3",
+     "9ceb99598b824a5b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cec5b51a7797166c76a2c38671e6926828316805bf9b9c0dc2d39c93d1ab71fc",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-shf",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "320d904d696d5896",
+     "363ed63f6cafb476",
+     "3c3d1c1161bf9219",
+     "69fd25ba543e10c1",
+     "7ff6a00839807e30",
+     "96a78cbd6cdd472b",
+     "9fbce907d8ec64a9",
+     "efc250b73d509499",
+     "fdec579a58341321"
+    ],
+    "24": [
+     "38ada50adbcab043",
+     "5eae2a9df28635d6",
+     "c4417280e52dd123",
+     "c8300c50f46a1443"
+    ],
+    "32": [
+     "15d2a7500878c408",
+     "29eeb540f6470f76",
+     "33689dc52fb26ffb",
+     "3552adc4c1898adc",
+     "41d299a3bd30c2e8",
+     "4312e95726635048",
+     "66b6b4810cb9df31",
+     "729275010ddb34ec",
+     "73d48d6077e96792",
+     "7538b018ffccdc7e",
+     "8422ea92a7217fbc",
+     "931c591940834732",
+     "939edb02127e1b36",
+     "9a4cd4ee8f42d179",
+     "9b40f11976b8eb53",
+     "9d34369d0af60165",
+     "ae947dd242cb054b",
+     "b289743d4e0eba7a",
+     "b42ea50757f8e2f5",
+     "c8437ce7ef7b8e27",
+     "d9f25bb72278e8b2",
+     "dc385c257c478f83",
+     "e3741ca7172c141b",
+     "fbfd07bad899e118"
+    ],
+    "48": [
+     "574d5bb4ff95fd14"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8a39071af68e75f2218617964fb1bdab3c6a73c541453f57a80e774b6f6e1d8e",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-bar",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "06d84f96136baba7",
+     "3f9300f2281af9db",
+     "473f4793d604f798",
+     "63d839f6a5cf5996",
+     "721c88a2a7362943",
+     "88b8488575377067",
+     "a68dfcd18b2e3b4c",
+     "b1b3b97019b7c41c"
+    ],
+    "24": [
+     "00aa2b02cc949d71",
+     "1407a13f907f1205",
+     "16f2e0a29a7f8d0a",
+     "2574662a8eacbd54",
+     "2dfd5fe953b8dff7",
+     "346d1ca9b2b298d4",
+     "466e3a3fcdae4565",
+     "522d8ea731dbcce3",
+     "58042cfcd2757a0d",
+     "59a32f8bd4111bb6",
+     "5d1ed8035550932c",
+     "5d5e5bec46d0ff9d",
+     "6081864bc52d1364",
+     "615da2442e6ae52d",
+     "67b9cab41d9245e4",
+     "6859a50bdf6a9df2",
+     "7049ac9d087e9ecb",
+     "7c2a76e5f1de722b",
+     "8e388aa61ba45d32",
+     "96154a6f414972d6",
+     "99ffb7b5b57da1db",
+     "9afc7e9d9850edd6",
+     "9cc1fb9d7c2caa50",
+     "a4d2531bcd75c683",
+     "a7c945d251297cef",
+     "a9e8d043f622c489",
+     "af7be1f0e8609f9c",
+     "b0b224904c19d36c",
+     "bc7bd092c1417e21",
+     "bdf5e7809d3ae3e5",
+     "c2ce6d389d8169fb",
+     "dbbf3b741d261fdd",
+     "e75820aec86071f4",
+     "f43a31e311325782",
+     "f7d016cf519a9c3c",
+     "f9b6d90d8323b53b"
+    ],
+    "32": [
+     "959c98ede3fcf62e",
+     "dcef7b61e91871dc"
+    ],
+    "48": [
+     "03a45ee50929569b",
+     "05c1cabb1fe2d132",
+     "1a9fe2c53ed6aa9e",
+     "1b05faae8838ba37",
+     "38522d396959d8c6",
+     "47994d9722b58f9d",
+     "547f0635814c6bfd",
+     "5a52874320ca57c2",
+     "75535f855c4a0ac4",
+     "8667394421319f8a",
+     "87651754ae78575c",
+     "a0759c2370cd4333"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6b2cec67eec3a736015ee9da4713fb3ea7c728056c84ff6906a0ff6e8a3fae72",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-bed",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "645a6597bdcb919c",
+     "a2509c71fe7488df",
+     "afec9fae198c1639",
+     "d24de3a0b8807dc7",
+     "df36ac1ca77cf1be",
+     "fb7a9265abfca48f"
+    ],
+    "24": [
+     "0c8e1b83af0dbdbc",
+     "0cc78ec6ef38d223",
+     "27a2e6b58e23ee5a",
+     "38e98e6e9fd8bb11",
+     "4c44ac698d0272f4",
+     "510da8e7c0a912f8",
+     "520503828f6cad90",
+     "d9fe261ea03cd338"
+    ],
+    "32": [
+     "06c39e3721758fd4",
+     "33568aabc78841f5",
+     "5ac08cca17c3c819",
+     "6016543fd50a8b90",
+     "d610c78a821f5ad2",
+     "e7cb47506c97f4f4"
+    ],
+    "48": [
+     "0cd34b8e6c4b0d4a",
+     "33cffab295cce53c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "876a8904dda76cb1875bf0630f8c93c4d6d6d83736aca84ffa9f2a553be01c96",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-wep",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3da9d5746c354bcc",
+     "3ee0b51e7c0aabcb",
+     "76d7392593f7ee9c",
+     "a6e9050f08cbf0ba"
+    ],
+    "24": [
+     "0a75511dab4ec23c",
+     "0abc7f947b824ca1",
+     "175a7dfc4aab3bd1",
+     "27ea7b8d89395d38",
+     "37b52a1dbe353080",
+     "471500e3afd7176e",
+     "472431ad1f2e0ab7",
+     "5cbb4f7c97df456f",
+     "5d4b4964097bbb44",
+     "621576da296cc615",
+     "6c62a2dec831c79e",
+     "9c650284bf8ba6e9",
+     "9e89244161ad28dc",
+     "ab43d646db39f6fc",
+     "ae1045389151d1a2",
+     "b4d45da9c10d9cab",
+     "b93090ae29307716",
+     "c565cd0a13083238",
+     "c5b20193076afcf1",
+     "c793f8042ea173b4",
+     "d3e0206079803ace",
+     "ddef0364eaf77630",
+     "e2f0c03211dbfa92",
+     "fef8213dbf020918"
+    ],
+    "32": [
+     "cf13350b0312f92a"
+    ],
+    "48": [
+     "22d784c5cdeebbac",
+     "6986da01f35fae9e",
+     "7786d5f57330af91",
+     "ab7899c7929037e6",
+     "c6d1d480cc115e7d",
+     "e16640cc76a5a2dd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f726f9ccdac508ea3e1d8d8d7b2432966a3e787019b0496714005b88ecfd7a45",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-gen",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0dd24912dbdb4ca4",
+     "7709b8816bfe509b",
+     "8085b5f83192bc9b",
+     "b32a884e9fce5858"
+    ],
+    "24": [
+     "0047f2a36e49ae68",
+     "08bb33f46dd56ae6",
+     "0bccb1b3724573e7",
+     "14af547456eb91dd",
+     "16c4afe5efe64c49",
+     "1e6e83f552b5f60e",
+     "3b077105346d21f6",
+     "59bc0e3053b9250a",
+     "62909de56c30770c",
+     "635651aedcd434f9",
+     "7218f771e415e058",
+     "799dddb3929a91c6",
+     "81a7fddcc3287b02",
+     "883d32aeb098f0ef",
+     "93ad7c53fb1edb6e",
+     "990add09be4e904c",
+     "af4793c494c0a49c",
+     "af61b4a9a45e1280",
+     "b31ed68a622e6fa0",
+     "b685147dc2512e52",
+     "bc0f683f6274ffcb",
+     "c3aa6d13c83e8b47",
+     "dbc08732c545f624",
+     "e4e60a6043935d03"
+    ],
+    "32": [
+     "c423da96b5789358"
+    ],
+    "48": [
+     "16815fe199108a06",
+     "314353e08e443688",
+     "404eb6fe5fe74e99",
+     "4a20d7a919ae8841",
+     "638b2b68bf886f0a",
+     "835057228c8e5d66"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cb72f20f02ececfd3c68f5171bd6b284597165f762cd882e341927ffd2f49486",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-map",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1e19c3b2b635614f",
+     "43e3112cbdc03158",
+     "975ab80cfdb9cd58",
+     "d0b754a55b289abc",
+     "dd5b00b37162f2b6",
+     "eb673573f4e5c3b3"
+    ],
+    "24": [
+     "092bc0bc7857a17e",
+     "3dee56512a6d6317",
+     "53d787978bd13b30",
+     "7c6a701fde3f1e6c",
+     "90ff20072b0d0271",
+     "95442e70b882deeb",
+     "96d8520f95b1559f",
+     "aa107298a9c3e7e5"
+    ],
+    "32": [
+     "4954a9992e7e56ce",
+     "6633f013d883a940",
+     "6d7cc11ce871c076",
+     "97853d37339bc35f",
+     "986babe3d5f6bee9",
+     "dc221bbbe090b0a0"
+    ],
+    "48": [
+     "7f14d11f8b571b4f",
+     "83803441813193f5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2a3c58d04434da0e01ad367fe8852484db4126b2c4272189aeff2ac8c297d156",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-trp",
+   "width": 48,
+   "height": 16,
+   "cells": {
+    "16": [
+     "1d591814a23f406c",
+     "1ffa098185be5da4",
+     "d59dd40ca96b0a46"
+    ],
+    "24": [
+     "09d7e01a8bea8881",
+     "6f53136d5dda5446",
+     "d13fb5f6d284f877",
+     "f6c423606e803583"
+    ],
+    "32": [
+     "04d5d2ec3409baa1",
+     "0595d11ba50e0f0d",
+     "07419817150a59db",
+     "19e98d0e09589016",
+     "1b4a992a6c7ef57f",
+     "1bdd2addcaf995a3",
+     "28e567e10fa7c4fa",
+     "926f297dffadb311",
+     "9ce5d5cac5d6708c",
+     "aecc2255a27af14b",
+     "af6f236a8d849466",
+     "e002e438caa6b85a"
+    ],
+    "48": [
+     "6b9d23c2377cbac0",
+     "b3f5c764d059f388"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "63b4fba878c5b41e845d182298039608fdeee6fec85dd90d5b267bcce009c89a",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-med",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7fa3cb7b7116e169",
+     "b595558be9b2c189",
+     "b8e083b05c0f99b3",
+     "bb1f36c5bf3762ff"
+    ],
+    "24": [
+     "042bcf27de321bcb",
+     "060537e164a9351c",
+     "095d4ca50016f144",
+     "1fcf9e53ee4664df",
+     "2055a846b6f3514b",
+     "375e711a0f2680be",
+     "3de4cf21915d6560",
+     "5c813da06123d9fc",
+     "759d0c132ae94fb2",
+     "768efd08ad486d2a",
+     "79d9b6982f66af4f",
+     "86de1e6ae7be9365",
+     "899b25aac335bb79",
+     "95e0b4d037fa7eaf",
+     "9cdc34a0b05d6b1a",
+     "a25f5e295b756e77",
+     "a43c4d32fb456d14",
+     "a4ec1a0edbd4992d",
+     "c4f62631da769c13",
+     "ccaf04afc59449c8",
+     "ce0c01b064eb9bde",
+     "eb09e66d2d7e7c20",
+     "f3704693c0ca7f61",
+     "faa9feb469ccdd40"
+    ],
+    "32": [
+     "cf6f811be04be1e8"
+    ],
+    "48": [
+     "20bf0e7c62147412",
+     "2a4edb09596a8838",
+     "4ae91dabedc3f3a3",
+     "86f399485effe630",
+     "c1d6033199342c21",
+     "c6d04267f0cb135c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6a5c6cd45f689d8e7fa51b80d46b8fd26ee6bbf4cb84392af45e42ee4a874e63",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-bnk-bld",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "421fcde95b02529c",
+     "52fd22c031e16acd",
+     "643a582dc94b9e7e",
+     "64cb409363819057",
+     "afab6f8b854c2de4",
+     "bb4b7ab7973ed990"
+    ],
+    "24": [
+     "00f9302a4ce06f93",
+     "05ffac1d5c689139",
+     "0bd96c84165d041d",
+     "456e1bac65ff13e2",
+     "6a199d582e77bc6e",
+     "8537260d4a05277b",
+     "a4d79231aef23c8a",
+     "e15073d00b30cc8e"
+    ],
+    "32": [
+     "0ada9dbd2eb0b9da",
+     "251184cd30d7787e",
+     "325a6deaae9f9dbd",
+     "80d1b9198abbee12",
+     "b59e8e98b1943a75",
+     "ff4353db2f5d0a9e"
+    ],
+    "48": [
+     "0ffc13dedaa8ba3a",
+     "b6a7b4f042209bb1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3b0aae609a0f2430632b2c2d7ea9ddca1d6a89643a52f533c4194b91bba469fa",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-poj",
+   "width": 64,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0040a5ebdaf1b777",
+     "14fc4eb6610753fe",
+     "3c1a34e7e8e15849",
+     "3f2561283a380ebe",
+     "40daf93cdf93705e",
+     "4453383a6f982d5c",
+     "47a1336fb73e9f76",
+     "62d4729fff33ca75",
+     "74d941a14e285758",
+     "858bebf16c52aa48",
+     "bcbdfe1a6fedc1e5",
+     "c8fb4564449a39a0"
+    ],
+    "24": [
+     "0d382c1922ea59a2",
+     "0ef1e2932d92c91a",
+     "17243fd1dfd02355",
+     "1ac940335c30d008",
+     "38f844bff5e34a36",
+     "392e398ce96a2b5f",
+     "3b0ab4329d30cab2",
+     "47e2a384c7acb92e",
+     "6adbdb0f0fa37222",
+     "919e625adaf8d6b3",
+     "91a03a05ccb9a497",
+     "9aa248856ba0b98d",
+     "b11b094639b691cd",
+     "e9528a369ba42b8f",
+     "f2e6a0148fe1f713",
+     "f2eadf1aa8596928",
+     "fc702c928a6efd85",
+     "ff44e102ac127519"
+    ],
+    "32": [
+     "41a75eabb853cf07",
+     "8e23d392e480706d",
+     "aed226657173b422",
+     "b023158cba9d01e5",
+     "c301213f6f372c13",
+     "c8e033ea690d601b",
+     "f6aafeb7b923f606",
+     "fe6674a59e6b4013"
+    ],
+    "48": [
+     "009d3205a51d9dac",
+     "482d52ee6088acca",
+     "8fb2392bfba6f260",
+     "9af3da7f82c303e7",
+     "c9592a31bf3b71dc",
+     "d747f38bcefb0dd6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2dbfb98ac5f8595932ea10744fda700c0c79d050b9b8efdedf05a391df533156",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-tel",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0ef00c951d36dc9c",
+     "70eaf91c927b523c",
+     "8b168ece3bcd0e5a",
+     "a22d7e18dca12fff",
+     "abb406f409917b1a",
+     "dc27fec0927aa498"
+    ],
+    "24": [
+     "0b7717389afb0b65",
+     "3aa49641db17e6b2",
+     "3d0fd763c078231c",
+     "4a59e45576228442",
+     "5694a29f4761763c",
+     "9bc842416f9a796e",
+     "a6528b515c1196fe",
+     "c251b6732d97986b",
+     "c3c29df8caa0f01c",
+     "cf2f2040e26fca0a",
+     "dcd47d5881adbd44",
+     "f36e6536a1bd167d"
+    ],
+    "32": [
+     "2efeadcb036d72be",
+     "84b60e1e65c0284d",
+     "9b86d62202b330ab",
+     "b9dc289f33c160c5"
+    ],
+    "48": [
+     "11644000dd4ebe9f",
+     "47b19200466983d3",
+     "6e0f9e63a2b28817"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e9e12d6420ba153568241a11b49faf9be4bce4e0b599a70c259bbebd44e3aa49",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-vnd",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1aee3e5eee1b3cad",
+     "49565d97e8e97847",
+     "5d19f10027dbb118",
+     "85ec382e8e737231",
+     "87d85ce9aedfeba6",
+     "96a9b7aad3c71da5"
+    ],
+    "24": [
+     "18a19925a49dd740",
+     "2d7f1dda1bd0b885",
+     "3809b3d17c6f08ce",
+     "3940d3ba8a7e337c",
+     "4463ff0b94d69ec5",
+     "5a2f4f5253b22e35",
+     "7fbd23e0b6dfa243",
+     "8829abb60392d731",
+     "96dba5ecef5226e8",
+     "a125fe8a0cc39725",
+     "ac161ec9854a969b",
+     "c18dd38217cb9880"
+    ],
+    "32": [
+     "1767046d84b690c1",
+     "300244d659a3cb1d",
+     "9887a99833b9d702",
+     "f28ea6c071141bfb"
+    ],
+    "48": [
+     "0049ecf00c853c78",
+     "12a2807d28cb265f",
+     "5e9b1b638db59112"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5d407c691b4629a28741a865183e646f7a1455665fe4260bb056454168fc14fe",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-tbl",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2aa49a6d113c86bd",
+     "4838ea8f064d0300",
+     "706dd84c0ac9cf5d",
+     "de0fc1da08731a8a"
+    ],
+    "24": [
+     "0f42160e403fd1c7",
+     "12f1b45681b721ee",
+     "1636b87a38c261da",
+     "1928b664dfa1c1dd",
+     "2487b643c0208890",
+     "306bc2ababeee9b1",
+     "3af6fa671dc04716",
+     "4fd7972b0ce9958b",
+     "5079d541c2cc2cf4",
+     "55e9ce1b8ad22249",
+     "7357dbc1ac0d0534",
+     "75c9800602500a3c",
+     "91e1e0b9be8cc5b8",
+     "9fdee0deac1ee61a",
+     "b2324b5515499c37",
+     "b3cae4065dc6e1d9",
+     "b8af69412e58d7e7",
+     "bc27db55375760d9",
+     "bdcc18a2b3b04865",
+     "c3dbe7e991b2b32f",
+     "c95b245d6491f840",
+     "c99e7ab030d3d175",
+     "f0fb9c5e15b01633",
+     "f6bb97915970dfce"
+    ],
+    "32": [
+     "e82cd13e4d734404"
+    ],
+    "48": [
+     "33cfc7b3301c8d84",
+     "3e416a7da194729d",
+     "90146e8575b4011e",
+     "aaebfdb650a5a8c2",
+     "b385bd8026738f81",
+     "d2350b5175ab5165"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1771def120fa7cd3e5f803ac11329e5ded3f353e318a33b44a88b50d92897311",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-lmp",
+   "width": 32,
+   "height": 80,
+   "cells": {
+    "16": [
+     "108c7e390043729c",
+     "20b09b3582a7499c",
+     "3221b17ffe4eb0ef",
+     "476f223e4f2731fe",
+     "8012a6cf4b766117",
+     "ac2a557f4b1fa18d",
+     "b0483528e99af494",
+     "d8bb595183b5153b",
+     "e6ece529fcda1253",
+     "e7c65f40d8ecbc1d"
+    ],
+    "24": [
+     "0c9c03ae94afd3e7",
+     "165d7642bd3bc858",
+     "1d4c3b4ce7cdcc23",
+     "21caa614847bb218",
+     "259049127261f6c8",
+     "25eaa5676bd4b221",
+     "28021aa09bd94f7c",
+     "2dc15555db77a8c0",
+     "30b159e376bcdd4e",
+     "3427851c44abf9c5",
+     "34b503c3097fd0a2",
+     "3e6cfc9b47940da4",
+     "4805a9b61a1282b1",
+     "59dbc9bead3512ae",
+     "5af1d0d4e2e6c023",
+     "5d9184800ad9005b",
+     "6cfc7a22c60a53cf",
+     "6f67a13b90ed3e32",
+     "7275df24acfa8dea",
+     "7b1f28f16f0709c7",
+     "8092f8c59ca02ce2",
+     "81b7741e370c71b4",
+     "8e4ff0601d28e7c6",
+     "925c11b7685b5854",
+     "9f084184e940be08",
+     "a8bb697abddab4e4",
+     "ab2dc553d4b5780a",
+     "ace630b9548f18d6",
+     "b732df8ab25ad22b",
+     "bb936ae807a19179",
+     "bef23712f9d235b7",
+     "c562dd78849f9a5f",
+     "d627cdf75b084b3b",
+     "d8334d362542a71d",
+     "dbc08732c545f624",
+     "dc3ec853f37087f8",
+     "e2ed453913b1a908",
+     "e6361079cefabc12",
+     "e6c1ff42e6195eeb",
+     "ed6d5608ff326e61",
+     "f330dc99daffa5f5",
+     "fb402e90695221b4",
+     "ff74745966dff616"
+    ],
+    "32": [
+     "2054c4c85123ffd1",
+     "3a810c210e11a18a",
+     "527bee35844c1a39",
+     "67ff77c1cccbd1b7",
+     "7cc10c0ebea459d5",
+     "925b78696f893ec1"
+    ],
+    "48": [
+     "12671155ae478a87",
+     "1bf15a6472858892",
+     "1d4941bd050ee81f",
+     "1e1d18a0ba57aa8f",
+     "2d96359b58873232",
+     "2dc95974fcc0e08a",
+     "387e94d299ad7d3b",
+     "757412b956f207d0",
+     "a5b2e0a92586bb06",
+     "eef785e0ffdcabda",
+     "f676f7a8982f1852",
+     "f6eeee8112bd058f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5ef23a347c9aa42e9ea9046652db99f69e8d663da9ebb317fcec833fdaf93dab",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-bin",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "45cb877d5b33b74e",
+     "481ef161712a050c",
+     "4ca447b9c7d4f8bf",
+     "87a62fc7ad0b8151",
+     "c62a29b33c2ca986",
+     "d912b3bb39daf77d"
+    ],
+    "24": [
+     "0a4d9fbb789e009b",
+     "269fa103ae3cf30a",
+     "2cb95d8633fc9bf4",
+     "31d3f59d34da905e",
+     "4221ce985f13b479",
+     "a8246a7fdbdca811",
+     "e578b90f872c0492",
+     "efa16e5eed12bec1"
+    ],
+    "32": [
+     "300114b24bde8a3a",
+     "4d8bfb38e1277524",
+     "6847f96520f67255",
+     "7a6df84384d94e4c",
+     "cf5292737bf62361",
+     "dcbc3cf1c2ce4ff3"
+    ],
+    "48": [
+     "59eeab7fbe95a1fa",
+     "7b969c61517eafae"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ed2edd0416f3a667ca6195b5da77a5e8f43b86e1e05546ae3fc9a76ce8a80ad0",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-mtr",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "12cfb7979ecc0dba",
+     "4599cb7b4f845d78",
+     "5f4b7dc051938bd7",
+     "963bf6ecc8aa6804"
+    ],
+    "24": [
+     "1d67ae696f85c660",
+     "215654d39a4cbcc1",
+     "24a4c4efd9ad01bd",
+     "2812b175004b1372",
+     "3104125af6432913",
+     "470623c528e8cf38",
+     "5c09f4f5961c28d6",
+     "5e07845c60e65fbd",
+     "66927dcf93596808",
+     "6928055f987c37c8",
+     "6c0be03ae2c19465",
+     "7db81687d559f90e",
+     "98de948dc1d83335",
+     "a41599f6b7c93258",
+     "ab2930086073b933",
+     "aeadefe53315b746",
+     "bf9fd66aa608109b",
+     "e5027075b0179c69",
+     "e8ccf8a4dc4500e8",
+     "ec33714bc46d606a",
+     "f0de29fb853f264c",
+     "f4644a4aea6a42a0",
+     "f662c20f33b38076",
+     "fcdb474cd8e36107"
+    ],
+    "32": [
+     "46a2b06092c3f2cc"
+    ],
+    "48": [
+     "13057335d11911ab",
+     "4556b6fe769279d6",
+     "614466b28b594e6f",
+     "d55c1752daac1e59",
+     "f993086fd460ae37",
+     "fcb1eaac0ad09fe3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "786c8f3e065333d928efeaa95a36d5d991c732b4926a2e113c362ccb0df75efe",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-ac",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5833b10932ec00b7",
+     "86f3fab00c517cb3",
+     "a1f4e219e59758f9",
+     "de6267d6281c14a1"
+    ],
+    "24": [
+     "0308bde147bb1288",
+     "0500ba6c94b28a67",
+     "0bd8ef84689c10d0",
+     "0c4f30a28d039e06",
+     "1be438f2d0bf21f8",
+     "1e3d678ff20daffd",
+     "20d17a9d24a7ffa2",
+     "2fdd546128ed64f8",
+     "44dd78726c3deefe",
+     "4e14e866eadb0e84",
+     "59261f5a536a435d",
+     "7838d0a55455d159",
+     "94eba53eeed2e7f3",
+     "9e51a71d74a21e19",
+     "a33e300ce0985a40",
+     "a34b2e9904f4d15c",
+     "b36ff1c6264a9b60",
+     "b41a7cc1e3a2d51c",
+     "b484bce5437e92db",
+     "b513e14881fdfab7",
+     "b6303c8a5d517164",
+     "d9e1dca2a7511c3b",
+     "e16683adcc4c91a8",
+     "e84792549a6f9d03"
+    ],
+    "32": [
+     "aa6a70347962fd0b"
+    ],
+    "48": [
+     "1717447e3070e491",
+     "182804a992636218",
+     "3b17deff085f77b0",
+     "3f44ad59d8bf2b62",
+     "41e4bfe89dd07689",
+     "84a79a97880a657b"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f17a4ea1b6f297f9cb4c9a6fbac399a50b381284a44d5387874d9a4d3e5ca30c",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-sgn",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "133c83bb27e74453",
+     "4ecfe8dd98b7b8d7",
+     "c2a8c81c0df40195"
+    ],
+    "24": [
+     "18349e9e22aefc2c",
+     "3d3ae14afbb5e8e4",
+     "40af8f8005d8e345",
+     "5d9946af23d56844",
+     "780ee57343f1baa4",
+     "95e1a7ff3497a4f6"
+    ],
+    "32": [
+     "019a612176c4ebf8",
+     "03a6aa6b1ae1058a",
+     "0642d1010ff5bef1",
+     "33c14048f34ec9ee",
+     "39f475a1a4439133",
+     "45480fd482119ebb",
+     "59cd15c921c26404",
+     "61ad45adee99f69c",
+     "7e8df7762425d75e",
+     "d0cf82be4ee91234",
+     "dd661eb18bc43e20",
+     "f704749559cae0cb"
+    ],
+    "48": [
+     "04f1809fb4a036d0",
+     "0a88588ca544be31",
+     "7de508c4d7cfea0e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7d80b7ca2acf91b3c668101759d90e4d0007465530b072b903f49f686fd2a576",
+   "kind": "other",
+   "label": "occult_zombie/occult_zombie/world_objects/oz04_exorcism_bunker_nightmarket/oz-w04-aly-pdl",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "042f668b9218d6bc",
+     "69e36709af6b7e25",
+     "7f406fecd825c0b3",
+     "cd0bec9589c3faa5",
+     "ec9b353536db4b7f",
+     "f011dee6eb34be7d"
+    ],
+    "24": [
+     "24ec0a1e4a3b5430",
+     "5b58135adb065a45",
+     "7ef834f81afdead9",
+     "8206acc502754399",
+     "ad0a4c050f1fb24a",
+     "c59fc048d9ab30ec",
+     "eb726d92ea359211",
+     "ee0781758b2eda6d"
+    ],
+    "32": [
+     "011e4410432e6ca2",
+     "10d23d2cbbbc3f07",
+     "32f463ebd9995b2a",
+     "c5ab19c6fccc7291",
+     "c8f8bc828c5eb559",
+     "f4e04c287e7334e9"
+    ],
+    "48": [
+     "0e3491c9d83aa529",
+     "816220845cee8491"
+    ]
+   }
+  }
+ ]
+}

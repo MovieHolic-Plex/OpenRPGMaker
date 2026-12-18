@@ -1,0 +1,295 @@
+{
+  "batchId": "sf_station-b06",
+  "tileset": "sf_station",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sf_station/batches/sf_station-b06.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sf_station/qa/sf_station-b06",
+  "items": [
+    {
+      "id": "sf-shower-pod",
+      "replacesKitId": "sf-shower-pod",
+      "name": "샤워 포드(윗면 샤워 머리 + 반투명 유리문 물줄기 + 배수 받침)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "tall_furniture",
+        "샤워",
+        "위생"
+      ],
+      "desc": "위생실 샤워 포드. 벽에 붙인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-shuttle",
+      "replacesKitId": "sf-shuttle",
+      "name": "착륙한 셔틀(흰 동체 윗면 + 조종석 유리 + 날개 + 착륙 다리 + 그림자)",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "탈것",
+        "셔틀"
+      ],
+      "desc": "착륙장에 내린 셔틀.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-sign-chunky",
+      "replacesKitId": "sf-sign-chunky",
+      "name": "경고 표지 상자(깊은 윗면 + 주황 삼각 경고면 + 받침)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "box",
+        "표지",
+        "경고"
+      ],
+      "desc": "구역 경고 표지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-sink-unit",
+      "replacesKitId": "sf-sink-unit",
+      "name": "세면대 유닛(흰 상판 + 눌린 세면볼 + 수전 + 아래 문)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "low_furniture",
+        "세면대",
+        "위생"
+      ],
+      "desc": "위생실 세면대.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-solar-array",
+      "replacesKitId": "sf-solar-array",
+      "name": "태양광 패널 열(기울어진 셀 판 + 반사 + 받침 상자)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "태양광",
+        "패널"
+      ],
+      "desc": "식민지 발전 패널.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-solar-array-l",
+      "replacesKitId": "sf-solar-array-l",
+      "name": "대형 태양광 패널(두 장 + 셀 격자 + 받침 상자 둘)",
+      "w": 5,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "태양광",
+        "패널"
+      ],
+      "desc": "대형 발전 패널.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-specimen-tank",
+      "replacesKitId": "sf-specimen-tank",
+      "name": "표본 수조(위에서 보이는 열린 용액 수면 타원 + 금속 테 + 초록 유리 원통 + 거품 + 받침)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "수조",
+        "표본"
+      ],
+      "desc": "연구실 표본 수조.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-stool",
+      "replacesKitId": "sf-stool",
+      "name": "둥근 걸상(시안 쿠션 윗면 + 흰 몸통)",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장 실내",
+        "줄A",
+        "round_body",
+        "걸상"
+      ],
+      "desc": "식당·실험실 둥근 걸상.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-tube-cross",
+      "replacesKitId": "sf-tube-cross",
+      "name": "통로 교차 허브(사방 통로가 만나는 가압 마디 + 윗면 해치)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "통로",
+        "교차"
+      ],
+      "desc": "통로 교차점.",
+      "source": "today-cull"
+    },
+    {
+      "id": "sf-tube-h",
+      "replacesKitId": "sf-tube-h",
+      "name": "연결 통로 튜브(가로로 누운 가압 통로 + 유리 창 줄 + 이음 고리)",
+      "w": 4,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "tags": [
+        "sf",
+        "정거장·식민지 야외",
+        "줄A",
+        "structure",
+        "통로",
+        "튜브"
+      ],
+      "desc": "모듈 사이 가압 통로. 가로로 이어 붙인다.",
+      "source": "today-cull"
+    }
+  ]
+}

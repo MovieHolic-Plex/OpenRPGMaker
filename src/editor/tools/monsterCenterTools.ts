@@ -99,6 +99,10 @@ export const MONSTER_CENTER_TOOLS: readonly ToolDefinition[] = [
       const event: GameEvent = { id, name, x: at.x, y: at.y, trigger: { kind: 'action' }, commands: [], pages: [page], placementRole: 'npc' };
       assertEventShape(event, warnings, event, draft);
       upsertEventIntoMap(map, event);
+      // 블랙아웃 패배 규칙에 기본 귀환지가 비어 있으면 첫 번째 센터 앞 칸을 자동으로 연결한다.
+      if (checkpointLabel && draft.system.gameOver?.presentation === 'blackout' && !draft.system.gameOver.recoveryFallback) {
+        draft.system.gameOver.recoveryFallback = { mapId: map.id, x: at.x, y: Math.min(map.height - 1, at.y + 1) };
+      }
       if (placement.adjusted) warnings.push(placementAdjustedWarning(`센터 직원 '${name}'`, { x, y }, at));
       return {
         summary: `${map.name} (${at.x}, ${at.y}) 에 센터 직원 '${name}' — 맡김 선택 → 볼 줄 → 회복 음악·섬광 → 전원 회복${checkpointLabel ? ` → 센터 기록 「${checkpointLabel}」` : ''}`,

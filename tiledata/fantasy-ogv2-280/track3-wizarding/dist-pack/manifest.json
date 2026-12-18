@@ -1,0 +1,4354 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "마법학교 교실·기숙사·상점·경기장 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 마법학교 교실·기숙사·상점·경기장 기물 20종 (20종, fable-city.json)",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_fantasy-280-t3-wizarding": {
+        "id": "tex_fantasy-280-t3-wizarding",
+        "name": "fantasy-280-t3-wizarding.png",
+        "kind": "tileset",
+        "blob": "2594da0e71b7c5f4b95091588bf5e1a7a5c75af7585dae31393537b51d4294d7",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 96,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 121
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-280-t3-wizarding": {
+        "id": "ts_fantasy-280-t3-wizarding",
+        "name": "마법학교 교실·기숙사·상점·경기장 기물 20종",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-280-t3-wizarding"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 121,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "천문학 탑 회전식 대형 황동 망원경 (1,1)",
+            "description": "Part of kit wz-ogv2-astronomy-brass-telescope. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "천문학탑",
+              "망원경",
+              "교실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천문학 탑 회전식 대형 황동 망원경 (2,1)",
+            "description": "Part of kit wz-ogv2-astronomy-brass-telescope. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "천문학탑",
+              "망원경",
+              "교실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천문학 탑 회전식 대형 황동 망원경 (1,2)",
+            "description": "Part of kit wz-ogv2-astronomy-brass-telescope. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "천문학탑",
+              "망원경",
+              "교실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천문학 탑 회전식 대형 황동 망원경 (2,2)",
+            "description": "Part of kit wz-ogv2-astronomy-brass-telescope. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "천문학탑",
+              "망원경",
+              "교실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천문학 탑 회전식 대형 황동 망원경 (1,3)",
+            "description": "Part of kit wz-ogv2-astronomy-brass-telescope. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "천문학탑",
+              "망원경",
+              "교실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천문학 탑 회전식 대형 황동 망원경 (2,3)",
+            "description": "Part of kit wz-ogv2-astronomy-brass-telescope. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "천문학탑",
+              "망원경",
+              "교실"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "점술 교실 수정구와 찻잎 벨벳 원탁 (1,1)",
+            "description": "Part of kit wz-ogv2-divination-crystal-tea-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "점술교실",
+              "수정구",
+              "원탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "점술 교실 수정구와 찻잎 벨벳 원탁 (2,1)",
+            "description": "Part of kit wz-ogv2-divination-crystal-tea-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "점술교실",
+              "수정구",
+              "원탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "점술 교실 수정구와 찻잎 벨벳 원탁 (1,2)",
+            "description": "Part of kit wz-ogv2-divination-crystal-tea-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "점술교실",
+              "수정구",
+              "원탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "점술 교실 수정구와 찻잎 벨벳 원탁 (2,2)",
+            "description": "Part of kit wz-ogv2-divination-crystal-tea-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "점술교실",
+              "수정구",
+              "원탁"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금장 비행 빗자루와 손질도구 진열대 (1,1)",
+            "description": "Part of kit wz-ogv2-broomstick-display-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "빗자루점",
+              "비행빗자루",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금장 비행 빗자루와 손질도구 진열대 (2,1)",
+            "description": "Part of kit wz-ogv2-broomstick-display-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "빗자루점",
+              "비행빗자루",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금장 비행 빗자루와 손질도구 진열대 (3,1)",
+            "description": "Part of kit wz-ogv2-broomstick-display-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "빗자루점",
+              "비행빗자루",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금장 비행 빗자루와 손질도구 진열대 (1,2)",
+            "description": "Part of kit wz-ogv2-broomstick-display-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "빗자루점",
+              "비행빗자루",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금장 비행 빗자루와 손질도구 진열대 (2,2)",
+            "description": "Part of kit wz-ogv2-broomstick-display-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "빗자루점",
+              "비행빗자루",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금장 비행 빗자루와 손질도구 진열대 (3,2)",
+            "description": "Part of kit wz-ogv2-broomstick-display-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "빗자루점",
+              "비행빗자루",
+              "상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 액자 움직이는 마법사 초상화군 (1,1)",
+            "description": "Part of kit wz-ogv2-talking-portrait-gallery-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사",
+              "초상화",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 액자 움직이는 마법사 초상화군 (2,1)",
+            "description": "Part of kit wz-ogv2-talking-portrait-gallery-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사",
+              "초상화",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 액자 움직이는 마법사 초상화군 (3,1)",
+            "description": "Part of kit wz-ogv2-talking-portrait-gallery-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사",
+              "초상화",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 액자 움직이는 마법사 초상화군 (1,2)",
+            "description": "Part of kit wz-ogv2-talking-portrait-gallery-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사",
+              "초상화",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 액자 움직이는 마법사 초상화군 (2,2)",
+            "description": "Part of kit wz-ogv2-talking-portrait-gallery-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사",
+              "초상화",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "금박 액자 움직이는 마법사 초상화군 (3,2)",
+            "description": "Part of kit wz-ogv2-talking-portrait-gallery-wall. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사",
+              "초상화",
+              "벽걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 새장과 변신술 깃털 실습 책상 (1,1)",
+            "description": "Part of kit wz-ogv2-transfiguration-cage-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "변신술교실",
+              "실습책상",
+              "새장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 새장과 변신술 깃털 실습 책상 (2,1)",
+            "description": "Part of kit wz-ogv2-transfiguration-cage-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "변신술교실",
+              "실습책상",
+              "새장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 새장과 변신술 깃털 실습 책상 (3,1)",
+            "description": "Part of kit wz-ogv2-transfiguration-cage-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "변신술교실",
+              "실습책상",
+              "새장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 새장과 변신술 깃털 실습 책상 (1,2)",
+            "description": "Part of kit wz-ogv2-transfiguration-cage-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "변신술교실",
+              "실습책상",
+              "새장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 새장과 변신술 깃털 실습 책상 (2,2)",
+            "description": "Part of kit wz-ogv2-transfiguration-cage-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "변신술교실",
+              "실습책상",
+              "새장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 새장과 변신술 깃털 실습 책상 (3,2)",
+            "description": "Part of kit wz-ogv2-transfiguration-cage-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "변신술교실",
+              "실습책상",
+              "새장"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "살아 움직이는 석조 기물 마법 체스탁 (1,1)",
+            "description": "Part of kit wz-ogv2-wizard-chess-marble-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사휴게실",
+              "마법체스",
+              "탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "살아 움직이는 석조 기물 마법 체스탁 (2,1)",
+            "description": "Part of kit wz-ogv2-wizard-chess-marble-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사휴게실",
+              "마법체스",
+              "탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "살아 움직이는 석조 기물 마법 체스탁 (1,2)",
+            "description": "Part of kit wz-ogv2-wizard-chess-marble-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사휴게실",
+              "마법체스",
+              "탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "살아 움직이는 석조 기물 마법 체스탁 (2,2)",
+            "description": "Part of kit wz-ogv2-wizard-chess-marble-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "기숙사휴게실",
+              "마법체스",
+              "탁자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "가죽벨트 묶인 이빨 괴물 마도서 단상 (1,1)",
+            "description": "Part of kit wz-ogv2-monster-book-iron-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마도서",
+              "독서대",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "가죽벨트 묶인 이빨 괴물 마도서 단상 (1,2)",
+            "description": "Part of kit wz-ogv2-monster-book-iron-lectern. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마도서",
+              "독서대",
+              "도서관"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사대 기숙사 문장 금수놓이 태피스트리 (1,1)",
+            "description": "Part of kit wz-ogv2-house-banner-trio-tapestry. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "대연회장",
+              "기숙사배너",
+              "태피스트리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사대 기숙사 문장 금수놓이 태피스트리 (2,1)",
+            "description": "Part of kit wz-ogv2-house-banner-trio-tapestry. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "대연회장",
+              "기숙사배너",
+              "태피스트리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사대 기숙사 문장 금수놓이 태피스트리 (3,1)",
+            "description": "Part of kit wz-ogv2-house-banner-trio-tapestry. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "대연회장",
+              "기숙사배너",
+              "태피스트리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사대 기숙사 문장 금수놓이 태피스트리 (1,2)",
+            "description": "Part of kit wz-ogv2-house-banner-trio-tapestry. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "대연회장",
+              "기숙사배너",
+              "태피스트리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사대 기숙사 문장 금수놓이 태피스트리 (2,2)",
+            "description": "Part of kit wz-ogv2-house-banner-trio-tapestry. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "대연회장",
+              "기숙사배너",
+              "태피스트리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "사대 기숙사 문장 금수놓이 태피스트리 (3,2)",
+            "description": "Part of kit wz-ogv2-house-banner-trio-tapestry. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "대연회장",
+              "기숙사배너",
+              "태피스트리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "개구리 초콜릿과 색색 젤리 과자점 매대 (1,1)",
+            "description": "Part of kit wz-ogv2-magic-sweets-jar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마법과자점",
+              "상점매대",
+              "캔디"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "개구리 초콜릿과 색색 젤리 과자점 매대 (2,1)",
+            "description": "Part of kit wz-ogv2-magic-sweets-jar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마법과자점",
+              "상점매대",
+              "캔디"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "개구리 초콜릿과 색색 젤리 과자점 매대 (3,1)",
+            "description": "Part of kit wz-ogv2-magic-sweets-jar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마법과자점",
+              "상점매대",
+              "캔디"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "개구리 초콜릿과 색색 젤리 과자점 매대 (1,2)",
+            "description": "Part of kit wz-ogv2-magic-sweets-jar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마법과자점",
+              "상점매대",
+              "캔디"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "개구리 초콜릿과 색색 젤리 과자점 매대 (2,2)",
+            "description": "Part of kit wz-ogv2-magic-sweets-jar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마법과자점",
+              "상점매대",
+              "캔디"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "개구리 초콜릿과 색색 젤리 과자점 매대 (3,2)",
+            "description": "Part of kit wz-ogv2-magic-sweets-jar-counter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "마법과자점",
+              "상점매대",
+              "캔디"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 깃펜과 마법 잉크 교수 집무책상 (1,1)",
+            "description": "Part of kit wz-ogv2-self-writing-quill-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "교수실",
+              "집무책상",
+              "깃펜"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 깃펜과 마법 잉크 교수 집무책상 (2,1)",
+            "description": "Part of kit wz-ogv2-self-writing-quill-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "교수실",
+              "집무책상",
+              "깃펜"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 깃펜과 마법 잉크 교수 집무책상 (1,2)",
+            "description": "Part of kit wz-ogv2-self-writing-quill-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "교수실",
+              "집무책상",
+              "깃펜"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공작 깃펜과 마법 잉크 교수 집무책상 (2,2)",
+            "description": "Part of kit wz-ogv2-self-writing-quill-desk. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "교수실",
+              "집무책상",
+              "깃펜"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 마력 깃든 은빛 기사갑주 벽감 (1,1)",
+            "description": "Part of kit wz-ogv2-enchanted-armor-shield-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "복도",
+              "마법갑옷",
+              "벽감"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 마력 깃든 은빛 기사갑주 벽감 (2,1)",
+            "description": "Part of kit wz-ogv2-enchanted-armor-shield-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "복도",
+              "마법갑옷",
+              "벽감"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 마력 깃든 은빛 기사갑주 벽감 (1,2)",
+            "description": "Part of kit wz-ogv2-enchanted-armor-shield-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "복도",
+              "마법갑옷",
+              "벽감"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 마력 깃든 은빛 기사갑주 벽감 (2,2)",
+            "description": "Part of kit wz-ogv2-enchanted-armor-shield-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "복도",
+              "마법갑옷",
+              "벽감"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 마력 깃든 은빛 기사갑주 벽감 (1,3)",
+            "description": "Part of kit wz-ogv2-enchanted-armor-shield-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "복도",
+              "마법갑옷",
+              "벽감"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 마력 깃든 은빛 기사갑주 벽감 (2,3)",
+            "description": "Part of kit wz-ogv2-enchanted-armor-shield-niche. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "복도",
+              "마법갑옷",
+              "벽감"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 병풍과 회복비약 마법병동 침대 (1,1)",
+            "description": "Part of kit wz-ogv2-infirmary-curtain-recovery-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "병동",
+              "보건실",
+              "침대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 병풍과 회복비약 마법병동 침대 (2,1)",
+            "description": "Part of kit wz-ogv2-infirmary-curtain-recovery-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "병동",
+              "보건실",
+              "침대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 병풍과 회복비약 마법병동 침대 (1,2)",
+            "description": "Part of kit wz-ogv2-infirmary-curtain-recovery-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "병동",
+              "보건실",
+              "침대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 병풍과 회복비약 마법병동 침대 (2,2)",
+            "description": "Part of kit wz-ogv2-infirmary-curtain-recovery-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "병동",
+              "보건실",
+              "침대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 병풍과 회복비약 마법병동 침대 (1,3)",
+            "description": "Part of kit wz-ogv2-infirmary-curtain-recovery-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "병동",
+              "보건실",
+              "침대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 병풍과 회복비약 마법병동 침대 (2,3)",
+            "description": "Part of kit wz-ogv2-infirmary-curtain-recovery-bed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "병동",
+              "보건실",
+              "침대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (2,1)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (3,1)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (1,2)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (2,2)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (3,2)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (1,3)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (2,3)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (3,3)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (1,4)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (2,4)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마법 경기장 높낮이 황금 득점링 삼주 (3,4)",
+            "description": "Part of kit wz-ogv2-quidditch-golden-hoop-trio. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "경기장",
+              "득점링",
+              "골대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (1,1)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (2,1)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (3,1)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (1,2)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (2,2)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (3,2)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (1,3)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (2,3)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "안뜰 날개 그리핀 조각 룬 석조 해시계 (3,3)",
+            "description": "Part of kit wz-ogv2-courtyard-griffin-sundial. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "해시계",
+              "그리핀"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (1,1)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (2,1)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (3,1)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (1,2)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (2,2)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (3,2)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (1,3)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (2,3)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "주철 유리돔 발광 마법식물 야외온실함 (3,3)",
+            "description": "Part of kit wz-ogv2-greenhouse-glass-planter-dome. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "약초학온실",
+              "유리돔",
+              "마법식물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (1,1)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (2,1)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (3,1)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (1,2)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (2,2)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (3,2)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (1,3)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공중 부유 등불 마법학교 회랑 아치문 (3,3)",
+            "description": "Part of kit wz-ogv2-floating-lantern-stone-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "회랑아치",
+              "부유등불",
+              "성채"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 부엉이 조각 마법 우편 투입기둥 (1,1)",
+            "description": "Part of kit wz-ogv2-owl-mail-drop-pillar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "부엉이우편",
+              "우체통",
+              "상점가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 부엉이 조각 마법 우편 투입기둥 (1,2)",
+            "description": "Part of kit wz-ogv2-owl-mail-drop-pillar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "부엉이우편",
+              "우체통",
+              "상점가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "황금 부엉이 조각 마법 우편 투입기둥 (1,3)",
+            "description": "Part of kit wz-ogv2-owl-mail-drop-pillar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "부엉이우편",
+              "우체통",
+              "상점가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 깃털과 먹이구유 신비동물 사육칸 (1,1)",
+            "description": "Part of kit wz-ogv2-magical-beast-feeding-pen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "신비동물",
+              "사육장",
+              "숲가장자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 깃털과 먹이구유 신비동물 사육칸 (2,1)",
+            "description": "Part of kit wz-ogv2-magical-beast-feeding-pen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "신비동물",
+              "사육장",
+              "숲가장자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 깃털과 먹이구유 신비동물 사육칸 (3,1)",
+            "description": "Part of kit wz-ogv2-magical-beast-feeding-pen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "신비동물",
+              "사육장",
+              "숲가장자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 깃털과 먹이구유 신비동물 사육칸 (1,2)",
+            "description": "Part of kit wz-ogv2-magical-beast-feeding-pen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "신비동물",
+              "사육장",
+              "숲가장자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 깃털과 먹이구유 신비동물 사육칸 (2,2)",
+            "description": "Part of kit wz-ogv2-magical-beast-feeding-pen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "신비동물",
+              "사육장",
+              "숲가장자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "은빛 깃털과 먹이구유 신비동물 사육칸 (3,2)",
+            "description": "Part of kit wz-ogv2-magical-beast-feeding-pen. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "신비동물",
+              "사육장",
+              "숲가장자리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비행 수업 빗자루 거치대와 공 보관상자 (1,1)",
+            "description": "Part of kit wz-ogv2-broom-flight-starting-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "비행수업",
+              "경기장",
+              "빗자루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비행 수업 빗자루 거치대와 공 보관상자 (2,1)",
+            "description": "Part of kit wz-ogv2-broom-flight-starting-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "비행수업",
+              "경기장",
+              "빗자루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비행 수업 빗자루 거치대와 공 보관상자 (3,1)",
+            "description": "Part of kit wz-ogv2-broom-flight-starting-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "비행수업",
+              "경기장",
+              "빗자루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비행 수업 빗자루 거치대와 공 보관상자 (1,2)",
+            "description": "Part of kit wz-ogv2-broom-flight-starting-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "비행수업",
+              "경기장",
+              "빗자루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비행 수업 빗자루 거치대와 공 보관상자 (2,2)",
+            "description": "Part of kit wz-ogv2-broom-flight-starting-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "비행수업",
+              "경기장",
+              "빗자루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비행 수업 빗자루 거치대와 공 보관상자 (3,2)",
+            "description": "Part of kit wz-ogv2-broom-flight-starting-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "비행수업",
+              "경기장",
+              "빗자루"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별물결 흐르는 마법학교 회랑 분수대 (2,1)",
+            "description": "Part of kit wz-ogv2-ancient-rune-fountain-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "회랑분수",
+              "분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별물결 흐르는 마법학교 회랑 분수대 (1,2)",
+            "description": "Part of kit wz-ogv2-ancient-rune-fountain-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "회랑분수",
+              "분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별물결 흐르는 마법학교 회랑 분수대 (2,2)",
+            "description": "Part of kit wz-ogv2-ancient-rune-fountain-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "회랑분수",
+              "분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별물결 흐르는 마법학교 회랑 분수대 (3,2)",
+            "description": "Part of kit wz-ogv2-ancient-rune-fountain-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "회랑분수",
+              "분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별물결 흐르는 마법학교 회랑 분수대 (1,3)",
+            "description": "Part of kit wz-ogv2-ancient-rune-fountain-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "회랑분수",
+              "분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별물결 흐르는 마법학교 회랑 분수대 (2,3)",
+            "description": "Part of kit wz-ogv2-ancient-rune-fountain-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "회랑분수",
+              "분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "별물결 흐르는 마법학교 회랑 분수대 (3,3)",
+            "description": "Part of kit wz-ogv2-ancient-rune-fountain-basin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "wizarding_world",
+              "object-gen-v2",
+              "마법학교",
+              "성채중정",
+              "회랑분수",
+              "분수대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "wz-ogv2-astronomy-brass-telescope",
+            "kind": "section",
+            "name": "천문학 탑 회전식 대형 황동 망원경",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "적도의 기어 삼각대 위 푸른 대물렌즈가 빛나는 황동 굴절망원경",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "천문학탑",
+                "망원경",
+                "교실",
+                "천문학 탑 회전식 대형 황동 망원경",
+                "wz-ogv2-astronomy-brass-telescope"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-divination-crystal-tea-table",
+            "kind": "section",
+            "name": "점술 교실 수정구와 찻잎 벨벳 원탁",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  8,
+                  9
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "성운이 감도는 예언 수정구와 백자 찻잔이 놓인 술 장식 원탁",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "점술교실",
+                "수정구",
+                "원탁",
+                "점술 교실 수정구와 찻잎 벨벳 원탁",
+                "wz-ogv2-divination-crystal-tea-table"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-broomstick-display-rack",
+            "kind": "section",
+            "name": "금장 비행 빗자루와 손질도구 진열대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  10,
+                  11,
+                  12
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  13,
+                  14,
+                  15
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "세 자루 경주용 마법 빗자루와 손질 왁스함이 놓인 참나무 거치대",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "빗자루점",
+                "비행빗자루",
+                "상점",
+                "금장 비행 빗자루와 손질도구 진열대",
+                "wz-ogv2-broomstick-display-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-talking-portrait-gallery-wall",
+            "kind": "section",
+            "name": "금박 액자 움직이는 마법사 초상화군",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  16,
+                  17,
+                  18
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  19,
+                  20,
+                  21
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "대마법사·마녀·기사가 그려진 금장 조각 액자 삼연 벽걸이",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "기숙사",
+                "초상화",
+                "벽걸이",
+                "금박 액자 움직이는 마법사 초상화군",
+                "wz-ogv2-talking-portrait-gallery-wall"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-transfiguration-cage-desk",
+            "kind": "section",
+            "name": "은빛 새장과 변신술 깃털 실습 책상",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23,
+                  24
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  25,
+                  26,
+                  27
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "파랑새가 든 황동 새장과 은잔·깃털·마법지팡이가 놓인 실습대",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "변신술교실",
+                "실습책상",
+                "새장",
+                "은빛 새장과 변신술 깃털 실습 책상",
+                "wz-ogv2-transfiguration-cage-desk"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-wizard-chess-marble-table",
+            "kind": "section",
+            "name": "살아 움직이는 석조 기물 마법 체스탁",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  30,
+                  31
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "흑백 대리석 격자판 위 조각 기사·왕 기물이 대치하는 체스 탁자",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "기숙사휴게실",
+                "마법체스",
+                "탁자",
+                "살아 움직이는 석조 기물 마법 체스탁",
+                "wz-ogv2-wizard-chess-marble-table"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-monster-book-iron-lectern",
+            "kind": "section",
+            "name": "가죽벨트 묶인 이빨 괴물 마도서 단상",
+            "width": 1,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  32
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  33
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "네 눈과 송곳니가 달린 털가죽 괴물 책을 벨트로 묶어 둔 독서대",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "마도서",
+                "독서대",
+                "도서관",
+                "가죽벨트 묶인 이빨 괴물 마도서 단상",
+                "wz-ogv2-monster-book-iron-lectern"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-house-banner-trio-tapestry",
+            "kind": "section",
+            "name": "사대 기숙사 문장 금수놓이 태피스트리",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  34,
+                  35,
+                  36
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  37,
+                  38,
+                  39
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "적·녹·청·황 네 기숙사 상징 문장이 수놓인 비단 수직 배너군",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "대연회장",
+                "기숙사배너",
+                "태피스트리",
+                "사대 기숙사 문장 금수놓이 태피스트리",
+                "wz-ogv2-house-banner-trio-tapestry"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-magic-sweets-jar-counter",
+            "kind": "section",
+            "name": "개구리 초콜릿과 색색 젤리 과자점 매대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  40,
+                  41,
+                  42
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  44,
+                  45
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "유리 사탕 단지와 오각 초콜릿 상자·저울이 늘어선 과자 상점 매대",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "마법과자점",
+                "상점매대",
+                "캔디",
+                "개구리 초콜릿과 색색 젤리 과자점 매대",
+                "wz-ogv2-magic-sweets-jar-counter"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-self-writing-quill-desk",
+            "kind": "section",
+            "name": "공작 깃펜과 마법 잉크 교수 집무책상",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  46,
+                  47
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  48,
+                  49
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "황동 잉크병 위 청록 공작 깃펜이 스스로 필기하는 교수 책상",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "교수실",
+                "집무책상",
+                "깃펜",
+                "공작 깃펜과 마법 잉크 교수 집무책상",
+                "wz-ogv2-self-writing-quill-desk"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-enchanted-armor-shield-niche",
+            "kind": "section",
+            "name": "푸른 마력 깃든 은빛 기사갑주 벽감",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  50,
+                  51
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  52,
+                  53
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  54,
+                  55
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "첨두 석조 벽감 안 투구 틈이 푸르게 빛나는 마법 판금갑옷",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "복도",
+                "마법갑옷",
+                "벽감",
+                "푸른 마력 깃든 은빛 기사갑주 벽감",
+                "wz-ogv2-enchanted-armor-shield-niche"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-infirmary-curtain-recovery-bed",
+            "kind": "section",
+            "name": "흰 병풍과 회복비약 마법병동 침대",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  57
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  58,
+                  59
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  60,
+                  61
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "접이식 가리개 병풍과 초록 뼈회복 물약 협탁이 놓인 병동 침대",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "병동",
+                "보건실",
+                "침대",
+                "흰 병풍과 회복비약 마법병동 침대",
+                "wz-ogv2-infirmary-curtain-recovery-bed"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-quidditch-golden-hoop-trio",
+            "kind": "section",
+            "name": "마법 경기장 높낮이 황금 득점링 삼주",
+            "width": 3,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  62,
+                  63
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  64,
+                  65,
+                  66
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  67,
+                  68,
+                  69
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  70,
+                  71,
+                  72
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "석조 잔디 기단 위 높이가 다른 세 황금 고리 골대가 솟은 경기장 기둥",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "경기장",
+                "득점링",
+                "골대",
+                "마법 경기장 높낮이 황금 득점링 삼주",
+                "wz-ogv2-quidditch-golden-hoop-trio"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-courtyard-griffin-sundial",
+            "kind": "section",
+            "name": "안뜰 날개 그리핀 조각 룬 석조 해시계",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74,
+                  75
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  76,
+                  77,
+                  78
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  80,
+                  81
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "룬 문자가 새겨진 원형 석단 위 청동 날개 그리핀이 선 안뜰 해시계",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "성채중정",
+                "해시계",
+                "그리핀",
+                "안뜰 날개 그리핀 조각 룬 석조 해시계",
+                "wz-ogv2-courtyard-griffin-sundial"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-greenhouse-glass-planter-dome",
+            "kind": "section",
+            "name": "주철 유리돔 발광 마법식물 야외온실함",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83,
+                  84
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86,
+                  87
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  88,
+                  89,
+                  90
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "팔각 돌화분 위 주철 유리 돔 안에 희귀 발광 식물이 자라는 온실함",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "약초학온실",
+                "유리돔",
+                "마법식물",
+                "주철 유리돔 발광 마법식물 야외온실함",
+                "wz-ogv2-greenhouse-glass-planter-dome"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-floating-lantern-stone-arch",
+            "kind": "section",
+            "name": "공중 부유 등불 마법학교 회랑 아치문",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  91,
+                  92,
+                  93
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95,
+                  96
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  -1,
+                  98
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "담쟁이 낀 첨두 석조 아치 양옆에 호박빛 등불이 떠 있는 회랑문",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "회랑아치",
+                "부유등불",
+                "성채",
+                "공중 부유 등불 마법학교 회랑 아치문",
+                "wz-ogv2-floating-lantern-stone-arch"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-owl-mail-drop-pillar",
+            "kind": "section",
+            "name": "황금 부엉이 조각 마법 우편 투입기둥",
+            "width": 1,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  99
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  100
+                ]
+              },
+              {
+                "tiles": [
+                  -1
+                ],
+                "upperTiles": [
+                  101
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "꼭대기에 황금 부엉이가 앉은 붉은 팔각 마법 우편함 기둥",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "부엉이우편",
+                "우체통",
+                "상점가",
+                "황금 부엉이 조각 마법 우편 투입기둥",
+                "wz-ogv2-owl-mail-drop-pillar"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-magical-beast-feeding-pen",
+            "kind": "section",
+            "name": "은빛 깃털과 먹이구유 신비동물 사육칸",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  105,
+                  106,
+                  107
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "통나무 울타리와 짚단·열매 구유·은빛 깃털이 놓인 사육장 모퉁이",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "신비동물",
+                "사육장",
+                "숲가장자리",
+                "은빛 깃털과 먹이구유 신비동물 사육칸",
+                "wz-ogv2-magical-beast-feeding-pen"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-broom-flight-starting-rack",
+            "kind": "section",
+            "name": "비행 수업 빗자루 거치대와 공 보관상자",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  108,
+                  109,
+                  110
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  111,
+                  112,
+                  113
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "훈련용 빗자루 네 자루와 날개 달린 황금 공 상자가 놓인 출발대",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "비행수업",
+                "경기장",
+                "빗자루",
+                "비행 수업 빗자루 거치대와 공 보관상자",
+                "wz-ogv2-broom-flight-starting-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "wz-ogv2-ancient-rune-fountain-basin",
+            "kind": "section",
+            "name": "별물결 흐르는 마법학교 회랑 분수대",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  114,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  115,
+                  116,
+                  117
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  118,
+                  119,
+                  120
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "첨탑 중앙 기둥에서 푸른 별빛 물줄기가 쏟아지는 회랑 석조 분수",
+              "placementRules": "",
+              "tags": [
+                "wizarding_world",
+                "object-gen-v2",
+                "마법학교",
+                "성채중정",
+                "회랑분수",
+                "분수대",
+                "별물결 흐르는 마법학교 회랑 분수대",
+                "wz-ogv2-ancient-rune-fountain-basin"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "eb1bdd4aa63338a0e32e4e66c0ad2eb122eb7152793cf5f38ecfe357b8b588fb"
+  ],
+  "blobs": [
+    {
+      "sha256": "2594da0e71b7c5f4b95091588bf5e1a7a5c75af7585dae31393537b51d4294d7",
+      "mime": "image/png",
+      "bytes": 14326
+    },
+    {
+      "sha256": "eb1bdd4aa63338a0e32e4e66c0ad2eb122eb7152793cf5f38ecfe357b8b588fb",
+      "mime": "image/png",
+      "bytes": 17523
+    }
+  ]
+}

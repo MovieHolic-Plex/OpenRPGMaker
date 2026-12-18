@@ -1,0 +1,313 @@
+{
+  "batchId": "modern_city-b09",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b09.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b09",
+  "items": [
+    {
+      "id": "mc-in-opus-library-shelf",
+      "replacesKitId": "mc-in-opus-library-shelf",
+      "name": "도서관 서가",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "도서관",
+        "도서관",
+        "서가"
+      ],
+      "desc": "통로에 선 3칸 나무 서가.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-mci-sofa-n",
+      "replacesKitId": "mc-in-opus-mci-sofa-n",
+      "replacesSpecId": "mci-sofa-n",
+      "name": "3인 소파(북향)",
+      "w": 3,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "소파",
+        "거실",
+        "라운지"
+      ],
+      "desc": "등판이 보이는 남색 3인 소파 - 위(북쪽) TV·탁자를 본다. 거실 깔개 남쪽 끝에.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mc-in-opus-museum-painting-large",
+      "replacesKitId": "mc-in-opus-museum-painting-large",
+      "name": "대형 금박 액자 풍경화",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "미술관",
+        "회화",
+        "액자"
+      ],
+      "desc": "금박 장식 액자 속 하늘·해·초록 언덕·나무·강의 대형 풍경화.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-rest-bottle-shelf",
+      "replacesKitId": "mc-in-opus-rest-bottle-shelf",
+      "name": "바 백바 술병 선반",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "바",
+        "술병",
+        "선반"
+      ],
+      "desc": "호박색 뒷조명 앞 짙은 나무 3단 선반에 색색 술병이 줄지은 바 뒷벽.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-rest-omakase-counter",
+      "replacesKitId": "mc-in-opus-rest-omakase-counter",
+      "name": "히노키 오마카세 카운터",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "레스토랑",
+        "스시",
+        "오마카세"
+      ],
+      "desc": "연한 히노키 카운터 위 유리 네타 케이스(연어·참치·흰살·성게·대나무 잎)와 게타 판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-restaurant-booth-set",
+      "replacesKitId": "mc-in-opus-restaurant-booth-set",
+      "name": "정찬 부스석",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "부스석",
+        "파인다이닝"
+      ],
+      "desc": "버건디 가죽 단추 장식 높은 등받이 소파 두 개 사이 흰 식탁보 식탁, 갓 램프 불빛, 접시·와인잔.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-restaurant-table-4p",
+      "replacesKitId": "mc-in-opus-restaurant-table-4p",
+      "name": "4인 정찬 식탁",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "상업·공공",
+        "4인 식탁",
+        "파인다이닝"
+      ],
+      "desc": "흰 식탁보 위 버건디 러너, 촛대 불빛, 접시·잔 네 벌, 버건디 벨벳 의자 네 개.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-sento-fuji-mural",
+      "replacesKitId": "mc-in-opus-sento-fuji-mural",
+      "name": "후지산 벽화",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "목욕탕·온천",
+        "센토",
+        "벽화"
+      ],
+      "desc": "센토 벽의 후지산 벽화.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-shrine-shimenawa",
+      "replacesKitId": "mc-in-opus-shrine-shimenawa",
+      "name": "시메나와 금줄",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "신사",
+        "신사",
+        "금줄"
+      ],
+      "desc": "굵은 짚 금줄과 시데 종이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-opus-studio-light-truss",
+      "replacesKitId": "mc-in-opus-studio-light-truss",
+      "name": "조명 트러스",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "방송국",
+        "방송국",
+        "조명"
+      ],
+      "desc": "스포트라이트 달린 조명 트러스.",
+      "source": "today-cull"
+    }
+  ]
+}

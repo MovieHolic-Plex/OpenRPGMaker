@@ -1,0 +1,869 @@
+{
+  "code": "MU01",
+  "slug": "mu01_sect_hall_dojo_courtyard",
+  "nameKo": "문파 대전·연무장·장경각·산문·표국",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "batches": {
+    "mu01_b01": {
+      "title": "정파 대웅전·장문인 보좌·편액·향로 (10)",
+      "items": [
+        {
+          "id": "mu-w01-hal-throne",
+          "nameKo": "장문인 용조각 자단목 태사 의자·단상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand carved rosewood sect-master grand chair on a two-step timber dais with jade cushion."
+        },
+        {
+          "id": "mu-w01-hal-scrn",
+          "nameKo": "산수화 대형 6폭 자단목 병풍",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate six-panel folding ink-wash mountain landscape screen framed in dark lacquer."
+        },
+        {
+          "id": "mu-w01-hal-cens",
+          "nameKo": "청동 삼족 대형 향로·향연",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Monumental patinated bronze tripod incense burner with carved dragon ears and soft smoke."
+        },
+        {
+          "id": "mu-w01-hal-altar",
+          "nameKo": "문파 역대 조사 위패 공양 제단",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Long lacquered red-and-gold ancestral offering table holding wooden tablets and bronze vessels."
+        },
+        {
+          "id": "mu-w01-hal-banner",
+          "nameKo": "문파 문장 비단 대형 의장기 한 쌍",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin upright ceremonial silk sect banners hung from brass-tipped lacquered spears."
+        },
+        {
+          "id": "mu-w01-hal-drum",
+          "nameKo": "대전 웅장한 붉은 북·목재 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Large vermilion ceremonial war-and-assembly drum cradled in a carved timber stand."
+        },
+        {
+          "id": "mu-w01-hal-bell",
+          "nameKo": "청동 종·목재 종각 거치 프레임",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy engraved bronze temple bell suspended in a crimson wooden frame with striker log."
+        },
+        {
+          "id": "mu-w01-hal-table",
+          "nameKo": "장로 회의용 흑단 긴 탁자·다기",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long polished dark hardwood council table set with celadon teacups and brush scrolls."
+        },
+        {
+          "id": "mu-w01-hal-vase",
+          "nameKo": "청화백자 대형 매화 장식 도자기 화병",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall blue-and-white porcelain hall vase on a carved stand holding plum blossoms."
+        },
+        {
+          "id": "mu-w01-hal-rug",
+          "nameKo": "용봉 자수 붉은 비단 대전 주단(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable ornate crimson-and-gold woven silk ceremonial hall carpet runner.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b02": {
+      "title": "연무장 수련기구·목인장·병기 거치대 (10)",
+      "items": [
+        {
+          "id": "mu-w01-doj-wood",
+          "nameKo": "영춘·권법 수련용 단단한 목인장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic hardwood martial arts wooden dummy with three protruding arms and kick leg."
+        },
+        {
+          "id": "mu-w01-doj-rack",
+          "nameKo": "십팔반 병기(검·창·도·곤) 대형 거치대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy timber weapon rack neatly holding jian swords, guan dao, spears, and staffs."
+        },
+        {
+          "id": "mu-w01-doj-plm",
+          "nameKo": "경공·보법 수련 매화장 기둥 군락",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of seven staggered timber plum-blossom balance posts driven into packed earth."
+        },
+        {
+          "id": "mu-w01-doj-stone",
+          "nameKo": "완력 단련 돌 자물쇠·석쇄 3종",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of carved stone weight-lifting locks and heavy iron training rings on a timber mat."
+        },
+        {
+          "id": "mu-w01-doj-targ",
+          "nameKo": "활·암기 수련 짚단 원형 과녁대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tripod-mounted woven straw archery target pierced by feathered bamboo arrows."
+        },
+        {
+          "id": "mu-w01-doj-sand",
+          "nameKo": "철사장 단련 모래 가마·타격대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy timber training frame holding a heavy canvas iron-palm sandbag."
+        },
+        {
+          "id": "mu-w01-doj-jar",
+          "nameKo": "내공·장력 수련 대형 청동 물항아리",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide-mouthed heavy bronze water cauldron used for palm-slap strength training."
+        },
+        {
+          "id": "mu-w01-doj-gong",
+          "nameKo": "대련 개시 황동 징·나무 틀",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Burnished brass sparring gong hung in a lacquered stand with padded mallet."
+        },
+        {
+          "id": "mu-w01-doj-bnch",
+          "nameKo": "연무장 수건·물통 놓인 나무 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Weathered pine training-yard bench holding folded white towels and gourd flasks."
+        },
+        {
+          "id": "mu-w01-doj-mat",
+          "nameKo": "태극 문양 석재 비무대 바닥 원형(바닥)",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable circular carved pale-and-dark stone Taiji sparring arena floor medallion.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b03": {
+      "title": "장경각·비급 서고·서예 문방사우 (10)",
+      "items": [
+        {
+          "id": "mu-w01-lib-shelf",
+          "nameKo": "무공 비급 두루마리 4단 목재 서가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark timber scripture rack packed with rolled silk martial manuals and wooden cases."
+        },
+        {
+          "id": "mu-w01-lib-case",
+          "nameKo": "잠금 쇠장식 귀중 비급 보관함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iron-bound lacquered chest resting on a low stand holding sealed gold-trimmed scrolls."
+        },
+        {
+          "id": "mu-w01-lib-desk",
+          "nameKo": "장경각 문방사우·벼루·붓걸이 서안",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Scholarly rosewood writing desk with inkstone, hanging brush rack, and unrolled scroll."
+        },
+        {
+          "id": "mu-w01-lib-jar",
+          "nameKo": "두루마리 꽂힌 청자 원통형 서통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Large celadon porcelain cylinder filled with tied parchment and bamboo scrolls."
+        },
+        {
+          "id": "mu-w01-lib-lad",
+          "nameKo": "높은 서가용 이동식 대나무 사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slim jointed bamboo library ladder leaning cleanly for reaching upper scroll shelves."
+        },
+        {
+          "id": "mu-w01-lib-lamp",
+          "nameKo": "서고용 호롱불 청동 등잔 스탠드",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall slender bronze oil-lamp stand casting warm golden light over reading desks."
+        },
+        {
+          "id": "mu-w01-lib-tab",
+          "nameKo": "제자 열람용 긴 나무 좌식 탁자·방석",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low long cedar study table flanked by neatly arranged silk meditation cushions."
+        },
+        {
+          "id": "mu-w01-lib-stat",
+          "nameKo": "경락·혈도 표시 청동 동인상(의술/무공)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Detailed bronze acupuncture and meridian training figure mounted on a wooden plinth."
+        },
+        {
+          "id": "mu-w01-lib-box",
+          "nameKo": "죽간·고서 묶음 쌓인 나무 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open cedar archive crates filled with bamboo slips and stitched blue-bound books."
+        },
+        {
+          "id": "mu-w01-lib-mat",
+          "nameKo": "대나무 돗자리 서고 바닥 러그(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable woven golden bamboo study mat bordered with dark indigo cloth.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b04": {
+      "title": "문파 정원·연못·기암괴석·대나무숲 (10)",
+      "items": [
+        {
+          "id": "mu-w01-grd-rock",
+          "nameKo": "구멍 뚫린 태호석 정원 기암괴석",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sculptural weathered Taihu scholar's garden limestone rock full of natural hollows."
+        },
+        {
+          "id": "mu-w01-grd-bamb",
+          "nameKo": "청록색 왕대나무 군락(다발 잎)",
+          "w": 3,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Dense grove of jointed emerald bamboo stalks crowned with layered clustered leaf sprays."
+        },
+        {
+          "id": "mu-w01-grd-plum",
+          "nameKo": "고목 홍매화 나무·꽃잎(클러스터 수관)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Gnarled dark-bark plum tree bursting with clustered pink-and-crimson blossom clouds."
+        },
+        {
+          "id": "mu-w01-grd-pine",
+          "nameKo": "굽은 분재형 정원 적송 소나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Artistic crooked courtyard pine with layered flat needle pads and textured bark."
+        },
+        {
+          "id": "mu-w01-grd-lnt",
+          "nameKo": "이끼 낀 정원 육각 석등롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved grey granite hexagonal garden lantern with warm glowing paper window."
+        },
+        {
+          "id": "mu-w01-grd-brdg",
+          "nameKo": "연못 위 붉은 난간 아치형 목교",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Graceful curved timber garden footbridge with vermilion railings and carved posts."
+        },
+        {
+          "id": "mu-w01-grd-lotus",
+          "nameKo": "연꽃·연잎·비단잉어 원형 석재 수반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide carved stone courtyard water basin blooming with pink lotus flowers and pads."
+        },
+        {
+          "id": "mu-w01-grd-tbl",
+          "nameKo": "정원 둥근 화강암 바둑 석탁·돌의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Round carved granite courtyard table inlaid with a Go board and stone stools."
+        },
+        {
+          "id": "mu-w01-grd-gate",
+          "nameKo": "정원 원형 월문(달문) 백회 벽체",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic whitewashed courtyard garden wall pierced by a circular timber-trimmed moon gate."
+        },
+        {
+          "id": "mu-w01-grd-step",
+          "nameKo": "이끼 낀 자갈길 화강암 디딤돌(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable irregular flat courtyard stepping stones set in raked pale gravel.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b05": {
+      "title": "폐관 수련실·선방·내공 명상실 (10)",
+      "items": [
+        {
+          "id": "mu-w01-med-mat",
+          "nameKo": "대형 원형 짚방석·포단 수련 좌대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Thick woven golden straw meditation cushion resting on a low lacquered platform."
+        },
+        {
+          "id": "mu-w01-med-jade",
+          "nameKo": "한옥(차가운 옥) 내공 수련 옥침상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Smooth translucent pale-jade stone bed radiating subtle cool mist for inner-qi training."
+        },
+        {
+          "id": "mu-w01-med-inc",
+          "nameKo": "백단향 피우는 청동 연꽃 소형 향로",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Delicate lotus-shaped bronze censer resting on a small carved wooden pedestal."
+        },
+        {
+          "id": "mu-w01-med-scr",
+          "nameKo": "심법 구결 적힌 족자·석판 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Standing dark wood frame holding a calligraphy hanging scroll of inner-qi verses."
+        },
+        {
+          "id": "mu-w01-med-tea",
+          "nameKo": "수련실 낮은 차탁·자사호 다기 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low natural-root wooden tea tray with clay Zisha teapot and tiny porcelain cups."
+        },
+        {
+          "id": "mu-w01-med-qin",
+          "nameKo": "칠현금(고금) 얹힌 긴 흑단 연주대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slender polished table cradling a traditional seven-string guqin zither."
+        },
+        {
+          "id": "mu-w01-med-braz",
+          "nameKo": "겨울 폐관실 놋쇠 숯불 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Round burnished brass charcoal brazier filled with glowing ember ash and iron tongs."
+        },
+        {
+          "id": "mu-w01-med-lamp",
+          "nameKo": "은은한 한지 4각 바닥 등롱",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm timber-framed paper floor lantern casting a soft amber glow."
+        },
+        {
+          "id": "mu-w01-med-wtr",
+          "nameKo": "대나무 물받이·조용한 실내 석수조",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trickling bamboo spout pouring clear water into a mossy carved granite basin."
+        },
+        {
+          "id": "mu-w01-med-flr",
+          "nameKo": "선방 원형 팔괘 음각 석판(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable carved circular slate floor slab etched with crisp eight-trigram Bagua lines.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b06": {
+      "title": "제자 숙소·문파 식당·부엌·목욕탕 (10)",
+      "items": [
+        {
+          "id": "mu-w01-drm-bed",
+          "nameKo": "제자 숙소 목재 평상 침대·이불",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Simple sturdy pine disciple bunk with neatly folded indigo quilt and bolster pillow."
+        },
+        {
+          "id": "mu-w01-drm-chest",
+          "nameKo": "무복·행낭 보관 놋쇠 자물쇠 목궤",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark wooden clothes trunk with brass butterfly hinges and neatly folded martial robes."
+        },
+        {
+          "id": "mu-w01-drm-wash",
+          "nameKo": "나무 세숫대야·수건 걸이 세면대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tripod timber washstand holding a hammered copper basin and hanging linen towel."
+        },
+        {
+          "id": "mu-w01-drm-tbl",
+          "nameKo": "문파 식당 6인용 긴 원목 식탁·의자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long communal dining hall table set with steamed buns, rice bowls, and benches."
+        },
+        {
+          "id": "mu-w01-drm-cauld",
+          "nameKo": "부엌 대형 무쇠 가마솥·아궁이 화덕",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Masonry brick kitchen hearth with huge steaming cast-iron cauldron and ladle."
+        },
+        {
+          "id": "mu-w01-drm-steam",
+          "nameKo": "대나무 만두 찜통 5단 적층 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall stack of round woven bamboo dim-sum steamers releasing puffs of white steam."
+        },
+        {
+          "id": "mu-w01-drm-rack",
+          "nameKo": "부엌 식칼·국자·도마 벽면 조리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy butcher-block wooden prep counter with cleaver, scallions, and ceramic jars."
+        },
+        {
+          "id": "mu-w01-drm-tub",
+          "nameKo": "편백나무 대형 원형 목욕통·바가지",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Deep slatted cedar soaking tub bound in brass hoops with steaming hot water."
+        },
+        {
+          "id": "mu-w01-drm-rice",
+          "nameKo": "쌀가마니·장독·간장 항아리 창고",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plump tied burlap rice sacks stacked beside glazed brown earthenware sauce jars."
+        },
+        {
+          "id": "mu-w01-drm-mat",
+          "nameKo": "숙소 현관 대나무 발판·짚신(바닥)",
+          "w": 2,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable woven entry reed mat with a tidy pair of cloth martial shoes beside it.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b07": {
+      "title": "사파·마교 대전·혈옥 제단·해골 화로 (10)",
+      "items": [
+        {
+          "id": "mu-w01-dmn-thrn",
+          "nameKo": "마교 교주 흑철·붉은 비단 옥좌",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Menacing jagged black-iron throne draped in deep crimson silk on a dark stone dais."
+        },
+        {
+          "id": "mu-w01-dmn-braz",
+          "nameKo": "청록 도깨비불 타오르는 대형 철제 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spiked dark-iron pedestal brazier blazing with eerie emerald-cyan spiritual fire."
+        },
+        {
+          "id": "mu-w01-dmn-alt",
+          "nameKo": "혈옥 마공 의식용 검은 석조 제단",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved obsidian ritual altar inlaid with glowing crimson runes and bronze goblets."
+        },
+        {
+          "id": "mu-w01-dmn-flag",
+          "nameKo": "검붉은 화염 문양 마교 깃발 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tattered crimson-and-black war banner flying from a jagged iron halberd mast."
+        },
+        {
+          "id": "mu-w01-dmn-cage",
+          "nameKo": "지하 감옥 쇠사슬 매달린 철창 감방",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy riveted iron dungeon hanging cage with rusted lock and chain."
+        },
+        {
+          "id": "mu-w01-dmn-stat",
+          "nameKo": "눈 붉게 빛나는 아수라·야차 석상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered dark basalt multi-armed demon guardian statue with crimson gem eyes."
+        },
+        {
+          "id": "mu-w01-dmn-rack",
+          "nameKo": "마교 사파 기문병기(구절편·혈도) 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark iron stand displaying curved scimitars, chain-whips, and hooked blades."
+        },
+        {
+          "id": "mu-w01-dmn-caul",
+          "nameKo": "독공·고독 배양 검붉은 청동 독단지",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ornate black-bronze venom cauldron bubbling with eerie purple-green mist."
+        },
+        {
+          "id": "mu-w01-dmn-pill",
+          "nameKo": "쇠사슬 감긴 검은 용조각 석주",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Carved obsidian dragon hall pillar bound in heavy iron chains."
+        },
+        {
+          "id": "mu-w01-dmn-sig",
+          "nameKo": "바닥 음각 혈색 마진 문양(바닥)",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Walkable dark flagstone engraved with a faint crimson circular demonic formation.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b08": {
+      "title": "산문·일주문·석사자·문파 비석 (10)",
+      "items": [
+        {
+          "id": "mu-w01-gat-arch",
+          "nameKo": "문파 산문 웅장한 붉은 기둥 패방(문)",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Grand crimson-columned wooden ceremonial archway topped with green glazed tiled eaves."
+        },
+        {
+          "id": "mu-w01-gat-lion",
+          "nameKo": "산문 수호 대형 화강암 석사자상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Majestic carved granite guardian lion statue perched on an ornate stone pedestal."
+        },
+        {
+          "id": "mu-w01-gat-stel",
+          "nameKo": "거북 받침(귀부) 문파 창립 대형 석비",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall inscribed granite stele carried on the back of a carved stone tortoise."
+        },
+        {
+          "id": "mu-w01-gat-lamp",
+          "nameKo": "산문 양옆 붉은 홍등 높은 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall timber gateway post hung with glowing red silk tassel lantern."
+        },
+        {
+          "id": "mu-w01-gat-post",
+          "nameKo": "문파 경계 표지석·검흔 바위",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall natural cliff boulder slashed cleanly by an ancient sword-qi inscription."
+        },
+        {
+          "id": "mu-w01-gat-post2",
+          "nameKo": "방문객 말 매는 나무 마주(말뚝)·물통",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy timber hitching rail beside a stone watering trough for visitors' horses."
+        },
+        {
+          "id": "mu-w01-gat-bell",
+          "nameKo": "산문 비상 경보 소형 쇠종·방패대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Guard post wooden rack holding a bronze alarm bell and rattan shields."
+        },
+        {
+          "id": "mu-w01-gat-wall",
+          "nameKo": "기와 얹은 문파 외곽 백회 담장 구간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Whitewashed sect perimeter wall capped with dark grey curved clay roof tiles."
+        },
+        {
+          "id": "mu-w01-gat-stair",
+          "nameKo": "산문 돌계단 중앙 용조각 어도(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable carved pale granite imperial-style dragon relief center stone ramp.",
+          "decal": true
+        },
+        {
+          "id": "mu-w01-gat-sign",
+          "nameKo": "강호 영웅첩·비무대회 공고 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tile-roofed timber notice board covered with waxed calligraphy tournament posters."
+        }
+      ]
+    },
+    "mu01_b09": {
+      "title": "표국·마방·호송 마차·금고창고 (10)",
+      "items": [
+        {
+          "id": "mu-w01-esc-cart",
+          "nameKo": "표기 꽂힌 철갑 호송 표차(짐마차)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy reinforced wooden escort-agency cargo wagon flying a triangular silk banner."
+        },
+        {
+          "id": "mu-w01-esc-box",
+          "nameKo": "봉인 붉은 종이 붙은 철제 표물함 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked iron-banded wooden treasure crates sealed with crimson wax paper strips."
+        },
+        {
+          "id": "mu-w01-esc-desk",
+          "nameKo": "표국 장부·주판·인장 계약 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy oak bureau desk with wooden abacus, ledger book, and jade stamp box."
+        },
+        {
+          "id": "mu-w01-esc-flag",
+          "nameKo": "천하제일 표국 깃발·창 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stand displaying multiple gold-embroidered triangular escort-agency flags."
+        },
+        {
+          "id": "mu-w01-esc-gold",
+          "nameKo": "은자·금괴·엽전 꾸러미 개방 보물궤",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open iron-clasped dark chest gleaming with silver sycee ingots and strung coins."
+        },
+        {
+          "id": "mu-w01-esc-stab",
+          "nameKo": "마방 건초 구유·안장 거치 목재 틀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stable tack rack holding leather saddles, bridles, and a timber hay manger."
+        },
+        {
+          "id": "mu-w01-esc-whip",
+          "nameKo": "마차 수리용 예비 수레바퀴·공구함",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two spoked iron-rimmed wagon wheels leaning against a carpenter's repair chest."
+        },
+        {
+          "id": "mu-w01-esc-map",
+          "nameKo": "강호 표행 노선도 대형 목재 지도탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide wooden table spread with a painted silk trade-route map weighted by brass tokens."
+        },
+        {
+          "id": "mu-w01-esc-scale",
+          "nameKo": "은량 무게 재는 놋쇠 대저울·추",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tall brass beam balance scale on a timber counter with graduated weights."
+        },
+        {
+          "id": "mu-w01-esc-trk",
+          "nameKo": "표국 앞마당 마차 바퀴 자국 돌길(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable worn courtyard flagstones grooved with double wagon wheel ruts.",
+          "decal": true
+        }
+      ]
+    },
+    "mu01_b10": {
+      "title": "황궁·관아·포쾌청·형틀 (10)",
+      "items": [
+        {
+          "id": "mu-w01-gov-desk",
+          "nameKo": "관아 대청 사또·지현 심문 재판상",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red-draped magistrate's bench topped with bamboo tally tokens, gavel block, and ink."
+        },
+        {
+          "id": "mu-w01-gov-scr",
+          "nameKo": "관아 배후 '명경고현' 해태·일월 병풍",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Imposing crimson-framed painted sunrise-and-crane magistrate screen."
+        },
+        {
+          "id": "mu-w01-gov-drum",
+          "nameKo": "백성 억울함 알리는 신문고 대형 북",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red-lacquered grievance drum mounted outside a yamen gate with wooden striker."
+        },
+        {
+          "id": "mu-w01-gov-rack",
+          "nameKo": "포쾌 숙정패·회피패·곤장 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber rack holding wooden 'Silence' and 'Clear Way' official placards and staves."
+        },
+        {
+          "id": "mu-w01-gov-want",
+          "nameKo": "지명수배 흑도 고수 초상화 벽보판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden government notice wall pinned with inked wanted portraits and reward seals."
+        },
+        {
+          "id": "mu-w01-gov-cage",
+          "nameKo": "죄수 호송용 목재 창살 수레(함거)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wheeled heavy wooden barred prisoner transport cart."
+        },
+        {
+          "id": "mu-w01-gov-arch",
+          "nameKo": "관아 문서·호적 보관 목재 서류장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall pigeonhole cabinet stuffed with rolled official tax and criminal dossiers."
+        },
+        {
+          "id": "mu-w01-gov-lnt",
+          "nameKo": "관아 앞 '관(官)' 글자 대형 초롱 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall wooden official post hung with glowing hexagonal white-and-red yamen lantern."
+        },
+        {
+          "id": "mu-w01-gov-seal",
+          "nameKo": "옥새·관인 보관 황금 비단 함 탁자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small ornate lacquered side stand holding a gold-brocade imperial seal box."
+        },
+        {
+          "id": "mu-w01-gov-tile",
+          "nameKo": "관아 앞마당 청석 판석 포장(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable crisp interlocking blue-grey yamen courtyard granite slabs.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

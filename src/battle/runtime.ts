@@ -122,6 +122,7 @@ import type {
   BattleEventPauseSnapshot,
   BattleEventPauseResponse,
   BattlePhase,
+  BattlePluginBridge,
   BattleRoundActionLogSnapshot,
   BattleRoundLogSnapshot,
   BattleResult,
@@ -135,13 +136,19 @@ import type {
   EquipmentUseTarget,
   TargetedActorCommand,
 } from "@/battle/types";
+import {
+  PLUGIN_LIMITS,
+  type PluginBattleAction,
+  type PluginBattleBattlerSnapshot,
+  type PluginBattleSide,
+} from "@/project/plugins/types";
 import { resolveBattleBackdrop } from "@/battle/battleBackdrop";
 import { hitFeelFromActionResult } from "@/battle/battlePose";
 import {
   DEFAULT_BATTLE_FIELD_BACKGROUND_ID,
   normalizeBattleFieldBackgroundId,
 } from "@/project/databaseEnemyTroopRecordModel";
-import { mulberry32, type Rng } from "@/util/rng";
+import { cloneRngState, createRngState, mulberry32, type Rng, type RngState } from "@/util/rng";
 import { drawDamageTargetIndex } from "@/battle/enemyTargetDraw";
 import { battleActorSkillFailure, battleSkillMpCostFor, battleSkillPartyGaugeCost, battleSkillUseFailure, battlerSkillIdsWithGrants, comboActorIdsOf, comboLockedBy, consumeBattleSkillResource, type BattleComboParticipant } from "@/battle/battleSkillUse";
 import { applyBattleHitGauges, clampPartyGauge, initialPartyGauge, seedBattleGauges } from "@/battle/battleGauges";
@@ -180,6 +187,38 @@ import {
   readGen1MajorStatus,
   stepGen1MajorStatus,
 } from "@/battle/gen1/status";
+import {
+  computeCriticalCaptureChance,
+  MAX_TACTICAL_SWITCHES_PER_BATTLE,
+  normalizeAceWeather,
+  pickBestSwitchInEnemy,
+  resolveAcePhaseConfig,
+  resolveTrainerItems,
+  resolveTroopAiTier,
+  scoreMoveForTrainerAi,
+  shouldTacticalSwitchOut,
+  shouldUseTrainerItem,
+  type AcePhaseTriggerMeta,
+  type ExtendedBattleCaptureResult,
+  type ExtendedBattleTimelineEntry,
+  type HeldItemTriggerMeta,
+  type TrainerBagItem,
+} from "@/battle/trainerAi";
+
+export interface LatestCaptureMeta {
+  readonly targetId: string;
+  readonly captureItemId: ItemId;
+  readonly criticalCapture: boolean;
+  readonly shakes?: 0 | 1 | 2 | 3;
+}
+
+let latestCaptureMeta: LatestCaptureMeta | undefined;
+
+export function getLatestCaptureMeta(targetId?: string): LatestCaptureMeta | undefined {
+  if (!latestCaptureMeta) return undefined;
+  if (targetId && latestCaptureMeta.targetId !== targetId) return undefined;
+  return latestCaptureMeta;
+}
 
 export type {
   ActorCommand,
@@ -240,6 +279,8 @@ type EnemyActionChoice = {
   readonly targetIds?: readonly string[];
   readonly moveTo?: { readonly x: number; readonly y: number };
   readonly requiresPart?: string;
+  readonly trainerHealItem?: TrainerBagItem;
+  readonly tacticalSwitchToId?: string;
 };
 
 /** ATB 속도 1~8 → 충전 배율. Chrono Trigger 처럼 숫자가 작을수록 빠르다(4 = 1.0, 1 = 1.45, 8 = 0.4). */
@@ -422,6 +463,13 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     ? enemies.filter((enemy) => !enemy.hidden).map((enemy) => enemy.id)
     : [];
   let activeGen1EnemyId = gen1EnemyOrderIds[0];
+  // Tactical Trainer AI v2 state (tier, bag items, defensive switch cap, boss ace phase).
+  const trainerAiTier = resolveTroopAiTier(troopRecord, enemies);
+  const trainerBagItems = resolveTrainerItems(troopRecord, trainerAiTier);
+  const acePhaseConfig = resolveAcePhaseConfig(troopRecord);
+  let tacticalSwitchesUsed = 0;
+  let acePhaseTriggered = false;
+  let astralResonanceEnemyId: string | undefined;
   const requestedActiveSlots = options.activeSlots
     ?? troopRecord.activeSlots
     ?? options.project.system.activeSlots
@@ -491,6 +539,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   const actionLog: BattleActionResultSnapshot[] = [];
   const timeline: BattleTimelineEntrySnapshot[] = [];
   const gimmicks = new BattleGimmickLedger();
+  const stateGrantedSkills = new Map<string, SkillId[]>();
   // 지금 실행 중인 명령의 번호. 명령이 시작될 때 올리고, 그동안 기록되는 엔트리에 찍는다(연출 묶음의 열쇠).
   let actionCounter = 0;
   let currentActionId: number | undefined;
@@ -642,6 +691,103 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   let turn = 0;
   let lastNotifiedGaugeTurn = battleFlow !== "strict" ? 1 : 0;
 
+  function findPluginBattler(side: PluginBattleSide, id: string): MutableBattler | undefined {
+    const pool = side === "actor" ? actors : enemies;
+    const exact = pool.find((entry) => entry.id === id);
+    if (exact) return exact;
+    const aliveRecord = pool.find((entry) => entry.recordId === id && entry.hp > 0);
+    if (aliveRecord) return aliveRecord;
+    return pool.find((entry) => entry.recordId === id);
+  }
+
+  function toPluginBattlerSnapshot(battler: MutableBattler, side: PluginBattleSide): PluginBattleBattlerSnapshot {
+    return {
+      id: battler.id,
+      recordId: battler.recordId,
+      side,
+      name: battler.name,
+      hp: battler.hp,
+      maxHp: battler.maxHp,
+      mp: battler.mp,
+      maxMp: battler.maxMp,
+      alive: battler.hp > 0,
+      states: [...battler.stateIds],
+    };
+  }
+
+  function executePluginBattleActions(actions: readonly PluginBattleAction[]): void {
+    if (result || cancelled) return;
+    const capped = actions.slice(0, PLUGIN_LIMITS.maxQueuedBattleActions);
+    const validStateIds = new Set(options.project.database.states.map((state) => state.id));
+    const validAnimIds = new Set(options.project.database.battleAnimations.map((anim) => anim.id));
+    for (const action of capped) {
+      switch (action.kind) {
+        case "changeMp": {
+          const battler = findPluginBattler(action.side, action.id);
+          if (!battler || !Number.isFinite(action.delta)) break;
+          const next = Math.max(0, Math.min(battler.maxMp, battler.mp + Math.trunc(action.delta)));
+          battler.mp = next;
+          break;
+        }
+        case "applyState": {
+          if (!validStateIds.has(action.stateId)) break;
+          const battler = findPluginBattler(action.side, action.id);
+          if (!battler || battler.hp <= 0) break;
+          applyStates(battler, battler, [{ stateId: action.stateId, chance: 100, operation: "add" }]);
+          break;
+        }
+        case "removeState": {
+          if (!validStateIds.has(action.stateId)) break;
+          const battler = findPluginBattler(action.side, action.id);
+          if (!battler) break;
+          applyStates(battler, battler, [{ stateId: action.stateId, chance: 100, operation: "remove" }]);
+          break;
+        }
+        case "log": {
+          const message = typeof action.message === "string" ? action.message.trim().slice(0, PLUGIN_LIMITS.maxBattleLogChars) : "";
+          if (!message) break;
+          recordTimeline({ kind: "special", side: "actor", message });
+          break;
+        }
+        case "playFx": {
+          const target = findPluginBattler(action.targetSide, action.targetId);
+          if (!target) break;
+          const animationId = typeof action.animationId === "string" ? action.animationId.trim() : "";
+          if (!animationId || (!validAnimIds.has(animationId) && !animationId.startsWith("fx:"))) break;
+          const anim = createBattleAnimationSnapshot(options.project.database.battleAnimations, animationId, target.id);
+          lastAnimation = anim;
+          recordTimeline({
+            kind: "special",
+            side: action.targetSide,
+            targetId: target.id,
+            animation: anim,
+          });
+          break;
+        }
+      }
+    }
+  }
+
+  const pluginBridge: BattlePluginBridge = {
+    getBattler(side, id) {
+      const battler = findPluginBattler(side, id);
+      return battler ? toPluginBattlerSnapshot(battler, side) : undefined;
+    },
+    listBattlers(side) {
+      const out: PluginBattleBattlerSnapshot[] = [];
+      if (!side || side === "actor") {
+        for (const actor of actors) out.push(toPluginBattlerSnapshot(actor, "actor"));
+      }
+      if (!side || side === "enemy") {
+        for (const enemy of enemies) {
+          if (!enemy.hidden) out.push(toPluginBattlerSnapshot(enemy, "enemy"));
+        }
+      }
+      return out;
+    },
+    executeActions: executePluginBattleActions,
+  };
+
   function applySkillLike(user: MutableBattler, target: MutableBattler, spec: SkillLikeEffect, skillId?: string) {
     const modify = options.pluginHooks?.onModifyDamage;
     if (!modify || spec.effect !== "damage") return rawApplySkillLike(user, target, spec);
@@ -657,7 +803,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
           damage,
           critical,
           magical: spec.statistic === "mind",
-        }),
+        }, pluginBridge),
     });
   }
   // 파티가 확정해 실행한 명령 수. 플레이어가 세는 「턴」의 정본이다 — gauge 의 turn 은 생존 배틀러
@@ -703,6 +849,18 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     techLearned?: { actorId: string; actorName: string; skillIds: SkillId[]; viaAp?: SkillId[] }[];
   } = { exp: 0, gold: 0, items: [], levelUps: [], monsterLevelUps: [] };
   // Mutable battle authority is detached from the live session seed.
+  
+function battleEventChanceState(sessionState: object, troopId: string): RngState {
+  const current = (sessionState as { rng?: RngState }).rng;
+  if (current) return cloneRngState(current);
+  let seed = 0x811c9dc5;
+  for (let i = 0; i < troopId.length; i += 1) {
+    seed ^= troopId.charCodeAt(i);
+    seed = Math.imul(seed, 0x01000193);
+  }
+  return createRngState(seed >>> 0 || 1);
+}
+
   const battleEventState: BattleEventRuntimeState = {
     messageWindowSettings: sessionState.messageWindowSettings ? { ...sessionState.messageWindowSettings } : undefined,
     switches: { ...sessionState.switches },
@@ -766,6 +924,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     npcActivities: "npcActivities" in sessionState ? { ...(sessionState.npcActivities ?? {}) } : undefined,
     friendship: "friendship" in sessionState ? { ...(sessionState.friendship ?? {}) } : undefined,
     relationships: "relationships" in sessionState ? { ...(sessionState.relationships ?? {}) } : undefined,
+    rng: battleEventChanceState(sessionState, troopRecord.id),
   };
   function maybeNotifyGaugeTurnStart(): void {
     if (battleFlow === "strict" || result || phase === "resolved") return;
@@ -773,11 +932,11 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     const nextTurn = turn + 1;
     if (nextTurn > lastNotifiedGaugeTurn) {
       lastNotifiedGaugeTurn = nextTurn;
-      options.pluginHooks?.onTurnStart?.(nextTurn, options.troopId, battleEventState);
+      options.pluginHooks?.onTurnStart?.(nextTurn, options.troopId, battleEventState, pluginBridge);
     }
   }
-  options.pluginHooks?.onBattleStart?.(options.troopId, battleEventState);
-  if (battleFlow !== "strict") options.pluginHooks?.onTurnStart?.(1, options.troopId, battleEventState);
+  options.pluginHooks?.onBattleStart?.(options.troopId, battleEventState, pluginBridge);
+  if (battleFlow !== "strict") options.pluginHooks?.onTurnStart?.(1, options.troopId, battleEventState, pluginBridge);
   // 부위 손실(#8): 필드에서 이미 지니고 들어온 상태도 그 슬롯 보너스를 뺄다 — 전투 중 부여만 보면 영구 부상이 무기 보너스를 그대로 둔다.
   if (!usePartyMonsters) {
     for (const actor of actors) if (lostEquipSlots(actor).size > 0) refreshActorStats(actor);
@@ -1128,14 +1287,32 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   }
 
   /** 기술 결과 뒤에 흘리는 지닌 도구 줄(버티기). */
-  const heldNotes: { message: string }[] = [];
+  const heldNotes: { message: string; trigger?: HeldItemTriggerMeta }[] = [];
 
   function consumeHeldItem(battler: MutableBattler): void {
     delete battler.heldItemId;
   }
 
+  function recordHeldItemSpecial(holder: MutableBattler, message: string, trigger: HeldItemTriggerMeta): void {
+    const entry: Omit<ExtendedBattleTimelineEntry, "sequence"> = {
+      kind: "special",
+      side: battlerSide(holder),
+      userRecordId: holder.recordId,
+      userId: holder.id,
+      targetId: holder.id,
+      message,
+      eventKind: "heldItemTrigger",
+      heldItemTrigger: trigger,
+    };
+    recordTimeline(entry as Omit<BattleTimelineEntrySnapshot, "sequence">);
+  }
+
   function flushHeldNotes(user: MutableBattler, target: MutableBattler): void {
-    while (heldNotes.length > 0) recordSpecial(user, target, heldNotes.shift()!.message);
+    while (heldNotes.length > 0) {
+      const note = heldNotes.shift()!;
+      if (note.trigger) recordHeldItemSpecial(target, note.message, note.trigger);
+      else recordSpecial(user, target, note.message);
+    }
   }
 
   /**
@@ -1151,7 +1328,11 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     if (heal > 0) {
       consumeHeldItem(holder);
       holder.hp = Math.min(holder.maxHp, holder.hp + heal);
-      recordSpecial(holder, holder, `${withJosa(holder.name, "은/는")} ${withJosa(item.name, "을/를")} 먹고 체력을 회복했다!`);
+      recordHeldItemSpecial(holder, `${withJosa(holder.name, "은/는")} ${withJosa(item.name, "을/를")} 먹고 체력을 회복했다!`, {
+        itemId: item.id,
+        itemName: item.name,
+        effectKind: "heal",
+      });
       recordTimeline({ kind: "healing", side: battlerSide(holder), userRecordId: holder.recordId, userId: holder.id, targetId: holder.id, hit: true, amount: heal, critical: false, resource: "hp", aside: "drain" });
       return;
     }
@@ -1160,7 +1341,11 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       consumeHeldItem(holder);
       holder.stateIds = holder.stateIds.filter((stateId) => stateId !== status.stateId);
       delete holder.stateTurns[status.stateId];
-      recordSpecial(holder, holder, `${withJosa(holder.name, "은/는")} ${withJosa(item.name, "을/를")} 먹고 상태이상이 나았다!`);
+      recordHeldItemSpecial(holder, `${withJosa(holder.name, "은/는")} ${withJosa(item.name, "을/를")} 먹고 상태이상이 나았다!`, {
+        itemId: item.id,
+        itemName: item.name,
+        effectKind: "cure",
+      });
       recordTimeline({ kind: "stateRemoved", side: battlerSide(holder), targetId: holder.id, stateId: status.stateId, reason: "effect" });
     }
   }
@@ -1168,12 +1353,17 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   /** 매 차례 회복 도구(먹다 남은 음식 같은): 차례 말 잔여 피해 뒤에 조금씩 회복한다. 사라지지 않는다. */
   function applyHeldRegen(holder: MutableBattler): void {
     if (!gen1 || holder.hp <= 0 || !holder.heldItemId) return;
-    const effect = heldEffectOfItem(options.project, holder.heldItemId);
+    const itemId = holder.heldItemId;
+    const effect = heldEffectOfItem(options.project, itemId);
     const heal = heldRegenAmount(effect, holder.hp, holder.maxHp);
     if (heal <= 0) return;
-    const name = options.project.database.items.find((record) => record.id === holder.heldItemId)?.name ?? "도구";
+    const name = options.project.database.items.find((record) => record.id === itemId)?.name ?? "도구";
     holder.hp += heal;
-    recordSpecial(holder, holder, `${withJosa(holder.name, "은/는")} ${name} 덕분에 체력을 회복했다!`);
+    recordHeldItemSpecial(holder, `${withJosa(holder.name, "은/는")} ${name} 덕분에 체력을 회복했다!`, {
+      itemId,
+      itemName: name,
+      effectKind: "regen",
+    });
     recordTimeline({ kind: "healing", side: battlerSide(holder), userRecordId: holder.recordId, userId: holder.id, targetId: holder.id, hit: true, amount: heal, critical: false, resource: "hp", aside: "drain" });
   }
 
@@ -1330,12 +1520,16 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       }
     }
     if (resource === "hp") {
-      const heldEndured = heldEndureDamage(heldEffectOfItem(options.project, target.heldItemId), before, target.maxHp, dealt);
+      const heldItemId = target.heldItemId;
+      const heldEndured = heldEndureDamage(heldEffectOfItem(options.project, heldItemId), before, target.maxHp, dealt);
       if (heldEndured.endured) {
-        const itemName = options.project.database.items.find((item) => item.id === target.heldItemId)?.name ?? "도구";
+        const itemName = options.project.database.items.find((item) => item.id === heldItemId)?.name ?? "도구";
         dealt = heldEndured.damage;
         consumeHeldItem(target);
-        heldNotes.push({ message: `${withJosa(target.name, "은/는")} ${itemName} 덕분에 버텼다!` });
+        heldNotes.push({
+          message: `${withJosa(target.name, "은/는")} ${itemName} 덕분에 버텼다!`,
+          ...(heldItemId ? { trigger: { itemId: heldItemId, itemName, effectKind: "endure" } } : {}),
+        });
       }
     }
     target[resource] = Math.max(0, before - dealt);
@@ -2306,7 +2500,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       return;
     }
     strictRoundCount += 1;
-    options.pluginHooks?.onTurnStart?.(strictRoundCount, options.troopId, battleEventState);
+    options.pluginHooks?.onTurnStart?.(strictRoundCount, options.troopId, battleEventState, pluginBridge);
     phase = "roundResolve";
     activeActorId = undefined;
     targetSelection = undefined;
@@ -2561,14 +2755,19 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
           return [];
         }
         const action = chooseEnemyAction(enemy);
+        const enemyCommandClass: Gen1TurnOrderEntry["commandClass"] = action?.tacticalSwitchToId
+          ? "switch"
+          : action?.trainerHealItem
+            ? "field"
+            : "combat";
         return [{
           side: "enemy",
           index,
           speed: gen1
             ? gen1ParalyzedSpeed(applyStatStage(enemy.agility, enemy.statStages, "speed"), gen1MajorStatusOf(enemy)?.kind === "paralysis")
             : enemy.agility * agilityMultiplierForStates(options.project, enemy),
-          priority: strictActionPriority(action?.skillId),
-          commandClass: "combat",
+          priority: action?.tacticalSwitchToId || action?.trainerHealItem ? 6 : strictActionPriority(action?.skillId),
+          commandClass: enemyCommandClass,
           enemy,
           action,
         }];
@@ -2889,19 +3088,21 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     }
   }
 
-  /** 스냅숏에 힘 모으기·변신을 싣는다(배틀러 자체 필드가 아니라 런타임 장부·상태에서 온다). */
+  /** 스냅숏에 힘 모으기·변신·아스트랄 공명을 싣는다(배틀러 자체 필드가 아니라 런타임 장부·상태에서 온다). */
   function withCharging(battler: MutableBattler, view: BattleBattlerSnapshot): BattleBattlerSnapshot {
     const pending = pendingCharges.get(battler.id);
     const form = gen1 ? undefined : transformResourceForStates(options.project, battler);
     const gimmickView=gimmicks.snapshot(battler.id);
     const gimmickForm=gimmicks.get(battler.id,"transform")?.config.resourceId;
-    if (!pending && !form && !gimmickView.length) return view;
+    const isAstral = battler.id === astralResonanceEnemyId && battler.hp > 0;
+    if (!pending && !form && !gimmickView.length && !isAstral) return view;
     return {
       ...view,
       ...(pending ? { charging: { skillId: pending.skillId, skillName: lookupSkill(pending.skillId)?.name ?? "", turnsLeft: pending.turnsLeft } } : {}),
       ...(form || gimmickForm ? { transformResourceId: form??gimmickForm } : {}),
       ...(gimmickView.length?{gimmicks:gimmickView}:{}),
-    };
+      ...(isAstral ? { astralResonance: true } : {}),
+    } as BattleBattlerSnapshot;
   }
 
   /** 게이지 밀기(SkillRecord.gaugeShift): ATB 흐름에서 대상의 행동 게이지를 옮긴다. */
@@ -2915,6 +3116,67 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   function executeEnemyAction(enemy: MutableBattler, action: EnemyActionChoice | undefined): void {
     weakness.standUp(enemy.id);
     beginTimelineAction();
+    // Trainer Bag Healing (AI v2)
+    if (action?.trainerHealItem && action.trainerHealItem.count > 0 && enemy.hp > 0) {
+      action.trainerHealItem.count -= 1;
+      const healAmount = Math.max(1, Math.min(enemy.maxHp - enemy.hp, Math.round((enemy.maxHp * action.trainerHealItem.healPercent) / 100)));
+      enemy.hp = Math.min(enemy.maxHp, enemy.hp + healAmount);
+      const trainerLabel = troopRecord.name || "트레이너";
+      const healSpecial: Omit<ExtendedBattleTimelineEntry, "sequence"> = {
+        kind: "special",
+        side: "enemy",
+        userRecordId: enemy.recordId,
+        userId: enemy.id,
+        targetId: enemy.id,
+        message: `${withJosa(trainerLabel, "은/는")} ${withJosa(action.trainerHealItem.label, "을/를")} 썼다!`,
+        eventKind: "trainerHeal",
+      };
+      recordTimeline(healSpecial as Omit<BattleTimelineEntrySnapshot, "sequence">);
+      if (healAmount > 0) {
+        recordTimeline({
+          kind: "healing",
+          side: "enemy",
+          userRecordId: enemy.recordId,
+          userId: enemy.id,
+          targetId: enemy.id,
+          hit: true,
+          amount: healAmount,
+          critical: false,
+          resource: "hp",
+        });
+      }
+      return;
+    }
+    // Active Defensive Switch-Out (Ace/Boss AI v2)
+    if (action?.tacticalSwitchToId && singleFileEnemies && enemy.hp > 0) {
+      const next = enemies.find((candidate) => candidate.id === action.tacticalSwitchToId && candidate.hp > 0 && !candidate.hidden);
+      if (next && next.id !== enemy.id) {
+        tacticalSwitchesUsed += 1;
+        activeGen1EnemyId = next.id;
+        next.gauge = 0;
+        const trainerLabel = troopRecord.name || "트레이너";
+        const switchSpecial: Omit<ExtendedBattleTimelineEntry, "sequence"> = {
+          kind: "special",
+          side: "enemy",
+          userRecordId: enemy.recordId,
+          userId: enemy.id,
+          targetId: next.id,
+          message: `${withJosa(trainerLabel, "은/는")} ${withJosa(enemy.name, "을/를")} 불러들이고 ${withJosa(next.name, "을/를")} 내보냈다!`,
+          eventKind: "tacticalSwitch",
+        };
+        recordTimeline(switchSpecial as Omit<BattleTimelineEntrySnapshot, "sequence">);
+        recordTimeline({
+          kind: "switch",
+          side: "enemy",
+          userRecordId: enemy.recordId,
+          targetId: next.id,
+          commandKind: "switch",
+          success: true,
+        });
+        maybeTriggerAcePhase(next, "entry");
+        return;
+      }
+    }
     if (action?.moveTo && enemy.hp > 0) moveEnemyBattler(enemy, action.moveTo.x, action.moveTo.y, ENEMY_MOVE_DEFAULT_MS);
     const skillId = action?.skillId;
     if (skillId) {
@@ -3203,7 +3465,6 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
 
   /** 상태가 바뀐 뒤 부위 손실 상태가 끼어 있으면 배우 능력치를 다시 계산한다. */
   /** 트랜스·변신 상태가 준 기술을 전투 기술 목록에 맞춘다. 이 함수가 더한 기술만 걷어 내므로 배운 기술은 건드리지 않는다. */
-  const stateGrantedSkills = new Map<string, SkillId[]>();
   function syncStateGrantedSkills(battler: MutableBattler): void {
     if (gen1) return;
     const granted = new Set(grantedSkillIdsForStates(options.project, battler).filter((id) => lookupSkill(id)));
@@ -3452,21 +3713,43 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
   }
 
   const dexAnnouncedSpecies = new Set<string>();
+  function caughtSpeciesCount(): number {
+    const unique = new Set<string>();
+    for (const [key, value] of Object.entries(battleEventState.switches)) {
+      if (value === true && key.startsWith("mx_caught_")) unique.add(key.slice("mx_caught_".length));
+    }
+    for (const mon of options.partyMonsters ?? []) {
+      if (mon.speciesId) unique.add(mon.speciesId);
+    }
+    return unique.size;
+  }
+
   function applyCapture(user: MutableBattler, captureItemId: ItemId, targetEnemyId: string): void {
-    const finish = (next: BattleCaptureResultSnapshot): void => {
+    const finish = (next: ExtendedBattleCaptureResult): void => {
       lastCaptureResult = next;
+      if (!next.blockedReason) {
+        latestCaptureMeta = {
+          targetId: next.targetId,
+          captureItemId: next.captureItemId,
+          criticalCapture: Boolean(next.criticalCapture),
+          shakes: next.shakes,
+        };
+      }
       // 흔들린 횟수를 이벤트가 읽게 한다(system.captureShakesVariableId). 잡히면 4, 막힌 던지기(blockedReason)는 0.
       const shakesVariableId = options.project.system.captureShakesVariableId;
       if (shakesVariableId) battleEventState.variables[shakesVariableId] = next.success ? 4 : (next.shakes ?? 0);
-      recordTimeline({
+      const captureEntry: Omit<ExtendedBattleTimelineEntry, "sequence"> = {
         kind: "capture",
         side: "actor",
         userRecordId: user.recordId, userId: user.id,
         targetId: next.targetId,
         commandKind: "capture",
         success: next.success,
+        captureItemId: next.captureItemId,
         ...(next.shakes !== undefined ? { shakes: next.shakes } : {}),
-      });
+        ...(next.criticalCapture ? { criticalCapture: true } : {}),
+      };
+      recordTimeline(captureEntry as Omit<BattleTimelineEntrySnapshot, "sequence">);
     };
     const target = visibleEnemies().find((entry) => entry.id === targetEnemyId && entry.hp > 0 && !entry.yielded);
     if (!target) {
@@ -3508,6 +3791,9 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     let rate: number;
     let roll: number | undefined;
     let shakes: 0 | 1 | 2 | 3 | undefined;
+    let criticalCapture = false;
+    const isMasterBall = item.captureProfile.ballClass === "master";
+    const dexCount = caughtSpeciesCount();
     if (gen1) {
       const attempt = attemptGen1Capture({
         ballClass: item.captureProfile.ballClass ?? "poke",
@@ -3519,7 +3805,17 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       rate = attempt.probability.value;
       roll = attempt.trace.rand1 === undefined ? undefined : attempt.trace.rand1 / 256;
       shakes = attempt.shakes;
-      if (!attempt.caught) {
+      const critChance = !isMasterBall ? computeCriticalCaptureChance(dexCount, rate) : 0;
+      if (critChance > 0 && rng() < critChance) {
+        criticalCapture = true;
+        // Critical capture: single-shake metallic check with boosted catch conversion
+        const critCaught = attempt.caught || rng() < Math.min(0.95, Math.pow(Math.max(0.05, rate), 0.35));
+        shakes = critCaught ? 1 : 1;
+        if (!critCaught) {
+          finish({ targetId: target.id, captureItemId, success: false, rate, roll, shakes: 1, speciesId: species.id, criticalCapture: true });
+          return;
+        }
+      } else if (!attempt.caught) {
         finish({ targetId: target.id, captureItemId, success: false, rate, roll, shakes, speciesId: species.id });
         return;
       }
@@ -3529,9 +3825,22 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
         statusMultiplier: captureStatusMultiplier(target.stateIds),
       });
       roll = rng();
-      if (roll >= rate) {
-        finish({ targetId: target.id, captureItemId, success: false, rate, roll, speciesId: species.id });
+      const critChance = !isMasterBall ? computeCriticalCaptureChance(dexCount, rate) : 0;
+      if (critChance > 0 && rng() < critChance) {
+        criticalCapture = true;
+        const critCaught = roll < rate || rng() < Math.min(0.95, Math.pow(Math.max(0.05, rate), 0.35));
+        shakes = 1;
+        if (!critCaught) {
+          finish({ targetId: target.id, captureItemId, success: false, rate, roll, shakes: 1, speciesId: species.id, criticalCapture: true });
+          return;
+        }
+      } else if (roll >= rate) {
+        const closeness = rate > 0 ? Math.max(0, 1 - (roll - rate) / Math.max(0.01, 1 - rate)) : 0;
+        shakes = closeness >= 0.72 ? 3 : closeness >= 0.44 ? 2 : closeness >= 0.18 ? 1 : 0;
+        finish({ targetId: target.id, captureItemId, success: false, rate, roll, shakes, speciesId: species.id });
         return;
+      } else {
+        shakes = 3;
       }
     }
     const caughtAt = options.captureLocation ?? { mapId: options.project.startMapId, x: options.project.startPos.x, y: options.project.startPos.y };
@@ -3575,7 +3884,17 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       && !(options.partyMonsters ?? []).some((instance) => instance.speciesId === species.id)
       && !dexAnnouncedSpecies.has(species.id);
     if (newDexEntry) dexAnnouncedSpecies.add(species.id);
-    finish({ targetId: target.id, captureItemId, success: true, rate, roll, shakes, speciesId: species.id, ...(newDexEntry ? { newDexEntry: true } : {}) });
+    finish({
+      targetId: target.id,
+      captureItemId,
+      success: true,
+      rate,
+      roll,
+      shakes: criticalCapture ? 1 : shakes,
+      speciesId: species.id,
+      ...(newDexEntry ? { newDexEntry: true } : {}),
+      ...(criticalCapture ? { criticalCapture: true } : {}),
+    });
     if (newDexEntry) {
       const text = campaign?.dexRegisteredText?.trim() || "{name}의 데이터가 도감에 등록되었다!";
       recordTimeline({
@@ -3715,6 +4034,56 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       const target = randomOpponent(enemy);
       return target ? { skillId: "" as SkillId, switchOnAfterAction: { enabled: false }, switchOffAfterAction: { enabled: false }, targetIds: [target.id] } : undefined;
     }
+    // Tactical Trainer AI v2: Bag Healing & Active Defensive Switch-Out
+    if (trainerAiTier !== "wild" && enemy.hp > 0) {
+      const activePlayer = activeActors().find((a) => a.hp > 0);
+      if (trainerBagItems.length > 0) {
+        const healItem = shouldUseTrainerItem(options.project, enemy, activePlayer, trainerBagItems);
+        if (healItem) {
+          return {
+            skillId: "" as SkillId,
+            switchOnAfterAction: { enabled: false },
+            switchOffAfterAction: { enabled: false },
+            trainerHealItem: healItem,
+          };
+        }
+      }
+      if (singleFileEnemies && (trainerAiTier === "ace" || trainerAiTier === "boss")) {
+        const bench = gen1EnemyOrderIds
+          .map((id) => enemies.find((e) => e.id === id))
+          .filter((e): e is MutableBattler => Boolean(e && e.id !== enemy.id && e.hp > 0 && !e.hidden));
+        const switchTo = shouldTacticalSwitchOut(
+          options.project,
+          enemy,
+          bench,
+          activePlayer,
+          tacticalSwitchesUsed,
+          MAX_TACTICAL_SWITCHES_PER_BATTLE,
+        );
+        if (switchTo) {
+          return {
+            skillId: "" as SkillId,
+            switchOnAfterAction: { enabled: false },
+            switchOffAfterAction: { enabled: false },
+            tacticalSwitchToId: switchTo.id,
+          };
+        }
+      }
+    }
+    const useTacticalScoring = trainerAiTier !== "wild";
+    const scoreSkillTarget = (user: MutableBattler, target: MutableBattler, skill: NonNullable<ReturnType<typeof lookupSkill>>): number => {
+      if (!useTacticalScoring) return enemySkillUtility(user, target, skill);
+      return scoreMoveForTrainerAi({
+        project: options.project,
+        tier: trainerAiTier,
+        user,
+        target,
+        skill,
+        userSnapshot: battlerSnapshot(user),
+        targetSnapshot: battlerSnapshot(target),
+        gen1,
+      });
+    };
     const actionTurn = turn + 1;
     const plans = (enemy.enemyActions ?? [])
       .filter((action) => !action.requiresPart || !brokenPartTags(enemy).has(action.requiresPart))
@@ -3742,13 +4111,13 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
         // 밴드(-1000+우선순위)로 강등한다: 유익한 대안이 하나라도 있으면 지고(무익 힐
         // 필터 계약 유지), 그것뿐이면 RM2K3 답게 저작된 행동을 그대로 쓴다.
         if (!resolution.requiresSelection) {
-          const utility = resolution.targets.reduce((sum, target) => sum + enemySkillUtility(enemy, target, skill), 0);
+          const utility = resolution.targets.reduce((sum, target) => sum + scoreSkillTarget(enemy, target, skill), 0);
           const score = utility > 0 ? Math.max(1, action.priority) * 10 + utility : -1000 + Math.max(1, action.priority);
           return [{ action: { ...action, targetIds: resolution.targets.map(targetIdFor) }, score }];
         }
-        const target = pickBestByUtility(tauntCandidates(enemy, resolution.candidates), (candidate) => enemySkillUtility(enemy, candidate, skill));
+        const target = pickBestByUtility(tauntCandidates(enemy, resolution.candidates), (candidate) => scoreSkillTarget(enemy, candidate, skill));
         if (!target) return [];
-        const utility = areaTargets(target, resolution.candidates, skill.area).reduce((sum, hit) => sum + enemySkillUtility(enemy, hit, skill), 0);
+        const utility = areaTargets(target, resolution.candidates, skill.area).reduce((sum, hit) => sum + scoreSkillTarget(enemy, hit, skill), 0);
         const score = utility > 0 ? Math.max(1, action.priority) * 10 + utility : -1000 + Math.max(1, action.priority);
         return [{ action: { ...action, targetIds: [target.id] }, score }];
       });
@@ -3769,10 +4138,10 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
           });
           if (resolution.candidates.length === 0) return [];
           const targets = resolution.requiresSelection
-            ? [pickBestByUtility(resolution.candidates, (candidate) => enemySkillUtility(enemy, candidate, skill))].filter((target): target is MutableBattler => target !== undefined)
+            ? [pickBestByUtility(resolution.candidates, (candidate) => scoreSkillTarget(enemy, candidate, skill))].filter((target): target is MutableBattler => target !== undefined)
             : resolution.targets;
           if (targets.length === 0) return [];
-          const utility = targets.reduce((sum, target) => sum + enemySkillUtility(enemy, target, skill), 0);
+          const utility = targets.reduce((sum, target) => sum + scoreSkillTarget(enemy, target, skill), 0);
           return [{
             action: {
               skillId,
@@ -5203,13 +5572,73 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     if (!activeGen1EnemyId) activeGen1EnemyId = enemy.id;
   }
 
+  /** Boss Ace Signature Phase — Astral Resonance (`acePhase`). Triggers once when the last/ace enemy enters or drops ≤50% HP. */
+  function maybeTriggerAcePhase(enemy: MutableBattler | undefined, reason: "entry" | "lowHp"): void {
+    if (acePhaseTriggered || !acePhaseConfig || !enemy || enemy.hp <= 0 || enemy.hidden) return;
+    const triggerMode = acePhaseConfig.triggerOn ?? "either";
+    if (triggerMode === "entry" && reason !== "entry") return;
+    if (triggerMode === "lowHp" && reason !== "lowHp") return;
+    const livingEnemies = enemies.filter((e) => !e.hidden && e.hp > 0);
+    const isLastOrAce = livingEnemies.length === 1 || (!singleFileEnemies && enemy === livingEnemies[livingEnemies.length - 1]);
+    if (!isLastOrAce) return;
+    const threshold = Math.max(1, Math.min(100, acePhaseConfig.hpPercentThreshold ?? 50)) / 100;
+    if (reason === "lowHp" && enemy.hp / Math.max(1, enemy.maxHp) > threshold) return;
+
+    acePhaseTriggered = true;
+    astralResonanceEnemyId = enemy.id;
+    const aceWeather = normalizeAceWeather(acePhaseConfig.weather);
+    if (aceWeather) {
+      weather = { kind: aceWeather, turnsLeft: SKILL_WEATHER_DEFAULT_TURNS };
+    }
+    const boosts = acePhaseConfig.statBoosts ?? { spAttack: 1, attack: 1, speed: 1 };
+    const meta: AcePhaseTriggerMeta = {
+      enemyId: enemy.id,
+      enemyName: enemy.name,
+      ...(aceWeather ? { weather: aceWeather } : {}),
+      statBoosts: boosts,
+      ...(acePhaseConfig.auraLabel ? { auraLabel: acePhaseConfig.auraLabel } : {}),
+    };
+    const trainerLabel = troopRecord.name || "보스";
+    const line = acePhaseConfig.message?.trim() || `${trainerLabel}의 아스트랄 공명! ${enemy.name}의 기운이 폭발한다!`;
+    const triggerEntry: Omit<ExtendedBattleTimelineEntry, "sequence"> = {
+      kind: "special",
+      side: "enemy",
+      userRecordId: enemy.recordId,
+      userId: enemy.id,
+      targetId: enemy.id,
+      message: line,
+      eventKind: "acePhaseTrigger",
+      acePhaseTrigger: meta,
+      ...(aceWeather && weather ? { weatherKind: aceWeather, weatherAfter: { ...weather } } : {}),
+    };
+    recordTimeline(triggerEntry as Omit<BattleTimelineEntrySnapshot, "sequence">);
+    for (const [statKey, delta] of Object.entries(boosts)) {
+      if (typeof delta !== "number" || !Number.isFinite(delta) || delta === 0) continue;
+      const stat = statKey as Parameters<typeof shiftStatStage>[1];
+      const shifted = shiftStatStage(enemy.statStages, stat, delta);
+      enemy.statStages = shifted.stages;
+      recordTimeline({
+        kind: "special",
+        side: "enemy",
+        userRecordId: enemy.recordId,
+        userId: enemy.id,
+        targetId: enemy.id,
+        message: statStageMessage(enemy.name, shifted.change),
+        statStage: { stat, before: shifted.change.before, after: shifted.change.after, requested: shifted.change.requested },
+      });
+    }
+  }
+
   function promoteNextGen1Enemy(): boolean {
     if (!singleFileEnemies) return false;
     const current = enemies.find((enemy) => enemy.id === activeGen1EnemyId);
     if (current && current.hp > 0 && !current.hidden) return false;
-    const next = gen1EnemyOrderIds
+    const livingBench = gen1EnemyOrderIds
       .map((enemyId) => enemies.find((enemy) => enemy.id === enemyId))
-      .find((enemy): enemy is MutableBattler => Boolean(enemy && enemy.hp > 0 && !enemy.hidden));
+      .filter((enemy): enemy is MutableBattler => Boolean(enemy && enemy.hp > 0 && !enemy.hidden));
+    const next = (trainerAiTier === "ace" || trainerAiTier === "boss")
+      ? pickBestSwitchInEnemy(options.project, livingBench, activeActors())
+      : livingBench[0];
     if (!next) return false;
     activeGen1EnemyId = next.id;
     next.gauge = 0;
@@ -5221,6 +5650,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       commandKind: "switch",
       success: true,
     });
+    maybeTriggerAcePhase(next, "entry");
     return true;
   }
 
@@ -5421,6 +5851,11 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
       }
     }
     markYieldedEnemies();
+    if (!acePhaseTriggered && acePhaseConfig) {
+      for (const activeEnemy of visibleEnemies()) {
+        if (activeEnemy.hp > 0 && !activeEnemy.yielded) maybeTriggerAcePhase(activeEnemy, "lowHp");
+      }
+    }
     const enemiesInBattle = visibleEnemies();
     // Captures hide defeated participants; they still establish that combat occurred.
     // With no visible enemies AND no captures, all members may be unrevealed: do not auto-win.
@@ -5645,6 +6080,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     holdForCombo,
     chooseAutoCommand,
     executeEquipmentUse,
+    pluginBridge,
     snapshot,
   };
 }

@@ -31,6 +31,7 @@ import { loadStoreMusic, prepareFromWorker, type StoreMusicChoice } from "@/edit
 import { blueprintPremiseText } from "@/project/blueprintAssembly";
 import type { GameMap, Project } from "@/project/types";
 import { mulberry32 } from "@/util/rng";
+import { declaredTurn, type TurnDeclaration } from "../request/declaration";
 import type { PiAssistantV2Env } from "../shared/env";
 import type { PlaceSpec } from "../shared/types";
 
@@ -57,10 +58,6 @@ export interface AutoStoreBgmAssigned {
   readonly scene: StoreMusicScene;
 }
 
-const DUNGEON_NAME_RE = /던전|동굴|유적|지하|미궁|폐광|광산|탑|묘실|감옥|하수도|소굴|신전\s*내부|dungeon|cave|cavern|ruin|mine|crypt|sewer|lair|tower/iu;
-const FIELD_NAME_RE = /숲|들판|초원|필드|평원|설원|고갯길|황무지|사막|해안|바닷가|섬|밀림|정글|산길|오솔길|성운|우주|외곽|섹터|행성|탐사|forest|woods|field|meadow|plains|snow|desert|coast|island|jungle|trail|route|sector|nebula|orbit|space/iu;
-const TOWN_NAME_RE = /마을|도시|거리|상점가|광장|성|항구|여관|가게|상점|집|방|교실|학교|캠퍼스|사무실|카페|병원|미술관|갤러리|저택|궁궐|객잔|도장|기숙사|village|town|city|street|square|harbor|port|inn|shop|house|room|school|campus|office|cafe|gallery|museum|mansion|dorm/iu;
-
 /** 일반 판타지 프로젝트가 15곡짜리 기본 fantasy 팩 하나에만 쏠리지 않도록 프로젝트 시드로 한 줄을 고른다. */
 const PEACEFUL_FANTASY_PALETTES = [
   "판타지",
@@ -86,19 +83,33 @@ function fnv1a32(input: string): number {
   return out === 0 ? 1 : out;
 }
 
-/** 맵의 종류·역할·이름에서 스토어 음악 장면(town | field | dungeon)을 추론한다. */
-export function inferMapStoreScene(map: Pick<GameMap, "name" | "mapRole">, hint?: AutoStoreBgmMapHint): StoreMusicScene {
+const DUNGEON_NAME_RE = /던전|동굴|유적|지하|미궁|폐광|광산|탑|묘실|감옥|하수도|소굴|신전\s*내부|\b(?:dungeon|cave|cavern|ruin|mine|crypt|sewer|lair|tower|prison)\b/iu;
+const FIELD_NAME_RE = /숲|들판|초원|필드|평원|설원|고갯길|황무지|사막|해안|바닷가|섬|밀림|정글|산길|오솔길|성운|우주|외곽|섹터|행성|탐사|\b(?:forest|woods|field|meadow|plains|snow|desert|coast|island|jungle|trail|route|sector|nebula|orbit|space)\b/iu;
+const TOWN_NAME_RE = /마을|도시|거리|상점가|광장|성|항구|여관|가게|상점|집|방|교실|학교|캠퍼스|사무실|카페|병원|미술관|갤러리|저택|궁궐|객잔|도장|기숙사|\b(?:village|town|city|street|square|harbor|port|inn|shop|house|room|school|campus|office|cafe|gallery|museum|mansion|dorm)\b/iu;
+const SCHOOL_PLACE_RE = /폐교|학교|교실|복도|교무실|기숙사|캠퍼스|\b(?:school|classroom|campus)\b/iu;
+const HORROR_TEXT_RE = /공포|호러|괴담|폐교|으스스|오싹|저주|기괴|섬뜩|귀신|유령|잔혹\s*동화|\b(?:horror|scary|creepy|haunted)\b/iu;
+
+/** 맵의 구조적 종류·역할(specType / mapRole / danger / indoor)·이름·선언 장르에서 스토어 음악 장면(town | field | dungeon | tense)을 정한다. */
+export function inferMapStoreScene(
+  map: Pick<GameMap, "name" | "mapRole">,
+  hint?: AutoStoreBgmMapHint,
+  context?: { readonly turn?: TurnDeclaration; readonly text?: string },
+): StoreMusicScene {
   if (hint?.specType === "dungeon" || hint?.specType === "cave" || hint?.danger === true || map.mapRole === "dungeon") {
     return "dungeon";
   }
+  const name = map.name ?? "";
+  const isHorror = context?.turn?.genre === "horror" || context?.turn?.kits?.includes("horror") || HORROR_TEXT_RE.test(`${name} ${context?.text ?? ""}`);
   if (hint?.specType === "interior" || hint?.indoor === true) {
-    if (DUNGEON_NAME_RE.test(map.name ?? "")) return "dungeon";
+    if (DUNGEON_NAME_RE.test(name)) return "dungeon";
+    // 공포 학교/폐교 실내는 school-horror 팩의 주 장면(tense)을 써야 진짜 공포 교실 곡을 찾는다(town 은 일상 곡 3개뿐).
+    if (isHorror && SCHOOL_PLACE_RE.test(`${name} ${context?.text ?? ""}`)) return "tense";
     return "town";
   }
   if (hint?.specType === "village") return "town";
-  if (hint?.specType === "field" || map.mapRole === "field") return "field";
-  const name = map.name ?? "";
+  if (hint?.specType === "field" || hint?.specType === "forest" || map.mapRole === "field") return "field";
   if (DUNGEON_NAME_RE.test(name)) return "dungeon";
+  if (isHorror && SCHOOL_PLACE_RE.test(`${name} ${context?.text ?? ""}`)) return "tense";
   if (TOWN_NAME_RE.test(name)) return "town";
   if (FIELD_NAME_RE.test(name)) return "field";
   const inferred = inferStoreMusicScene(name, hint?.kind ?? "");
@@ -133,6 +144,7 @@ export function tilesetMusicHint(
   if (id.includes("desert_east")) return { genre: "다크 포크 판타지", mood: "사막 이국적 모험" };
   if (id.includes("pirate_isles")) return { genre: "심포닉", mood: "바다 항구 모험 경쾌" };
   if (id.includes("sky_island")) return { genre: "심포닉", mood: "하늘 몽환 신비" };
+  if (id.includes("wild_frontier")) return { genre: "심포닉", mood: darkOrDungeon ? "고대 유적 신비 긴장" : "초원 모험 평온 서정" };
   if (id.includes("wasteland")) return { genre: "호러", mood: "황무지 폐허 쓸쓸 어두운 고독" };
   if (id.includes("sengoku") || id.includes("edo")) return { genre: "조선 무협", mood: "동양" };
   if (id.includes("beodeul") || id.includes("hand_interior") || id.includes("prehistoric")) {
@@ -148,35 +160,61 @@ export function tilesetMusicGenreHint(tilesetId: string | undefined, tilesetFami
   return tilesetMusicHint(tilesetId, tilesetFamily, 1, false).genre;
 }
 
-/** 요청·청사진에서 장르 줄·게임 느낌에 직접 대응하는 낱말만 추출한다. */
-const GENRE_STYLE_RE = /학교\s*(?:공포|괴담)|다크\s*(?:판타지|포크)|잔혹\s*동화|조선|무협|무림|판타지|호러|공포|무서|괴담|으스스|오싹|폐교|교실|미술관|갤러리|현대|몬스터|포켓몬|연애|일상|sf|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|몽환|기묘|joseon|wuxia|fantasy|horror|school\s*horror|classroom|gallery|museum|modern|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano|dark\s*folk|dream|eerie/giu;
-const EXPLICIT_GENRE_RE = /조선|무협|무림|호러|공포|무서|괴담|으스스|오싹|폐교|미술관|갤러리|현대|몬스터|포켓몬|연애|일상|sf|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|다크\s*포크|잔혹\s*동화|몽환|기묘|joseon|wuxia|horror|gallery|museum|modern|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano/iu;
-/** 곡의 mood·feelTags·summaryKo 와 대조할 분위기·바이옴 낱말(query가 아닌 mood로 넘겨 장르 감점을 피한다). */
-const MOOD_BIOME_RE = /평화|따뜻|밝은|활기|경쾌|신나는|잔잔|고요|쓸쓸|슬픈|애절|서정|웅장|장엄|비장|신비|몽환|기묘|긴장|으스스|오싹|어두운|어둡|불안|설원|겨울|얼음|사막|오아시스|바다|항구|해적|숲|초원|하늘|밤|저녁|안개|폐허|황무지|마법|시계|증기|기계|유적|지하|동굴|고대|peaceful|calm|warm|bright|cheerful|melancholic|sad|epic|grand|mysterious|dreamy|tense|eerie|dark|snow|winter|desert|ocean|harbor|pirate|forest|magic|clock|steam|ancient/giu;
+/** 요청·청사진에서 장르 줄·분위기를 보조 추출(declare_turn 이 없는 호출·세부 무드 보강). */
+const GENRE_STYLE_RE = /학교\s*(?:공포|괴담)|다크\s*(?:판타지|포크)|잔혹\s*동화|조선|무협|무림|호러|공포|무서|괴담|으스스|오싹|폐교|미술관|갤러리|몬스터|포켓몬|연애|일상|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|몽환|기묘|\b(?:sf|joseon|wuxia|horror|school\s*horror|gallery|museum|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano|dark\s*folk|dream|eerie)\b/giu;
+const MOOD_BIOME_RE = /비\s*오는|빗속|평화|평온|따뜻|포근|아늑|설레|밝은|활기|경쾌|신나는|잔잔|고요|쓸쓸|슬픈|애절|서정|웅장|장엄|비장|신비|몽환|기묘|긴장|으스스|오싹|어두운|어둡|저주|불안|설원|겨울|얼음|사막|오아시스|바다|항구|해적|숲|초원|하늘|밤|저녁|안개|폐허|황무지|마법|시계|증기|기계|유적|지하|동굴|고대|\b(?:peaceful|calm|warm|cozy|bright|cheerful|melancholic|sad|epic|grand|mysterious|dreamy|tense|eerie|dark|cursed|rainy|night|snow|winter|desert|ocean|harbor|pirate|forest|magic|clock|steam|ancient)\b/giu;
 
-/** 요청·청사진·맵 이름에서 장르 query 와 분위기 mood 를 분리해 조립한다. */
+/** declare_turn 의 구조화된 genre/kits 를 스토어 음악 장르·분위기로 번역한다(타일셋 기본 힌트보다 우선). */
+function declaredMusicOverride(turn: TurnDeclaration | undefined, source: string, tilesetId: string | undefined): { readonly genre: string; readonly mood: string } | null {
+  if (!turn) return null;
+  const ts = (tilesetId ?? "").toLowerCase();
+  if (turn.genre === "horror" || turn.kits?.includes("horror")) {
+    if (ts.includes("campus") || SCHOOL_PLACE_RE.test(source)) {
+      return { genre: "학교 공포", mood: "으스스 불안 어두운 긴장" };
+    }
+    return { genre: "호러 공포", mood: "으스스 어두운 긴장" };
+  }
+  if (turn.genre === "romance" || turn.genre === "warm") {
+    const periodOrSciFiWorld = /(?:joseon|murim|sengoku|cyberpunk|sf_station|gothic|wizarding|snow_north|sky_island|pirate|steampunk|desert_east|wasteland|prehistoric|occult)/iu.test(ts)
+      || /(?:조선|한양|궁궐|무림|무협|강호|객잔|사이버펑크|네온|우주\s*정거장|우주선|궤도|마법학교|마법\s*아카데미|무도회|귀족\s*저택|비공정|하늘섬|눈보라|설원|스팀펑크)/u.test(source);
+    if (periodOrSciFiWorld) {
+      return { genre: "", mood: "서정 감성 잔잔" };
+    }
+    return { genre: "연애 일상", mood: "따뜻 포근 평온" };
+  }
+  if (turn.genre === "monster") {
+    return { genre: "몬스터", mood: "모험 경쾌" };
+  }
+  if (turn.genre === "mystery") {
+    return { genre: "", mood: "신비 미스터리 긴장" };
+  }
+  return null;
+}
+
+/** 타일셋 힌트·declare_turn 선언·요청/청사진 분위기에서 장르 query 와 분위기 mood 를 조립한다. */
 export function buildAutoMusicWant(
   hint: TilesetMusicHint,
   taskText: string,
   blueprintText: string,
   mapName: string,
   hasStoredLine: boolean,
+  options?: { readonly turn?: TurnDeclaration; readonly tilesetId?: string },
 ): { readonly query: string; readonly mood: string; readonly hasExplicitGenre: boolean } {
   const source = `${taskText} ${blueprintText} ${mapName}`;
-  const games = expandStoreMusicQuery(source).games;
-  const styleWords = source.match(GENRE_STYLE_RE) ?? [];
-  // 일반 "판타지" 한 단어만 말한 경우는 구체적 판타지 결(심포닉·16비트·멜로드라마·다크포크)이 타일셋/시드에서 합류할 수 있게 열어 둔다.
-  const hasSpecificGenre = games.length > 0 || EXPLICIT_GENRE_RE.test(source);
+  const expanded = expandStoreMusicQuery(source);
+  // guarded 게임명(「이브」·「위처」·「오프」)은 뒤에 「느낌」이 붙어야 scoreStoreMusic 의 expandStoreMusicQuery 에 다시 걸린다.
+  const gameTerms = expanded.games.map((g) => `${g} 느낌`);
+  const decl = declaredMusicOverride(options?.turn, source, options?.tilesetId);
+  const styleWords = [...new Set((source.match(GENRE_STYLE_RE) ?? []).map((s) => s.trim()).filter(Boolean))];
+  const declGenreParts = decl?.genre ? decl.genre.split(/\s+/u).filter(Boolean) : [];
+  const hasSpecificGenre = gameTerms.length > 0 || declGenreParts.length > 0 || styleWords.length > 0;
+  // 학교 공포/연애 일상/게임 레퍼런스처럼 명시 장르가 있으면 modern 타일셋의 "현대" 폴백을 빼서 현대 시티팝 오배정을 막는다.
   const genreFallback = hasSpecificGenre || hasStoredLine ? [] : hint.genre.split(/\s+/u);
-  // 구체적 판타지 결(심포닉 등)이 합류할 때 중복되는 "판타지"만 넣으면 fantasy(15곡)가 +6을 독식하므로,
-  // 타일셋/시드가 구체적 하위 판타지 줄(심포닉·16비트·멜로드라마·다크 포크)을 골랐으면 단독 "판타지" 토큰은 생략한다.
-  const subFantasyChosen = !hasSpecificGenre && !hasStoredLine && /심포닉|16비트|멜로드라마|다크\s*포크/u.test(hint.genre);
-  const filteredStyles = subFantasyChosen
-    ? styleWords.filter((w) => !/^(?:판타지|fantasy)$/iu.test(w.trim()))
-    : styleWords;
-  const queryParts = [...new Set([...games, ...filteredStyles, ...genreFallback].map((s) => s.trim()).filter(Boolean))];
-  const moodWords = source.match(MOOD_BIOME_RE) ?? [];
-  const moodParts = [...new Set([...moodWords, ...hint.mood.split(/\s+/u)].map((s) => s.trim()).filter(Boolean))];
+  const queryParts = [...new Set([...gameTerms, ...declGenreParts, ...styleWords, ...genreFallback].map((s) => s.trim()).filter(Boolean))];
+  const moodWords = [...new Set((source.match(MOOD_BIOME_RE) ?? []).map((s) => s.trim()).filter(Boolean))];
+  const declMoodParts = decl?.mood ? decl.mood.split(/\s+/u).filter(Boolean) : [];
+  const hintMoodParts = hasSpecificGenre ? [] : hint.mood.split(/\s+/u).filter(Boolean);
+  const moodParts = [...new Set([...declMoodParts, ...moodWords, ...hintMoodParts].map((s) => s.trim()).filter(Boolean))];
   return {
     query: queryParts.join(" "),
     mood: moodParts.join(" "),
@@ -184,9 +222,12 @@ export function buildAutoMusicWant(
   };
 }
 
+const COMBAT_PRIMARY_SCENES = new Set<StoreMusicScene>(["battle", "boss", "chase"]);
+
 /**
  * 상위 동점·근접 풀(1위 대비 TOP_BAND_DELTA 이내) 안에서 시드로 1위 곡을 고르고,
  * 나머지 최상위 후보를 뒤따라 붙여 「바꾸기」 선택지로 돌려준다.
+ * 탐색·장소 BGM 자동 배정(town·field·dungeon·tense)에서는 주 장면이 전투·보스·추격인 곡을 우선 제외한다.
  */
 export function pickSeededStoreTracks(
   tracks: readonly StoreMusicTrack[],
@@ -194,10 +235,21 @@ export function pickSeededStoreTracks(
   seedKey: string,
   limit = 4,
 ): StoreMusicTrack[] {
-  const scored = tracks
-    .map((track, index) => ({ track, index, score: scoreStoreMusic(track, want) }))
-    .filter((row) => row.score > 0)
-    .sort((a, b) => b.score - a.score || a.index - b.index);
+  const wantScene = want.scene;
+  const ambientPool =
+    wantScene && !COMBAT_PRIMARY_SCENES.has(wantScene)
+      ? tracks.filter((track) => {
+          const primary = track.music.scenes?.[0];
+          return !primary || !COMBAT_PRIMARY_SCENES.has(primary);
+        })
+      : tracks;
+  const scorePool = (pool: readonly StoreMusicTrack[]) =>
+    pool
+      .map((track, index) => ({ track, index, score: scoreStoreMusic(track, want) }))
+      .filter((row) => row.score > 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index);
+  let scored = scorePool(ambientPool);
+  if (!scored.length && ambientPool !== tracks) scored = scorePool(tracks);
   if (!scored.length) return [];
   const best = scored[0]!.score;
   const band = scored.filter((row) => best - row.score <= TOP_BAND_DELTA).slice(0, TOP_BAND_CAP);
@@ -302,16 +354,18 @@ export async function assignStoreBgmToNewMaps(
   const usedIds = usedMapBgmIds(project);
   const assigned: AutoStoreBgmAssigned[] = [];
 
+  const turn = declaredTurn(env.request.task) ?? declaredTurn(taskText);
+
   for (const map of targets) {
     try {
       const hint = options?.hints?.[map.id];
-      const scene = inferMapStoreScene(map, hint);
+      const scene = inferMapStoreScene(map, hint, { turn, text: `${taskText} ${blueprintText}` });
       const tileset = project.tilesets[map.tilesetId];
-      const darkOrDungeon = scene === "dungeon" || /어두운|어둡|황무지|폐허|저주|암흑|dark|cursed/iu.test(`${taskText} ${map.name ?? ""}`);
+      const darkOrDungeon = scene === "dungeon" || scene === "tense" || turn?.genre === "horror" || /어두운|어둡|황무지|폐허|저주|암흑|dark|cursed/iu.test(`${taskText} ${map.name ?? ""}`);
       const tsHint = tilesetMusicHint(map.tilesetId, tileset?.family, projectSeed, darkOrDungeon);
       const storedLines = projectMusicLines(project.assets.uploaded);
       const hasStoredLine = Object.keys(storedLines).length > 0;
-      const { query, mood, hasExplicitGenre } = buildAutoMusicWant(tsHint, taskText, blueprintText, map.name ?? "", hasStoredLine);
+      const { query, mood, hasExplicitGenre } = buildAutoMusicWant(tsHint, taskText, blueprintText, map.name ?? "", hasStoredLine, { turn, tilesetId: map.tilesetId });
       const projectLines = hasStoredLine
         ? storedLines
         : projectHintLines([project.meta?.title ?? "", blueprintText, taskText, map.name ?? "", ...(hasExplicitGenre ? [] : [tsHint.genre])]);
@@ -351,6 +405,18 @@ export async function assignStoreBgmToNewMaps(
       assigned.push({ mapId: map.id, mapName: map.name || map.id, resourceId, title, slug: top.slug, assetId: top.assetId, scene });
     } catch {
       // 개별 맵의 스토어 다운로드·매칭 실패는 기존 내장 BGM으로 조용히 폴백한다.
+    }
+  }
+
+  // 시작 맵에 장르 맞춤 스토어 BGM이 배정됐는데 타이틀·오프닝이 공장 기본 중세곡(cc0-bgm-rtp-ttl-001 / cc0-bgm-rtp-flt-022) 그대로면 자동 동기화한다.
+  if (assigned.length > 0) {
+    const leadTrack = assigned.find((a) => a.mapId === project.startMapId) ?? assigned[0]!;
+    const isFactoryTitleBgm = (id: string | undefined): boolean => !id || id === "cc0-bgm-rtp-ttl-001" || id === "cc0-bgm-rtp-flt-022";
+    if (project.system.titleScreen && isFactoryTitleBgm(project.system.titleScreen.musicResourceId)) {
+      project.system.titleScreen.musicResourceId = leadTrack.resourceId;
+    }
+    if (project.system.opening && isFactoryTitleBgm(project.system.opening.musicResourceId)) {
+      project.system.opening.musicResourceId = leadTrack.resourceId;
     }
   }
 

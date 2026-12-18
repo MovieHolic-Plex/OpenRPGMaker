@@ -299,62 +299,57 @@ describe("campusPolicy", () => {
     project.maps["campus_map"] = { ...project.maps[START]!, id: "campus_map", tilesetId: CAMPUS_TILESET_ID } as never;
     return project;
   }
-  describe("낱말", () => {
-    it.each(["학교 하나 만들어줘", "학원물 배경", "대학 캠퍼스", "교실 장면", "동아리 방이 있는 교정", "기숙사가 있는 고등학교", "college campus", "school classroom"])("%s", (text) => {
-      expect(describesCampus(text)).toBe(true);
-    });
-    it.each(["일본풍 학교 만들어줘", "일본 소학교 거리", "마법 학교 성", "jp_city 학교", "숲속 마을", "항구 도시"])("%s 는 아니다", (text) => {
+  describe("명시적 칩셋 ID (자유 문장 정규식 없음)", () => {
+    it.each(["학교 하나 만들어줘", "일본풍 학교 만들어줘", "마법 학교 성", "숲속 마을"])("%s 는 자유 문장 정규식으로 추정하지 않는다", (text) => {
       expect(describesCampus(text)).toBe(false);
     });
     it("칩셋 이름", () => {
       expect(namesCampusTileset("modern_campus 로 맵 만들어줘")).toBe(true);
-      expect(namesCampusTileset("캠퍼스 칩셋")).toBe(true);
+      expect(namesCampusTileset("modern-campus 로 맵")).toBe(true);
       expect(namesCampusTileset("학교 만들어줘")).toBe(false);
     });
   });
   describe("campusTargetFor — 칩셋이 프로젝트에 있을 때만", () => {
-    it("칩셋이 없으면 이름을 불러도 낱말이 있어도 null", () => {
+    it("칩셋이 없으면 이름을 불러도 null", () => {
       const blank = createBlankProject();
       delete (blank.tilesets as Record<string, unknown>)[CAMPUS_TILESET_ID];   // 번들 배선 뒤 새 프로젝트는 칩셋을 갖고 태어난다 — 없는 프로젝트를 만든다
       expect(hasCampusTileset(blank)).toBe(false);
       expect(campusTargetFor(blank, create, "학교 만들어줘", START, false)).toBeNull();
       expect(campusTargetFor(blank, create, "modern_campus 로 학교", START, false)).toBeNull();
     });
-    it("칩셋이 있으면 학교 낱말·칩셋 이름 생성 요청이 새 맵으로 간다", () => {
+    it("칩셋이 있으면 칩셋 이름 생성 요청이 새 맵으로 간다", () => {
       const project = withCampus();
       expect(hasCampusTileset(project)).toBe(true);
-      expect(campusTargetFor(project, create, "대학 캠퍼스 만들어줘", START, false)).toEqual({});
       expect(campusTargetFor(project, create, "modern_campus 맵 하나", START, false)).toEqual({});
+      expect(campusTargetFor(project, create, "대학 캠퍼스 만들어줘", START, false)).toBeNull();
     });
     it("보는 맵이 이미 캠퍼스면 수정도 그 맵", () => {
       const project = withCampus();
       const modify = declaredIntent({ mode: "modify", space: "outdoor" });
       expect(campusTargetFor(project, modify, "벤치 더해줘", "campus_map", true)).toEqual({ mapId: "campus_map", lived: true });
     });
-    it("일본풍 학교·마법 학교·학교 낱말 없는 요청·실내·질문은 가지 않는다", () => {
+    it("자유 문장·질문은 가지 않는다", () => {
       const project = withCampus();
       expect(campusTargetFor(project, create, "일본풍 학교 만들어줘", START, false)).toBeNull();
       expect(campusTargetFor(project, create, "마법 학교 만들어줘", START, false)).toBeNull();
       expect(campusTargetFor(project, create, "항구 마을 만들어줘", START, false)).toBeNull();
-      expect(campusTargetFor(project, declaredIntent({ mode: "question", space: "interior" }), "교실이 뭐야", START, false)).toBeNull();
-      expect(campusTargetFor(project, declaredIntent({ mode: "question", space: "outdoor" }), "학교가 뭐야", START, false)).toBeNull();
+      expect(campusTargetFor(project, declaredIntent({ mode: "question", space: "interior" }), "modern_campus 교실이 뭐야", START, false)).toBeNull();
+      expect(campusTargetFor(project, declaredIntent({ mode: "question", space: "outdoor" }), "modern_campus 가 뭐야", START, false)).toBeNull();
     });
-    it("학교 실내(교실·복도·기숙사 방)는 실내 길 — 판타지 실내로 새지 않는다(2026-10-14 실측)", () => {
+    it("modern_campus + space:interior 는 실내 길, outdoor/unclear 는 야외 길", () => {
       const project = withCampus();
-      expect(campusTargetFor(project, declaredIntent({ mode: "create", space: "interior" }), "교실 만들어줘", START, false)).toEqual({ indoor: true });
-      expect(campusTargetFor(project, declaredIntent({ mode: "create", space: "unclear" }), "고등학교 교실과 복도", START, false)).toEqual({ indoor: true });
-      expect(campusTargetFor(project, declaredIntent({ mode: "create", space: "unclear" }), "기숙사 방", START, false)).toEqual({ indoor: true });
-      expect(campusTargetFor(project, declaredIntent({ mode: "create", space: "unclear" }), "대학교 캠퍼스 만들어줘", START, false)).toEqual({});
+      expect(campusTargetFor(project, declaredIntent({ mode: "create", space: "interior" }), "modern_campus 교실 만들어줘", START, false)).toEqual({ indoor: true });
+      expect(campusTargetFor(project, declaredIntent({ mode: "create", space: "unclear" }), "modern_campus 캠퍼스 만들어줘", START, false)).toEqual({});
       const note = formatCampusNote({ indoor: true }, null);
       expect(note).toContain("build_hand_interior_room");
       expect(note).toContain("dorm-room");
       expect(note).toContain("atlas_biome_interior");
     });
-    it("일본 학교는 칩셋이 둘 다 있어도 jp_city 쪽이 이긴다(호출자가 jp 먼저 부른다)", () => {
+    it("명시적 jp_city 요청은 jp_city 로, modern_campus 는 null", () => {
       const project = withCampus();
       (project.tilesets as Record<string, unknown>)["jp_city"] = { id: "jp_city", name: "일본 도시", image: { type: "bundled", id: "tex_jp_city" } };
-      expect(jpCityTargetFor(project, create, "일본풍 학교 만들어줘", START, false)).toEqual({});
-      expect(campusTargetFor(project, create, "일본풍 학교 만들어줘", START, false)).toBeNull();
+      expect(jpCityTargetFor(project, create, "jp_city 학교 만들어줘", START, false)).toEqual({});
+      expect(campusTargetFor(project, create, "jp_city 학교 만들어줘", START, false)).toBeNull();
     });
   });
   describe("시스템 프롬프트 줄", () => {

@@ -4,7 +4,7 @@ import type { GameMap, TilesetDef } from "@/project/types";
 import type { ReliefGroundSurface } from "@/project/relief/render";
 import { layerTileAt, shadowAt } from "@/project/mapLayers";
 import { tileStackAt } from "@/project/mapOverlayTiles";
-import { drawMapTileCell, type TilesetCanvasImage } from "./mapTileDrawCore";
+import { drawMapLowerBaseCell, drawMapTileCell, type TilesetCanvasImage } from "./mapTileDrawCore";
 import { hasRelief } from "@/project/relief/walk";
 import { bindReliefRevision, unbindReliefRevision } from "@/project/relief/revision";
 import { store } from "@/project/store";
@@ -86,7 +86,7 @@ const fingerprint = (map: GameMap, i: number) => {
   for (const tile of tileStackAt(map, "lower", i)) h = mix(h, tile);
   return h;
 };
-type Entry = { map: GameMap; tileset: TilesetDef; atlas: GroundRaster; surface: ReliefGroundSurface; cells: Int32Array; resolved: Map<number, Uint8ClampedArray>; signature: number };
+type Entry = { map: GameMap; tileset: TilesetDef; atlas: GroundRaster; surface: ReliefGroundSurface; cells: Int32Array; resolved: Map<number, Uint8ClampedArray>; baseResolved: Map<number, Uint8ClampedArray>; signature: number };
 const grounds = new Map<string, Entry>();
 let groundSerial = 0;
 // No subscription in the read-only exported store shim.
@@ -114,7 +114,11 @@ function observeGroundChanges(): void {
     // Autotile composition reads all eight neighbours.
     const x = i % map.width, y = Math.floor(i / map.width);
     for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-      if (x + dx >= 0 && x + dx < map.width && y + dy >= 0 && y + dy < map.height) entry.resolved.delete((y + dy) * map.width + x + dx);
+      if (x + dx >= 0 && x + dx < map.width && y + dy >= 0 && y + dy < map.height) {
+        const ni = (y + dy) * map.width + x + dx;
+        entry.resolved.delete(ni);
+        entry.baseResolved.delete(ni);
+      }
     }
   }
   });
@@ -140,7 +144,11 @@ export function createReliefGroundSurface(map: GameMap, tileset: TilesetDef, atl
         const x = i % w, y = (i / w) | 0;
         for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
           const nx = x + dx, ny = y + dy;
-          if (nx >= 0 && nx < w && ny >= 0 && ny < h) old.resolved.delete(ny * w + nx);
+          if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+            const ni = ny * w + nx;
+            old.resolved.delete(ni);
+            old.baseResolved.delete(ni);
+          }
         }
       }
       if (dirty) old.signature = ++groundSerial;
@@ -153,31 +161,49 @@ export function createReliefGroundSurface(map: GameMap, tileset: TilesetDef, atl
   if (!tilesetCaches) { tilesetCaches = new WeakMap(); cellCaches.set(atlas, tilesetCaches); }
   let cache = tilesetCaches.get(tileset);
   if (!cache) { cache = new Map(); tilesetCaches.set(tileset, cache); }
-  const entry: Entry = { map, tileset, atlas, cells, resolved: new Map(), signature: ++groundSerial, surface: undefined! };
-  const surface: ReliefGroundSurface = { cells, get signature() { return entry.signature; }, sample(px, py, out, offset) {
+  const entry: Entry = { map, tileset, atlas, cells, resolved: new Map(), baseResolved: new Map(), signature: ++groundSerial, surface: undefined! };
+  const sampleFrom = (
+    resolved: Map<number, Uint8ClampedArray>,
+    keyPrefix: string,
+    drawCell: (ctx: CanvasRenderingContext2D, map: GameMap, x: number, y: number) => void,
+    px: number,
+    py: number,
+    out: Uint8ClampedArray,
+    offset: number,
+  ): boolean => {
     const map = entry.map;
     const x = Math.floor(px / 16), y = Math.floor(py / 16);
     if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
     const cell = y * map.width + x;
-    let data = entry.resolved.get(cell);
+    let data = resolved.get(cell);
     if (!data) {
       const neighbours: number[] = [];
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) neighbours.push(x + dx < 0 || x + dx >= map.width || y + dy < 0 || y + dy >= map.height ? 0 : cells[(y + dy) * map.width + x + dx]!);
-      const key = neighbours.join(",");
+      const key = keyPrefix + neighbours.join(",");
       data = cache!.get(key);
       if (!data) {
         data = new Uint8ClampedArray(16 * 16 * 4);
-        drawMapTileCell(cellContext(atlas, data, x * 16, y * 16), atlas as unknown as TilesetCanvasImage, map, tileset, "lower", x, y, 16 / tileset.tileSize);
+        drawCell(cellContext(atlas, data, x * 16, y * 16), map, x, y);
         if (cache!.size >= 2048) cache!.delete(cache!.keys().next().value!);
         cache!.set(key, data);
       }
-      if (entry.resolved.size >= 2048) entry.resolved.delete(entry.resolved.keys().next().value!);
-      entry.resolved.set(cell, data);
+      if (resolved.size >= 2048) resolved.delete(resolved.keys().next().value!);
+      resolved.set(cell, data);
     }
     const source = ((Math.floor(py) % 16) * 16 + Math.floor(px) % 16) * 4;
     for (let c = 0; c < 4; c++) out[offset + c] = data[source + c]!;
     return data[source + 3]! > 0;
-  } };
+  };
+  const drawFull = (ctx: CanvasRenderingContext2D, map: GameMap, x: number, y: number) =>
+    drawMapTileCell(ctx, atlas as unknown as TilesetCanvasImage, map, tileset, "lower", x, y, 16 / tileset.tileSize);
+  const drawBase = (ctx: CanvasRenderingContext2D, map: GameMap, x: number, y: number) =>
+    drawMapLowerBaseCell(ctx, atlas as unknown as TilesetCanvasImage, map, tileset, x, y, 16 / tileset.tileSize);
+  const surface: ReliefGroundSurface = {
+    cells,
+    get signature() { return entry.signature; },
+    sample(px, py, out, offset) { return sampleFrom(entry.resolved, "", drawFull, px, py, out, offset); },
+    sampleBase(px, py, out, offset) { return sampleFrom(entry.baseResolved, "b:", drawBase, px, py, out, offset); },
+  };
   entry.surface = surface;
   // Only committed, versioned inputs can skip future fingerprint verification.
   if (reliefStore.getCurrent().maps[map.id] === map) {

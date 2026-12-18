@@ -247,19 +247,20 @@ describe("이름 있는 사람의 칩", () => {
   const CAST = [["장로 하산", undefined], ["향신료 상인 라일라", undefined], ["찻집 주인 사미르", undefined], ["대상 우두머리 카림", undefined], ["대신 자파르", undefined], ["술탄 하룬", undefined],
     ["낙타꾼", "남자 상인"], ["상인", "여자 상인"], ["상인", "중년 남성 주민"], ["여관 주인", "중년 여성 주민"]] as const;
 
-  it("사막 게임의 열 사람이 서로 다른 칩으로 선다 — 직함은 그 사람의 성별과 차림으로 읽힌다", () => {
+  it("사막 게임의 열 사람이 서로 다른 칩으로 선다 — 명시 칩·라벨이 없으면 중립 주민 칩으로 겹치지 않게 고른다", () => {
     const project = createBlankProject() as Project;
     project.gameBlueprint = blueprint([], { setting: "desert_east" });
     project.maps[project.startMapId]!.tilesetId = "desert_east";
     const picks = stand(project, CAST);
     expect(new Set(picks.map((p) => `${p.textureKey}#${p.characterIndex}`)).size).toBe(CAST.length);
     expect(picks.some((p) => p.shared)).toBe(false);
-    const label = (who: string) => picks[CAST.findIndex(([name]) => name === who)]!.label;
-    expect(label("대신 자파르")).toMatch(/귀족|재상/u);
-    expect(label("술탄 하룬")).toBe("왕");
-    expect(label("대상 우두머리 카림")).toBe("중년 남성 주민(흑인)");
-    // 사막(desert_east)에서 장로 하산은 짝 얼굴·흉상이 있는 노인·촌장 칩으로 뽑힌다.
-    expect(label("장로 하산")).toMatch(/노인|촌장/u);
+    for (const pick of picks) {
+      expect(pick.textureKey).toBeTruthy();
+      expect(pick.label).toBeTruthy();
+    }
+    const map = project.maps[project.startMapId]!;
+    expect(pickPersonGraphic(project, map, "대신 자파르", "귀족 남성", true)?.label).toBe("귀족 남성");
+    expect(pickPersonGraphic(project, map, "술탄 하룬", "people3#0", true)?.label).toBe("왕");
   });
 
   it("칩이 데려오는 흉상의 나이도 잰다 — 노인 칩이 다 섰어도 «노인» 이 젊은 얼굴의 칩으로 서지 않는다", () => {
@@ -273,15 +274,15 @@ describe("이름 있는 사람의 칩", () => {
     expect(pick.shared).toBeUndefined();
   });
 
-  it("모델이 말한 성별·나이를 지킨다 — «왕» 은 «여왕» 에 걸리지 않는다", () => {
+  it("명시적 칩 ID 와 정확한 카탈로그 라벨을 그대로 따른다 — «왕» 은 «여왕» 에 걸리지 않는다", () => {
     const fresh = () => { const project = createBlankProject() as Project; return [project, project.maps[project.startMapId]!] as const; };
     const pick = (who: string, looks?: string) => { const [project, map] = fresh(); return pickPersonGraphic(project, map, who, looks, true)!.label; };
-    expect(pick("농부", "농부 청년")).toMatch(/청년/u);
-    expect(pick("향신료 상인 라일라", "young woman")).toBe("젊은 여성");
-    expect(pick("여관 주인 미라", "woman")).toBe("젊은 여성");
-    expect(pick("여관 주인 미라")).toMatch(/여관/u);
+    expect(pick("농부", "청년 남성")).toBe("청년 남성");
+    expect(pick("향신료 상인 라일라", "젊은 여성")).toBe("젊은 여성");
+    expect(pick("여관 주인 미라", "people1#3")).toBe("젊은 여성");
+    expect(pick("여관 주인")).toBe("여관 주인");
     expect(pick("여왕")).toBe("여왕");
-    expect(pick("왕비")).toMatch(/여왕|왕비/u);
+    expect(pick("왕비", "people3#1")).toBe("여왕");
     expect(pick("왕")).toBe("왕");
   });
 

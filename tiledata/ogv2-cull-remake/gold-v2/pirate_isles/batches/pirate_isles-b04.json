@@ -1,0 +1,243 @@
+{
+  "batchId": "pirate_isles-b04",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b04.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b04",
+  "items": [
+    {
+      "id": "pi-coconuts",
+      "replacesKitId": "pi-coconuts",
+      "name": "pile of fallen coconuts",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변",
+        "열매"
+      ],
+      "desc": "떨어진 코코넛 더미.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-coral",
+      "replacesKitId": "pi-coral",
+      "name": "coral reef heads rising from shallow water with foam",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "산호",
+        "물"
+      ],
+      "desc": "얕은 물 위 산호초(분홍·주황). 물 위에만.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-coral-purple",
+      "replacesKitId": "pi-coral-purple",
+      "name": "purple fan coral and brain coral in shallow water",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "산호",
+        "물"
+      ],
+      "desc": "보라·청록 산호(물 위).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-crab",
+      "replacesKitId": "pi-crab",
+      "name": "small red crab on the sand seen from above, claws raised",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변",
+        "게"
+      ],
+      "desc": "모래 위 붉은 게(장식, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-crate",
+      "replacesKitId": "pi-crate",
+      "name": "wooden cargo crate with cross brace",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "상자",
+        "항구"
+      ],
+      "desc": "나무 화물 상자.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-crates",
+      "replacesKitId": "pi-crates",
+      "name": "stack of cargo crates, two below and one on top",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "상자",
+        "항구"
+      ],
+      "desc": "쌓은 화물 상자(아래 둘·위 하나).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cutlass-rack",
+      "replacesKitId": "pi-cutlass-rack",
+      "name": "two crossed pirate cutlasses mounted on a wooden wall plaque",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "보물",
+        "벽걸이",
+        "칼"
+      ],
+      "desc": "나무 판에 X자로 건 해적 칼 둘. 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-dartboard",
+      "replacesKitId": "pi-dartboard",
+      "name": "round dartboard with red and cream segments and two darts stuck in it",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "wall_mounted",
+        "술집",
+        "벽걸이",
+        "다트"
+      ],
+      "desc": "다트판(붉은·흰 칸, 꽂힌 다트 둘). 술집 벽 앞면 위에 겹쳐 놓는다. 통행.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-dock-crane",
+      "replacesKitId": "pi-dock-crane",
+      "name": "wooden dock crane house with a plank roof seen from above, big treadwheel in fro",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "structure",
+        "기중기",
+        "항구"
+      ],
+      "desc": "부두 나무 기중기(판자 지붕 집·바퀴·팔·매단 상자). 방파제 가장자리.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-driftwood",
+      "replacesKitId": "pi-driftwood",
+      "name": "bleached driftwood log lying on the sand",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "debris",
+        "해변"
+      ],
+      "desc": "해변 유목(눕힌 통나무, 걸어 지나간다).",
+      "source": "today-cull"
+    }
+  ]
+}

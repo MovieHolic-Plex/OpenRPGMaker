@@ -1,0 +1,441 @@
+{
+  "code": "WL05",
+  "slug": "wl05_convoy_oasis_radio_arena",
+  "nameKo": "황무지 호송대·오아시스 수경장·라디오탑·투기장·고철 정비소",
+  "count": 50,
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "batches": {
+    "wl05_b01": {
+      "title": "황무지 무장 호송 차량·버기·연료탱크·수리 램프 (10)",
+      "items": [
+        {
+          "id": "wl-w05-cnv-bgy",
+          "nameKo": "철망·스파이크 장착 황무지 고속 사막 버기카",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stripped tubular-frame wasteland desert combat buggy with knobby tires, rusted roll-cage, and roof rack."
+        },
+        {
+          "id": "wl-w05-cnv-trk",
+          "nameKo": "장갑판 덧댄 황무지 중무장 보급 호송 트럭",
+          "w": 5,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Welded-steel armored wasteland convoy cargo truck fitted with spiked bumper, exhaust stacks, and fuel drums."
+        },
+        {
+          "id": "wl-w05-cnv-mtr",
+          "nameKo": "사이드카·짐가방 매단 황무지 개조 오토바이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rugged welded-scrap wasteland dirt motorcycle with bolted sidecar carrying jerrycans and rifle."
+        },
+        {
+          "id": "wl-w05-cnv-fue",
+          "nameKo": "녹슨 기름탱크·수동 펌프 황무지 야외 주유소",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Weathered steel wasteland fuel storage tank on timber blocks with hand-crank pump and rubber hose."
+        },
+        {
+          "id": "wl-w05-cnv-tir",
+          "nameKo": "수리용 타이어·스패너 쌓인 황무지 정비 피트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stack of dusty treaded truck tires beside a rusted floor jack, lug wrench, and oil drip pan."
+        },
+        {
+          "id": "wl-w05-cnv-eng",
+          "nameKo": "체인 호이스트에 매달린 녹슨 V8 엔진 수리틀",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Welded steel A-frame wasteland garage engine hoist suspending a grimy V8 motor block."
+        },
+        {
+          "id": "wl-w05-cnv-wld",
+          "nameKo": "산소통·용접 토치 적재한 고철 수리 용접 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-wheel scrap cart strapping rusted oxy-acetylene welding tanks, coiled hose, and welder mask."
+        },
+        {
+          "id": "wl-w05-cnv-bar",
+          "nameKo": "철조망·도로표지판 용접한 호송대 검문 차단기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Makeshift wasteland checkpoint barrier built from welded road signs, barbed wire, and sandbags."
+        },
+        {
+          "id": "wl-w05-cnv-sgn",
+          "nameKo": "해골·스패너 용접한 황무지 정비소 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tall welded-scrap wasteland garage signpost topped with a rusted wheel rim and painted wrench icon."
+        },
+        {
+          "id": "wl-w05-cnv-oil",
+          "nameKo": "정비 바닥 흩어진 검은 폐오일 얼룩·타이어 자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat dark spilled motor-oil slick and dusty tire skid tracks across cracked wasteland concrete.",
+          "decal": true
+        }
+      ]
+    },
+    "wl05_b02": {
+      "title": "황무지 오아시스 정수탑·풍력터빈·태양광·선인장·온실 (10)",
+      "items": [
+        {
+          "id": "wl-w05-oas-wtr",
+          "nameKo": "녹슨 철제 다리 위 황무지 귀중한 식수 정화탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Stilted rusted corrugated-metal wasteland water purification tower dripping clear cyan water into tank."
+        },
+        {
+          "id": "wl-w05-oas-wnd",
+          "nameKo": "폐비행기 날개 개조한 황무지 자가발전 풍력기",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall scavenged-steel lattice wasteland wind turbine spinning patched scrap-metal rotor blades."
+        },
+        {
+          "id": "wl-w05-oas-sol",
+          "nameKo": "금 간 패널 이어 붙인 황무지 태양광 충전대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angled salvaged blue photovoltaic solar array wired to weathered truck batteries on dusty frame."
+        },
+        {
+          "id": "wl-w05-oas-grh",
+          "nameKo": "비닐·철망 덮은 황무지 소중한 채소 수경 온실",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Patched plastic-and-rebar wasteland micro-greenhouse nurturing precious bright green tomato plants."
+        },
+        {
+          "id": "wl-w05-oas-cac",
+          "nameKo": "꽃 핀 황무지 거대 기둥 선인장 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Ribbed desert wasteland saguaro cactus cluster accented with thorny ridges and tiny amber desert blooms."
+        },
+        {
+          "id": "wl-w05-oas-tre",
+          "nameKo": "거칠게 뒤틀린 황무지 오아시스 생존 야자나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Gnarled wind-beaten wasteland oasis palm tree crowned with jagged dusty-green irregular fronds."
+        },
+        {
+          "id": "wl-w05-oas-pmp",
+          "nameKo": "지하수 끌어올리는 녹슨 주철 수동 펌프 우물",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered cast-iron hand water pump mounted over concrete cistern filling plastic water jugs."
+        },
+        {
+          "id": "wl-w05-oas-dry",
+          "nameKo": "빨래·가죽 물통 널린 오아시스 밧줄 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crooked pipe clothesline strung between scrap posts hanging patched desert cloaks and canteens."
+        },
+        {
+          "id": "wl-w05-oas-bth",
+          "nameKo": "그늘막 천 친 오아시스 식수 배급 카운터",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Tattered canvas-shaded corrugated-iron water rationing booth stacked with sealed blue water jugs."
+        },
+        {
+          "id": "wl-w05-oas-pdl",
+          "nameKo": "마른 땅에 귀하게 고인 오아시스 맑은 물웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat shallow desert oasis water puddle ringed by wet mud and tiny green grass tufts.",
+          "decal": true
+        }
+      ]
+    },
+    "wl05_b03": {
+      "title": "황무지 해적 라디오 송신탑·방송부스·레이더·지도탁자 (10)",
+      "items": [
+        {
+          "id": "wl-w05-rad-twr",
+          "nameKo": "빨간 경광등 깜빡이는 황무지 고철 라디오 송신탑",
+          "w": 3,
+          "h": 5,
+          "formClass": "C",
+          "brief": "Tall welded-rebar wasteland pirate radio broadcast tower bristling with dishes and glowing red beacon."
+        },
+        {
+          "id": "wl-w05-rad-dsk",
+          "nameKo": "진공관 앰프·마이크 놓인 해적 라디오 DJ 부스",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluttered scrap-wood wasteland radio broadcast desk packed with glowing vacuum tubes, dials, and mic."
+        },
+        {
+          "id": "wl-w05-rad-dsh",
+          "nameKo": "녹슨 철제 받침 위 기울어진 대형 위성 안테나",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Salvaged battered white-and-rust parabolic satellite dish bolted onto a reinforced concrete mount."
+        },
+        {
+          "id": "wl-w05-rad-gen",
+          "nameKo": "배기 연기 뿜는 황무지 디젤 비상 발전기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered olive-and-rust portable diesel generator chugging power cables to a radio shack."
+        },
+        {
+          "id": "wl-w05-rad-map",
+          "nameKo": "생존 구역 표시된 찢어진 지도·핀 전술 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Battered metal folding table spread with a tattered wasteland highway map marked with red pushpins."
+        },
+        {
+          "id": "wl-w05-rad-bat",
+          "nameKo": "자동차 배터리 6개 직렬 연결한 폐배터리 뱅크",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden crate rack wiring six salvaged car batteries together with heavy red-and-black jumper cables."
+        },
+        {
+          "id": "wl-w05-rad-spk",
+          "nameKo": "전봇대에 묶은 확성기 3구 마을 경보 스피커탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Leaning timber pole rigged with three weathered metal horn loudspeakers and tangled wire."
+        },
+        {
+          "id": "wl-w05-rad-rec",
+          "nameKo": "낡은 카세트·레코드 보관된 황무지 음악 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Salvaged steel shelf stuffed with dusty vinyl records, cassette tapes, and a working boombox."
+        },
+        {
+          "id": "wl-w05-rad-mon",
+          "nameKo": "초록 CRT 파형 뜨는 벽부착 구형 레이더 화면",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wall-mounted boxy retro-industrial CRT radar monitor glowing crisp green sweep lines.",
+          "hang": true
+        },
+        {
+          "id": "wl-w05-rad-wir",
+          "nameKo": "바닥에 얽혀 이어진 고압 전력·통신 케이블 뭉치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat snaking bundle of taped black-and-yellow power cords running across dusty concrete floor.",
+          "decal": true
+        }
+      ]
+    },
+    "wl05_b04": {
+      "title": "황무지 고철 투기장·철창·화로·경보종·전리품 기둥 (10)",
+      "items": [
+        {
+          "id": "wl-w05-arn-cge",
+          "nameKo": "가시 철조망 감긴 고철 투기장 철창 펜스 구간",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Rusted welded chain-link and steel-plate wasteland arena cage wall topped with razor wire."
+        },
+        {
+          "id": "wl-w05-arn-brz",
+          "nameKo": "드럼통 개조해 불타오르는 투기장 대형 화염 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Slotted rusted oil-drum wasteland arena brazier mounted on steel tripod roaring with orange flames."
+        },
+        {
+          "id": "wl-w05-arn-thr",
+          "nameKo": "자동차 시트·배기관 용접한 투기장 지배자 옥좌",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Imposing wasteland warlord throne welded from a red car bucket seat, chrome exhaust pipes, and skulls."
+        },
+        {
+          "id": "wl-w05-arn-rck",
+          "nameKo": "톱날 도끼·파이프 창 세워둔 투기장 무기 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Welded rebar arena weapon stand bristling with sawblade axes, spiked bats, and car-door shields."
+        },
+        {
+          "id": "wl-w05-arn-gon",
+          "nameKo": "가스통 매달아 만든 투기장 시작 알람 징틀",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Scrap steel A-frame suspending a cut oxygen-cylinder gong with an iron hammer striker."
+        },
+        {
+          "id": "wl-w05-arn-blc",
+          "nameKo": "폐판자·드럼통 엮어 만든 투기장 관중 계단석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Two-tier rickety wasteland arena spectator bleachers built from scavenged planks and steel beams."
+        },
+        {
+          "id": "wl-w05-arn-tot",
+          "nameKo": "녹슨 헬멧·타이어 꽂아 세운 전리품 승전 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall welded-pipe wasteland arena trophy totem impaled with dented helmets, chains, and tattered flags."
+        },
+        {
+          "id": "wl-w05-arn-bth",
+          "nameKo": "승률 적힌 칠판·병뚜껑 쌓인 투기장 내기 부스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Corrugated-iron wasteland betting stall with chalked odds board and jars of bottle-cap currency."
+        },
+        {
+          "id": "wl-w05-arn-lgt",
+          "nameKo": "자동차 헤드라이트 묶어 만든 투기장 투광등 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "C",
+          "brief": "Tall scrap-pipe stadium pole rigged with four salvaged car headlights blazing warm beams."
+        },
+        {
+          "id": "wl-w05-arn-mrk",
+          "nameKo": "투기장 모래 바닥 붉은 페인트 원형 결투선",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Flat faded crimson spray-painted circular arena battle ring on cracked desert sand.",
+          "decal": true
+        }
+      ]
+    },
+    "wl05_b05": {
+      "title": "황무지 지하 벙커·교역 주점·물물교환대·의료 텐트 (10)",
+      "items": [
+        {
+          "id": "wl-w05-bnk-bar",
+          "nameKo": "폐차 보닛 개조한 황무지 생존자 주점 바 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Improvised wasteland saloon bar topped with a battered turquoise car hood, bottles, and lantern."
+        },
+        {
+          "id": "wl-w05-bnk-dor",
+          "nameKo": "원형 핸들·방사능 마크 중장갑 지하 벙커 방폭문",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Heavy weathered yellow-and-slate steel bunker blast door with central spoked locking wheel."
+        },
+        {
+          "id": "wl-w05-bnk-med",
+          "nameKo": "천막 아래 링거·약품상자 갖춘 황무지 야전 진료대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Patched canvas field-medic cot beside an IV pole, rusted red-cross kit, and surgical lamp."
+        },
+        {
+          "id": "wl-w05-bnk-trd",
+          "nameKo": "통조림·탄약·부품 교환하는 황무지 물물교환 가판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scrap-wood barter stall crowded with tin cans, salvaged gears, gas masks, and hanging scales."
+        },
+        {
+          "id": "wl-w05-bnk-fir",
+          "nameKo": "드럼통 화덕 위 꼬치·수프 끓이는 생존자 캠프",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cut oil-drum wasteland campfire glowing warm coals beneath a soot-blackened stew pot."
+        },
+        {
+          "id": "wl-w05-bnk-bed",
+          "nameKo": "철제 프레임·누비 이불 벙커 생존자 2층 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Rusted olive steel bunker double bunk bed piled with patched gray blankets and ammo box."
+        },
+        {
+          "id": "wl-w05-bnk-lkr",
+          "nameKo": "방독면·공구·비상식량 담긴 찌그러진 벙커 사물함",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Dented olive-drab steel vault locker cracked open showing a gas mask, crowbar, and ration tins."
+        },
+        {
+          "id": "wl-w05-bnk-fil",
+          "nameKo": "지하 벙커 공기 정화용 대형 HEPA 환기 필터 유닛",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Boxy industrial gray bunker air-scrubber machine with spinning fan grille and glowing green gauge."
+        },
+        {
+          "id": "wl-w05-bnk-bnt",
+          "nameKo": "실종자·교역 정보 붙은 녹슨 철판 마을 게시판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bolted scrap-iron settlement bulletin board covered with faded notes, maps, and bounties.",
+          "hang": true
+        },
+        {
+          "id": "wl-w05-bnk-rug",
+          "nameKo": "패치워크 낡은 담요 이어 붙인 벙커 바닥 깔개",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat stitched dusty patchwork cloth floor mat laid over cracked bunker concrete.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

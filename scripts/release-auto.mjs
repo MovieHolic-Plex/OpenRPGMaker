@@ -29,6 +29,7 @@ import { join } from "node:path";
 import { buildReleaseSections, bumpVersion, collectReleaseItems, decideReleaseKind, enrichReleaseItems, renderReleaseNotes } from "./lib/releaseNotes.mjs";
 import { bumpManifestVersion, changelogEntryFor, ghReleaseCreateArgs, gitAnnotateTagArgs, localDate, writeChangelog, writeReleaseNotesFile } from "./lib/releaseFiles.mjs";
 import { highestReleaseTag } from "./lib/releaseAssets.mjs";
+import { isManifestDiffOnlyRootVersion, selectShippedAppFiles } from "./lib/releaseGate.mjs";
 
 const PROPOSE_BRANCH = "release/next";
 const PROPOSE_BRANCH_TITLE = "release/next";
@@ -214,7 +215,28 @@ function propose(args) {
   const commits = commitsSince(base, tag);
   if (commits.length === 0) return { step: "propose", result: `${tag ?? "태그"} 이후 커밋 없음` };
 
-  const kind = args.kind ?? decideReleaseKind(commits);
+  let hasShippedAppChanges = false;
+  if (tag) {
+    const rawDiff = git(["diff", "--name-only", `${tag}..${base}`], { allowFailure: true });
+    if (rawDiff !== null) {
+      const changedFiles = rawDiff.split("\n").map((line) => line.trim()).filter(Boolean);
+      let packageManifestDiffOnlyVersion = true;
+      let lockfileDiffOnlyVersion = true;
+      if (changedFiles.includes("package.json")) {
+        const beforePkg = git(["show", `${tag}:package.json`], { allowFailure: true });
+        const afterPkg = git(["show", `${base}:package.json`], { allowFailure: true });
+        packageManifestDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforePkg, afterPkg);
+      }
+      if (changedFiles.includes("package-lock.json")) {
+        const beforeLock = git(["show", `${tag}:package-lock.json`], { allowFailure: true });
+        const afterLock = git(["show", `${base}:package-lock.json`], { allowFailure: true });
+        lockfileDiffOnlyVersion = isManifestDiffOnlyRootVersion(beforeLock, afterLock);
+      }
+      hasShippedAppChanges = selectShippedAppFiles(changedFiles, { packageManifestDiffOnlyVersion, lockfileDiffOnlyVersion }).length > 0;
+    }
+  }
+
+  const kind = args.kind ?? decideReleaseKind(commits, { hasShippedAppChanges });
   if (!kind) return { step: "propose", result: "낼 만한 변경 없음(문서·테스트·잡무만)" };
 
   // 긴 브랜치 병합이 package.json 버전을 태그보다 뒤로 되돌리면(실측 #1818 → 0.53.0, 태그는 v0.54.0)

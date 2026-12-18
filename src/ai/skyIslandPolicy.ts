@@ -1,6 +1,5 @@
-// 하늘섬(sky_island) 조수 연결 — 하늘섬·구름 위·비공정·떠 있는 섬 요청이 이 번들 칩셋과 구성 도구(compose_sky_island_map)로 가게 한다.
-// campusPolicy·gothicPolicy 와 같은 모양(대상 판정 + 포인터 줄 + 상세 줄 + 의도 노트)이다. 칩셋이 프로젝트에 «있을 때만» 길이 열린다 — 없으면 아무 줄도 붙지 않는다.
-// 주의: 이 파일의 노트·문장은 모델 지시문(task)에 실린다 — PAW 전용 게이트 낱말(현대·모던·modern)을 쓰지 않는다.
+// 하늘섬(sky_island) 조수 연결 — 자연어 키워드 정규식 추측을 제거하고,
+// 대상 맵 타일셋·명시적 칩셋 ID·구조화 선언(declare_turn.world)만 사용한다.
 
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
 import type { Project, TilesetDef } from "@/project/types";
@@ -12,22 +11,17 @@ export function isSkyIslandTilesetDef(tileset: Pick<TilesetDef, "image"> | undef
   return tileset?.image.type === "bundled" && tileset.image.id === SKY_ISLAND_TEXTURE;
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_SKY_RE = /sky[_-]?island|oprn-sky|하늘섬\s*(?:칩셋|타일셋)/iu;
-/** 하늘섬 풍경 낱말 — 하늘섬·공중섬·부유섬·떠 있는 섬·구름 위·구름 섬·비공정·비행선. */
-const SKY_WORD_RE = /하늘\s*섬|공중\s*(?:섬|도시|정원|마을)|부유\s*(?:섬|대륙|도시)|떠\s*(?:있는|다니는)\s*(?:섬|마을|도시|신전)|구름\s*(?:위|섬|바다|마을|신전|정원)|구름\s*속|천공\s*(?:섬|도시)|비공정|비행선|하늘\s*(?:마을|신전|부두|항구|정원)|floating\s+island|sky\s*island|airship|cloud\s+(?:island|temple|village)/iu;
-/** 단독 «구름» — 다른 칩셋 낱말 없이 «구름 …» 장소를 말할 때만(구름다리·먹구름 날씨는 아니다). */
-const CLOUD_PLACE_RE = /구름(?!다리|\s*낀|\s*많|\s*효과|\s*그림자)/u;
-const NOT_SKY_RE = /날씨|일기|기상|먹구름|비구름|구름\s*(?:효과|파티클|애니메이션)/u;
+const SKY_ID_TOKENS = ["sky_island", "sky-island", "oprn-sky"] as const;
 
 export function namesSkyIslandTileset(text: string | undefined): boolean {
-  return !!text && NAMES_SKY_RE.test(text);
+  if (!text) return false;
+  const low = text.toLowerCase();
+  return SKY_ID_TOKENS.some((t) => low.includes(t));
 }
 
-/** 하늘섬 풍경·장소를 말한 문장인가. */
-export function describesSkyIsland(text: string | undefined): boolean {
-  if (!text || NOT_SKY_RE.test(text)) return false;
-  return SKY_WORD_RE.test(text) || (CLOUD_PLACE_RE.test(text) && /(?:신전|마을|섬|정원|성|부두|집|만들|지어)/u.test(text));
+/** 자연어 키워드 정규식 판정을 제거했다 — 세계/칩셋 선택은 declare_turn.world 또는 명시적 칩셋 ID로 한다. */
+export function describesSkyIsland(_text: string | undefined): boolean {
+  return false;
 }
 
 /** 프로젝트가 sky_island 번들 칩셋을 갖고 있는가. */
@@ -42,30 +36,29 @@ export interface SkyIslandTarget {
   /** 대상 맵이 이미 sky_island 면 그 맵 — 아니면 새 맵을 만든다. */
   readonly mapId?: string;
   readonly lived?: boolean;
-  /** 문장에서 읽은 구성 종류(compose_sky_island_map style). */
+  /** 구성 종류(compose_sky_island_map style). */
   readonly style: SkyIslandStyleHint;
 }
 
-const INDOOR_RE = /실내|안쪽|내부|선실|객실|조타실|방(?=\s|을|이|$|\.)|interior|cabin|inside/iu;
-/** 문장에서 구성 종류를 고른다. 실내 낱말이 있거나 의도 선언이 실내면 방 넷 중 하나. */
+const SKY_INDOOR_STYLES: readonly SkyIslandStyleHint[] = ["room-cabin", "room-observatory", "room-shrine", "room-cottage"];
+const SKY_OUTDOOR_STYLES: readonly SkyIslandStyleHint[] = ["dock", "shrine", "archipelago", "village"];
+
+/** 명시적 style id 가 텍스트에 있으면 반환하고, 아니면 실내/야외 기본값을 반환한다. */
 export function skyIslandStyleFor(text: string, interior: boolean): SkyIslandStyleHint {
-  if (interior || INDOOR_RE.test(text)) {
-    if (/비공정|비행선|선실|조타|airship|cabin/iu.test(text)) return "room-cabin";
-    if (/천문|별|망원경|observatory/iu.test(text)) return "room-observatory";
-    if (/신전|사당|제단|성소|shrine|temple/iu.test(text)) return "room-shrine";
+  const low = text.toLowerCase();
+  if (interior) {
+    for (const style of SKY_INDOOR_STYLES) if (low.includes(style)) return style;
     return "room-cottage";
   }
-  if (/비공정|비행선|부두|선착장|정박|항구|잔교|airship|dock|harbor|pier/iu.test(text)) return "dock";
-  if (/신전|사당|제단|성소|shrine|temple/iu.test(text)) return "shrine";
-  if (/섬\s*(?:들|여러|사슬|군도)|군도|여러\s*섬|섬\s*(?:넷|네\s*개|셋|세\s*개)|다리로\s*(?:잇|이어|연결)|archipelago|chain/iu.test(text)) return "archipelago";
+  for (const style of SKY_INDOOR_STYLES) if (low.includes(style)) return style;
+  for (const style of SKY_OUTDOOR_STYLES) if (low.includes(style)) return style;
   return "village";
 }
 
 /**
  * 이 요청이 하늘섬 칩셋 작업인가.
  *  - 대상 맵이 이미 sky_island 면 그 맵(생성·수정만).
- *  - 아니면 «생성» 요청이 칩셋 이름을 부르거나 하늘섬·구름 위·비공정을 말했을 때 새 맵 — **프로젝트에 칩셋이 있을 때만**.
- * 호출자는 jp_city·고딕이 이미 잡았으면 부르지 않는다.
+ *  - 아니면 생성 요청이 명시적 칩셋 ID(sky_island)를 부른 경우 — 프로젝트에 칩셋이 있을 때만.
  */
 export function skyIslandTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
@@ -80,7 +73,7 @@ export function skyIslandTargetFor(
   const map = mapId ? project.maps[mapId] : undefined;
   if (map && isSkyIslandTilesetDef(project.tilesets[map.tilesetId])) return { mapId: map.id, lived, style: skyIslandStyleFor(text, intent.space === "interior") };
   if (intent.mode !== "create") return null;
-  if (!NAMES_SKY_RE.test(text) && !describesSkyIsland(text)) return null;
+  if (!namesSkyIslandTileset(text)) return null;
   return { style: skyIslandStyleFor(text, intent.space === "interior") };
 }
 
@@ -95,7 +88,7 @@ export const SKY_ISLAND_EXPOSED_TOOLS: readonly string[] = [
   "list_tileset_objects", "stamp_tileset_object", "check_reachability", "show_map_region", "ask_tileset_change",
 ];
 
-/** 시스템 프롬프트 한 줄 — 칩셋이 **프로젝트에 있을 때만** 붙는다. */
+/** 시스템 프롬프트 한 줄 — 칩셋이 프로젝트에 있을 때만 붙는다. */
 export const SKY_ISLAND_POINTER_LINE =
   "하늘섬·공중섬·떠 있는 섬·구름 위 신전·비공정 부두 풍경은 번들 칩셋 sky_island 로 짓는다: 새 맵 create_map tilesetId:\"sky_island\" 로 만들고, "
   + "그다음 compose_sky_island_map({style, seed}) 한 번으로 섬·건물·다리·소품을 함께 깐다 — style: village 마을 · shrine 신전 섬 · dock 비공정 부두 · archipelago 섬 사슬 · room-cottage/room-shrine/room-cabin/room-observatory 실내. "

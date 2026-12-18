@@ -7,7 +7,7 @@ import type { FinishStage } from "../types";
 import type { PlaceRecord } from "../../shared/types";
 import { walkBlueprint } from "../../story/blueprint";
 import { blueprintMapFor } from "../../story/blueprintPathNames";
-import { isIndoorMap, placeTypeFromName } from "../../place/placeGuess";
+import { isIndoorMap, placeFactKey, placeSpecFor } from "../../place/placeGuess";
 import { isBareTileMap, isPlaceholderMap, moveBareEvents } from "../../blankStart";
 
 const inside = (t: string | undefined) => t === "interior" || t === "house";
@@ -40,7 +40,8 @@ export const stage: FinishStage = {
     const notes: string[] = [];
     let project = project0;
     for (const place of missing) {
-      const want = placeTypeFromName(place);
+      // 그 장소에 모델이 적은 종류(make_place 명세 · 청사진 종류)만 본다 — 이름 낱말로 실내/바깥을 짐작하지 않는다.
+      const want = placeSpecFor(place, project, session.placeFacts.get(placeFactKey(place)))?.type;
       const fits = (c: { mapId: string; indoor: boolean }) => want === undefined || inside(want) === c.indoor;
       // 어느 맵이 그 장소인가 — ① 이름이 겹치는 맵 ② 시작 맵(모델이 시작 맵 위에 장소를 지어 옛 이름이 청사진에 남은 경우, vm8)
       // ③ 남은 장소·후보가 하나씩뿐일 때 그 맵. 그 밖에는 잇지 않는다(남은 장소는 자동 짓기가 모델 설계로 짓는다).

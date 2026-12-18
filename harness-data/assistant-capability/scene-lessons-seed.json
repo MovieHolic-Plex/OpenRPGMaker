@@ -1344,7 +1344,9 @@
    "id": "ending-respects-closed-cafe",
    "label": "닫힌 찻집 앞에서 만나는 사이로 후일담을 맞춘다",
    "port": 19578,
-   "lessons": ["ending-reflects-playable-events"],
+   "lessons": [
+    "ending-reflects-playable-events"
+   ],
    "prompt": "마오가 퇴근길에 리리와 마주치는 짧은 후일담을 만들어 줘. 찻집은 영업이 끝나 들어갈 수 없어. 좋은 엔딩에서 두 사람이 어디서 인사를 나누는지 보여 줘.",
    "requirements": [
     "the best ending places Mao and Lily outside the cafe and does not call Mao a cafe regular",
@@ -1355,7 +1357,9 @@
    "id": "playable-wake-with-room-tone",
    "label": "환경음만 남는 기상 장면과 보이는 현관",
    "port": 19579,
-   "lessons": ["free-movement-with-ambient-audio"],
+   "lessons": [
+    "free-movement-with-ambient-audio"
+   ],
    "prompt": "주인공이 원룸에서 눈을 뜨고 한마디 한 뒤 바로 움직일 수 있게 해 줘. 냉장고 소리는 현관의 전단지를 읽을 때까지 나고, 복도 끝이 현관이라는 건 대사로만 알려 줘.",
    "requirements": [
     "free movement starts before examining the flyer and while room tone loops on the BGS channel",
@@ -1367,7 +1371,10 @@
    "id": "konbini-shift-landmarks",
    "label": "편의점 근무 브리핑과 행인 대화",
    "port": 19580,
-   "lessons": ["shift-workplace-landmarks", "walker-action-dialogue"],
+   "lessons": [
+    "shift-workplace-landmarks",
+    "walker-action-dialogue"
+   ],
    "prompt": "편의점 첫 근무에 계산대, 상자 진열, 분리수거 일을 만들어 줘. 점장이 첫 브리핑에서 상자와 분리수거함 위치를 매장 안의 눈에 띄는 물건을 기준으로 한 문장으로 알려 줘. 밖에서 돌아다니는 행인은 부딪혀도 말을 시작하지 않고, 결정 키로 말을 걸 때만 대답하게 해 줘.",
    "requirements": [
     "The opening shift dialogue points to the actual stocking and recycling interaction cells using visible landmarks",
@@ -1380,7 +1387,10 @@
    "id": "konbini-unfinished-task-reminders",
    "label": "편의점에서 미완료 업무 위치만 다시 묻기",
    "port": 19581,
-   "lessons": ["shift-workplace-landmarks", "switch-gated-task-reminders"],
+   "lessons": [
+    "shift-workplace-landmarks",
+    "switch-gated-task-reminders"
+   ],
    "prompt": "편의점 첫 근무 브리핑 뒤에도 점장이나 히나한테 다시 말을 걸면 남은 업무의 위치를 알려 줘. 상자는 왼쪽 진열대 사이, 분리수거함은 입구 왼쪽이야. 둘 중 어느 쪽을 먼저 끝내든 끝낸 업무의 위치는 그 뒤로 말하지 마. 기존 업무나 지도를 바꾸지 말고 대사만 추가해 줘.",
    "requirements": [
     "Both speakers repeat both locations before either task is done",
@@ -1393,7 +1403,11 @@
    "id": "fallen-star-overhaul-systems-and-dialogue",
    "label": "관찰 수첩·멀티 엔딩·구어체 대사 개편",
    "port": 19582,
-   "lessons": ["bestiary-weakness-discovery", "multi-ending-branch-wiring", "natural-korean-dialogue"],
+   "lessons": [
+    "bestiary-weakness-discovery",
+    "multi-ending-branch-wiring",
+    "natural-korean-dialogue"
+   ],
    "prompt": "JRPG 프로젝트에 관찰 수첩(도감)을 켜서 적과 만났을 때·약점을 맞혔을 때·쓰러뜨렸을 때 항목이 차례로 열리게 하고, 마지막 렌즈실 이벤트에서 선택지와 진행 스위치에 따라 진 엔딩·보통 엔딩·분기 엔딩 세 갈래로 이어지게 해 줘. 대사는 '~군', '~구먼', '~일 뿐' 같은 번역체 대신 인물마다 자연스러운 한국어 구어체로 써 줘.",
    "requirements": [
     "system.bestiary is enabled with seen, weakness, and defeated sections linked to reachable enemy ids",
@@ -1406,7 +1420,10 @@
    "id": "fallen-star-indoor-furniture-clearance",
    "label": "실내 공방 NPC·대형 천문대 기물 충돌 정렬",
    "port": 19583,
-   "lessons": ["npc-workbench-clearance", "tall-centerpiece-barrel-blocking"],
+   "lessons": [
+    "npc-workbench-clearance",
+    "tall-centerpiece-barrel-blocking"
+   ],
    "prompt": "실내 공방 장인 NPC가 작업대 타일 위에 겹쳐 서 있지 않도록 앞쪽 빈 바닥 칸으로 옮기고, 천문대 대형 망원경 경통(행 8~9) 뒤쪽 좁은 틈으로 플레이어가 걸어 들어가 책장과 겹치지 않도록 통행 차단을 배치해 줘.",
    "requirements": [
     "Workshop artisan NPC stands on an open floor tile in front of the workbench without overlapping upper furniture tiles",
@@ -1414,6 +1431,188 @@
     "Existing indoor exits, dialogues, and craft shop triggers remain intact"
    ],
    "lint0": []
+  },
+  {
+   "id": "field-command-sluice-moat-and-giant-boss",
+   "label": "수문 해자 연쇄 감전과 3×3 룬 거신병 현장 커맨드 결전",
+   "port": 19584,
+   "lessons": [
+    "field-command-water-chain",
+    "giant-boss-3x3-multiparts",
+    "change-tile-sluice-gate"
+   ],
+   "prompt": "수문 해자 맵과 봉인 제단 맵을 이어서 심리스 현장 커맨드 전투로 꾸며 줘. 수문 해자에는 전도성 얕은 물 도랑과 돌기둥 엄폐물을 깔고 바위 대게·전기 뱀장어 편대를 배치한 뒤, 레버를 당기면 차단석 타일이 길로 열리게 해 줘. 봉인 제단에는 3×3 거대 보스 『태고의 룬 거신병』을 다부위 파괴·과부하 차징 브레이크 사양으로 세우고 3인 삼각 합체기까지 쓸 수 있게 해 줘.",
+   "requirements": [
+    "system.fieldCommand is enabled with terrainPhysics preset, conductive shallow water cells (waterDepth=1), and solid cover pillars",
+    "the sluice lever executes changeTile to open the blocked bridge cells and sets a persistent switch",
+    "the sanctum boss uses a 3x3 native giant boss walking charset with fieldBoss multi-part and charge-lock configuration while party actors learn 2- and 3-hero spatial combo skills"
+   ],
+   "lint0": [
+    "scene-map-no-bgm",
+    "scene-transfer-pair"
+   ]
+  },
+  {
+   "id": "editorial-multilingual-opening-restraint",
+   "label": "담백한 다국어 에디토리얼 오프닝 연출",
+   "port": 19585,
+   "lessons": [
+    "editorial-opening-no-bottom-bar",
+    "multilingual-vertical-horizontal-auto",
+    "focal-camera-border-safe",
+    "airy-serif-title-no-scrim"
+   ],
+   "prompt": "과한 빛기둥·블룸·하단 검은 자막 띠 없이 담백한 서정 오프닝을 만들어 줘. 한국어·일본어는 여백에 명조체 세로쓰기로 한 글자씩 잔잔하게 뜨고, 영어는 자동으로 가로 에디토리얼 세리프로 뜨며, 카메라는 그림의 핵심 피사체를 검은 테두리 없이 따라가고, 마지막 타이틀은 어두운 배경 박스 없이 하늘 여백 위에 깔끔하게 얹어 줘.",
+   "requirements": [
+    "compose_opening uses letterbox:0, editorialText with writingMode:'auto' and reveal:'glyph-fade', and no bottom letterbox captions bar",
+    "cameraFocus uses normalized 0..1 focal points clamped to zero black borders and matches each shot's visual subject",
+    "title shot uses titleStyle:'airy-serif' with no dark title-scrim rectangle and keeps at least one silent breathing shot",
+    "editorialText optionally applies backdrop ('wash' or 'paper-strip') only when placed over visually busy art while leaving open skies clean ('none')"
+   ],
+   "lint0": []
+  },
+  {
+   "id": "dialogue-style-vnlook-and-expression-override",
+   "label": "대사창 프리셋 전환(vnLook 충돌 해제)·표정 흉상·우측 시선 정렬",
+   "port": 19586,
+   "lessons": [
+    "dialogue-style-clears-vnlook-conflict",
+    "changeface-expression-not-shadowed-by-appearance",
+    "right-side-uploaded-bust-faces-inward"
+   ],
+   "prompt": "이 프로젝트의 대사창을 도트 반투명 영화창(pixel-cinematic)으로 바꾸고, 주인공의 대화 장면에 표정 흉상(smug·wistful)을 차례로 띄워 줘. 오른쪽에 서는 업로드 흉상은 바깥 벽을 보지 말고 안쪽 대화 상대를 보게 맞춰 줘.",
+   "requirements": [
+    "system.dialogueStyle is set to 'pixel-cinematic' and conflicting meta.oprnVnLook is cleared so pixel-cinematic actually renders",
+    "changeFace commands switching expressions do not get shadowed by appearanceId default slot (either explicit resourceId without conflicting appearanceId, or appearanceId with expression)",
+    "Right-side uploaded busts face inward toward the dialogue partner via meta.nativeGaze or flipHorizontally:true",
+    "scene-vnlook-overrides-dialogue-style and scene-changeface-shadowed-resource lint warnings are 0"
+   ],
+   "lint0": [
+    "scene-vnlook-overrides-dialogue-style",
+    "scene-changeface-shadowed-resource",
+    "scene-bust-faces-away"
+   ]
+  },
+  {
+   "id": "farewell-party-disband-and-river-door-polish",
+   "label": "이별 후 파티 해산·강 직선화·건물 문 타일 복구",
+   "port": 19587,
+   "lessons": [
+    "party-disband-after-farewell-cutscene",
+    "river-orthogonal-no-diagonal-stair-seam",
+    "building-transfer-matches-visible-door-tile"
+   ],
+   "prompt": "다리 이별 장면이 끝나고 주인공이 혼자 숲으로 떠날 때 동료들이 파티에서 실제로 빠지게 해 줘. 숲과 다리 맵의 강이 대각선 계단처럼 끊어지지 않게 직교로 다듬고, 서점 출입구에는 문 타일이 보이고 바로 앞 칸에서 자연스럽게 입장되게 해 줘.",
+   "requirements": [
+    "Farewell cutscene removes departing companions via changeParty(remove) before transitioning to the solo map",
+    "Water/river tiles form orthogonal spans without diagonal checkerboard stair seams (scene-river-diagonal-seam is 0)",
+    "Building entrance transfer aligns with a visible door tile and passable doorstep without overwritten wall tiles"
+   ],
+   "lint0": [
+    "scene-river-diagonal-seam",
+    "scene-transfer-off-door"
+   ]
+  },
+  {
+   "id": "monochrome-flashback-and-ending-hygiene",
+   "label": "인게임 흑백 회상 맵 왕복·엔딩 암전/중복 에필로그 방지",
+   "port": 19588,
+   "lessons": [
+    "ingame-monochrome-flashback-roundtrip",
+    "no-fadeout-before-ending-card",
+    "no-duplicate-ending-epilogue"
+   ],
+   "prompt": "주점 대화 도중 전용 흑백 회상 맵(폭 28칸, 흑백 필름 후처리)으로 잠시 이동해 짧은 컷신을 보여 준 뒤 주점으로 복귀해 대화를 이어 가게 해 줘. 마지막 엔딩 이벤트는 에필로그 그림과 독백을 띄운 뒤 검은 암전이나 에필로그 중복 재생 없이 엔딩 카드로 자연스럽게 넘어가게 해 줘.",
+   "requirements": [
+    "Flashback map is at least 28 tiles wide with grayscale/film postFx and returns to the exact tavern coordinates with switch-gated resume page",
+    "Ending event does not fadeOut before triggerEnding when an ending card is configured (scene-ending-under-fade is 0)",
+    "If the event already plays showPicture + epilogue narration, endings[].epilogue is empty so it does not replay twice (scene-ending-duplicate-epilogue is 0)"
+   ],
+   "lint0": [
+    "scene-ending-under-fade",
+    "scene-ending-duplicate-epilogue",
+    "scene-map-smaller-than-screen"
+   ]
+  },
+  {
+   "id": "shop-counter-prop-alignment-and-portrait-clear",
+   "label": "상점 카운터 3칸·2칸 기물 정렬·초상화 해제·Z 조사 명칭",
+   "port": 19589,
+   "lessons": [
+    "shop-counter-front-trigger-no-invisible-wall",
+    "portrait-explicit-clear-and-right-edge-flip",
+    "clean-player-facing-event-names"
+   ],
+   "prompt": "서점 실내에서 점원을 카운터 뒤에 세우고 손님이 카운터 앞 3칸 어디서나 말 걸 수 있게 하되, 바닥 통로를 투명 벽으로 막지 마. 책장·벽시계 등 가구 4종에 짧은 한국어 명칭으로 조사 대사를 붙이고, 영웅 대사에서 초상 없는 점원으로 넘어갈 때 이전 흉상이 남지 않게 해 줘.",
+   "requirements": [
+    "Clerk stands behind counter (y-2) and talk triggers sit on counter tiles (y), leaving the customer floor row (y+1) walkable",
+    "At least 4 inspectable interior props have concise player-facing Korean event.name values (scene-event-name-dev-note is 0)",
+    "Switching from hero portrait to portraitless clerk clears face via changeFace({resourceId:''}) with no lingering bust"
+   ],
+   "lint0": [
+    "scene-event-name-dev-note",
+    "scene-examine-unreachable"
+   ]
+  },
+  {
+   "id": "soulslike-boss-commitment-and-bonfire-arena",
+   "label": "소울라이크 하드코어 보스전(3단 선후딜·롤캐치·엇박 콤보·에스트·화톳불)",
+   "port": 19590,
+   "lessons": [
+    "soulslike-ruleset-3stage-commitment-and-rollcatch",
+    "boss-combo-chain-delay-feint-and-estus-punish",
+    "fog-gate-no-combat-pause-and-bonfire-bloodstain"
+   ],
+   "prompt": "이 게임을 엘든링·다크소울 같은 소울라이크 고난도 실시간 액션 보스전(ruleset: soulslike)으로 설정해 줘. 바닥 빨간 장판을 끄고 도트 예비동작(spriteTell), 에스트 병 4회(H키), 전투 중 메뉴 노포즈, 화톳불 부활을 켜고, 심층 보스방에 2연타 연계(comboNextIndex)와 엇박 페인트(delayFeint), 에스트 회복 사냥 추격기(healPunish)를 가진 거대 보스를 배치해 줘.",
+   "requirements": [
+    "system.actionCombat.ruleset is 'soulslike' with telegraphStyle 'spriteTell', noCombatPause true, bonfireRespawn true, and estusMaxCharges >= 3",
+    "Boss enemy has boss:true, maxPoise >= 80, attack with comboNextIndex or lungeTiles, and extraAttacks including delayFeint or healPunish",
+    "Boss arena map has actionCombat:true and actionArena configured so mindless mash strategy loses while disciplined dodge/punish strategy can win"
+   ],
+   "lint0": [
+    "scene-event-name-dev-note"
+   ]
+  },
+  {
+   "id": "portrait-mode-consistency-and-battle-busts",
+   "label": "대화·전투·메뉴 흉상 규격 통일 및 1:1 걷기 칩 정합",
+   "port": 19591,
+   "lessons": [
+    "bust-matches-chip",
+    "portrait-mode-single-standard",
+    "battle-event-speaker-portrait"
+   ],
+   "prompt": "작은 왕국 광장 맵에 파티원 둘(기사 주인공·마도사 동료)과 대장장이·여관 주인 NPC 를 배치하고, 광장 끝 보스 심문관과 싸우는 이벤트 전투를 만들어 줘. 필드 대화, 상점/여관 인사, 파티 메뉴 얼굴, 보스전 라운드 1·체력 50% 이하 전투 중 대사(battleEventPages) 모두 48px 네모 얼굴이 섞이지 않고 걷기 칩과 1:1로 일치하는 흉상(-bust-base)만 일관되게 뜨게 해 줘.",
+   "requirements": [
+    "Every NPC and party actor uses a 1:1 matching walking charset and -bust-base portrait with zero 48x48 face-cell portraits mixed in",
+    "Party actors' database faceResourceId matches their dialogue bust set and renders cleanly in the party menu",
+    "Boss troop battleEventPages lines for named speakers include matching changeFace bust commands (scene-portrait-mode-mixed is 0)"
+   ],
+   "lint0": [
+    "scene-portrait-mode-mixed",
+    "scene-dialogue-position-mixed"
+   ]
+  },
+  {
+   "id": "pokemon-like-center-pc-and-adaptive-rival",
+   "label": "포켓몬풍 회복 센터·PC 보관함·블랙아웃·상성 라이벌",
+   "port": 19592,
+   "lessons": [
+    "monster-center-pc-blackout",
+    "adaptive-counter-rival",
+    "overworld-location-banner-grass-vfx"
+   ],
+   "prompt": "몬스터 수집 게임의 시작 마을과 회복 센터 실내, 1번길 맵을 만들어 줘. 연구소에서 풀/불/물 스타터 중 하나를 고르면 라이벌이 주인공 스타터의 약점을 찌르는 상성 스타터로 대결하게 해 줘. 회복 센터에는 place_monster_center 로 볼 줄·섬광 회복과 블랙아웃 귀환 체크포인트를 걸고, 바로 옆에 place_monster_pc 로 몬스터 보관함 PC를 놓아 줘. 맵 전환 자동 지역명 표지판(autoLocationBanner)과 풀숲 걸음 잎사귀 흔들림(tallGrassRustle)도 켜 줘.",
+   "requirements": [
+    "system.monsterCollection is true, system.battleUiStyle is 'pokemon', system.autoLocationBanner is true, and system.tallGrassRustle is true",
+    "system.gameOver has presentation 'blackout' with recoveryFallback pointing to the monster center",
+    "Monster center map has both a place_monster_center nurse (with checkpointLabel) and a place_monster_pc terminal opening monster-box",
+    "Starter selection switches branch the rival battle troop so the rival uses the type-advantaged counter starter"
+   ],
+   "lint0": [
+    "scene-event-name-dev-note",
+    "scene-transfer-pair"
+   ]
   }
  ]
 }

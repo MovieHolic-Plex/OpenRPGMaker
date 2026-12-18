@@ -1,0 +1,267 @@
+{
+  "batchId": "jp_city-b23",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b23.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b23",
+  "items": [
+    {
+      "id": "jp-in-wh-rolling-door",
+      "replacesKitId": "jp-in-wh-rolling-door",
+      "name": "창고 대형 셔터(닫힘)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "항만 창고",
+        "倉庫",
+        "창고",
+        "던전",
+        "부두",
+        "셔터"
+      ],
+      "desc": "하역장 쪽으로 난 3칸 폭 대형 강철 셔터(닫힘). 위 셔터 박스, 가로 골 살, 맨 아래 노랑·검정 빗금 띠. 열리지 않는다 — 옆의 쪽문으로 드나든다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-zaisu-e",
+      "replacesKitId": "jp-in-zaisu-e",
+      "replacesSpecId": "zaisu-e",
+      "name": "좌의자(동향)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "화실",
+        "거실"
+      ],
+      "desc": "다리 없는 좌의자 동향 1칸 — 등받이 단면이 서쪽 세로 막대, 앉는 판이 동쪽.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-zaisu-n",
+      "replacesKitId": "jp-in-zaisu-n",
+      "replacesSpecId": "zaisu-n",
+      "name": "좌의자(북향)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "화실",
+        "거실"
+      ],
+      "desc": "다리 없는 좌의자 북향 1칸 — 등받이 뒷면이 남쪽 앞에 서고 앉는 판 윗면이 보인다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-zaisu-w",
+      "replacesKitId": "jp-in-zaisu-w",
+      "replacesSpecId": "zaisu-w",
+      "name": "좌의자(서향)",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "화실",
+        "거실"
+      ],
+      "desc": "다리 없는 좌의자 서향 1칸 — 등받이 단면이 동쪽 세로 막대, 앉는 판이 서쪽.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-inaka-bicycle-parked",
+      "replacesKitId": "jp-inaka-bicycle-parked",
+      "name": "세워 둔 엄마 자전거(ママチャリ) - 3/4 탑뷰, 동쪽을 본 옆모습: 한 바닥선 위 두 바퀴·파란 틀·짐받이 윗면·안장 윗면·핸들·철망 바구니 입구 윗면(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "자전거",
+        "ママチャリ",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "세워 둔 엄마 자전거(ママチャリ) - 3/4 탑뷰, 동쪽을 본 옆모습: 한 바닥선 위 두 바퀴·파란 틀·짐받이 윗면·안장 윗면·핸들·철망 바구니 입구 윗면(2×2) — 폭 2칸×높이 2칸. 손 도트 일본 시골(이나카",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-inaka-hydrangea-hedge",
+      "replacesKitId": "jp-inaka-hydrangea-hedge",
+      "name": "수국 꽃덤불(紫陽花) - 잎 덩이 위 파랑·보라 꽃송이·낮은 돌 테(3×2)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "수국",
+        "紫陽花",
+        "생울타리",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "수국 꽃덤불(紫陽花) - 잎 덩이 위 파랑·보라 꽃송이·낮은 돌 테(3×2) — 폭 3칸×높이 2칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일 팔레트 계약 색, 빛 왼쪽 위, 3/4 시점).",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-inaka-retro-postbox-vending",
+      "replacesKitId": "jp-inaka-retro-postbox-vending",
+      "name": "둥근 우체통과 자판기 - 위쪽 3/4: 우체통 둥근 뚜껑 타원 윗면·원통 몸·자판기 넓은 윗면(통풍 틈)·짧은 앞면 진열(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "우체통",
+        "자판기",
+        "丸ポスト",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "둥근 우체통과 자판기 - 위쪽 3/4: 우체통 둥근 뚜껑 타원 윗면·원통 몸·자판기 넓은 윗면(통풍 틈)·짧은 앞면 진열(2×2) — 폭 2칸×높이 2칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일 팔레트",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-inaka-rice-rack-hasagi",
+      "replacesKitId": "jp-inaka-rice-rack-hasagi",
+      "name": "볏단 걸이(はさ掛け) - 위쪽 3/4: 둥근 장대 윗면 빛·볏단 어깨 윗면 빛·앞뒤로 발이 엇갈린 A자 장대·매달린 볏단 두 단(3×2)",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "하사기",
+        "はさ掛け",
+        "볏단",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "볏단 걸이(はさ掛け) - 위쪽 3/4: 둥근 장대 윗면 빛·볏단 어깨 윗면 빛·앞뒤로 발이 엇갈린 A자 장대·매달린 볏단 두 단(3×2) — 폭 3칸×높이 2칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-inaka-roadside-mirror",
+      "replacesKitId": "jp-inaka-roadside-mirror",
+      "name": "커브 볼록거울(カーブミラー) - 위쪽 3/4: 거울 위 두꺼운 차양 윗면·눌린 둥근 거울·주황 기둥(1×2)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "커브거울",
+        "カーブミラー",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "커브 볼록거울(カーブミラー) - 위쪽 3/4: 거울 위 두꺼운 차양 윗면·눌린 둥근 거울·주황 기둥(1×2) — 폭 1칸×높이 2칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일 팔레트 계약 색, 빛 왼쪽 ",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-inaka-scarecrow-pair",
+      "replacesKitId": "jp-inaka-scarecrow-pair",
+      "name": "허수아비 한 쌍(案山子) - 菅笠 원뿔 윗면·챙 그늘·소매 늘어진 기모노·대나무 기둥·흙 둔덕 그림자(2×2)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "inaka",
+        "허수아비",
+        "かかし",
+        "jp-inaka",
+        "jp-region"
+      ],
+      "desc": "허수아비 한 쌍(案山子) - 菅笠 원뿔 윗면·챙 그늘·소매 늘어진 기모노·대나무 기둥·흙 둔덕 그림자(2×2) — 폭 2칸×높이 2칸. 손 도트 일본 시골(이나카 여름방학) 팩(일본 로케일 팔레트 계약 색, 빛 왼쪽",
+      "source": "today-cull"
+    }
+  ]
+}

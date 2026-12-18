@@ -1,0 +1,53 @@
+{
+  "schema": "oprn-object-gen-chipset/1",
+  "chipset": "modern_city",
+  "title": "CHIPSET STYLE SHEET (v5 · IMG 3/3) — modern_city",
+  "nonBuildingOnly": true,
+  "styleSheet": "style-sheet.png",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "uniqueAnchorColors": 121,
+  "anchors": [
+    {
+      "id": "mc-c-campus-bench",
+      "file": "anchors/mc-c-campus-bench.png",
+      "width": 32,
+      "height": 16,
+      "pixelSha256": "41422c96bc28218390124427e6154c8612b6bfb2565bf491ddae160af7f6170b"
+    },
+    {
+      "id": "mc-c-campus-aid-counter",
+      "file": "anchors/mc-c-campus-aid-counter.png",
+      "width": 32,
+      "height": 32,
+      "pixelSha256": "3770eb2433b359a2f5e01ae9c0c7e7457f287e6c6cf9a484012c0486c6ec3c5c"
+    },
+    {
+      "id": "mc-c-campus-carrel",
+      "file": "anchors/mc-c-campus-carrel.png",
+      "width": 32,
+      "height": 32,
+      "pixelSha256": "871ede53fb4f77cd8be185cc71b919d4a34a4f8294fe0bef18ed626034f2c064"
+    },
+    {
+      "id": "mc-c-campus-scoreboard",
+      "file": "anchors/mc-c-campus-scoreboard.png",
+      "width": 48,
+      "height": 48,
+      "pixelSha256": "65aa7544e9a028be2564843add9bb056146e1131c33625c59b782dc3f22e2041"
+    },
+    {
+      "id": "mc-prop-kr-porter-blue-r",
+      "file": "anchors/mc-prop-kr-porter-blue-r.png",
+      "width": 80,
+      "height": 32,
+      "pixelSha256": "fb691ecb159f8a37ebee5334d13e2fd862a87564d71b1ef99aa53cd8f5288608"
+    },
+    {
+      "id": "mc-c-city-tree-keyaki",
+      "file": "anchors/mc-c-city-tree-keyaki.png",
+      "width": 48,
+      "height": 64,
+      "pixelSha256": "3093bf5630b7cfc43fd48d2239c108a074fa89dc20bfb6bca6e56a559ffeef7b"
+    }
+  ]
+}

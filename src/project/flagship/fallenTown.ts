@@ -12,6 +12,7 @@
  */
 import catalog from "@/assets/beodeulNatureCatalog.json" with { type: "json" };
 import { isPassable } from "@/project/collision";
+import { passageMarkForTile } from "@/project/tilesetPassage";
 import type { GameEvent, Project } from "@/project/types";
 import { bakeWorkshopObject, workshopAssetId } from "@/project/workshopTiles";
 
@@ -351,7 +352,7 @@ export function reworkFallenTown(project: Project, hubId: string, ids: { observa
       for (let dy = -gap; dy < k.height + gap && fits; dy += 1) for (let dx = -gap; dx < k.width + gap; dx += 1) {
         if (dy >= 0 && dy < k.height && dx >= 0 && dx < k.width) continue;
         const cx = x + dx, cy = y + dy;
-        if (inside(cx, cy) && up[at(cx, cy)]! >= 0 && !isPassable(project, map, cx, cy)) { fits = false; break; }
+        if (inside(cx, cy) && up[at(cx, cy)]! >= 0 && (!isPassable(project, map, cx, cy) || passageMarkForTile(project.tilesets[map.tilesetId]!, up[at(cx, cy)]!) === "star")) { fits = false; break; }
       }
       for (let dy = 0; dy < k.height && fits; dy += 1) for (let dx = 0; dx < k.width; dx += 1) {
         const cx = x + dx, cy = y + dy;

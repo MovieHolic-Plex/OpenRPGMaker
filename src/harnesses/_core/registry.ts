@@ -28,10 +28,12 @@ import { OBJECT_GATE_HARNESS } from "../object-gate/harness";
 import { INTERVIEW_SCENE_BANK_HARNESS } from "../interview-scene-bank/harness";
 import { BATTLE_TRAINER_SPRITES_HARNESS } from "../battle-trainer-sprites/harness";
 import { BUILDING_GEN_HARNESS } from "../building-gen/harness";
+import { BUILDING_GEN_V2_HARNESS } from "../building-gen-v2/harness";
 import { CAST_PORTRAIT_HARNESS } from "../cast-portrait/harness";
 import { BATTLE_BACKDROP_HARNESS } from "../battle-backdrop/harness";
 import { INTERACTIVE_PROPS_HARNESS } from "../interactive-props/harness";
 import { OBJECT_GEN_V2_HARNESS } from "../object-gen-v2/harness";
+import { VIDEO_VQA_HARNESS } from "../video-vqa/harness";
 
 export const HARNESSES: readonly HarnessManifest[] = [
   MONSTER_COLLECT_SPECIES_HARNESS,
@@ -57,10 +59,12 @@ export const HARNESSES: readonly HarnessManifest[] = [
   INTERVIEW_SCENE_BANK_HARNESS,
   BATTLE_TRAINER_SPRITES_HARNESS,
   BUILDING_GEN_HARNESS,
+  BUILDING_GEN_V2_HARNESS,
   CAST_PORTRAIT_HARNESS,
   BATTLE_BACKDROP_HARNESS,
   INTERACTIVE_PROPS_HARNESS,
   OBJECT_GEN_V2_HARNESS,
+  VIDEO_VQA_HARNESS,
 ];
 
 export function getHarness(id: string): HarnessManifest | undefined {

@@ -1,0 +1,627 @@
+{
+  "schema": "oprn-world-forest-animations/1",
+  "world": "farm_valley",
+  "category": "fm06_pastoral_windmill_hearth_town_life",
+  "animatedKits": 16,
+  "changingCells": 71,
+  "tailTilesNeeded": 213,
+  "countsByArchetype": {
+    "breeze": 10,
+    "fire": 2,
+    "water": 3,
+    "micro_life": 1
+  },
+  "entries": {
+    "fm-fm06-country-clothesline": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-country-clothesline/f1.png",
+        "animations/fm-fm06-country-clothesline/f2.png",
+        "animations/fm-fm06-country-clothesline/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4
+      }
+    },
+    "fm-fm06-cottage-flowerbox-planter": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-cottage-flowerbox-planter/f1.png",
+        "animations/fm-fm06-cottage-flowerbox-planter/f2.png",
+        "animations/fm-fm06-cottage-flowerbox-planter/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9
+      }
+    },
+    "fm-fm06-picket-sunflower-fence": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-picket-sunflower-fence/f1.png",
+        "animations/fm-fm06-picket-sunflower-fence/f2.png",
+        "animations/fm-fm06-picket-sunflower-fence/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "0,1": 3.9,
+        "1,1": 3.9,
+        "2,1": 3.9
+      }
+    },
+    "fm-fm06-stone-bread-hearth-oven": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 7.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-stone-bread-hearth-oven/f1.png",
+        "animations/fm-fm06-stone-bread-hearth-oven/f2.png",
+        "animations/fm-fm06-stone-bread-hearth-oven/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,1": 7.4,
+        "1,1": 7.4
+      }
+    },
+    "fm-fm06-timber-wind-pump": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-timber-wind-pump/f1.png",
+        "animations/fm-fm06-timber-wind-pump/f2.png",
+        "animations/fm-fm06-timber-wind-pump/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.1,
+        "1,0": 2.1,
+        "0,1": 2.1,
+        "1,1": 2.1
+      }
+    },
+    "fm-fm06-handpump-water-trough": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-handpump-water-trough/f1.png",
+        "animations/fm-fm06-handpump-water-trough/f2.png",
+        "animations/fm-fm06-handpump-water-trough/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5
+      }
+    },
+    "fm-fm06-golden-apiary-beehive": {
+      "modes": [
+        "micro_life"
+      ],
+      "fps": 4.2,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-golden-apiary-beehive/f1.png",
+        "animations/fm-fm06-golden-apiary-beehive/f2.png",
+        "animations/fm-fm06-golden-apiary-beehive/f3.png"
+      ],
+      "changingCells": [
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "1,0": 4.2
+      }
+    },
+    "fm-fm06-copper-jam-campfire": {
+      "modes": [
+        "fire"
+      ],
+      "fps": 6.8,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-copper-jam-campfire/f1.png",
+        "animations/fm-fm06-copper-jam-campfire/f2.png",
+        "animations/fm-fm06-copper-jam-campfire/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.8,
+        "1,0": 6.8,
+        "0,1": 6.8,
+        "1,1": 6.8
+      }
+    },
+    "fm-fm06-duckweed-mill-pond": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-duckweed-mill-pond/f1.png",
+        "animations/fm-fm06-duckweed-mill-pond/f2.png",
+        "animations/fm-fm06-duckweed-mill-pond/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.5,
+        "1,0": 6.5,
+        "2,0": 6.5,
+        "3,0": 6.5,
+        "0,1": 6.5,
+        "1,1": 6.5,
+        "2,1": 6.5,
+        "3,1": 6.5
+      }
+    },
+    "fm-fm06-decal-muddy-rain-puddle": {
+      "modes": [
+        "water"
+      ],
+      "fps": 6.0,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-decal-muddy-rain-puddle/f1.png",
+        "animations/fm-fm06-decal-muddy-rain-puddle/f2.png",
+        "animations/fm-fm06-decal-muddy-rain-puddle/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 6.0,
+        "1,0": 6.0,
+        "0,1": 6.0,
+        "1,1": 6.0
+      }
+    },
+    "fm-fm06-country-clothesline-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-country-clothesline-v2/f1.png",
+        "animations/fm-fm06-country-clothesline-v2/f2.png",
+        "animations/fm-fm06-country-clothesline-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    },
+    "fm-fm06-country-clothesline-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.4,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-country-clothesline-v3/f1.png",
+        "animations/fm-fm06-country-clothesline-v3/f2.png",
+        "animations/fm-fm06-country-clothesline-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.4,
+        "1,0": 2.4,
+        "2,0": 2.4,
+        "0,1": 2.4,
+        "1,1": 2.4,
+        "2,1": 2.4
+      }
+    },
+    "fm-fm06-cottage-flowerbox-planter-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 2.7,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-cottage-flowerbox-planter-v2/f1.png",
+        "animations/fm-fm06-cottage-flowerbox-planter-v2/f2.png",
+        "animations/fm-fm06-cottage-flowerbox-planter-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cellFps": {
+        "0,0": 2.7,
+        "1,0": 2.7
+      }
+    },
+    "fm-fm06-cottage-flowerbox-planter-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.5,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-cottage-flowerbox-planter-v3/f1.png",
+        "animations/fm-fm06-cottage-flowerbox-planter-v3/f2.png",
+        "animations/fm-fm06-cottage-flowerbox-planter-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.5,
+        "1,0": 3.5,
+        "0,1": 3.5,
+        "1,1": 3.5
+      }
+    },
+    "fm-fm06-picket-sunflower-fence-v2": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.1,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-picket-sunflower-fence-v2/f1.png",
+        "animations/fm-fm06-picket-sunflower-fence-v2/f2.png",
+        "animations/fm-fm06-picket-sunflower-fence-v2/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.1,
+        "1,0": 3.1,
+        "2,0": 3.1,
+        "0,1": 3.1,
+        "1,1": 3.1,
+        "2,1": 3.1
+      }
+    },
+    "fm-fm06-picket-sunflower-fence-v3": {
+      "modes": [
+        "breeze"
+      ],
+      "fps": 3.9,
+      "frames": 4,
+      "tailFrames": [
+        "animations/fm-fm06-picket-sunflower-fence-v3/f1.png",
+        "animations/fm-fm06-picket-sunflower-fence-v3/f2.png",
+        "animations/fm-fm06-picket-sunflower-fence-v3/f3.png"
+      ],
+      "changingCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "cellFps": {
+        "0,0": 3.9,
+        "1,0": 3.9,
+        "2,0": 3.9,
+        "2,1": 3.9
+      }
+    }
+  }
+}

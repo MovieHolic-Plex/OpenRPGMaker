@@ -4,6 +4,7 @@
 import { isDesertEastTilesetDef } from "@/ai/desertEastPolicy";
 import pieces from "@/assets/desertEastPieces.json" with { type: "json" };
 import { isPassable } from "@/project/collision";
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { EXIT_SIDES_SCHEMA, exitSidesArg } from "@/project/composerExitRoads";
 import { setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -14,7 +15,7 @@ import {
   DESERT_SETTLEMENT, composeDesertEast, composeDesertRoom, desertPaletteFromTileset, desertProgramSize, type DesertKind, type DesertRoomKind,
 } from "@/project/desertEastComposer";
 import { PROGRAM_ROLE_TAG, needTag, programArg, programSchema, roleTag, type SettlementProgram } from "@/project/settlementProgram";
-import type { GameEvent, GameMap, MapId, Project, TilesetDef } from "@/project/types";
+import type { GameEvent, GameMap, MapId, Project, StructurePlacement, TilesetDef } from "@/project/types";
 import { claimStartIfBlank } from "./composerStart";
 import { requireMap } from "./mapHelpers";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
@@ -51,11 +52,12 @@ function targetMap(draft: Project, args: Record<string, unknown>): { mapId: stri
   if (!isDesertEastTilesetDef(tileset)) throw new ToolError(`맵 '${map.name}'(${mapId}) 의 칩셋 '${map.tilesetId}' 은 사막·동양풍(desert_east)이 아니다 — create_map({tilesetId:"desert_east"}) 로 새 맵을 만든다`, { code: "wrong-tileset", mapId });
   return { mapId, map, tileset: tileset! };
 }
-function writeLayers(next: Project, mapId: string, lower: readonly number[], upper: readonly number[]): GameMap {
+function writeLayers(next: Project, mapId: string, lower: readonly number[], upper: readonly number[], placements?: readonly StructurePlacement[]): GameMap {
   const target = next.maps[mapId]!;
   for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
   target.lowerTiles = [...lower];
   target.upperTiles = [...upper];
+  applyComposerPlacements(target, next.tilesets[target.tilesetId], placements);
   return target;
 }
 
@@ -104,7 +106,7 @@ export const COMPOSE_DESERT_EAST_MAP_TOOL: ToolDefinition = {
     try { r = composeDesertEast({ width: map.width, height: map.height, kind, seed, ...(exits.length ? { exits } : {}), ...(program ? { program } : {}) }, pal); }
     catch (e) { throw new ToolError(`${DESERT_KIND_LABEL[kind]}를 짜지 못했다 — ${(e as Error).message}. seed 를 바꿔 다시 부른다`, { code: "compose-failed", mapId }); }
     const next = structuredClone(draft);
-    const target = writeLayers(next, mapId, r.lower, r.upper);
+    const target = writeLayers(next, mapId, r.lower, r.upper, r.placements);
     const errs: string[] = [];
     const W = target.width;
     if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);
@@ -173,7 +175,7 @@ export const COMPOSE_DESERT_EAST_ROOM_TOOL: ToolDefinition = {
     try { r = composeDesertRoom({ width: map.width, height: map.height, kind, seed }, desertPaletteFromTileset(tileset, pieces)); }
     catch (e) { throw new ToolError(`${DESERT_ROOM_LABEL[kind]}를 짜지 못했다 — ${(e as Error).message}`, { code: "compose-failed", mapId }); }
     const next = structuredClone(draft);
-    const target = writeLayers(next, mapId, r.lower, r.upper);
+    const target = writeLayers(next, mapId, r.lower, r.upper, r.placements);
     if (!walkable(next, target, r.start.x, r.start.y)) throw new ToolError(`문 안쪽 칸 (${r.start.x},${r.start.y}) 이 막혔다 — seed 를 바꾼다`, { code: "compose-failed", mapId });
     for (const c of r.doors) if (!walkable(next, target, c.x, c.y)) throw new ToolError(`문 틈 (${c.x},${c.y}) 이 막혔다`, { code: "compose-failed", mapId });
     // 구성기가 가구 자리·통로를 정해 깐 방이다 — 배치 품질 권고(빈 바닥·대칭)가 «흩뿌려 채우기»를 시키지 않게 composed-layout 이름표를 단다

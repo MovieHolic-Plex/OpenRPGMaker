@@ -176,6 +176,9 @@ export function validateSystem(value: unknown): void {
   }
   if (system.shinyRate !== undefined) requireNumber("system.shinyRate", system.shinyRate);
   if (system.pointerMovement !== undefined) requireBoolean("system.pointerMovement", system.pointerMovement);
+  if (system.movementMode !== undefined) {
+    assert(system.movementMode === "grid" || system.movementMode === "pixel", "system.movementMode 는 grid | pixel");
+  }
   if (system.touchControls !== undefined) {
     const touchControls = requireRecord("system.touchControls", system.touchControls);
     requireOnlyFields("system.touchControls", touchControls, ["tapToMove", "stick", "haptics", "runButton"]);
@@ -185,6 +188,8 @@ export function validateSystem(value: unknown): void {
     if (touchControls.stick !== undefined) requireString("system.touchControls.stick", touchControls.stick);
   }
   if (system.monsterBattleParty !== undefined) requireBoolean("system.monsterBattleParty", system.monsterBattleParty);
+  if (system.autoLocationBanner !== undefined) requireBoolean("system.autoLocationBanner", system.autoLocationBanner);
+  if (system.tallGrassRustle !== undefined) requireBoolean("system.tallGrassRustle", system.tallGrassRustle);
   if (system.giftSystem !== undefined) requireBoolean("system.giftSystem", system.giftSystem);
   if (system.socialLoop !== undefined) {
     const socialLoop = requireRecord("system.socialLoop", system.socialLoop);
@@ -271,6 +276,7 @@ export function validateSystem(value: unknown): void {
     }
   }
   if (system.fieldGuides !== undefined) assert(system.fieldGuides === "off" || system.fieldGuides === "arrows" || system.fieldGuides === "on", "system.fieldGuides 는 off·arrows·on(생략 = 켜기)");
+  if (system.occlusionSilhouette !== undefined) assert(system.occlusionSilhouette === "auto" || system.occlusionSilhouette === "on" || system.occlusionSilhouette === "off", "system.occlusionSilhouette 는 auto·on·off(생략 = 자동)");
   if (system.saveAccess !== undefined) assert(system.saveAccess === "anywhere" || system.saveAccess === "savePoints", "system.saveAccess 는 anywhere | savePoints");
   if (system.emotionCycle !== undefined) {
     for (const [index, raw] of requireArray("system.emotionCycle", system.emotionCycle).entries()) {

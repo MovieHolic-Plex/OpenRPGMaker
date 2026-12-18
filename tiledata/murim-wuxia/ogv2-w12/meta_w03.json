@@ -65,7 +65,7 @@
   },
   {
     "id": "mu-w12-in-calligraphy-wall",
-    "name": "무관 '무(武)' 대자 족자와 쌍검 현판",
+    "name": "무관 수묵 쌍룡보검도 족자와 쌍검 현판",
     "type": "wall_mounted",
     "w": 4,
     "h": 2,
@@ -74,11 +74,12 @@
       "murim",
       "indoor",
       "wall",
-      "calligraphy",
+      "scroll",
+      "dragon",
       "sword",
       "dojo"
     ],
-    "description": "무관 정면 '무(武)' 대자 족자와 쌍검 벽걸이 현판"
+    "description": "무관 정면 수묵 쌍룡희주·보검도 족자와 쌍검 벽걸이 현판 (무문자 만국공통 화폭)"
   },
   {
     "id": "mu-w12-in-bamboo-bath-tub",

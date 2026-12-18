@@ -1,0 +1,85 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-pirate-ship-deck-2026-12-07 (Pirate Ship Deck Carbon Medium 16 pieces).",
+  "items": [
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-deck-terrain.png",
+      "kind": "terrain",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-deck-planks"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-stern-cabin.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-stern-cabin"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-mainmast-sail.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-mainmast-sail"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-bow-prow.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-bow-prow"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-cargo-hatch.png",
+      "kind": "low_furniture",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-cargo-hatch"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-quarterdeck-steps.png",
+      "kind": "terrain",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-quarterdeck-steps"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-bulwark-n.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-bulwark-n"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-hull-s.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-hull-s"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-hull-corner-sw.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-hull-corner-sw"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-hull-corner-se.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-hull-corner-se"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-bulwark-w.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-bulwark-w"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-bulwark-e.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-bulwark-e"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-capstan-bell.png",
+      "kind": "low_furniture",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-capstan-bell"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-rules-post.png",
+      "kind": "tall_furniture",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-rules-post"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-rigging-shroud.png",
+      "kind": "structure",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-rigging-shroud"
+    },
+    {
+      "png": "tiledata/pirate-isles/ship-deck-ogv2/pieces/pi-ship-deck-lantern.png",
+      "kind": "column",
+      "label": "pirate_isles/ship_deck_ogv2/pi-ship-deck-lantern"
+    }
+  ]
+}

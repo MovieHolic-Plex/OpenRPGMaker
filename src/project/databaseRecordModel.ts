@@ -36,6 +36,7 @@ import { ENEMY_STILL_MOTION_DEFAULT, normalizeEnemyStillMotion } from "@/project
 import { DEFAULT_MENU_SKIN_ID, isMenuSkinId } from "@/player/menuSkins/registry";
 import { normalizeBattleAnimationRecord } from "@/project/databaseAnimationRecordModel";
 import { normalizeActionCombatConfig, normalizeActionSkillProfile, normalizeActionWeaponProfile } from "@/project/actionCombat";
+import { normalizeFieldCommandConfig, normalizeFieldSkillProfile } from "@/project/fieldCommandCombat";
 import { normalizeEnemyRecord, normalizeTroopRecord } from "@/project/databaseEnemyTroopRecordModel";
 import { normalizeSystemFontConfig } from "@/project/fontRegistry";
 import { uiLookById } from "@/project/uiLook";
@@ -273,6 +274,7 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   const typeChart = normalizeTypeChart(system.typeChart);
   const timeSystem = normalizeTimeSystemConfig(system.timeSystem);
   const actionCombat = normalizeActionCombatConfig(system.actionCombat);
+  const fieldCommand = normalizeFieldCommandConfig(system.fieldCommand);
   const playerFootprint = normalizeCharacterFootprint(system.playerFootprint);
   const genreLock = normalizeGenreLock(system.genreLock);
   const peopleChipLock = normalizePeopleChipLock(system.peopleChipLock);
@@ -341,6 +343,13 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   // 진형 굴림·도주 가산 — 기본(굴림 없음·가산 0)은 저장하지 않는다(옛 JSON 바이트 유지).
   if (system.battleFormationRoll === true) records.battleFormationRoll = true;
   if (system.pointerMovement === true) records.pointerMovement = true;
+  if (system.movementMode === "pixel" || system.movementMode === "grid") {
+    // 기본값("grid") 생략 규약: 명시적으로 "pixel" 을 고른 프로젝트만 필드를 남긴다.
+    if (system.movementMode === "pixel") records.movementMode = "pixel";
+  }
+  if (system.occlusionSilhouette === "on" || system.occlusionSilhouette === "off") {
+    records.occlusionSilhouette = system.occlusionSilhouette;
+  }
   const touchControls = normalizeTouchControls(system.touchControls);
   if (touchControls) records.touchControls = touchControls;
   if (typeof system.escapeBonusPercent === "number" && Number.isFinite(system.escapeBonusPercent) && system.escapeBonusPercent !== 0) {
@@ -419,6 +428,8 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   { const boxNames = normalizeMonsterBoxNames(system.monsterBoxNames); if (boxNames) records.monsterBoxNames = boxNames; }
   if (fonts) records.fonts = fonts;
   if (system.monsterBattleParty !== undefined) records.monsterBattleParty = system.monsterBattleParty === true;
+  if (system.autoLocationBanner !== undefined) records.autoLocationBanner = system.autoLocationBanner === true;
+  if (system.tallGrassRustle !== undefined) records.tallGrassRustle = system.tallGrassRustle === true;
   // 도망 뒤 무적 걸음. 생략은 장르 기본(몬스터 파티 4, 그 밖 0)이고, 0 은 «끔»이라 반드시 남긴다.
   // 화이트리스트라 여기 없으면 저장/로드 1회 왕복에 사라지고 몬스터 게임이 다시 4걸음으로 돌아간다.
   if (typeof system.escapeGraceSteps === "number" && Number.isFinite(system.escapeGraceSteps)) {
@@ -459,6 +470,7 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   if (system.fieldGuides === "off" || system.fieldGuides === "arrows" || system.fieldGuides === "on") records.fieldGuides = system.fieldGuides;
   if (emotionCycle) records.emotionCycle = emotionCycle;
   if (actionCombat) records.actionCombat = actionCombat;
+  if (fieldCommand) records.fieldCommand = fieldCommand;
   if (Array.isArray(system.toolActions)) records.toolActions = system.toolActions;
   if (Array.isArray(system.craftRecipes)) records.craftRecipes = system.craftRecipes;
   if (Array.isArray(system.itemUpgrades)) records.itemUpgrades = system.itemUpgrades;
@@ -894,7 +906,11 @@ export function normalizeSkillRecord(record: Partial<SkillRecord> & Pick<SkillRe
       : {}),
     ...(() => {
       const actionSkill = normalizeActionSkillProfile(record.actionSkill);
-      return actionSkill ? { actionSkill } : {};
+      const fieldSkill = normalizeFieldSkillProfile(record.fieldSkill);
+      return {
+        ...(actionSkill ? { actionSkill } : {}),
+        ...(fieldSkill ? { fieldSkill } : {}),
+      };
     })(),
     // 연계기·범위기는 값이 있을 때만 남긴다 — 없는 옆 프로젝트는 바이트 그대로.
     ...(() => {

@@ -1,0 +1,246 @@
+{
+  "batchId": "pirate_isles-b02",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b02",
+  "items": [
+    {
+      "id": "pi-bollard",
+      "replacesKitId": "pi-bollard",
+      "name": "iron mooring bollard bolted on a square stone quay block, mushroom cap seen from",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "column",
+        "계선주",
+        "항구"
+      ],
+      "desc": "쇠 계선주(돌 받침, 배를 매는 기둥).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bones",
+      "replacesKitId": "pi-bones",
+      "name": "small pile of three skulls and crossed bones",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "debris",
+        "보물",
+        "해골",
+        "동굴"
+      ],
+      "desc": "해골 셋과 뼈 더미. 보물 동굴 바닥, 걸어 지나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bookshelf-ship",
+      "replacesKitId": "pi-bookshelf-ship",
+      "name": "tall dark wooden ship bookshelf with books held by rope rails, rolled charts on",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "tall_furniture",
+        "선장실",
+        "책장",
+        "배"
+      ],
+      "desc": "배 책장(책이 흔들려 떨어지지 않게 밧줄 난간, 윗면에 말린 해도). 북벽에 붙인다. 아래 줄 막힘(윗줄은 벽 앞 겹침).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-broken-rowboat",
+      "replacesKitId": "pi-broken-rowboat",
+      "name": "broken old rowboat half buried in the sand, seen from above with a cracked hull",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "배",
+        "해변",
+        "난파"
+      ],
+      "desc": "모래에 반쯤 묻힌 부서진 노 젓는 배(걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bunk-ship",
+      "replacesKitId": "pi-bunk-ship",
+      "name": "wooden ship bunk bed with pillow at the north end and a folded blue wool blanket",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선실",
+        "침대",
+        "배"
+      ],
+      "desc": "배 침상(머리 = 북쪽 베개, 파란 담요, 옆 난간). 선실 벽 따라 세로로. 두 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bush",
+      "replacesKitId": "pi-bush",
+      "name": "round tropical bush",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "덤불"
+      ],
+      "desc": "둥근 덤불(1칸, 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-bush-hibiscus",
+      "replacesKitId": "pi-bush-hibiscus",
+      "name": "hibiscus bush with red flowers",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "덤불",
+        "꽃"
+      ],
+      "desc": "붉은 히비스커스 꽃 덤불.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-campfire",
+      "replacesKitId": "pi-campfire",
+      "name": "campfire ringed with stones, burning logs",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "container",
+        "모닥불",
+        "마을"
+      ],
+      "desc": "돌을 두른 모닥불.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-candelabra",
+      "replacesKitId": "pi-candelabra",
+      "name": "tall iron candle stand seen from above at 3/4: a wide round drip tray on top hol",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "촛대",
+        "보물",
+        "동굴"
+      ],
+      "desc": "쇠 촛대(위 둥근 촛농받이에 굵은 초 셋). 보물 방·선장실 구석. 아래 칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-cannon",
+      "replacesKitId": "pi-cannon",
+      "name": "iron cannon on a wooden carriage with wheels, aimed south",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "other",
+        "대포",
+        "요새"
+      ],
+      "desc": "나무 포가 위 쇠 대포(남쪽 겨눔). 요새 성벽 위·해안 포대.",
+      "source": "today-cull"
+    }
+  ]
+}

@@ -1,0 +1,3857 @@
+{
+  "packId": "world-obj-occult-zombie-oz03",
+  "title": "K-오컬트 OZ03 — 바리케이드·생존캠프·차량·주유소·부두·실내 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 K-오컬트 RPG objects (바리케이드·생존캠프·차량·주유소·부두·실내, 100 sprites)",
+  "description": "K-오컬트 OZ03 (바리케이드·생존캠프·차량·주유소·부두·실내), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "occult_zombie",
+    "K-오컬트",
+    "oz03",
+    "3/4",
+    "object-gen-v2",
+    "바리케이드",
+    "생존캠프",
+    "차량",
+    "주유소",
+    "부두",
+    "실내"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "oz-w03-bar-junk",
+      "name": "가구·철판·타이어 엮은 생존자 바리케이드",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "가구·철판·타이어 엮은 생존자 바리케이드 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Sturdy improvised survivor street barricade built from plywood, tires, and rebar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "가구·철판·타이어 엮은 생존자 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-wire",
+      "name": "말뚝에 감은 촘촘한 가시철조망 방벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말뚝에 감은 촘촘한 가시철조망 방벽 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Crossed timber posts strung tightly with gleaming coiled razor-wire loops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "말뚝에 감은 촘촘한 가시철조망 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-spik",
+      "name": "좀비 저지용 뾰족 철근 목책 방벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "좀비 저지용 뾰족 철근 목책 방벽 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Angled sharpened timber and steel rebar anti-zombie stake wall.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "좀비 저지용 뾰족 철근 목책 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-gate",
+      "name": "골판 철판 용접 생존자 거점 슬라이드 문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "골판 철판 용접 생존자 거점 슬라이드 문 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Reinforced corrugated-steel settlement gate spray-painted with white warning stripes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "골판 철판 용접 생존자 거점 슬라이드 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-twr",
+      "name": "비계 파이프로 세운 간이 감시 망루 받침",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비계 파이프로 세운 간이 감시 망루 받침 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Scaffold-frame survivor lookout post with sandbags, binoculars, and floodlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "비계 파이프로 세운 간이 감시 망루 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-can",
+      "name": "접근 경보용 깡통 줄 함정 말뚝",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "접근 경보용 깡통 줄 함정 말뚝 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Low tripwire strung between stakes hung with clattering tin cans and flare.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "접근 경보용 깡통 줄 함정 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-drum",
+      "name": "불 붙여 굴리는 기름 드럼통 방어선",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "불 붙여 굴리는 기름 드럼통 방어선 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Row of chained red fuel drums rigged with cloth fuses as a chokepoint barrier.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "불 붙여 굴리는 기름 드럼통 방어선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-shld",
+      "name": "차량 문짝 떼어 만든 엄폐 방패벽",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "차량 문짝 떼어 만든 엄폐 방패벽 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Salvaged car doors welded onto steel stands as makeshift street cover.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "차량 문짝 떼어 만든 엄폐 방패벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-sign",
+      "name": "스프레이로 쓴 '감염자 주의·생존자 있음' 판자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스프레이로 쓴 '감염자 주의·생존자 있음' 판자 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered plywood warning board scrawled with bold red survivor paint.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "스프레이로 쓴 '감염자 주의·생존자 있음' 판자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-bar-trap",
+      "name": "바닥 못 판자·깨진 유리 지연 함정(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바닥 못 판자·깨진 유리 지연 함정(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable scattered jagged scrap metal and nail-studded plank hazard patch.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "바닥 못 판자·깨진 유리 지연 함정(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-cmp-work",
+      "name": "못 방망이·화염병 개조 생존자 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "못 방망이·화염병 개조 생존자 작업대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Cluttered survivor crafting bench with spiked bat, duct tape, rag bottles, and vise.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "못 방망이·화염병 개조 생존자 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-fire",
+      "name": "드럼통 화덕·냄비 끓이는 생존자 모닥불",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "드럼통 화덕·냄비 끓이는 생존자 모닥불 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Warm crackling survivor fire inside a cut steel drum heating a battered soup pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "드럼통 화덕·냄비 끓이는 생존자 모닥불"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-tent",
+      "name": "방수포 덧씌운 생존자 야영 텐트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "방수포 덧씌운 생존자 야영 텐트 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Olive-and-blue tarp-reinforced camping tent surrounded by supply crates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "방수포 덧씌운 생존자 야영 텐트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-rain",
+      "name": "옥상·마당 빗물 집수 필터 통",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "옥상·마당 빗물 집수 필터 통 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Elevated plastic barrel fitted with corrugated rain funnel and cloth water filter.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "옥상·마당 빗물 집수 필터 통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-food",
+      "name": "통조림·생수·라면 비축 철제 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "통조림·생수·라면 비축 철제 선반 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Well-organized survivor pantry rack loaded with canned food, water jugs, and rice.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "통조림·생수·라면 비축 철제 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-rad",
+      "name": "생존자 교신 아마추어 무선기·배터리대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "생존자 교신 아마추어 무선기·배터리대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Camp desk wired to a glowing ham radio transceiver, headphones, and car battery.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "생존자 교신 아마추어 무선기·배터리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-sol",
+      "name": "접이식 휴대용 태양광 충전 패널",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "접이식 휴대용 태양광 충전 패널 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Angled portable folding solar panel array charging power banks and lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "접이식 휴대용 태양광 충전 패널"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-med",
+      "name": "붕대·항생제·지혈대 응급 치료 테이블",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붕대·항생제·지혈대 응급 치료 테이블 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Clean cloth-covered camp table organized with red-cross medical supplies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "붕대·항생제·지혈대 응급 치료 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-gear",
+      "name": "배낭·도끼·손전등 걸린 출격 장비 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "배낭·도끼·손전등 걸린 출격 장비 랙 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Timber gear stand holding tactical backpacks, fire axes, helmets, and flashlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "배낭·도끼·손전등 걸린 출격 장비 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-cmp-bed",
+      "name": "캠프 침낭·매트리스 간이 잠자리(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "캠프 침낭·매트리스 간이 잠자리(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable rolled-out insulated foam pad with worn olive sleeping bag and pillow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "캠프 침낭·매트리스 간이 잠자리(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-veh-pol",
+      "name": "문 열린 한국 경찰 순찰차(경광등 점멸)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "문 열린 한국 경찰 순찰차(경광등 점멸) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — White-and-blue Korean police patrol sedan with flashing red-blue roof bar and dented hood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "문 열린 한국 경찰 순찰차(경광등 점멸)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-amb",
+      "name": "뒷문 열린 119 구급차·들것",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "뒷문 열린 119 구급차·들것 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — White-and-red Korean 119 ambulance van with glowing emergency beacons and open rear.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "뒷문 열린 119 구급차·들것"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-taxi",
+      "name": "버려진 주황·은색 한국 시내 택시",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "버려진 주황·은색 한국 시내 택시 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Abandoned orange-trimmed Korean city taxi with cracked windshield and lit roof lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "버려진 주황·은색 한국 시내 택시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-truck",
+      "name": "생존 물자 실은 파란 1톤 화물트럭(포터풍)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "생존 물자 실은 파란 1톤 화물트럭(포터풍) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Iconic compact blue Korean 1-ton flatbed truck loaded with strapped water and boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "생존 물자 실은 파란 1톤 화물트럭(포터풍)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-bus",
+      "name": "창문 깨진 파란 한국 시내버스 차체",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "창문 깨진 파란 한국 시내버스 차체 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered blue Korean city transit bus with shattered windows and dark grime.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "창문 깨진 파란 한국 시내버스 차체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-suv",
+      "name": "전면 철제 범퍼 개조 생존자 SUV",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전면 철제 범퍼 개조 생존자 SUV (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Armored matte-black survivor SUV fitted with welded steel ram bar and roof rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "전면 철제 범퍼 개조 생존자 SUV"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-burn",
+      "name": "불에 그을려 전소된 승용차 잔해",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "불에 그을려 전소된 승용차 잔해 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Charred blackened sedan wreck with blown tires and curling dark smoke.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "불에 그을려 전소된 승용차 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-mil",
+      "name": "군용 6륜 작전 수송 트럭(두돈반풍)",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "군용 6륜 작전 수송 트럭(두돈반풍) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Olive-drab canvas-topped military cargo truck parked as a street roadblock.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "군용 6륜 작전 수송 트럭(두돈반풍)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-van",
+      "name": "특수방역·방송 중계 흰색 승합차",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "특수방역·방송 중계 흰색 승합차 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered white utility van marked with biohazard hazard stripe and roof antenna.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "특수방역·방송 중계 흰색 승합차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-veh-skid",
+      "name": "아스팔트 급정거 타이어 스키드마크(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "아스팔트 급정거 타이어 스키드마크(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable dark asphalt streaked with curved black brake skid marks and shattered headlight.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "아스팔트 급정거 타이어 스키드마크(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-rd-bus",
+      "name": "유리 깨진 한국 버스정류장 셸터·노선도",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 깨진 한국 버스정류장 셸터·노선도 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Dark-framed Korean bus stop shelter with flickering arrival screen and cracked glass.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "유리 깨진 한국 버스정류장 셸터·노선도"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-traf",
+      "name": "기울어진 도로 신호등·횡단보도 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "기울어진 도로 신호등·횡단보도 기둥 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Bent steel traffic signal pole glowing stuck amber over a pedestrian crossing button.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "기울어진 도로 신호등·횡단보도 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-lamp",
+      "name": "깜빡이는 도심 LED 가로등 기둥",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "깜빡이는 도심 LED 가로등 기둥 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Tall curved grey city streetlamp casting a dim pools of pale-blue night light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "깜빡이는 도심 LED 가로등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-hyd",
+      "name": "붉은 지상식 소화전·물 쏟아지는 파이프",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 지상식 소화전·물 쏟아지는 파이프 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Bright red Korean roadside fire hydrant bolted beside a yellow protective bumper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "붉은 지상식 소화전·물 쏟아지는 파이프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-mail",
+      "name": "붉은 한국 우체통·버려진 신문 가판대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 한국 우체통·버려진 신문 가판대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Classic bright-red Korean mailbox standing next to a rusted street newspaper box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "붉은 한국 우체통·버려진 신문 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-phone",
+      "name": "유리 부스 낡은 공중전화기·수화기 덜렁",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 부스 낡은 공중전화기·수화기 덜렁 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Dimly lit green-trimmed phone booth with dangling handset and tattered flyers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "유리 부스 낡은 공중전화기·수화기 덜렁"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-guard",
+      "name": "찌그러진 도로 철제 가드레일·반사판",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "찌그러진 도로 철제 가드레일·반사판 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Dented galvanized highway guardrail beam with red-and-white reflector plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "찌그러진 도로 철제 가드레일·반사판"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-sign",
+      "name": "도로명·방면 파란 표지판 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도로명·방면 파란 표지판 기둥 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Blue Korean highway directional signpost leaning slightly with rust streaks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "도로명·방면 파란 표지판 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-cone",
+      "name": "도로 통제 라바콘·점멸 안전 삼각대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 통제 라바콘·점멸 안전 삼각대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Cluster of scuffed orange traffic cones beside a glowing reflective warning triangle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "도로 통제 라바콘·점멸 안전 삼각대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-rd-xwalk",
+      "name": "벗겨진 횡단보도 흰색 줄무늬(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "벗겨진 횡단보도 흰색 줄무늬(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable weathered dark asphalt painted with scuffed white crosswalk stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "벗겨진 횡단보도 흰색 줄무늬(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-gas-pump",
+      "name": "전원 끊긴 주유소 셀프 주유기 2연대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전원 끊긴 주유소 셀프 주유기 2연대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered red-and-white gas pump island with dangling nozzles and dark price LCD.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "전원 끊긴 주유소 셀프 주유기 2연대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-sign",
+      "name": "불 꺼진 주유소 유가 전광판 토템",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "불 꺼진 주유소 유가 전광판 토템 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Tall illuminated gas-station price pylon with flickering half-lit red digits.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "불 꺼진 주유소 유가 전광판 토템"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-tank",
+      "name": "비상 연료통·휘발유 빨간 제리캔 뭉치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "비상 연료통·휘발유 빨간 제리캔 뭉치 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Cluster of red steel gasoline jerrycans beside a hand-crank fuel transfer hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "비상 연료통·휘발유 빨간 제리캔 뭉치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-air",
+      "name": "주유소 타이어 공기주입기·진공청소기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주유소 타이어 공기주입기·진공청소기 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Coin-operated forecourt air-and-vacuum station with coiled black hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "주유소 타이어 공기주입기·진공청소기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-wash",
+      "name": "자동차 정비소 낡은 타이어·공구 선반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자동차 정비소 낡은 타이어·공구 선반 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Garage metal rack stacked with black tires, motor oil jugs, and jumper cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "자동차 정비소 낡은 타이어·공구 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-lift",
+      "name": "차량 정비 잭·오일팬·스패너 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "차량 정비 잭·오일팬·스패너 작업대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Oil-streaked service station bench with hydraulic floor jack and battery charger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "차량 정비 잭·오일팬·스패너 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-ice",
+      "name": "주유소 야외 파란 얼음·생수 냉장 박스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "주유소 야외 파란 얼음·생수 냉장 박스 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered outdoor metal ice chest stamped with faded blue lettering.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "주유소 야외 파란 얼음·생수 냉장 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-trash",
+      "name": "주유소 기둥 옆 스테인리스 쓰레기통·유리닦이",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "주유소 기둥 옆 스테인리스 쓰레기통·유리닦이 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Forecourt waste bin fitted with squeegee bucket and paper-towel dispenser.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "주유소 기둥 옆 스테인리스 쓰레기통·유리닦이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-bar",
+      "name": "노란 철제 주유기 충돌 방지 가드봉",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "노란 철제 주유기 충돌 방지 가드봉 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Bent yellow-and-black steel U-shaped safety bollard protecting pump islands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "노란 철제 주유기 충돌 방지 가드봉"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-gas-spill",
+      "name": "무지개빛 휘발유 유출 얼룩(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무지개빛 휘발유 유출 얼룩(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable stained gas-station concrete with glistening rainbow fuel spill.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "무지개빛 휘발유 유출 얼룩(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-prk-slid",
+      "name": "녹슬고 낡은 동네 놀이터 철제 미끄럼틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슬고 낡은 동네 놀이터 철제 미끄럼틀 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered yellow-and-blue neighborhood playground slide stained with rain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "녹슬고 낡은 동네 놀이터 철제 미끄럼틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-swng",
+      "name": "한쪽 줄 끊어진 놀이터 2인 그네 틀",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "한쪽 줄 끊어진 놀이터 2인 그네 틀 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Rusted A-frame playground swing set with one rubber seat hanging crookedly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "한쪽 줄 끊어진 놀이터 2인 그네 틀"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-bnch",
+      "name": "공원 낡은 원목 벤치·버려진 신문",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "공원 낡은 원목 벤치·버려진 신문 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Peeling-paint wooden park bench strewn with damp newspaper pages.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "공원 낡은 원목 벤치·버려진 신문"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-fit",
+      "name": "한국 공원 야외 허리돌리기·철봉 운동기구",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "한국 공원 야외 허리돌리기·철봉 운동기구 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Iconic green-and-yellow Korean outdoor park fitness equipment frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "한국 공원 야외 허리돌리기·철봉 운동기구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-tree",
+      "name": "밤안개 낀 공원 벚나무·느티나무(클러스터)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "밤안개 낀 공원 벚나무·느티나무(클러스터) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Moody dusk park tree with rich multi-lobed dark-green canopy and textured trunk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "밤안개 낀 공원 벚나무·느티나무(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-fnt",
+      "name": "물 말라붙은 공원 원형 시멘트 음수대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물 말라붙은 공원 원형 시멘트 음수대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered grey stone park drinking fountain with dry moss around the tap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "물 말라붙은 공원 원형 시멘트 음수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-pav",
+      "name": "공원 팔각정 지붕 아래 나무 쉼터 벤치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "공원 팔각정 지붕 아래 나무 쉼터 벤치 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered Korean park wooden gazebo shelter with damp timber floor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "공원 팔각정 지붕 아래 나무 쉼터 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-bike",
+      "name": "공원 자전거 거치대·녹슨 자전거 2대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "공원 자전거 거치대·녹슨 자전거 2대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Row of steel bike racks holding two abandoned weathered bicycles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "공원 자전거 거치대·녹슨 자전거 2대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-lamp",
+      "name": "유리 깨진 공원 볼라드 정원등",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "유리 깨진 공원 볼라드 정원등 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Short cylindrical park pathway bollard light flickering dimly.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "유리 깨진 공원 볼라드 정원등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prk-sand",
+      "name": "놀이터 모래밭 버려진 장난감·삽(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "놀이터 모래밭 버려진 장난감·삽(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable damp playground sand patch with a faded red plastic bucket and shovel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "놀이터 모래밭 버려진 장난감·삽(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-zmb-wall",
+      "name": "붉은 페인트 경고문·손자국 벽체 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 페인트 경고문·손자국 벽체 잔해 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Crumbled concrete slab scrawled with urgent red warning arrows and marks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "붉은 페인트 경고문·손자국 벽체 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-rub",
+      "name": "무너진 콘크리트 벽돌·철근 붕괴 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "무너진 콘크리트 벽돌·철근 붕괴 더미 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Jagged heap of shattered grey concrete blocks, exposed rebar, and dust.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "무너진 콘크리트 벽돌·철근 붕괴 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-lug",
+      "name": "피난민 버리고 간 캐리어·가방 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "피난민 버리고 간 캐리어·가방 더미 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Cluster of tumbled hard-shell suitcases and spilled clothing abandoned mid-flight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "피난민 버리고 간 캐리어·가방 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-bio",
+      "name": "격리 구역 검붉은 감염 포자 덩굴 군락",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "격리 구역 검붉은 감염 포자 덩굴 군락 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Ominous creeping dark crimson-and-black organic infection tendrils over stone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "격리 구역 검붉은 감염 포자 덩굴 군락"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-door",
+      "name": "나무 판자로 급히 못질한 봉쇄 출입문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "나무 판자로 급히 못질한 봉쇄 출입문 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Battered building doorway hastily barricaded with crisscrossed nailed timber planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "나무 판자로 급히 못질한 봉쇄 출입문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-strt",
+      "name": "뒤집힌 구조용 들것·구급 가방 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "뒤집힌 구조용 들것·구급 가방 잔해 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Overturned emergency stretcher surrounded by spilled bandage rolls and IV bags.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "뒤집힌 구조용 들것·구급 가방 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-crtr",
+      "name": "폭발로 패인 아스팔트 도로 붕괴 구덩이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폭발로 패인 아스팔트 도로 붕괴 구덩이 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable cracked asphalt impact crater ringed with scorched rubble.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "폭발로 패인 아스팔트 도로 붕괴 구덩이"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-zmb-sign",
+      "name": "녹슨 철망에 묶인 붉은 구조 요청 천",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 철망에 묶인 붉은 구조 요청 천 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Chain-link fence post flying a bright red emergency SOS cloth banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "녹슨 철망에 묶인 붉은 구조 요청 천"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-burn",
+      "name": "불탄 타이어·목재 바리케이드 검은 잔해",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "불탄 타이어·목재 바리케이드 검은 잔해 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Smoldering charred street barricade still glowing with faint orange embers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "불탄 타이어·목재 바리케이드 검은 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-zmb-trc",
+      "name": "아스팔트 위 어두운 얼룩·탄피 흔적(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "아스팔트 위 어두운 얼룩·탄피 흔적(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable grim dark street splatter scattered with tiny spent brass shell casings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "아스팔트 위 어두운 얼룩·탄피 흔적(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-fir-gear",
+      "name": "소방 방화복·헬멧·산소호흡기 로커",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "소방 방화복·헬멧·산소호흡기 로커 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Open red-and-grey firehouse locker displaying yellow-striped turnout coats and helmets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "소방 방화복·헬멧·산소호흡기 로커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-hose",
+      "name": "말린 대형 소방 호스 릴·도끼 벽면 거치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "말린 대형 소방 호스 릴·도끼 벽면 거치 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Red metal firehouse rack holding coiled canvas fire hoses and chrome fire axes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "말린 대형 소방 호스 릴·도끼 벽면 거치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-desk",
+      "name": "119 출동 지령실 멀티 모니터 관제대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "119 출동 지령실 멀티 모니터 관제대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Emergency dispatch console with flashing incident maps, radio mic, and red phone.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "119 출동 지령실 멀티 모니터 관제대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-tool",
+      "name": "유압 절단기(조스오브라이프)·구조 공구함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "유압 절단기(조스오브라이프)·구조 공구함 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Heavy red rescue toolbox displaying hydraulic spreaders, bolt cutters, and ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "유압 절단기(조스오브라이프)·구조 공구함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-tank",
+      "name": "예비 공기호흡기 실린더 충전 랙",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "예비 공기호흡기 실린더 충전 랙 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Steel safety rack packed with yellow pressurized firefighter SCBA air tanks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "예비 공기호흡기 실린더 충전 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-lad",
+      "name": "알루미늄 대형 확장 구조 사다리",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "알루미늄 대형 확장 구조 사다리 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Heavy metallic telescoping rescue ladder resting on wall-side brackets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "알루미늄 대형 확장 구조 사다리"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-foam",
+      "name": "소화 약제 통·이동식 대형 분말 소화기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소화 약제 통·이동식 대형 분말 소화기 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Wheeled oversized red foam fire extinguisher next to white chemical jugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "소화 약제 통·이동식 대형 분말 소화기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-cone",
+      "name": "재난 현장 지휘 빨간 깃발·비상 조명",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "재난 현장 지휘 빨간 깃발·비상 조명 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Red rescue command pennant clipped to a portable tripod floodlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "재난 현장 지휘 빨간 깃발·비상 조명"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-cot",
+      "name": "구조대 대기실 간이 침대·비상 부츠",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "구조대 대기실 간이 침대·비상 부츠 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Neat firehouse standby bunk beside black-and-yellow rubber bunker boots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "구조대 대기실 간이 침대·비상 부츠"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-fir-bay",
+      "name": "소방차 차고지 노란 출동 유도선(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "소방차 차고지 노란 출동 유도선(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable grey firehouse garage concrete marked with bold yellow-red bay stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "소방차 차고지 노란 출동 유도선(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-prt-boat",
+      "name": "방파제에 정박된 낡은 한국 소형 어선",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "방파제에 정박된 낡은 한국 소형 어선 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered white-and-blue coastal fishing boat with wheelhouse and coiled deck nets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "방파제에 정박된 낡은 한국 소형 어선"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-cnt",
+      "name": "녹슨 항만 붉은색 화물 컨테이너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 항만 붉은색 화물 컨테이너 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Weathered rust-streaked crimson steel shipping container with heavy door bars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "녹슨 항만 붉은색 화물 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-lamp",
+      "name": "안개 속 부두 높은 방파제 등대 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "안개 속 부두 높은 방파제 등대 기둥 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Red-and-white painted harbor pier navigation light mast glowing dimly in mist.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "안개 속 부두 높은 방파제 등대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-net",
+      "name": "어망·주황색 스티로폼 부표 쌓인 부두",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어망·주황색 스티로폼 부표 쌓인 부두 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Tangled dark-green fishing nets heaped beside bright orange round marine buoys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "어망·주황색 스티로폼 부표 쌓인 부두"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-boll",
+      "name": "두꺼운 밧줄 감긴 대형 주철 계선주",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "두꺼운 밧줄 감긴 대형 주철 계선주 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Heavy rusted iron dockside bollard wrapped with thick frayed mooring hawser.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "두꺼운 밧줄 감긴 대형 주철 계선주"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-box",
+      "name": "얼음 녹은 파란 수산물 플라스틱 상자 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼음 녹은 파란 수산물 플라스틱 상자 더미 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Stacked weathered blue-and-yellow fish auction crates streaked with saltwater.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "얼음 녹은 파란 수산물 플라스틱 상자 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-ring",
+      "name": "방파제 비상 구명환·구명조끼 보관함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "방파제 비상 구명환·구명조끼 보관함 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Yellow seaside life-preserver cabinet holding an orange lifebuoy ring and rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "방파제 비상 구명환·구명조끼 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-winch",
+      "name": "녹슨 선박 인양 전동 윈치·쇠사슬",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 선박 인양 전동 윈치·쇠사슬 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Corroded dockside marine cable winch wound with heavy iron anchor chain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "녹슨 선박 인양 전동 윈치·쇠사슬"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-sign",
+      "name": "해무 경보·출입 통제 항만 철제 표지판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "해무 경보·출입 통제 항만 철제 표지판 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Salt-corroded blue-and-yellow harbor restriction warning sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "해무 경보·출입 통제 항만 철제 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-prt-wet",
+      "name": "따개비·해초 붙은 젖은 부두 콘크리트(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "따개비·해초 붙은 젖은 부두 콘크리트(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable damp dark pier concrete strewn with wet seaweed and saltwater puddles.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "따개비·해초 붙은 젖은 부두 콘크리트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "oz-w03-hom-sofa",
+      "name": "어지럽혀진 거실 회색 패브릭 소파",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "어지럽혀진 거실 회색 패브릭 소파 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Modern Korean apartment grey fabric sofa with skewed cushions and thrown blanket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "어지럽혀진 거실 회색 패브릭 소파"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-tv",
+      "name": "재난 문자 떠 있는 거실 벽걸이 TV 장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "재난 문자 떠 있는 거실 벽걸이 TV 장 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Warm-wood media console under a flat-screen TV displaying an emergency alert banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "재난 문자 떠 있는 거실 벽걸이 TV 장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-frid",
+      "name": "자석·메모 붙은 양문형 가정용 냉장고",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "자석·메모 붙은 양문형 가정용 냉장고 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Silver double-door apartment refrigerator dotted with delivery magnets and notes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "자석·메모 붙은 양문형 가정용 냉장고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-sink",
+      "name": "설거지 쌓인 아파트 주방 싱크대·가스레인지",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "설거지 쌓인 아파트 주방 싱크대·가스레인지 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Compact modern Korean kitchen counter with stainless sink, two-burner stove, and pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "설거지 쌓인 아파트 주방 싱크대·가스레인지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-tbl",
+      "name": "거실 원목 4인 식탁·비상 라디오·생수",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거실 원목 4인 식탁·비상 라디오·생수 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Apartment dining table laid with bottled water, flashlight, canned food, and radio.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "거실 원목 4인 식탁·비상 라디오·생수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-bed",
+      "name": "침실 헝클어진 퀸 침대·협탁 스탠드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "침실 헝클어진 퀸 침대·협탁 스탠드 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Modern dark-wood bed with rumpled grey duvet beside a glowing bedside lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "침실 헝클어진 퀸 침대·협탁 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-desk",
+      "name": "방 안 컴퓨터 책상·스탠드 조명",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "방 안 컴퓨터 책상·스탠드 조명 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Home study desk with laptop, textbook stack, and warm-lit desk lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "방 안 컴퓨터 책상·스탠드 조명"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-wash",
+      "name": "베란다 드럼 세탁기·빨래 건조대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "베란다 드럼 세탁기·빨래 건조대 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Front-loading white apartment washer beside a folding metal laundry rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "베란다 드럼 세탁기·빨래 건조대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-shoe",
+      "name": "현관 신발장·우산꽂이·방어용 야구방망이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "현관 신발장·우산꽂이·방어용 야구방망이 (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Tall white entryway shoe cabinet with an aluminum baseball bat leaning ready beside it.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "현관 신발장·우산꽂이·방어용 야구방망이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "oz-w03-hom-rug",
+      "name": "거실 바닥 낡은 베이지 패턴 러그(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "거실 바닥 낡은 베이지 패턴 러그(바닥) (K-오컬트 · 바리케이드·생존캠프·차량·주유소·부두·실내) — Walkable soft woven beige living-room floor rug slightly rumpled at one corner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "occult_zombie",
+        "K-오컬트",
+        "oz03_barricade_shelter_vehicles",
+        "바리케이드",
+        "생존캠프",
+        "차량",
+        "주유소",
+        "부두",
+        "실내",
+        "거실 바닥 낡은 베이지 패턴 러그(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

@@ -11,18 +11,14 @@ import { join } from "node:path";
 export const DEMO_ENTRY_FILES = Object.freeze({
   "chrono-bell": "src/project/flagship/chronoBell.ts",
   "emerald-crown": "src/project/flagship/emeraldCrown.ts",
-  "shitamachi-fourth-season": "src/project/flagship/shitamachiFourthSeason.ts",
-  "first-love": "src/project/flagship/firstLove.ts",
-  "maou-konbini": "src/project/flagship/maouKonbini.ts",
+  "festival-heart": "src/project/flagship/festivalHeart.ts",
 });
 
 /** Order heaviest demo first so worker pools start the critical path immediately. */
 export const DEMO_WEIGHT_ORDER = Object.freeze([
   "chrono-bell",
-  "first-love",
   "emerald-crown",
-  "shitamachi-fourth-season",
-  "maou-konbini",
+  "festival-heart",
 ]);
 
 /** 헤드리스 데모 굽기가 실행하지 않거나 컴파일 때 사라지는 경로(캐시 키에서 제외). */
@@ -139,20 +135,92 @@ export function normalizePackageLockForHash(rawText) {
 }
 
 /**
- * Choose safe worker concurrency for parallel demo baking based on CPU cores and RAM.
+ * Read effective Linux cgroup v2 CPU and memory limits by walking from the
+ * process's cgroup path up to the cgroup root. Returns `{ cpuLimit, memLimitBytes }`
+ * with `null` for any unlimited or unavailable metric.
+ */
+export function readCgroupResourceLimits({
+  procCgroupPath = "/proc/self/cgroup",
+  cgroupRoot = "/sys/fs/cgroup",
+  readText = (filePath) => {
+    try {
+      return readFileSync(filePath, "utf8");
+    } catch {
+      return null;
+    }
+  },
+} = {}) {
+  const dirs = [];
+  const procText = readText(procCgroupPath);
+  if (typeof procText === "string") {
+    for (const rawLine of procText.split(/\r?\n/)) {
+      const match = /^0::(.*)$/.exec(rawLine.trim());
+      if (!match) continue;
+      const segments = match[1].trim().split("/").filter((seg) => seg && seg !== "." && seg !== "..");
+      for (let i = segments.length; i >= 1; i -= 1) {
+        dirs.push(join(cgroupRoot, ...segments.slice(0, i)));
+      }
+      break;
+    }
+  }
+  dirs.push(cgroupRoot);
+
+  let memLimitBytes = null;
+  let cpuLimit = null;
+
+  for (const dir of dirs) {
+    const memRaw = readText(join(dir, "memory.max"));
+    if (typeof memRaw === "string") {
+      const trimmed = memRaw.trim();
+      if (/^\d+$/.test(trimmed)) {
+        const parsed = Number(trimmed);
+        if (Number.isFinite(parsed) && parsed > 0) {
+          memLimitBytes = memLimitBytes === null ? parsed : Math.min(memLimitBytes, parsed);
+        }
+      }
+    }
+    const cpuRaw = readText(join(dir, "cpu.max"));
+    if (typeof cpuRaw === "string") {
+      const [quotaRaw, periodRaw] = cpuRaw.trim().split(/\s+/);
+      if (/^\d+$/.test(quotaRaw ?? "") && /^\d+$/.test(periodRaw ?? "")) {
+        const quota = Number(quotaRaw);
+        const period = Number(periodRaw);
+        if (Number.isFinite(quota) && Number.isFinite(period) && quota > 0 && period > 0) {
+          const cpus = Math.max(1, Math.floor(quota / period));
+          cpuLimit = cpuLimit === null ? cpus : Math.min(cpuLimit, cpus);
+        }
+      }
+    }
+  }
+
+  return { cpuLimit, memLimitBytes };
+}
+
+/**
+ * Choose safe worker concurrency for parallel demo baking based on CPU cores and RAM,
+ * respecting Linux cgroup v2 caps (e.g., systemd runner MemoryMax/CPUQuota) so workers
+ * do not trigger cgroup OOM kills on shared self-hosted runners.
  * Each demo worker can temporarily peak around 4–8 GiB when building large demos.
  */
 export function computeDemoConcurrency({
   missCount,
-  cpuCount = availableParallelism(),
-  totalMemBytes = totalmem(),
+  cpuCount,
+  totalMemBytes,
+  cgroupLimits,
   envConcurrency = process.env.OPRN_BAKE_DEMOS_CONCURRENCY,
 } = {}) {
   if (!Number.isFinite(missCount) || missCount <= 0) return 1;
   const override = envConcurrency !== undefined && envConcurrency !== "" ? Number(envConcurrency) : NaN;
   if (Number.isInteger(override) && override >= 1) return Math.min(missCount, override);
-  const byCpu = Math.max(1, Math.floor(cpuCount / 4));
-  const byRam = Math.max(1, Math.floor(totalMemBytes / (12 * GIB)));
+  const autoLimits = cgroupLimits !== undefined
+    ? cgroupLimits
+    : (cpuCount === undefined || totalMemBytes === undefined ? readCgroupResourceLimits() : null);
+  const rawCpu = cpuCount ?? availableParallelism();
+  const rawMem = totalMemBytes ?? totalmem();
+  const effectiveCpu = autoLimits?.cpuLimit ? Math.min(rawCpu, autoLimits.cpuLimit) : rawCpu;
+  const effectiveMem = autoLimits?.memLimitBytes ? Math.min(rawMem, autoLimits.memLimitBytes) : rawMem;
+  const byCpu = Math.max(1, Math.floor(effectiveCpu / 4));
+  const byRam = Math.max(1, Math.floor(effectiveMem / (12 * GIB)));
   return Math.min(missCount, Math.max(1, Math.min(5, byCpu, byRam)));
 }
 

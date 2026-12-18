@@ -1,4 +1,6 @@
 import { setCharacterBaseOrigin } from "./characterOrigin";
+import { applyFollowerLocomotion, resetFollowerLocomotion } from "./characterLocomotion";
+import { ensureCharacterRunSheet, runSheetFrameIndex } from "./characterRunSheet";
 import { mapTileSize } from "@/project/tileGeometry";
 import { mapCharacterSizeFactor } from "@/project/characterScale";
 import { projectReferenceTileSize } from "@/project/mapViewScale";
@@ -21,6 +23,12 @@ import { findBlockingRuntimeEventAtInMap } from "@/project/runtimeEventState";
 import { runtimeMap } from "@/project/runtimeMap";
 import type { Project } from "@/project/types";
 import { isCutsceneInputLocked } from "@/player/cutsceneControl";
+import {
+  clearSubtileFollowerState,
+  readSubtileFollowerWorldTile,
+  updateSubtileFollowerMotion,
+  type SubtileFollowerRenderEntry,
+} from "@/player/subtileFollowerMotion";
 
 /**
  * 팔로워 슬롯 보간 상태(스프라이트 계층 전용). 슬롯(궤적 칸)은 플레이어 걸음이
@@ -210,6 +218,9 @@ export function syncFollowerSprites(
   },
   respaced = false
 ): void {
+  if (options?.snap && !respaced) {
+    clearSubtileFollowerState(scene);
+  }
   const expected = new Set<string>();
   const project = store.getCurrent();
   const now = scene.game?.loop?.time ?? 0;
@@ -236,15 +247,16 @@ export function syncFollowerSprites(
       followerSlotMotion.delete(key);
       followerWalkElapsedMs.set(key, 0);
     }
-    const motion = options?.snap || position.hidden || reappearing ? null : nextFollowerMotion(key, position, now, stepDurationMs, options?.heroAt !== undefined);
+    const liveSubtile = options?.snap ? null : readSubtileFollowerWorldTile(scene, key);
+    const motion = options?.snap || position.hidden || reappearing || liveSubtile !== null ? null : nextFollowerMotion(key, position, now, stepDurationMs, options?.heroAt !== undefined);
     const progress = motion ? motionProgress(scene, motion, now) : 0;
     const pathNow = motion ? pathAt(motion, progress) : undefined;
-    const spriteTile = pathNow ? { x: pathNow.x, y: pathNow.y } : position;
+    const spriteTile = liveSubtile ? { x: liveSubtile.x, y: liveSubtile.y } : pathNow ? { x: pathNow.x, y: pathNow.y } : position;
     const texture = resolveEventSpriteTexture(project, spriteRef.id, position.follower.graphic.pattern);
     // 걷는 동안은 걸어가는 쪽을 본다(궤적 점의 방향은 주인공이 그 칸을 **떠난** 방향이라 모퉁이에서 한 칸 일찍 돈다).
     // 서 있으면 마지막으로 걸어온 쪽을 그대로 본다 — 장면 중(sceneFacing)만 궤적 계산의 방향을 따른다.
     const walkDir = pathNow?.dir;
-    const kept = followerRenderState.get(key)?.direction;
+    const kept = liveSubtile?.facing ?? followerRenderState.get(key)?.direction;
     // 다시 나타나는 동료는 주인공과 같은 쪽을 본다(주인공을 따라 문을 나서는 중이다).
     const direction = scene.running
       ? position.direction ?? position.follower.graphic.direction ?? "down"
@@ -273,6 +285,11 @@ export function syncFollowerSprites(
       placeCharacterSprite(sprite, "same");
       keepHeroInFront(scene, sprite, isMonsterFollower(position.follower));
       scene.followerSprites.set(key, sprite);
+    } else if (liveSubtile) {
+      // 서브타일 추종 중에는 현재 질주 시트/보행 프레임과 실수 좌표를 그대로 유지해 1프레임 스냅 깜빡임을 막는다.
+      sprite.setPosition(characterSpriteX(spriteTile.x, mapTileSize(scene.map)), characterSpriteY(spriteTile.y, mapTileSize(scene.map)));
+      updateCharacterDepth(sprite, "same");
+      keepHeroInFront(scene, sprite, isMonsterFollower(position.follower));
     } else {
       sprite.setTexture(texture?.texture ?? DEFAULT_EASYRPG_CHARSET_ID, frame);
       sprite.setPosition(characterSpriteX(spriteTile.x, mapTileSize(scene.map)), characterSpriteY(spriteTile.y, mapTileSize(scene.map)));
@@ -282,11 +299,13 @@ export function syncFollowerSprites(
     // 동료도 배율을 따른다 — 큰 동료가 이벤트로 서 있을 때와 따라올 때 크기가 달라지면
     // 같은 캐릭터로 보이지 않는다. 자동 배율은 현재 맵에서 다시 계산한다.
     sprite.setScale(eventSpriteScale(texture, sprite, position.follower.graphic.scale, mapTileSize(scene.map), position.follower.graphic.scaleMode, projectReferenceTileSize(store.getCurrent()), mapCharacterSizeFactor(scene.map)));
-    sprite.setFrame(frame);
+    if (!liveSubtile) {
+      sprite.setFrame(frame);
+    }
     setCharacterBaseOrigin(sprite, texture?.origin);
     placeCharacterSprite(sprite, "same");
     keepHeroInFront(scene, sprite, isMonsterFollower(position.follower));
-    sprite.setVisible(!position.hidden && !followerEmerging.has(key));
+    sprite.setVisible(liveSubtile ? true : !position.hidden && !followerEmerging.has(key));
   }
   for (const key of [...scene.followerSprites.keys()]) {
     if (!expected.has(key)) destroyFollowerSprite(scene, key);
@@ -324,12 +343,46 @@ function followerBodySpanTiles(scene: PlaySceneContext): number {
  * 바뀌고(syncFollowerSprites), 여기서는 화면 좌표와 걷기 프레임만 진행시킨다.
  */
 export function updateFollowerSpriteMotion(scene: PlaySceneContext, deltaMs: number): void {
+  const ordered = orderedFollowerSprites(scene);
+  if (ordered.length > 0) {
+    const storyActive = followerStoryScene(scene);
+    const hideInField = store.getCurrent().system.companions?.display === "scenesOnly" && !storyActive;
+    const subtileEntries: SubtileFollowerRenderEntry[] = [];
+    for (const [key, sprite] of ordered) {
+      if (hideInField && followerHidden.has(key)) continue;
+      const st = followerRenderState.get(key);
+      if (!st) continue;
+      subtileEntries.push({
+        key,
+        sprite: sprite as unknown as SubtileFollowerRenderEntry["sprite"],
+        texture: st.texture,
+        baseFrame: st.baseFrame,
+        isCharset: st.isCharset,
+        isMonster: st.idleStep === true,
+        direction: st.direction,
+        slot: st.slot,
+        onSyncBack(nextDirection, nextSlot) {
+          followerHidden.delete(key);
+          followerSlotMotion.delete(key);
+          followerEmerging.delete(key);
+          (sprite as { setAlpha?: (alpha: number) => unknown }).setAlpha?.(1);
+          followerRenderState.set(key, {
+            ...st,
+            direction: nextDirection,
+            slot: nextSlot,
+          });
+        },
+      });
+    }
+    if (subtileEntries.length > 0 && updateSubtileFollowerMotion(scene, deltaMs, subtileEntries, storyActive)) {
+      return;
+    }
+  }
   const now = scene.game?.loop?.time ?? 0;
   const size = mapTileSize(scene.map);
   // 몸 위치(칸 단위, 발 칸): 주인공과 모든 동료. 걷는 동료는 남의 몸 안으로 들어가는 걸음을 잠시 멈춘다
   // (열차 순서대로 처리하므로 앞사람은 이번 프레임 위치, 뒷사람은 직전 프레임 위치로 본다).
   // 비켜 주는 쪽은 언제나 뒷사람이다(주인공 → 첫 동료 → …) — 서로 비켜 주다 둘 다 서 버리는 일이 없다.
-  const ordered = orderedFollowerSprites(scene);
   const bodies = new Map<string, { x: number; y: number }>();
   if (scene.player && size > 0) bodies.set("hero", { x: scene.player.x / size - 0.5, y: scene.player.y / size - 1 });
   const yieldDistance = followerMinDistance(scene.session, store.getCurrent().system.companions) - 0.25;
@@ -411,9 +464,23 @@ export function updateFollowerSpriteMotion(scene: PlaySceneContext, deltaMs: num
       if (state.isCharset) {
         const walkElapsed = (followerWalkElapsedMs.get(key) ?? 0) + Math.max(0, deltaMs);
         followerWalkElapsedMs.set(key, walkElapsed);
-        const frameMs = store.getCurrent().assets.uploaded[state.texture]?.meta.walkFrameMs;
-        sprite.setFrame(charsetWalkFrameIndex(state.baseFrame, state.direction, charsetWalkStepFromElapsedMs(walkElapsed, frameMs)));
+        const runKey = scene.dashing && !state.idleStep
+          ? ensureCharacterRunSheet(scene, state.texture, state.baseFrame, true)
+          : undefined;
+        if (runKey && typeof sprite.setTexture === "function") {
+          if (sprite.texture?.key !== runKey) sprite.setTexture(runKey);
+          const runStep = Math.floor(walkElapsed / 78);
+          sprite.setFrame(runSheetFrameIndex(state.direction, runStep));
+        } else {
+          if (typeof sprite.setTexture === "function" && sprite.texture?.key && sprite.texture.key !== state.texture) {
+            sprite.setTexture(state.texture);
+          }
+          const uploadedFrameMs = store.getCurrent().assets.uploaded[state.texture]?.meta.walkFrameMs;
+          const frameMs = uploadedFrameMs ?? 90;
+          sprite.setFrame(charsetWalkFrameIndex(state.baseFrame, state.direction, charsetWalkStepFromElapsedMs(walkElapsed, frameMs)));
+        }
       }
+      applyFollowerLocomotion(sprite);
     } else if (motion) {
       // 걸음 완료 — 슬롯 중앙에 정착하고 정지 프레임으로. 걷기 위상은 남겨 둔다: 주인공이 곧바로 다음 걸음을 내디디면
       // 동료도 같은 발로 이어 걷는다(칸마다 같은 발로 다시 시작하면 종종걸음처럼 보인다).
@@ -422,7 +489,26 @@ export function updateFollowerSpriteMotion(scene: PlaySceneContext, deltaMs: num
       sprite.setPosition(characterSpriteX(state.slot.x, mapTileSize(scene.map)), characterSpriteY(state.slot.y, mapTileSize(scene.map)));
       updateCharacterDepth(sprite, "same");
       keepHeroInFront(scene, sprite, state.idleStep === true);
-      if (state.isCharset) sprite.setFrame(charsetIdleFrameIndex(state.baseFrame, state.direction));
+      if (state.isCharset) {
+        const keepRunKey = scene.dashing && scene.moving && !state.idleStep
+          ? ensureCharacterRunSheet(scene, state.texture, state.baseFrame, true)
+          : undefined;
+        if (keepRunKey && typeof sprite.setTexture === "function") {
+          if (sprite.texture?.key !== keepRunKey) sprite.setTexture(keepRunKey);
+          const runStep = Math.floor((followerWalkElapsedMs.get(key) ?? 0) / 78);
+          sprite.setFrame(runSheetFrameIndex(state.direction, runStep));
+        } else {
+          if (typeof sprite.setTexture === "function" && sprite.texture?.key && sprite.texture.key !== state.texture) {
+            sprite.setTexture(state.texture);
+          }
+          sprite.setFrame(charsetIdleFrameIndex(state.baseFrame, state.direction));
+        }
+      }
+      resetFollowerLocomotion(sprite);
+    } else if (state.isCharset && !state.idleStep && typeof sprite.setTexture === "function" && sprite.texture?.key && sprite.texture.key !== state.texture && !scene.dashing) {
+      sprite.setTexture(state.texture);
+      sprite.setFrame(charsetIdleFrameIndex(state.baseFrame, state.direction));
+      resetFollowerLocomotion(sprite);
     } else if (state.isCharset && state.idleStep && sprite.visible && !scene.moving) {
       // 서 있는 몬스터 동료: 느린 제자리 걸음(HGSS). 주인공이 멈춘 뒤 한 박자 쉬고 시작한다.
       const idle = (followerIdleElapsedMs.get(key) ?? 0) + Math.max(0, deltaMs);

@@ -143,8 +143,19 @@ export type ProjectChangeDescriptor =
   | ({ readonly scope: "system" | "assets" | "project" } & ProjectChangeAnnotation);
 
 /** Tile-grid-only edit (paint, fill, erase) or relief-brush edit: emitted per pointer sample, never touches events or metadata. */
-export function isTileCellChange(change: ProjectChangeDescriptor | undefined): change is Extract<ProjectChangeDescriptor, { scope: "map" }> {
-  return change?.scope === "map" && (!!change.cells?.length || change.relief === true);
+export function isTileCellChange(change: ProjectChangeDescriptor | undefined): boolean {
+  if (change?.scope !== "map") return false;
+  if (change.eventId) return false;
+  if (change.relief === true) return true;
+  if (!change.cells?.length) return false;
+  return change.cells.every((cell) => cell.layer !== "event");
+}
+
+/** 맵 안의 이벤트만 추가·수정·삭제된 통지인가(타일셋·기물 카탈로그·맵 구조는 그대로). */
+export function isEventOnlyMapChange(change: ProjectChangeDescriptor | undefined): boolean {
+  if (change?.scope !== "map") return false;
+  if (change.eventId) return true;
+  return Boolean(change.cells?.length) && change.cells!.every((cell) => cell.layer === "event");
 }
 
 /** Identity of the project that is actually loaded in this editor session. */
@@ -781,6 +792,10 @@ class ProjectStore {
     return this.projectEditHolds === 0 && canWriteTeamProject();
   }
 
+  public isProjectEditable(): boolean {
+    return this.canEditProject();
+  }
+
   /** 새 폴더가 열렸거나 확인한 예제로 이동하는 순간, 이전 문서의 저장·재시도 권한을 끝낸다. */
   leaveProjectSession(): void {
     this.contentLineage += 1;
@@ -1130,6 +1145,7 @@ class ProjectStore {
     removeLegacySpriteReferences(summary.cleanupTarget);
     applyCleanedProjection(draft, summary.cleanupTarget);
     this.current = draft;
+    trustStoreOwnedEntries(this.current);
     syncEventDraftVaultFromProject(this.current);
     this.markLocalMutation(change);
     this.emit(change);
@@ -2173,6 +2189,9 @@ class ProjectStore {
       this.markLocalMutation({ scope: "system", origin: "system", label: `업로드 자산 파일 분리 (${media.assetIds.length}건)` });
       this.emit();
     }
+    // 정규화가 끝난 스토어의 타일셋·업로드 자산은 이후 제자리 수정되지 않는다(cloneProjectForUpdate 계약).
+    // load() 경로에서도 소유 표지를 붙여 카탈로그 토큰·플레이 문자열·복제 캐시가 매 편집마다 무효화되지 않게 한다.
+    trustStoreOwnedEntries(this.current);
     // Boot load must not block the editor on a full remote rewrite (~2MB+).
     // Schedule deferred auto-save so the shell can paint first.
     if ((changed || stamped || facesRepaired || media) && this.remotePersistenceEnabled) {
@@ -2200,6 +2219,7 @@ class ProjectStore {
     const draft = cloneProjectSharingReferenceDocuments(this.current);
     if (!applySharedTileReferenceEntries(draft)) return false;
     this.current = draft;
+    trustStoreOwnedEntries(this.current);
     this.recordBootRepair({ scope: "system", origin: "system", label: "공용 타일 참고문서 갱신", fields: [{ path: "sharedTileReferences", after: true }] });
     this.emit({ scope: "project", origin: "system" });
     if (this.remotePersistenceEnabled) this.scheduleAutoSave();

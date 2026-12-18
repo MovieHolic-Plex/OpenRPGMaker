@@ -7,13 +7,13 @@ import { withoutClosedLifeToolNames } from "@/editor/tools/lifeSimClosure";
 
 /** 게임 카드 줄의 주제. */
 export const GAME_TOPICS = [
-  "script", "items", "equipment", "affection", "time", "rename", "gates", "status", "weather", "staging", "examine", "maps", "battle", "boss", "flashback", "feelings", "ending", "snow", "forest", "search", "fieldEnemy", "replace", "opening", "readable", "vanish", "patrol", "door", "removeMap", "chest", "hero", "scene", "enemy", "save", "light", "start", "gameOver", "quest", "copy", "trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "present", "timeLimit",
+  "script", "items", "equipment", "affection", "time", "rename", "gates", "status", "weather", "staging", "examine", "maps", "battle", "boss", "flashback", "feelings", "ending", "snow", "forest", "search", "fieldEnemy", "replace", "opening", "readable", "vanish", "patrol", "door", "removeMap", "chest", "hero", "scene", "enemy", "save", "light", "start", "gameOver", "quest", "copy", "trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "fieldCommand", "tacticsBattle", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "present", "timeLimit",
 ] as const;
 export type GameTopic = typeof GAME_TOPICS[number];
 
 
 /** 장치 하나를 짓는 도구가 따로 있는 주제 — 이 주제의 요청은 장소 낱말이 «어디에» 로만 나오면 장소 짓기가 아니다(intent.ts). */
-export const DEVICE_TOPICS: ReadonlySet<GameTopic> = new Set(["trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "affection", "present", "timeLimit"]);
+export const DEVICE_TOPICS: ReadonlySet<GameTopic> = new Set(["trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "fieldCommand", "tacticsBattle", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "affection", "present", "timeLimit"]);
 
 
 export interface JobFacets {
@@ -53,7 +53,9 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   deadline: ["set_deadline_ending", "configure_time_system"],
   time: ["configure_time_system", "set_npc_schedule"],
   readingAids: ["set_dialogue_system"],
-  actionCombat: ["set_action_combat", "make_action_enemy"],
+  actionCombat: ["set_action_combat", "make_action_enemy", "upsert_equipment", "upsert_skill"],
+  fieldCommand: ["author_field_command_scene", "set_field_command_combat", "upsert_field_skill", "configure_field_boss", "list_field_skill_catalog"],
+  tacticsBattle: ["author_tactics_battle", "upsert_troop", "find_empty_ground"],
   monsters: ["configure_monster_system"],
   starter: ["give_starter_monsters"],
   trainer: ["place_trainer"],
@@ -67,25 +69,38 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   present: ["set_present_reactions"],
   timeLimit: ["set_time_limit"],
   copy: ["duplicate_event"],
-  gameOver: ["set_game_over"],
+  gameOver: ["set_game_over", "generate_art"],
   chest: ["place_chest", "find_empty_ground"],
   save: ["place_savepoint", "set_map_properties"],
-  maps: ["create_transfer_pair", "list_map_locations", "set_map_properties", "resize_map", "create_map"],
+  maps: ["create_transfer_pair", "list_map_locations", "set_map_properties", "resize_map", "create_map", "lock_door"],
   weather: ["set_scene_mood"],
   light: ["set_scene_mood", "set_lighting_volume"],
-  boss: ["place_battle_blocker", "author_boss_phases", "simulate_battle"],
+  boss: ["place_battle_blocker", "author_boss_phases", "simulate_battle", "generate_battle_backdrop"],
   fieldEnemy: ["place_field_enemy", "find_empty_ground"],
   examine: ["place_examine_hotspots", "list_spatial_designs", "stamp_object", "find_empty_ground"],
-  scene: ["add_scene"],
-  ending: ["list_endings", "define_ending"],
-  battle: ["upsert_troop", "simulate_battle", "upsert_skill", "upsert_class"],
+  scene: ["add_scene", "generate_art"],
+  ending: ["list_endings", "define_ending", "generate_art"],
+  battle: ["upsert_troop", "simulate_battle", "upsert_skill", "upsert_class", "generate_battle_backdrop"],
   equipment: ["upsert_equipment"],
   enemy: ["upsert_enemy"],
   quest: ["create_quest"],
   items: ["upsert_item"],
   gates: ["upsert_item"],
   hero: ["upsert_actor"],
-  opening: ["set_title_screen", "set_project_settings"],
+  opening: [
+    "recommend_opening_engine",
+    "compose_3d_opening",
+    "compose_opening",
+    "author_opening_stage",
+    "make_opening_storybook",
+    "get_opening",
+    "edit_opening",
+    "preview_opening_animatic",
+    "review_opening",
+    "list_opening_media",
+    "set_title_screen",
+    "generate_art",
+  ],
   rename: ["set_map_properties", "replace_text_in_project", "upsert_actor"],
   chase: ["make_chase_scene"],
   script: ["author_script", "edit_script"],
@@ -96,16 +111,16 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   replace: ["replace_text_in_project"],
   readable: ["place_examine_hotspots", "find_empty_ground"],
   patrol: ["configure_npc_patrol"],
-  door: ["place_door", "set_map_door"],
+  door: ["create_transfer_pair", "lock_door", "place_door", "set_map_door"],
   removeMap: ["remove_map"],
   staging: ["set_project_settings"],
-  flashback: ["script_cutscene", "add_scene"],
+  flashback: ["script_cutscene", "add_scene", "generate_art"],
   feelings: ["add_scene", "set_npc_affection"],
   vanish: ["patch_event_page", "declare_story_flag"],
 };
 const SMALL_TOPIC_ORDER = Object.keys(SMALL_BY_TOPIC) as GameTopic[];
 /** 기록을 고치는 주제 — 기록 읽기(get_database_records, 작다)를 주제 도구보다 먼저 싣는다. */
-const RECORD_WORK: ReadonlySet<GameTopic> = new Set(["items", "gates", "equipment", "enemy", "battle", "status", "hero", "farm", "fishing", "craft", "sellPrice", "actionCombat", "monsters", "starter", "trainer"]);
+const RECORD_WORK: ReadonlySet<GameTopic> = new Set(["items", "gates", "equipment", "enemy", "battle", "status", "hero", "farm", "fishing", "craft", "sellPrice", "actionCombat", "fieldCommand", "tacticsBattle", "monsters", "starter", "trainer"]);
 /** 작은 일의 처음 싣는 도구는 이 수를 넘기지 않는다 — load_tools 와 todo 두 자리를 더해 20개다. */
 const SMALL_MAX = 18;
 
@@ -118,7 +133,7 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   // 주제마다 첫 도구(그 일을 하는 도구)를 먼저 모으고 받침 도구는 그 뒤에 — 주제가 여럿이어도 상자의 place_chest 가 다른 주제의 받침 도구에 밀리지 않는다.
   // 장치 주제(DEVICE_TOPICS)의 도구는 사건 쓰기(upsert_event, 1.2만 자)보다 먼저다 — 그 장치를 한 호출로 짓는 도구가 글자 상한에서 밀리면 모델은 이벤트 명령으로 손 조립한다.
   // 돌아다니는 적(fieldEnemy)도 한 호출로 짓는 도구(place_field_enemy)가 있어 이 순서만 같이 탄다 — 장소 가르기(DEVICE_TOPICS)는 그대로.
-  const oneCall = (key: GameTopic): boolean => DEVICE_TOPICS.has(key) || key === "fieldEnemy";
+  const oneCall = (key: GameTopic): boolean => DEVICE_TOPICS.has(key) || key === "fieldEnemy" || key === "opening";
   const device = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && oneCall(key)).flatMap((key) => SMALL_BY_TOPIC[key]!);
   const lists = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && !oneCall(key)).map((key) => SMALL_BY_TOPIC[key]!);
   const byTopic = [...(combat.encounters ? ["set_encounter_table"] : []), ...(facets.sells ? ["set_shop_stock"] : []), ...lists.flatMap((list) => list.slice(0, 1)), ...lists.flatMap((list) => list.slice(1))];
@@ -133,6 +148,8 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   const logic = facets.logic ? SMALL_LOGIC : [];
   // 소리를 말한 요청은 소리 도구가 주제 도구보다 먼저다 — 「엔딩 크레딧 음악 넣고 …」에서 곡 찾기·걸기가 글자 상한에 밀리지 않게.
   const records = topics.some((key) => RECORD_WORK.has(key)) ? ["get_database_records"] : [];
-  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store];
+  const openingLead = topics.includes("opening") ? ["inspect", "read_specs", "ask_user"] : SMALL_BASE;
+  const trailingBase = topics.includes("opening") ? SMALL_BASE.filter((name) => !openingLead.includes(name)) : [];
+  const want = [...openingLead, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...trailingBase, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store, "create_transfer_pair"];
   return [...new Set(want)].slice(0, SMALL_MAX);
 }

@@ -478,13 +478,12 @@ describe("aiV2LabelWordsAndArtGaps", () => {
       expect(hideRankForLabel("wooden ship bunk bed with pillow at the north end and a fold")).toBe(1);
     });
 
-    it("reads the thing an event name is about: the longest word wins, the last small thing is the thing", () => {
-      // 「책상」 안의 「책」은 책이 아니다 — 이 이름은 쪽지다.
-      expect(itemTileWords("책상 서랍의 쪽지")).toEqual(["서류", "종이", "편지", "책 더미"]);
-      expect(hostWords("책상 서랍의 쪽지")[0]).toEqual(["책상", "desk"]);
-      // 이름과 이름표가 같은 겹낱말을 쓰면 그대로 맞는다.
-      expect(hostWords("낡은 보물상자")[0]?.[0]).toBe("보물상자");
-      expect(itemTileWords("침대 밑 상자")[0]).toBe("상자");
+    it("reads the thing an event name is about: NL keyword guessing is removed (#5751)", () => {
+      // 자연어 이름→사물 키워드 추측 테이블을 제거했다(#5751) — LLM 이 대상 타일·좌표를 명시한다.
+      expect(itemTileWords("책상 서랍의 쪽지")).toEqual([]);
+      expect(hostWords("책상 서랍의 쪽지")).toEqual([]);
+      expect(hostWords("낡은 보물상자")).toEqual([]);
+      expect(itemTileWords("침대 밑 상자")).toEqual([]);
       expect(itemTileWords("잠든 장치")).toEqual([]);
     });
 
@@ -516,19 +515,20 @@ describe("aiV2LabelWordsAndArtGaps", () => {
 
     it("chaser-hiding: a chaser's map with nothing to hide in", () => {
       const ctx = { project: createBlankProject() };
-      expect(runTool(ctx, "create_map", { id: "map_d", name: "사막 방", width: 20, height: 15, tilesetId: "desert_east" }).ok).toBe(true);
+      expect(runTool(ctx, "create_map", { id: "map_d", name: "부두 광장", width: 20, height: 15, tilesetId: "beodeul_wave_places" }).ok).toBe(true);
       addEvents(ctx, "map_d", { id: "ev_chaser", name: "쫓는 그림자", x: 5, y: 5, trigger: { kind: "eventTouch" }, commands: [], pages: [{ id: "ev_chaser_p0", conditions: [], trigger: { kind: "eventTouch" }, movement: { type: "chase", speed: 3, frequency: 3 }, commands: [{ kind: "gameOver" }] }] } as unknown as GameEvent);
       const { finish, gaps } = stageCtx(ctx);
       chaserHiding.run(finish, "");
       chaserHiding.run(finish, "");
       expect(ctx.project.maps.map_d!.events.some((e) => e.id.startsWith("ev_hide_"))).toBe(false);
-      expect(gaps()).toMatchObject([{ chipset: "desert_east", want: "hiding-furniture", wanted: "숨을 가구", where: "사막 방 5,5", standIn: "none", by: "chaser-hiding" }]);
+      expect(gaps()).toMatchObject([{ chipset: "beodeul_wave_places", want: "hiding-furniture", wanted: "숨을 가구", where: "부두 광장 5,5", standIn: "none", by: "chaser-hiding" }]);
     });
 
     it("chaser-hiding: when the chipset has beds but none is laid on this map, that is not missing art", () => {
       const ctx = { project: createBlankProject() };
       expect(tilesetHasHidingFurniture(ctx.project, "snow_north")).toBe(true);
-      expect(tilesetHasHidingFurniture(ctx.project, "desert_east")).toBe(false);
+      expect(tilesetHasHidingFurniture(ctx.project, "desert_east")).toBe(true);
+      expect(tilesetHasHidingFurniture(ctx.project, "beodeul_wave_places")).toBe(false);
       expect(runTool(ctx, "create_map", { id: "map_s", name: "설원 방", width: 20, height: 15, tilesetId: "snow_north" }).ok).toBe(true);
       addEvents(ctx, "map_s", { id: "ev_chaser", name: "쫓는 그림자", x: 5, y: 5, trigger: { kind: "eventTouch" }, commands: [], pages: [{ id: "ev_chaser_p0", conditions: [], trigger: { kind: "eventTouch" }, movement: { type: "chase", speed: 3, frequency: 3 }, commands: [{ kind: "gameOver" }] }] } as unknown as GameEvent);
       const { finish, session } = stageCtx(ctx);

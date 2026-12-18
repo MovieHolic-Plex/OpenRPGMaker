@@ -8,6 +8,7 @@
 export const RETRO_PIXEL_FX_KEYS = [
   "slash", "focus", "arcane", "heal", "sleep", "weaken", "poison", "fire", "ice",
   "thunder", "earth", "wind", "dark", "holy", "water", "leaf", "knife",
+  "frieren_zoltraak", "frieren_hex_barrier", "frieren_flower_field",
 ] as const;
 export type RetroPixelFxKey = typeof RETRO_PIXEL_FX_KEYS[number];
 
@@ -22,6 +23,9 @@ export const RETRO_PIXEL_FX_SOUNDS: Readonly<Record<RetroPixelFxKey, string>> = 
   ice: "easyrpg-sound-ice1", thunder: "easyrpg-sound-flash3", earth: "easyrpg-sound-earth2", wind: "easyrpg-sound-wind8",
   dark: "easyrpg-sound-darkness3", holy: "easyrpg-sound-holy3", water: "easyrpg-sound-wave1", leaf: "easyrpg-sound-wind8",
   knife: "easyrpg-sound-shot1",
+  frieren_zoltraak: "easyrpg-sound-flash3",
+  frieren_hex_barrier: "easyrpg-sound-magic2",
+  frieren_flower_field: "easyrpg-sound-holy2",
 };
 
 /** 자료집 「옛 전투 애니메이션」 목록에 보이는 이름. */
@@ -29,6 +33,9 @@ export const RETRO_PIXEL_FX_NAMES: Readonly<Record<RetroPixelFxKey, string>> = {
   slash: "베기", focus: "집중", arcane: "비전", heal: "치유", sleep: "수면", weaken: "약화", poison: "독",
   fire: "화염", ice: "얼음", thunder: "번개", earth: "대지", wind: "바람", dark: "어둠", holy: "성광",
   water: "물", leaf: "잎", knife: "단검",
+  frieren_zoltraak: "졸트라크",
+  frieren_hex_barrier: "육각 방어결계",
+  frieren_flower_field: "꽃밭 마법",
 };
 
 export function retroPixelFxResourceId(key: RetroPixelFxKey): string {

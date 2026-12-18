@@ -1,0 +1,125 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-murim-wuxia-topoff-mu04-2026-12-11 (20 Carbon Medium 1-pass murim_wuxia sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-kil.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-kil"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-rck.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-rck"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-anv.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-anv"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-swd.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-swd"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-drm.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-drm"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-bnr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-stl.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-stl"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-dmy.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-dmy"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-med.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-med"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b01/pieces/mu-w04-frg-yin.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-frg-yin"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-qng.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-qng"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-go.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-go"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-shf.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-shf"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-inc.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-inc"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-lnt.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-bmb.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-bmb"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-pin.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-pin"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-brg.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-brg"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-scr.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-scr"
+    },
+    {
+      "png": "tiledata/world-objects/murim_wuxia/mu04_sword_forge_bamboo_pavilion/mu04_b02/pieces/mu-w04-pav-ltx.png",
+      "kind": "other",
+      "chipset": "murim_wuxia",
+      "label": "murim_wuxia/world_objects/mu04_sword_forge_bamboo_pavilion/mu-w04-pav-ltx"
+    }
+  ]
+}

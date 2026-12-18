@@ -4,7 +4,6 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { SetupError, requireNode24, ensureDependencies, readConfiguration, validateConfig, prepareProject, setupLocal, runCommand, reportError } from './setup-local.mjs';
-import { withTsModule } from './ontology-ts-loader.mjs';
 
 // ── 빌드 재사용 판정 ─────────────────────────────────────────────
 // 실행할 때마다 build:packaged + build:electron 을 돌리면 1~2분(맥에서는 몇 분)이 걸린다.
@@ -136,6 +135,8 @@ export async function main(argv = process.argv.slice(2)) {
   await prepareProject(config);
   await ensureBuilt(root, { force: rebuild });
   process.env.OPRN_OH_MY_PI_WORKER_SCRIPT ??= resolve(root, 'scripts/oh-my-pi-worker.ts');
+  // 로더는 esbuild 를 불러온다 — 새 클론에서는 ensureDependencies 가 npm ci 를 끝낸 뒤에야 있다.
+  const { withTsModule } = await import('./ontology-ts-loader.mjs');
   await withTsModule(resolve(root, 'electron/serve/runtime.ts'), 'oprn-local-host.mjs', async runtime => {
     const running = await launchServer({ root, projectDir: config.projectDir, startServer: runtime.startLocalProjectServer, open: noOpen ? false : openBrowser });
     await running.closed;

@@ -122,8 +122,15 @@ export function autoExpandedAssetKind(toolName: string): string {
   }
 }
 
-/** 상점 역할 이름 판정 — eventTools 의 같은 정규식과 의미를 맞춘다(그쪽은 비공개). */
-export const SHOP_ROLE_NAME = /상점\s*주인|잡화\s*상|잡화점|가게\s*주인|상인|merchant|shopkeeper|shop\s*owner/u;
+const SHOP_ROLE_TOKENS = ["상점주인", "잡화상", "잡화점", "가게주인", "상인", "merchant", "shopkeeper", "shopowner"] as const;
+
+/** 상점 역할 이름 판정 — 정규식 대신 정규화 토큰 비교. */
+export const SHOP_ROLE_NAME = {
+  test: (name: string): boolean => {
+    const compact = name.toLowerCase().replaceAll(" ", "").replaceAll("\t", "");
+    return SHOP_ROLE_TOKENS.some((tok) => compact.includes(tok));
+  },
+} as const;
 
 export function specNpcName(asset: SpecAsset): string {
   const style = asset.style?.trim();

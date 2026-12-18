@@ -9,7 +9,6 @@ import type { FinishStage } from "../types";
 import type { GameMap, Project } from "@/project/types";
 import { resolveSteps } from "../../story/mysteryCaseRead";
 
-const ENTRY = /입구|진입|들어가|들어간|입장|entrance|enter/iu;
 type Cmd = Record<string, unknown>;
 type Page = { conditions?: unknown[]; commands?: Cmd[]; graphic?: { transparent?: boolean; sprite?: unknown } };
 
@@ -26,7 +25,7 @@ function arrivalCompletesEntrySteps(project: Project): string[] {
   if (!project.gameBlueprint) return [];
   const notes: string[] = [];
   for (const r of resolveSteps(project)) {
-    if (!ENTRY.test(`${r.step.event} ${r.step.action}`)) continue;
+    if ((r.step as { completeOnArrival?: boolean }).completeOnArrival !== true) continue;
     const pages = (r.ev.pages ?? []) as unknown as Page[];
     if (!pages.length || pages.some((p) => p.graphic && !p.graphic.transparent && p.graphic.sprite) || transfersTo(pages.map((p) => p.commands), r.map.id) || JSON.stringify(pages).includes('"transfer"')) continue;
     const doing = pages.find((p) => (p.conditions ?? []).length > 0 && (p.commands ?? []).some((c) => c.kind === "setSwitch" && c.value === true));

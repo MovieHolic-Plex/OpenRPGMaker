@@ -9,6 +9,9 @@ import murimData from "@/assets/murimWuxiaRoomTemplates.json" with { type: "json
 import wizardingData from "@/assets/wizardingRoomTemplates.json" with { type: "json" };
 import steampunkData from "@/assets/steampunkRoomTemplates.json" with { type: "json" };
 import cyberpunkData from "@/assets/cyberpunkRoomTemplates.json" with { type: "json" };
+import farmValleyData from "@/assets/farmValleyRoomTemplates.json" with { type: "json" };
+import hunterGateData from "@/assets/hunterGateRoomTemplates.json" with { type: "json" };
+import occultZombieData from "@/assets/occultZombieRoomTemplates.json" with { type: "json" };
 // 박물관·배 안·투기장(interior-plus, 손 도트 v5 에 덧붙인 조각) 방 견본 — scripts/content/interior-plus/templates.mts 가 굽는다.
 // 같은 칩셋(atlas_biome_interior) 키라 펼치기로 합치면 v5 견본을 덮는다 → 배열·건물 목록을 이어 붙인다.
 import plusData from "@/assets/interiorPlusRoomTemplates.json" with { type: "json" };
@@ -45,6 +48,9 @@ const DMU = murimData as unknown as TemplateData;
 const DWZ = wizardingData as unknown as TemplateData;
 const DSP = steampunkData as unknown as TemplateData;
 const DCP = cyberpunkData as unknown as TemplateData;
+const DFV = farmValleyData as unknown as TemplateData;
+const DHG = hunterGateData as unknown as TemplateData;
+const DOZ = occultZombieData as unknown as TemplateData;
 const DP = plusData as unknown as TemplateData;
 const DA = authoredData as unknown as TemplateData;
 const DM = MODERN_PRESET_DATA as unknown as TemplateData;
@@ -106,7 +112,7 @@ function mergeTemplateData(base: TemplateData, ...all: TemplateData[]): Template
   }
   return { templates, programs };
 }
-const D: TemplateData = mergeTemplateData(D0, DS, DMU, DWZ, DSP, DCP, DP, DA, DM, DB);
+const D: TemplateData = mergeTemplateData(D0, DS, DMU, DWZ, DSP, DCP, DFV, DHG, DOZ, DP, DA, DM, DB);
 export function roomTemplates(tilesetId: string): readonly InteriorRoomTemplate[] { return D.templates[tilesetId] ?? []; }
 export function roomPrograms(tilesetId: string) { return D.programs[tilesetId] ?? {}; }
 

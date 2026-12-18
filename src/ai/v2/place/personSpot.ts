@@ -2,12 +2,17 @@
 import type { GameMap, Project } from "@/project/types";
 import { terrainReachability } from "@/project/terrainReachability";
 import { Cell, DIRS, eventsOf, hasTransfer, transferCells, walkStart, dist, edgeExitCells, groundBlocks, tileLabel, layers, objectAt } from "./cells";
+import { headOrBodyCoveredCell } from "./underRoof";
 
 // ── 실내 사람 자리 비용 ──────────────────────────────────────────────────────
 // 2026-10-29 room-vig6 tavern 88: 주인·선원·일꾼 셋이 양탄자 윗머리에 위아래로 붙어 섰다(판정 「NPC 가 겹쳐 서서 카펫 시작부를 막는다」).
 // 이 칸들이 «못 서는 칸»은 아니다 — 다른 곳이 없으면 선다. 그래서 금지가 아니라 비용으로, 같은 비용 계산을 놓을 때(resolveWhere)와
 // 끝맺음·다시 짓기 뒤(eventReach spreadCrowdedPeople)에 같이 쓴다. 비용 4 이상 = 길·가구·문을 막는 자리(양탄자는 이어진 칸 6 이상인 큰 것만 — 침대 밑 깔개는 괜찮다).
-const RUG_LABEL = /양탄자|카펫|러그|깔개|carpet|rug/iu;
+const RUG_TOKENS = ["양탄자", "카펫", "러그", "깔개", "carpet", "rug"] as const;
+const isRugLabel = (label: string): boolean => {
+  const low = label.toLowerCase();
+  return RUG_TOKENS.some((tok) => low.includes(tok));
+};
 
 export const PERSON_SPOT_BAD = 4;
 
@@ -18,7 +23,7 @@ function bigRugCells(project: Project, map: GameMap): Set<number> {
   const w = map.width, n = w * map.height;
   const { lowerOverlay } = layers(map);
   const rug = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (RUG_LABEL.test(tileLabel(project, map, lowerOverlay?.[i]))) rug[i] = 1;
+  for (let i = 0; i < n; i++) if (isRugLabel(tileLabel(project, map, lowerOverlay?.[i]))) rug[i] = 1;
   const out = new Set<number>(), seen = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     if (!rug[i] || seen[i]) continue;
@@ -59,8 +64,9 @@ export function personSpotCost(project: Project, map: GameMap, c: Cell, ctx: Per
     }
     if (!open) { cost += 6; break; }
   }
-  // 가구 그림 칸(바 의자 줄·가구 윗칸) 위에 선 사람 — 의자에 파묻힌 것처럼 읽혔다(2026-10-29 vm4 terra mystery 「빨간 머리 NPC 가 의자와 장작에 파묻힘」).
-  if (objectAt(map, c)) cost += 4;
+  // 가구 그림 칸(바 의자 줄·가구 윗칸) 위나 바로 위 칸(y-1) ★ 상층 오브젝트가 머리를 덮는 자리 — 의자에 파묻히거나 머리 위에 기물이 얹힌다.
+  if (headOrBodyCoveredCell(project, map, c.x, c.y)) cost += 8;
+  else if (objectAt(map, c)) cost += 4;
   // 칸막이 벽 사이 한 칸 틈(방과 방을 잇는 문틈) — 양옆이 가구 아닌 벽이고 앞뒤가 열렸다. 그 자리에 선 사람은 벽에 박혀 보이고 길을 막는다
   // (2026-10-29 vm4 deepseek mystery 「흰머리 NPC 가 두 방을 가르는 벽 틈에 끼어」 major 셋). 카운터 뒤 주인 줄(앞뒤가 벽·카운터)은 가구라 아니다.
   const wallAt = (x: number, y: number) => !inside(x, y) || (!ctx.reach[y * w + x] && !objectAt(map, { x, y }));

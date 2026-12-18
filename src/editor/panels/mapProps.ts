@@ -4,9 +4,11 @@ import { guessMapRole, type MapRole } from "@/ai/mapPlacementContext";
 import { selectField as climateSelectField } from "@/editor/panels/databaseControls";
 import {
   resizeMap, renameMap, setMapEncounterRate, setMapEncounterTable, setMapFieldSpawns, setMapTileset,
-  setMapTroopIds, setStartMap, setStartPos, setMapBackground, setMapBgm, setMapBattleBgm, setMapBgs, setMapBattleBackground, setMapFlags, setMapLoop, setMapSideView, setMapMinimap, setMapRole, setMapNote, setMapCharacterScale,
+  setMapTroopIds, setStartMap, setStartPos, setMapBackground, setMapBgm, setMapBattleBgm, setMapBgs, setMapBattleBackground, setMapFlags, setMapLoop, setMapFieldCommandPreset, setMapSideView, setMapMinimap, setMapRole, setMapNote, setMapCharacterScale,
   setMapCloudShadows, setMapClimate, setMapSunlight, setMapTransit,
 } from "@/editor/actions";
+import { FIELD_COMMAND_PRESET_LABELS, isFieldCommandMapMode, isFieldCommandPreset } from "@/project/fieldCommandCombat";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../electron/shared/realtimeAction";
 import { mapRoadBands, planMapTransit } from "@/editor/tools/transitTools";
 import { normalizeMapTransit, transitVehicle, type MapTransitRoute } from "@/project/mapTransit";
 import { appendGroupedTilesetOptions } from "@/editor/tilesetSelectOptions";
@@ -157,7 +159,15 @@ function sectionSummary(tab: MapPropsTab, map: import("@/project/types").GameMap
     return `빈도 ${map.encounterRate ?? 0}${names.length ? ` · ${names.join(", ")}` : ""}`;
   }
   if (tab === "spawns") return (map.fieldSpawns?.length ?? 0) > 0 ? `스폰 ${map.fieldSpawns?.length}` : "배치된 적 없음";
-  if (tab === "battle") return resourceName(map.battleBackground) || "타일셋 기본";
+  if (tab === "battle") {
+    const fcTag = map.fieldCommandPreset === "off"
+      ? "표준 전투 강제"
+      : map.fieldCommandPreset && isFieldCommandPreset(map.fieldCommandPreset)
+        ? `현장 ${FIELD_COMMAND_PRESET_LABELS[map.fieldCommandPreset]}`
+        : "";
+    const bgLabel = resourceName(map.battleBackground) || "타일셋 기본";
+    return fcTag ? `${fcTag} · ${bgLabel}` : bgLabel;
+  }
   if (tab === "restrictions") {
     const limits = [
       map.disableSave ? "저장 금지" : "",
@@ -1106,6 +1116,26 @@ function renderBgsSection(host: HTMLElement, map: import("@/project/types").Game
 // ── 전투 탭 ──
 function renderBattleTab(host: HTMLElement, map: import("@/project/types").GameMap): void {
   const section = el("div", { class: "panel-section map-props-section" });
+
+  const fcSelect = el("select", { dataset: { testid: "map-field-command-preset" } }) as HTMLSelectElement;
+  for (const [val, label] of [
+    ["", "시스템 기본값 따름"],
+    ["classic", "① 정통 합체기형 (직접 이동 없음)"],
+    ["tacticalMove", "② 반경 이동·각도형 (턴당 반경 이동)"],
+    ["terrainPhysics", "③ 지형 전술·연쇄형 (엄폐·넉백·수면감전)"],
+    ["off", "표준 전투 강제 (이 맵만 현장 전투 끔)"],
+  ] as const) {
+    fcSelect.append(el("option", { text: label, attrs: { value: val } }));
+  }
+  fcSelect.value = map.fieldCommandPreset ?? "";
+  fcSelect.addEventListener("change", () => {
+    const v = fcSelect.value;
+    setMapFieldCommandPreset(map.id, isFieldCommandMapMode(v) ? v : undefined);
+    rerender(host, "map-field-command-preset");
+  });
+  section.append(fieldRow("현장 커맨드 전투", fcSelect));
+  section.append(el("p", { class: "map-props-hint", text: "지정하면 이 맵의 적 접촉·인카운터 전투가 화면 전환 없이 라이브 맵 위에서 진행됩니다." }));
+
   section.append(mapResourceField({
     label: "전투 배경", resourceId: map.battleBackground, kind: "backdrop", testid: "map-battle-bg",
     dialogTitle: "전투 배경", allowClear: true,
@@ -2030,6 +2060,108 @@ function renderSpawnsTab(host: HTMLElement, map: import("@/project/types").GameM
   const table = resolveFactionTable(project.factions);
 
   const section = el("div", { class: "panel-section map-props-section" });
+
+  // 실시간 2D 액션 전투 맵 옵트인 & 아레나 봉인 기믹
+  const actionToggleInput = el("input", {
+    attrs: { type: "checkbox" },
+    dataset: { testid: "map-props-action-combat-enabled" },
+  }) as HTMLInputElement;
+  actionToggleInput.checked = map.actionCombat === true;
+  actionToggleInput.addEventListener("change", () => {
+    store.update((draft) => {
+      const target = draft.maps[map.id];
+      if (!target) return;
+      if (actionToggleInput.checked) {
+        target.actionCombat = true;
+        draft.system.actionCombat ??= { enabled: true, hud: { stamina: true } };
+        draft.system.actionCombat.enabled = true;
+      } else {
+        delete target.actionCombat;
+      }
+    }, { scope: "map", mapId: map.id });
+    rerender(host);
+  });
+  const moveModeSelect = el("select", {
+    dataset: { testid: "map-props-movement-mode" },
+    children: [
+      el("option", { attrs: { value: "inherit" }, text: "프로젝트·전투 규칙 상속 (기본)" }),
+      el("option", { attrs: { value: "grid" }, text: "고전 타일 격자 이동 (16px 스텝 강제)" }),
+      el("option", { attrs: { value: "pixel" }, text: "서브타일 자유 이동 (1px 연속·모서리 활주)" }),
+    ],
+  }) as HTMLSelectElement;
+  moveModeSelect.value = map.movementMode ?? "inherit";
+  moveModeSelect.addEventListener("change", () => {
+    const val = moveModeSelect.value;
+    store.update((draft) => {
+      const target = draft.maps[map.id];
+      if (!target) return;
+      if (val === "grid" || val === "pixel") target.movementMode = val;
+      else delete target.movementMode;
+    }, { scope: "map", mapId: map.id });
+  });
+
+  if (REALTIME_ACTION_STUDIO_ENABLED || map.actionCombat === true) {
+    section.append(
+      el("label", {
+        class: "map-encounter-heading",
+        children: [actionToggleInput, el("span", { text: " 이 맵에서 실시간 2D 액션 전투 사용" })],
+      }),
+    );
+  }
+  if (REALTIME_ACTION_STUDIO_ENABLED || map.movementMode !== undefined) {
+    section.append(
+      el("div", {
+        class: "map-props-field-stack",
+        children: [
+          el("label", { children: [el("span", { text: "이 맵의 이동 물리 모드" }), moveModeSelect] }),
+        ],
+      }),
+    );
+  }
+
+  if (map.actionCombat === true) {
+    const clearSwInput = el("input", {
+      attrs: { type: "text", placeholder: "전멸 시 켤 스위치 ID (예: sw_room_clear)" },
+      dataset: { testid: "map-props-arena-clear-switch" },
+    }) as HTMLInputElement;
+    clearSwInput.value = map.actionArena?.onClearSwitchId ?? "";
+
+    const clearBannerInput = el("input", {
+      attrs: { type: "text", placeholder: "전멸 배너 문구 (예: 구역 제압 완료 — 봉인이 해제되었다!)" },
+      dataset: { testid: "map-props-arena-clear-banner" },
+    }) as HTMLInputElement;
+    clearBannerInput.value = map.actionArena?.clearBannerText ?? "";
+
+    const commitArena = (): void => {
+      const onClearSwitchId = clearSwInput.value.trim();
+      const clearBannerText = clearBannerInput.value.trim();
+      store.update((draft) => {
+        const target = draft.maps[map.id];
+        if (!target) return;
+        if (!onClearSwitchId && !clearBannerText) {
+          delete target.actionArena;
+        } else {
+          target.actionArena = {
+            ...(onClearSwitchId ? { onClearSwitchId } : {}),
+            ...(clearBannerText ? { clearBannerText } : {}),
+          };
+        }
+      }, { scope: "map", mapId: map.id });
+    };
+    clearSwInput.addEventListener("change", commitArena);
+    clearBannerInput.addEventListener("change", commitArena);
+
+    section.append(
+      el("div", {
+        class: "map-props-field-stack",
+        children: [
+          el("label", { children: [el("span", { text: "아레나 전멸 해제 스위치" }), clearSwInput] }),
+          el("label", { children: [el("span", { text: "아레나 제압 배너 문구" }), clearBannerInput] }),
+        ],
+      }),
+    );
+  }
+
   section.append(el("label", { class: "map-encounter-heading", text: "스폰별 진영 덮어쓰기" }));
 
   if (spawns.length === 0) {
@@ -2267,8 +2399,8 @@ function renderClimateTab(host: HTMLElement, map: import("@/project/types").Game
       }));
     if (climate?.mode !== "fixed") return;
     panel.append(climateSelectField("날씨", "map-climate-weather", climate.weather,
-      [{ id: "none", name: "맑음" }, { id: "rain", name: "비" }, { id: "snow", name: "눈" }, { id: "storm", name: "폭풍" }, { id: "fog", name: "안개" }], (value) => {
-        const weather = value as "none" | "rain" | "snow" | "storm" | "fog";
+      [{ id: "none", name: "맑음" }, { id: "rain", name: "비" }, { id: "snow", name: "눈" }, { id: "storm", name: "폭풍" }, { id: "fog", name: "안개" }, { id: "meteor", name: "유성우" }, { id: "petals", name: "꽃잎" }], (value) => {
+        const weather = value as import("@/project/types").WeatherKind;
         const current = store.getCurrent().maps[map.id]?.climate;
         setMapClimate(map.id, { ...(current?.mode === "fixed" ? current : climate), weather }); render();
       }), el("label", { class: "map-encounter-cond-cell", children: [

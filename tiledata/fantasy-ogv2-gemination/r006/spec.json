@@ -1,0 +1,639 @@
+{
+  "packId": "fantasy-ogv2-gemination-r006",
+  "title": "Gemination 판타지 기물 r006 (31종)",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 기물 31종 — Gemination 경유 gemini-web-carbon, object-gate workshop 적대적 VQA 통과분만",
+  "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2",
+    "carbon",
+    "fantasy",
+    "gemination"
+  ],
+  "items": [
+    {
+      "id": "fa-court-harp",
+      "name": "궁정 대형 하프",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "궁정 대형 하프",
+        "fa-court-harp"
+      ],
+      "description": "궁정 대형 하프 — A gilded floor harp stands on a broad blue foot, with a swan-neck curve above its triangular opening and a carved rose on the front soundbox.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-tilting-saddle",
+      "name": "마상 연습 목마",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마상 연습 목마",
+        "fa-tilting-saddle"
+      ],
+      "description": "마상 연습 목마 — A carved chestnut practice horse stands on two curved rockers, with a red saddle on its back and a stepped black mane down its near shoulder.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-folio-press",
+      "name": "왕실 장정 압착기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "왕실 장정 압착기",
+        "fa-folio-press"
+      ],
+      "description": "왕실 장정 압착기 — Two stout oak screws with wing-shaped handles rise above a broad pressing board, with red and blue folio covers protruding between the jaws at the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p2b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-sedan-chair",
+      "name": "궁정 가마의자",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "궁정 가마의자",
+        "fa-sedan-chair"
+      ],
+      "description": "궁정 가마의자 — An open blue velvet sedan chair rests on two long gilt carrying poles, with a scalloped back above its cushion and a carved shell on the front apron.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p2b00-r0.py",
+      "gateKind": "seat"
+    },
+    {
+      "id": "fa-court-virginal",
+      "name": "궁정 건반악기",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "궁정 건반악기",
+        "fa-court-virginal"
+      ],
+      "description": "궁정 건반악기 — A walnut virginal stands on four turned legs, with its broad lid propped above a gold soundboard and alternating ivory and black keys across the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p2b00-r0.py",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-tilt-yard-saddleblock",
+      "name": "기수 승마 받침",
+      "type": "prop",
+      "w": 1,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "기수 승마 받침",
+        "fa-tilt-yard-saddleblock"
+      ],
+      "description": "기수 승마 받침 — A squat oak mounting block has a broad oval tread covered in burgundy leather and two splayed slab feet framing a deep notch at the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p3b00-r0.py",
+      "gateKind": "low_furniture"
+    },
+    {
+      "id": "fa-nursery-soldier",
+      "name": "왕실 장난감 병정",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "왕실 장난감 병정",
+        "fa-nursery-soldier"
+      ],
+      "description": "왕실 장난감 병정 — A painted wooden toy soldier stands on a broad green disk, with a tall red plume above its square head and a white crossbelt across its blue chest.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p3b00-r0.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-court-skittles",
+      "name": "궁정 구희 말뚝",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "궁정 구희 말뚝",
+        "fa-court-skittles"
+      ],
+      "description": "궁정 구희 말뚝 — Five stout ivory skittles stand in a staggered cluster, with bulbous red caps above cinched necks and a polished black ball resting at the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p3b00-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-tourney-cup",
+      "name": "마상대회 우승배",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "castle",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "마상대회 우승배",
+        "fa-tourney-cup"
+      ],
+      "description": "마상대회 우승배 — A large silver prize cup stands on a flared square foot, with two high loop handles flanking its open gold rim and a raised laurel wreath on the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p2b02-r0.py",
+      "gateKind": "container"
+    },
+    {
+      "id": "fa-iron-maiden",
+      "name": "가시 철인형",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "가시 철인형",
+        "fa-iron-maiden"
+      ],
+      "description": "가시 철인형 — A freestanding black iron maiden has a hooded bronze face at its crown and one thick shell half swung forward to reveal rows of pale inward spikes.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b04-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-drowned-idol",
+      "name": "두꺼비 우상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "두꺼비 우상",
+        "fa-drowned-idol"
+      ],
+      "description": "두꺼비 우상 — A squat green-black stone toad rests on broad webbed feet, with two raised eye knobs above and a deep rectangular offering slot in its mouth.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b04-r0.py",
+      "gateKind": "figure"
+    },
+    {
+      "id": "fa-mourning-wreath",
+      "name": "가시 장례화환",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "가시 장례화환",
+        "fa-mourning-wreath"
+      ],
+      "description": "가시 장례화환 — A thick hoop of black thorns stands on a low tripod, with three ivory lilies at its crown and a broad forked ribbon across the lower front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b05-r0.py",
+      "gateKind": "frame"
+    },
+    {
+      "id": "fa-grave-urn",
+      "name": "검은 유골단지",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "검은 유골단지",
+        "fa-grave-urn"
+      ],
+      "description": "검은 유골단지 — A black ceramic funerary urn balances on a flared foot, with a bone-white knob on its domed lid and two lug handles flanking its ribbed belly.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b06-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-leech-jar",
+      "name": "거머리 독",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "거머리 독",
+        "fa-leech-jar"
+      ],
+      "description": "거머리 독 — A fat green glass jar rests on a flattened base, with a broad cork pressed into its neck and a thick black leech curled against the front glass.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b06-r0.py",
+      "gateKind": "round_body"
+    },
+    {
+      "id": "fa-buried-claw",
+      "name": "땅을 뚫은 발톱",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "땅을 뚫은 발톱",
+        "fa-buried-claw"
+      ],
+      "description": "땅을 뚫은 발톱 — Three huge hooked talons break through a mound of black earth, with ivory tips curling inward and cracked purple cuticles exposed along the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b07-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-iron-ball",
+      "name": "죄수의 쇠공",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "dark",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "죄수의 쇠공",
+        "fa-iron-ball"
+      ],
+      "description": "죄수의 쇠공 — A heavy black iron ball rests beside an open ankle shackle, with a raised eye on top and three thick links drooping onto the ground in front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b07-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-bell-casting-mold",
+      "name": "쪼갠 종 주형",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "쪼갠 종 주형",
+        "fa-bell-casting-mold"
+      ],
+      "description": "쪼갠 종 주형 — Two flared halves of a russet clay bell mold rest on their broad rims, with clipped crowns above and a deep bell-shaped hollow facing forward.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b08-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-slag-cakes",
+      "name": "광재 떡더미",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "광재 떡더미",
+        "fa-slag-cakes"
+      ],
+      "description": "광재 떡더미 — Three overlapping charcoal-gray slag cakes lie like broken round loaves, with blistered tops and a jagged front break exposing rusty orange pores.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b10-r0.py",
+      "gateKind": "debris"
+    },
+    {
+      "id": "fa-forge-flywheel",
+      "name": "단조기 겹바퀴",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "단조기 겹바퀴",
+        "fa-forge-flywheel"
+      ],
+      "description": "단조기 겹바퀴 — A pair of thick iron flywheels stands upright in oak chocks, with a clear gap between the upper rims and three broad spokes on the near wheel.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b11-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-chain-heap",
+      "name": "대형 사슬 무더기",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "대형 사슬 무더기",
+        "fa-chain-heap"
+      ],
+      "description": "대형 사슬 무더기 — Oversized blue-black chain links lie in a low heap, with one oval link tipped up on top and two interlocked openings clear along the front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b11-r0.py",
+      "gateKind": "debris"
+    },
+    {
+      "id": "fa-punch-press",
+      "name": "나사식 천공기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "forge",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "나사식 천공기",
+        "fa-punch-press"
+      ],
+      "description": "나사식 천공기 — A blue iron C-frame carries a crossbar with heavy ball ends above a vertical punch, with a round die hole visible on the projecting lower jaw.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b11-r0.py",
+      "gateKind": "other"
+    },
+    {
+      "id": "fa-saguaro",
+      "name": "팔선인장",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "팔선인장",
+        "fa-saguaro"
+      ],
+      "description": "팔선인장 — A ribbed sage-green cactus raises two blunt elbow-shaped arms at different heights, with a red blossom on its crown and deep green furrows down its front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b12-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-buried-ammonite",
+      "name": "암모나이트 바위",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "암모나이트 바위",
+        "fa-buried-ammonite"
+      ],
+      "description": "암모나이트 바위 — A chalky ammonite protrudes sideways from low brown shale, with a scalloped upper rim and a broad cream spiral exposed on the near face.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b12-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-termite-mound",
+      "name": "붉은 흰개미둔덕",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "붉은 흰개미둔덕",
+        "fa-termite-mound"
+      ],
+      "description": "붉은 흰개미둔덕 — A dry red-clay termite mound rises in three blunt uneven spires, with sunlit tips and a deep oval entrance at the foot of its tallest lobe.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b13-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-pitcher-clump",
+      "name": "벌레잡이통풀",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "벌레잡이통풀",
+        "fa-pitcher-clump"
+      ],
+      "description": "벌레잡이통풀 — Three stout lime-green pitchers grow from a common rosette, with burgundy lids above their open mouths and a swollen striped belly facing forward.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b13-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-split-pomegranate",
+      "name": "야생 석류덤불",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "야생 석류덤불",
+        "fa-split-pomegranate"
+      ],
+      "description": "야생 석류덤불 — A low rounded shrub carries three large crown-tipped red pomegranates above dark leaves, with the foremost fruit split open around bright seeds.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b13-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-cattail-tuft",
+      "name": "부들 포기",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "부들 포기",
+        "fa-cattail-tuft"
+      ],
+      "description": "부들 포기 — Three stout brown cattail heads rise at uneven heights from spear-shaped olive leaves, with a bent front leaf exposing the muddy base.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b14-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-puffball",
+      "name": "갈라진 말불버섯",
+      "type": "prop",
+      "w": 1,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "갈라진 말불버섯",
+        "fa-puffball"
+      ],
+      "description": "갈라진 말불버섯 — A single ivory puffball squats directly on the soil, with a star-shaped split in its crown and ocher scales across its swollen front.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p1b14-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-burrow-bank",
+      "name": "오소리 굴둔덕",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "오소리 굴둔덕",
+        "fa-burrow-bank"
+      ],
+      "description": "오소리 굴둔덕 — A low hump of ocher earth carries a ragged cap of turf, with one broad dark burrow mouth and a fan of excavated soil spilling forward.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p2b04-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-shell-ginger",
+      "name": "붉은 생강꽃",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "붉은 생강꽃",
+        "fa-shell-ginger"
+      ],
+      "description": "붉은 생강꽃 — A thick cone of overlapping scarlet bracts rises above two broad waxy leaves, with a curled yellow flower peeking from the lowest front bract.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p2b04-r0.py",
+      "gateKind": "organic"
+    },
+    {
+      "id": "fa-basalt-rosette",
+      "name": "부채꼴 주상절리",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "fantasy",
+        "wilds",
+        "object-gen-v2",
+        "gemination"
+      ],
+      "words": [
+        "부채꼴 주상절리",
+        "fa-basalt-rosette"
+      ],
+      "description": "부채꼴 주상절리 — Five blunt charcoal basalt prisms jut from the soil in a fan, with flat pale polygonal ends above and long dark seams dividing the front faces.",
+      "generatorScript": "scripts/content/ogv2-gemination-fantasy/r006/p2b04-r0.py",
+      "gateKind": "organic"
+    }
+  ]
+}

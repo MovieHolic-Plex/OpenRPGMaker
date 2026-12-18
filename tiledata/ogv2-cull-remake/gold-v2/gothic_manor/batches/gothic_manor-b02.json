@@ -1,0 +1,281 @@
+{
+  "batchId": "gothic_manor-b02",
+  "tileset": "gothic_manor",
+  "paletteAbs": "harness/object-gen-v2/palettes/gothic-manor.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/batches/gothic_manor-b02.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/gothic_manor/qa/gothic_manor-b02",
+  "items": [
+    {
+      "id": "gm-clock",
+      "replacesKitId": "gm-clock",
+      "name": "괘종시계(멈춘 바늘)",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 홀·복도",
+        "가구",
+        "괘종시계",
+        "시계",
+        "홀"
+      ],
+      "desc": "키 큰 흑단 괘종시계: 첨두 갓 윗면, 둥근 상아 문자판(자정에 멈춘 바늘), 유리 너머 놋쇠 추, 넓은 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-crates",
+      "replacesKitId": "gm-crates",
+      "name": "쌓은 나무 상자 둘",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "상자",
+        "창고"
+      ],
+      "desc": "판자 나무 상자 둘을 쌓았다(위 상자 뚜껑 윗면 5행, 대각 버팀목).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-dead-tree-s",
+      "replacesKitId": "gm-dead-tree-s",
+      "name": "작은 고사목",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "공동묘지",
+        "자연",
+        "고사목",
+        "나무"
+      ],
+      "desc": "가는 줄기의 작은 고사목, 가지 셋.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-dead-tree",
+      "replacesKitId": "gm-dead-tree",
+      "name": "큰 고사목(뒤틀린 가지·옹이 구멍)",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "공동묘지",
+        "자연",
+        "고사목",
+        "나무",
+        "마른 나무"
+      ],
+      "desc": "잎 하나 없는 뒤틀린 큰 고사목: 굵은 줄기, 뿌리 퍼짐, 옹이 구멍, 갈라지며 가늘어지는 가지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-dead-tree-crows",
+      "replacesKitId": "gm-dead-tree-crows",
+      "name": "까마귀 앉은 고사목",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "공동묘지",
+        "자연",
+        "고사목",
+        "나무",
+        "까마귀"
+      ],
+      "desc": "넓게 뻗은 뒤틀린 고사목 가지에 까마귀 셋이 앉아 있다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-dead-tree-swing",
+      "replacesKitId": "gm-dead-tree-swing",
+      "name": "그네 매달린 고목",
+      "w": 3,
+      "h": 4,
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "고사목",
+        "그네",
+        "공포"
+      ],
+      "desc": "굵은 가로 가지에 낡은 밧줄 그네가 매달린 고목(판자 윗면이 보이는 그네).",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-display-case",
+      "replacesKitId": "gm-display-case",
+      "name": "유리 진열장(해골·보석 유물)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "미술관·박물관",
+        "가구",
+        "진열장",
+        "유리장",
+        "유물"
+      ],
+      "desc": "나무 받침 유리 진열장: 위에서 보이는 유리 뚜껑(빛 반사) 너머 붉은 천 위 해골·보석 목걸이·단검, 금 테.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-fallen-log",
+      "replacesKitId": "gm-fallen-log",
+      "name": "쓰러진 고목 통나무(버섯)",
+      "w": 3,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "저택 정원·안뜰",
+        "자연",
+        "통나무",
+        "나무",
+        "버섯"
+      ],
+      "desc": "이끼 낀 쓰러진 통나무: 둥근 등이 위에서 보이고, 잘린 끝 나이테, 선반 버섯.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-grave-mound",
+      "replacesKitId": "gm-grave-mound",
+      "name": "새 무덤 흙더미(나무 십자가)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "공동묘지",
+        "자연",
+        "무덤",
+        "흙무덤"
+      ],
+      "desc": "갓 덮은 길쭉한 흙무덤(위에서 본 둔덕)과 머리맡 나무 십자가, 시든 꽃 한 송이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "gm-kitchen-table",
+      "replacesKitId": "gm-kitchen-table",
+      "name": "부엌 작업대(칼·빵·고기)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "gothic",
+        "부엌·식당",
+        "가구",
+        "작업대",
+        "부엌",
+        "탁자"
+      ],
+      "desc": "긁힌 두꺼운 나무 작업대: 넓은 도마 윗면에 식칼·딱딱한 빵·붉은 고깃덩이, 아래 선반의 단지.",
+      "source": "today-cull"
+    }
+  ]
+}

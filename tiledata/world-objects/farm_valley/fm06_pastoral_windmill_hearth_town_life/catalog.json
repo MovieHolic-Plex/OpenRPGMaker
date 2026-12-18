@@ -1,0 +1,252 @@
+{
+  "code": "FM06",
+  "slug": "fm06_pastoral_windmill_hearth_town_life",
+  "nameKo": "농장·목장 풍차 양수탑·돌가마 빵오븐·빨랫줄·양봉장 전원마을 생활",
+  "count": 24,
+  "palette": "harness/object-gen-v2/palettes/farm-valley.json",
+  "batches": {
+    "fm06_b01": {
+      "title": "FM06 fm06_b01 Repeatable Pastoral Village Props (4 items)",
+      "items": [
+        {
+          "id": "fm-fm06-country-clothesline",
+          "nameKo": "목장 마당 봄바람 빨랫줄 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 twin ash-oak T-posts with taut rope suspending a fluttering white linen sheet, pink gingham apron, blue shirt, and wicker laundry basket."
+        },
+        {
+          "id": "fm-fm06-cottage-flowerbox-planter",
+          "nameKo": "시골 오두막 창가 꽃상자 플랜터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 whitewashed timber cottage flowerbox overflowing with pink geraniums, golden marigolds, bluebells, and trailing green ivy."
+        },
+        {
+          "id": "fm-fm06-harvest-crate-cluster",
+          "nameKo": "가을 수확 사과·호박 자루 나무상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 slatted wooden orchard crate brimming with red apples beside a plump harvest pumpkin and tied burlap grain sack."
+        },
+        {
+          "id": "fm-fm06-picket-sunflower-fence",
+          "nameKo": "해바라기 핀 하얀 목책 울타리",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 crisp white-painted wooden picket fence backed by tall nodding golden-yellow sunflowers and lush green leaves."
+        }
+      ]
+    },
+    "fm06_b02": {
+      "title": "FM06 fm06_b02 Bread Hearth, Wind-Pump, Water Trough & Apiary (4 items)",
+      "items": [
+        {
+          "id": "fm-fm06-stone-bread-hearth-oven",
+          "nameKo": "야외 화덕 돌가마 빵·피자 오븐",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 domed river-stone and brick outdoor farmstead bread hearth oven with roaring wood fire, iron chimney pipe, baker peel, and firewood."
+        },
+        {
+          "id": "fm-fm06-timber-wind-pump",
+          "nameKo": "텃밭 목조 풍차 양수 날개탑",
+          "w": 2,
+          "h": 4,
+          "formClass": "B",
+          "brief": "3/4 tapered 4-legged ash-timber garden wind-pump derrick crowned with a multi-bladed white-and-red windmill vane wheel."
+        },
+        {
+          "id": "fm-fm06-handpump-water-trough",
+          "nameKo": "목조 수동 물펌프·구유 수조",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 cast-iron lever hand-pump on timber stand pouring sparkling blue spring water into a brimming oak farm water trough."
+        },
+        {
+          "id": "fm-fm06-golden-apiary-beehive",
+          "nameKo": "황금 꿀벌 양봉 벌집 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 stacked golden-ochre wooden Langstroth apiary beehive box with pitched gable lid, dripping honey-gold entrance board, and clover."
+        }
+      ]
+    },
+    "fm06_b03": {
+      "title": "FM06 fm06_b03 Cider Press, Milk Cart, Farm Sign & Coop Nook (4 items)",
+      "items": [
+        {
+          "id": "fm-fm06-farmstead-cider-press",
+          "nameKo": "농가 오크통 사과 사이다 착즙기",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 heavy oak frame and iron screw-spindle cider press squeezing red orchard apples into a slatted stave vat and stoneware jug."
+        },
+        {
+          "id": "fm-fm06-milk-butter-cart",
+          "nameKo": "우유 주석캔·버터 오크통 손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 two-wheeled wooden dairy pushcart loaded with gleaming steel milk churns, banded butter barrel, and golden cheese wheel."
+        },
+        {
+          "id": "fm-fm06-farm-shop-sign",
+          "nameKo": "농장 직판장 원목 현수 간판대",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 oak timber post and wrought-iron bracket suspending a carved wooden farm-market signboard with painted red apple and wheat motif."
+        },
+        {
+          "id": "fm-fm06-chicken-feeder-coop",
+          "nameKo": "병아리 모이통·짚단 닭장 보금자리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 cozy pitched-roof wooden hen nesting coop lined with golden straw and eggs beside a timber grain-feeder trough."
+        }
+      ]
+    },
+    "fm06_b04": {
+      "title": "FM06 fm06_b04 Jam Cauldron, Mill-Pond Edge & Meadow Decals (4 items)",
+      "items": [
+        {
+          "id": "fm-fm06-copper-jam-campfire",
+          "nameKo": "모닥불 삼각대 구리 잼 솥단지",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 wrought-iron tripod suspending a hammered copper berry-jam cauldron simmering over a crackling stone-ringed wood campfire."
+        },
+        {
+          "id": "fm-fm06-duckweed-mill-pond",
+          "nameKo": "개구리밥 떠 있는 물방아 연못가",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 river-stone and mossy meadow bank framing rippling azure mill-pond water dotted with lime-green duckweed clusters and reeds."
+        },
+        {
+          "id": "fm-fm06-decal-hay-wildflower",
+          "nameKo": "마른 건초·들꽃 흩뿌린 마당 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 scattered golden hay wisps, white meadow daisies, and pink clover blossoms ground decal."
+        },
+        {
+          "id": "fm-fm06-decal-muddy-rain-puddle",
+          "nameKo": "빗물 웅덩이 시골길 디딤돌 데칼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "decal": true,
+          "brief": "Walkable 3/4 damp farm-lane puddle decal with rippling blue rainwater and flat river-stone stepping slabs."
+        }
+      ]
+    },
+    "fm06_b05": {
+      "title": "FM06 fm06_b05 Sibling Variants (8 items)",
+      "items": [
+        {
+          "id": "fm-fm06-country-clothesline-v2",
+          "nameKo": "목장 마당 봄바람 빨랫줄 건조대 (개체변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-fm06-country-clothesline",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-country-clothesline.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-fm06-country-clothesline (patchwork country quilt, yellow sunhat, and wooden wash-tub) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-fm06-country-clothesline-v3",
+          "nameKo": "목장 마당 봄바람 빨랫줄 건조대 (개체변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-fm06-country-clothesline",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-country-clothesline.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-fm06-country-clothesline (checkered tablecloth, green cardigan, and dual clothespinned towels) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-fm06-cottage-flowerbox-planter-v2",
+          "nameKo": "시골 오두막 창가 꽃상자 플랜터 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "fm-fm06-cottage-flowerbox-planter",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-cottage-flowerbox-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-fm06-cottage-flowerbox-planter (terracotta brick planter box filled with lavender-blue hydrangeas and white daisies) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-fm06-cottage-flowerbox-planter-v3",
+          "nameKo": "시골 오두막 창가 꽃상자 플랜터 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "fm-fm06-cottage-flowerbox-planter",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-cottage-flowerbox-planter.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-fm06-cottage-flowerbox-planter (half-barrel oak planter brimming with crimson roses and golden buttercups) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-fm06-harvest-crate-cluster-v2",
+          "nameKo": "가을 수확 사과·호박 자루 나무상자 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-fm06-harvest-crate-cluster",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-harvest-crate-cluster.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-fm06-harvest-crate-cluster (double stacked corn-and-carrot harvest crates beside wicker berry basket) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-fm06-harvest-crate-cluster-v3",
+          "nameKo": "가을 수확 사과·호박 자루 나무상자 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "variantOf": "fm-fm06-harvest-crate-cluster",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-harvest-crate-cluster.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-fm06-harvest-crate-cluster (pair of plump pumpkins, green melon, and tied flour sacks on wooden pallet) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-fm06-picket-sunflower-fence-v2",
+          "nameKo": "해바라기 핀 하얀 목책 울타리 (개체변형 B)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "fm-fm06-picket-sunflower-fence",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-picket-sunflower-fence.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of fm-fm06-picket-sunflower-fence (white picket fence intertwined with climbing pink hollyhocks and twin tall sunflowers) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "fm-fm06-picket-sunflower-fence-v3",
+          "nameKo": "해바라기 핀 하얀 목책 울타리 (개체변형 C)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "fm-fm06-picket-sunflower-fence",
+          "variantScope": "site",
+          "basePng": "fm06_b01/pieces/fm-fm06-picket-sunflower-fence.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of fm-fm06-picket-sunflower-fence (natural cedar rail-and-picket fence with sunflower cluster and perched bluebird) matching occupied 16x16 cell mask."
+        }
+      ]
+    }
+  }
+}

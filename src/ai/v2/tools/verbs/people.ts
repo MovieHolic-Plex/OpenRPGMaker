@@ -13,11 +13,13 @@ export function peopleVerbs(c: VerbContext) {
   const { env, run, specGate, finishContent } = c;
   const addPeople: PiToolShape = {
     name: "add_people", label: "사람 두기", concurrency: "exclusive",
-    description: "Place NPCs from a spec (role, spot word, appearance words, lines). The function picks a walkable cell and builds the first-talk / later-talk pages. For a shopkeeper add sells:[{item, price?}] — the shop opens when the player talks to them.",
+    description: "Place NPCs from a spec (role, optional chip id from [Available NPC chips], spot word, appearance words, lines). Prefer picking chip directly from [Available NPC chips] in the people card when a listed chip fits. The function picks a walkable cell and builds the first-talk / later-talk pages. For a shopkeeper add sells:[{item, price?}] — the shop opens when the player talks to them.",
     parameters: { type: "object", properties: {
       mapId: { type: "string" },
       people: { type: "array", items: { type: "object", properties: {
-        role: { type: "string" }, name: { type: "string" }, where: { type: "string" }, at: POINT, mapId: { type: "string" }, looks: { type: "string" },
+        role: { type: "string" }, name: { type: "string" },
+        chip: { type: "string", description: "Exact sprite chip id from [Available NPC chips] in the people card (e.g. 'actor2#6', 'fp1#2', 'people2#7', or uploaded textureKey#index). Omit only to let the builder pick from role/looks." },
+        where: { type: "string" }, at: POINT, mapId: { type: "string" }, looks: { type: "string" },
         firstTalk: { type: "array", items: { type: "string" } }, laterTalk: { type: "array", items: { type: "string" } },
         movement: { type: "string", enum: ["still", "wander", "patrol"] },
         sells: { type: "array", description: "Makes this person a shopkeeper: talking opens a buy/sell shop after the lines. One call — no set_shop_stock needed.", items: { type: "object", properties: {
@@ -42,7 +44,7 @@ export function peopleVerbs(c: VerbContext) {
       mapId: { type: "string", description: "map id (or map name) where the boss stands" },
       boss: { type: "object", properties: {
         name: { type: "string" }, where: { type: "string", description: "spot word (방 안쪽 back of the room · 제단 앞 in front of the altar…)" }, at: POINT, looks: { type: "string", description: "appearance words (해골 기사 skeleton knight · 검은 갑옷 black armor…)" },
-        enemy: { type: "string", description: "enemy art word (해골 skeleton · 늑대 wolf · 용 dragon · 마왕 demon king…) — empty = from the name/appearance" }, troopId: { type: "string", description: "only to use an existing troop" },
+        enemy: { type: "string", description: "exact monsterResourceId from [Available enemy/monster sprites] (e.g. 'generated-enemy-skeleton-knight') OR an enemy art word (해골 skeleton · 늑대 wolf · 용 dragon · 마왕 demon king…) — empty = from the name/appearance" }, troopId: { type: "string", description: "only to use an existing troop" },
         blocks: { type: "boolean", description: "true = it bars the way: the tool stands it on the nearest passage with no way around and says where" },
       }, required: ["name"] },
       lines: { type: "array", items: { type: "string" }, description: "boss lines before the fight (1–6 lines)" },
@@ -66,7 +68,7 @@ export function peopleVerbs(c: VerbContext) {
         preset: { type: "string", enum: ["sparkle", "magic", "heal", "fire", "smoke", "dust", "explosion", "splash", "paper", "petals"], description: "particles preset" },
         where: { type: "string" }, looks: { type: "string" }, toward: { type: "string" }, ms: { type: "number" }, dir: { type: "string", enum: ["in", "out"] },
         tone: { type: "string", enum: ["night", "dusk", "dawn", "sepia", "clear"] }, as: { type: "string", enum: ["shadow", "ghost", "normal"] },
-        weather: { type: "string", enum: ["rain", "storm", "snow", "fog", "none"] }, intensity: { type: "number" },
+        weather: { type: "string", enum: ["rain", "storm", "snow", "fog", "meteor", "petals", "none"] }, intensity: { type: "number" },
         strength: { type: "string", enum: ["weak", "medium", "strong"] }, axis: { type: "string", enum: ["both", "horizontal", "vertical"] }, color: { type: "string" },
         action: { type: "string", enum: ["bgm", "se", "bgs", "stop", "fade"] },
         options: { type: "array", description: "choose: 2–4 answers the player picks from; each branch says its own reply and can move gold (negative = the player pays; not enough gold → the branch ends with a short refusal) or give an item by DB item name", items: { type: "object", properties: { label: { type: "string" }, lines: { type: "array", items: { type: "string" }, description: "reply lines after this pick — «이름: 대사» or a line by the choose who" }, gold: { type: "number" }, item: { type: "string" }, count: { type: "number" } }, required: ["label"] } }, emote: { type: "string", description: "emote: ! ? ♥ 땀 화 … zzz 반짝 전구 or exclamation·question·heart·sweat·anger·ellipsis·sleep·sparkle·idea·music·smile" }, query: { type: "string", description: "music: word to find the sound (festival·battle·town·sad·boss·door…; horror 비명 scream · 심장 heartbeat · 삐걱 creak · 물방울 drip · 웅웅 hum · 속삭임 whisper · 쾅 bang · 발소리 footsteps)" },

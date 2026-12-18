@@ -3,6 +3,7 @@ import { resolve } from "node:path";
 import { bundledChipsetFrameCount } from "../src/assets/bundled";
 import { classifyPaletteUse, shortPaletteName, type PaletteUseGroupId } from "../src/editor/panels/tilePaletteCatalog";
 import { defaultTilesets } from "../src/project/defaults/defaultAssets";
+import { isRetiredObject } from "../src/project/retiredObjects";
 import {
   sharedThemeGroupForTilesetId,
   tilesetArtStyleGroup,
@@ -138,6 +139,7 @@ function main(): void {
 
     for (const kit of ts.structureKits ?? []) {
       if (kit.kind !== "section" || !kit.rows?.length) continue;
+      if (isRetiredObject(id, kit.id)) continue;
       const upperTiles = kit.rows.flatMap((r) => r.upperTiles ?? []).filter((t) => t >= 0);
       const lowerTiles = kit.rows.flatMap((r) => r.tiles ?? []).filter((t) => t >= 0);
       const allTiles = [...upperTiles, ...lowerTiles];

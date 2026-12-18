@@ -1,0 +1,870 @@
+{
+  "code": "OZ03",
+  "slug": "oz03_barricade_shelter_vehicles",
+  "nameKo": "바리케이드·생존캠프·차량·주유소·부두·실내",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/occult-zombie.json",
+  "batches": {
+    "oz03_b01": {
+      "title": "생존자 바리케이드·함정·거점 방어물 (10)",
+      "items": [
+        {
+          "id": "oz-w03-bar-junk",
+          "nameKo": "가구·철판·타이어 엮은 생존자 바리케이드",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy improvised survivor street barricade built from plywood, tires, and rebar."
+        },
+        {
+          "id": "oz-w03-bar-wire",
+          "nameKo": "말뚝에 감은 촘촘한 가시철조망 방벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crossed timber posts strung tightly with gleaming coiled razor-wire loops."
+        },
+        {
+          "id": "oz-w03-bar-spik",
+          "nameKo": "좀비 저지용 뾰족 철근 목책 방벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Angled sharpened timber and steel rebar anti-zombie stake wall."
+        },
+        {
+          "id": "oz-w03-bar-gate",
+          "nameKo": "골판 철판 용접 생존자 거점 슬라이드 문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced corrugated-steel settlement gate spray-painted with white warning stripes."
+        },
+        {
+          "id": "oz-w03-bar-twr",
+          "nameKo": "비계 파이프로 세운 간이 감시 망루 받침",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scaffold-frame survivor lookout post with sandbags, binoculars, and floodlight."
+        },
+        {
+          "id": "oz-w03-bar-can",
+          "nameKo": "접근 경보용 깡통 줄 함정 말뚝",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Low tripwire strung between stakes hung with clattering tin cans and flare."
+        },
+        {
+          "id": "oz-w03-bar-drum",
+          "nameKo": "불 붙여 굴리는 기름 드럼통 방어선",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of chained red fuel drums rigged with cloth fuses as a chokepoint barrier."
+        },
+        {
+          "id": "oz-w03-bar-shld",
+          "nameKo": "차량 문짝 떼어 만든 엄폐 방패벽",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Salvaged car doors welded onto steel stands as makeshift street cover."
+        },
+        {
+          "id": "oz-w03-bar-sign",
+          "nameKo": "스프레이로 쓴 '감염자 주의·생존자 있음' 판자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered plywood warning board scrawled with bold red survivor paint."
+        },
+        {
+          "id": "oz-w03-bar-trap",
+          "nameKo": "바닥 못 판자·깨진 유리 지연 함정(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable scattered jagged scrap metal and nail-studded plank hazard patch.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b02": {
+      "title": "생존자 캠프·무기 제작대·물자 비축 (10)",
+      "items": [
+        {
+          "id": "oz-w03-cmp-work",
+          "nameKo": "못 방망이·화염병 개조 생존자 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered survivor crafting bench with spiked bat, duct tape, rag bottles, and vise."
+        },
+        {
+          "id": "oz-w03-cmp-fire",
+          "nameKo": "드럼통 화덕·냄비 끓이는 생존자 모닥불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm crackling survivor fire inside a cut steel drum heating a battered soup pot."
+        },
+        {
+          "id": "oz-w03-cmp-tent",
+          "nameKo": "방수포 덧씌운 생존자 야영 텐트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Olive-and-blue tarp-reinforced camping tent surrounded by supply crates."
+        },
+        {
+          "id": "oz-w03-cmp-rain",
+          "nameKo": "옥상·마당 빗물 집수 필터 통",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated plastic barrel fitted with corrugated rain funnel and cloth water filter."
+        },
+        {
+          "id": "oz-w03-cmp-food",
+          "nameKo": "통조림·생수·라면 비축 철제 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Well-organized survivor pantry rack loaded with canned food, water jugs, and rice."
+        },
+        {
+          "id": "oz-w03-cmp-rad",
+          "nameKo": "생존자 교신 아마추어 무선기·배터리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Camp desk wired to a glowing ham radio transceiver, headphones, and car battery."
+        },
+        {
+          "id": "oz-w03-cmp-sol",
+          "nameKo": "접이식 휴대용 태양광 충전 패널",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Angled portable folding solar panel array charging power banks and lanterns."
+        },
+        {
+          "id": "oz-w03-cmp-med",
+          "nameKo": "붕대·항생제·지혈대 응급 치료 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean cloth-covered camp table organized with red-cross medical supplies."
+        },
+        {
+          "id": "oz-w03-cmp-gear",
+          "nameKo": "배낭·도끼·손전등 걸린 출격 장비 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber gear stand holding tactical backpacks, fire axes, helmets, and flashlights."
+        },
+        {
+          "id": "oz-w03-cmp-bed",
+          "nameKo": "캠프 침낭·매트리스 간이 잠자리(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable rolled-out insulated foam pad with worn olive sleeping bag and pillow.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b03": {
+      "title": "한국 도로 버려진 차량·경찰차·구급차·버스 (10)",
+      "items": [
+        {
+          "id": "oz-w03-veh-pol",
+          "nameKo": "문 열린 한국 경찰 순찰차(경광등 점멸)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-blue Korean police patrol sedan with flashing red-blue roof bar and dented hood."
+        },
+        {
+          "id": "oz-w03-veh-amb",
+          "nameKo": "뒷문 열린 119 구급차·들것",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-red Korean 119 ambulance van with glowing emergency beacons and open rear."
+        },
+        {
+          "id": "oz-w03-veh-taxi",
+          "nameKo": "버려진 주황·은색 한국 시내 택시",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Abandoned orange-trimmed Korean city taxi with cracked windshield and lit roof lamp."
+        },
+        {
+          "id": "oz-w03-veh-truck",
+          "nameKo": "생존 물자 실은 파란 1톤 화물트럭(포터풍)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic compact blue Korean 1-ton flatbed truck loaded with strapped water and boxes."
+        },
+        {
+          "id": "oz-w03-veh-bus",
+          "nameKo": "창문 깨진 파란 한국 시내버스 차체",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered blue Korean city transit bus with shattered windows and dark grime."
+        },
+        {
+          "id": "oz-w03-veh-suv",
+          "nameKo": "전면 철제 범퍼 개조 생존자 SUV",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored matte-black survivor SUV fitted with welded steel ram bar and roof rack."
+        },
+        {
+          "id": "oz-w03-veh-burn",
+          "nameKo": "불에 그을려 전소된 승용차 잔해",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charred blackened sedan wreck with blown tires and curling dark smoke."
+        },
+        {
+          "id": "oz-w03-veh-mil",
+          "nameKo": "군용 6륜 작전 수송 트럭(두돈반풍)",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Olive-drab canvas-topped military cargo truck parked as a street roadblock."
+        },
+        {
+          "id": "oz-w03-veh-van",
+          "nameKo": "특수방역·방송 중계 흰색 승합차",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered white utility van marked with biohazard hazard stripe and roof antenna."
+        },
+        {
+          "id": "oz-w03-veh-skid",
+          "nameKo": "아스팔트 급정거 타이어 스키드마크(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark asphalt streaked with curved black brake skid marks and shattered headlight.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b04": {
+      "title": "한국 도로 시설물·신호등·버스정류장·공중전화 (10)",
+      "items": [
+        {
+          "id": "oz-w03-rd-bus",
+          "nameKo": "유리 깨진 한국 버스정류장 셸터·노선도",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark-framed Korean bus stop shelter with flickering arrival screen and cracked glass."
+        },
+        {
+          "id": "oz-w03-rd-traf",
+          "nameKo": "기울어진 도로 신호등·횡단보도 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Bent steel traffic signal pole glowing stuck amber over a pedestrian crossing button."
+        },
+        {
+          "id": "oz-w03-rd-lamp",
+          "nameKo": "깜빡이는 도심 LED 가로등 기둥",
+          "w": 1,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall curved grey city streetlamp casting a dim pools of pale-blue night light."
+        },
+        {
+          "id": "oz-w03-rd-hyd",
+          "nameKo": "붉은 지상식 소화전·물 쏟아지는 파이프",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright red Korean roadside fire hydrant bolted beside a yellow protective bumper."
+        },
+        {
+          "id": "oz-w03-rd-mail",
+          "nameKo": "붉은 한국 우체통·버려진 신문 가판대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Classic bright-red Korean mailbox standing next to a rusted street newspaper box."
+        },
+        {
+          "id": "oz-w03-rd-phone",
+          "nameKo": "유리 부스 낡은 공중전화기·수화기 덜렁",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dimly lit green-trimmed phone booth with dangling handset and tattered flyers."
+        },
+        {
+          "id": "oz-w03-rd-guard",
+          "nameKo": "찌그러진 도로 철제 가드레일·반사판",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Dented galvanized highway guardrail beam with red-and-white reflector plates."
+        },
+        {
+          "id": "oz-w03-rd-sign",
+          "nameKo": "도로명·방면 파란 표지판 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Blue Korean highway directional signpost leaning slightly with rust streaks."
+        },
+        {
+          "id": "oz-w03-rd-cone",
+          "nameKo": "도로 통제 라바콘·점멸 안전 삼각대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of scuffed orange traffic cones beside a glowing reflective warning triangle."
+        },
+        {
+          "id": "oz-w03-rd-xwalk",
+          "nameKo": "벗겨진 횡단보도 흰색 줄무늬(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable weathered dark asphalt painted with scuffed white crosswalk stripes.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b05": {
+      "title": "주유소·정비소·편의 휴게소 (10)",
+      "items": [
+        {
+          "id": "oz-w03-gas-pump",
+          "nameKo": "전원 끊긴 주유소 셀프 주유기 2연대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered red-and-white gas pump island with dangling nozzles and dark price LCD."
+        },
+        {
+          "id": "oz-w03-gas-sign",
+          "nameKo": "불 꺼진 주유소 유가 전광판 토템",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall illuminated gas-station price pylon with flickering half-lit red digits."
+        },
+        {
+          "id": "oz-w03-gas-tank",
+          "nameKo": "비상 연료통·휘발유 빨간 제리캔 뭉치",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of red steel gasoline jerrycans beside a hand-crank fuel transfer hose."
+        },
+        {
+          "id": "oz-w03-gas-air",
+          "nameKo": "주유소 타이어 공기주입기·진공청소기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Coin-operated forecourt air-and-vacuum station with coiled black hose."
+        },
+        {
+          "id": "oz-w03-gas-wash",
+          "nameKo": "자동차 정비소 낡은 타이어·공구 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Garage metal rack stacked with black tires, motor oil jugs, and jumper cables."
+        },
+        {
+          "id": "oz-w03-gas-lift",
+          "nameKo": "차량 정비 잭·오일팬·스패너 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Oil-streaked service station bench with hydraulic floor jack and battery charger."
+        },
+        {
+          "id": "oz-w03-gas-ice",
+          "nameKo": "주유소 야외 파란 얼음·생수 냉장 박스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered outdoor metal ice chest stamped with faded blue lettering."
+        },
+        {
+          "id": "oz-w03-gas-trash",
+          "nameKo": "주유소 기둥 옆 스테인리스 쓰레기통·유리닦이",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Forecourt waste bin fitted with squeegee bucket and paper-towel dispenser."
+        },
+        {
+          "id": "oz-w03-gas-bar",
+          "nameKo": "노란 철제 주유기 충돌 방지 가드봉",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Bent yellow-and-black steel U-shaped safety bollard protecting pump islands."
+        },
+        {
+          "id": "oz-w03-gas-spill",
+          "nameKo": "무지개빛 휘발유 유출 얼룩(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable stained gas-station concrete with glistening rainbow fuel spill.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b06": {
+      "title": "동네 놀이터·공원·한강 둔치 (10)",
+      "items": [
+        {
+          "id": "oz-w03-prk-slid",
+          "nameKo": "녹슬고 낡은 동네 놀이터 철제 미끄럼틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered yellow-and-blue neighborhood playground slide stained with rain."
+        },
+        {
+          "id": "oz-w03-prk-swng",
+          "nameKo": "한쪽 줄 끊어진 놀이터 2인 그네 틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted A-frame playground swing set with one rubber seat hanging crookedly."
+        },
+        {
+          "id": "oz-w03-prk-bnch",
+          "nameKo": "공원 낡은 원목 벤치·버려진 신문",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Peeling-paint wooden park bench strewn with damp newspaper pages."
+        },
+        {
+          "id": "oz-w03-prk-fit",
+          "nameKo": "한국 공원 야외 허리돌리기·철봉 운동기구",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic green-and-yellow Korean outdoor park fitness equipment frame."
+        },
+        {
+          "id": "oz-w03-prk-tree",
+          "nameKo": "밤안개 낀 공원 벚나무·느티나무(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Moody dusk park tree with rich multi-lobed dark-green canopy and textured trunk."
+        },
+        {
+          "id": "oz-w03-prk-fnt",
+          "nameKo": "물 말라붙은 공원 원형 시멘트 음수대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered grey stone park drinking fountain with dry moss around the tap."
+        },
+        {
+          "id": "oz-w03-prk-pav",
+          "nameKo": "공원 팔각정 지붕 아래 나무 쉼터 벤치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered Korean park wooden gazebo shelter with damp timber floor."
+        },
+        {
+          "id": "oz-w03-prk-bike",
+          "nameKo": "공원 자전거 거치대·녹슨 자전거 2대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of steel bike racks holding two abandoned weathered bicycles."
+        },
+        {
+          "id": "oz-w03-prk-lamp",
+          "nameKo": "유리 깨진 공원 볼라드 정원등",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Short cylindrical park pathway bollard light flickering dimly."
+        },
+        {
+          "id": "oz-w03-prk-sand",
+          "nameKo": "놀이터 모래밭 버려진 장난감·삽(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable damp playground sand patch with a faded red plastic bucket and shovel.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b07": {
+      "title": "좀비 아포칼립스 훼손·감염 흔적·잔해 (10)",
+      "items": [
+        {
+          "id": "oz-w03-zmb-wall",
+          "nameKo": "붉은 페인트 경고문·손자국 벽체 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crumbled concrete slab scrawled with urgent red warning arrows and marks."
+        },
+        {
+          "id": "oz-w03-zmb-rub",
+          "nameKo": "무너진 콘크리트 벽돌·철근 붕괴 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Jagged heap of shattered grey concrete blocks, exposed rebar, and dust."
+        },
+        {
+          "id": "oz-w03-zmb-lug",
+          "nameKo": "피난민 버리고 간 캐리어·가방 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of tumbled hard-shell suitcases and spilled clothing abandoned mid-flight."
+        },
+        {
+          "id": "oz-w03-zmb-bio",
+          "nameKo": "격리 구역 검붉은 감염 포자 덩굴 군락",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ominous creeping dark crimson-and-black organic infection tendrils over stone."
+        },
+        {
+          "id": "oz-w03-zmb-door",
+          "nameKo": "나무 판자로 급히 못질한 봉쇄 출입문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Battered building doorway hastily barricaded with crisscrossed nailed timber planks."
+        },
+        {
+          "id": "oz-w03-zmb-strt",
+          "nameKo": "뒤집힌 구조용 들것·구급 가방 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Overturned emergency stretcher surrounded by spilled bandage rolls and IV bags."
+        },
+        {
+          "id": "oz-w03-zmb-crtr",
+          "nameKo": "폭발로 패인 아스팔트 도로 붕괴 구덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable cracked asphalt impact crater ringed with scorched rubble.",
+          "decal": true
+        },
+        {
+          "id": "oz-w03-zmb-sign",
+          "nameKo": "녹슨 철망에 묶인 붉은 구조 요청 천",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chain-link fence post flying a bright red emergency SOS cloth banner."
+        },
+        {
+          "id": "oz-w03-zmb-burn",
+          "nameKo": "불탄 타이어·목재 바리케이드 검은 잔해",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Smoldering charred street barricade still glowing with faint orange embers."
+        },
+        {
+          "id": "oz-w03-zmb-trc",
+          "nameKo": "아스팔트 위 어두운 얼룩·탄피 흔적(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable grim dark street splatter scattered with tiny spent brass shell casings.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b08": {
+      "title": "폐쇄된 소방서·구조대·재난 지휘소 (10)",
+      "items": [
+        {
+          "id": "oz-w03-fir-gear",
+          "nameKo": "소방 방화복·헬멧·산소호흡기 로커",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open red-and-grey firehouse locker displaying yellow-striped turnout coats and helmets."
+        },
+        {
+          "id": "oz-w03-fir-hose",
+          "nameKo": "말린 대형 소방 호스 릴·도끼 벽면 거치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Red metal firehouse rack holding coiled canvas fire hoses and chrome fire axes."
+        },
+        {
+          "id": "oz-w03-fir-desk",
+          "nameKo": "119 출동 지령실 멀티 모니터 관제대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Emergency dispatch console with flashing incident maps, radio mic, and red phone."
+        },
+        {
+          "id": "oz-w03-fir-tool",
+          "nameKo": "유압 절단기(조스오브라이프)·구조 공구함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy red rescue toolbox displaying hydraulic spreaders, bolt cutters, and ropes."
+        },
+        {
+          "id": "oz-w03-fir-tank",
+          "nameKo": "예비 공기호흡기 실린더 충전 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steel safety rack packed with yellow pressurized firefighter SCBA air tanks."
+        },
+        {
+          "id": "oz-w03-fir-lad",
+          "nameKo": "알루미늄 대형 확장 구조 사다리",
+          "w": 4,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Heavy metallic telescoping rescue ladder resting on wall-side brackets."
+        },
+        {
+          "id": "oz-w03-fir-foam",
+          "nameKo": "소화 약제 통·이동식 대형 분말 소화기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled oversized red foam fire extinguisher next to white chemical jugs."
+        },
+        {
+          "id": "oz-w03-fir-cone",
+          "nameKo": "재난 현장 지휘 빨간 깃발·비상 조명",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red rescue command pennant clipped to a portable tripod floodlight."
+        },
+        {
+          "id": "oz-w03-fir-cot",
+          "nameKo": "구조대 대기실 간이 침대·비상 부츠",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Neat firehouse standby bunk beside black-and-yellow rubber bunker boots."
+        },
+        {
+          "id": "oz-w03-fir-bay",
+          "nameKo": "소방차 차고지 노란 출동 유도선(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable grey firehouse garage concrete marked with bold yellow-red bay stripes.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b09": {
+      "title": "항구 부두·어촌 방파제·폐선박 (10)",
+      "items": [
+        {
+          "id": "oz-w03-prt-boat",
+          "nameKo": "방파제에 정박된 낡은 한국 소형 어선",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered white-and-blue coastal fishing boat with wheelhouse and coiled deck nets."
+        },
+        {
+          "id": "oz-w03-prt-cnt",
+          "nameKo": "녹슨 항만 붉은색 화물 컨테이너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered rust-streaked crimson steel shipping container with heavy door bars."
+        },
+        {
+          "id": "oz-w03-prt-lamp",
+          "nameKo": "안개 속 부두 높은 방파제 등대 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Red-and-white painted harbor pier navigation light mast glowing dimly in mist."
+        },
+        {
+          "id": "oz-w03-prt-net",
+          "nameKo": "어망·주황색 스티로폼 부표 쌓인 부두",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tangled dark-green fishing nets heaped beside bright orange round marine buoys."
+        },
+        {
+          "id": "oz-w03-prt-boll",
+          "nameKo": "두꺼운 밧줄 감긴 대형 주철 계선주",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy rusted iron dockside bollard wrapped with thick frayed mooring hawser."
+        },
+        {
+          "id": "oz-w03-prt-box",
+          "nameKo": "얼음 녹은 파란 수산물 플라스틱 상자 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked weathered blue-and-yellow fish auction crates streaked with saltwater."
+        },
+        {
+          "id": "oz-w03-prt-ring",
+          "nameKo": "방파제 비상 구명환·구명조끼 보관함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow seaside life-preserver cabinet holding an orange lifebuoy ring and rope."
+        },
+        {
+          "id": "oz-w03-prt-winch",
+          "nameKo": "녹슨 선박 인양 전동 윈치·쇠사슬",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Corroded dockside marine cable winch wound with heavy iron anchor chain."
+        },
+        {
+          "id": "oz-w03-prt-sign",
+          "nameKo": "해무 경보·출입 통제 항만 철제 표지판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Salt-corroded blue-and-yellow harbor restriction warning sign."
+        },
+        {
+          "id": "oz-w03-prt-wet",
+          "nameKo": "따개비·해초 붙은 젖은 부두 콘크리트(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable damp dark pier concrete strewn with wet seaweed and saltwater puddles.",
+          "decal": true
+        }
+      ]
+    },
+    "oz03_b10": {
+      "title": "도심 아파트·주택 실내 생활 가구 (10)",
+      "items": [
+        {
+          "id": "oz-w03-hom-sofa",
+          "nameKo": "어지럽혀진 거실 회색 패브릭 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern Korean apartment grey fabric sofa with skewed cushions and thrown blanket."
+        },
+        {
+          "id": "oz-w03-hom-tv",
+          "nameKo": "재난 문자 떠 있는 거실 벽걸이 TV 장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm-wood media console under a flat-screen TV displaying an emergency alert banner."
+        },
+        {
+          "id": "oz-w03-hom-frid",
+          "nameKo": "자석·메모 붙은 양문형 가정용 냉장고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Silver double-door apartment refrigerator dotted with delivery magnets and notes."
+        },
+        {
+          "id": "oz-w03-hom-sink",
+          "nameKo": "설거지 쌓인 아파트 주방 싱크대·가스레인지",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact modern Korean kitchen counter with stainless sink, two-burner stove, and pot."
+        },
+        {
+          "id": "oz-w03-hom-tbl",
+          "nameKo": "거실 원목 4인 식탁·비상 라디오·생수",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Apartment dining table laid with bottled water, flashlight, canned food, and radio."
+        },
+        {
+          "id": "oz-w03-hom-bed",
+          "nameKo": "침실 헝클어진 퀸 침대·협탁 스탠드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern dark-wood bed with rumpled grey duvet beside a glowing bedside lamp."
+        },
+        {
+          "id": "oz-w03-hom-desk",
+          "nameKo": "방 안 컴퓨터 책상·스탠드 조명",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Home study desk with laptop, textbook stack, and warm-lit desk lamp."
+        },
+        {
+          "id": "oz-w03-hom-wash",
+          "nameKo": "베란다 드럼 세탁기·빨래 건조대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Front-loading white apartment washer beside a folding metal laundry rack."
+        },
+        {
+          "id": "oz-w03-hom-shoe",
+          "nameKo": "현관 신발장·우산꽂이·방어용 야구방망이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall white entryway shoe cabinet with an aluminum baseball bat leaning ready beside it."
+        },
+        {
+          "id": "oz-w03-hom-rug",
+          "nameKo": "거실 바닥 낡은 베이지 패턴 러그(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable soft woven beige living-room floor rug slightly rumpled at one corner.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

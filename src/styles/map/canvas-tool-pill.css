@@ -222,7 +222,20 @@ body.has-assistant-open .canvas-tool-pill .small-task-trigger {
   bottom: 20px;
   position: absolute;
   right: 18px;
+  transition: right 140ms ease;
   z-index: var(--z-canvas-chip);
+}
+
+/* 위로 열리는 배율 메뉴가 ✦ 조수 알약(z-index 36)과 필수 구성 알림(z-index 22) 아래에 깔리지 않게 한다. */
+.canvas-zoom-pill-host:has(.canvas-tool-pill-zoom.is-menu-open) {
+  z-index: 42;
+}
+
+/* 열린 우하단 플로팅 조수 도크(right 14px · width 392px)가 배율/미니맵 알약을 덮지 않게 왼쪽으로 비킨다. */
+@media (min-width: 961px) {
+  body.has-assistant-open .canvas-zoom-pill-host {
+    right: 420px;
+  }
 }
 
 .canvas-zoom-pill-host:empty {
@@ -272,6 +285,7 @@ body.has-assistant-open .canvas-tool-pill .small-task-trigger {
 }
 
 .canvas-zoom-pill .canvas-tool-pill-zoom.is-menu-open .canvas-tool-pill-zoom-menu {
+  border: 0.5px solid var(--border-default);
   bottom: calc(100% + 12px);
   top: auto;
 }

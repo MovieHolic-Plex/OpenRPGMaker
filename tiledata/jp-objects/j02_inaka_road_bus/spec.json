@@ -1,0 +1,3555 @@
+{
+  "packId": "jp-j02-inaka-road-bus",
+  "title": "일본 오브젝트 J02 — 일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J02 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j02",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "시골",
+    "도로",
+    "건널목",
+    "폐버스",
+    "정류장"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j02-fumikiri-open-l",
+      "name": "일본 건널목(踏切) 차단봉 열림 좌측",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 건널목(踏切) 차단봉 열림 좌측 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Iconic Japanese railroad crossing signal post (fumikiri) on left side with black-and-yellow striped pole, crossbuck X sign, red alarm lamps off, and yellow-black barrier arm raised upright",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 건널목(踏切) 차단봉 열림 좌측"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-open-r",
+      "name": "일본 건널목(踏切) 차단봉 열림 우측",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 건널목(踏切) 차단봉 열림 우측 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Matching right-side Japanese railroad crossing signal post with raised yellow-black barrier arm, X crossbuck sign, and dark red alarm lamps",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 건널목(踏切) 차단봉 열림 우측"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-shut-l",
+      "name": "일본 건널목 차단봉 닫힘·적색점등 좌측",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 건널목 차단봉 닫힘·적색점등 좌측 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Active Japanese railroad crossing signal post with glowing crimson flashing warning lamps, glowing red direction arrow, and lowered horizontal yellow-black barrier bar",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 건널목 차단봉 닫힘·적색점등 좌측"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-shut-r",
+      "name": "일본 건널목 차단봉 닫힘·적색점등 우측",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 건널목 차단봉 닫힘·적색점등 우측 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Matching right-side active Japanese railroad crossing signal with bright glowing red lamps and lowered yellow-black striped barrier bar extending left",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 건널목 차단봉 닫힘·적색점등 우측"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-coast",
+      "name": "가마쿠라 해안 건널목 & 노란 주의판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "가마쿠라 해안 건널목 & 노란 주의판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Slam-Dunk style seaside Kamakura railroad crossing post weathered by sea breeze with glowing red lamps, yellow caution plate, and coastal guardrail base",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "가마쿠라 해안 건널목 & 노란 주의판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-abandoned",
+      "name": "녹슨 폐선 덩굴 감긴 버려진 건널목",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 폐선 덩굴 감긴 버려진 건널목 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Abandoned rusted single-track rural railroad crossing signal post tilted slightly with broken barrier arm, shattered lamp lens, and creeping green ivy",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "녹슨 폐선 덩굴 감긴 버려진 건널목"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-double-arch",
+      "name": "복선 대형 오버헤드 건널목 경보 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "복선 대형 오버헤드 건널목 경보 아치 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Large double-track Japanese town railroad crossing overhead gantry frame with twin crossbuck X signs and glowing dual red flashers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "복선 대형 오버헤드 건널목 경보 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-alarm-pole",
+      "name": "무차단기 시골 건널목 X 경보등 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "무차단기 시골 건널목 X 경보등 기둥 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Minimal rural single-track Japanese crossing warning post (no barrier arm) with black-yellow pole, crossbuck X sign, and twin red lamps",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "무차단기 시골 건널목 X 경보등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-sos-box",
+      "name": "건널목 비상정지 버튼함 & 철도 제어함",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "건널목 비상정지 버튼함 & 철도 제어함 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Grey steel Japanese railway crossing relay cabinet paired with a vivid red 'SOS 비상버튼' emergency stop push-button post",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "건널목 비상정지 버튼함 & 철도 제어함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fumikiri-planks",
+      "name": "선로 건널목 목조·콘크리트 바닥판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선로 건널목 목조·콘크리트 바닥판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b01) — Weathered timber-and-concrete railway track crossing deck flanked by steel rails and yellow-black curb warning stripes",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "선로 건널목 목조·콘크리트 바닥판"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j02-bus-rust-ivy-s",
+      "name": "덩굴·이끼 덮인 버려진 시골 폐버스(측면 6×2)",
+      "w": 6,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴·이끼 덮인 버려진 시골 폐버스(측면 6×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Atmospheric abandoned rusted cream-and-teal Showa rural bus facing right with cracked dark windows, flat tires, creeping green ivy, and wild weeds",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "덩굴·이끼 덮인 버려진 시골 폐버스(측면 6×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "jp-j02-bus-rust-shed-s",
+      "name": "논두렁 농기구 창고 개조 폐버스(문열림 6×2)",
+      "w": 6,
+      "h": 2,
+      "type": "prop",
+      "description": "논두렁 농기구 창고 개조 폐버스(문열림 6×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Weathered abandoned orange-and-cream countryside bus repurposed as a farm storage shed with sliding door propped open revealing fertilizer sacks and blue tarp",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "논두렁 농기구 창고 개조 폐버스(문열림 6×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "jp-j02-bus-rust-base-s",
+      "name": "소년 비밀기지 아지트 폐버스(소파·랜턴 6×2)",
+      "w": 6,
+      "h": 2,
+      "type": "prop",
+      "description": "소년 비밀기지 아지트 폐버스(소파·랜턴 6×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Nostalgic summer-adventure kids' secret-base abandoned rural bus glowing warm lantern light inside cracked windows with wooden crate step and bike leaning outside",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "소년 비밀기지 아지트 폐버스(소파·랜턴 6×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "jp-j02-bus-rust-horror-s",
+      "name": "심령 공포 폐버스(미등 점등·피안화 6×2)",
+      "w": 6,
+      "h": 2,
+      "type": "prop",
+      "description": "심령 공포 폐버스(미등 점등·피안화 6×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Eerie Japanese horror abandoned dark-rusted rural bus facing left with eerie pale interior glow, flickering amber hazard light, and crimson higanbana lilies at wheels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "심령 공포 폐버스(미등 점등·피안화 6×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "jp-j02-bus-rust-front-n",
+      "name": "바퀴 빠진 기울어진 폐버스 정면(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "바퀴 빠진 기울어진 폐버스 정면(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Abandoned rusted Showa rural bus parked facing down with sunken wheel, mossy roof, cracked twin windshield, and overgrown grass around bumper",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "바퀴 빠진 기울어진 폐버스 정면(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "bus-nose"
+    },
+    {
+      "id": "jp-j02-bus-rust-snow-s",
+      "name": "설국 눈 덮인 버려진 겨울 폐버스(6×2)",
+      "w": 6,
+      "h": 2,
+      "type": "prop",
+      "description": "설국 눈 덮인 버려진 겨울 폐버스(6×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Melancholic winter rural Japan abandoned rusted bus blanketed under thick crisp white snow drifts across its roof and frosted windows",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "설국 눈 덮인 버려진 겨울 폐버스(6×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "jp-j02-bus-showa-grn-s",
+      "name": "현역 쇼와 시골 크림·녹색 노선버스(6×2)",
+      "w": 6,
+      "h": 2,
+      "type": "prop",
+      "description": "현역 쇼와 시골 크림·녹색 노선버스(6×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Charming active retro Showa-era cream-and-forest-green Japanese countryside local route bus facing right with rounded roof, folding doors, and amber destination roll",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "현역 쇼와 시골 크림·녹색 노선버스(6×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "jp-j02-bus-showa-red-s",
+      "name": "현역 시골 크림·주홍 산간 노선버스(6×2)",
+      "w": 6,
+      "h": 2,
+      "type": "prop",
+      "description": "현역 시골 크림·주홍 산간 노선버스(6×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Classic active Japanese provincial cream-and-vermilion local route bus facing left with chrome bumper, vintage twin headlamps, and roof vent pods",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "현역 시골 크림·주홍 산간 노선버스(6×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "urbanClass": "bus-side"
+    },
+    {
+      "id": "jp-j02-bus-showa-front-n",
+      "name": "쇼와 시골 노선버스 정면 주차(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "쇼와 시골 노선버스 정면 주차(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Active retro cream-and-green Japanese local bus parked facing down showing curved 3/4 roof vents, destination board, round headlights, and wide side mirrors",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 시골 노선버스 정면 주차(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "urbanClass": "bus-nose"
+    },
+    {
+      "id": "jp-j02-bus-rural-micro-s",
+      "name": "시골 마을 커뮤니티 마이크로버스(5×2)",
+      "w": 5,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 마을 커뮤니티 마이크로버스(5×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b02) — Cute compact Japanese rural village shuttle microbus (white and sky-blue stripe) facing right with panoramic windows and sliding door",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 마을 커뮤니티 마이크로버스(5×2)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "urbanClass": "truck-side"
+    },
+    {
+      "id": "jp-j02-busstop-rust-pole",
+      "name": "녹슨 쇼와 원형 시골 버스정류장 표지",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 쇼와 원형 시골 버스정류장 표지 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Nostalgic weathered rusty-white round Japanese rural bus-stop sign pole with tiny timetable glass box and mossy stone anchor base",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "녹슨 쇼와 원형 시골 버스정류장 표지"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-new-pole",
+      "name": "녹색 원형 일본 지방 버스정류장 표지",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "녹색 원형 일본 지방 버스정류장 표지 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Clean emerald-and-white Japanese local bus-stop signpost with printed schedule case and crisp concrete plinth",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "녹색 원형 일본 지방 버스정류장 표지"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-totoro-hut",
+      "name": "숲속 목조 지붕 시골 버스 대합실(토토로풍)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "숲속 목조 지붕 시골 버스 대합실(토토로풍) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Heartwarming Ghibli-style weathered timber countryside bus-stop shelter with mossy sloped roof, wooden bench, round sign pole, and glowing warm bulb",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "숲속 목조 지붕 시골 버스 대합실(토토로풍)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-tin-bench",
+      "name": "함석지붕·플라스틱 의자 국도 버스정류장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "함석지붕·플라스틱 의자 국도 버스정류장 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Authentic Japanese rural roadside corrugated-tin bus shelter housing faded blue plastic benches, community flyer board, and bus-stop sign",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "함석지붕·플라스틱 의자 국도 버스정류장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-rainy-umb",
+      "name": "비오는 날 비닐우산 걸린 시골 정류장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비오는 날 비닐우산 걸린 시골 정류장 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Rainy-day countryside timber bus shelter with clear vinyl and yellow umbrellas leaning beside the bench and wet dark puddles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "비오는 날 비닐우산 걸린 시골 정류장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-snow-hut",
+      "name": "눈 쌓인 설국 시골 버스 대합실",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "눈 쌓인 설국 시골 버스 대합실 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Winter snow-country wooden bus-stop shelter capped with a thick white snow pillow, icicle eaves, and red snow-marker band on its sign",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "눈 쌓인 설국 시골 버스 대합실"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-bent-dead",
+      "name": "비틀어지고 녹슨 폐노선 버스정류장",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "비틀어지고 녹슨 폐노선 버스정류장 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Eerie abandoned rural bus-stop pole bent sideways amid tall weeds with rusted illegible disc and tattered '休止' tape",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "비틀어지고 녹슨 폐노선 버스정류장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-overgrown",
+      "name": "덩굴에 파묻힌 폐 시골 버스 대합실",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴에 파묻힌 폐 시골 버스 대합실 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Abandoned sagging wooden countryside bus shelter heavily draped in creeping green ivy with broken slat bench and missing roof panels",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "덩굴에 파묻힌 폐 시골 버스 대합실"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-night-lit",
+      "name": "야간 형광등 켜진 외딴 시골 정류장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "야간 형광등 켜진 외딴 시골 정류장 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Lonely night-time rural Japanese bus shelter lit by a cool pale fluorescent tube illuminating the empty bench and glowing timetable box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "야간 형광등 켜진 외딴 시골 정류장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-busstop-timetable",
+      "name": "시골 시외버스 대형 노선도·시간표 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 시외버스 대형 노선도·시간표 게시판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b03) — Roofed rural bus-terminal glass-enclosed timetable and regional route-map board with small bench underneath",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 시외버스 대형 노선도·시간표 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-phonebox-ntt-day",
+      "name": "초록 NTT 일본 유리 공중전화 박스(낮)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "초록 NTT 일본 유리 공중전화 박스(낮) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Classic Japanese mint-green and aluminum glass telephone booth with 'TEL' header, green payphone unit, and stacked phone directory inside",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "초록 NTT 일본 유리 공중전화 박스(낮)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-phonebox-ntt-night",
+      "name": "밤에 홀로 불 켜진 괴담 공중전화 박스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "밤에 홀로 불 켜진 괴담 공중전화 박스 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Atmospheric Japanese urban-legend night phone booth glowing eerie pale-yellow interior light with dark glass panes and dangling handset",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "밤에 홀로 불 켜진 괴담 공중전화 박스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-phonebox-broken",
+      "name": "유리 깨지고 덩굴 감긴 폐 공중전화 박스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 깨지고 덩굴 감긴 폐 공중전화 박스 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Abandoned weathered rusted Japanese glass telephone booth with cracked panes, ivy vines climbing the frame, and dead green receiver",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "유리 깨지고 덩굴 감긴 폐 공중전화 박스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-phone-red-showa",
+      "name": "쇼와 빨간 공중전화(가게 앞 받침대)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 빨간 공중전화(가게 앞 받침대) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Beloved nostalgic Showa-era glossy crimson rotary public payphone resting on a small cream wooden stand with tin canopy",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 빨간 공중전화(가게 앞 받침대)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-phone-rural-open",
+      "name": "시골 미니 지붕 개방형 초록 공중전화",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 미니 지붕 개방형 초록 공중전화 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Compact Japanese rural roadside pedestal green card-payphone sheltered under a petite translucent plastic rain hood",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 미니 지붕 개방형 초록 공중전화"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-postbox-round-new",
+      "name": "쇼와 빨간 원통형 우체통(신품)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 빨간 원통형 우체통(신품) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Iconic Japanese retro cylindrical crimson cast-iron pillar postbox (marugata post) with crisp white '〒' mark on stone base",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 빨간 원통형 우체통(신품)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-postbox-round-rust",
+      "name": "녹슬고 덩굴 감긴 시골 원통 우체통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슬고 덩굴 감긴 시골 원통 우체통 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Weathered sun-faded rusty red cylindrical rural Japanese postbox with mossy pedestal and creeping wild ivy",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "녹슬고 덩굴 감긴 시골 원통 우체통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-postbox-round-snow",
+      "name": "눈 모자 쓴 겨울 빨간 원통 우체통",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "눈 모자 쓴 겨울 빨간 원통 우체통 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Charming winter Japanese red cylindrical postbox wearing a thick puffy cap of white snow on its rounded top",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "눈 모자 쓴 겨울 빨간 원통 우체통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-postbox-box-retro",
+      "name": "구형 사각 빨간 일본 우체통(1구)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "구형 사각 빨간 일본 우체통(1구) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Classic 1970s rectangular crimson Japanese street postbox on a grey steel post with white '〒' emblem and collection schedule",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "구형 사각 빨간 일본 우체통(1구)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-postbox-twin-jp",
+      "name": "현행 일본 2구 빨간 우체통(일반·속달)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "현행 일본 2구 빨간 우체통(일반·속달) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b04) — Modern Japanese twin-slot bright-red street mailbox on pedestal with crisp '〒' badge and side collection timetable",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "현행 일본 2구 빨간 우체통(일반·속달)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-enamel-wall-a",
+      "name": "쇼와 에나멜 간판 붙은 녹슨 함석벽 A",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 에나멜 간판 붙은 녹슨 함석벽 A (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Nostalgic rusted corrugated-tin Japanese rural barn wall nailed with vintage colorful enamel tin ads (red drink & yellow curry retro plates)",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 에나멜 간판 붙은 녹슨 함석벽 A"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-enamel-wall-b",
+      "name": "쇼와 법랑 간판·약/간장 광고 판자벽 B",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "쇼와 법랑 간판·약/간장 광고 판자벽 B (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Weathered dark cedar rural plank fence adorned with peeling cobalt-blue and crimson vintage Showa enamel metal signboards",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 법랑 간판·약/간장 광고 판자벽 B"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-enamel-wall-c",
+      "name": "낡은 시골 상점 처마 에나멜 담배·소금 간판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낡은 시골 상점 처마 에나멜 담배·소금 간판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Classic Japanese rural wooden wall mounted with iconic retro white-and-blue '塩' (salt) and crimson 'たばこ' vintage enamel signs",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "낡은 시골 상점 처마 에나멜 담배·소금 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-board-chonaikai",
+      "name": "마을 반상회(町内会) 지붕형 목조 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "마을 반상회(町内会) 지붕형 목조 게시판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Japanese neighborhood association (chonaikai) cedar bulletin board under a tiny tiled eave pinned with community notices and map",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "마을 반상회(町内会) 지붕형 목조 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-board-election",
+      "name": "일본 마을 선거 포스터 대형 번호판 게시판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "일본 마을 선거 포스터 대형 번호판 게시판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Unmistakable Japanese wooden roadside election-poster display board gridded with numbered boxes and colorful smiling candidate posters",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 마을 선거 포스터 대형 번호판 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-board-peeling",
+      "name": "종이 찢어지고 녹슨 폐마을 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "종이 찢어지고 녹슨 폐마을 게시판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Eerie weathered rural notice board with yellowed curling flyers, faded red warning notice, and moss growing along its tilted roof",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "종이 찢어지고 녹슨 폐마을 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-wall-block-moss",
+      "name": "이끼 낀 시골 콘크리트 블록 담장(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 시골 콘크리트 블록 담장(4×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Quintessential Japanese residential grey concrete block wall (burokku-bei) streaked with green moss and small weeds along bottom curb",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "이끼 낀 시골 콘크리트 블록 담장(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-wall-bamboo-fence",
+      "name": "시골 전통 대나무 가림막 담장(建仁寺垣)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 전통 대나무 가림막 담장(建仁寺垣) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Authentic Japanese split-bamboo garden fence (kenninji-gaki) bound with black hemp rope knots and weathered cedar top rail",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 전통 대나무 가림막 담장(建仁寺垣)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-wall-brick-old",
+      "name": "덩굴 감긴 쇼와 낡은 적벽돌 담장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "덩굴 감긴 쇼와 낡은 적벽돌 담장 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Warm weathered Showa red-brick low countryside wall draped with trailing dark-green ivy and concrete cap stones",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "덩굴 감긴 쇼와 낡은 적벽돌 담장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-sign-no-dumping",
+      "name": "시골 숲길 불법투기 금지 빨간 경고판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 숲길 불법투기 금지 빨간 경고판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b05) — Stark white-and-crimson Japanese rural roadside warning board with staring eyes graphic ('불법투기 감시중') nailed to cedar stakes",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 숲길 불법투기 금지 빨간 경고판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-guardrail-white",
+      "name": "일본 시골 흰색 철제 가드레일(3×1)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "일본 시골 흰색 철제 가드레일(3×1) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Classic Japanese white corrugated steel roadside guardrail section with curved end-sleeve and orange reflector tab",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 시골 흰색 철제 가드레일(3×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-guardrail-ivy",
+      "name": "녹·이끼·덩굴 감긴 시골 가드레일(3×1)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "녹·이끼·덩굴 감긴 시골 가드레일(3×1) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Weathered rusty-white countryside mountain-road guardrail entwined with creeping green ivy and tall roadside grass",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "녹·이끼·덩굴 감긴 시골 가드레일(3×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-guardrail-snow",
+      "name": "눈 파묻힌 설국 흰색 가드레일(3×1)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "눈 파묻힌 설국 흰색 가드레일(3×1) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Winter rural Japanese guardrail half-buried in sculpted crisp white snow banks with visible orange reflector",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "눈 파묻힌 설국 흰색 가드레일(3×1)"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-mirror-single-or",
+      "name": "일본 도로 주황 단면 커브미러(1×3)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 도로 주황 단면 커브미러(1×3) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Iconic Japanese rural roadside round convex traffic mirror with vivid orange hood, yellow-black striped post, and bright sky reflection",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 도로 주황 단면 커브미러(1×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-mirror-double-or",
+      "name": "일본 교차로 주황 양면 커브미러(2×3)",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 교차로 주황 양면 커브미러(2×3) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Twin-mounted orange-hooded convex road mirrors angled left and right atop a crisp striped Japanese steel corner pole",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 교차로 주황 양면 커브미러(2×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-mirror-cracked",
+      "name": "유리 금 가고 녹슨 공포 커브미러(1×3)",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 금 가고 녹슨 공포 커브미러(1×3) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Creepy weathered Japanese rural curve mirror with faded rusted hood, spiderweb-cracked murky glass, and ivy climbing its pole",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "유리 금 가고 녹슨 공포 커브미러(1×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-sign-tomare-jp",
+      "name": "일본 붉은 역삼각형 止まれ 정지 표지판",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 붉은 역삼각형 止まれ 정지 표지판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Unmistakable Japanese inverted red triangle '止まれ' (STOP) traffic sign with white border mounted on slim galvanized pole",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 붉은 역삼각형 止まれ 정지 표지판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-sign-rockfall-yl",
+      "name": "산길 노란 마름모 낙석·동물주의 표지판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산길 노란 마름모 낙석·동물주의 표지판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Pair of vivid yellow diamond Japanese mountain-road warning signs (falling rocks & deer silhouette) on steel posts",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "산길 노란 마름모 낙석·동물주의 표지판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-beacon-amber-rd",
+      "name": "시골 교차로 점멸 주황 경광등 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 교차로 점멸 주황 경광등 기둥 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Tall yellow-and-black striped rural Japanese intersection post topped with a glowing amber flashing warning beacon and solar cap",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 교차로 점멸 주황 경광등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-delineator-row",
+      "name": "국도변 시선유도봉(델리네이터) 3개 줄",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "국도변 시선유도봉(델리네이터) 3개 줄 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b06) — Three neat white Japanese roadside reflector delineator posts with bright orange circular reflectors along grass verge",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "국도변 시선유도봉(델리네이터) 3개 줄"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-pole-wood-retro",
+      "name": "쇼와 구식 갈색 나무 전봇대(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "쇼와 구식 갈색 나무 전봇대(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Nostalgic dark creosote-brown wooden Japanese rural utility pole with double wooden crossarms, white ceramic insulators, and climbing spikes",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 구식 갈색 나무 전봇대(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-pole-conc-trans",
+      "name": "시골 콘크리트 변압기 전봇대(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "시골 콘크리트 변압기 전봇대(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Classic grey concrete Japanese street utility pole loaded with cylindrical pole-mounted transformer, wire brackets, and yellow-black bumper wrap",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 콘크리트 변압기 전봇대(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-pole-overgrown",
+      "name": "덩굴이 꼭대기까지 감긴 폐전봇대(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "덩굴이 꼭대기까지 감긴 폐전봇대(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Weathered leaning countryside concrete utility pole heavily wrapped in lush climbing green kudzu vines and snapping dangling wires",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "덩굴이 꼭대기까지 감긴 폐전봇대(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-pole-cat-flyer",
+      "name": "미아 고양이 전단지 붙은 전봇대(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "미아 고양이 전단지 붙은 전봇대(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Charming Japanese neighborhood concrete utility pole taped with a hand-drawn lost-cat flyer, blue address plate, and small safety mirror",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "미아 고양이 전단지 붙은 전봇대(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-lamp-showa-cap",
+      "name": "쇼와 은색 갓 시골 외등 가로등(1×4)",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "쇼와 은색 갓 시골 외등 가로등(1×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Beloved Showa-era curved pipe rural streetlamp with vintage fluted enamel dome shade glowing a soft warm filament light",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 은색 갓 시골 외등 가로등(1×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-lamp-moth-night",
+      "name": "밤에 나방 모이는 시골 형광 가로등(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "밤에 나방 모이는 시골 형광 가로등(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Atmospheric summer-night Japanese countryside streetlamp radiating a bright pale glow halo dotted with tiny fluttering summer moths",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "밤에 나방 모이는 시골 형광 가로등(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-lamp-rusty-alley",
+      "name": "녹슬고 불 꺼진 어두운 골목 방범등(1×4)",
+      "w": 1,
+      "h": 4,
+      "type": "prop",
+      "description": "녹슬고 불 꺼진 어두운 골목 방범등(1×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Weathered rusted narrow-alleyway Japanese security lamp pole with yellowed plastic cover and faded blue crime-prevention sticker",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "녹슬고 불 꺼진 어두운 골목 방범등(1×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-lamp-sodium-or",
+      "name": "국도·터널 앞 주황 나트륨 가로등(2×4)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "국도·터널 앞 주황 나트륨 가로등(2×4) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Tall curved-arm Japanese highway sodium-vapor streetlight glowing intense warm amber-orange light",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "국도·터널 앞 주황 나트륨 가로등(2×4)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-fire-hydrant-sign",
+      "name": "일본 붉은 消火栓(소화전) 표지 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 붉은 消火栓(소화전) 표지 기둥 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Iconic Japanese bright-red roadside '消火栓' (fire hydrant) circular sign pole paired with a yellow ad panel below",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 붉은 消火栓(소화전) 표지 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-rail-signal-3",
+      "name": "시골 단선 철도 3현시 신호기 & 킬로포스트",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "시골 단선 철도 3현시 신호기 & 킬로포스트 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b07) — Classic Japanese local-line steel railway signal mast glowing crisp green aspect beside a tiny white kilometer distance post",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 단선 철도 3현시 신호기 & 킬로포스트"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-udon-retro",
+      "name": "쇼와 레트로 우동·소바 자동판매기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 레트로 우동·소바 자동판매기 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Legendary 1970s Japanese roadside cream-and-vermilion 'うどん・そば' hot noodle vending machine with glowing bowl photo and nixie countdown",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 레트로 우동·소바 자동판매기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-toast-retro",
+      "name": "쇼와 레트로 토스트 샌드위치 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 레트로 토스트 샌드위치 자판기 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Iconic retro Japanese mustard-yellow and orange hot toasted-sandwich vending machine with glowing 'トースト' header and aluminum foil slot",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 레트로 토스트 샌드위치 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-ramen-cup",
+      "name": "국도 컵라면·온수 자동판매기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "국도 컵라면·온수 자동판매기 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Nostalgic crimson-and-white Japanese drive-in cup-noodle vending machine with built-in hot water dispenser niche and chopstick tray",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "국도 컵라면·온수 자동판매기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-night-glow",
+      "name": "밤 산길에 홀로 켜진 공포 음료 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "밤 산길에 홀로 켜진 공포 음료 자판기 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Eerie lonely rural mountain-road vending machine glowing icy white-cyan light in the dark with flickering top row and moths",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "밤 산길에 홀로 켜진 공포 음료 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-dead-ivy",
+      "name": "덩굴 감기고 불 꺼진 시골 폐자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "덩굴 감기고 불 꺼진 시골 폐자판기 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Abandoned sun-bleached rusted Japanese roadside vending machine with dark shattered display glass and lush green ivy climbing over it",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "덩굴 감기고 불 꺼진 시골 폐자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-tilted-rust",
+      "name": "기울어지고 낙서된 폐허 자판기 & 캔더미",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "기울어지고 낙서된 폐허 자판기 & 캔더미 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Heavily rusted derelict vending machine tilted beside crushed cans, peeling stickers, and overgrown grass",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "기울어지고 낙서된 폐허 자판기 & 캔더미"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-retro-red",
+      "name": "쇼와 빨간 병음료·사이다 자동판매기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "쇼와 빨간 병음료·사이다 자동판매기 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Vibrant retro crimson-and-white Japanese glass-bottle soda vending machine with built-in bottle opener and cap catch box",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "쇼와 빨간 병음료·사이다 자동판매기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vend-drivein-row",
+      "name": "국도 드라이브인 자판기 3연 & 캔수거통",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "국도 드라이브인 자판기 3연 & 캔수거통 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Classic Japanese rural roadside auto-vending rest corner: twin drink & snack machines flanking a blue recycling can bin under a tin eave",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "국도 드라이브인 자판기 3연 & 캔수거통"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-drivein-bench-ash",
+      "name": "드라이브인 낡은 나무 벤치 & 스탠드 재떨이",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "드라이브인 낡은 나무 벤치 & 스탠드 재떨이 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Weathered green-slatted roadside vending-corner wooden bench beside a tall retro metal standing ashtray and empty cup",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "드라이브인 낡은 나무 벤치 & 스탠드 재떨이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-coin-seimai-booth",
+      "name": "일본 시골 코인정미소(コイン精米機) 부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 시골 코인정미소(コイン精米機) 부스 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b08) — Quintessential Japanese countryside small cream-and-green automated coin rice-polishing kiosk booth with '精米' header and sliding glass door",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "일본 시골 코인정미소(コイン精米機) 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-bridge-truss-red",
+      "name": "시골 붉은 철제 트러스 다리 난간(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 붉은 철제 트러스 다리 난간(4×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Weathered crimson-red riveted steel rural Japanese river truss bridge railing section with concrete abutment edge",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 붉은 철제 트러스 다리 난간(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-bridge-stone-arch",
+      "name": "이끼 낀 시골 작은 석조 아치 다리(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 시골 작은 석조 아치 다리(4×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Charming mossy stone-block rural Japanese village footbridge with low rounded stone parapets spanning a clear brook",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "이끼 낀 시골 작은 석조 아치 다리(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-bridge-rust-foot",
+      "name": "녹슨 시골 철제 보행자 다리 난간(4×2)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 시골 철제 보행자 다리 난간(4×2) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Aged pale-blue rusted steel rural creek footbridge deck with peeling paint rails and fallen leaves",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "녹슨 시골 철제 보행자 다리 난간(4×2)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-dote-concrete-st",
+      "name": "강변 제방(土手) 콘크리트 사선 계단(3×3)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "강변 제방(土手) 콘크리트 사선 계단(3×3) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Iconic Japanese anime riverbank levee (dote) grassy slope inlaid with crisp weathered concrete steps and slim pipe handrail",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "강변 제방(土手) 콘크리트 사선 계단(3×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-dote-bench-bike",
+      "name": "노을 강변 제방 벤치 & 세워둔 자전거",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "노을 강변 제방 벤치 & 세워둔 자전거 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Romantic Japanese anime riverbank levee scene: weathered wooden bench beside a parked blue mamachari bicycle and school bag",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "노을 강변 제방 벤치 & 세워둔 자전거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-tunnel-brick-dead",
+      "name": "붉은 벽돌 폐선 터널 입구(출입금지 4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 벽돌 폐선 터널 입구(출입금지 4×3) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Atmospheric Showa red-brick abandoned mountain railway tunnel portal overgrown with hanging vines, rusted rail stubs, and barricade",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "붉은 벽돌 폐선 터널 입구(출입금지 4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-tunnel-conc-lit",
+      "name": "시골 콘크리트 소형 도로 터널 입구(4×3)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 콘크리트 소형 도로 터널 입구(4×3) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Weathered grey concrete rural mountain road tunnel entrance with arched vault, eerie amber sodium ceiling lamp glow, and height clearance sign",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 콘크리트 소형 도로 터널 입구(4×3)"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-barricade-tachiiri",
+      "name": "산길 立入禁止(출입금지) 바리케이드·테이프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "산길 立入禁止(출입금지) 바리케이드·테이프 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Yellow-and-black striped Japanese '立入禁止' steel A-frame roadblock draped with keep-out hazard tape and red flashing cone",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "산길 立入禁止(출입금지) 바리케이드·테이프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-river-gauge-sign",
+      "name": "시골 하천 수위계(量水標) & 낚시금지 판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 하천 수위계(量水標) & 낚시금지 판 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — White-and-blue graduated vertical river water-level gauge post standing beside a weathered riverbank caution sign",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 하천 수위계(量水標) & 낚시금지 판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-rural-toilet-hut",
+      "name": "시골 국도변·공원 소형 공중화장실 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 국도변·공원 소형 공중화장실 부스 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b09) — Compact rustic cream-and-cedar Japanese rural park/roadside public restroom hut with sloped dark roof and red/blue gender pictograms",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 국도변·공원 소형 공중화장실 부스"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-bike-rust-ditch",
+      "name": "풀숲에 버려진 녹슨 마마차리 자전거",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "풀숲에 버려진 녹슨 마마차리 자전거 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Abandoned rusted bent Japanese mamachari bicycle lying sideways half-buried in tall roadside weeds and wildflowers",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "풀숲에 버려진 녹슨 마마차리 자전거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-trash-net-blue",
+      "name": "전봇대 밑 파란 까마귀방지 쓰레기 그물망",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "전봇대 밑 파란 까마귀방지 쓰레기 그물망 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Quintessential Japanese morning curb scene: translucent white trash bags neatly tucked under a bright blue anti-crow net",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "전봇대 밑 파란 까마귀방지 쓰레기 그물망"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-milk-crates-empty",
+      "name": "길가 빈 맥주병·우유 상자 더미",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "길가 빈 맥주병·우유 상자 더미 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Nostalgic rural shop-alley stack of yellow and red plastic Japanese beer-bottle crates filled with empty amber glass bottles",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "길가 빈 맥주병·우유 상자 더미"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-vinyl-umbrellas",
+      "name": "가게 앞 비닐우산 꽂힌 낡은 우산꽂이",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "가게 앞 비닐우산 꽂힌 낡은 우산꽂이 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Compact rusted metal Japanese doorway stand brimming with clear vinyl umbrellas and a folded navy commuter umbrella",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "가게 앞 비닐우산 꽂힌 낡은 우산꽂이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-stray-cats-alley",
+      "name": "시골 담장 밑 길고양이 2마리 & 밥그릇",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "시골 담장 밑 길고양이 2마리 & 밥그릇 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Heartwarming Japanese neighborhood scene: ginger tabby and tuxedo stray cats eating beside tiny tin bowls on newspaper",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "시골 담장 밑 길고양이 2마리 & 밥그릇"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-asphalt-puddle-lf",
+      "name": "금 간 아스팔트 빗물 웅덩이 & 낙엽",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "금 간 아스팔트 빗물 웅덩이 & 낙엽 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Poetic after-rain rural road detail: sky-reflecting clear rain puddle nestled in cracked asphalt with floating autumn leaves",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "금 간 아스팔트 빗물 웅덩이 & 낙엽"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j02-roadside-weeds-fl",
+      "name": "길가 민들레·개망초·강아지풀 잡초 군락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "길가 민들레·개망초·강아지풀 잡초 군락 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Natural Japanese countryside curb tuft of bright yellow dandelions, white daisies, and feathery green foxtail grass",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "길가 민들레·개망초·강아지풀 잡초 군락"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j02-trail-milepost-st",
+      "name": "이끼 낀 시골 옛 석재 이정표(道標)",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "이끼 낀 시골 옛 석재 이정표(道標) (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Weathered mossy carved-granite Edo/Showa roadside directional stone marker (doshirube) flanked by tiny wild ferns",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "이끼 낀 시골 옛 석재 이정표(道標)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-roadwork-drum-cn",
+      "name": "국도 공사장 녹슨 드럼통·라바콘·경고등",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "국도 공사장 녹슨 드럼통·라바콘·경고등 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Small rural Japanese road-repair cluster: weathered striped drum, two crimson safety cones, and amber battery flasher",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "국도 공사장 녹슨 드럼통·라바콘·경고등"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j02-dumped-tire-box",
+      "name": "길가 버려진 폐타이어·젖은 종이상자",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "길가 버려진 폐타이어·젖은 종이상자 (일본 시골 도로·건널목(踏切)·정류장·폐버스·공중전화·에나멜간판 · j02_b10) — Gritty roadside micro-detail: mossy discarded black car tire leaning against a slumped rain-soaked cardboard carton",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j02_inaka_road_bus",
+        "일본",
+        "시골",
+        "도로",
+        "건널목",
+        "폐버스",
+        "정류장",
+        "길가 버려진 폐타이어·젖은 종이상자"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

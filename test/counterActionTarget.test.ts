@@ -22,7 +22,7 @@ function buildWorld(events: GameEvent[], counterRows: readonly number[] = [2], o
     passability: [OPEN, SHUT, OPEN],
     priority: ["lower", "upper", "upper"],
     terrain: [0, 0, 0],
-    tileMeta: [meta("바닥"), meta("카운터 2×1 (0,0)"), meta("카운터 2×1 (0,-1)")],
+    tileMeta: [meta("바닥"), meta("나무 탁자 2×1 (0,0)"), meta("나무 탁자 2×1 (0,-1)")],
   } as TilesetDef;
   const w = 5, h = 6;
   const lowerTiles = new Array<number>(w * h).fill(0);
@@ -174,5 +174,17 @@ describe("counterActionTarget", () => {
     const blocked = counterApproachCells(twoRowTileset, twoRowMap, { x: 2, y: 1 }, { isBlockedStep: (x, y) => x === 2 && y === 2 });
     expect(blocked.some((spot) => spot.x === 2 && spot.y === 3 && spot.face === "up")).toBe(true);
     expect(blocked.some((spot) => spot.x === 2 && spot.y === 4 && spot.face === "up")).toBe(false);
+  });
+
+  it("refuses talking across non-table objects (counters, shelves, workbenches, crates) even if counterTiles lists them", () => {
+    const keeper = npcEvent("keeper", 2, 1);
+    for (const nonTableLabel of ["상점 카운터 2×1", "계산대", "빵집 진열대", "대장간 작업대", "나무 상자"]) {
+      const { project, map, session } = buildWorld([keeper], [2], []);
+      const ts = project.tilesets[map.tilesetId]!;
+      ts.tileMeta![1] = { label: nonTableLabel, description: "", role: "furniture" };
+      ts.counterTiles = [1];
+      const scene = { map, session, eventPositions: {} };
+      expect(findActionEventAcrossCounter(scene, project, 2, 2, { x: 0, y: -1 })).toBeUndefined();
+    }
   });
 });

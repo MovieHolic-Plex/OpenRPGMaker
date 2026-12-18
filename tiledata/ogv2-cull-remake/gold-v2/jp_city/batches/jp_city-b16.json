@@ -1,0 +1,235 @@
+{
+  "batchId": "jp_city-b16",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b16.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b16",
+  "items": [
+    {
+      "id": "jp-in-sh-bookshelf",
+      "replacesKitId": "jp-in-sh-bookshelf",
+      "replacesSpecId": "sh-bookshelf",
+      "name": "서가(서점)",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "서점",
+        "서가",
+        "책"
+      ],
+      "desc": "서점 벽 서가. 집 책장보다 책등이 촘촘하고 4단. 다양한 색 책등 줄(띠는 글자가 아니다).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-crate-stack",
+      "replacesKitId": "jp-in-sh-crate-stack",
+      "replacesSpecId": "sh-crate-stack",
+      "name": "채소 상자 더미",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "채소가게",
+        "상자",
+        "채소",
+        "뒷방"
+      ],
+      "desc": "채소가게 뒷방 상자 더미. 널 틈이 벌어진 나무 상자 셋이 쌓이고 맨 위에 잎채소와 무가 수북하다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-drug-shelf",
+      "replacesKitId": "jp-in-sh-drug-shelf",
+      "replacesSpecId": "sh-drug-shelf",
+      "name": "약 선반",
+      "w": 1,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "약국",
+        "약",
+        "선반"
+      ],
+      "desc": "약국 벽 선반. 작은 약 상자(흰·청·녹·분홍) 줄이 5단 빽빽하다. 상자 가운데에 색 띠(글자 아님).",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-flower-cooler",
+      "replacesKitId": "jp-in-sh-flower-cooler",
+      "name": "꽃 냉장고",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "꽃집",
+        "냉장고",
+        "꽃"
+      ],
+      "desc": "유리문 꽃 냉장고. 흰 틀에 하늘색 유리, 안에 꽃 줄기와 꽃 덩이가 두 단.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-pass-window",
+      "replacesKitId": "jp-in-sh-pass-window",
+      "replacesSpecId": "sh-pass-window",
+      "name": "타일 공방 창구(판유리)",
+      "w": 1,
+      "h": 2,
+      "kind": "hang",
+      "tags": [
+        "빵집",
+        "창구",
+        "공방"
+      ],
+      "desc": "나무 틀에 판유리를 끼운 작은 창구. 유리 너머로 흰 타일 벽과 오븐 불빛이 보인다. 아래 카운터에 빵을 내준다.",
+      "source": "prev-interior",
+      "place": "roof"
+    },
+    {
+      "id": "jp-in-sh-register",
+      "replacesKitId": "jp-in-sh-register",
+      "replacesSpecId": "sh-register",
+      "name": "계산대(레지)",
+      "w": 1,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "계산대",
+        "레지",
+        "가게"
+      ],
+      "desc": "계산대 한 칸 위에 금전등록기. 검은 본체에 밝은 청색 화면, 키패드 색 점, 아래 서랍. 계산대 줄의 끝에 둔다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sh-book-table",
+      "replacesKitId": "jp-in-sh-book-table",
+      "name": "평대(서점)",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "서점",
+        "평대",
+        "책"
+      ],
+      "desc": "책을 눕혀 표지를 보이는 평대 2칸. 위에서 본 표지 색 칸 줄과 나무 앞판.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-bread-table",
+      "replacesKitId": "jp-in-sh-bread-table",
+      "name": "빵 매대",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "빵집",
+        "매대",
+        "빵"
+      ],
+      "desc": "낮은 매대 2칸. 윗면에서 본 빵 쟁반 두 개(갈색 덩이)와 나무 앞판. 입구 쪽으로 내놓는다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-dispense-counter",
+      "replacesKitId": "jp-in-sh-dispense-counter",
+      "name": "조제대",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "약국",
+        "조제",
+        "막자사발",
+        "약병",
+        "뒷방"
+      ],
+      "desc": "약국 뒷방 조제대 2칸. 흰 상판에 갈색 약병과 유리병, 막자사발이 놓이고 앞은 작은 서랍이 줄지었다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sh-paper-table",
+      "replacesKitId": "jp-in-sh-paper-table",
+      "name": "포장지 작업대",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "꽃집",
+        "포장지",
+        "리본",
+        "뒷방"
+      ],
+      "desc": "꽃집 뒷방 작업대 2칸. 분홍·하늘 포장지 두루마리 둘과 붉은 리본 실패가 놓인 나무 상판.",
+      "source": "today-cull"
+    }
+  ]
+}

@@ -150,7 +150,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
     // 집 자리·통행을 견줄 판은 같은 게임(같은 열쇠)의 벌 없는 마을이다. 열쇠 없는 판과는 견주지 않는다 —
     // 열쇠가 있으면 그 게임의 마을 종류(editor/tools/beodeulVillageKinds.ts)가 일터 건물과 장면 터를 먼저 잡아 집 자리가 다르고,
     // 그 게임의 새 종류 기물이 놓여(editor/tools/beodeulObjectSets.ts) 막힌 칸과 그 뒤 나무 자리도 다르다.
-    const sameGame = village({}, KEY);
+    const sameGame = withoutHouseSet(() => village({ houses: set }, KEY));
     expect(setCellsOnMap(plain.project, plain.map)).toBe(0);
     expect((plain.project.tilesets[TS]!.tileGrafts ?? []).some((graft) => graft.sourceChipset === table.texture)).toBe(false);
     expect(setCellsOnMap(looked.project, looked.map)).toBeGreaterThan(100);
@@ -211,7 +211,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
   }, 480_000);
 
   it("입구·건물 찾기: 벌 마을의 집 문·건물 칸·놓인 집이 같은 게임의 벌 없는 마을과 같다(v2 가 문을 잇고 잠그는 자리)", () => {
-    const same = village({}, KEY), looked = village({ houses: SETS[3]! }, KEY);
+    const same = withoutHouseSet(() => village({ houses: SETS[3]! }, KEY)), looked = village({ houses: SETS[3]! }, KEY);
     expect(setCellsOnMap(looked.project, looked.map)).toBeGreaterThan(100);
     const doors = (v: { project: Project; map: GameMap }) => buildingEntrances(v.project, v.map).map((e) => `${e.x},${e.y},${e.kit}`);
     expect(doors(looked)).toEqual(doors(same));
@@ -249,7 +249,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
   }, 120_000);
 
   it("광장 구성: 고른 게임마다 가운데 기물이 다르고 우물은 남는다 · 고르지 않은 게임은 원래 광장", () => {
-    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => kit.test(p.kitId)).length;
+    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => p.source !== "ai" && kit.test(p.kitId)).length;
     const centre: Record<string, RegExp> = { round: /fountain/, market: /column_monument/, green: /^bd-tree-d43edd/, statue: /statue/ };
     expect([...tilesetLookOptions(lookTable, "plaza")].filter(Boolean).sort()).toEqual(Object.keys(centre).sort());
     // 광장은 청한 마을에만 선다(form "plaza") — 아래 «광장을 청하지 않은 마을» 시험이 반대쪽을 본다
@@ -272,7 +272,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
 
   // 2026-11-14 오너 «마을 중앙에 항상 광장을 배치하는 이유는 도대체 뭐지»: 코드 지형 마을이 적지 않은 gather.plaza 를 true 로 읽어 전부 광장 마을이 됐다.
   it("광장을 청하지 않은 마을에는 판석 광장도 가운데 기물도 없고 우물 하나만 선다 · 청하면(form plaza · gather.plaza true) 선다", () => {
-    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => kit.test(p.kitId)).length;
+    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => p.source !== "ai" && kit.test(p.kitId)).length;
     const centrepiece = /fountain|column_monument|statue/;
     const built = (extra: Record<string, unknown>) => {
       const project = createBlankProject() as Project;

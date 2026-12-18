@@ -14,6 +14,7 @@ import { autotileGroupLayerView, autotileNeighborMask, autotileVariantForMask } 
  * 같은 입력엔 같은 결과(멱등)이며, 바뀐 칸이 있을 때만 true 를 돌려준다.
  */
 export function reshapeJpCityMapBorders(project: { maps: Record<string, GameMap>; tilesets: Record<string, TilesetDef> }): boolean {
+  if (!Object.values(project.maps).some((map) => map.tilesetId === "jp_city")) return false;
   const tileset = project.tilesets.jp_city;
   // 아직 되돌리지 않은 지연 타일셋은 어느 맵도 쓰지 않는다(맵이 쓰는 타일셋은 곧바로 되돌린다) — 고칠 둘레가 없다.
   if (isPendingLazyTileset(tileset)) return false;

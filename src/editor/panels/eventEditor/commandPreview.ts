@@ -48,6 +48,7 @@ import { isRecognizedTintValue, isVisibleTint, parseTintColor, rgbaToCss } from 
 import { formatVariableFormula } from "./commandBodyVariable";
 import { previewAudio } from "./previewAudio";
 import { previewForkFlow } from "./previewForkFlow";
+import { previewChanceFlow } from "./previewChanceFlow";
 import { previewMoveRoute } from "./previewMoveRoute";
 import { previewPicture } from "./previewPicture";
 import {
@@ -125,6 +126,7 @@ export function renderCommandPreview(cmd: Command, context?: CommandPreviewConte
 }
 
 function commandPreviewCaption(cmd: Command): string {
+  if (cmd.kind === "chance") return "미리보기";
   if (cmd.kind === "m2Command") {
     return m2CommandById(cmd.commandId)?.label ?? cmd.commandId;
   }
@@ -136,6 +138,7 @@ function renderVisual(cmd: Command, context?: CommandPreviewContext): HTMLElemen
     const title = m2CommandById(cmd.commandId)?.title;
     if (title === "Screen Effect") return screenEffectStage(cmd);
     if (title === "Camera Control") return mapScreenCameraStage(cmd);
+    if (title === "Shake Screen") return shakeScreenStage(cmd);
     // 레거시 RM 화면 행도 같은 무대에 서다 — 토큰 요약 카드로 내밀지 않는다.
     const legacy = legacyScreenEffectCommand(cmd, title);
     if (legacy) return screenEffectStage(legacy);
@@ -168,6 +171,7 @@ const visualPreviewHandlers: VisualPreviewHandlers = {
   moveEvent: previewMoveRoute,
   setEventGraphicPattern: patternStage,
   fork: (cmd, ctx) => previewForkFlow(cmd, ctx),
+  chance: (cmd, ctx) => previewChanceFlow(cmd, ctx),
   showPicture: previewPicture,
   playAudio: previewAudio,
   stopAudio: previewAudio,
@@ -365,8 +369,32 @@ function messageWindowMock(
   if (look) applyPreviewDialogueLook(overlay, win, look);
   if (presentation) applyPreviewPresentation(win, presentation.emotion, presentation.replay);
   // 런타임과 같은 골격: .dialogue-content > [.dialogue-face] + .dialogue-text-column > .body
-  const content = el("div", { class: "dialogue-content ecp-message-content" + (faceRight ? " face-right" : "") });
-  if (face) {
+  const isCinematicBust = look?.style === "cinematic-bust-veil" && look.container === "box" && !look.hideFace;
+  const content = el("div", { class: "dialogue-content ecp-message-content" + (!isCinematicBust && faceRight ? " face-right" : "") });
+  let cinematicBehindPortrait: HTMLElement | undefined;
+  if (face && isCinematicBust) {
+    const project = store.getCurrent();
+    const faceUrl = resolveAssetResourceUrl(face.resourceId, { project });
+    if (faceUrl) {
+      overlay.classList.add("has-bust-face");
+      win.classList.add("has-bust-face", "portrait-bust", "portrait-full-tall", faceRight ? "bust-right" : "bust-left");
+      cinematicBehindPortrait = el("div", {
+        class: [
+          "dialogue-face",
+          "dialogue-face-bust",
+          "dialogue-face-side-" + (faceRight ? "right" : "left"),
+          "dialogue-face-behind",
+          face.flipHorizontally ? "flipped" : "",
+        ].filter(Boolean).join(" "),
+        attrs: {
+          role: "img",
+          "aria-label": `흉상 미리보기 ${face.resourceId}`,
+          style: `background-image:url("${faceUrl}");--runtime-dialogue-full-height:112px;--runtime-dialogue-full-width:105px;--runtime-dialogue-full-drop:5px;image-rendering:auto;`,
+        },
+        dataset: { testid: "ecp-message-cinematic-bust", portraitRender: "smooth" },
+      });
+    }
+  } else if (face) {
     const slot = el("div", { class: "dialogue-face ecp-message-face" });
     slot.append(renderFacesetCrop({ ...face, displaySize: RUNTIME_FACE_SIZE }));
     content.append(slot);
@@ -387,6 +415,7 @@ function messageWindowMock(
   }
   win.append(el("div", { class: "dialogue-page-cursor", text: "▼", attrs: { "aria-hidden": "true" } }));
   overlay.append(win);
+  if (cinematicBehindPortrait) overlay.append(cinematicBehindPortrait);
   if (look && look.container !== "box") stageDialogueContainer(overlay, win, look, speakerName, shownBody, presentation?.simState);
   if (!authored) {
     frame.append(
@@ -466,7 +495,7 @@ function stageDialogueContainer(
 function applyPreviewDialogueLook(overlay: HTMLElement, win: HTMLElement, look: DialogueLook): void {
   overlay.dataset.dialogueStyle = look.style;
   win.dataset.dialogueStyle = look.style;
-  if (look.style === "dual-fullbody-veil") overlay.dataset.dialogueStage = "dual-fullbody-veil";
+  if (look.style === "dual-fullbody-veil" || look.style === "cinematic-bust-veil") overlay.dataset.dialogueStage = look.style;
   else delete overlay.dataset.dialogueStage;
   if (look.context !== "speech") win.dataset.dialogueContext = look.context;
   if (look.font) win.style.setProperty("--runtime-dialogue-font", resolveFontStack(look.font));
@@ -479,7 +508,33 @@ function applyPreviewDialogueLook(overlay: HTMLElement, win: HTMLElement, look: 
 export function renderDialogueLookSample(speaker: string, body: string, look: DialogueLook): HTMLElement {
   void preloadRuntimeStyles();
   const frame = messageWindowMock(speaker, body, undefined, { replay: false, look });
-  if (look.style === "dual-fullbody-veil" && look.container === "box" && !look.hideFace) {
+  if (look.style === "cinematic-bust-veil" && look.container === "box" && !look.hideFace) {
+    const overlay = frame.querySelector<HTMLElement>(".dialogue-overlay");
+    const win = frame.querySelector<HTMLElement>(".dialogue-box");
+    if (overlay && win) {
+      const project = store.getCurrent();
+      const leftUrl = resolveAssetResourceUrl("shared-modern-uni-boy-navy-expressions-bust-base", { project });
+      const rightUrl = resolveAssetResourceUrl("shared-modern-uni-girl-long-expressions-bust-happy", { project });
+      overlay.classList.add("has-bust-face");
+      win.classList.add("has-bust-face", "portrait-bust", "portrait-full-tall", "has-portrait-listener", "bust-right");
+      if (leftUrl) {
+        const leftPortrait = el("div", {
+          class: "dialogue-face dialogue-face-bust dialogue-face-side-left dialogue-portrait-listener dialogue-face-behind",
+          attrs: { role: "img", "aria-label": "흉상 왼쪽 청자 견본", style: `background-image:url("${leftUrl}");--runtime-dialogue-full-height:106px;--runtime-dialogue-full-width:100px;--runtime-dialogue-full-drop:5px;image-rendering:auto;` },
+          dataset: { portraitRender: "smooth" },
+        });
+        overlay.append(leftPortrait);
+      }
+      if (rightUrl) {
+        const rightPortrait = el("div", {
+          class: "dialogue-face dialogue-face-bust dialogue-face-side-right dialogue-face-behind",
+          attrs: { role: "img", "aria-label": "흉상 오른쪽 화자 견본", style: `background-image:url("${rightUrl}");--runtime-dialogue-full-height:106px;--runtime-dialogue-full-width:100px;--runtime-dialogue-full-drop:5px;image-rendering:auto;` },
+          dataset: { portraitRender: "smooth" },
+        });
+        overlay.append(rightPortrait);
+      }
+    }
+  } else if (look.style === "dual-fullbody-veil" && look.container === "box" && !look.hideFace) {
     const overlay = frame.querySelector<HTMLElement>(".dialogue-overlay");
     const win = frame.querySelector<HTMLElement>(".dialogue-box");
     if (overlay && win) {
@@ -980,6 +1035,12 @@ function transferStage(cmd: Extract<Command, { kind: "transfer" }>): HTMLElement
   return stage;
 }
 
+function koreanAmountOp(op: "=" | "+=" | "-="): string {
+  if (op === "+=") return "더하기";
+  if (op === "-=") return "빼기";
+  return "이 값으로";
+}
+
 function itemStage(cmd: Extract<Command, { kind: "changeItem" }>, context?: CommandPreviewContext): HTMLElement {
   const project = store.getCurrent();
   const record = project.database.items.find((item) => item.id === cmd.itemId);
@@ -989,7 +1050,7 @@ function itemStage(cmd: Extract<Command, { kind: "changeItem" }>, context?: Comm
   const amountText = typeof cmd.amount === "number"
     ? String(cmd.amount) + "개"
     : ("변수 " + (cmd.amount.id || "?"));
-  stage.append(el("div", { class: "ecp-op-strip", text: cmd.op + " " + amountText }));
+  stage.append(el("div", { class: "ecp-op-strip", text: `${koreanAmountOp(cmd.op)} ${amountText}` }));
   if (context?.simState) {
     const curCount = getSimItem(context.simState, cmd.itemId);
     stage.append(el("div", { class: "ecp-current-state", text: `현재 보유: ${curCount}개` }));
@@ -1172,12 +1233,10 @@ function shopStage(cmd: Extract<Command, { kind: "shop" }>): HTMLElement {
       })
     );
   }
-  if (cmd.itemIds.length === 0) {
-    list.append(el("div", { class: "ecp-shop-item-empty", text: "상품 없음" }));
-  } else if (cmd.itemIds.length > 8) {
+  if (cmd.itemIds.length > 8) {
     list.append(el("div", { class: "ecp-shop-item-more", text: `외 ${cmd.itemIds.length - 8}개…` }));
   }
-  win.append(list);
+  if (cmd.itemIds.length > 0) win.append(list);
   win.append(el("p", { class: "ecp-shop-branch-note", text: "진열 구성 · 기본 판매 가격 미리보기" }));
   if (cmd.branchOnTransaction) {
     win.append(el("div", { class: "ecp-shop-branch-note", text: "거래 후 분기 있음" }));
@@ -1193,7 +1252,7 @@ function goldStage(cmd: Extract<Command, { kind: "changeGold" }>, context?: Comm
   const amountText = typeof cmd.amount === "number"
     ? String(cmd.amount)
     : ("변수 " + (cmd.amount.id || "?"));
-  stage.append(el("div", { class: "ecp-op-strip", text: "소지금 " + cmd.op + " " + amountText }));
+  stage.append(el("div", { class: "ecp-op-strip", text: `소지금 ${koreanAmountOp(cmd.op)} ${amountText}` }));
   if (context?.simState) {
     stage.append(el("div", { class: "ecp-current-state", text: `현재 소지금: ${context.simState.gold} G` }));
   }
@@ -1655,13 +1714,16 @@ function legacyScreenEffectCommand(
   cmd: Extract<Command, { kind: "m2Command" }>,
   title: string | undefined
 ): Extract<Command, { kind: "m2Command" }> | undefined {
-  const fields = ((): { readonly effect: string; readonly value: string; readonly durationMs: number } | undefined => {
+  const fields = ((): Record<string, string | number> | undefined => {
     switch (title) {
       case "Tint Screen":
         return {
           effect: "tint",
           value: m2Field(cmd, "value", "") || m2Field(cmd, "color", "neutral"),
           durationMs: tintDurationMs(cmd.fields),
+          ...(cmd.fields?.saturation !== undefined ? { saturation: Number(cmd.fields.saturation) } : {}),
+          ...(cmd.fields?.grayscale !== undefined ? { grayscale: Number(cmd.fields.grayscale) } : {}),
+          ...(cmd.fields?.sepia !== undefined ? { sepia: Number(cmd.fields.sepia) } : {}),
         };
       case "Flash Screen":
         return {
@@ -1688,6 +1750,75 @@ function legacyScreenEffectCommand(
   return { kind: "m2Command", commandId: cmd.commandId, fields: { ...fields } };
 }
 
+const SCREEN_COLOR_KOREAN_LABELS: Readonly<Record<string, string>> = {
+  neutral: "기본",
+  white: "흰색",
+  black: "검정",
+  red: "빨강",
+  green: "초록",
+  blue: "파랑",
+  yellow: "노랑",
+  purple: "보라",
+};
+
+function screenEffectValueLabel(effect: string, value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+  if (effect === "tint" || effect === "flash") {
+    return SCREEN_COLOR_KOREAN_LABELS[trimmed.toLowerCase()] ?? trimmed;
+  }
+  return trimmed;
+}
+
+function shakeScreenStage(cmd: Extract<Command, { kind: "m2Command" }>): HTMLElement {
+  const intensity = Math.max(1, Math.min(10, Number(m2Field(cmd, "intensity", m2Field(cmd, "value", "3"))) || 3));
+  const duration = Math.max(100, Math.min(5000, Number(m2Field(cmd, "durationMs", "400")) || 400));
+  const stage = el("div", {
+    class: "ecp-stage ecp-screen-effect-stage ecp-shake-stage",
+    dataset: { testid: "ecp-shake-screen-stage", playState: "idle" },
+  });
+  const screen = el("div", {
+    class: "ecp-fx-screen ecp-screen-effect-screen ecp-shake-screen",
+    dataset: { testid: "ecp-shake-screen" },
+  });
+  screen.style.setProperty("--ecp-shake-amp", `${Math.max(2, Math.round(intensity * 0.9))}px`);
+  screen.style.setProperty("--ecp-shake-duration", `${duration}ms`);
+  screen.append(
+    el("div", {
+      class: "ecp-screen-effect-scene",
+      attrs: { "aria-hidden": "true" },
+    }),
+    el("div", { class: "ecp-fx-label", text: `흔들기 · 강도 ${intensity}` })
+  );
+  let timer: ReturnType<typeof setTimeout> | null = null;
+  const playBtn = el("button", {
+    class: "ecp-fx-play-btn",
+    attrs: { type: "button" },
+    dataset: { testid: "ecp-shake-play" },
+    text: "▶ 재생",
+    on: {
+      click: () => {
+        if (timer !== null) clearTimeout(timer);
+        screen.classList.remove("is-shaking");
+        stage.dataset.playState = "playing";
+        nextFrame(() => {
+          screen.classList.add("is-shaking");
+          timer = setTimeout(() => {
+            screen.classList.remove("is-shaking");
+            stage.dataset.playState = "idle";
+          }, duration + 60);
+        });
+      },
+    },
+  });
+  stage.append(
+    screen,
+    playBtn,
+    el("div", { class: "ecp-fx-caption", text: `화면 흔들기 · 강도 ${intensity} · ${duration}ms` })
+  );
+  return stage;
+}
+
 function screenEffectStage(cmd: Extract<Command, { kind: "m2Command" }>): HTMLElement {
   const effect = m2Field(cmd, "effect", "fadeIn");
   const value = m2Field(cmd, "value", "");
@@ -1707,13 +1838,23 @@ function screenEffectStage(cmd: Extract<Command, { kind: "m2Command" }>): HTMLEl
   });
   // 미니 모니터 속 가짜 게임 화면. 효과는 "무엇을 덮는가"가 전부라
   // 덮을 대상이 없으면(흰 배경) 어떤 효과도 보이지 않는다.
-  screen.append(
-    el("div", {
-      class: "ecp-screen-effect-scene",
-      dataset: { testid: "ecp-screen-effect-scene" },
-      attrs: { "aria-hidden": "true" },
-    })
-  );
+  const scene = el("div", {
+    class: "ecp-screen-effect-scene",
+    dataset: { testid: "ecp-screen-effect-scene" },
+    attrs: { "aria-hidden": "true" },
+  });
+  const satRaw = Number(cmd.fields?.saturation);
+  const grayRaw = Number(cmd.fields?.grayscale);
+  const sepiaRaw = Number(cmd.fields?.sepia);
+  const sat = Number.isFinite(satRaw) ? Math.max(0, Math.min(200, satRaw)) : 100;
+  const gray = Number.isFinite(grayRaw) ? Math.max(0, Math.min(100, grayRaw)) : 0;
+  const sepia = Number.isFinite(sepiaRaw) ? Math.max(0, Math.min(100, sepiaRaw)) : 0;
+  const filterParts: string[] = [];
+  if (sat !== 100) filterParts.push(`saturate(${sat}%)`);
+  if (gray > 0) filterParts.push(`grayscale(${gray}%)`);
+  if (sepia > 0) filterParts.push(`sepia(${sepia}%)`);
+  if (filterParts.length > 0) scene.style.filter = filterParts.join(" ");
+  screen.append(scene);
   const overlay = el("div", {
     class: model.neutral ? "ecp-screen-effect-overlay is-fx-neutral" : "ecp-screen-effect-overlay",
     dataset: { testid: "ecp-screen-effect-overlay" },
@@ -1727,7 +1868,8 @@ function screenEffectStage(cmd: Extract<Command, { kind: "m2Command" }>): HTMLEl
   stage.append(screen);
   stage.append(screenEffectPlayButton(stage, overlay, model, duration, letterbox));
   const meta = [screenEffectLabel(effect)];
-  if (value) meta.push(value);
+  const displayValue = screenEffectValueLabel(effect, value);
+  if (displayValue) meta.push(displayValue);
   meta.push(`${duration}ms`);
   if (model.note) meta.push(model.note);
   stage.append(el("div", { class: "ecp-fx-caption", text: meta.join(" · ") }));
@@ -1808,12 +1950,11 @@ function screenEffectPreviewModel(effect: string, value: string, durationMs: num
       }
       const rgba = parseTintColor(plan.tint);
       if (!isVisibleTint(rgba)) {
-        // 빈 값 = 런타임의 neutral. 색을 칠하는 것이 아니므로 붉은 사각이 아니라
-        // 채도를 걷어내는 상태로 그린다(CSS 가 grayscale 을 입힌다).
+        // 빈 값 = 런타임의 neutral. 색을 덮지 않은 원래 화면 색 그대로 보여 준다.
         return {
           background: "rgba(255,255,255,0)",
           fromOpacity: 0,
-          restOpacity: 1,
+          restOpacity: 0,
           neutral: true,
           note: "색조 제거",
         };
@@ -2090,6 +2231,10 @@ function weatherPreviewLabel(kind: Extract<Command, { kind: "setWeather" }>["wea
       return "눈";
     case "fog":
       return "안개";
+    case "meteor":
+      return "유성우";
+    case "petals":
+      return "꽃잎";
     default:
       return String(kind);
   }

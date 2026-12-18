@@ -81,11 +81,10 @@ export function shouldIgnoreEditorShortcut(event: KeyboardEvent): boolean {
     // 존재만 보면 도크를 켜 둔 내내 맵 도구·레이어 단축키가 전면 침묵했다
     // (2026-09-19 리뷰 P0-3c). 창 모드는 여전히 가드한다.
     if (document.querySelector("[data-testid='database-modal']:not(.is-docked)")) return true;
+    if (document.querySelector("[data-testid='combat-studio-modal']")) return true;
     if (document.querySelector("[data-testid='resource-modal']")) return true;
     if (document.querySelector("[data-testid='world-panel-modal']")) return true;
     if (document.querySelector("[data-testid='world-board-modal']")) return true;
-    // 공방(전면 오버레이)이 떠 있으면 키는 공방의 것이다 — 배경 맵 편집기로 새면 안 된다.
-    if (document.querySelector("[data-testid='workshop-host']")) return true;
     if (document.querySelector("[data-testid='event-command-catalog-modal']")) return true;
     // 도구 목록·AI 내부 로그·마을 정보 창은 .database-modal-backdrop 을 써서 위 조상 검사에 안 걸린다 —
     // 포커스가 본문에 있으면 B·Delete·1~7 이 창 뒤의 맵을 바꿨다.
@@ -283,6 +282,11 @@ export function handleEditorKey(event: KeyboardEvent): boolean {
   if ((event.ctrlKey || event.metaKey) && event.altKey && key.toLowerCase() === "w") {
     event.preventDefault();
     void import("@/editor/panels/worldEntries").then(({ openWorldPanel }) => { void openWorldPanel(); });
+    return true;
+  }
+  if (event.altKey && !event.ctrlKey && !event.metaKey && key.toLowerCase() === "b") {
+    event.preventDefault();
+    void import("@/editor/panels/combatStudioModalLazy").then(({ openCombatStudioModalLazy }) => { openCombatStudioModalLazy(); });
     return true;
   }
   if (event.ctrlKey || event.metaKey || event.altKey) return false;

@@ -119,14 +119,15 @@ export interface LayerReport {
 
 // ── classification ───────────────────────────────────────────────
 
-const FINAL_LAYER_TITLE_RE = /final|ending|마지막|엔딩|최종|완성|마무리|검증|verify|qa/i;
-const QUEST_LAYER_TITLE_RE = /quest|퀘스트|story|스토리|이야기|시나리오|scenario|컷신|cutscene|script|스크립트/i;
+const FINAL_LAYER_TOKENS = ["final", "ending", "마지막", "엔딩", "최종", "완성", "마무리", "검증", "verify", "qa"] as const;
+const QUEST_LAYER_TOKENS = ["quest", "퀘스트", "story", "스토리", "이야기", "시나리오", "scenario", "컷신", "cutscene", "script", "스크립트"] as const;
 
-/** Deterministic layer classification: explicit kind > title inference > map/world default. */
+/** Deterministic layer classification: explicit kind > title tokens > map/world default. */
 export function classifyLayer(layer: LayerDescriptor): LayerKind {
   const kind = (layer.kind ?? "").trim().toLowerCase();
-  if (kind === "final" || layer.isFinal === true || FINAL_LAYER_TITLE_RE.test(layer.title)) return "final";
-  if (kind === "quest" || kind === "story" || QUEST_LAYER_TITLE_RE.test(layer.title)) return "quest";
+  const title = layer.title.toLowerCase();
+  if (kind === "final" || layer.isFinal === true || FINAL_LAYER_TOKENS.some((tok) => title.includes(tok))) return "final";
+  if (kind === "quest" || kind === "story" || QUEST_LAYER_TOKENS.some((tok) => title.includes(tok))) return "quest";
   // map/world kinds and any unknown explicit kind land here (safe default bucket).
   return "map";
 }

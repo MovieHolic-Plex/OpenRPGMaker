@@ -5,6 +5,8 @@
 // 셔터는 말려 올라간다)와 「얼마나 큰지」(1×1·1×2·2×2 두 짝)를 map.doors 에 적으면 런타임(player/playSceneDoors.ts)이 그 문 그림
 // 전체를 그 종류대로 연다. 추론 규칙은 project/mapDoorKinds.ts 한 곳 — 런타임도 정의가 없는 옛 맵에 같은 규칙을 쓴다.
 import { buildingEntrances } from "@/ai/v2/place/entrances";
+import { isRoadCell } from "@/ai/v2/place/surface";
+import { handInteriorMapExits } from "@/editor/handInterior/exits";
 import { DOOR_KINDS, inferMapDoor, recordInferredMapDoor, removeMapDoorsOver, upsertMapDoor, type DoorKind, type InferredMapDoor } from "@/project/mapDoorKinds";
 import { doorKindName } from "@/project/eventCommands/doorAnimation";
 import { isPassable } from "@/project/collision";
@@ -42,10 +44,10 @@ function incomingTransferLandings(project: Project, mapId: string): Set<string> 
   return landings;
 }
 
-/** widenDoorTriggers 가 sourceId 에서 복제한 클론 이벤트 id 인가. */
+/** widenDoorTriggers / widenInteriorExitTriggers / widenEdgeRoadTriggers 가 sourceId 에서 복제한 클론 이벤트 id 인가. */
 export function isWidenedDoorCloneId(eventId: string, sourceId: string): boolean {
   if (!eventId.startsWith(`${sourceId}_`)) return false;
-  return /^(?:[lr]\d+|w\d+)$/u.test(eventId.slice(sourceId.length + 1));
+  return /^(?:[lrud]\d+|w\d+)$/u.test(eventId.slice(sourceId.length + 1));
 }
 
 /**
@@ -83,22 +85,204 @@ export function widenDoorTriggers(project: Project, map: GameMap, rect: { x: num
   return added;
 }
 
-/** 이동 문을 놓은 도구가 부른다 — 옛 여닫이 연출로 맞지 않는 문(자동문·미닫이·셔터·두 짝)만 map.doors 에 적고, 넓은 문이면 발판을 넓힌다. */
-export function recordDoorForGate(project: Project, map: GameMap, gate: Cell): { door?: InferredMapDoor; widened: string[] } {
+/**
+ * 실내 외벽 출구(남쪽 2~4칸 틈 · 동/서/북쪽 2~4칸 통행 틈)의 한 칸에 이동 발판이 놓이면,
+ * 같은 출구 틈의 나머지 통행 칸에도 같은 이동 발판을 복제해 어느 칸으로 걸어 나가도 정상 이동되게 한다.
+ */
+export function widenInteriorExitTriggers(project: Project, map: GameMap, gate: Cell): string[] {
+  const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
+  const isIndoor = m.mapRole === "interior" || m.climate?.mode === "indoor" || map.tilesetId === "atlas_biome_interior";
+  if (!isIndoor) return [];
+  const source = (map.events ?? []).find((e) => e.x === gate.x && e.y === gate.y && hasTransfer(e));
+  if (!source) return [];
   const ro = readOnlyTilesetsView(project);
-  const door = recordInferredMapDoor(ro, map, gate);
-  if (door) return { door, widened: widenDoorTriggers(project, map, door.rect) };
-  // 타일 이름표에 «문» 글자가 없어 inferMapDoor 가 null 이어도, 구조 키트가 폭 2칸 이상 entrance 를 선언한 건물 문이면
-  // 같은 줄의 옆 문 칸에도 이동 발판을 복제해 오른쪽 짝에 부딪혀도 정상 입장되게 한다.
+  // 1) 남쪽 외벽 출구 틈(handInteriorMapExits)
+  if (gate.y === map.height - 1) {
+    const span = handInteriorMapExits(ro, map).find((s) => gate.x >= s.x && gate.x < s.x + s.width);
+    if (span && span.width >= 2 && span.width <= 4) {
+      return widenDoorTriggers(project, map, { x: span.x, y: span.y, w: span.width, h: 1 });
+    }
+  }
+  // 2) 북쪽 외벽 출구 틈(y === 0)
+  if (gate.y === 0 && isPassable(ro, map, gate.x, 0)) {
+    let left = gate.x, right = gate.x;
+    while (left > 0 && isPassable(ro, map, left - 1, 0) && isPassable(ro, map, left - 1, 1)) left -= 1;
+    while (right + 1 < map.width && isPassable(ro, map, right + 1, 0) && isPassable(ro, map, right + 1, 1)) right += 1;
+    const w = right - left + 1;
+    if (w >= 2 && w <= 4) return widenDoorTriggers(project, map, { x: left, y: 0, w, h: 1 });
+  }
+  // 3) 서쪽·동쪽 세로 외벽 출구 틈(x === 0 또는 x === width - 1)
+  if ((gate.x === 0 || gate.x === map.width - 1) && isPassable(ro, map, gate.x, gate.y)) {
+    const inX = gate.x === 0 ? 1 : map.width - 2;
+    let top = gate.y, bottom = gate.y;
+    while (top > 0 && isPassable(ro, map, gate.x, top - 1) && isPassable(ro, map, inX, top - 1)) top -= 1;
+    while (bottom + 1 < map.height && isPassable(ro, map, gate.x, bottom + 1) && isPassable(ro, map, inX, bottom + 1)) bottom += 1;
+    const h = bottom - top + 1;
+    if (h >= 2 && h <= 4) {
+      const added: string[] = [];
+      const used = new Set(readMapsValues(project).flatMap((mm) => (mm.events ?? []).map((e) => e.id)));
+      const landings = incomingTransferLandings(project, map.id);
+      for (let y = top; y <= bottom; y++) {
+        if (y === source.y || (map.events ?? []).some((e) => e.x === gate.x && e.y === y)) continue;
+        if (landings.has(`${gate.x},${y}`)) continue;
+        let id = `${source.id}_${y - source.y > 0 ? "d" : "u"}${Math.abs(y - source.y)}`;
+        for (let n = 2; used.has(id); n++) id = `${source.id}_w${n}`;
+        used.add(id);
+        const clone = structuredClone(source) as GameEvent;
+        clone.id = id; clone.y = y;
+        for (const page of clone.pages ?? []) page.id = `${id}_${page.id.replace(/^.*?_page/u, "page")}`;
+        map.events = [...(map.events ?? []), clone];
+        added.push(id);
+      }
+      return added;
+    }
+  }
+  return [];
+}
+
+/** 야외 맵 가장자리(동·서·남·북 끝)의 폭 2~4칸 도로에 이동 발판이 1칸만 박히면 길 가장자리 차선으로 걸어 나가도 안 넘어가므로, 이어진 도로 차선 전체로 복제한다. */
+export function widenEdgeRoadTriggers(project: Project, map: GameMap, gate: Cell): string[] {
+  const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
+  if (m.mapRole === "interior" || m.climate?.mode === "indoor" || map.tilesetId === "atlas_biome_interior") return [];
+  const onTop = gate.y === 0;
+  const onBottom = gate.y === map.height - 1;
+  const onLeft = gate.x === 0;
+  const onRight = gate.x === map.width - 1;
+  if (!onTop && !onBottom && !onLeft && !onRight) return [];
+  const source = (map.events ?? []).find((e) => e.x === gate.x && e.y === gate.y && hasTransfer(e));
+  if (!source) return [];
+  const ro = readOnlyTilesetsView(project);
+  if (!isPassable(ro, map, gate.x, gate.y) || !isRoadCell(ro, map, gate.x, gate.y)) return [];
+  if (onTop || onBottom) {
+    const inY = onTop ? 1 : map.height - 2;
+    let left = gate.x, right = gate.x;
+    while (left > 0 && isPassable(ro, map, left - 1, gate.y) && isRoadCell(ro, map, left - 1, gate.y) && isPassable(ro, map, left - 1, inY)) left -= 1;
+    while (right + 1 < map.width && isPassable(ro, map, right + 1, gate.y) && isRoadCell(ro, map, right + 1, gate.y) && isPassable(ro, map, right + 1, inY)) right += 1;
+    const w = right - left + 1;
+    if (w >= 2 && w <= 4) return widenDoorTriggers(project, map, { x: left, y: gate.y, w, h: 1 });
+    return [];
+  }
+  const inX = onLeft ? 1 : map.width - 2;
+  let top = gate.y, bottom = gate.y;
+  while (top > 0 && isPassable(ro, map, gate.x, top - 1) && isRoadCell(ro, map, gate.x, top - 1) && isPassable(ro, map, inX, top - 1)) top -= 1;
+  while (bottom + 1 < map.height && isPassable(ro, map, gate.x, bottom + 1) && isRoadCell(ro, map, gate.x, bottom + 1) && isPassable(ro, map, inX, bottom + 1)) bottom += 1;
+  const h = bottom - top + 1;
+  if (h < 2 || h > 4) return [];
+  const added: string[] = [];
+  const used = new Set(readMapsValues(project).flatMap((mm) => (mm.events ?? []).map((e) => e.id)));
+  const landings = incomingTransferLandings(project, map.id);
+  for (let y = top; y <= bottom; y++) {
+    if (y === source.y || (map.events ?? []).some((e) => e.x === gate.x && e.y === y)) continue;
+    if (landings.has(`${gate.x},${y}`)) continue;
+    let id = `${source.id}_${y - source.y > 0 ? "d" : "u"}${Math.abs(y - source.y)}`;
+    for (let n = 2; used.has(id); n++) id = `${source.id}_w${n}`;
+    used.add(id);
+    const clone = structuredClone(source) as GameEvent;
+    clone.id = id; clone.y = y;
+    for (const page of clone.pages ?? []) page.id = `${id}_${page.id.replace(/^.*?_page/u, "page")}`;
+    map.events = [...(map.events ?? []), clone];
+    added.push(id);
+  }
+  return added;
+}
+
+export interface DetectedOpeningSpan {
+  readonly kind: "door" | "interior-exit" | "edge-road" | "edge-gap";
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+/** 단일 칸 gate가 속한 연속 다중 칸 개구부(2~12칸 문·실내 출구·경계 도로·경계 개방 통로)를 읽기 전용으로 탐지한다(자동 변조 없음). */
+export function detectContiguousOpeningSpan(project: Project, map: GameMap, gate: Cell): DetectedOpeningSpan | null {
+  const ro = readOnlyTilesetsView(project);
+  // 1) 등록된 2칸 이상 건물 문
   const entrances = buildingEntrances(ro, map);
   const hit = entrances.find((e) => e.x === gate.x && (e.y === gate.y || e.front.y === gate.y));
-  if (!hit) return { widened: [] };
-  let left = hit.x, right = hit.x;
-  while (entrances.some((e) => e.y === hit.y && e.x === left - 1 && e.kit === hit.kit)) left -= 1;
-  while (entrances.some((e) => e.y === hit.y && e.x === right + 1 && e.kit === hit.kit)) right += 1;
-  const w = right - left + 1;
-  if (w < 2) return { widened: [] };
-  return { widened: widenDoorTriggers(project, map, { x: left, y: hit.y, w, h: 1 }) };
+  if (hit) {
+    let left = hit.x, right = hit.x;
+    while (entrances.some((e) => e.y === hit.y && e.x === left - 1 && e.kit === hit.kit)) left -= 1;
+    while (entrances.some((e) => e.y === hit.y && e.x === right + 1 && e.kit === hit.kit)) right += 1;
+    const width = right - left + 1;
+    if (width >= 2) return { kind: "door", x: left, y: hit.y, width, height: 1 };
+  }
+  const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
+  const isIndoor = m.mapRole === "interior" || m.climate?.mode === "indoor" || map.tilesetId === "atlas_biome_interior";
+  // 2) 실내 외벽 출구 틈
+  if (isIndoor) {
+    if (gate.y === map.height - 1) {
+      const span = handInteriorMapExits(ro, map).find((s) => gate.x >= s.x && gate.x < s.x + s.width);
+      if (span && span.width >= 2 && span.width <= 8) return { kind: "interior-exit", x: span.x, y: span.y, width: span.width, height: 1 };
+    }
+    if (gate.y === 0 && isPassable(ro, map, gate.x, 0)) {
+      let l = gate.x, r = gate.x;
+      while (l > 0 && isPassable(ro, map, l - 1, 0) && isPassable(ro, map, l - 1, 1)) l--;
+      while (r + 1 < map.width && isPassable(ro, map, r + 1, 0) && isPassable(ro, map, r + 1, 1)) r++;
+      if (r - l + 1 >= 2 && r - l + 1 <= 8) return { kind: "interior-exit", x: l, y: 0, width: r - l + 1, height: 1 };
+    }
+    if ((gate.x === 0 || gate.x === map.width - 1) && isPassable(ro, map, gate.x, gate.y)) {
+      const inX = gate.x === 0 ? 1 : map.width - 2;
+      let t = gate.y, b = gate.y;
+      while (t > 0 && isPassable(ro, map, gate.x, t - 1) && isPassable(ro, map, inX, t - 1)) t--;
+      while (b + 1 < map.height && isPassable(ro, map, gate.x, b + 1) && isPassable(ro, map, inX, b + 1)) b++;
+      if (b - t + 1 >= 2 && b - t + 1 <= 8) return { kind: "interior-exit", x: gate.x, y: t, width: 1, height: b - t + 1 };
+    }
+    return null;
+  }
+  // 3) 야외 경계 도로 또는 양옆 막힌 경계 개방 통로
+  const onTop = gate.y === 0, onBottom = gate.y === map.height - 1, onLeft = gate.x === 0, onRight = gate.x === map.width - 1;
+  if ((!onTop && !onBottom && !onLeft && !onRight) || !isPassable(ro, map, gate.x, gate.y)) return null;
+  const road = isRoadCell(ro, map, gate.x, gate.y);
+  if (onTop || onBottom) {
+    const inY = onTop ? 1 : map.height - 2;
+    let l = gate.x, r = gate.x;
+    const match = (x: number) => isPassable(ro, map, x, gate.y) && isPassable(ro, map, x, inY) && (road ? isRoadCell(ro, map, x, gate.y) : true);
+    while (l > 0 && match(l - 1)) l--;
+    while (r + 1 < map.width && match(r + 1)) r++;
+    const w = r - l + 1;
+    if (w >= 2 && w <= 12 && (road || (l > 0 && !isPassable(ro, map, l - 1, gate.y) && r + 1 < map.width && !isPassable(ro, map, r + 1, gate.y)))) {
+      return { kind: road ? "edge-road" : "edge-gap", x: l, y: gate.y, width: w, height: 1 };
+    }
+  } else {
+    const inX = onLeft ? 1 : map.width - 2;
+    let t = gate.y, b = gate.y;
+    const match = (y: number) => isPassable(ro, map, gate.x, y) && isPassable(ro, map, inX, y) && (road ? isRoadCell(ro, map, gate.x, y) : true);
+    while (t > 0 && match(t - 1)) t--;
+    while (b + 1 < map.height && match(b + 1)) b++;
+    const h = b - t + 1;
+    if (h >= 2 && h <= 12 && (road || (t > 0 && !isPassable(ro, map, gate.x, t - 1) && b + 1 < map.height && !isPassable(ro, map, gate.x, b + 1)))) {
+      return { kind: road ? "edge-road" : "edge-gap", x: gate.x, y: t, width: 1, height: h };
+    }
+  }
+  return null;
+}
+
+/** 이동 문을 놓은 도구가 부른다 — 문 종류(자동문·미닫이·셔터·두 짝) 애니메이션 메타를 적는다.
+ *  LLM이 직접 다중 칸(explicitSpan=true)을 지정하면 코드 사후 자동 복제를 실행하지 않는다.
+ *  단일 칸 호출에서는 등록된 2칸 이상 건물 문 짝(자동문·상가문)만 최소 보호하고, 도로·실내 출구·비도로 통로 폭은 LLM이 spanHint를 보고 직접 판단한다. */
+export function recordDoorForGate(
+  project: Project,
+  map: GameMap,
+  gate: Cell,
+  options: { readonly explicitSpan?: boolean } = {},
+): { door?: InferredMapDoor; widened: string[] } {
+  const ro = readOnlyTilesetsView(project);
+  const door = recordInferredMapDoor(ro, map, gate);
+  if (options.explicitSpan) {
+    return { ...(door ? { door } : {}), widened: [] };
+  }
+  if (door) return { door, widened: widenDoorTriggers(project, map, door.rect) };
+  const entrances = buildingEntrances(ro, map);
+  const hit = entrances.find((e) => e.x === gate.x && (e.y === gate.y || e.front.y === gate.y));
+  if (hit) {
+    let left = hit.x, right = hit.x;
+    while (entrances.some((e) => e.y === hit.y && e.x === left - 1 && e.kit === hit.kit)) left -= 1;
+    while (entrances.some((e) => e.y === hit.y && e.x === right + 1 && e.kit === hit.kit)) right += 1;
+    const w = right - left + 1;
+    if (w >= 2) return { widened: widenDoorTriggers(project, map, { x: left, y: hit.y, w, h: 1 }) };
+  }
+  return { widened: [] };
 }
 
 /**

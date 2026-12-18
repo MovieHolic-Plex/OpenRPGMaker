@@ -4,8 +4,8 @@
  "sheetName": "FantasyPeople · 판타지 직업·마을 인물 · OPRN",
  "selection": {
   "by": "human",
-  "date": "2026-11-28",
-  "note": "사용자가 RefmapDoll 전량 삭제 및 easyrpg-charset-batch 2단계 관문(기계 관문 + 독립 12프레임 블라인드 시각 QA) 기반 판타지 인물 200종(1차 101종 + 2차 99종, FantasyPeople1~25 만석) 제작·설치를 지시함(2026-11-28). 칸 번호는 덧붙이기 전용이다."
+  "date": "2026-12-14",
+  "note": "사용자가 char-gen-v3 (GPT-6.3 Astra medium, EasyRPG 안 A 3D 팔 스윙 관문 + 4방향 3D 정합성 관문 + 카나리 디코이 2종 적대적 블라인드 QA)로 FantasyPeople1~25 200종 전면 재작화 및 교체 설치를 지시함(2026-12-14). 기존 200개 슬롯 ID·시트·칸 번호 100% 보존."
  },
  "characters": [
   {
@@ -38,10 +38,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-village-blacksmith",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "People4:4",
-    "gridSha256": "e6ade53eec1ef326de531860cacb73c96d7e80b4da146a3622f5bd95e1de8214",
-    "slotRgbaSha256": "cf10aa63e46260673391d21275f06a7cebc23a0c14fa770f709f48d4cb3b60c9"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:broad",
+    "gridSha256": "69c033a853725410f26ebec1b3fc35e3895a12f928602baf71501ac47f5a2683",
+    "slotRgbaSha256": "be5bf666bc498cfde4b720a481554a0bb5f967fa4b92cc71512d3b3d7c7084d3"
    }
   },
   {
@@ -77,10 +77,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-academy-mage",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "People1:3",
-    "gridSha256": "0e4a3d95eb817fc5087a92841c611d41b9f0881e790b8dd1a2620cf32250b67f",
-    "slotRgbaSha256": "f487e4763e3d53035fdc849f9826ace54083cbb575233a751cf0d205481a0fe6"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "b6e1e2b9685ff39d8ee6698081341cdcac2fd2b6caa6a48a85e834e858f07e4d",
+    "slotRgbaSha256": "0fac720bf38a72322f91f25c8acbfd7020bccce72b0fb1496f0cac87aef804f3"
    }
   },
   {
@@ -114,10 +114,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-woodland-elf-ranger",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Actor2:7",
-    "gridSha256": "1ea3cf3f6c20a82032dc8da8befc766c461e32c1a930f9147726fffa8c6b6cd5",
-    "slotRgbaSha256": "02ede7ba16b53f7f64a5ce322a092e4e6f8cb14b1af2b441c1a1a65c30b3fe85"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "8ad0a75d21b1c2496d9946393c044adffffffeeb469dac1a4c4285285d9ca853",
+    "slotRgbaSha256": "3f24c236669cbdf7ea6321a8956b365c451c39f34916a03a3e07d0ed0fce5a4d"
    }
   },
   {
@@ -149,10 +149,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-crimson-beret-bard",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "People1:1",
-    "gridSha256": "7f79a10d03c0568f8adde7d91b6a3278a8bc6a5bbab3ef738f7fa93aef8a39d2",
-    "slotRgbaSha256": "9bd13375356f89de2675f06903838199adcc9e1b7910433396e4ca5dd25238d4"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "ac98f5d65930ab39f69d430326cdf1106e029a455a6d5ec980ee152e953073fc",
+    "slotRgbaSha256": "d9175bdfba00b1e1d2c4d493859ea241f8400c93807647c777d3a31d8c8bbf48"
    }
   },
   {
@@ -180,10 +180,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-sun-paladin-knight",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "69e71157b61d2ac954354b61b9f69dfc8af1f8ebf98381c7816eeffd2606c8c9",
-    "slotRgbaSha256": "29e269e743c9187436c4e627da5650c3cfca9641c23e77a6b4d2acd32cd826fb"
+    "gridSha256": "a09f5f1bf1fb4fd26a9a5130b70fdb76c23883c4f61f7dcf71d2a9bba9d81564",
+    "slotRgbaSha256": "46fde97a0b7769ce149f695800327e6015ff646ee7d8d0f06efff4038a574c50"
    }
   },
   {
@@ -211,10 +211,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-ironfist-monk-master",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:1",
-    "gridSha256": "f097558003edd9a855eec5b2309db9427d5e33d1321e33deacf0bcea0e76133c",
-    "slotRgbaSha256": "e12a1d4ac70827d56dd4af3b8135611a8302e86dad66bf425078b805a3220dae"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:broad",
+    "gridSha256": "cd30084d14ff735de36ab1fb041b7b4c81421d7c6ed7b8b6586b4a94eac85f48",
+    "slotRgbaSha256": "e9dee541d735d91b86e91a8629198875bffcee19ac53bc647beb6ac6dbdf14ff"
    }
   },
   {
@@ -242,10 +242,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-starlight-alchemist-kid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "b374338d7e8b649fca6d9e7a545489faf37de166f623715d7e8c651003456c89",
-    "slotRgbaSha256": "1c2ff5742330847aed9683c96e423a15e455e742ed1a9cbd1bd7ee23569099fd"
+    "gridSha256": "61c77e91f5bd831d28f901e6e20507941c481b23cae2845e663ded87d3c6f71c",
+    "slotRgbaSha256": "15b537d61972afaaf4058dd397ec95d0b716a245c0438c037731238f3bf84c63"
    }
   },
   {
@@ -273,10 +273,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-flamebeard-runesmith",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "1c77b6d8cb7617a0dab9b85e171dc5e9c710b291776e479c363ca68b9c2a628e",
-    "slotRgbaSha256": "daa85f988483c54b844652f2659ea2d551449a1f65b94632ffa298650fd81c5d"
+    "gridSha256": "3e381fbeb2299ae921af5e9259bf4394f5d08f7626e452a1438716935d4a38d9",
+    "slotRgbaSha256": "b1a6322da7e709afc825451fdfc641dfb444f4a99a4967e051fcd80cd3964f6b"
    }
   },
   {
@@ -304,10 +304,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-moonlight-shrine-maiden",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "af1909ea13c11b7a02949acfcc3092e4ee932397fcf73c5a074e981fb9717ccc",
-    "slotRgbaSha256": "d5942c54dda94bbe9de2f3eb591fafc59ed9d5717f3bf1df6dfb0f75f515d645"
+    "gridSha256": "e03cc479e6da86a9f44be559f2d785fbf300ec6f4a8f4e9a888a1d41db317696",
+    "slotRgbaSha256": "69d7147029a7eee52924ab3558249c6cde322908c6399d1a122cb8de95b73844"
    }
   },
   {
@@ -334,10 +334,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-clockwork-sleuth",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7828dc8e512a3be5e6c40e126facea8e5558cdf75a9f1235135adfc0d9e82b05",
-    "slotRgbaSha256": "ca0eb01457611e98a484b7a581b1d1493380ab68d309bfbd20ba97ae073ba810"
+    "gridSha256": "3947e698e2943482b7b3f6b0f67825bbea850e754a14c356195c4893dadb36ec",
+    "slotRgbaSha256": "9f78fe0bebdd123333d30139baf1ef0d14e11ce140c53f8bf82c8e4d8a08045d"
    }
   },
   {
@@ -365,10 +365,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-forest-herbalist-kid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "04e1315297e3d8a3a20fae04cc3f85e88bc7474af8e4f73cb95ef6e559f030c6",
-    "slotRgbaSha256": "42388e25877f8c34afc0e2f4d707e63a1ee6df7978968b0cff4bde0df82f14b6"
+    "gridSha256": "f03630c379c34c8b56b1e999cf21111aba1457dfa14e8122747b0e6ae6dc16a6",
+    "slotRgbaSha256": "babccc3d53d2a1d75f1d7fce94fe6418f825d027da5918beb4d4ddf950584745"
    }
   },
   {
@@ -395,10 +395,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-azure-corsair-captain",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "f03509ee393b8c38b15932f9f1758c0445f8e5c06ac69c1f9ad8a1c6492c0062",
-    "slotRgbaSha256": "6a8aea9a1182b46920caa1ba61acbdf120d0b4a7657adceab9fdfaa3ec9622df"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "27068ef93662fdf1be8ee0459120b5378d51ed52b7e9bf7b2359ec2224a03fa5",
+    "slotRgbaSha256": "ede8b1b4ca77fc2021f1ace16c4d1e33196f6a94d5c9ac8fea9eb0d7293b3961"
    }
   },
   {
@@ -425,10 +425,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-rose-duelist-fencer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "38154ff64d0cfc1f51098db806e8ab88fe545f2fd62534dfd55f5e54ad2b311c",
-    "slotRgbaSha256": "c38d2846ce45cfacc328c14515e3943b8d8e37d1b1ed26fa0abfb05c87f4335c"
+    "gridSha256": "d798e40d29048bfa41bdb3c6f62d335a9e381b170c6239d1cfd2203af52bd27a",
+    "slotRgbaSha256": "70d6edd3b736a270b0e55d0a47194450eed15e7e366f94f57c5595ea13538e58"
    }
   },
   {
@@ -454,10 +454,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-star-nomad-astrologer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "06c1c61c180107e4204192f99e891317bee10881cf43c778b92ad88d45b0f312",
-    "slotRgbaSha256": "319bffb0a2ef6e0a78645952af3b52348bc1bf25e13911d871b2707307914b91"
+    "gridSha256": "e280b760ef2e3f338321bd975294fa3ad8fc4841d24434ae698d28e0e9f8b5e2",
+    "slotRgbaSha256": "82794ff505f7934beb6c70930e4dc2c7292e822a0813411a1cb0c244f286f27e"
    }
   },
   {
@@ -485,10 +485,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-white-priestess-cleric",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "913f04d360134646d9caaccefa48c3cb031d3e0aab2c8d8ae26a1658fdc8cbfb",
-    "slotRgbaSha256": "473b09a92683840496ddcb18ebda2e5302164dd788da021fd7064f7dfaf9c612"
+    "gridSha256": "23c9f2c68bc84173e880c91eeced324b3a1039cf82d882cdb9fe5bad1ff38890",
+    "slotRgbaSha256": "24ef798de8ce72e2db5916cdfdc1ef46e3c31a9b3e8b360b5bbeaa2ea80dbeb1"
    }
   },
   {
@@ -516,10 +516,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-high-bishop-inquisitor",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "cfdcf6fe522c7de2a5380892b0973327b707e7e28eb52de1984aa91a7908c43a",
-    "slotRgbaSha256": "b92db00a8f011b2e6f530356f91799664584d849979fcdddd70d5abcf4df153c"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "b27a167dbb11d47954043dde7e60901580eb6036e8c33bcceb0e352ed2dc9a8a",
+    "slotRgbaSha256": "73ad5b6f647b52fab5a726eef8f307167c49784098eeba15edec85e670e15496"
    }
   },
   {
@@ -545,10 +545,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-plague-apothecary-doc",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "89a728d4171f84bbb39e06e4afe52ac28da93ecb8a6cc5f2e22ba1063e88aec1",
-    "slotRgbaSha256": "afb09c3b214794ff883ea13e3f618b2047f0eff1ef2b4c85df43d56354091aac"
+    "gridSha256": "0706ccc42cff045bb8d2327a884cf8e33e4be2e1d89062be4cfb3e7b8486a01a",
+    "slotRgbaSha256": "af90987972bfbf560ef992ba73a3c05a54919e12d3cad8980b2ee5174137f2c8"
    }
   },
   {
@@ -576,10 +576,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-traveling-peddler",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "ad2b0df0ace1ab13887d5b1373fca0e949c5c35947dc234446dd3df0b2945802",
-    "slotRgbaSha256": "da00ff54fc934b987e165a262cd241b15409cd0570c97b4ee806efac0583a74e"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "d69570d5f6b2f70418a7f144a95f4cb66103f57f4d5961262a0ed87659424d2e",
+    "slotRgbaSha256": "b0a95729d9145ace9bab84cd8670fce5e1e3a4537517b3b1a0233894680eb2bf"
    }
   },
   {
@@ -607,10 +607,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-guild-receptionist",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "83d55ee9f24d6438e938590b552c1d3ac1c408edc6bb7abb5aa81eeaf53b1809",
-    "slotRgbaSha256": "4e3d609dff991dc4b8a12b8ae61af39348ac87afe60d7db97eb8c1f11ac49e70"
+    "gridSha256": "226d6a50ffd9dbf1fd19cf5c47b10f205c3756ea2558a9db7992adfa458eaf4d",
+    "slotRgbaSha256": "ede29884a4d6dd535362bda9894c1dccc1054a03bd6b007e8d00025735ec1ecf"
    }
   },
   {
@@ -640,10 +640,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-tavern-barmaid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "80449b1691066321dc247686ab4dabea2a9f43547b48ac6ed6b8115ca94ef6ac",
-    "slotRgbaSha256": "33cee46767b1175bcddf7b35c133d92b8c745364b22f97d6ea6f56d1ac573100"
+    "gridSha256": "1e34c5ede1eaad8f5cc397ab144817667be6606a2722cfeb438ea90618154a5e",
+    "slotRgbaSha256": "01bdccb019141d17b7c79ea3feb9c6ffb66670907d44a28053a18ba5b1757877"
    }
   },
   {
@@ -671,10 +671,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-master-tavern-chef",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "8c6c333bc0e0b4c5613c35b048f0da87946bb8b159a7d0d842ea7479105d682f",
-    "slotRgbaSha256": "9ee24258ebc7f12ad5292a43e7d02c05d18b7ac049cd5932a3e2107e34dca590"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "f8e8caf1f1a9b24241ad473d32df84d78748a9d469576e207955639a95f1b574",
+    "slotRgbaSha256": "30bc93e766b66f11314238c9e11ac377ee316ed54aa81b82d3c17e62662d5f9a"
    }
   },
   {
@@ -703,10 +703,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-archsage-elder",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "feff50bb364221b9a1971c4cc6369f830f0c5ff0c801f8d2ecbeff34798565ae",
-    "slotRgbaSha256": "11b753f9bdd3c9f2ac08ec1c240dbd0a2e35ed6e68c9e27d33bc72787f69cc65"
+    "gridSha256": "7510a5dd4392b754445f5cdf0b2c80cbc8fee05b02262d927ec4310bd40fb699",
+    "slotRgbaSha256": "30824fdf9d3194a16c2c69960f24d18c4f0a51af289d31163672651005c9d2de"
    }
   },
   {
@@ -734,10 +734,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-silver-wolf-samurai",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "c2474d3a394d053aee873ee9681d866cd64d2fe5b9034e41310d4f5dda9049c2",
-    "slotRgbaSha256": "49ae2816fa66b604ec87f3a474a550f749eec94f3b201ec7e7c843cde2e2fd8a"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "65f95e708b5d7a5e4c57032dab1d159c58755707e4a0cd955110c74a3f4abb7c",
+    "slotRgbaSha256": "58f61d71076760b8407fe303dde3e4e911703dfe03275cd810cc83f8ab8bfc59"
    }
   },
   {
@@ -764,10 +764,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-catfolk-rogue-thief",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:2",
-    "gridSha256": "f25fa2df1147d5244c84e541a38943472cdf999e4787c8bdeee658a234ce75c8",
-    "slotRgbaSha256": "532d99e10003f7f1d76cf2dab45729f154c4ee41932323aa4662cc5246aaa126"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "018335cc5066a1896f90cc67898282a19cdb97b25bcfc9dcb0227e6d400dbe8e",
+    "slotRgbaSha256": "0239ad592b12372fc431ca501d083581b232f07b2fe0b654f3ae69bf8a706e19"
    }
   },
   {
@@ -794,10 +794,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-dragonkin-crimson-lancer",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "877c1af600d88b44e6af5c65f3395c448793a9b38ff33139c7e42bc6bbb1ad00",
-    "slotRgbaSha256": "cf69d70ef64bf9ef7acc672e865e5123226beb0122fa32f8aa07f13f54e06382"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "e33091b3491d6e848eddc0f82d104fbc1829c9b3aa82e12f2552afb3f52eaf77",
+    "slotRgbaSha256": "323127382b3cfc0944b8f78f92f42eada3675b65bb9dc51615be8ea03c1eb403"
    }
   },
   {
@@ -824,10 +824,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-dark-knight-rival",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "e02c3bb41bfd0da38e3eb66a75f62fd6e3b77c06c1d681e36142fec8633b09e3",
-    "slotRgbaSha256": "fba63d0ff37b12456ac04629caf7ee157458ade80dfce8f17231b5f95bb389eb"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "33e615a81019ce92250587ba1f8ade70826f002c53eb513e1db2625e36657884",
+    "slotRgbaSha256": "9aec0fb6fa9eeb1a92b2a6dcf8a36e2a132c67380f7474f2d84f0d2bbcbcfbe5"
    }
   },
   {
@@ -853,10 +853,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-cult-necromancer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2c66d9075b0ab2fb63b4a641b1305e2f1c85e931eb9eed25a304424e3dd19c29",
-    "slotRgbaSha256": "aa29693a407261a1e896aea20a77b9b4239407a423fe69f1af353b65290c0edb"
+    "gridSha256": "231b5db1b300fa2f8694f004f23f4cd828beef92c45783392334d3acecb81790",
+    "slotRgbaSha256": "76ab96a675b9970a692997542888423594dbc9309531a8f829e5dde2696a9a80"
    }
   },
   {
@@ -883,10 +883,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-lantern-tunnel-miner",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "4ebed0d9b0a4a1e1f47d3e59b54cbd842de37eeca438a611af5d65103759d23f",
-    "slotRgbaSha256": "e04e609764c3924227d1064bed72fc16bf49aeba9a44a771bdb0cd1a8842cbd4"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "aec7693c562da10c725c5d5b84ab8f1aecddebadd79e87765f741b1e0a03fa7a",
+    "slotRgbaSha256": "edae60398b045ecad4185acb38793c838e22fe9e2bac6f22f43cd1d73ae1e27f"
    }
   },
   {
@@ -915,10 +915,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-harbor-old-fisherman",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "a9e3b9c706210d69fbb159893d52cda53ef8e6f585c59ebe76f7bf5e415c9d82",
-    "slotRgbaSha256": "8987a624801c51fbbe641a5e3285efa851316e2dd705587142a3fcdaf0d29bd4"
+    "gridSha256": "a84a685170cc9b3b38ad37c643d8adc238ee3850d50ba9b43a93dcb86728e4dc",
+    "slotRgbaSha256": "0e54a473cca452cc2bf0a0ec3613836e9e98d9615c6419a255c8f2700e1e3a00"
    }
   },
   {
@@ -945,10 +945,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-golden-lion-king",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "32ec9dd17fb64391d925375faf0fdc31087543d5b8a15a9bf53ab92cde1fa74d",
-    "slotRgbaSha256": "71c548bbd02f26b44062c8e784fa34b1ee4b0b45833d1ebdeab22de2ac4cb541"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "eb582f219ade1b717474bdbe742ec33fbeee7a7babb9b50bf24ef186aef888a4",
+    "slotRgbaSha256": "f54fed2fa36312e6102e258541fa989116e8c9aa47d8d53425dd4ad25761cc4a"
    }
   },
   {
@@ -975,10 +975,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-sapphire-high-queen",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "0f94c6aae88fd57100407b7ae5e53bc8195812227005dea7ae385a64eeb13b1a",
-    "slotRgbaSha256": "b0ff3caa792671e0e1ae0524aa4f756fe15ea32196eaf0c579ebc12014312c46"
+    "gridSha256": "a9daf1c994de84fca673e2b883e9f9662e3a2de96357a05eb11cf7dd94f63650",
+    "slotRgbaSha256": "183d9e4ad5759f561a60bc24e8cd0493c71d958f37530265ab2977d475c7cbbf"
    }
   },
   {
@@ -1005,10 +1005,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-azure-crown-prince",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "5ed69697c7f6506f95b282a03aea77876d351583d22f2e96e4105996aeadffa0",
-    "slotRgbaSha256": "083406a82fd615ae218b4db84455ac03c76977e893341d0475ececf77d72d729"
+    "gridSha256": "9491be0f8f7d46919f6c51b961fd516529e3ed632b7cf1ead090c0cf08ee6e7f",
+    "slotRgbaSha256": "1749b0d2e484642ac556c33d35a69c0138a8a913157f7b4b3493f15ecc27e4ab"
    }
   },
   {
@@ -1035,10 +1035,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-rose-emerald-princess",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "ff417c48a1ccf3363f54416db7073528504231c123bc577c4b0d14a8fd840512",
-    "slotRgbaSha256": "bb08c8c4776b93bbe05dee4d2f24b1ca7f5fa5bd5a89b07d74419a99fbf50548"
+    "gridSha256": "7dbdd9719b088fb4ded793a47e38c6634a033572aa11fa7269df93d1ab80e5be",
+    "slotRgbaSha256": "ded14c61a24d13b94b5bc913a0e468f01772edf3043ba84cb63798784e1ef822"
    }
   },
   {
@@ -1065,10 +1065,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-royal-guard-captain",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "0c99a5d291b1afd8f99448134986c114fb79179a70acfaca66b8046018985c26",
-    "slotRgbaSha256": "72d54c12bfc16a694604510a9783f677d4fc957f1c92e0c918ebca2ef0c91a60"
+    "gridSha256": "3f2f999f00e13baf0f2baa8df1c93ef22018ad9bebf0f7162f2ce961cecca922",
+    "slotRgbaSha256": "d912d9bb9475bf476cabe8a44103b9b17d8c8c268e8d194ffc3a9c310f2b88e1"
    }
   },
   {
@@ -1095,10 +1095,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-grand-chancellor-vizier",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "39789206d500030b4202d728219f61e03cde71ff86184324ee521e0061447e6a",
-    "slotRgbaSha256": "bb11e5dfd832aa9a855fa4f5964fb8a7d481ec6077a01a2f88655f84a3775d6c"
+    "gridSha256": "391ccffb88db5064f71b25d581d4fc94c528dbcc867005a5d043bccc1f71da05",
+    "slotRgbaSha256": "56ef6edce4e7d9f4ba31873ac9eaa2678e3635addac3c4b1e6027164844f2790"
    }
   },
   {
@@ -1127,10 +1127,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-town-halberd-sentry",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "38f1e2e95142bf387e8e8b9d51454b31b6b5b588d5d53daecb10f17af9ecbf6e",
-    "slotRgbaSha256": "3bd12c9d0672d2e0d0223b04a4769bcf4cacec17f871596c8848c4589cfeb71e"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "1fb1381ff51fcf2b61efa50aa5f321aa9324736391d2d322cb9704cbc884e2c1",
+    "slotRgbaSha256": "334fe74319c1cea6090e93e823dff7677c4b1f2089e179fd0ba7f173b2b6b4d9"
    }
   },
   {
@@ -1158,10 +1158,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-silver-manor-butler",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "ec72fc3fe1d73454b7de9906f14f989bb95be9c123d94629f1343af2754aadc2",
-    "slotRgbaSha256": "790d6ea32b0103b5b6a38fa3fd231061d8a4dd1b92640ade6fc045189d5875de"
+    "gridSha256": "e238831499627458a52792387e4c0a061acb82e3b7f7c442c78916e0492526f2",
+    "slotRgbaSha256": "a98576b143bfb7d43c708bc17e82c6cc42075af61d2b22a3b79b0267d1aecc32"
    }
   },
   {
@@ -1188,10 +1188,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-crimson-pyromancer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "91de21e9cce65607c78971d106ee098429f4366d00310bdd3f824923b720e058",
-    "slotRgbaSha256": "5dddbd26d296c6a768187101424931c93ca8e834c386f51fc86570d09816f541"
+    "gridSha256": "d99ffe9006de7f88f43c1b0e98a529883b4b4df7c854475cf661c42221e0d4e4",
+    "slotRgbaSha256": "3296a6cdccef35cd366a557e558a55640b4b80a7b33f6aa322db7d3d4194886c"
    }
   },
   {
@@ -1218,10 +1218,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-frost-crystal-sorceress",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "5a0f5ba219ecc58a42acd4f146f34a384e8cbe7e21a3a6f6b265231ed5348e01",
-    "slotRgbaSha256": "65a6db6db3a1a196b6d6b230c56b50b65a6174841f2ace88de5bcc5f5ddf4eba"
+    "gridSha256": "fa763dd703d6208d4093fbcbeda9b884904e7308e6cee35f7ce441c70a27771a",
+    "slotRgbaSha256": "f70b75c46e8e75bcd65af04b5c6e9e8c99a37dd28170df1c4cd21e34d7be0c4e"
    }
   },
   {
@@ -1246,10 +1246,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-storm-thunder-caller",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7256e0f372469fdd236a4ecbbd116798f345c09825a653c9fc249d820e580112",
-    "slotRgbaSha256": "73d75fa6f1baf16f737c06d0b8990168af2eaa18446936d43774ce880cf5afa3"
+    "gridSha256": "9877c163964c204e2f2e66ecd753fec690eafb02c119b807ef00009cac1ff0fd",
+    "slotRgbaSha256": "a52f44773340466ad4a9611491c73771d35fd54771a2f753d435a10ef88de876"
    }
   },
   {
@@ -1276,10 +1276,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-emerald-horn-summoner",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "f1b66904cd598db9e3c30edad04e05998cd2442d317d599d9c1e241acd92ff98",
-    "slotRgbaSha256": "e752775e1485dc2c8842e37eb4943f872e3cde74c5b27cd3c376c4080d29a132"
+    "gridSha256": "e79e29e3837bc6ad3d6075e215eb521d9d0f6802ab6be042b0a4bfe66b555740",
+    "slotRgbaSha256": "7ed087d7e162a3d0dc5ad5aee1a5408e0258f4a2a47199864d1e1e179cbe0953"
    }
   },
   {
@@ -1307,10 +1307,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-arcane-librarian-scholar",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "def35bbdb798831ed4a12b2860522ae7ae7057bb6c4208f41a61038712c0c576",
-    "slotRgbaSha256": "7d609219df1c1fe8200c105f9c477ec89d64b1b8aca261380c9a0ad013323843"
+    "gridSha256": "991090339a4268e604da7fe5d58ddabd513e1a68cae1d175643ab6d5cebb8a98",
+    "slotRgbaSha256": "d764ef3e9a837aed8e4e8dcd5b702ce870d9e62267fbdf57bc0e40b609524005"
    }
   },
   {
@@ -1337,10 +1337,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-celestial-alchemist",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "d9ad6c56158d60c13f422b2f4784a4f4e5169c945b99aea9ed244c2938f0b3bf",
-    "slotRgbaSha256": "edd57645c61eae0cf7d98e755eef1148a8816d98b6203373f203857fe36a9291"
+    "gridSha256": "ffd590ca507987bd700b75548a48f60c30a00bde681ff3169fad64db63ae5050",
+    "slotRgbaSha256": "98ea8bf0dc22eafb9eaee8874df8068d601951372d67fafe2a5713138eb0dc64"
    }
   },
   {
@@ -1367,10 +1367,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-shadow-assassin-blade",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "1dfe52fe47207cdc00e2f3ae80e8a571efd4770bd7cce89995389f3b0830c809",
-    "slotRgbaSha256": "f155f0f3361ec20f9215dcd01de6d6161037be5553877233a2054c37fdebec4b"
+    "gridSha256": "a0c781217fff19ab761350a6c39791b402bc78622abdfcab2f687a2340b7af00",
+    "slotRgbaSha256": "9620e1c905b26b2d566ecd06deac646843b5f03ee0c1b5aef7a8768f38c398c5"
    }
   },
   {
@@ -1395,10 +1395,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-scarlet-dice-gambler",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "89a8158b790b3741f0f57df94b796ff3778db328d7d999f27cf1e46b5bf6ae18",
-    "slotRgbaSha256": "6088eff7c05ab1a33a84107c0bee79cd5f1caa13f58ab4d2779f7ce54274fcd7"
+    "gridSha256": "945614d3c6963837f0ba9cdc0393e2c50b1233e50e60205784f3886cef80e633",
+    "slotRgbaSha256": "5b07c1f73820da23e9427878daa01ad1b6f28a29a630b258f0244f95b387b0b0"
    }
   },
   {
@@ -1424,10 +1424,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-desert-bounty-hunter",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "ef7e137c6efed21dc5a0998731fae8788bb92253d8ee80fe6971c12f7acefe50",
-    "slotRgbaSha256": "0a7f4feac0b8c708cb7b712884324a10ad1ea3607b0d6012e5267b6d243bb601"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "64f860d8e8b24c7acdd802521107c8263c10373509a5ca528d50548b815fed61",
+    "slotRgbaSha256": "64e041274b17da811c05b57c06b5671f9522920daa394ea3150a263b668f43c1"
    }
   },
   {
@@ -1451,10 +1451,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-harlequin-court-jester",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "cf99d28c3639c96146734e7b33673c5ead6c1264ef08d7dde9e6d8b4253eec84",
-    "slotRgbaSha256": "e2a3d46ce25f3cf4cb2e2f102070c83488146ffc0b14a2307ec3c30fcbe09847"
+    "gridSha256": "58f8d002d74698cafc7ba218131827193ac71fe1e33f68743dd2f9ac27add429",
+    "slotRgbaSha256": "38cabbda7ac0be6451e7ae1c61d8310e33d193c2814081ed7cfd0663c9ac33ac"
    }
   },
   {
@@ -1484,10 +1484,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-village-mayor-elder",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "61255e34ac21c8e690270e1f56eb617fbdaf92b653e609dce55650f16b4a0696",
-    "slotRgbaSha256": "a474aaf647b7520df4d0d2ed8eb38d62293d8f90b22553e4ac60f58f8596f37f"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "1e1c4e96dfbb893b594c6db5ca9c607f1613bbba925861d6b427efd64efdbcde",
+    "slotRgbaSha256": "5fe90c2b63680382cbb86f9873b3b6715378b3afa992f6b05b0d2eea1d37b736"
    }
   },
   {
@@ -1517,10 +1517,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-sunflower-bakery-girl",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "9581f8af0aba3f483d6cb376dd66d55d968a5e979fe6d5cd5f7bd053325bffa2",
-    "slotRgbaSha256": "da85a0a98e6f03a9e29f5490a6d1de28d4705458bbad6515d9f22561911b3ef0"
+    "gridSha256": "0fdc0883086b3c2ba7c4b8483ec7b3c1aaf5643b8ab7fc9cbf892c9c4b605395",
+    "slotRgbaSha256": "49165a5e9ccda5fc4a0d7d64dedad04ed49396fbba486b4e1c7a601237782aa4"
    }
   },
   {
@@ -1547,10 +1547,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-griffin-order-templar",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "0439856c9ae8e75de778171b90d7f884b877c6d9930dfa42a999781f3b593e0c",
-    "slotRgbaSha256": "6c993aeaac668d72c7fa66b60b67106302dc6f01e29e5182387c29b2600ffd0f"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "4093acae2bc2500155ebe88710cb727b8e6325a495e4c2695617a6ae2c1aecd5",
+    "slotRgbaSha256": "7062cad902b587767d3946a24de6718fd623e6a49d7f0ef3d753e64f35e30353"
    }
   },
   {
@@ -1576,10 +1576,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-abbey-novice-nun",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "0ee25bde571f3f94ea48b4216d768880e85bfae14bd286927b39e2e598c2a0b1",
-    "slotRgbaSha256": "e09b16eedd9b1f8e3eb0fa7035c3fd8b5d5456d915d489b9bf59e7b151fbb95c"
+    "gridSha256": "4905628ca521a2b672bc0dbbec62612879e5a504ae142e66a97e367bbdcd4884",
+    "slotRgbaSha256": "3c03d5187b7935fc1ff18d267bae599375487ea3c91d1e2795ade4f531c1581e"
    }
   },
   {
@@ -1606,10 +1606,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-wandering-zen-pilgrim",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "1dbdd773dc094f818edb4ba76aec84827252d97364c9d02839a68c738373e2ad",
-    "slotRgbaSha256": "0168f0620eeb875ef091dd83fd227053702eb79a5cb5e31d9bcc6b80c498368f"
+    "gridSha256": "084ddd0ed9b4e5e5eb0acfa53037ecdc573e268cb4a4a6bc80ed414cc5193302",
+    "slotRgbaSha256": "dd6fa70af1fd165ba9d887accad8df68ad87a8b8827917f185214385a37aa8d5"
    }
   },
   {
@@ -1638,10 +1638,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-cathedral-bell-acolyte",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "8326011e164ba46538e0f53f446059f0551fc7c78689a701a354cd6592cc1298",
-    "slotRgbaSha256": "7f381c0bd73815a9d080a32f45e0ee8dcf207e0e8218cff69d9277f23388521b"
+    "gridSha256": "2cc6c50219bf4f832b4f8f4af3155234d1d16ee98f2ed8c01d42264e15790299",
+    "slotRgbaSha256": "1365405e5314120b3a5b3761b45a8ea9817016ebeaa92fdd4d825ada37c92b46"
    }
   },
   {
@@ -1668,10 +1668,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-imperial-navy-admiral",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "7d2e26f1c5ba16499b137e16979ade67648d4274d23d2eea4ffaf17e5f27c280",
-    "slotRgbaSha256": "eab91e87c6e04ca9bb63d706bf0c827db7527893d16ae7ff225b055e33e9a147"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "ff36a68a0c2a50bae3d101795bc315f851e26c08564f5a445475dbb35b92fb8e",
+    "slotRgbaSha256": "703cf709ae9844aca75563b97204131b8118ed153eba30e7d2ea09305923513d"
    }
   },
   {
@@ -1698,10 +1698,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-coral-pearl-diver",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "4a5ccd129707abfc5403cd960b3bd17d0bf593b0f3f39b0f668b342b9ccc4478",
-    "slotRgbaSha256": "862c8d1c0c5814116f5cb15bfa4fd0e38105db3ed074b35c539cd3a9ebf8609b"
+    "gridSha256": "c3eedc03bcf7e55d4040df3994fd358298c9c312be2f2a71cd1c08e453600f76",
+    "slotRgbaSha256": "02fbff85a3ccbc447d02b770ac8d5d642c5ce7b9edcf5a06ac0957bb143feb23"
    }
   },
   {
@@ -1731,10 +1731,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-dockyard-shipwright",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "97246bfcfb7f6efbfffd4ea8025698e3c1a8460ed2fffa37066bd10cae48b03a",
-    "slotRgbaSha256": "73cb50a0ee14c324d051fa0262212c9dee6ab46f280ae87ad7bdc5db95eb9cf5"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "a063f755e563681c8aa7262ccb8da2492198bfac9922c81f79530176e276b363",
+    "slotRgbaSha256": "da73d75ace77fd1c3ebd8f5a251b7936f956b84cf2c28829d256abb005e842de"
    }
   },
   {
@@ -1762,10 +1762,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-silk-road-merchant",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "8741c1f5b853263350fa68da4d2ebc14a4f749ec31bac4f9e0a7228f7349ee7b",
-    "slotRgbaSha256": "b77ab2e4365fdae73bc8f66e6cd8d086c33060db68d1f01ae284a13c80026344"
+    "gridSha256": "4b8c92d2a44ebe3afbb689d7783bc4a50a8c85889ae8ad89009b5577aa8041e1",
+    "slotRgbaSha256": "b3da9a09b93d3547aa157889dc1ee1148c16fcbac234cb64fe5991a37149d718"
    }
   },
   {
@@ -1791,10 +1791,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-tundra-bear-chieftain",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "17be5d9066659efb0aae0d091666b3866b10bbdbbf94fec1b8c4e5a0a8b7246a",
-    "slotRgbaSha256": "90df6bd950aa52a0f2c270bb5a4ae4d149503178ece5db1e56b9f31777d75254"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "fe097c75237d1ad45cef3835834dd92d7b89f5f2490e341ee5b8ea552dfec7f0",
+    "slotRgbaSha256": "11677cb7b87264ecb60126adb6efab855810e0e16b582971e0ee0b163a020ea4"
    }
   },
   {
@@ -1818,10 +1818,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-aurora-veil-dancer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "52786b0021e4fc5f6bf14f4fd951e9be9c244f10774e9917f075bee308618bf4",
-    "slotRgbaSha256": "68680c7977502cc74bdc2faa12e07b147079975eb097ee2d76ef00e4f2efa355"
+    "gridSha256": "a72f6e5d3546cf0038ed82c5a55a311acf15db4f54a9b3544d9fa5aff58edb12",
+    "slotRgbaSha256": "f21780126529b427a758d07ac32bedb673217807ec6e2eaf4002546fa197226f"
    }
   },
   {
@@ -1848,10 +1848,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-highland-falconer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "95aafbacf2d1c790d7102cbfb081097e9f76754f1d24647f0cd9487fc718a20d",
-    "slotRgbaSha256": "2ed096f70b392b5895d3bd395757dfaed71ffc1e07b63ddce46c4e4407cfaae7"
+    "gridSha256": "93c95eb8230694569381fbb65665a282a16bf0b80b3d4ac33ec7935f11f2abdc",
+    "slotRgbaSha256": "0621310ee99deca0f32a44345f264df7d87c9304e0e4b39ac71e452fe8b99fe2"
    }
   },
   {
@@ -1879,10 +1879,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-reindeer-herder-girl",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "41fb62f6bbda308f372d30c8d52b145c2f168f0a7c59ffe9e65d99b5a6473162",
-    "slotRgbaSha256": "c2c326c8ab27730f96d00dca2012a9eb92bdeb972652343ace88afdad22043a5"
+    "gridSha256": "c0b6b4e3cabc51875dee30d61e16146b088ff60064242ab12b3fc1c3b9f5308c",
+    "slotRgbaSha256": "f42189f8f95c45cb18837eb787eed88d1858a043ba244fa427879178eebd40fd"
    }
   },
   {
@@ -1910,10 +1910,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-atelier-violin-virtuoso",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7fd2ea5a422c28e074f4ab8ed36aa1da9c307faf7c0fbc174f4087c3f90578fa",
-    "slotRgbaSha256": "3390d315520ece2e807115fc6b91328c567f7d634a90ae105e7dccb81c3b522b"
+    "gridSha256": "d64636316dab4bb22da0459dd6f0dc859a5b43889341ff2530ab1094f5ef1a17",
+    "slotRgbaSha256": "f6a603ee26c3619110565c0c3446f2ed58010691c8ecff269b05bb7d17f34818"
    }
   },
   {
@@ -1942,10 +1942,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-stained-glass-artisan",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "6849ce8786e55bf50e395a5e99f4a9fc4fa5cd5202fadfece21e9ea04d4bd4f3",
-    "slotRgbaSha256": "4ee852ac1b0b00b08d7ae0aabed5fbe1eb949b30eb9cd9150717a51bb35e47d1"
+    "gridSha256": "d23f36b5e994fee9d6bcc9a794402ac30158044fbde31602fc44e8775eca9694",
+    "slotRgbaSha256": "7524bc9d2b9426b8d0440fdf5dc5b14d64d1d2b31da06a88c051fb10f73d3d11"
    }
   },
   {
@@ -1972,10 +1972,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-emerald-lute-bard",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2c45545d3152b0d8933635ef4801d9b2395d3741e97776228c5d7617d7b086f6",
-    "slotRgbaSha256": "1d88b1220eb474670f6b2874d4814810e571079f7839f6458c90bb462a3131d3"
+    "gridSha256": "432a651bdb2f86ed40671d63bbc22191544524f88dd61259c7305e9799f98cd1",
+    "slotRgbaSha256": "b3a4fadd61261f81272baf0c806c4bb1045a5c29256bc088f737459f470fcdb8"
    }
   },
   {
@@ -2005,10 +2005,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-royal-perfumer-lady",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "5998765720a8824774b214e47dd210345f9665be2bd093e166132492b77a90e6",
-    "slotRgbaSha256": "b1de913e8c2e215d98fcccd20633c82351a542a8b196e817f8757d55b6072313"
+    "gridSha256": "f9f72c6e9dda62e8cb5867fdfc6286b71de6ac03cd7cb29cc1ad098d7782ae74",
+    "slotRgbaSha256": "059b9ed11408240d21f0639bdd6541f1e47b5ee7037d18e7d9d30f89b55674ba"
    }
   },
   {
@@ -2035,10 +2035,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-ruin-explorer-archaeologist",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "347d9e78e1043ca2f1fa12d6c644eada06f9b6df1d1900d72f9d8498086e4bc3",
-    "slotRgbaSha256": "60ed74b6dbca64a8c58992e2e81d8707c4e83dc83df8c97fb8d05c66c5a867e2"
+    "gridSha256": "fadde9b7aa57ecd860c5f6041f30a046345603c0c39b0784489c46ecf6b3ad94",
+    "slotRgbaSha256": "f75ae3773e236aac7238ba8f4f1348849126123373a28a8747aafc9bde9f8f1e"
    }
   },
   {
@@ -2063,10 +2063,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-crimson-whip-tamer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7260a8b1ddad34bec12399aad17105afc079c0ca5a98dd4c247591473d1fc52d",
-    "slotRgbaSha256": "04f81175d87953dde2f5c4f0c8bb6ff3d0c7d00f72086423e608df824b817bcb"
+    "gridSha256": "47ad3b65927a972d9ec22393964930d341677af2bf4fec13a715d8b5b738ccf8",
+    "slotRgbaSha256": "b70178aa3c6103822f5912ffbc7a823057279229cbac2f7a31face0291c012e3"
    }
   },
   {
@@ -2093,10 +2093,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-jade-lotus-martial-artist",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "a5a11d95f64cd7f8bbd10a78e56e282b87d9a22dc7e6aea7da2800f1b6e45160",
-    "slotRgbaSha256": "499e7fba8172293a8670d54a08e9f1784a87cb98ceaee9a847087476222c5fb0"
+    "gridSha256": "271474c35ec98d9c73e05003bb4d2262a732e273b5fa392a8c64a8f50d52e29e",
+    "slotRgbaSha256": "69f9040cb845aec5893398183ba4b43b503a95a285bb2406981a4b6d313753da"
    }
   },
   {
@@ -2128,10 +2128,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-tea-house-herbal-brewer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "a87946b18f8f51aafa22ab51347767ab4a53d7b69979dc332f8a9bdfad86eed7",
-    "slotRgbaSha256": "8a32f24653096cb8e0e7688a2365b2ed7f969c2e21bb4a1ba5c3c41cdf7a316b"
+    "gridSha256": "8c16108d69368ce86a034f6139e5a186d1dec8493121bc6ed186a73ad82168ec",
+    "slotRgbaSha256": "7c9134ca77c45dfc6cca4d3d4a07bcb6d7d8075181f2facbec904ebd1a2c5dba"
    }
   },
   {
@@ -2158,10 +2158,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-sky-airship-captain",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "3617a26b0b539c575ef1bf055f6596be16b34154242d60ea51ff721d2532b106",
-    "slotRgbaSha256": "3fabe20d216265545f9503559e1feac4448397c4ca3d0a6dbaf29a25f15982ea"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "779029e2a20769f4b289ddf7256c2ae5cbf7cf7a3cee7950fa3b3b742f401ef9",
+    "slotRgbaSha256": "c1479a95a014cac0eb87a56fda95209b65bb8f740e4b7b66f49807f856b16fbe"
    }
   },
   {
@@ -2187,10 +2187,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-aether-wing-navigator",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "4e67adc54a0a22b05b903ddf1edc60d874a01bbb9392b7ff1fe0ddeb92530ca1",
-    "slotRgbaSha256": "8d8215174e3a620baa21322144a6b18531526ea9d6393ac1b963318e0a6da05a"
+    "gridSha256": "0984112be97a14cd496c58084b0036266103877eca5981d39ac31aaa88d0376d",
+    "slotRgbaSha256": "f3fd94d4d08a41af7578961d3050eb1d8da6edf88a7a241ef709a660ffa8d276"
    }
   },
   {
@@ -2220,10 +2220,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-steam-boiler-machinist",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "b10f01f1cce518e852e7699e1638237e9db3635662d78cae9e52f96ad1af1487",
-    "slotRgbaSha256": "2a0dbf950d0f467d644211f2ff140d4dcb0de4cb3ee2060d09928adfb8a9bd5a"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "14e7a1e71e74d89593380d504945a1fa5abbe2063a10d35b95543afab969717c",
+    "slotRgbaSha256": "e9427811bd0dee985cf58fe45928b68e318d88deecfd93c3f984a8d53756e479"
    }
   },
   {
@@ -2252,10 +2252,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-sky-signal-deckhand-kid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "57e01d06bba80126a970c1790a4227d2c8120e861aeb3a565ca84e0e937e2f20",
-    "slotRgbaSha256": "9cd9cb6f486cf73a8f9885e681526d2bea7a298da1475b03e997e8c3323406af"
+    "gridSha256": "e99b83d319a4864dd18c1da00006bfed7918a253aab05c22700c64d64650c2f3",
+    "slotRgbaSha256": "887a7da79cb0e5204b4974fbb5d6e30175057321183ccbccbc2a9b9b90d65bbe"
    }
   },
   {
@@ -2281,10 +2281,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-ancient-grove-archdruid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2e606881d23c04760f90927f78a7140910e121ba7b38b0376a5193d65a2a33ab",
-    "slotRgbaSha256": "30b32ce8d48fe39e34939eca31b08ef7fee943eddf51c11d4bd144405b58aa6c"
+    "gridSha256": "feaf89b78f1a3763be0fb7d0166c158c8664e5b8a7b385cb9c9635e7d6fbf07d",
+    "slotRgbaSha256": "ed04554941bb620eccffe1305789d053b081d959fec475450a540edfd1fc4ead"
    }
   },
   {
@@ -2312,10 +2312,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-moon-blossom-dryad-maiden",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "9b10e4a8b5272455805ab1fad2c7a911b3b0ee4b36b3666a2096e4d4cf65d013",
-    "slotRgbaSha256": "da66a758c264186b23a5fb9267a378923cfd1121ff905cb02e113fb4eef61186"
+    "gridSha256": "c7ba8c7b616a46f9c27ede1dd1ab4b49669d213e5fc54a21326f1bc0c293a33f",
+    "slotRgbaSha256": "17210b57afe17def5a7dff957b9f1c002da1a4c912d2ea94fdae4d87f0e079ae"
    }
   },
   {
@@ -2343,10 +2343,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-amber-apiary-beekeeper",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "448f9c4bc19be0b789a1cd63d959a8834bf6792aea3ba7f6badf515c0a2b53fc",
-    "slotRgbaSha256": "9b629da713d57696d695c76d6d9759a8d178f43956c402da96d832b270126cf9"
+    "gridSha256": "f8af1329b8c1fae1936b2bca2c70e88ce3cdc9c465e545e2b8651e423113ea9e",
+    "slotRgbaSha256": "526abd85beedd2393e23012f875dcac72057c30425e6c942bee567998f433ad3"
    }
   },
   {
@@ -2375,10 +2375,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-mushroom-forager-sprite-kid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "cf05031a651dbfa1a0ac6dc132e0b086ebd9af1cf030db4be03bb5844b09ac97",
-    "slotRgbaSha256": "2c8ac864962f8e920953a8eb9a9cccf72eba6e0b666c503ecedf534d1b281cea"
+    "gridSha256": "51f31b24e92b2ab41c2f028147f0b0160d1b6e18d5bab56e6f3fe3365257a02b",
+    "slotRgbaSha256": "1b16202b12ab30ec7a4064a613e9113c8fe87d7f97e10348ba4f89e078437374"
    }
   },
   {
@@ -2404,10 +2404,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-mirage-scimitar-dervish",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:0",
-    "gridSha256": "dd7fe62e75feaa3e307eb82703bc67591e3ac69b7cdfbbda2eb26896ceaa2e31",
-    "slotRgbaSha256": "4565b70b17c72452baee99011e4f25e26931d56647f6396e823d3c26a9b5173d"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:broad",
+    "gridSha256": "6a61df1001e641429daa8c246d3f31146d2a022dc7deae5c559b5326ad1706d1",
+    "slotRgbaSha256": "aedebf178a701f9b370055b595ca06609bf0ff49f082e1a5e6062cb9873fa159"
    }
   },
   {
@@ -2433,10 +2433,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-oasis-water-priestess",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "855fad30a8dce27b7a21d94f409e0cfed70dc97c164c304d27a9b64617167518",
-    "slotRgbaSha256": "35b6d535e77654f3491fb682a10ad630d187cdf0c364f120b57ec781a47f488c"
+    "gridSha256": "adedc7b2d22c3a3e9d66e97259ce83ec6f778ee5dfbc7fe2f1a449b0aba15618",
+    "slotRgbaSha256": "f56807d7d09f9d9976ed77b311252daafc44ea47ba6973600c7d13f728c7989b"
    }
   },
   {
@@ -2464,10 +2464,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-caravan-camel-warden",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "6c2fe1225edb68a47295403cbc4a55aa9491a747146577add54a04530474f171",
-    "slotRgbaSha256": "6f79c1705c1a11cc3f568f3a1670dee7c052aa3d3d36ef23ab588b9cb54d71ad"
+    "gridSha256": "926f6369409b79ad29b65595f9caa97f39a6b0f75268215853834f6bab71182c",
+    "slotRgbaSha256": "cdd00eb30418972a3bf77f02b7ec1f7c790db3204fe76d371ad165ccd4298ad0"
    }
   },
   {
@@ -2495,10 +2495,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-sun-obelisk-scribe",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2d76476e1dea288a6c8f8a3946e3678fe9346a0f082d81e82448579015b93915",
-    "slotRgbaSha256": "cc48ee45b2cdcb0969c2f541fa4a8e47486ad1445320be7fe16f2122e2c15bcd"
+    "gridSha256": "1b66138193f6aeae7b86b5c82cab121d57305dd0eb2ecbfc976882a6057dee15",
+    "slotRgbaSha256": "9ff13b3b46b705b8fec91ef1cf0ff470a10d7e4eece24d0b621378850e90c12f"
    }
   },
   {
@@ -2524,10 +2524,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-silver-crossbow-witchhunter",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "1dc2e4d4829b502b24f808cc8d9bcea4c5dd27091d482cb3170269a7efd15715",
-    "slotRgbaSha256": "57c776f0d7d5567b16712323a416876beb8debe49b7998920e2c7c0f8afb5435"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "397858430490c6315946807d43c2af7bffd1f17981468d12ed510c6ca9b1f112",
+    "slotRgbaSha256": "0dc7e66fcfd0ca54907facb64040d6b3b353e3ceefddf309c42f293f80049cf4"
    }
   },
   {
@@ -2554,10 +2554,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-crimson-velvet-vampire-lord",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "19ad09b10f477a049c55b83807e93a0401c72a47c5771b3673f4b7fa64ab8cc1",
-    "slotRgbaSha256": "158c25d17fada2b9c90cafd7a8fc092b308fbc348b56a0d2f9035c50faf05244"
+    "gridSha256": "9df02b28f079dcdd47bd0f94e5f4f4706f2e2495e52bb720976ba9604c218d51",
+    "slotRgbaSha256": "63d845da6a8d0a0b07e8fbeb03c59433c6712a47a3acc5f6d45496f64341b1db"
    }
   },
   {
@@ -2587,10 +2587,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-graveyard-lantern-keeper",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "4ad53f7b1d51a087cfa28741cc77fe6d070c5f98ddfc91992d7ea10225687a30",
-    "slotRgbaSha256": "1ce1870f73b615f80d243a4a40cc65b5841308f43a16ec65951885b3e0ab2096"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "d6f83a651e8cf559e11d179570e0677545a114202bc1343c79561b41eb2351aa",
+    "slotRgbaSha256": "b02ec831ba089fae1b147e6273c082fe15241a3c0d62255af4b03ea8bdf1043d"
    }
   },
   {
@@ -2620,10 +2620,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-phantom-opera-soprano",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "d7bc9ebc5045d11a9f533a423c38b6cb0921af026906fc33e9a31cd3d2d915ac",
-    "slotRgbaSha256": "b6e5ce7cd5864abd44fc18e33e1aaccb863b498e2f47300a6d117e87aaf9a33c"
+    "gridSha256": "1510487d748725589230ffe2c91cbc23ca503c621adabee98b26418c576a0804",
+    "slotRgbaSha256": "1d3fbcbbb8e81d81b56ca463f1da5e486474da1fb51f023f843ded0333771c27"
    }
   },
   {
@@ -2654,10 +2654,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-royal-academy-dean",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "ba821121896d9d6446a2963118a446781d200578b9bbe4499bf00db4f54bbba0",
-    "slotRgbaSha256": "e23d4f231eb018a2a095d77ed7e4dfe404ca76c248edd9ca8589fde639bec60d"
+    "gridSha256": "dff6628e85da5f7557f284b0945740ba36583c01ff1fe2b28562d1b6511a301d",
+    "slotRgbaSha256": "b5460e510a99a38155362e7e2c7655c38d1ca171b1c9a2b130e1c1fe4ed13be6"
    }
   },
   {
@@ -2687,10 +2687,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-field-chirurgeon-medic",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "e831f09c61857398234ce8138957b33f00f716ee189d1cf3bd6600c12a4572da",
-    "slotRgbaSha256": "0ec3381fb77b6b169a43904391c2e2de257ff2c9f090401f9b3677efe0032982"
+    "gridSha256": "2148d28f7008bb9493650e947569b460794743de3aea0677552ceb2c6f239323",
+    "slotRgbaSha256": "2a0b282efe342e45a9a52d314d71a9fdad647e89804fb7d8a3e97cc6e67b3f67"
    }
   },
   {
@@ -2718,10 +2718,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-comet-observatory-astronomer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2d34d8cea77b38ca9fccf5aeadf83f33a8b8b51f643acdbb196c9209cfd8fc04",
-    "slotRgbaSha256": "7786563c5c4e488eebb324120bca52936b347c64218debc6037c962cd1de0f9b"
+    "gridSha256": "d9955414c6646bb3aa2bb3d1b9c13b6f57f9a0affae86c05ed868b83275dacd4",
+    "slotRgbaSha256": "d128ec8eabb799766f80bcbff82202b019245a571491869b1f45815a7e53d3b6"
    }
   },
   {
@@ -2748,10 +2748,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-clockwork-automaton-steward",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "49b5189d84b7470273016b8c05595f654ea116a18531e4deda33b74d11831535",
-    "slotRgbaSha256": "9551a7bd162e088f887ba4cd1acf27c783f278389ea469204020716c18a4c6f5"
+    "gridSha256": "51bc2c7e214ba82d50591dfba25abda86db17e1976db650c4a1c843c8047885f",
+    "slotRgbaSha256": "bc459dcc994615a2b9d67e2dd76c6bc84ad9903a0ac87fb2916553275efc352e"
    }
   },
   {
@@ -2781,10 +2781,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-windmill-grain-miller",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "02ca570d4e65d864cabec38199d903690a8798ad477df4296499da85dbac4b8d",
-    "slotRgbaSha256": "2dc9139386ab7aa3bb4b94a095c2126d2a2e9ed754d8b58b42f9f188fa06fbc1"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "326d9dbba8ea397f0a2b993e1c812f1dc2b68d1f99becb6a058c1f5229c38312",
+    "slotRgbaSha256": "e7d24d4704445dd67763b56ec074b3d9cea4d027914e6434036579d5a8bbf709"
    }
   },
   {
@@ -2815,10 +2815,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-vineyard-sommelier-vintner",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "fc506b2dba10df56eb01e5772c6b3e9fd85d0d51a48999eed88532d5dedd3e58",
-    "slotRgbaSha256": "5e10a6199ca320a44dec3f3cecba27faa7be79e799852fed189d358be5efc1da"
+    "gridSha256": "6ee64112711c2b732301071f13d516d79bc1a47d08c7f85c57ce60e1491f7a20",
+    "slotRgbaSha256": "62be7642ace57d9cf466cdd9c8d4448132aca26a9541533dca41c9698956f158"
    }
   },
   {
@@ -2848,10 +2848,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-orchard-shepherdess",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "beb2beb20bd5c30c70015d82a3dc82e47639678ddff504a2ae469db369fbac75",
-    "slotRgbaSha256": "fa08b9b67770b46344a22967f19314a639856394dd7b5cd8fcbd305ac4baf157"
+    "gridSha256": "e3b1001e7399b478bd7f1c6969da2390ad5207f69e9f9db97c44f77385ec128b",
+    "slotRgbaSha256": "57b8b60644723a36c9bda8b013d3a3b092258cb0867ade76e72b9a5e0c644ddd"
    }
   },
   {
@@ -2882,10 +2882,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-town-courier-postboy",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "4ea45771b27f2117cb3203760bf24f44fffa75920c254310f3f53db4cad67f7c",
-    "slotRgbaSha256": "031148d0b4b941108bbce9bec461bc70688e778059135b549f623e8792629594"
+    "gridSha256": "98ebd758df71b630fff96dd867ddcace928946e9c5b322e7aaf6fb3845bdd422",
+    "slotRgbaSha256": "f683b3da2504c15b128cf3487a346191513acd4b73ebda4cf029259a52b49271"
    }
   },
   {
@@ -2911,10 +2911,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-colosseum-lion-gladiator",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "62ee1ab1b00c2bcec45a1e738c1584443b76222501f226ed657fe8d3ce0adfd0",
-    "slotRgbaSha256": "def43a027127c6dc35b743146af002452424c6e2c2e95aa2ada1efef1ec4c1d5"
+    "gridSha256": "9c21df4c009f50cc093d0b7aaf46bacbf0652c1e2f85793b6fbbd97dcc6665c2",
+    "slotRgbaSha256": "3306942d79a07a2b6a7bcbe31cf7bf5e3c94cc6c4f2cd8455f4ae4f8899cdb6f"
    }
   },
   {
@@ -2941,10 +2941,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-azure-pegasus-skyknight",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "39cb9f2431ac36d98b625eea301500fd9fe005fdce06fdf0db716e36caba38c4",
-    "slotRgbaSha256": "7ecc8357930e56d38701afbcda87f4bd086fcc10c4845f8c4ac9772472e2b0cf"
+    "gridSha256": "4619b8a760b9de6f8d90d8a1c41722f419c68142c797c05f9b26dc56149ff231",
+    "slotRgbaSha256": "ad99f7e14b166ded9860d2086c5f2b8ceb7e8118be859a039635efc269202a4e"
    }
   },
   {
@@ -2970,10 +2970,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-iron-cannoneer-bombardier",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "63a88c67e150ce29bdbf45e7a4504265e98f298536d9147c188441886baaec78",
-    "slotRgbaSha256": "18826d41cd46ab082d14e250bc3f0e02a77013381ef6a54f7962c767fa0a7689"
+    "gridSha256": "e5898da54b24f5580a7bbcd6871090afe35126f8c0efade23d226a959dc49872",
+    "slotRgbaSha256": "d2290ef61ad053132d6ad29ead8f57a0b28b0df94fe9d19403cc7026808b6488"
    }
   },
   {
@@ -3000,10 +3000,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-tournament-herald-trumpeter",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "600ca1d20e0a475014d0b714d78ff80f7a91ec0e485a1a10b25f8e2bc598f483",
-    "slotRgbaSha256": "ea60ef8bb4b8bf0c3aad766be482b73852beabe4f9bcbac7fcfaf522e6b02137"
+    "gridSha256": "0e8e318c1a0a3724578cd519b627077226666eea9258f6ba86c249fbcd08bb25",
+    "slotRgbaSha256": "550e0afbe51f800a29f822ce225dee50499b3a24b4c3c85e8bf10243604577ac"
    }
   },
   {
@@ -3031,10 +3031,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-crimson-oni-samurai-ronin",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7863008ae7217ce616db670bcfe4bfc2e1e5b01b04e65764b6899540b532b774",
-    "slotRgbaSha256": "5650e4b0aa73930318531b869d391c44071f6f8d5b777ec7614a7cd8f54a479f"
+    "gridSha256": "9ac57905b46a28cef17d347a7a37b48648fcc7b060e8c0e8667cb03ffb7b414e",
+    "slotRgbaSha256": "f1a512fd91ede88589080268b0a5181d3103dbba5da6e2fb1d99afcd715ed4f3"
    }
   },
   {
@@ -3064,10 +3064,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-celadon-fan-courtesan-dancer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "bcf8e60d0ec2394c27f2dfd98965238e0a872b0e50dbf2805ec51f3e63587312",
-    "slotRgbaSha256": "30f709926e417ceb5322c328a314c3348bf97e1f2b413266a4a50bfdf0e1f8e2"
+    "gridSha256": "64c8182b3d40113acd59a96c6c967f480fc534f61b96925779508b218554623c",
+    "slotRgbaSha256": "ff781aca8952f0ac4080a1466d0e909f87a641944b660a48fc58c88832f5bb4d"
    }
   },
   {
@@ -3095,10 +3095,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-obsidian-forge-weaponsmith",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "e6f451d5be951a79d3c8b1ae8ed7051c060996d707f0a018b112e3081c4a53b6",
-    "slotRgbaSha256": "ad1a3d3eaec311cb75729baac84249eeb06eed6f9368171137f591e20ab02a51"
+    "gridSha256": "90c1795ede6b58186150b578a41680eb1045dff15584a8a1c7aacce99e6e3c1f",
+    "slotRgbaSha256": "dcf2ab474a91a9e6ca1abc6b8029d7a821af501b41b6c3ac4432cc013265492e"
    }
   },
   {
@@ -3129,10 +3129,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-starlight-oracle-seer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "cb1cea5800a1c31ee3651330c818c46fcdac0a92ea991555200c7d21a1c4e3cf",
-    "slotRgbaSha256": "2cf1ed2a649749f296a3f0dbc98c4af0b10ca9ea98d8f8b865ac88e60f86791f"
+    "gridSha256": "93b7824ecb4daab77a7bd9188ffa74b047e67beca9c6e04a5eb06e08689573ea",
+    "slotRgbaSha256": "16e64935f3f8fdb93684635ed49ff84fb46faa1a82bf07300b19a74ac3e2621a"
    }
   },
   {
@@ -3158,10 +3158,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-young-harbor-fisherman",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "887c1bf6f04e3162cd197353755952753787a128e514d47f0c1101614420ed9b",
-    "slotRgbaSha256": "3072fc05b5f0aa0bb7a54a031c56b6200eca34aeadb9302db869a8645652e7d9"
+    "gridSha256": "7bc2ca0f1e83e8544695279c372f75b628f8b77e0d2c29bcf1dc6e6691ae76b6",
+    "slotRgbaSha256": "21129b57fb95fa32b9e50309ae963cc7fd964b7e5ead9db7fb0ce37cc28fc5f6"
    }
   },
   {
@@ -3190,10 +3190,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-flower-basket-florist-girl",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "8349040966f28948c6b06ba677cd903d45e57948a7ce68fecadf0af297935e2a",
-    "slotRgbaSha256": "2e4101a83aff98546b1c4d516fb82748ab99130d12f7a3ff7b1f20b3babfd71a"
+    "gridSha256": "64a35eea20ad4be53678a238764c5a8260fca0b1724a7e6250274ec1e0bcd5b8",
+    "slotRgbaSha256": "91e9dd57ac5bb0c55ecb5de36a51378dc90eb84465869dafda6c6bfef5ebd306"
    }
   },
   {
@@ -3220,10 +3220,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-hearth-knitting-grandma",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "45929352022c3792124160456fa21d8dbec3f997bbf8a37157baa57ec20ea343",
-    "slotRgbaSha256": "98f90fdb36d7cdd0539a94cc0174633690b1e0adee276c25944a127834b4aa27"
+    "gridSha256": "6d712972904e78dcb0824331d92b48be67c9178d3be910dcbd96b08415e356ff",
+    "slotRgbaSha256": "a0bccac6067d5de16bf8709116e899016ca831857d9c8b548f3b95788ffb3076"
    }
   },
   {
@@ -3251,10 +3251,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-ivory-lace-dress-lady",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "56a0a2295979e95d5bc3bc4b6efbd44be2ac44a397542acf5dc7d4fff24fe452",
-    "slotRgbaSha256": "51c21d66d2e89422dfb468411cba14e8ac353a6d9a69314d4bcf5a9b4de08619"
+    "gridSha256": "7e545f8521c654c9dc091ea73c59c3a37603c821d39d5d5ebe805dcf59649344",
+    "slotRgbaSha256": "a1abae24efe9a96e6c2010ece4bde26c829c106db88cee05f698a9afd55ad6bf"
    }
   },
   {
@@ -3281,10 +3281,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-fishmarket-matron-monger",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "c474a3265174415106427f0f790bcc891fd01518ba7d7caaf1bcdfd8444f74f1",
-    "slotRgbaSha256": "b115a55d7344b60aaa1e118b9ae11bccb18c7b132ef797ac8909444bfe1a13d7"
+    "gridSha256": "33df94988fc3c2d26c96e0833e2ba29aec4ebb6ed28626759114b75d5cafae9c",
+    "slotRgbaSha256": "8019b8e06d50f5615b3a35b3523d3ea35c376e019e2e1a53ae17aebd9032b2a0"
    }
   },
   {
@@ -3314,10 +3314,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-armor-shop-master-belmont",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "d0300a32816d86e62d701f15e509bc906b8ca55476b49c3d7a7935cbc4f67eb9",
-    "slotRgbaSha256": "c7e250c8a5390acac7b7286641fcec16460254cf3c6bccc224311b1e09307153"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "72624e629714064774c6965e0f668120ae8d72bd94ce496f18926f5f937fb5d6",
+    "slotRgbaSha256": "80cb57d897e0f02b661b523f991aea8a3521bd976383ef3616f5977ec8b32cba"
    }
   },
   {
@@ -3344,10 +3344,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-general-store-shopkeeper",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "03faf425b5d7aefbdd6272ae5a9636495f33d001b20d19bc6edc3d54cdd378af",
-    "slotRgbaSha256": "85f23d827af17aebed7523c923aeb5f4f59e442a2a74bcae30b8686d85854e43"
+    "gridSha256": "6d2dfed7965ff71aa5839d5c857ef7c4535b51ca18a20c773c123fed11dc02f3",
+    "slotRgbaSha256": "83ac063e0158c6b579e9fca735b6a72414bd1c05d379ab0fb120bc5d8b25b5ab"
    }
   },
   {
@@ -3374,10 +3374,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-tailor-boutique-seamstress",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "83b3c165676f6df33508b3924fdcde5e51b8d0b535401a73f1fa415f69153ed2",
-    "slotRgbaSha256": "a26320248099007cf4c115c0eb594301cee3f3ce21e60060b2d7e6393da9cf84"
+    "gridSha256": "b7c623cad6ce792fbb1c16754db1650b42736818d84772f94a29565898805b54",
+    "slotRgbaSha256": "c58a9faa2de4ca28bfd364e7589dd8fb9dba047ca8ce9fe7be019d2838992611"
    }
   },
   {
@@ -3406,10 +3406,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-butcher-smokehouse-grocer",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "651be93086885cde251c8e2882faf24f9c43295f264185b34f959f578073e5da",
-    "slotRgbaSha256": "6dea37c950e7b1f721dd96ea0608f2e031aa737e68c8140ca8ac3ad53ca77794"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "78d6d951a2b90ac33da92515be0b8a33da825b789aa21bfa8f1bc9615f890688",
+    "slotRgbaSha256": "e91e0a668ce2f40a6dc268c99c5c0c2c04cc554d76c939a07e08f6784062776f"
    }
   },
   {
@@ -3436,10 +3436,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-pottery-kiln-craftsman",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "65af41a341f8858420067174e5f2c2b26adf536383f6775de500eb24cf754415",
-    "slotRgbaSha256": "64aea6f2a1edf795b9303d953a5bef87aea12d84dbced8c20b8babd1bdce2f80"
+    "gridSha256": "026639e2d228326f62522d23ad0881080c766f9515e555e38d9f82c6d28ca68f",
+    "slotRgbaSha256": "f4762973d91ff9e2d2e96b1cc718c495a46e0ffdfc301accbbb08891dcd5ef78"
    }
   },
   {
@@ -3465,10 +3465,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-cobbler-leather-shoemaker",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "b5429d7e7133508204ed08294fdc1edc6e35c2faee0ed679835b8fe125807c6f",
-    "slotRgbaSha256": "4ce81f603974d668adfa25e841c4a14c7b271f55008c337b25d433921777a68c"
+    "gridSha256": "45eff85fb3a517ebc2e868e1c35db24507fec7d454881580e0d3632031c14884",
+    "slotRgbaSha256": "d20b528cc5c98c53efed993f8dbbbe8129901756198c5c0861611f633f6c464a"
    }
   },
   {
@@ -3494,10 +3494,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-clocktower-watchmaker-elder",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "3d5538f429a669b406d88609db457a69847a43722341b6232b67253c44c734ba",
-    "slotRgbaSha256": "c5955bd019993df661b1d7b47a46136c7071b98fb9112927bde576638f2b945a"
+    "gridSha256": "92b0b88491705906b6733b55ed00a22920b916f2cc38a1735076a99adaf2decf",
+    "slotRgbaSha256": "bc703a2e38bc978ebd854dc305fd5772661409ddcaac2b159f2fe9b0db670352"
    }
   },
   {
@@ -3526,10 +3526,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-inn-warm-hostess-matron",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "c986a7a155bc2c8bf9c943f3eef9643c82f010160f50567da9ef90aee4c91211",
-    "slotRgbaSha256": "383a3f92e77df614390d86b7d8c01b8c4541cbe9275b7e6908a0ef6f2e14c4f3"
+    "gridSha256": "dd642965dd0c162dc143aaece33daf35910115a637bc193c0147e3eb669eeaba",
+    "slotRgbaSha256": "7848d124e3ef8e4cac1d224932de3b7aeac5e9a1b1676c9290350315cc0cbe1a"
    }
   },
   {
@@ -3555,10 +3555,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-town-well-washerwoman",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "e4a7e898fea6a83e4e77d5501e0cd53af51808c4ed6d66beb252705d3dde101e",
-    "slotRgbaSha256": "bc195ccdf7a1247879f485aaca520e733775ed38db29a4c864b0da883b145caa"
+    "gridSha256": "5de01d546e2181080d299fc533a3e3c35db48680f886dfdfa9f2843e502f6abb",
+    "slotRgbaSha256": "21bb8528d2d5787336443f0bdf09f6ebdda0fd0d8a3a1ba939291c3cda8438d3"
    }
   },
   {
@@ -3584,10 +3584,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-orchard-apple-farmer",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "e1ce0ce3432b02531cf359559147e663ba19b6d400a4dec666670d5a73f1bdf9",
-    "slotRgbaSha256": "84e45112c540206b012b6af49b20552001d3b9e621677fc2e33f4574621b25d2"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "41f02e667755f233049361c615865b8e1fb346782d9795f5e8d5fc2e03dcccd8",
+    "slotRgbaSha256": "9b02cffc993d6fe6ff4c46807bbdfda470efd5b4fe24a37b8bec9dc03e32fc7c"
    }
   },
   {
@@ -3615,10 +3615,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-dairy-cheese-maid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7529b7addff87dfb27cec36074279c4b2f50b0ba3a7e71a4c13dcaae1eafd16c",
-    "slotRgbaSha256": "9354af76517f22dd0878f00a014add77ecee95d7d8d34bcbde372bc0bb4ff465"
+    "gridSha256": "5a834bda7d1ed5791bf7778b0170a501766fec0d6461a80832650f9921c40098",
+    "slotRgbaSha256": "2d4f840156c905861cd435d31523ddfd433d9dcde0d1ce760d563d4c5f7a9651"
    }
   },
   {
@@ -3645,10 +3645,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-village-midwife-grandma",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "afde7f19c1bbfbfe8774268a25fcb3e9814f531b5c35f8541bead5c9a7f6be2a",
-    "slotRgbaSha256": "5a7876815f09601e63c20bccd79bceefbae04504105f94a73aa8dfa3ce04c98c"
+    "gridSha256": "d61929f7b403d6bd91ca5cec5ee3c99ca6a6d933f0c61a2eaa8e314cbdb03fd6",
+    "slotRgbaSha256": "b7bdead0e55cc73d8e8b694434acdc713d19d964b3c83b9458380c6a4dd4eb93"
    }
   },
   {
@@ -3674,10 +3674,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-street-apple-urchin-boy",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "110426af93a4861aa3b25c47571ff8ff158a997a5d9a7a019cb8c2a2191c4346",
-    "slotRgbaSha256": "26de19b8f201e867b02abd4cd56c02fb72c63c257b56474b7e40d9e2a57b83c3"
+    "gridSha256": "51b8bc399c2376949d3999e17baceb6ddbdf674ef278017d43cbff0f1eb372a0",
+    "slotRgbaSha256": "b22e69b76e0a65ba25ef56d93243258896aa4cb9d39a7e6430ea8d4f2900b72a"
    }
   },
   {
@@ -3705,10 +3705,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-ribbon-schoolgirl-pupil",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "664fb3b2b44e8f81053df9f98acee4b7e6f287608ad6154ab33ff2593d4efdc6",
-    "slotRgbaSha256": "4f1ca23d0dcd5d6a67280b37cbd60ad2a5f45c90fc5b408ca8efab10e08967d2"
+    "gridSha256": "73de7af182bf3283f452d007bf8ec2d6514ab61b870242036897e461e56e211e",
+    "slotRgbaSha256": "6885032011b7df4d433455f29d3c560fe3e8903f61117e18a30b451c3a1a7bae"
    }
   },
   {
@@ -3734,10 +3734,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-lantern-night-watchman",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "db7d8c031589facd48c050bf8f1ab0e937ced6f65c9a5d5d94ef72975c6a763c",
-    "slotRgbaSha256": "6539511c86ca0e649e911866e49b2e1a617374e1d23a7e2cdcbbf3bc58ba5579"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "14d6abc112e8eacf2e7648600816250a9fda78a3a1289df9ed403298c09cfa9f",
+    "slotRgbaSha256": "6d286050012343559dfcc0dd6c55443fe838061080857266dbca9e87d6ecfdb7"
    }
   },
   {
@@ -3763,10 +3763,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-pawnbroker-antique-appraiser",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "fe4f4d19c838702dcdfe7c631623a46ef7687b119717b5fb9e1dc76268d95ec3",
-    "slotRgbaSha256": "fc68e2c80e599338c056a9f9a5689f9f2f549f71f853965dd3d2d4e39ae999f9"
+    "gridSha256": "5ad4f4aee982b81677fe9adfd1a5a0917650c711192b736ccebc34a1a61c94c9",
+    "slotRgbaSha256": "3f97a597941f17b79c806cb7a2ce4ccf163e9372a009aac85c6ac40249fd5119"
    }
   },
   {
@@ -3793,10 +3793,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-honey-candle-chandler",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "b90d9d083214e2029a75e6c7b59ca4f8c5c9935506395e86dddba0e50c7766d5",
-    "slotRgbaSha256": "b4b4ff1ffcab026d538869e7ac2656bf635d00c2a4770fc521e7196613d47450"
+    "gridSha256": "0fdd9b8850222e3aef910aea51e2ffa03ddc0f34c3807739676bf0a89c8f14a1",
+    "slotRgbaSha256": "ae20a19fe80ce8ba4b4a9d2d56b3b8a9f15ef9233d8ba99630ad2b5faf228690"
    }
   },
   {
@@ -3822,10 +3822,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-stone-bridge-mason",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "52d2c8b9391e816873e34f00d84462e3af6aafa2a66ee5309659e26499ff3238",
-    "slotRgbaSha256": "49b6c6c039c99a6d2bf74dc7480e6253ace249fa28c4dc3941e9e746f6eac9b5"
+    "gridSha256": "b66290f3c274df73cd866a3566fdcfc965e2de3db84cabc9caa3acbddec46cf4",
+    "slotRgbaSha256": "3f02ffb410bf7331db4183614b9b55e081e0a7ac464158134a3c17e8f5eda1b4"
    }
   },
   {
@@ -3851,10 +3851,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-herb-garden-grandpa",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "94ba34efb72a4eab1c995ed8077f4f1f419b51f7fd681c8333b770194b6df2c9",
-    "slotRgbaSha256": "c7ca9cd3a274fd180d068019598a3c0355a40e9cc81f935e79480ab1b8a4032b"
+    "gridSha256": "1497a34530f574999a8ae79777bf3b54c97ed9e2d3ef5252bdadafc5c7323c8a",
+    "slotRgbaSha256": "7fd739f067ae258ce26b1149839120f166f506e643dd422934052b82dbea7219"
    }
   },
   {
@@ -3881,10 +3881,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-crimson-lance-cavalier",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "93778da5284b1961e730e9bb3c209a794326f02fea08db8964e2e7e785077658",
-    "slotRgbaSha256": "004e6e3e16b8908f67393749b49ea5964570c9cb666bc2fc57575d0886640b07"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "2adddcd48c7bbad88fcdeb2fb065af08e3518601c4a96b2dee27df0218f59e92",
+    "slotRgbaSha256": "cd3865fd21e27397965d9b6269a4f24bd7f585ba9b315ee39967c9de6f88a21f"
    }
   },
   {
@@ -3910,10 +3910,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-silver-shield-hospitaller",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "8310300e5aa5cf1a3b256759edfb86e777baa4c742b24f517151b0712893fb83",
-    "slotRgbaSha256": "4dfdfa2290c8351991afde58693cb30dc3d9ee367a636f01117c8d2892be7eaa"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "de02aa12c5435a19d1efa505897768dff1e5ef9d586ed87c05a8f1159cc0c71c",
+    "slotRgbaSha256": "6132d021cd6ceac388b04715dba0a069d2709cac142be1dcd3c74ef8c270e5ca"
    }
   },
   {
@@ -3939,10 +3939,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-emerald-feather-musketeer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "5436e4b0e69b8d7f1d1b16d44fdfa994aa5213c9ef659ad714746f66e30e1293",
-    "slotRgbaSha256": "b8bc1ff4620c9a7437983004731d801d97c36c0aa8f8f4c11b757ab14164fefe"
+    "gridSha256": "6b7d449f4b5490d9f7e47cb8272c3490cfa56f080ff76d4d911e4dbb10163681",
+    "slotRgbaSha256": "dd4bdfc722714fc326c06c04542aa9a42e6995f14dc84cd38e9b6c0b2af2cc92"
    }
   },
   {
@@ -3968,10 +3968,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-royal-court-chamberlain",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "f3c16a63dd7061c264927ea467d3cd54390e24c808c801b2a656820969b260a3",
-    "slotRgbaSha256": "d5bbd3faf2cd9a8e8cc90593783645674778c5c5313a41a4ed00079b178a6614"
+    "gridSha256": "aa1aa0c5cd5451bf791e20e4d9698fdfd01d13f7ef8c8df1b7de608b0d111430",
+    "slotRgbaSha256": "3d86a7fd23675481011dcf6289350d30ae7ccb2a547aacc5a861c928dba176e1"
    }
   },
   {
@@ -3998,10 +3998,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-velvet-duchess-noblewoman",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "32cb6e91e63368bc3ecc243d20d6c4220f04725bceeb81e86ec8cdde24083d27",
-    "slotRgbaSha256": "a5ecca79d0d1880ae7f016aebe6b4aebec7cf57a8c49200de8e6ea238e37dbf2"
+    "gridSha256": "824cf5669376e66171b0ac3a0d28aa05f3179b4395ba5bb3ac96581dcad47ff7",
+    "slotRgbaSha256": "1974b31dc1d69329ebcc63fe9d63f40ca4b3b818c904f955d589697c9089633b"
    }
   },
   {
@@ -4026,10 +4026,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-young-viscount-heir",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "0839811bbde30e31684c305106759fcbf33418ad4d6e6c4df6e217b23e47e3d7",
-    "slotRgbaSha256": "6e7c4f1db4296d94e7fa6088930586e8fc940830773a10e1895c7395f2b05ccf"
+    "gridSha256": "12e6c6cb75d7ceafed758ceeb88c1bdf4c5dd43fc0ce35ce9b11c59771eca560",
+    "slotRgbaSha256": "7b857945ba6188ed62539183e4995c6d83eec90be5988d92787439db9278f67b"
    }
   },
   {
@@ -4054,10 +4054,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-noble-governess-tutor",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "37e43a162a872880b33229015675580134c713b35a4f46289d89055b93f75922",
-    "slotRgbaSha256": "f2502db578f3a9cb4303b09e491b70883461ee98772c3b17ed91335ead69f137"
+    "gridSha256": "023006d8f5a483c8f46647f96cb8cf3dde4cfda465d50321a422d33dfa973eb7",
+    "slotRgbaSha256": "e357355ce20b8be2d4ae178b93d33eca292f4f7df707321b90698ac5502680c4"
    }
   },
   {
@@ -4082,10 +4082,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-castle-scullery-maid",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "dc4cf232079988ac2993fce532847e9b39d936e4f2556c8235871092fddf9509",
-    "slotRgbaSha256": "17dbde6db4552e450ac1800ffe3795a2bbf81194faca94b1d86f52250d8e2453"
+    "gridSha256": "9100b7ebfbc85cffec3a4db9c559e588ef1f046b7d8513792952e107fc874148",
+    "slotRgbaSha256": "98479fc7165035a408e8c3a84b7580d4b8a9ba059e838cd0c17edc95c50b3d2c"
    }
   },
   {
@@ -4110,10 +4110,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-head-housekeeper-matron",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "831a3934e96bf18034f9fc00939da7de57b2070168eefddca26c7d6947968279",
-    "slotRgbaSha256": "a091057403784ba452b075308f2d6d4bee8ce722691a08fffaa483a142a4121c"
+    "gridSha256": "b97e3be457e2c91a4388964729eb04fd1fb68e9c9ab2d220e3021e4865a5b272",
+    "slotRgbaSha256": "ae8e607a530e669d4bd9b4af0069cf92993bfdcb7b1fcdd68f4541d030b829fd"
    }
   },
   {
@@ -4140,10 +4140,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-royal-treasurer-magistrate",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "78286774a837bf9f1bb6e8b9076524cc0168312f25bf04357466466e2921a6c8",
-    "slotRgbaSha256": "9fb3a7744f5aa8260a0ba1c3efa66bf7a2d06d802342da65dc965548cfb56a8f"
+    "gridSha256": "a5f1d3477358292767c30f8fbd91791214cdd49bbe8776acfcca2d91b575cd4b",
+    "slotRgbaSha256": "33bb66e1f2f15f9cbb4ef3dfb00f5877f3a1ec9d34dd429d6a38072b490576d6"
    }
   },
   {
@@ -4170,10 +4170,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-guild-master-veteran",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "0b0af092495d35adf9949b579a65675195fc193635e86a8b03c891cd7513891e",
-    "slotRgbaSha256": "7a26cb904f67a407835f6abfa0444a31a792b338ca320ddb57e6f3c316adc7a3"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "e4ebb35bc2e6a9d0daf1afe7e1e0d7fe168d3ab63734815840d4bbf4aeaf4039",
+    "slotRgbaSha256": "1abe77b77e0889dde760d68ea9ceabe913a39ad611f0cd289f4e8d83817794ee"
    }
   },
   {
@@ -4198,10 +4198,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-cartographer-mapmaker",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "58f7e2dfc72ba193f14fbebc5158f9f91f3d91dda7d82650d7310f59295e7ec0",
-    "slotRgbaSha256": "659ff33e2ac7907b110646468d44fc072f06f3f03b570e72a00d09b89f199a77"
+    "gridSha256": "02f6b75c5b6c8f782e022fdd273c898582ab66a9a5518db3e7d48e8ce451d9a3",
+    "slotRgbaSha256": "b3983a8b285d7fca479a33b5c5735502e44279759b9234a5007f32cf087ef742"
    }
   },
   {
@@ -4227,10 +4227,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-carrier-pigeon-keeper",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "6095e074698996ce3c866c002267e62db3ba1c085bdea1d89db6b7b0f712fcc4",
-    "slotRgbaSha256": "d91ccf22c25ca633548a5f07d812786756e2944ebe2f5ca82e176a0e394c785e"
+    "gridSha256": "96725b62d0fa7aebf7d19b8cbff8a7df8f5d7b1bb908420b913b2a2354b2b7cc",
+    "slotRgbaSha256": "a969e80d8323dac67df38b2d2027a21a1d8eaa6c3212e1532b62799e907ad624"
    }
   },
   {
@@ -4254,10 +4254,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-royal-falcon-huntress",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "77543d3fab740bc263ec359cd4be4b1360c541af369b045e1ca8136534532bf5",
-    "slotRgbaSha256": "c13279b4fc11e1b34524c72bbeff57e6d327387bf2a345121d4d4ad52bf9dee7"
+    "gridSha256": "f87771eb18107115de270c08fd1e9afd5df0bd2b80a181632287448c68809a6e",
+    "slotRgbaSha256": "487e6a839351fc056cdd20239b73b742c1852ff1fe038c8c141a7c8454320a39"
    }
   },
   {
@@ -4283,10 +4283,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-prison-iron-jailer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "64ad069f5d1d923a7efd6900b4cfb8fd0b4e0e5ca1f16093ae78c7ff1ee0fd71",
-    "slotRgbaSha256": "07b3ba5a4755abd4e5b2e0e983bbd17f4a8d00c429fb0cab1979df4eb23fe642"
+    "gridSha256": "165a57a3eb8f0210ffd05e997e582b54bcf954bd695a385597c1287edb54b1f4",
+    "slotRgbaSha256": "f80c451af3331da013fdc6ef02a55f009b7bf538539897f9a5fef63afabb1859"
    }
   },
   {
@@ -4310,10 +4310,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-tax-collector-bailiff",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "8d36793b2d7ba8dd6b619254989fd6ed86e24b9d72a20476a135895c095416a4",
-    "slotRgbaSha256": "74ad68d2f0409c4116a8f0c5758140535ee298a4d930e77c2f4b6ba59557dd93"
+    "gridSha256": "634a855853713c5af719daa8cb80b0a480867b44bbf124b316a501bd044196e9",
+    "slotRgbaSha256": "cca07cf638b1369ce9dad74175edc0e8c55e90484ec9c858efa17ce5054c0b8d"
    }
   },
   {
@@ -4337,10 +4337,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-court-portrait-painter",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "a5f2105f1770a88a14af88565e1221cc1a9ddb5b0fbd380c1e0fa0b621e930d4",
-    "slotRgbaSha256": "77bc0ccd4eb8fef2a8d9798851c5f01ea40dfba10a85c30f45cdfc8272d3e0b0"
+    "gridSha256": "4aecda454c34904bea0d75aa0e182ce2236c90f5e7b8ebc91cefeb4cbfbe651b",
+    "slotRgbaSha256": "0b1dabf74ed3a590492ba09679804f227ae7323913b78f98c5ae77591bd72d8f"
    }
   },
   {
@@ -4367,10 +4367,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-heraldic-banner-squire",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "682100e972b67c870c85655fb7dcdb3a34ae312f02bfb5470b00077dfc7540ff",
-    "slotRgbaSha256": "5413d013f74e5da2146124b676669a7a81205258bcfee863c1062c576d56fe21"
+    "gridSha256": "44cc4b5afb4ef0c5504f5d05976e4b71fde3c9719daa8d09953422ac923089a4",
+    "slotRgbaSha256": "1941011e2a192debed4c3b40c39b6154c33f5f3c6fce90164187beda3db741eb"
    }
   },
   {
@@ -4394,10 +4394,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-emerald-diplomat-envoy",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "4bab33177ab84c981ebfd1101c43760b74de9eab8987aacc0d9be95ea72eba5c",
-    "slotRgbaSha256": "b3a0d9447417b57813790c6949c6866e0aaf81f1e547f71f18e5df02d89b4970"
+    "gridSha256": "503816fd3053d46c6716ad92a9bb105a596655d9fa2a04c67ad83f9479879bbe",
+    "slotRgbaSha256": "56a507dbc0a1b04041a439ac0e852660bff7c7e1cfe363ee6a45e429af5ae276"
    }
   },
   {
@@ -4423,10 +4423,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-ivory-tower-chronicler",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "c3bf73875c150e59cd06172064a0f5b0ba69779974a9cf6eaf3ece2103322797",
-    "slotRgbaSha256": "2b9e50bbc34ece9f5d685297a56c25f7c8afd48111991b7a3455456f4d927052"
+    "gridSha256": "3d181608e533201ad082bd5a72c111a9152642d1533692f6fa7351ea67034c1e",
+    "slotRgbaSha256": "fbb8e6e8b00777df42e69687c9a58831ca0e8c978fd1c2f3aab53c5e80a95efa"
    }
   },
   {
@@ -4452,10 +4452,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-bounty-board-clerk",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "1624d6225582e8c9399789845c39a4753f3a1ad49954fa0e92ec8805d9f52645",
-    "slotRgbaSha256": "dc967c80f8f54bbbf0231337e2fc1e3c7123109c6e9d8edf13d31a2e3d568d1d"
+    "gridSha256": "c47472fd4214fc6e341df565cef92d8acc192595cae2380959bfecf48167ca97",
+    "slotRgbaSha256": "7048dde36743def23fd1fe42eed99dd098c6f634f55f4f06fa225e14a87e7502"
    }
   },
   {
@@ -4480,10 +4480,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-veteran-shieldmaiden",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "d2e8cbb74cead05a3189149282aa4e399165fc42a2eb17f1477e1eaeb8298682",
-    "slotRgbaSha256": "aa9ef0f4660ae97ed3e9668d183abf225fd5840689e7c0ac42d822e479544cbf"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "ce6679a2675cd88ae9f1bbd3f05962f8d4900079f64bdf745055d4516e102013",
+    "slotRgbaSha256": "83f4dc88e0c8f187ae72a92124b8ad1c43b70c602d636e9c88bcded1294150dd"
    }
   },
   {
@@ -4509,10 +4509,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-royal-gardener-topiarist",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "021a867a88b0dc8b010423da180fb30be22b3ccd0ef9695c1a7e40f18b652af9",
-    "slotRgbaSha256": "19e49209e8f070a7a5af4397c759cdb2e7bdb1c8af90dfb1e6f3eccc4bb55c72"
+    "gridSha256": "f8d556b5e67504a95957d03c504cb049207f4ec9e7b012157f7c60dc5455a85c",
+    "slotRgbaSha256": "a9a18b362ad152b1da983d0d0c9b8a4d1f6790b1c351d94f8c073d43dd1c36ad"
    }
   },
   {
@@ -4540,10 +4540,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-retired-blade-grandmaster",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "eb4d36836a55e2f878419f8cde96c11c44b51f26f1942658fbefe98fc3b74a92",
-    "slotRgbaSha256": "6fba8017e83710bec056eeef9b3610c44c837305a983d5cf1e45504f88b000d5"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "791f473c49ae0160b929c10961653b842c346c6b6139959a9faaf9c3d0033ece",
+    "slotRgbaSha256": "a003291c8c0e5297c01c434280f424e29979a4602a5b92bcabeb5c57a07bc7f9"
    }
   },
   {
@@ -4570,10 +4570,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-dwarven-brewmaster-innkeep",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "e864e32bd8357296f41d1871ce3943b8f50a1a2e1864455b4d3d1ce08fd11a8d",
-    "slotRgbaSha256": "750d8bc3018fca5d3224a259b309c0a02cebfb8829c15e1e8a79f77025c54ccc"
+    "gridSha256": "b68d15556fb24a9f40bfd337697a8947cd49751e8db3415eed135704f3c66d4e",
+    "slotRgbaSha256": "899e4017e3cd158b6cf4f17c813650de657f9fd7c8d2c3a8e242fd3d64cfe823"
    }
   },
   {
@@ -4599,10 +4599,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-dwarven-gemcutter-smith",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "f595ed435653eb8db1e1df95f257438237fc79dd4f8a553e5d2034f92ed09068",
-    "slotRgbaSha256": "584cb616d2afd7ce8cad8eac33e18f4613c81d830851d43af16593fbd9b1ef51"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "865cc5cd5f4597738288323d8ed9a8c94f5b260eb8f6f9698622de147a2bdc15",
+    "slotRgbaSha256": "e091c1ed399b53e5724b2d2f7b8034bd4b33241a4a39c45007a8cc62e9b2f617"
    }
   },
   {
@@ -4627,10 +4627,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-high-elf-moon-enchanter",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "b92b5aa1e913e84dc18a668865be6ea225ca22a2db9b85b98bffdcb90ce31c6f",
-    "slotRgbaSha256": "1ce99c52ed8444e9aeba53cd74e55571d79c9c645f09a34eb4c33da0a7c01a66"
+    "gridSha256": "31b01713b7ef0210752e467f677c4d2fb33ce0442c25bc4578071722fc0166f1",
+    "slotRgbaSha256": "2209d5b40659c8c1dff2365a8f46ea1c3ab3a6a62b2d46b683a76a8cc678c559"
    }
   },
   {
@@ -4656,10 +4656,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-wood-elf-herbal-warden",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "8f9d14b44f3f5bbe8db69291fbd2f020e6fa19b988704d81307e88a0654cc5ec",
-    "slotRgbaSha256": "c4a02bfab86994c65ef2e4686ed28cf9bd23bb6102dad56ef1765bc223133d62"
+    "gridSha256": "a55f094b1c269cb8dbad5f0e8a0e347d2ee5268672a5e7a09693c8a5593769bc",
+    "slotRgbaSha256": "1f618475b627e269ec89dbfbde8659a3b967b00d25ec339f26e14832a535b6ad"
    }
   },
   {
@@ -4685,10 +4685,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-halfling-pie-baker",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:2",
-    "gridSha256": "f019e6824c291da77e77c9d85c9a193e503bd1575083392b3325b3263d40f0c1",
-    "slotRgbaSha256": "7dd8d4c81dd6c4b1a242a95ca4923b5c9a210f9bb2820145e8b25c32432dc8ba"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "28481ef5bc35fd4cd414fde84269bb44b6a487b5f8a91f245861d2dd57dc7ac0",
+    "slotRgbaSha256": "332b7dd706046fd07f2512c2e4adae99391e96375903fac68bea294c02f83ebc"
    }
   },
   {
@@ -4715,10 +4715,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-wolfkin-tribal-tracker",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "d27b7066639e304a33ccd9e6d0017a0f6f32c6e0efe1202c68e06c27ab24e415",
-    "slotRgbaSha256": "02cb45306ce81ba977bd49442277f99bdbf2363a7f7e643504185a78eacab650"
+    "gridSha256": "0c43baefac2cfe4f8042c781b87fad185c0c146816774e1738eeb2c91bd5f01b",
+    "slotRgbaSha256": "acc2069ed7f40553c41b14732aaf59f574cee7577ed0f8a5936e5fe477761125"
    }
   },
   {
@@ -4744,10 +4744,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-foxfolk-shrine-mystic",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2d3d883bba708f52116c0d911ea4c19f9e3a827d3cdb8b245c1b2b8914c80129",
-    "slotRgbaSha256": "05e8cfc11ecd98765a395067c62682a18c7183b55d4ebe777550fed90afe1746"
+    "gridSha256": "76621dfb6f24deb0790b3dd2b4cf1cfaa7ab871724a0a258c111fb95c4bad91f",
+    "slotRgbaSha256": "6b0b9d26d91170833b921c0c31f870254a241f0064a5dbb9fa822ff576e8992c"
    }
   },
   {
@@ -4773,10 +4773,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-lionheart-beast-brawler",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "a469f9d6258a596596581d93c39d38e4f610ae382951dad96e27c00931382efe",
-    "slotRgbaSha256": "3e7095c3c1a1078a8a945fad2d56cd7d901ca8d8c09d32e493763486bf76f498"
+    "gridSha256": "81056ff6d6613ce662d4af635deae8127079ab75181d7b7199d09b67d27f10ee",
+    "slotRgbaSha256": "63344a5327388314b2856f0d9181cf26405a91af541df94bcd7fc3f934800d1e"
    }
   },
   {
@@ -4802,10 +4802,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-horned-tiefling-warlock",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "34f04e82e550744bd34fa66c2f337b605c0143e593c740b7e0c61cf5c2101589",
-    "slotRgbaSha256": "7d5be095881e34a58a41c04b4a50c14e0e4020f1de7a8ea4258c41334daa7c61"
+    "gridSha256": "a6bf407c8a275350b1141359f6e86ade923e65c5d9787dd8105aa8a8a53c2cc7",
+    "slotRgbaSha256": "ecd8db51b781d0d10c01147b26a8f1bc338fa75ed5c60639394d649bc317e2aa"
    }
   },
   {
@@ -4830,10 +4830,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-astral-rune-enchanter",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "38776bfa75b43723f88ac43769444a0ca6e3db2bcdb9e50fcacd454877b23475",
-    "slotRgbaSha256": "d75910d1d034499bcb52f492cb3a3893ac3dc963cbe20af73dbda0cd1c638886"
+    "gridSha256": "41d18b40bbded4d2b18f12321c3b2cf3fe4c26ddc026d35b881559699ac3d4b7",
+    "slotRgbaSha256": "3bcc2370eba6ba7883339835742c989e02c094afd916d106b3800051d0803dff"
    }
   },
   {
@@ -4860,10 +4860,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-alchemical-homunculus-girl",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:2",
-    "gridSha256": "105e34fd3ed5e1546168e9a71c1daa1806088818f472b034c36b30a170a35470",
-    "slotRgbaSha256": "14940302b07cf483eb8c87df53df15d4f2ec775e814fe35bc6f4231405e19fd0"
+    "gridSha256": "1f228ae6ccd7c9b183e9b68842d63ddce751f2d53265ec0f64456247447d33b0",
+    "slotRgbaSha256": "74c9497a8be8f809b624dbfbb0d46ac05fc127bc2f9f35c0ca01e8748bbf8cea"
    }
   },
   {
@@ -4888,10 +4888,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-abjuration-barrier-mage",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "6e78b24c80b089e32819bf49a79c3f5b3ab5feee5c0558c9ca0621e21c851f26",
-    "slotRgbaSha256": "ba7b6d3ff8cb400c9437c1112acba657d1a4aaf78b6079fc6d7b884266db1354"
+    "gridSha256": "aea370f914c7884311252575d76922e518c0c0e1f91a7f5fb193eceda2816659",
+    "slotRgbaSha256": "871278fe6d1c2a3233fafe131d29f82571a1d2c031367760584f2ef6a9747ac2"
    }
   },
   {
@@ -4916,10 +4916,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-verdant-botanist-witch",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "67366083a795e3c86415c5d80cbfb3d5f9778c7e183f13d05d1bb696960d6585",
-    "slotRgbaSha256": "45af2db8031eab93164b0d13f4109ed0810630bddd55258b1989368bda2f4259"
+    "gridSha256": "b3350613ba0a5a3fc70f58cd26a3812c1a13599424d574d94a841fe2b142398e",
+    "slotRgbaSha256": "ee2521f004aa23b82786d1efd5d12931612bb1c4b2f7a5e18ae03ae39a4ebed9"
    }
   },
   {
@@ -4945,10 +4945,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-sun-temple-paladin-elder",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "49c270ef5b5365912d01432fba93011f58aa9834913089b59d773e422141e6f2",
-    "slotRgbaSha256": "491b2335b02da73554347c05a76919d2592e05206884b6d1a5599f9ab3f46fd8"
+    "gridSha256": "dde4cc2a27819d659d4668858040887837b8efe953939962a8c31ae9c5fc9d13",
+    "slotRgbaSha256": "f6c691d7a27685411605e67e0974f68c24eab3618d8688fedebc7a09494ee260"
    }
   },
   {
@@ -4973,10 +4973,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-cathedral-choir-sister",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "ca7e44ac3227316788f98d17fa5206aa97f2fafeee8236d756d0195f68165c8a",
-    "slotRgbaSha256": "79b2a29856a478b5f83b14ba35bb90ee89d421fae2820bbae650a36b5cd3c901"
+    "gridSha256": "c8d56ce743832fa0a0f7af92cb78d906781497c30ac963ea533ef2e7020a4833",
+    "slotRgbaSha256": "f46bda434bfead6f9d581e7ae3a1ae7bb2163809172673a1903df1ec3f1a1d0e"
    }
   },
   {
@@ -5001,10 +5001,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-belltower-blind-monk",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:0",
-    "gridSha256": "7890c6b7b46cf74e52ce41d8df89f85d6e116f57521a5e49164a19f57382c564",
-    "slotRgbaSha256": "a48d7e5f28dd4279164a37a2e158f9c75dcf554e5732ec51dd21ca47b25b03a6"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:broad",
+    "gridSha256": "1472947367b363edee09c8e84e4c9fc657c2740fbead0f37fa495431136f573e",
+    "slotRgbaSha256": "fef799dcd7e2964b651bb805677a953af9664c056b6014ebd2a849c64fd2965e"
    }
   },
   {
@@ -5028,10 +5028,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-crystal-diviner-medium",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7e450cc25a51702137e8bf2147a42bda2076c2eb255f3c9469d2dc9587591c44",
-    "slotRgbaSha256": "2029e5b61fd78b060db423c93ed89514a326e37396beb842a403704a4c8c0834"
+    "gridSha256": "02040d0f783048fca0b3af1461d05b0c2246b1964ad1775bc5b2c15cde0bddff",
+    "slotRgbaSha256": "11a148026a463e98bf5ad5f0069ed7ef56258528a88ec60b3a09f9ccc0edf604"
    }
   },
   {
@@ -5057,10 +5057,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-scroll-ink-calligrapher",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "a38f8d85d77922003219a03a87b351841df3b405f22f97522171c048fc806038",
-    "slotRgbaSha256": "b2ac6b7ff290ee215a27d6284af9943bbdf34ffa97381b95da7a5b38d8440c20"
+    "gridSha256": "57d71551348e0da567d6b5e37d4a2dcb95136439fa3b156293b7e9e2229813df",
+    "slotRgbaSha256": "4eb652bf7fa97a40f748bc552760096c108549838a94d97e5de3848111f7a6aa"
    }
   },
   {
@@ -5087,10 +5087,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-wand-crafter-artificer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "45bad9ad11e3cd4634f0be0cf7ebbb990b93492bb48ec18d4317deb2b9877941",
-    "slotRgbaSha256": "a53138a3a1fca3bce6b9451006928e3ac640ca5c30f301b0377abab27f9581c5"
+    "gridSha256": "aad40cbdca806845bd1c98b24136e97bf545e1e3620155ab742d773004a7bb51",
+    "slotRgbaSha256": "fef82ca449d6359dab2bc159c3fcdc6926882a9c18e6ffe6d7e2db5710bf771b"
    }
   },
   {
@@ -5117,10 +5117,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-golem-core-mechanist",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "82eb8a37cda09dc2c7fb1405f15b9511a496da53e24592f87493adaa2193c9f4",
-    "slotRgbaSha256": "5b085ab2d19b368f43c0806a9d589ffc98f52a3725d9f5cb408add7f5e865051"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "d7ac6dc74a88b8e49b450feabae71d948bf1452a83fa3540d8a61cf94c5d5743",
+    "slotRgbaSha256": "a12fd8a6ee5a5694de6068ff24b70131822032b6dda504a760baef19e7cd0db0"
    }
   },
   {
@@ -5145,10 +5145,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-harbor-lighthouse-keeper",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "15f59a2b919bed2dd3e9c95f881968995b3fec732a9e71ba595c5145834edf43",
-    "slotRgbaSha256": "9ea0f1714369f58fac0e21b3c11a5e7778af27089769da7e1a260206179f1670"
+    "gridSha256": "706a3d0fe818ebc8d6f78f3c1a7cb04498a24c031f83d964c975c44081c230e0",
+    "slotRgbaSha256": "90ad213959c94469c04c583beb6eefa9542ea045270dd3a7f95d5404d22db2f9"
    }
   },
   {
@@ -5172,10 +5172,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-ship-quartermaster-mate",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "8f313d3a8fc0513c166c1bf333e242797f83f29d72155cd6b42b8ab29bcefa5f",
-    "slotRgbaSha256": "699a10d332fac29af66e634112ca6f1ea13016877b78083bcd721bc03274903e"
+    "gridSha256": "2ded4521bdb61125b452b76eba432309def359fd81d2d813e5cc9ed1a492d884",
+    "slotRgbaSha256": "004003592d3680bb2c8a36fa8995f2a75b0c29bec5001a6b810f92230beb8708"
    }
   },
   {
@@ -5202,10 +5202,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-tropical-spice-trader",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "524098fb4af70d3586e25e3c7cd7efa8f2dd77dec0e16b67eff73f4de8f5dabf",
-    "slotRgbaSha256": "03f2e927f9c129bc2b974a1c2da73e416da9aa1daa5b8f3fa66123080d2f018c"
+    "gridSha256": "74d912b46628b8e80b956f94bca5ab648b447dc6f044cdefe827ef745ba18eda",
+    "slotRgbaSha256": "f0f7a45d7d8ccadac8e75912f53d5d1e096d0718c7a608eee50cfd071db8bb80"
    }
   },
   {
@@ -5231,10 +5231,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-wharf-rope-netmaker",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "c00952c43657d37dfa3e2e2ec25c96610adf56452ebb35968f167428c6c0eb24",
-    "slotRgbaSha256": "56c3709b6782a31fc8c3a401a36448095346da53b45da973f6a0bcaa8d606e02"
+    "gridSha256": "87e4d62b00be8464384719421bf283fdb3aa6b9acafdcf6d921d6f5354a711e5",
+    "slotRgbaSha256": "fc0a868ea88cc067d91ff73b2615d332691273e0db869774827a973c2dfe814a"
    }
   },
   {
@@ -5260,10 +5260,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-desert-nomad-geomancer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "59583cd434a514c66c60380462611e86771951355c7256367d3b727a5f66600a",
-    "slotRgbaSha256": "bae0b391de4e759d17bec53b0acf9ec023bc658ae3351cb93100f6d8b9bc5a82"
+    "gridSha256": "e9bcd868233fa82a12d823004b6a4998ad48131a5a330452ac73ccd26d1fa19d",
+    "slotRgbaSha256": "cb9d34c7b8c96b8598706457f42704af61a8568cce06c310fc60250a3b1257ef"
    }
   },
   {
@@ -5290,10 +5290,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-sand-glass-merchant-lady",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "4525e9a7d5e4e90a78cdf0b020b35290a17e01e7f35204f03ebbc4f311163895",
-    "slotRgbaSha256": "e6fef86c86b0cec29ba58fcddd66853638494c6d2854efb23086600f6812da3c"
+    "gridSha256": "fbc22f50dab9c555d1b34790e287c04f6f559937ec9ff42f3a9287bec1335417",
+    "slotRgbaSha256": "cb4b3f954bdaea0bc981540fccfc1e4080c76259abb8f24f528ae0a683b07f3a"
    }
   },
   {
@@ -5319,10 +5319,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-golden-bazaar-jeweler",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "9959a0cfae6fd32c71aec0de71edef0797ae1c66d709f4533621b54262347965",
-    "slotRgbaSha256": "05668351782a671417785dcf8fbce99a2465e989e7cb04df95d8fdb41ab9a392"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "9fcac75cbfd5ddacf34119931933c3cd7760263577bdbb92ed1111f9e6898be5",
+    "slotRgbaSha256": "9bd8c707b6ba771f94a967f6252d95928467696bd4ac9cc2b49e03e6445b3c46"
    }
   },
   {
@@ -5349,10 +5349,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-steppe-horse-archer",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "3f2aa9288ae4f857ea4e14990d40818552be01433fc37259d7ef693a94d18c6c",
-    "slotRgbaSha256": "02646e4fc6eca18118e27e9bb0693d7dd4f980a56849e71bb483982b0f30ce63"
+    "gridSha256": "da0441d3898d12bf592876fc7ee26b5ef350d43ff691187d59dcea614768c3ef",
+    "slotRgbaSha256": "bda2ddbbddad9d499bc00a7517e00306224fcba94147245eb4759a2276e8a5c3"
    }
   },
   {
@@ -5379,10 +5379,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-steppe-eagle-shaman-elder",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "daa0b1c796764d9f01dab16c01d280c7f86accbfdcc3019208d50052241e6670",
-    "slotRgbaSha256": "0e289e06e2b7aebecc9df43b9e4ada8920b38de433a42911de6cd8ce16286fd0"
+    "gridSha256": "672e4f5d981604532979f05b2766f171b354c7191518ebaea0e529d33b154b25",
+    "slotRgbaSha256": "e44bad35db327103fc3153a75a941510d407d1d7941ed3d6bf3595f88207c0ee"
    }
   },
   {
@@ -5409,10 +5409,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-northern-fjord-skald",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "868dee099d186e4bedd53f82a2fb9688a40794b643c2f58682424cfea4485ef5",
-    "slotRgbaSha256": "93717ac8a8b08b310d83e566f795169f62c2c674c025fbef38a045d01b235cdb"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "fb96451c7effa484534a3a70acc98e217a592875853a859f48675c640a8f2841",
+    "slotRgbaSha256": "f72670f83a24af742923edd7ecd2b8bd446eaa6b04badbfc5de989823e8f8da1"
    }
   },
   {
@@ -5438,10 +5438,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-frost-fur-trapper",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "0a3aff414138891dbbaf6c04c006e27b2c5094525127f55df2c7aa778d7ef543",
-    "slotRgbaSha256": "d6c315d72581eb80ea55700a63bc2049f5c6ecbf8e6e7e7cd7d545eb269d3eb5"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "0b6b87db2d70039e5cc243cc5fd9050486e300e6908879925e0e6fac84bccad2",
+    "slotRgbaSha256": "7162155bedd815332fa8229272a43eb615fe2bac7fea5ad2e63118a0d1d91142"
    }
   },
   {
@@ -5468,10 +5468,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-hotspring-ryokan-landlady",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "71a6794bb6ec2f556a3e6b7b0da107fec3432f19e7ea71affbe0ea321b3e6354",
-    "slotRgbaSha256": "ce5c86ad0ad14ac6178aa7c43957de3371d6b1b1dda52da7209cd47270f64307"
+    "gridSha256": "adadd0a5d70b0b758bb1235a3827ad798cb98309f62cadb132e915dcc0de9a9e",
+    "slotRgbaSha256": "66c7b6a60577dd28e288302e7b224dd30c2b7bf01dfeae0200ba2a44ffbf135e"
    }
   },
   {
@@ -5496,10 +5496,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-bamboo-flute-minstrel",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2b7f8c6664776de818fca30674e687659a8382de5e7797c4e0c726ab7141660c",
-    "slotRgbaSha256": "fc9bf82fe5279e6cd4eae11e4cc8cb3f86d62d0b57ca825c92361833e2f294e9"
+    "gridSha256": "7f437e3aea88177af7217202937050026797182904c0b5b7952ceb719c2f041a",
+    "slotRgbaSha256": "00c341963bc4fa634dc456e4e8ef194d4c17780b380ba693af341bf6945da92c"
    }
   },
   {
@@ -5527,10 +5527,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-imperial-jade-mandarin",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "da976d6c308261e18042bd38d76256bcb6a920ce7c145888a06737da348febc7",
-    "slotRgbaSha256": "8229bdede345c3fa2baa14f5b0a4b8d7b6cc8205e57d1acbbf2e38f46de40b8e"
+    "gridSha256": "715b7063263fdf3dcb517d93073af0891c20db5a95eca56e3ebb76e33b5aa23f",
+    "slotRgbaSha256": "eaf4f13a21eab90f48c148af7a9331cb14f52a5d835dafefb85f591c5dc72b7e"
    }
   },
   {
@@ -5556,10 +5556,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-crimson-spear-ashigaru",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "ceb73e147233486257b8c0c5c8f22d1c905352ff86eb016b37212a9d298f1ed4",
-    "slotRgbaSha256": "9175fbc653addcb0d0e9cf8cd74bcb3405f289af584ac822249679d1df997d75"
+    "gridSha256": "6e88c44200c5bd37f106233fc14b9ef28ed4832535feeefc1b9dd92c4d370030",
+    "slotRgbaSha256": "fa033acd37d998433c73ba22a495d1f5a03fa4a78ba8a744dd9371492f9b0e7a"
    }
   },
   {
@@ -5586,10 +5586,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-silk-embroidery-weaver",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "1a56d4d53a7266870d52ddbc2967218e986a6fcf79b505ce54395a0b3c26fd2c",
-    "slotRgbaSha256": "9347f30bd842c0bcf0167d26c19a8130891384d5e1049597b794a99d34dfc8a8"
+    "gridSha256": "e68e1950f613e8d107ede0850a5e9104ad6e524ac77cdf48eb9ed0258d0421a6",
+    "slotRgbaSha256": "d9309f2f181a3bd33eb1b99c8731dc86d6f9c4f1946f2a0750970923560627ed"
    }
   },
   {
@@ -5615,10 +5615,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-mountain-tea-porter",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "998c472294130268cb668ca2edaa9fb6d7018659ad2edf659138385c8699b899",
-    "slotRgbaSha256": "26b4927edc6adfd5adbc867a5b74e7b499113acd7897a8cfa1ae68e1216b48bb"
+    "gridSha256": "a4e4b110f88eda5f12b85cd5ab5ee25afa9143c22bfad7fdc9053a9eaa5d676f",
+    "slotRgbaSha256": "2ad999cbd65ef8c432a31a45a018cda04947ee940ca51cf3909bc31c0c9cbec1"
    }
   },
   {
@@ -5645,10 +5645,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-celestial-talismans-taoist",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "ce130ba71d107a8329c58b56abf8c5f61b1e2d8f5305ace71c00402a4940d5dd",
-    "slotRgbaSha256": "d3426c084bce8dcae08fc72b3ef0a81f1732f27e58bdc933738497e0babfa966"
+    "gridSha256": "ad4acd55d484dde925541f5fad0f264872401e5fc82f15a7c440037423bc82da",
+    "slotRgbaSha256": "b7b5cafea50e69f4dc315d51f0874278e6b4ce322579c61363928e910d847109"
    }
   },
   {
@@ -5674,10 +5674,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-glacier-sled-youth",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "9f8cad503ca022e11247c390c0fec4eae7c349a96294c05d9eae0e022d18b0fd",
-    "slotRgbaSha256": "44f7b80b20efc9635401d5f782523607327b4890059abeeee8772000ae92eeaa"
+    "gridSha256": "84ca809814c7280ee5efc238268843fc40d83e316ce27854b28e6f049c76366e",
+    "slotRgbaSha256": "2be04908e6615a61d328d34410ba442a6be15baae77a6ec7b038e159cd68ef04"
    }
   },
   {
@@ -5703,10 +5703,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-volcano-sulfur-alchemist",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2c7964b3800b9e075cac8230861ae7a8896528dffdcd37ce285c02a4a7c5245c",
-    "slotRgbaSha256": "b790f76dc7ccbbf70e09ba7b04cb85499ab08cfc55c785f71ca45604f287d056"
+    "gridSha256": "4f7ec4d738eb7ab5683371276bfdca8b3e24d15a93b6cdf7d57a5983abebb19e",
+    "slotRgbaSha256": "092f40521908714753872da0f69f78ebdc4b75161008bf3556fd1872446a7535"
    }
   },
   {
@@ -5734,10 +5734,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-treasure-chest-locksmith",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7472618d69ecfa9db5e4a30d682f59c5902115299fdfd3911a89f29e064bee25",
-    "slotRgbaSha256": "b6e3b93f0644eea8f3696122690db6e37a5dcb4e663bd9ffe503f4bcf1675bec"
+    "gridSha256": "938ce4dc71381a4077d8ee0c01ac6989398197c95d0ca3e5121618d8a28dc09c",
+    "slotRgbaSha256": "88076592fbc9f58946f3e45d6e42a62420cf09dfef646672513810ee7c8d8023"
    }
   },
   {
@@ -5762,10 +5762,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-dungeon-torch-guide",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "4affeb6af2ab4c0a109e3c8886679d678714682678b5e5c62c0a9f7adcae2e26",
-    "slotRgbaSha256": "adcf7ef1320fdf595a9b19bfccbdd2771e274407aeffb47acfb0359b790e58bf"
+    "gridSha256": "a4b85e896f9b30cd8adf869a3a69db8e43062c348a23cfd3b377017681dec870",
+    "slotRgbaSha256": "e012c90466ae3977dba03971f0b15ac141404695c19483e1c45b60770c69a520"
    }
   },
   {
@@ -5791,10 +5791,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-monster-butcher-cook",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:broad",
-    "gridSha256": "0ccb02c443a1143541a02d5da1c5c51c1b1b917e0d5610a1b63f4ebf42755ebb",
-    "slotRgbaSha256": "ec3e7eaeae6c507fe171ee451b638bf0ffc63df2fb90589c5b7fe2bfee12871f"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:0",
+    "gridSha256": "b2582438458881ccba00080b7ea6a1e833e3f953b516d58ca0250e8bfd2ae358",
+    "slotRgbaSha256": "c1ce9f49e279c9d27363a66194d0c9f95cc69bfb814a106b09751c8e3305ea81"
    }
   },
   {
@@ -5819,10 +5819,10 @@
    "index": 0,
    "source": {
     "harnessKey": "fp-relic-appraiser-girl",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "c3226570275e004012ab0f82492bb3cacdd8b1ddba35d34530131f1f58f0e7a1",
-    "slotRgbaSha256": "5d6e2a41f8765f36908566a0b3162a8e933cfab36aa204269ee3f20f0518a921"
+    "gridSha256": "d4d6214c1a60ce5b014e54614ead7e9512161740213639def9f5cab57871a5a8",
+    "slotRgbaSha256": "a7adcaaa46180f7a5c7576343c50334fafa36c225ddb9a82ba34a075c789760b"
    }
   },
   {
@@ -5847,10 +5847,10 @@
    "index": 1,
    "source": {
     "harnessKey": "fp-twin-dagger-acrobat",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "2ffdafbfed80c8f30343cc7826bbbb62628a78d08ca5f2e307b70f8096d842a5",
-    "slotRgbaSha256": "37562db1b2d68eea4afd741f4d604eeeeb89d996320593f906137d933013c503"
+    "gridSha256": "07af8007fd0f1abd841a21cdaa20d6420a96ba645f1a2228751aa427893a3b20",
+    "slotRgbaSha256": "b19e5c311a5ff85fc782abea0d7b963c3ea515b6e82db7c9a956a83a1b923706"
    }
   },
   {
@@ -5878,10 +5878,10 @@
    "index": 2,
    "source": {
     "harnessKey": "fp-plague-herb-censer-nun",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "a124bfb74b7e74ff4915b224c089f41380145c6051e4e6128132f1239a9fb261",
-    "slotRgbaSha256": "4cea96641ed11b40d5ab850078e4067b1dcdf2fcee1087ab1e174b5f5f413b62"
+    "gridSha256": "bc329e593b21d688c78d11a86f0c2c102d6724b862a34057d12472750da6ef48",
+    "slotRgbaSha256": "2977c273cb91ac31259beabaa9bdc90882f1a735161138d6969d0209ce66a2bc"
    }
   },
   {
@@ -5908,10 +5908,10 @@
    "index": 3,
    "source": {
     "harnessKey": "fp-wandering-puppet-master",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "154e7f23206f36f04b85384e69e9d23efab7090f6f842139280c39546272f51a",
-    "slotRgbaSha256": "eda02c067a9959b534c975a9954760c12cf995dc2e8627cf252ae0a2c510089b"
+    "gridSha256": "3264ddceff63d73528d55cefdcc9cde78a43999a84a0897d7ed03d4f5ba3b206",
+    "slotRgbaSha256": "55751e6aadc02761ae843ab6b50014724ef1281e54e9157d58b0a3e7357caf26"
    }
   },
   {
@@ -5937,10 +5937,10 @@
    "index": 4,
    "source": {
     "harnessKey": "fp-forest-charcoal-burner",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:broad",
-    "gridSha256": "64c42b4b14bfeb4564f1db6e91147a417cf499b2fb3f12cce973dc6b05f9ed14",
-    "slotRgbaSha256": "065d7efcafe15148f9fd8a1bef3d04dd360d8999e6e819ee21136030d4d6241e"
+    "gridSha256": "cc0b2239156585eb72bb0a66193e4d9bcb0a3ab0d0d3b286995d6b437b22cf6d",
+    "slotRgbaSha256": "8c09f60842577d08cd95a5d68127f183e52138dc691c951ed47afbd847e5e947"
    }
   },
   {
@@ -5966,10 +5966,10 @@
    "index": 5,
    "source": {
     "harnessKey": "fp-river-ferryman-boatman",
-    "model": "gemini-4-carbon-medium",
-    "baseChip": "Template:0",
-    "gridSha256": "62fff389dbb2199f310997d6545a173db145dff9637438294bfa9c0ff0c34ffc",
-    "slotRgbaSha256": "0b5f0bbc2cdb09d585402351706d59e6cd8a09a3a901548fb681d43b243b2090"
+    "model": "gpt-6.3-astra-medium",
+    "baseChip": "Template:broad",
+    "gridSha256": "f09370297b389224d2454e40e48254c5b18891cf711878c2bc6068b1c6783646",
+    "slotRgbaSha256": "a3607bf457ed93b968b59af5cab1624c96510e863a1e314e98b8fa78ec12a302"
    }
   },
   {
@@ -5998,10 +5998,10 @@
    "index": 6,
    "source": {
     "harnessKey": "fp-bridal-bouquet-maiden",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "7f57a1ca409ba434d8d332a111cbd8f814857fd95e46c0ccdc4af9ccac2a12f7",
-    "slotRgbaSha256": "98872ec234652a4b51af12f8bc9e965636d226a63f28ef094601d32bddc67576"
+    "gridSha256": "6f49340cc81c98ad5bd71a654acf0204b5b22b509d1fe5027baa183aabef573a",
+    "slotRgbaSha256": "3b781822d50fceaddad944b7a8ee0c258d6524b16ffce1df4bc91377a48a6f34"
    }
   },
   {
@@ -6028,10 +6028,10 @@
    "index": 7,
    "source": {
     "harnessKey": "fp-midnight-crow-courier",
-    "model": "gemini-4-carbon-medium",
+    "model": "gpt-6.3-astra-medium",
     "baseChip": "Template:0",
-    "gridSha256": "6d95ca0972e96cb5904312a9a9be567423b0e79fd7b59d0633e6e7be8a2c2eeb",
-    "slotRgbaSha256": "35c7c1f7fda658eddcba52b0c068d2ccb5aa0809ac8e8a769c68c796eff72394"
+    "gridSha256": "e7d1d3bb0ec5d9be22e916bffe1cb9e85ae2a16daf327ff1658e62dc56256b82",
+    "slotRgbaSha256": "70ed477cbacf18c844f3d3f3f079c6e9c9eff92a91b531b4ea4ceb784ea700db"
    }
   }
  ]

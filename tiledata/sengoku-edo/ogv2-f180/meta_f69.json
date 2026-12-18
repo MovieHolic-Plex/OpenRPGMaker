@@ -1,0 +1,245 @@
+[
+  {
+    "id": "se-f18-str-siege-yagura-watchtower",
+    "name": "전국 진중 노송나무 결속 북루 망루",
+    "type": "structure",
+    "w": 4,
+    "h": 6,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "structure",
+      "watchtower",
+      "yagura",
+      "siege-tower",
+      "taiko",
+      "battlefield"
+    ],
+    "description": "새끼줄로 결속한 통노송나무 X자 비계와 급경사 사다리 위로 총안이 뚫린 목제 방패(楯) 난간 전망대, 삼파문 대형 진중 북(陣太鼓), 가문 문장 사시모노 군기와 화톳불 걸이를 갖춘 전국시대 진중 망루."
+  },
+  {
+    "id": "se-f18-str-vermilion-myojin-torii",
+    "name": "주칠 흑립 신사 대명신 도리이",
+    "type": "structure",
+    "w": 6,
+    "h": 5,
+    "block": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ]
+    ],
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "shrine",
+      "structure",
+      "torii",
+      "myojin-torii",
+      "vermilion",
+      "shimenawa"
+    ],
+    "description": "양끝이 날렵하게 치켜올라간 흑칠 가사기(笠木) 상부 보와 주칠 시마키·누키 횡목, 글자 없는 황금 신경(神鏡) 편액, 굵은 금줄 시메나와와 순백 시데 종이장식, 거북배 화강석 주춧돌과 석등을 갖춘 대명신 도리이."
+  },
+  {
+    "id": "se-f18-str-taiko-drum-bridge-h",
+    "name": "에도 정원 주칠·노송나무 태고교 (가로)",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "block": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "garden",
+      "structure",
+      "bridge",
+      "horizontal",
+      "taiko-bridge",
+      "drum-bridge",
+      "vermilion"
+    ],
+    "description": "청동 금도금 기보시(擬宝珠) 보주 난간 기둥과 주칠 고란 난간(ry=0, 2), 미끄럼 방지 목재 디딤살이 놓인 노송나무 보행 상판(ry=1), 반원 아치 홍량과 이시가키 석축 교대를 갖춘 에도 정원 태고교."
+  },
+  {
+    "id": "se-f18-veh-daimyo-norimono-palanquin",
+    "name": "흑칠 금장 다이묘 노리모노 가마",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "daimyo",
+      "vehicle",
+      "palanquin",
+      "norimono",
+      "lacquer",
+      "kamon"
+    ],
+    "description": "조각 금구로 장식된 긴 흑칠 어깨 메기 장대와 윤기 나는 흑옻칠(黒漆) 지붕·객실, 진홍 비단 테두리 대나무 발(御簾) 미닫이문, 황금 가문 문장(家紋)과 받침틀·협상을 갖춘 다이묘 행차용 노리모노 가마."
+  },
+  {
+    "id": "se-f18-tree-weeping-shidarezakura",
+    "name": "수양벚나무 시다레자쿠라와 낙화 이끼 정원석",
+    "type": "prop",
+    "w": 5,
+    "h": 6,
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "prop",
+      "flora",
+      "tree",
+      "sakura",
+      "shidarezakura",
+      "weeping-cherry",
+      "garden"
+    ],
+    "description": "다층 구름 송이로 피어난 연분홍·순백 벚꽃 수관 아래로 폭포처럼 길게 드리워진 수양벚꽃 꽃발과 가로 결 벚나무 고목 줄기, 통나무 버팀목(添え木), 이끼 낀 에도 정원석과 흩뿌려진 낙화 꽃잎."
+  },
+  {
+    "id": "se-f18-prop-bamboo-tate-barricade",
+    "name": "전국 전장 청죽 다케타바·목제 방패 철첨책",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "prop",
+      "barricade",
+      "palisade",
+      "taketaba",
+      "tate",
+      "bamboo",
+      "battlefield"
+    ],
+    "description": "새끼줄로 단단히 묶은 푸른 대나무 총알받이 다발(竹束) 3조와 철띠·가문 마름모 문장이 박힌 노송나무 세움 방패(置楯) 2기, 앞으로 삐죽하게 뻗은 단조 철침 말목(逆茂木)을 결합한 전국시대 야전 방어책."
+  }
+]

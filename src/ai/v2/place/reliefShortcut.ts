@@ -16,10 +16,19 @@ import type { BuildRun } from "../shared/types";
 type Cell = { x: number; y: number };
 const DIRS: [number, number, RampDir][] = [[0, -1, "n"], [0, 1, "s"], [1, 0, "e"], [-1, 0, "w"]];
 
+const GOAL_KINDS = new Set(["transfer", "battleProcessing", "setSwitch", "changeItem", "triggerEnding"]);
+
+function hasGoalCommand(node: unknown): boolean {
+  if (Array.isArray(node)) return node.some(hasGoalCommand);
+  if (!node || typeof node !== "object") return false;
+  const r = node as Record<string, unknown>;
+  if (typeof r.kind === "string" && GOAL_KINDS.has(r.kind)) return true;
+  return Object.values(r).some((v) => v && typeof v === "object" && hasGoalCommand(v));
+}
+
 function goal(ev: GameEvent): boolean {
-  const text = JSON.stringify(ev.pages ?? []);
   const auto = (ev.pages ?? []).every((p) => { const t = p.trigger as unknown; const k = typeof t === "string" ? t : (t as { kind?: string } | undefined)?.kind; return k === "auto" || k === "autorun" || k === "parallel"; });
-  return !auto && /"kind":"(?:transfer|battleProcessing|setSwitch|changeItem|triggerEnding)"/u.test(text);
+  return !auto && hasGoalCommand(ev.pages ?? []);
 }
 
 function walkDistance(project: Project, map: GameMap, from: Cell, to: Cell, limit: number): number {

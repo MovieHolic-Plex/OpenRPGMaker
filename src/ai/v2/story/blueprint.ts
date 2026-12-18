@@ -11,8 +11,8 @@ import { UI_LOOK_IDS } from "@/project/uiLook";
 import { walkGame } from "./makeGame";
 import { unreachableEvents } from "../judge/eventReach";
 import { isEscapeBlueprint } from "../request/scope";
-import { CODE_STEP_WORDS } from "../shared/stepWords";
 import { WORLD_CANON_TONES } from "@/project/world/canon";
+import { REALTIME_ACTION_STUDIO_ENABLED } from "../../../../electron/shared/realtimeAction";
 
 export type Obj = Record<string, unknown>;
 export const obj = (v: unknown): Obj | undefined => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : undefined);
@@ -28,6 +28,7 @@ export const BLUEPRINT_CARD = [
   "- ending: {name, how, feeling, closing}. how = design note, never shown (several endings: the basic one's path, the rest here). closing = 2–4 lines the player reads on the ending screen: what happened, what became of the people.",
   "- After building the places call build_blueprint_path once — the function builds an event per step, uses the previous step's gives as the condition, and makes the last one call the ending (do not match them one by one with upsert_event/define_ending). Give dialogue only via steps[{id, lines, …}]: write lines for every talk, choice and battle step (2–4 short lines in that person's own voice — what they want, fear or know; not «X was examined»), and for a choice step also choices:[{text, lines, later}] (later = one line shown at the ending that tells what this choice led to). Per step also write goal and item.",
   "- While building, use place and event names exactly as in the blueprint (an unnamed event may use its id in event). If they change, call write_blueprint again to match the real names. The ship check walks this path as data (do the map and event exist, can you walk there from the start, does an earlier step have the event that turns on the condition, does the last event call the ending).",
+  "- Bespoke art (when image gen is on): plan generate_art(title/cg/gameOver), generate_character_appearance(bust) & generate_battle_backdrop — checked by finish gate.",
 ].join("\n");
 
 export const WRITE_BLUEPRINT_SCHEMA = {
@@ -45,6 +46,13 @@ export const WRITE_BLUEPRINT_SCHEMA = {
     hud: { type: "string", enum: [...BLUEPRINT_HUD_CHOICES], description: "Field HUD theme (off = objective line only)" },
     scale: { type: "string", enum: ["mvp", "small", "full"], description: "mvp (default for a new game) = first playable version: 3 to 5 places, one core loop, 3 to 6 steps, 5-10 minutes from start to the last step. An mvp has NO ending: the last step is the stopping point and the assistant tells the user the first version is done (the ending field is only the planned goal of the full game, not built). The user grows it later («다음 지역 만들어 줘»). small = the request asks for a short or tiny game (a new game's first blueprint counts small as mvp: no ending). full = only when the user explicitly asks for a big, long or complete full-size game (many regions, 40 minutes+). The gates count this blueprint's own places and steps for mvp and small." },
     battles: { type: "boolean", description: "false only if the request says fights are not needed" },
+    battleMethod: {
+      type: "string",
+      enum: REALTIME_ACTION_STUDIO_ENABLED ? ["side", "fieldCommand", "action", "monster"] : ["side", "fieldCommand", "monster"],
+      description: REALTIME_ACTION_STUDIO_ENABLED
+        ? "primary combat engine when requested: side (turn-based JRPG), fieldCommand (seamless on-map ATB/combo), action (real-time 2D swing/dodge/parry), monster (Gen1 capture)"
+        : "primary combat engine when requested: side (turn-based JRPG), fieldCommand (seamless on-map ATB/spatial/combo), monster (Gen1 capture)",
+    },
     cast: { type: "object", description: "the hero, 2–3 companions and the boss of this game — code makes their actors, class, signature skill and profile", properties: {
       hero: { type: "object", properties: { name: { type: "string" }, role: { type: "string", description: "class or role word (becomes the class name)" }, looks: { type: "string", description: "sex and age" }, bio: { type: "string", description: "one line about them" }, skill: { type: "string", description: "name of their signature skill" } }, required: ["name"] },
       companions: { type: "array", maxItems: 3, items: { type: "object", properties: { name: { type: "string" }, role: { type: "string" }, looks: { type: "string" }, bio: { type: "string" }, skill: { type: "string" } }, required: ["name"] } },
@@ -129,7 +137,8 @@ export function blueprintPin(project: Project): string[] {
 
 // ── 데이터로 경로 걷기 ─────────────────────────────────────────────────────────
 
-const norm = (s: string) => s.normalize("NFC").replace(/[\s·・,.!?'"「」『』()[\]~\-_/]+/gu, "").toLowerCase();
+const STRIP_CHARS = new Set([..." ·・,.!?'\"「」『』()[]~-_/\t\n\r"]);
+const norm = (s: string) => [...s.normalize("NFC").toLowerCase()].filter((ch) => !STRIP_CHARS.has(ch)).join("");
 /** 이름이 같거나 한쪽이 다른 쪽을 품는다(「카페」 ↔ 「카페 온기」). 두 글자 미만은 같을 때만. */
 function sameName(a: string, b: string): boolean {
   const x = norm(a), y = norm(b);
@@ -149,6 +158,9 @@ export function findEvent(map: GameMap, name: string): GameEvent | undefined {
   return evs.find((e) => e.id === name || norm(label(e)) === norm(name)) ?? evs.find((e) => sameName(label(e), name));
 }
 
+const BRANCH_KEYS = new Set(["then", "else", "branch", "commands", "body", "loop", "beats"]);
+const isBranchKey = (key: string): boolean => BRANCH_KEYS.has(key) || key.endsWith("Branch");
+
 export function walk(list: unknown, visit: (cmd: Obj) => void): void {
   if (!Array.isArray(list)) return;
   for (const raw of list) {
@@ -157,7 +169,7 @@ export function walk(list: unknown, visit: (cmd: Obj) => void): void {
     visit(cmd);
     // 갈래 이름은 명령마다 다르다 — 전투 victoryBranch/defeatBranch/escapeBranch, 상점 transactionBranch… 「…Branch」 배열은 모두 걷는다
     // (2026-10-29 standin monster: 챔피언 전투 victoryBranch 의 setSwitch mx_ending 을 못 봐 blueprint-condition-unset 거짓 막힘).
-    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && (/^(then|else|branch|commands|body|loop|beats)$/u.test(key) || /Branch$/u.test(key))) walk(value, visit);
+    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && isBranchKey(key)) walk(value, visit);
     if (Array.isArray(cmd.options)) for (const o of cmd.options) walk(obj(o)?.branch, visit);
     if (Array.isArray(cmd.branches)) for (const b of cmd.branches) walk(obj(b)?.commands, visit);
   }
@@ -188,6 +200,7 @@ export function settersOf(commands: unknown): Setter {
     else if (cmd.kind === "changeItem" && cmd.op !== "-=") s.items.add(String(cmd.itemId));
     else if (cmd.kind === "setVariable" && cmd.op !== "-=") s.variables.add(String(cmd.variableId));
     else if (cmd.kind === "triggerEnding") s.ends = true;
+    else if (cmd.kind === "script" && typeof cmd.source === "string" && /\btriggerEnding\s*\(/u.test(cmd.source)) s.ends = true;
     else if (cmd.kind === "callCommonEvent") s.commonEvents.add(String(cmd.commonEventId));
     // 상점 구입도 물건을 준다.
     else if (cmd.kind === "shop") for (const id of (cmd.itemIds as unknown[] | undefined) ?? []) s.items.add(String(id));
@@ -198,9 +211,16 @@ function merge(into: Setter, from: Setter): void {
   for (const k of ["switches", "items", "variables", "commonEvents"] as const) for (const v of from[k]) into[k].add(v);
   into.ends ||= from.ends;
 }
-/** 이벤트 하나가 (부르는 공통 이벤트까지) 켜는 것. */
+/** 이벤트 하나가 (부르는 공통 이벤트 및 실시간 액션 처치 스위치까지) 켜는 것. */
 export function eventSetter(project: Project, ev: GameEvent): Setter {
-  const s = settersOf(pagesOf(ev).map((p) => p.commands).flat());
+  const pgs = pagesOf(ev);
+  const s = settersOf(pgs.map((p) => p.commands).flat());
+  for (const p of pgs) {
+    const ae = obj(p.actionEnemy);
+    if (ae && typeof ae.onDefeatSwitchId === "string" && ae.onDefeatSwitchId.trim()) {
+      s.switches.add(ae.onDefeatSwitchId.trim());
+    }
+  }
   merge(s, settersOf((ev as unknown as Obj).commands));
   const ces = new Map(((project.commonEvents ?? []) as unknown as Obj[]).map((ce) => [String(ce.id), ce]));
   const seen = new Set<string>();
@@ -224,36 +244,19 @@ export function eventGives(project: Project, ev: GameEvent): { switches: string[
 
 /** 페이지가 열리는 조건(스위치·아이템·변수) — 한 페이지라도 조건이 다 채워질 수 있으면 그 이벤트는 열린다. */
 type PageNeed = { kind: "switch" | "item" | "variable"; id: string };
+const POSITIVE_OPS = new Set([">=", ">", "=="]);
 export function pageNeeds(page: Obj): PageNeed[] {
   return leafConds(page).flatMap((c): PageNeed[] => c.kind === "switch" && c.value !== false && c.switchId !== undefined ? [{ kind: "switch" as const, id: String(c.switchId) }]
     : c.kind === "item" && c.present !== false && c.itemId !== undefined ? [{ kind: "item" as const, id: String(c.itemId) }]
-      : c.kind === "variable" && c.variableId !== undefined && Number(c.value ?? 0) > 0 && /^(>=|>|==)$/u.test(String(c.op ?? "")) ? [{ kind: "variable" as const, id: String(c.variableId) }] : []);
+      : c.kind === "variable" && c.variableId !== undefined && Number(c.value ?? 0) > 0 && POSITIVE_OPS.has(String(c.op ?? "")) ? [{ kind: "variable" as const, id: String(c.variableId) }] : []);
 }
 export const hasCommands = (page: Obj) => Array.isArray(page.commands) && page.commands.length > 0;
 
 // ── 번호·암호 단계 ─────────────────────────────────────────────────────────
-// 왜(2026-10-28 mt3 flash 방탈출): 청사진 s2 「비밀번호 입력 — 숫자 자물쇠를 풀고 탈출」인데 경로 빌더가 그 단계를 줍기·엔딩 고리로
-// 지어, 열쇠만 들고 조사하면 번호 입력 없이 엔딩이 나왔다(판정 「퍼즐을 풀었다는 느낌이 없다」). 조건 사슬은 이어져 있어 기존 걷기가 못 봤다.
-
-/** 번호를 «주는» 단계(단서)의 gives 낱말 — 이런 단계는 맞히는 단계가 아니다. */
-const CODE_GIVES = /비밀\s*번호|암호|번호|단서|쪽지|힌트|password|code|clue|hint|note/iu;
-/** 청사진 단계가 번호·암호를 맞히는 단계인가(이벤트 이름·행동에 그 낱말이 있고, gives 가 번호·단서 자체가 아니다). */
+/** 청사진 단계가 번호·암호를 맞히는 단계인가(명시적 kind === "puzzle"). */
 export function isCodeStep(step: { readonly event: string; readonly action: string; readonly gives: string; readonly needs?: string; readonly kind?: GameBlueprintStepKind }): boolean {
-  // 청사진이 종류를 적었으면 그것이 정본이다(낱말 추정은 종류가 없는 옛 청사진만).
-  if (step.kind) return step.kind === "puzzle";
-  if (CODE_GIVES.test(step.gives)) return false;
-  if (CODE_STEP_WORDS.test(`${step.event} ${step.action}`)) return true;
-  // 앞 단계가 준 번호·암호 단서로 무언가를 «여는» 단계도 번호를 맞히는 단계다(2026-10-29 vm2 flash 방탈출: s2 「금고 열기 — 단서를 조합해 얻은
-  // 번호로 금고를 열고 열쇠를 얻는다」, needs 「비밀번호 단서」 — 낱말이 「비밀번호 입력」이 아니라 걸리지 않아 조사만으로 열쇠가 나왔다).
-  if (CODE_NEEDS.test(step.needs ?? "") && /번호|암호|열|풀/u.test(step.action)) return true;
-  // 단서들을 «조합해» 여는 단계도 번호 단계다(2026-10-29 vm4 argon 방탈출: s3 「금고 — 얻은 단서들을 조합해 금고를 열고 탈출용 열쇠를 얻는다」,
-  // needs 「일기장 단서, 그림 뒤 단서」 — 번호 낱말이 없어 줍기 고리로 남아 금고가 번호 입력 없이 열렸고, 앞 판의 「번호 쪽지(38)」만 떠 있었다).
-  return CLUE_NEEDS.test(step.needs ?? "") && /조합|합쳐|맞춰|짜 맞|모은|모아/u.test(step.action) && /열|풀/u.test(step.action);
+  return step.kind === "puzzle";
 }
-/** 번호를 이루는 조각 단서(needs 낱말). */
-const CLUE_NEEDS = /단서|힌트|숫자|쪽지|clue|hint/iu;
-/** 번호·암호를 주는 단서(needs 낱말). */
-const CODE_NEEDS = /비밀\s*번호|암호|번호|password|passcode|code/iu;
 const isInput = (cmd: Obj) => cmd.kind === "inputNumber" || (cmd.kind === "choices" && Array.isArray(cmd.options) && cmd.options.length > 1);
 const progresses = (cmd: Obj) => cmd.kind === "triggerEnding" || (cmd.kind === "setSwitch" && cmd.value !== false) || (cmd.kind === "changeItem" && cmd.op !== "-=") || cmd.kind === "transfer";
 /** 명령 목록(공통 이벤트 호출 포함)에 입력이 있나. */
@@ -308,26 +311,12 @@ export function codeStepBypass(project: Project, ev: GameEvent): string | undefi
 }
 
 // ── 전투 단계 ─────────────────────────────────────────────────────────────
-// 왜(2026-10-29 vm1 flash jrpg): 청사진 마지막 단계 「마왕과의 결전 — 마왕을 처치한다」를 경로 빌더가 열쇠 줍기·엔딩 고리로 지었고,
-// 던전 빌더의 보스 전투는 따로 서 있었다. 열쇠만 있으면 보스를 지나쳐 「마왕과의 결전」을 조사해 엔딩이 났다(이기지 않아도).
-// 번호 단계와 같은 방식: 넘어가는(엔딩·스위치·아이템·이동) 명령이 전투 승리 갈래 안에만 있거나, 승리 갈래에서만 켜지는 스위치를 조건으로 건다.
-
-/** 싸워 이기는 행동 낱말. */
-const BATTLE_STEP_WORDS = /결전|전투|처치|쓰러뜨|물리치|격파|무찌르|무찔|토벌|대결|보스전|battle|fight|defeat|slay|boss/iu;
-/** 듣기·묻기 단계(「마왕을 처치할 방법을 듣는다」)는 싸우는 단계가 아니다. */
-const TALK_ACTION = /대화|듣는|듣고|묻는|물어|이야기|말을\s*건|방법을|소문|정보/u;
-/**
- * 전투 낱말이 «맡는 일»의 이름일 뿐인 구(「마왕 토벌의 부탁」·「토벌을 의뢰받는다」·「결전 준비」) — 이 구를 빼고 본다.
- * 2026-10-29 vm7 argon jrpg: 「촌장에게 마왕 토벌의 부탁과 동굴 열쇠를 받는다」가 전투 단계로 읽혀 촌장이 말 걸자마자 용과 싸움을 걸었다.
- */
-const BATTLE_ERRAND = /(결전|전투|처치|토벌|대결|보스전|격파)\s*(의|을|를)?\s*(부탁|의뢰|요청|명령|임무|준비|약속|소식)/gu;
-/** 청사진 단계가 싸워 이기는 단계인가(이벤트 이름에 전투 낱말, 또는 행동에 전투 낱말이 있고 듣기·묻기 단계가 아니다). */
+/** 청사진 단계가 싸워 이기는 단계인가(명시적 kind === "battle"). */
 export function isBattleStep(step: { readonly event: string; readonly action: string; readonly kind?: GameBlueprintStepKind }): boolean {
-  if (step.kind) return step.kind === "battle";
-  const action = step.action.replace(BATTLE_ERRAND, " ");
-  return BATTLE_STEP_WORDS.test(step.event) || (BATTLE_STEP_WORDS.test(action) && !TALK_ACTION.test(action));
+  return step.kind === "battle";
 }
 const isVictoryFork = (cmd: Obj) => cmd.kind === "fork" && obj(cmd.condition)?.kind === "battleResult" && obj(cmd.condition)?.result === "victory";
+const isBattleBranchCmd = (cmd: Obj) => cmd.kind === "battleProcessing" || cmd.kind === "tacticsBattle";
 /** 명령 목록에서 전투 승리 갈래 밖에 있는 넘어가는 명령(첫 것). */
 function progressOutsideVictory(list: unknown): Obj | undefined {
   if (!Array.isArray(list)) return undefined;
@@ -338,19 +327,32 @@ function progressOutsideVictory(list: unknown): Obj | undefined {
     for (const [key, value] of Object.entries(cmd)) {
       if (!Array.isArray(value)) continue;
       if (isVictoryFork(cmd) && key === "then") continue;
-      if (cmd.kind === "battleProcessing" && key === "victoryBranch") continue;
-      if (/^(then|else|branch|commands|body|loop|beats)$/u.test(key) || /Branch$/u.test(key)) { const hit = progressOutsideVictory(value); if (hit) return hit; }
+      if (isBattleBranchCmd(cmd) && key === "victoryBranch") continue;
+      if (isBranchKey(key)) { const hit = progressOutsideVictory(value); if (hit) return hit; }
     }
     if (Array.isArray(cmd.options)) for (const o of cmd.options) { const hit = progressOutsideVictory(obj(o)?.branch); if (hit) return hit; }
   }
   return undefined;
 }
-/** 전투 승리 갈래 안에서만 켜지는 스위치 — 그 스위치를 조건으로 건 페이지는 이긴 뒤에만 열린다. */
+/** 전투 승리 갈래(턴제·8×6 격자전·실시간 액션 처치/아레나 클리어) 안에서만 켜지는 스위치 — 그 스위치를 조건으로 건 페이지는 이긴 뒤에만 열린다. */
 export function victoryGatedSwitches(project: Project): Set<string> {
   const out = new Set<string>();
+  for (const m of Object.values(project.maps)) {
+    if (typeof m.actionArena?.onClearSwitchId === "string" && m.actionArena.onClearSwitchId.trim()) {
+      out.add(m.actionArena.onClearSwitchId.trim());
+    }
+    for (const ev of m.events ?? []) {
+      for (const p of pagesOf(ev)) {
+        const ae = obj(p.actionEnemy);
+        if (ae && typeof ae.onDefeatSwitchId === "string" && ae.onDefeatSwitchId.trim()) {
+          out.add(ae.onDefeatSwitchId.trim());
+        }
+      }
+    }
+  }
   const lists = [...Object.values(project.maps).flatMap((m) => (m.events ?? []).flatMap((ev) => pagesOf(ev).map((p) => p.commands))), ...((project.commonEvents ?? []) as unknown as Obj[]).map((ce) => ce.commands)];
   for (const list of lists) walk(list, (cmd) => {
-    const inside = isVictoryFork(cmd) ? cmd.then : cmd.kind === "battleProcessing" ? cmd.victoryBranch : undefined;
+    const inside = isVictoryFork(cmd) ? cmd.then : isBattleBranchCmd(cmd) ? cmd.victoryBranch : undefined;
     walk(inside, (c) => { if (c.kind === "setSwitch" && c.value !== false && c.switchId !== undefined) out.add(String(c.switchId)); });
   });
   // 같은 스위치를 승리 갈래 밖에서도 켜면 이긴 표시가 아니다.
@@ -361,25 +363,35 @@ export function victoryGatedSwitches(project: Project): Set<string> {
         const cmd = obj(raw);
         if (!cmd) continue;
         if (cmd.kind === "setSwitch" && cmd.value !== false) out.delete(String(cmd.switchId));
-        for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && !(isVictoryFork(cmd) && key === "then") && !(cmd.kind === "battleProcessing" && key === "victoryBranch") && (/^(then|else|branch|commands|body|loop|beats)$/u.test(key) || /Branch$/u.test(key))) outside(value);
+        for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && !(isVictoryFork(cmd) && key === "then") && !(isBattleBranchCmd(cmd) && key === "victoryBranch") && isBranchKey(key)) outside(value);
       }
     };
     outside(list);
   }
   return out;
 }
-/** 전투 단계 이벤트가 정말 이겨야 넘어가나. 넘어가는 페이지마다 승리 스위치 조건이거나, 넘어가는 명령이 승리 갈래 안에만 있다. 아니면 설명. */
+/** 전투 단계 이벤트가 정말 이겨야 넘어가나. 넘어가는 페이지마다 승리 스위치(또는 실시간 액션 처치 셀프스위치) 조건이거나, 넘어가는 명령이 승리 갈래 안에만 있다. 아니면 설명. */
 export function battleStepBypass(project: Project, ev: GameEvent): string | undefined {
   const won = victoryGatedSwitches(project);
-  for (const [i, page] of pagesOf(ev).entries()) {
+  const pgs = pagesOf(ev);
+  const actionDefeatSelfKeys = new Set<string>();
+  for (const p of pgs) {
+    const ae = obj(p.actionEnemy);
+    if (ae && typeof ae.enemyId === "string" && ae.enemyId.trim()) {
+      actionDefeatSelfKeys.add(typeof ae.onDefeatSelfSwitch === "string" && ae.onDefeatSelfSwitch ? ae.onDefeatSelfSwitch : "A");
+    }
+  }
+  for (const [i, page] of pgs.entries()) {
     let moves = false;
     walk(page.commands, (c) => { if (progresses(c)) moves = true; });
     if (!moves) continue;
-    if (leafConds(page).some((c) => c.kind === "switch" && c.value !== false && won.has(String(c.switchId)))) continue;
+    const conds = leafConds(page);
+    if (conds.some((c) => c.kind === "switch" && c.value !== false && won.has(String(c.switchId)))) continue;
+    if (actionDefeatSelfKeys.size > 0 && conds.some((c) => c.kind === "selfSwitch" && c.value !== false && actionDefeatSelfKeys.has(String(c.key ?? "")))) continue;
     const bare = progressOutsideVictory(page.commands);
     if (!bare) continue;
     let fights = false;
-    walk(page.commands, (c) => { if (c.kind === "battleProcessing") fights = true; });
+    walk(page.commands, (c) => { if (isBattleBranchCmd(c)) fights = true; });
     return fights ? `${i + 1}쪽이 전투 결과와 상관없이(승리 갈래 밖) ${String(bare.kind)} 를 한다` : `${i + 1}쪽이 전투 없이 ${String(bare.kind)} 를 한다(보스를 이긴 표시 스위치를 조건으로 걸지 않았다)`;
   }
   return undefined;
@@ -486,7 +498,13 @@ export function walkBlueprint(project: Project): BlueprintWalk {
     const pages0 = pagesOf(r.ev).filter(hasCommands);
     // 일을 하는 페이지(켜기·주기·엔딩·이동·전투)만 본다 — 조건 없는 「아직 조사할 필요가 없다」 잠김 페이지가 있으면 단계가 열린 것으로 쳐서,
     // 일하는 페이지의 조건(「사건 조사 시작」)을 아무도 켜지 않는 것을 못 봤다(2026-10-29 vm3 argon 추리: 자동 플레이가 2층 창문에서 멈춤).
-    const doing = pages0.filter((page) => { const s = settersOf(page.commands); return s.ends || s.switches.size > 0 || s.items.size > 0 || s.variables.size > 0 || /"kind":"(?:transfer|battleProcessing)"/u.test(JSON.stringify(page.commands ?? [])); });
+    const doing = pages0.filter((page) => {
+      const s = settersOf(page.commands);
+      if (s.ends || s.switches.size > 0 || s.items.size > 0 || s.variables.size > 0) return true;
+      let hit = false;
+      walk(page.commands, (c) => { if (c.kind === "transfer" || c.kind === "battleProcessing") hit = true; });
+      return hit;
+    });
     // 같은 이벤트가 뒤 단계도 맡으면(「여관 주인」이 의뢰와 범인 지목을 함께) 뒤 단계 조건만 거는 페이지는 그 뒤 단계의 일이다 — 여기서 「순서가 틀렸다」고 하지 않는다.
     const sharedLater = resolved.some((o, j) => j > k && o.ev?.id === r.ev!.id && o.map?.id === r.map!.id);
     const laterOnly = (page: Obj) => { const before = new Set<string>(); for (let j = 0; j < k; j++) if (stepSetters[j]) for (const id of [...stepSetters[j]!.switches, ...stepSetters[j]!.items]) before.add(id); return pageNeeds(page).some((n) => !before.has(n.id) && !offPath.switches.has(n.id) && !offPath.items.has(n.id)); };

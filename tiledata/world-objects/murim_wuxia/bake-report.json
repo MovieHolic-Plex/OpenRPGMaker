@@ -1,0 +1,34 @@
+{
+  "world": "murim_wuxia",
+  "dry": false,
+  "categories": [
+    "mu05_jianghu_bamboo_plum_forest_ecosystem",
+    "mu06_jianghu_lantern_forge_town_life"
+  ],
+  "gate": {
+    "bundle_open": 270,
+    "owner_waiver": {
+      "batch": "owner-murim-wuxia-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 270
+    }
+  },
+  "kits_before": 540,
+  "kits_after": 624,
+  "kits_added": 84,
+  "variants_added": 28,
+  "animation_strips_added": 460,
+  "tileGroups_added": 2,
+  "tiles_before": 6189,
+  "tiles_after": 8283,
+  "cells_baked": 2094,
+  "sheet_size_before": [
+    768,
+    2064
+  ],
+  "sheet_size_after": [
+    768,
+    2768
+  ],
+  "prior_tiles_changed": 0
+}

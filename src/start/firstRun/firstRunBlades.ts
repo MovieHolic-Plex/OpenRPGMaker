@@ -2,6 +2,7 @@
 // 첫 사용자 사선 블레이드 5종과 3키워드(무대 · 주인공 · 사건) 자유 조합 풀.
 // 원작/외부 게임 이름은 쓰지 않는다. 세 축은 호환 필터 없이 자유롭게 섞인다.
 import type { GamePresetId } from "@/project/gameDesignBrief";
+import { t } from "@/i18n";
 
 export type FirstRunBladeId = "rpg" | "monster" | "story" | "souls" | "horror";
 
@@ -46,6 +47,7 @@ export type FirstRunBladeSelection = {
   readonly tilesetHint?: BladePlace["tilesetHint"];
   /** 사용자가 올린 주인공 사진(축소된 data URL). 공방 char-gen(mode: "photo")과 AI 참고 그림으로 전달된다. */
   readonly heroPhoto?: string;
+  readonly battleMethod?: "side" | "fieldCommand" | "action";
 };
 
 export const FIRST_RUN_BLADES: readonly FirstRunBlade[] = [
@@ -124,7 +126,7 @@ export const BLADE_PLACES: readonly BladePlace[] = [
   { label: "폭풍 치는 등대 섬", tilesetHint: "beodeul_city", worldTag: "판타지", stageImage: "/assets/start/stages/storm-lighthouse.png" },
   { label: "비밀이 숨은 부두 창고", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/harbor-warehouse.png" },
   { label: "불 꺼진 심야 폐교", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/midnight-school.png" },
-  { label: "막차가 끊긴 지하철역", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/first-love/opening/subway.png" },
+  { label: "막차가 끊긴 지하철역", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/subway-platform.png" },
   { label: "골목 끝 심야 편의점", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/midnight-konbini.png" },
   { label: "촛불 켜진 마법학교 연회장", tilesetHint: "wizarding_world", worldTag: "마법학교", stageImage: "/assets/start/stages/wz-common.png" },
   { label: "금지된 고성 지하 서고", tilesetHint: "wizarding_world", worldTag: "마법학교", stageImage: "/assets/start/stages/wz-library.png" },
@@ -138,7 +140,7 @@ export const BLADE_PLACES: readonly BladePlace[] = [
   { label: "풀잎 체육관 아레나", tilesetHint: "beodeul_city", worldTag: "몬스터", stageImage: "/assets/emerald-monster/opening/gym.png" },
   { label: "야근 불 꺼진 오피스", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/night-office.png" },
   { label: "노을 지는 회사 옥상", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/sunset-rooftop.png" },
-  { label: "분수대가 있는 도시 공원", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/first-love/opening/blossom.png" },
+  { label: "분수대가 있는 도시 공원", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/city-park-fountain.png" },
   { label: "방과 후 학교 운동장", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/jp-school.png" },
   { label: "전차가 지나는 역 앞 거리", tilesetHint: "jp_city", worldTag: "현대", stageImage: "/assets/start/stages/jp-tram.png" },
   { label: "바람 부는 조선 들판", tilesetHint: "joseon_baram", worldTag: "조선", stageImage: "/assets/start/stages/joseon-field.png" },
@@ -273,12 +275,12 @@ export function rollGenreKeywordSlots(
 
 export function findPlaceTilesetHint(placeText: string): BladePlace["tilesetHint"] | undefined {
   const trimmed = placeText.trim();
-  return BLADE_PLACES.find((place) => place.label === trimmed)?.tilesetHint;
+  return BLADE_PLACES.find((place) => place.label === trimmed || t(place.label) === trimmed)?.tilesetHint;
 }
 
 export function findPlaceStageImage(placeText: string): string | undefined {
   const trimmed = placeText.trim();
-  return BLADE_PLACES.find((place) => place.label === trimmed)?.stageImage;
+  return BLADE_PLACES.find((place) => place.label === trimmed || t(place.label) === trimmed)?.stageImage;
 }
 
 export function composeBladeSentence(blade: FirstRunBlade, keywords: readonly [string, string, string]): string {

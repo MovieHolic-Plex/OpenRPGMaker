@@ -1,0 +1,4934 @@
+{
+  "stats": {
+    "w1_sengoku": {
+      "chipset": "sengoku_edo",
+      "ok": 47,
+      "missing": 0,
+      "total": 47
+    },
+    "w2_modern": {
+      "chipset": "modern_city",
+      "ok": 108,
+      "missing": 0,
+      "total": 108
+    },
+    "w3_jp_outdoor": {
+      "chipset": "jp_city",
+      "ok": 117,
+      "missing": 0,
+      "total": 117
+    },
+    "w4_jp_interior": {
+      "chipset": "jp_city",
+      "ok": 272,
+      "missing": 0,
+      "total": 272
+    }
+  },
+  "total_ok": 544,
+  "total_want": 544,
+  "bundles": {
+    "sengoku_edo": [
+      {
+        "old_id": "se-rock-small",
+        "new_id": "se-ogv2-rock-small",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-rock-small.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "작은 돌 무리"
+      },
+      {
+        "old_id": "se-bench-red",
+        "new_id": "se-ogv2-bench-red",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bench-red.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "붉은 천 평상(찻집 의자)"
+      },
+      {
+        "old_id": "se-boat",
+        "new_id": "se-ogv2-boat",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-boat.png",
+        "w": 3,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "나룻배(작은 목선, 물 위)"
+      },
+      {
+        "old_id": "se-bucket-stack",
+        "new_id": "se-ogv2-bucket-stack",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bucket-stack.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "방화 물통 더미(받침 위 통 여섯)"
+      },
+      {
+        "old_id": "se-haystack",
+        "new_id": "se-ogv2-haystack",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-haystack.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "볏짚 더미(니오, 둥근 짚가리)"
+      },
+      {
+        "old_id": "se-in-bathtub",
+        "new_id": "se-ogv2-in-bathtub",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-bathtub.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "노송나무 욕조(김 오르는 물)"
+      },
+      {
+        "old_id": "se-in-buckets",
+        "new_id": "se-ogv2-in-buckets",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-buckets.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "나무 들통 더미(목욕·물)"
+      },
+      {
+        "old_id": "se-in-cash-box",
+        "new_id": "se-ogv2-in-cash-box",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-cash-box.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "돈궤(쇠 장식 작은 궤)"
+      },
+      {
+        "old_id": "se-in-chabudai",
+        "new_id": "se-ogv2-in-chabudai",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-chabudai.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "둥근 밥상(차부다이)"
+      },
+      {
+        "old_id": "se-in-irori",
+        "new_id": "se-ogv2-in-irori",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-irori.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "이로리(바닥 화로, 숯불 + 걸린 무쇠 주전자)"
+      },
+      {
+        "old_id": "se-in-scroll",
+        "new_id": "se-ogv2-in-scroll",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-scroll.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "족자(산수화, 글자 없음)"
+      },
+      {
+        "old_id": "se-in-shop-counter",
+        "new_id": "se-ogv2-in-shop-counter",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-shop-counter.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "가게 장부 자리(초바, 낮은 책상 + 격자 가림)"
+      },
+      {
+        "old_id": "se-in-tea-set",
+        "new_id": "se-ogv2-in-tea-set",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-tea-set.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "다도 도구(검은 쟁반 + 찻사발·물병)"
+      },
+      {
+        "old_id": "se-in-water-jar",
+        "new_id": "se-ogv2-in-water-jar",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-water-jar.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "물독(큰 질항아리 + 나무 뚜껑)"
+      },
+      {
+        "old_id": "se-in-writing-desk",
+        "new_id": "se-ogv2-in-writing-desk",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-writing-desk.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "앉은뱅이 책상(붓·벼루)"
+      },
+      {
+        "old_id": "se-in-zataku",
+        "new_id": "se-ogv2-in-zataku",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-zataku.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "긴 좌탁(검은 옻칠)"
+      },
+      {
+        "old_id": "se-komainu",
+        "new_id": "se-ogv2-komainu",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-komainu.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "고마이누(돌 사자, 받침 위, 오른쪽 봄)"
+      },
+      {
+        "old_id": "se-komainu-l",
+        "new_id": "se-ogv2-komainu-l",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-komainu-l.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "고마이누(돌 사자, 받침 위, 왼쪽 봄)"
+      },
+      {
+        "old_id": "se-palanquin",
+        "new_id": "se-ogv2-palanquin",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-palanquin.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "가마(카고, 지붕 덮은 상자 + 장대)"
+      },
+      {
+        "old_id": "se-pots",
+        "new_id": "se-ogv2-pots",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-pots.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "항아리 무리(물독·장독)"
+      },
+      {
+        "old_id": "se-rice-bales",
+        "new_id": "se-ogv2-rice-bales",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-rice-bales.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "쌀섬 더미(짚 섬 다섯)"
+      },
+      {
+        "old_id": "se-rock-big",
+        "new_id": "se-ogv2-rock-big",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-rock-big.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "정원석(큰 바위)"
+      },
+      {
+        "old_id": "se-wall-plaster-v",
+        "new_id": "se-ogv2-wall-plaster-v",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-wall-plaster-v.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "흰 담(세로로 이어지는 갓 기와 윗면, 1칸)"
+      },
+      {
+        "old_id": "se-azalea",
+        "new_id": "se-ogv2-azalea",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-azalea.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "철쭉 덤불(분홍 꽃)"
+      },
+      {
+        "old_id": "se-bamboo",
+        "new_id": "se-ogv2-bamboo",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bamboo.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "대숲(곧은 대 여럿 + 잎 덩이)"
+      },
+      {
+        "old_id": "se-bench-parasol",
+        "new_id": "se-ogv2-bench-parasol",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-bench-parasol.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "붉은 양산 평상(노다테 우산)"
+      },
+      {
+        "old_id": "se-boat-cargo",
+        "new_id": "se-ogv2-boat-cargo",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-boat-cargo.png",
+        "w": 4,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "짐배(쌀섬·지붕 덮은 목선, 물 위)"
+      },
+      {
+        "old_id": "se-castle-wall-v",
+        "new_id": "se-ogv2-castle-wall-v",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-castle-wall-v.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "성벽(세로로 이어지는 토담 윗면, 1칸)"
+      },
+      {
+        "old_id": "se-in-andon",
+        "new_id": "se-ogv2-in-andon",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-andon.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "안돈(종이 등잔)"
+      },
+      {
+        "old_id": "se-in-armor",
+        "new_id": "se-ogv2-in-armor",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-armor.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "갑옷 진열(투구 + 갑옷, 궤 위)"
+      },
+      {
+        "old_id": "se-in-go-board",
+        "new_id": "se-ogv2-in-go-board",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-go-board.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "바둑판(다리 달린 두꺼운 판)"
+      },
+      {
+        "old_id": "se-in-hibachi",
+        "new_id": "se-ogv2-in-hibachi",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-hibachi.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "히바치(둥근 도자기 화로)"
+      },
+      {
+        "old_id": "se-in-meal-tray",
+        "new_id": "se-ogv2-in-meal-tray",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-meal-tray.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "밥상 소반(오젠, 밥그릇·국그릇)"
+      },
+      {
+        "old_id": "se-in-sword-rack",
+        "new_id": "se-ogv2-in-sword-rack",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-sword-rack.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "칼걸이(긴칼·짧은칼 두 자루)"
+      },
+      {
+        "old_id": "se-in-taiko",
+        "new_id": "se-ogv2-in-taiko",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-taiko.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "북(타이코, 받침 위)"
+      },
+      {
+        "old_id": "se-in-tansu",
+        "new_id": "se-ogv2-in-tansu",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-tansu.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "장롱(탄스, 서랍 + 쇠 장식)"
+      },
+      {
+        "old_id": "se-in-tokonoma",
+        "new_id": "se-ogv2-in-tokonoma",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-tokonoma.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "도코노마(족자 + 꽃병 단)"
+      },
+      {
+        "old_id": "se-in-weapon-rack",
+        "new_id": "se-ogv2-in-weapon-rack",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-weapon-rack.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "목검·창 걸이(도장 벽)"
+      },
+      {
+        "old_id": "se-in-window-shoji",
+        "new_id": "se-ogv2-in-window-shoji",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-in-window-shoji.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "장지 창(벽면, 밝은 종이 + 대 살)"
+      },
+      {
+        "old_id": "se-jizo",
+        "new_id": "se-ogv2-jizo",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-jizo.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "지장보살 석상(붉은 턱받이)"
+      },
+      {
+        "old_id": "se-lantern-snow",
+        "new_id": "se-ogv2-lantern-snow",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-lantern-snow.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "눈보기 석등(유키미, 넓은 갓)"
+      },
+      {
+        "old_id": "se-lantern-stone",
+        "new_id": "se-ogv2-lantern-stone",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-lantern-stone.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "석등(가스가 등롱)"
+      },
+      {
+        "old_id": "se-notice-board",
+        "new_id": "se-ogv2-notice-board",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-notice-board.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "고찰 게시판(작은 지붕 + 빈 나무 판)"
+      },
+      {
+        "old_id": "se-offering-box",
+        "new_id": "se-ogv2-offering-box",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-offering-box.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "새전함(나무 상자, 살 덮개)"
+      },
+      {
+        "old_id": "se-sake-barrels",
+        "new_id": "se-ogv2-sake-barrels",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-sake-barrels.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "술통 더미(짚 두른 통 셋)"
+      },
+      {
+        "old_id": "se-tsukubai",
+        "new_id": "se-ogv2-tsukubai",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-tsukubai.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "츠쿠바이(낮은 돌 물그릇 + 대롱)"
+      },
+      {
+        "old_id": "se-well",
+        "new_id": "se-ogv2-well",
+        "png": "tiledata/jp-audit-remakes/w1_sengoku/all_pieces/se-ogv2-well.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "우물(나무 정자 틀 + 두레박)"
+      }
+    ],
+    "modern_city": [
+      {
+        "old_id": "mc-anim-ped-signal-ew",
+        "new_id": "mc-ogv2-anim-ped-signal-ew",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-anim-ped-signal-ew.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "보행자 신호등 (동서 차량과 함께 · 움직임)"
+      },
+      {
+        "old_id": "mc-anim-ped-signal-ns",
+        "new_id": "mc-ogv2-anim-ped-signal-ns",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-anim-ped-signal-ns.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "보행자 신호등 (남북 차량과 함께 · 움직임)"
+      },
+      {
+        "old_id": "mc-in-r10-home-cat-bed",
+        "new_id": "mc-ogv2-in-r10-home-cat-bed",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r10-home-cat-bed.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "고양이 방석"
+      },
+      {
+        "old_id": "mc-in-r10-home-school-bag",
+        "new_id": "mc-ogv2-in-r10-home-school-bag",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r10-home-school-bag.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "책가방"
+      },
+      {
+        "old_id": "mc-in-r11-home-tatami-h",
+        "new_id": "mc-ogv2-in-r11-home-tatami-h",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r11-home-tatami-h.png",
+        "w": 4,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "다다미 두 장(가로 4×2)"
+      },
+      {
+        "old_id": "mc-in-r11-home-tatami-v",
+        "new_id": "mc-ogv2-in-r11-home-tatami-v",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r11-home-tatami-v.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "다다미 두 장(세로 2×4)"
+      },
+      {
+        "old_id": "mc-in-r11-kinder-play-mat",
+        "new_id": "mc-ogv2-in-r11-kinder-play-mat",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-in-r11-kinder-play-mat.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "유치원 알파벳 매트(3×2)"
+      },
+      {
+        "old_id": "mc-prop-barrier-a",
+        "new_id": "mc-ogv2-prop-barrier-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-barrier-a.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "차단봉"
+      },
+      {
+        "old_id": "mc-prop-barrier-b",
+        "new_id": "mc-ogv2-prop-barrier-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-barrier-b.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "차단봉"
+      },
+      {
+        "old_id": "mc-prop-bench-a",
+        "new_id": "mc-ogv2-prop-bench-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench-a.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "벤치"
+      },
+      {
+        "old_id": "mc-prop-bench-b",
+        "new_id": "mc-ogv2-prop-bench-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench-b.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "벤치"
+      },
+      {
+        "old_id": "mc-prop-bench-c",
+        "new_id": "mc-ogv2-prop-bench-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench-c.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "벤치"
+      },
+      {
+        "old_id": "mc-prop-bench2-a",
+        "new_id": "mc-ogv2-prop-bench2-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench2-a.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "정류장 벤치"
+      },
+      {
+        "old_id": "mc-prop-bench2-b",
+        "new_id": "mc-ogv2-prop-bench2-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bench2-b.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "정류장 벤치"
+      },
+      {
+        "old_id": "mc-prop-bigpot-a",
+        "new_id": "mc-ogv2-prop-bigpot-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bigpot-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "큰 화분"
+      },
+      {
+        "old_id": "mc-prop-bigpot-b",
+        "new_id": "mc-ogv2-prop-bigpot-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bigpot-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "큰 화분"
+      },
+      {
+        "old_id": "mc-prop-bike-a",
+        "new_id": "mc-ogv2-prop-bike-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-a.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "자전거"
+      },
+      {
+        "old_id": "mc-prop-bike-c",
+        "new_id": "mc-ogv2-prop-bike-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-c.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "자전거"
+      },
+      {
+        "old_id": "mc-prop-bike-row-a",
+        "new_id": "mc-ogv2-prop-bike-row-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-row-a.png",
+        "w": 3,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "자전거 거치대(3대)"
+      },
+      {
+        "old_id": "mc-prop-bike-row-c",
+        "new_id": "mc-ogv2-prop-bike-row-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bike-row-c.png",
+        "w": 3,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "자전거 거치대(3대)"
+      },
+      {
+        "old_id": "mc-prop-board-a-b",
+        "new_id": "mc-ogv2-prop-board-a-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-a-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입간판 A"
+      },
+      {
+        "old_id": "mc-prop-board-a-c",
+        "new_id": "mc-ogv2-prop-board-a-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-a-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입간판 A"
+      },
+      {
+        "old_id": "mc-prop-board-b-b",
+        "new_id": "mc-ogv2-prop-board-b-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-b-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입간판 B"
+      },
+      {
+        "old_id": "mc-prop-board-b-c",
+        "new_id": "mc-ogv2-prop-board-b-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-board-b-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입간판 B"
+      },
+      {
+        "old_id": "mc-prop-bollard-a",
+        "new_id": "mc-ogv2-prop-bollard-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bollard-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "볼라드"
+      },
+      {
+        "old_id": "mc-prop-boxes-a",
+        "new_id": "mc-ogv2-prop-boxes-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-boxes-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "상자"
+      },
+      {
+        "old_id": "mc-prop-boxes-b",
+        "new_id": "mc-ogv2-prop-boxes-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-boxes-b.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "상자"
+      },
+      {
+        "old_id": "mc-prop-boxes-c",
+        "new_id": "mc-ogv2-prop-boxes-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-boxes-c.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "상자"
+      },
+      {
+        "old_id": "mc-prop-bus-shelter-a",
+        "new_id": "mc-ogv2-prop-bus-shelter-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bus-shelter-a.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "버스 정류장 지붕(큰)"
+      },
+      {
+        "old_id": "mc-prop-bus-shelter-b",
+        "new_id": "mc-ogv2-prop-bus-shelter-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bus-shelter-b.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "버스 정류장 지붕(큰)"
+      },
+      {
+        "old_id": "mc-prop-bus-shelter-c",
+        "new_id": "mc-ogv2-prop-bus-shelter-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-bus-shelter-c.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "버스 정류장 지붕(큰)"
+      },
+      {
+        "old_id": "mc-prop-busstop-a",
+        "new_id": "mc-ogv2-prop-busstop-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-busstop-a.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "버스 정류장 표지"
+      },
+      {
+        "old_id": "mc-prop-cone-a",
+        "new_id": "mc-ogv2-prop-cone-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-cone-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "삼각콘"
+      },
+      {
+        "old_id": "mc-prop-cone-b",
+        "new_id": "mc-ogv2-prop-cone-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-cone-b.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "삼각콘"
+      },
+      {
+        "old_id": "mc-prop-conifer-a",
+        "new_id": "mc-ogv2-prop-conifer-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-conifer-a.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "침엽수"
+      },
+      {
+        "old_id": "mc-prop-conifer-b",
+        "new_id": "mc-ogv2-prop-conifer-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-conifer-b.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "침엽수"
+      },
+      {
+        "old_id": "mc-prop-fence-a",
+        "new_id": "mc-ogv2-prop-fence-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-fence-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "공사 펜스"
+      },
+      {
+        "old_id": "mc-prop-fence-b",
+        "new_id": "mc-ogv2-prop-fence-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-fence-b.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "공사 펜스"
+      },
+      {
+        "old_id": "mc-prop-fountain-a",
+        "new_id": "mc-ogv2-prop-fountain-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-fountain-a.png",
+        "w": 4,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "분수"
+      },
+      {
+        "old_id": "mc-prop-hoarding-a",
+        "new_id": "mc-ogv2-prop-hoarding-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hoarding-a.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "공사 가림막"
+      },
+      {
+        "old_id": "mc-prop-hoarding-b",
+        "new_id": "mc-ogv2-prop-hoarding-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hoarding-b.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "공사 가림막"
+      },
+      {
+        "old_id": "mc-prop-hoarding-c",
+        "new_id": "mc-ogv2-prop-hoarding-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hoarding-c.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "공사 가림막"
+      },
+      {
+        "old_id": "mc-prop-hydrant-a",
+        "new_id": "mc-ogv2-prop-hydrant-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-hydrant-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "소화전"
+      },
+      {
+        "old_id": "mc-prop-kiosk-a",
+        "new_id": "mc-ogv2-prop-kiosk-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-kiosk-a.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "매점"
+      },
+      {
+        "old_id": "mc-prop-kiosk-b",
+        "new_id": "mc-ogv2-prop-kiosk-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-kiosk-b.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "매점"
+      },
+      {
+        "old_id": "mc-prop-kiosk-c",
+        "new_id": "mc-ogv2-prop-kiosk-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-kiosk-c.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "매점"
+      },
+      {
+        "old_id": "mc-prop-ledger",
+        "new_id": "mc-ogv2-prop-ledger",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ledger.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "장부(바닥에 펼쳐진 찢긴 장부)"
+      },
+      {
+        "old_id": "mc-prop-mailbox-red-a",
+        "new_id": "mc-ogv2-prop-mailbox-red-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-mailbox-red-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "우체통(빨강)"
+      },
+      {
+        "old_id": "mc-prop-mailbox-red-b",
+        "new_id": "mc-ogv2-prop-mailbox-red-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-mailbox-red-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "우체통(빨강)"
+      },
+      {
+        "old_id": "mc-prop-mailbox-red-c",
+        "new_id": "mc-ogv2-prop-mailbox-red-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-mailbox-red-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "우체통(빨강)"
+      },
+      {
+        "old_id": "mc-prop-meter-a",
+        "new_id": "mc-ogv2-prop-meter-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-meter-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "주차 미터기"
+      },
+      {
+        "old_id": "mc-prop-meter-b",
+        "new_id": "mc-ogv2-prop-meter-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-meter-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "주차 미터기"
+      },
+      {
+        "old_id": "mc-prop-meter-c",
+        "new_id": "mc-ogv2-prop-meter-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-meter-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "주차 미터기"
+      },
+      {
+        "old_id": "mc-prop-moto-c",
+        "new_id": "mc-ogv2-prop-moto-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-moto-c.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "오토바이"
+      },
+      {
+        "old_id": "mc-prop-newsstand-a",
+        "new_id": "mc-ogv2-prop-newsstand-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-newsstand-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "신문 가판대"
+      },
+      {
+        "old_id": "mc-prop-newsstand-b",
+        "new_id": "mc-ogv2-prop-newsstand-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-newsstand-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "신문 가판대"
+      },
+      {
+        "old_id": "mc-prop-newsstand-c",
+        "new_id": "mc-ogv2-prop-newsstand-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-newsstand-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "신문 가판대"
+      },
+      {
+        "old_id": "mc-prop-note",
+        "new_id": "mc-ogv2-prop-note",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-note.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "쪽지(바닥에 떨어진 메모)"
+      },
+      {
+        "old_id": "mc-prop-park-lamp-a",
+        "new_id": "mc-ogv2-prop-park-lamp-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-park-lamp-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "공원 가로등"
+      },
+      {
+        "old_id": "mc-prop-park-lamp-b",
+        "new_id": "mc-ogv2-prop-park-lamp-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-park-lamp-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "공원 가로등"
+      },
+      {
+        "old_id": "mc-prop-park-lamp-c",
+        "new_id": "mc-ogv2-prop-park-lamp-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-park-lamp-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "공원 가로등"
+      },
+      {
+        "old_id": "mc-prop-ped-signal-g-a",
+        "new_id": "mc-ogv2-prop-ped-signal-g-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-g-a.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "보행 신호기(녹색)"
+      },
+      {
+        "old_id": "mc-prop-ped-signal-g-b",
+        "new_id": "mc-ogv2-prop-ped-signal-g-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-g-b.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "보행 신호기(녹색)"
+      },
+      {
+        "old_id": "mc-prop-ped-signal-g-c",
+        "new_id": "mc-ogv2-prop-ped-signal-g-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-g-c.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "보행 신호기(녹색)"
+      },
+      {
+        "old_id": "mc-prop-ped-signal-r-a",
+        "new_id": "mc-ogv2-prop-ped-signal-r-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-r-a.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "보행 신호기(적색)"
+      },
+      {
+        "old_id": "mc-prop-ped-signal-r-b",
+        "new_id": "mc-ogv2-prop-ped-signal-r-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-r-b.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "보행 신호기(적색)"
+      },
+      {
+        "old_id": "mc-prop-ped-signal-r-c",
+        "new_id": "mc-ogv2-prop-ped-signal-r-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-ped-signal-r-c.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "보행 신호기(적색)"
+      },
+      {
+        "old_id": "mc-prop-phone-a",
+        "new_id": "mc-ogv2-prop-phone-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-phone-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "공중전화"
+      },
+      {
+        "old_id": "mc-prop-phone-b",
+        "new_id": "mc-ogv2-prop-phone-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-phone-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "공중전화"
+      },
+      {
+        "old_id": "mc-prop-phone-c",
+        "new_id": "mc-ogv2-prop-phone-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-phone-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "공중전화"
+      },
+      {
+        "old_id": "mc-prop-planter-a",
+        "new_id": "mc-ogv2-prop-planter-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-planter-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "화분"
+      },
+      {
+        "old_id": "mc-prop-planter-b",
+        "new_id": "mc-ogv2-prop-planter-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-planter-b.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "화분"
+      },
+      {
+        "old_id": "mc-prop-planter-c",
+        "new_id": "mc-ogv2-prop-planter-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-planter-c.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "화분"
+      },
+      {
+        "old_id": "mc-prop-pole-a",
+        "new_id": "mc-ogv2-prop-pole-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-pole-a.png",
+        "w": 1,
+        "h": 5,
+        "verdict": "BORDER",
+        "name": "전신주"
+      },
+      {
+        "old_id": "mc-prop-pond-a",
+        "new_id": "mc-ogv2-prop-pond-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-pond-a.png",
+        "w": 7,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "연못"
+      },
+      {
+        "old_id": "mc-prop-postbox-a",
+        "new_id": "mc-ogv2-prop-postbox-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-postbox-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "우편함"
+      },
+      {
+        "old_id": "mc-prop-postbox-b",
+        "new_id": "mc-ogv2-prop-postbox-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-postbox-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "우편함"
+      },
+      {
+        "old_id": "mc-prop-postbox-c",
+        "new_id": "mc-ogv2-prop-postbox-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-postbox-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "우편함"
+      },
+      {
+        "old_id": "mc-prop-recycle3-a",
+        "new_id": "mc-ogv2-prop-recycle3-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-recycle3-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "분리수거함(3통)"
+      },
+      {
+        "old_id": "mc-prop-recycle3-b",
+        "new_id": "mc-ogv2-prop-recycle3-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-recycle3-b.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "분리수거함(3통)"
+      },
+      {
+        "old_id": "mc-prop-recycle3-c",
+        "new_id": "mc-ogv2-prop-recycle3-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-recycle3-c.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "분리수거함(3통)"
+      },
+      {
+        "old_id": "mc-prop-rubble",
+        "new_id": "mc-ogv2-prop-rubble",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-rubble.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "잔해(콘크리트 잔해)"
+      },
+      {
+        "old_id": "mc-prop-sand-a",
+        "new_id": "mc-ogv2-prop-sand-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-sand-a.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "모래 포대"
+      },
+      {
+        "old_id": "mc-prop-sand-b",
+        "new_id": "mc-ogv2-prop-sand-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-sand-b.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "모래 포대"
+      },
+      {
+        "old_id": "mc-prop-sand-c",
+        "new_id": "mc-ogv2-prop-sand-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-sand-c.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "모래 포대"
+      },
+      {
+        "old_id": "mc-prop-shelter-b",
+        "new_id": "mc-ogv2-prop-shelter-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-shelter-b.png",
+        "w": 3,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "정류장 쉼터"
+      },
+      {
+        "old_id": "mc-prop-shrub-a",
+        "new_id": "mc-ogv2-prop-shrub-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-shrub-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "관목"
+      },
+      {
+        "old_id": "mc-prop-shrub-b",
+        "new_id": "mc-ogv2-prop-shrub-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-shrub-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "관목"
+      },
+      {
+        "old_id": "mc-prop-signboard-a",
+        "new_id": "mc-ogv2-prop-signboard-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-signboard-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입간판"
+      },
+      {
+        "old_id": "mc-prop-signboard-b",
+        "new_id": "mc-ogv2-prop-signboard-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-signboard-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입간판"
+      },
+      {
+        "old_id": "mc-prop-signboard-c",
+        "new_id": "mc-ogv2-prop-signboard-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-signboard-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입간판"
+      },
+      {
+        "old_id": "mc-prop-stall-a",
+        "new_id": "mc-ogv2-prop-stall-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-stall-a.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "노점"
+      },
+      {
+        "old_id": "mc-prop-stall-c",
+        "new_id": "mc-ogv2-prop-stall-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-stall-c.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "노점"
+      },
+      {
+        "old_id": "mc-prop-subway-a",
+        "new_id": "mc-ogv2-prop-subway-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-a.png",
+        "w": 3,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "지하철 입구"
+      },
+      {
+        "old_id": "mc-prop-subway-b",
+        "new_id": "mc-ogv2-prop-subway-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-b.png",
+        "w": 3,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "지하철 입구"
+      },
+      {
+        "old_id": "mc-prop-subway-c",
+        "new_id": "mc-ogv2-prop-subway-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-c.png",
+        "w": 3,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "지하철 입구"
+      },
+      {
+        "old_id": "mc-prop-subway-sign-a",
+        "new_id": "mc-ogv2-prop-subway-sign-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-sign-a.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "지하철 표지 기둥"
+      },
+      {
+        "old_id": "mc-prop-subway-sign-b",
+        "new_id": "mc-ogv2-prop-subway-sign-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-sign-b.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "지하철 표지 기둥"
+      },
+      {
+        "old_id": "mc-prop-subway-sign-c",
+        "new_id": "mc-ogv2-prop-subway-sign-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-subway-sign-c.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "지하철 표지 기둥"
+      },
+      {
+        "old_id": "mc-prop-taxi-stand-a",
+        "new_id": "mc-ogv2-prop-taxi-stand-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-taxi-stand-a.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "택시 승강장 표지"
+      },
+      {
+        "old_id": "mc-prop-terrace-a",
+        "new_id": "mc-ogv2-prop-terrace-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-terrace-a.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "테라스 자리"
+      },
+      {
+        "old_id": "mc-prop-terrace-b",
+        "new_id": "mc-ogv2-prop-terrace-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-terrace-b.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "테라스 자리"
+      },
+      {
+        "old_id": "mc-prop-terrace-c",
+        "new_id": "mc-ogv2-prop-terrace-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-terrace-c.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "테라스 자리"
+      },
+      {
+        "old_id": "mc-prop-trash-a",
+        "new_id": "mc-ogv2-prop-trash-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trash-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "쓰레기통"
+      },
+      {
+        "old_id": "mc-prop-trashbags-a",
+        "new_id": "mc-ogv2-prop-trashbags-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trashbags-a.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "쓰레기 봉투"
+      },
+      {
+        "old_id": "mc-prop-trashbags-b",
+        "new_id": "mc-ogv2-prop-trashbags-b",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trashbags-b.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "쓰레기 봉투"
+      },
+      {
+        "old_id": "mc-prop-trashbags-c",
+        "new_id": "mc-ogv2-prop-trashbags-c",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-trashbags-c.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "쓰레기 봉투"
+      },
+      {
+        "old_id": "mc-prop-tree-a",
+        "new_id": "mc-ogv2-prop-tree-a",
+        "png": "tiledata/jp-audit-remakes/w2_modern/all_pieces/mc-ogv2-prop-tree-a.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "가로수(기본)"
+      }
+    ],
+    "jp_city": [
+      {
+        "old_id": "jp-ball-net",
+        "new_id": "jp-ogv2-ball-net",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-ball-net.png",
+        "w": 4,
+        "h": 5,
+        "verdict": "BORDER",
+        "name": "防球ネット 방구망(높은 녹색 그물, 이어 붙임)"
+      },
+      {
+        "old_id": "jp-bldg-supermarket",
+        "new_id": "jp-ogv2-bldg-supermarket",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-bldg-supermarket.png",
+        "w": 14,
+        "h": 6,
+        "verdict": "BORDER",
+        "name": "スーパー 슈퍼마켓"
+      },
+      {
+        "old_id": "jp-bus-stop-sign",
+        "new_id": "jp-ogv2-bus-stop-sign",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-bus-stop-sign.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "버스 정류장 표지(빨강·흰 둥근 판·시각표, 1×3)"
+      },
+      {
+        "old_id": "jp-door-machiya",
+        "new_id": "jp-ogv2-door-machiya",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-door-machiya.png",
+        "w": 3,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "문 · 마치야 격자 현관"
+      },
+      {
+        "old_id": "jp-door-noren",
+        "new_id": "jp-ogv2-door-noren",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-door-noren.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "문 · 노렌(포렴) 문"
+      },
+      {
+        "old_id": "jp-fujidana",
+        "new_id": "jp-ogv2-fujidana",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-fujidana.png",
+        "w": 5,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "藤棚 등나무 그늘 시렁(아래 벤치)"
+      },
+      {
+        "old_id": "jp-goal-l",
+        "new_id": "jp-ogv2-goal-l",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-goal-l.png",
+        "w": 3,
+        "h": 5,
+        "verdict": "DROP",
+        "name": "サッカーゴール 축구 골대(서쪽 끝, 동쪽을 향함)"
+      },
+      {
+        "old_id": "jp-goal-r",
+        "new_id": "jp-ogv2-goal-r",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-goal-r.png",
+        "w": 3,
+        "h": 5,
+        "verdict": "DROP",
+        "name": "サッカーゴール 축구 골대(동쪽 끝, 서쪽을 향함)"
+      },
+      {
+        "old_id": "jp-hydrant-sign",
+        "new_id": "jp-ogv2-hydrant-sign",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-hydrant-sign.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "소화전 표지(빨강 원판)"
+      },
+      {
+        "old_id": "jp-lot-board",
+        "new_id": "jp-ogv2-lot-board",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-lot-board.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "코인 주차 요금 안내판(기둥, 1×3)"
+      },
+      {
+        "old_id": "jp-lot-sandbox",
+        "new_id": "jp-ogv2-lot-sandbox",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-lot-sandbox.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "놀이터 모래판(나무 테두리, 3×2)"
+      },
+      {
+        "old_id": "jp-mark-lockplate",
+        "new_id": "jp-ogv2-mark-lockplate",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-mark-lockplate.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "코인 주차 잠금판"
+      },
+      {
+        "old_id": "jp-overpass-deck-red",
+        "new_id": "jp-ogv2-overpass-deck-red",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-overpass-deck-red.png",
+        "w": 2,
+        "h": 6,
+        "verdict": "BORDER",
+        "name": "육교 상판(붉은 갈색 바닥, 2×6 가로 반복)"
+      },
+      {
+        "old_id": "jp-platform-edge",
+        "new_id": "jp-ogv2-platform-edge",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-platform-edge.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "승강장 가장자리(노란 점자 블록, 1×2)"
+      },
+      {
+        "old_id": "jp-pool",
+        "new_id": "jp-ogv2-pool",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-pool.png",
+        "w": 29,
+        "h": 19,
+        "verdict": "DROP",
+        "name": "プール 25m 학교 수영장(물 25×12·6코스·탈의동 입구·샤워·철망)"
+      },
+      {
+        "old_id": "jp-postbox-red",
+        "new_id": "jp-ogv2-postbox-red",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-postbox-red.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "빨간 우체통(〒, 1×2)"
+      },
+      {
+        "old_id": "jp-pots",
+        "new_id": "jp-ogv2-pots",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-pots.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "화분 줄(下町)"
+      },
+      {
+        "old_id": "jp-prop-a-frame",
+        "new_id": "jp-ogv2-prop-a-frame",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-a-frame.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "A자 입간판"
+      },
+      {
+        "old_id": "jp-prop-arch-shotengai",
+        "new_id": "jp-ogv2-prop-arch-shotengai",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-arch-shotengai.png",
+        "w": 8,
+        "h": 5,
+        "verdict": "DROP",
+        "name": "상점가 아치(商店街)"
+      },
+      {
+        "old_id": "jp-prop-arch-shotengai2",
+        "new_id": "jp-ogv2-prop-arch-shotengai2",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-arch-shotengai2.png",
+        "w": 8,
+        "h": 5,
+        "verdict": "DROP",
+        "name": "상점가 아치 변형(南口)"
+      },
+      {
+        "old_id": "jp-prop-arch-centergai",
+        "new_id": "jp-ogv2-prop-arch-centergai",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-arch-centergai.png",
+        "w": 10,
+        "h": 5,
+        "verdict": "DROP",
+        "name": "보행자 거리 아치(아래 통과)"
+      },
+      {
+        "old_id": "jp-prop-barricade3",
+        "new_id": "jp-ogv2-prop-barricade3",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-barricade3.png",
+        "w": 3,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "이동식 방책"
+      },
+      {
+        "old_id": "jp-prop-bench",
+        "new_id": "jp-ogv2-prop-bench",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-bench.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "벤치"
+      },
+      {
+        "old_id": "jp-prop-bike-rack",
+        "new_id": "jp-ogv2-prop-bike-rack",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-bike-rack.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "자전거 거치대"
+      },
+      {
+        "old_id": "jp-prop-bollard",
+        "new_id": "jp-ogv2-prop-bollard",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-bollard.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "볼라드"
+      },
+      {
+        "old_id": "jp-prop-cat-loaf",
+        "new_id": "jp-ogv2-prop-cat-loaf",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-cat-loaf.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "식빵 자세 고양이 · loaf"
+      },
+      {
+        "old_id": "jp-prop-cat-sit",
+        "new_id": "jp-ogv2-prop-cat-sit",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-cat-sit.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "앉은 고양이(삼색) · sit"
+      },
+      {
+        "old_id": "jp-prop-cone",
+        "new_id": "jp-ogv2-prop-cone",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-cone.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "콘"
+      },
+      {
+        "old_id": "jp-prop-garbage-net",
+        "new_id": "jp-ogv2-prop-garbage-net",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-garbage-net.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "쓰레기 집하"
+      },
+      {
+        "old_id": "jp-prop-iron-stair",
+        "new_id": "jp-ogv2-prop-iron-stair",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-iron-stair.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "외부 철제 계단"
+      },
+      {
+        "old_id": "jp-prop-iron-stair-r",
+        "new_id": "jp-ogv2-prop-iron-stair-r",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-iron-stair-r.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "외부 철제 계단(반전)"
+      },
+      {
+        "old_id": "jp-prop-maid-flyer-stand",
+        "new_id": "jp-ogv2-prop-maid-flyer-stand",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-maid-flyer-stand.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "메이드 카페 입간판"
+      },
+      {
+        "old_id": "jp-prop-metro-exit",
+        "new_id": "jp-ogv2-prop-metro-exit",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-metro-exit.png",
+        "w": 4,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "지하철 출입구"
+      },
+      {
+        "old_id": "jp-prop-nakamise-back-0",
+        "new_id": "jp-ogv2-prop-nakamise-back-0",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-0.png",
+        "w": 5,
+        "h": 6,
+        "verdict": "BORDER",
+        "name": "나카미세 점포 뒷면 · 1번"
+      },
+      {
+        "old_id": "jp-prop-nakamise-back-1",
+        "new_id": "jp-ogv2-prop-nakamise-back-1",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-1.png",
+        "w": 5,
+        "h": 6,
+        "verdict": "BORDER",
+        "name": "나카미세 점포 뒷면 · 2번"
+      },
+      {
+        "old_id": "jp-prop-nakamise-back-2",
+        "new_id": "jp-ogv2-prop-nakamise-back-2",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-2.png",
+        "w": 5,
+        "h": 6,
+        "verdict": "BORDER",
+        "name": "나카미세 점포 뒷면 · 3번"
+      },
+      {
+        "old_id": "jp-prop-nakamise-back-3",
+        "new_id": "jp-ogv2-prop-nakamise-back-3",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nakamise-back-3.png",
+        "w": 5,
+        "h": 6,
+        "verdict": "BORDER",
+        "name": "나카미세 점포 뒷면 · 4번"
+      },
+      {
+        "old_id": "jp-prop-nobori-aka",
+        "new_id": "jp-ogv2-prop-nobori-aka",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nobori-aka.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "幟 · 빨강"
+      },
+      {
+        "old_id": "jp-prop-nobori-midori",
+        "new_id": "jp-ogv2-prop-nobori-midori",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nobori-midori.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "幟 · 초록"
+      },
+      {
+        "old_id": "jp-prop-nobori-sora",
+        "new_id": "jp-ogv2-prop-nobori-sora",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-nobori-sora.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "幟 · 하늘색"
+      },
+      {
+        "old_id": "jp-prop-planter",
+        "new_id": "jp-ogv2-prop-planter",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-planter.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "화단"
+      },
+      {
+        "old_id": "jp-prop-pot",
+        "new_id": "jp-ogv2-prop-pot",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-pot.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "화분"
+      },
+      {
+        "old_id": "jp-prop-roadsign",
+        "new_id": "jp-ogv2-prop-roadsign",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-roadsign.png",
+        "w": 2,
+        "h": 5,
+        "verdict": "BORDER",
+        "name": "도로 표지"
+      },
+      {
+        "old_id": "jp-prop-stairs-stone8",
+        "new_id": "jp-ogv2-prop-stairs-stone8",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-stairs-stone8.png",
+        "w": 8,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "돌계단"
+      },
+      {
+        "old_id": "jp-prop-stairs-stone15",
+        "new_id": "jp-ogv2-prop-stairs-stone15",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-stairs-stone15.png",
+        "w": 15,
+        "h": 5,
+        "verdict": "DROP",
+        "name": "큰 돌계단"
+      },
+      {
+        "old_id": "jp-prop-theatre-front8",
+        "new_id": "jp-ogv2-prop-theatre-front8",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-theatre-front8.png",
+        "w": 8,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "소극장 정면 띠"
+      },
+      {
+        "old_id": "jp-prop-vent-tower",
+        "new_id": "jp-ogv2-prop-vent-tower",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-vent-tower.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "오다큐 환기탑"
+      },
+      {
+        "old_id": "jp-prop-viaduct6",
+        "new_id": "jp-ogv2-prop-viaduct6",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-viaduct6.png",
+        "w": 6,
+        "h": 6,
+        "verdict": "DROP",
+        "name": "JR 고가 6칸(기둥 막힘, 가운데 통과)"
+      },
+      {
+        "old_id": "jp-prop-wall-board",
+        "new_id": "jp-ogv2-prop-wall-board",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-wall-board.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "판자 담 · board"
+      },
+      {
+        "old_id": "jp-prop-wall-hedge",
+        "new_id": "jp-ogv2-prop-wall-hedge",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-wall-hedge.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "생울타리 · hedge"
+      },
+      {
+        "old_id": "jp-prop-wall-tsuiji",
+        "new_id": "jp-ogv2-prop-wall-tsuiji",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-wall-tsuiji.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "築地塀 · tsuiji"
+      },
+      {
+        "old_id": "jp-prop-yuyake-stairs",
+        "new_id": "jp-ogv2-prop-yuyake-stairs",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-prop-yuyake-stairs.png",
+        "w": 15,
+        "h": 5,
+        "verdict": "BORDER",
+        "name": "夕やけだんだん 돌계단(15x5, 걸을 수 있음)"
+      },
+      {
+        "old_id": "jp-rail-xing-bars",
+        "new_id": "jp-ogv2-rail-xing-bars",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rail-xing-bars.png",
+        "w": 1,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "건널목 보행자 횡단 줄(1×4)"
+      },
+      {
+        "old_id": "jp-recipe-big-setback",
+        "new_id": "jp-ogv2-recipe-big-setback",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-big-setback.png",
+        "w": 10,
+        "h": 14,
+        "verdict": "BORDER",
+        "name": "건물 · 큰 셋백 건물"
+      },
+      {
+        "old_id": "jp-recipe-mixed-tenant",
+        "new_id": "jp-ogv2-recipe-mixed-tenant",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-mixed-tenant.png",
+        "w": 7,
+        "h": 13,
+        "verdict": "BORDER",
+        "name": "건물 · 복합 임대 건물"
+      },
+      {
+        "old_id": "jp-recipe-office-slide",
+        "new_id": "jp-ogv2-recipe-office-slide",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-office-slide.png",
+        "w": 5,
+        "h": 11,
+        "verdict": "BORDER",
+        "name": "건물 · 미닫이창 사무소"
+      },
+      {
+        "old_id": "jp-recipe-office-shutter",
+        "new_id": "jp-ogv2-recipe-office-shutter",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-office-shutter.png",
+        "w": 6,
+        "h": 11,
+        "verdict": "BORDER",
+        "name": "건물 · 셔터 사무소 (큰)"
+      },
+      {
+        "old_id": "jp-recipe-setback-shop",
+        "new_id": "jp-ogv2-recipe-setback-shop",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-setback-shop.png",
+        "w": 6,
+        "h": 16,
+        "verdict": "BORDER",
+        "name": "건물 · 셋백 점포"
+      },
+      {
+        "old_id": "jp-recipe-shutter-office",
+        "new_id": "jp-ogv2-recipe-shutter-office",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-shutter-office.png",
+        "w": 5,
+        "h": 13,
+        "verdict": "BORDER",
+        "name": "건물 · 셔터 사무소"
+      },
+      {
+        "old_id": "jp-recipe-wide-konbini",
+        "new_id": "jp-ogv2-recipe-wide-konbini",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-recipe-wide-konbini.png",
+        "w": 8,
+        "h": 13,
+        "verdict": "BORDER",
+        "name": "건물 · 넓은 편의점"
+      },
+      {
+        "old_id": "jp-rg-bamboo-clump",
+        "new_id": "jp-ogv2-rg-bamboo-clump",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-bamboo-clump.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "대나무 작은 무리(줄기 다섯·잎 덩이, 2×4) — 대숲 가장자리·절·료칸 뜰"
+      },
+      {
+        "old_id": "jp-rg-kakashi",
+        "new_id": "jp-ogv2-rg-kakashi",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-kakashi.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "허수아비(案山子) - 밀짚모자·쪽빛 옷·팔 막대(1×2)"
+      },
+      {
+        "old_id": "jp-rg-moss-buddha",
+        "new_id": "jp-ogv2-rg-moss-buddha",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-moss-buddha.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "이끼 낀 석불(좌상·광배 돌, 2×2)"
+      },
+      {
+        "old_id": "jp-rg-ropeway",
+        "new_id": "jp-ogv2-rg-ropeway",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-ropeway.png",
+        "w": 7,
+        "h": 6,
+        "verdict": "DROP",
+        "name": "로프웨이 산정역 - 콘크리트 역사·승강구·쇠줄 두 가닥·붉은 곤돌라(7×6)"
+      },
+      {
+        "old_id": "jp-rg-stone-ruin",
+        "new_id": "jp-ogv2-rg-stone-ruin",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-stone-ruin.png",
+        "w": 4,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "석조 유적 - 무너진 돌벽·쓰러진 기둥 돌·이끼(4×3)"
+      },
+      {
+        "old_id": "jp-rg-sunflower",
+        "new_id": "jp-ogv2-rg-sunflower",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-sunflower.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "해바라기 무리(3송이·큰 잎, 3×2)"
+      },
+      {
+        "old_id": "jp-rg-tetrapod",
+        "new_id": "jp-ogv2-rg-tetrapod",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-rg-tetrapod.png",
+        "w": 4,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "테트라포드 무리(방파제 소파 블록, 4×2)"
+      },
+      {
+        "old_id": "jp-sf-apartment-5-L",
+        "new_id": "jp-ogv2-sf-apartment-5-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-5-L.png",
+        "w": 5,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 5칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-5-R",
+        "new_id": "jp-ogv2-sf-apartment-5-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-5-R.png",
+        "w": 5,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 5칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-6-L",
+        "new_id": "jp-ogv2-sf-apartment-6-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-6-L.png",
+        "w": 6,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 6칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-6-R",
+        "new_id": "jp-ogv2-sf-apartment-6-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-6-R.png",
+        "w": 6,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 6칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-7-L",
+        "new_id": "jp-ogv2-sf-apartment-7-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-7-L.png",
+        "w": 7,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 7칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-7-R",
+        "new_id": "jp-ogv2-sf-apartment-7-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-7-R.png",
+        "w": 7,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 7칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-8-L",
+        "new_id": "jp-ogv2-sf-apartment-8-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-8-L.png",
+        "w": 8,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 8칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-8-R",
+        "new_id": "jp-ogv2-sf-apartment-8-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-8-R.png",
+        "w": 8,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 8칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-9-L",
+        "new_id": "jp-ogv2-sf-apartment-9-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-9-L.png",
+        "w": 9,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 9칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-apartment-9-R",
+        "new_id": "jp-ogv2-sf-apartment-9-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-apartment-9-R.png",
+        "w": 9,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 apartment 9칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-sf-office-5-L",
+        "new_id": "jp-ogv2-sf-office-5-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-5-L.png",
+        "w": 5,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 office 5칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-office-5-R",
+        "new_id": "jp-ogv2-sf-office-5-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-5-R.png",
+        "w": 5,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 office 5칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-sf-office-6-L",
+        "new_id": "jp-ogv2-sf-office-6-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-6-L.png",
+        "w": 6,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 office 6칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-office-6-R",
+        "new_id": "jp-ogv2-sf-office-6-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-6-R.png",
+        "w": 6,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 office 6칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-sf-office-7-L",
+        "new_id": "jp-ogv2-sf-office-7-L",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-7-L.png",
+        "w": 7,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 office 7칸(문 왼쪽)"
+      },
+      {
+        "old_id": "jp-sf-office-7-R",
+        "new_id": "jp-ogv2-sf-office-7-R",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-sf-office-7-R.png",
+        "w": 7,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "일체형 가게 정면 office 7칸(문 오른쪽)"
+      },
+      {
+        "old_id": "jp-side-stair-l",
+        "new_id": "jp-ogv2-side-stair-l",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-side-stair-l.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "올라가는 옆 계단 왼쪽(서쪽에서 들어서 동쪽을 보고 오름, 도착 단상)"
+      },
+      {
+        "old_id": "jp-side-stair-r",
+        "new_id": "jp-ogv2-side-stair-r",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-side-stair-r.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "올라가는 옆 계단 오른쪽(동쪽에서 들어서 서쪽을 보고 오름, 도착 단상)"
+      },
+      {
+        "old_id": "jp-st-carport",
+        "new_id": "jp-ogv2-st-carport",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-carport.png",
+        "w": 3,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "카포트"
+      },
+      {
+        "old_id": "jp-st-earth-accent-0",
+        "new_id": "jp-ogv2-st-earth-accent-0",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-0.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "밟힌 길"
+      },
+      {
+        "old_id": "jp-st-earth-accent-1",
+        "new_id": "jp-ogv2-st-earth-accent-1",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-1.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "밟힌 길"
+      },
+      {
+        "old_id": "jp-st-earth-accent-2",
+        "new_id": "jp-ogv2-st-earth-accent-2",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-2.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "조약돌"
+      },
+      {
+        "old_id": "jp-st-earth-accent-3",
+        "new_id": "jp-ogv2-st-earth-accent-3",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-3.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "마른 풀"
+      },
+      {
+        "old_id": "jp-st-earth-accent-4",
+        "new_id": "jp-ogv2-st-earth-accent-4",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-4.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "젖은 흙"
+      },
+      {
+        "old_id": "jp-st-earth-accent-5",
+        "new_id": "jp-ogv2-st-earth-accent-5",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-earth-accent-5.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "잡초"
+      },
+      {
+        "old_id": "jp-st-hedge-sl",
+        "new_id": "jp-ogv2-st-hedge-sl",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-hedge-sl.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "산울타리"
+      },
+      {
+        "old_id": "jp-st-hedge-sr",
+        "new_id": "jp-ogv2-st-hedge-sr",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-hedge-sr.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "산울타리"
+      },
+      {
+        "old_id": "jp-st-lane-patch",
+        "new_id": "jp-ogv2-st-lane-patch",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lane-patch.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "보수 자국"
+      },
+      {
+        "old_id": "jp-st-lane-trench",
+        "new_id": "jp-ogv2-st-lane-trench",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lane-trench.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "굴착 보수 자국"
+      },
+      {
+        "old_id": "jp-st-lawn-accent-3",
+        "new_id": "jp-ogv2-st-lawn-accent-3",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lawn-accent-3.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "닳은 자리"
+      },
+      {
+        "old_id": "jp-st-lawn-accent-4",
+        "new_id": "jp-ogv2-st-lawn-accent-4",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-lawn-accent-4.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "젖은 풀"
+      },
+      {
+        "old_id": "jp-st-tarmac-patch-big",
+        "new_id": "jp-ogv2-st-tarmac-patch-big",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-st-tarmac-patch-big.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "보수 자국"
+      },
+      {
+        "old_id": "jp-stage-platform",
+        "new_id": "jp-ogv2-stage-platform",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-stage-platform.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "단상(솟은 마당·무대, 2×4 가로 반복)"
+      },
+      {
+        "old_id": "jp-subway-backwall",
+        "new_id": "jp-ogv2-subway-backwall",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-backwall.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "승강장 뒷벽(타일·노선색 띠)"
+      },
+      {
+        "old_id": "jp-subway-sign-exit",
+        "new_id": "jp-ogv2-subway-sign-exit",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-exit.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "천장 매단 출구 간판 「出口」"
+      },
+      {
+        "old_id": "jp-subway-sign-exit-up",
+        "new_id": "jp-ogv2-subway-sign-exit-up",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-exit-up.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "천장 매단 출구 간판 「出口」(↑ 위쪽)"
+      },
+      {
+        "old_id": "jp-subway-sign-line",
+        "new_id": "jp-ogv2-subway-sign-line",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-line.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "천장 매단 승강장 안내 「のりば」"
+      },
+      {
+        "old_id": "jp-subway-sign-line-down",
+        "new_id": "jp-ogv2-subway-sign-line-down",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-sign-line-down.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "천장 매단 승강장 안내 「のりば」(↓ 아래쪽)"
+      },
+      {
+        "old_id": "jp-subway-station-sign-hang",
+        "new_id": "jp-ogv2-subway-station-sign-hang",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-station-sign-hang.png",
+        "w": 6,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "천장 매단 역명판 「さくら町」"
+      },
+      {
+        "old_id": "jp-subway-wall-e",
+        "new_id": "jp-ogv2-subway-wall-e",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-e.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "콘코스 동쪽 둘레 벽(윗면 띠)"
+      },
+      {
+        "old_id": "jp-subway-wall-s",
+        "new_id": "jp-ogv2-subway-wall-s",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-s.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "콘코스 남쪽 둘레 벽(윗면 띠)"
+      },
+      {
+        "old_id": "jp-subway-wall-se",
+        "new_id": "jp-ogv2-subway-wall-se",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-se.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "콘코스 남동 모서리 벽(윗면 ㄱ 거울)"
+      },
+      {
+        "old_id": "jp-subway-wall-sw",
+        "new_id": "jp-ogv2-subway-wall-sw",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-sw.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "콘코스 남서 모서리 벽(윗면 ㄴ)"
+      },
+      {
+        "old_id": "jp-subway-wall-w",
+        "new_id": "jp-ogv2-subway-wall-w",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall-w.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "콘코스 서쪽 둘레 벽(윗면 띠)"
+      },
+      {
+        "old_id": "jp-subway-wall",
+        "new_id": "jp-ogv2-subway-wall",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-subway-wall.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "콘코스 흰 타일 벽(걸레받이)"
+      },
+      {
+        "old_id": "jp-torii",
+        "new_id": "jp-ogv2-torii",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-torii.png",
+        "w": 4,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "鳥居 주홍 도리이"
+      },
+      {
+        "old_id": "jp-tsutsuji-3",
+        "new_id": "jp-ogv2-tsutsuji-3",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-tsutsuji-3.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "ツツジ 덤불 덩이(셋)"
+      },
+      {
+        "old_id": "jp-underpass-entrance",
+        "new_id": "jp-ogv2-underpass-entrance",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-underpass-entrance.png",
+        "w": 4,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "지하도 입구(내려가는 계단)"
+      },
+      {
+        "old_id": "jp-via-pier",
+        "new_id": "jp-ogv2-via-pier",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-via-pier.png",
+        "w": 1,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "고가 철도 교각(보 + 기둥, 1×4)"
+      },
+      {
+        "old_id": "jp-via-span",
+        "new_id": "jp-ogv2-via-span",
+        "png": "tiledata/jp-audit-remakes/w3_jp_outdoor/all_pieces/jp-ogv2-via-span.png",
+        "w": 1,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "고가 철도 구간(보행로 윗면+보 앞면, 1×4)"
+      },
+      {
+        "old_id": "jp-in-am-arcade-stool",
+        "new_id": "jp-ogv2-in-am-arcade-stool",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-am-arcade-stool.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "게임 의자(둥근 스툴)"
+      },
+      {
+        "old_id": "jp-in-am-pachinko-stool",
+        "new_id": "jp-ogv2-in-am-pachinko-stool",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-am-pachinko-stool.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "파친코 의자"
+      },
+      {
+        "old_id": "jp-in-am-ashtray-stand",
+        "new_id": "jp-ogv2-in-am-ashtray-stand",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-am-ashtray-stand.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "재떨이 기둥"
+      },
+      {
+        "old_id": "jp-in-andon",
+        "new_id": "jp-ogv2-in-andon",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-andon.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "등롱(行灯)"
+      },
+      {
+        "old_id": "jp-in-as-chair-toppled",
+        "new_id": "jp-ogv2-in-as-chair-toppled",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-chair-toppled.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "넘어진 학교 의자"
+      },
+      {
+        "old_id": "jp-in-as-desk-toppled",
+        "new_id": "jp-ogv2-in-as-desk-toppled",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-desk-toppled.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "넘어진 학생 책상"
+      },
+      {
+        "old_id": "jp-in-as-exit-light",
+        "new_id": "jp-ogv2-in-as-exit-light",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-exit-light.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "꺼져 가는 비상구 등"
+      },
+      {
+        "old_id": "jp-in-as-floor-hole",
+        "new_id": "jp-ogv2-in-as-floor-hole",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-floor-hole.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "마루 구멍"
+      },
+      {
+        "old_id": "jp-in-as-item-diary",
+        "new_id": "jp-ogv2-in-as-item-diary",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-item-diary.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "일기장 상자"
+      },
+      {
+        "old_id": "jp-in-as-music-chair-n",
+        "new_id": "jp-ogv2-in-as-music-chair-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-music-chair-n.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "먼지 쌓인 음악실 의자(북향)"
+      },
+      {
+        "old_id": "jp-in-as-podium-broken",
+        "new_id": "jp-ogv2-in-as-podium-broken",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-podium-broken.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "부서진 교탁"
+      },
+      {
+        "old_id": "jp-in-as-puddle",
+        "new_id": "jp-ogv2-in-as-puddle",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-puddle.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "빗물 웅덩이"
+      },
+      {
+        "old_id": "jp-in-as-bookshelf-fallen",
+        "new_id": "jp-ogv2-in-as-bookshelf-fallen",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-bookshelf-fallen.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "넘어진 서가"
+      },
+      {
+        "old_id": "jp-in-as-piano-broken",
+        "new_id": "jp-ogv2-in-as-piano-broken",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-as-piano-broken.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "부서진 그랜드 피아노"
+      },
+      {
+        "old_id": "jp-in-bath-bucket",
+        "new_id": "jp-ogv2-in-bath-bucket",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bath-bucket.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "세숫대야"
+      },
+      {
+        "old_id": "jp-in-bath-stool",
+        "new_id": "jp-ogv2-in-bath-stool",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bath-stool.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "목욕 의자"
+      },
+      {
+        "old_id": "jp-in-bathtub",
+        "new_id": "jp-ogv2-in-bathtub",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bathtub.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "욕조"
+      },
+      {
+        "old_id": "jp-in-bathtub-lid",
+        "new_id": "jp-ogv2-in-bathtub-lid",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bathtub-lid.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "욕조(덮개 반쯤)"
+      },
+      {
+        "old_id": "jp-in-bed-side-table",
+        "new_id": "jp-ogv2-in-bed-side-table",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bed-side-table.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "침대 곁 탁자"
+      },
+      {
+        "old_id": "jp-in-bed-single",
+        "new_id": "jp-ogv2-in-bed-single",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bed-single.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "1인용 침대"
+      },
+      {
+        "old_id": "jp-in-bed-double",
+        "new_id": "jp-ogv2-in-bed-double",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-bed-double.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "2인용 침대"
+      },
+      {
+        "old_id": "jp-in-chabudai",
+        "new_id": "jp-ogv2-in-chabudai",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-chabudai.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "차부다이(둥근 밥상)"
+      },
+      {
+        "old_id": "jp-in-cs-item-blueprint",
+        "new_id": "jp-ogv2-in-cs-item-blueprint",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-item-blueprint.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "설계도 통(단서)"
+      },
+      {
+        "old_id": "jp-in-cs-item-toolbox",
+        "new_id": "jp-ogv2-in-cs-item-toolbox",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-item-toolbox.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "공구함(단서)"
+      },
+      {
+        "old_id": "jp-in-cs-puddle",
+        "new_id": "jp-ogv2-in-cs-puddle",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-puddle.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "물웅덩이"
+      },
+      {
+        "old_id": "jp-in-cs-barrier",
+        "new_id": "jp-ogv2-in-cs-barrier",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-barrier.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "공사 바리케이드"
+      },
+      {
+        "old_id": "jp-in-cs-fire-hose",
+        "new_id": "jp-ogv2-in-cs-fire-hose",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-fire-hose.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "소화전 상자"
+      },
+      {
+        "old_id": "jp-in-cs-ladder-down",
+        "new_id": "jp-ogv2-in-cs-ladder-down",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ladder-down.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "가설 사다리 구멍(아래층으로)"
+      },
+      {
+        "old_id": "jp-in-cs-ladder-up",
+        "new_id": "jp-ogv2-in-cs-ladder-up",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ladder-up.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "가설 사다리(위층으로)"
+      },
+      {
+        "old_id": "jp-in-cs-pillar",
+        "new_id": "jp-ogv2-in-cs-pillar",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-pillar.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "주차장 기둥"
+      },
+      {
+        "old_id": "jp-in-cs-fallen-board",
+        "new_id": "jp-ogv2-in-cs-fallen-board",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-fallen-board.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "떨어진 거푸집 합판"
+      },
+      {
+        "old_id": "jp-in-cs-tarp",
+        "new_id": "jp-ogv2-in-cs-tarp",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-tarp.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "방수포 덮은 자재"
+      },
+      {
+        "old_id": "jp-in-cs-ramp-down",
+        "new_id": "jp-ogv2-in-cs-ramp-down",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ramp-down.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "차로 경사로(아래로)"
+      },
+      {
+        "old_id": "jp-in-cs-ramp-up",
+        "new_id": "jp-ogv2-in-cs-ramp-up",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-ramp-up.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "차로 경사로(위로)"
+      },
+      {
+        "old_id": "jp-in-cs-steel-beam",
+        "new_id": "jp-ogv2-in-cs-steel-beam",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-steel-beam.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "H빔(철골 보)"
+      },
+      {
+        "old_id": "jp-in-cs-car-a",
+        "new_id": "jp-ogv2-in-cs-car-a",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-car-a.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "주차된 승용차(흰 세단)"
+      },
+      {
+        "old_id": "jp-in-cs-car-b",
+        "new_id": "jp-ogv2-in-cs-car-b",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cs-car-b.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "DROP",
+        "name": "주차된 승용차(빨간 경 왜건)"
+      },
+      {
+        "old_id": "jp-in-cushion-floor",
+        "new_id": "jp-ogv2-in-cushion-floor",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cushion-floor.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "방석"
+      },
+      {
+        "old_id": "jp-in-cv-baskets",
+        "new_id": "jp-ogv2-in-cv-baskets",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-baskets.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "바구니 더미"
+      },
+      {
+        "old_id": "jp-in-cv-coffee",
+        "new_id": "jp-ogv2-in-cv-coffee",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-coffee.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "셀프 커피 머신"
+      },
+      {
+        "old_id": "jp-in-cv-checkout",
+        "new_id": "jp-ogv2-in-cv-checkout",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-checkout.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "슈퍼 계산대"
+      },
+      {
+        "old_id": "jp-in-cv-back-shelf",
+        "new_id": "jp-ogv2-in-cv-back-shelf",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-cv-back-shelf.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "뒷벽 담배·상품 선반"
+      },
+      {
+        "old_id": "jp-in-desk-study",
+        "new_id": "jp-ogv2-in-desk-study",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-desk-study.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "공부 책상(책꽂이)"
+      },
+      {
+        "old_id": "jp-in-dresser-low",
+        "new_id": "jp-ogv2-in-dresser-low",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-dresser-low.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "낮은 서랍장"
+      },
+      {
+        "old_id": "jp-in-fd-stool",
+        "new_id": "jp-ogv2-in-fd-stool",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-stool.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "스툴"
+      },
+      {
+        "old_id": "jp-in-fd-noren",
+        "new_id": "jp-ogv2-in-fd-noren",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-noren.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "노렌"
+      },
+      {
+        "old_id": "jp-in-fd-menu-board",
+        "new_id": "jp-ogv2-in-fd-menu-board",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-menu-board.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "메뉴판"
+      },
+      {
+        "old_id": "jp-in-fd-zashiki",
+        "new_id": "jp-ogv2-in-fd-zashiki",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fd-zashiki.png",
+        "w": 4,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "자시키 단(4×2)"
+      },
+      {
+        "old_id": "jp-in-floor-lamp",
+        "new_id": "jp-ogv2-in-floor-lamp",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-floor-lamp.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "스탠드 조명"
+      },
+      {
+        "old_id": "jp-in-fr-kids-chair",
+        "new_id": "jp-ogv2-in-fr-kids-chair",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fr-kids-chair.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "아이 의자"
+      },
+      {
+        "old_id": "jp-in-fr-pass-window",
+        "new_id": "jp-ogv2-in-fr-pass-window",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-fr-pass-window.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "주방 내주는 창"
+      },
+      {
+        "old_id": "jp-in-futon",
+        "new_id": "jp-ogv2-in-futon",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-futon.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "깔린 이부자리(布団)"
+      },
+      {
+        "old_id": "jp-in-genkan-mat",
+        "new_id": "jp-ogv2-in-genkan-mat",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-genkan-mat.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "현관 매트"
+      },
+      {
+        "old_id": "jp-in-getabako-narrow",
+        "new_id": "jp-ogv2-in-getabako-narrow",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-getabako-narrow.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "좁은 신발장"
+      },
+      {
+        "old_id": "jp-in-getabako",
+        "new_id": "jp-ogv2-in-getabako",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-getabako.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "신발장(下駄箱)"
+      },
+      {
+        "old_id": "jp-in-gy-ball-cart",
+        "new_id": "jp-ogv2-in-gy-ball-cart",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-ball-cart.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "공 바구니 수레"
+      },
+      {
+        "old_id": "jp-in-gy-score-board",
+        "new_id": "jp-ogv2-in-gy-score-board",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-score-board.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "점수판(넘김식)"
+      },
+      {
+        "old_id": "jp-in-gy-vault-box",
+        "new_id": "jp-ogv2-in-gy-vault-box",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-vault-box.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "뜀틀"
+      },
+      {
+        "old_id": "jp-in-gy-wall-bars",
+        "new_id": "jp-ogv2-in-gy-wall-bars",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-wall-bars.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "늑목(벽 사다리)"
+      },
+      {
+        "old_id": "jp-in-gy-curtain",
+        "new_id": "jp-ogv2-in-gy-curtain",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-curtain.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "무대 막(짙은 자주)"
+      },
+      {
+        "old_id": "jp-in-gy-shoe-cubby",
+        "new_id": "jp-ogv2-in-gy-shoe-cubby",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-shoe-cubby.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "아이 신발장"
+      },
+      {
+        "old_id": "jp-in-gy-upright-piano",
+        "new_id": "jp-ogv2-in-gy-upright-piano",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-upright-piano.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "업라이트 피아노"
+      },
+      {
+        "old_id": "jp-in-gy-cubby",
+        "new_id": "jp-ogv2-in-gy-cubby",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-cubby.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "아이 사물함(3칸)"
+      },
+      {
+        "old_id": "jp-in-gy-hoop-e",
+        "new_id": "jp-ogv2-in-gy-hoop-e",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-hoop-e.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "이동식 농구 골대(동쪽을 봄)"
+      },
+      {
+        "old_id": "jp-in-gy-hoop-w",
+        "new_id": "jp-ogv2-in-gy-hoop-w",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-gy-hoop-w.png",
+        "w": 2,
+        "h": 4,
+        "verdict": "BORDER",
+        "name": "이동식 농구 골대(서쪽을 봄)"
+      },
+      {
+        "old_id": "jp-in-h2-ac-outdoor",
+        "new_id": "jp-ogv2-in-h2-ac-outdoor",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-ac-outdoor.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "에어컨 실외기"
+      },
+      {
+        "old_id": "jp-in-h2-garden-step",
+        "new_id": "jp-ogv2-in-h2-garden-step",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-garden-step.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "디딤돌"
+      },
+      {
+        "old_id": "jp-in-h2-genkan-door-steel",
+        "new_id": "jp-ogv2-in-h2-genkan-door-steel",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-genkan-door-steel.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "맨션 철제 현관문 문턱"
+      },
+      {
+        "old_id": "jp-in-h2-hibachi",
+        "new_id": "jp-ogv2-in-h2-hibachi",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-hibachi.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "화로(히바치)"
+      },
+      {
+        "old_id": "jp-in-h2-planter",
+        "new_id": "jp-ogv2-in-h2-planter",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-planter.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "베란다 화분"
+      },
+      {
+        "old_id": "jp-in-h2-railing-metal",
+        "new_id": "jp-ogv2-in-h2-railing-metal",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-railing-metal.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "베란다 난간(철제)"
+      },
+      {
+        "old_id": "jp-in-h2-sandals",
+        "new_id": "jp-ogv2-in-h2-sandals",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-sandals.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "베란다 슬리퍼"
+      },
+      {
+        "old_id": "jp-in-h2-shoji-door",
+        "new_id": "jp-ogv2-in-h2-shoji-door",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-shoji-door.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "장지문 문턱"
+      },
+      {
+        "old_id": "jp-in-h2-laundry-pole",
+        "new_id": "jp-ogv2-in-h2-laundry-pole",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-laundry-pole.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "빨래 장대"
+      },
+      {
+        "old_id": "jp-in-h2-old-sink",
+        "new_id": "jp-ogv2-in-h2-old-sink",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-h2-old-sink.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "낡은 싱크와 1구 레인지"
+      },
+      {
+        "old_id": "jp-in-hp-chair-fallen",
+        "new_id": "jp-ogv2-in-hp-chair-fallen",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-chair-fallen.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "넘어진 대기 의자"
+      },
+      {
+        "old_id": "jp-in-hp-glass",
+        "new_id": "jp-ogv2-in-hp-glass",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-glass.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "유리 조각"
+      },
+      {
+        "old_id": "jp-in-hp-item-medkit",
+        "new_id": "jp-ogv2-in-hp-item-medkit",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-item-medkit.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "구급함"
+      },
+      {
+        "old_id": "jp-in-hp-nurse-station",
+        "new_id": "jp-ogv2-in-hp-nurse-station",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-nurse-station.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "간호사 스테이션 카운터"
+      },
+      {
+        "old_id": "jp-in-hp-papers",
+        "new_id": "jp-ogv2-in-hp-papers",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-papers.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "흩어진 서류"
+      },
+      {
+        "old_id": "jp-in-hp-puddle",
+        "new_id": "jp-ogv2-in-hp-puddle",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-puddle.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "물웅덩이"
+      },
+      {
+        "old_id": "jp-in-hp-emergency-light",
+        "new_id": "jp-ogv2-in-hp-emergency-light",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-emergency-light.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "비상등"
+      },
+      {
+        "old_id": "jp-in-hp-op-table",
+        "new_id": "jp-ogv2-in-hp-op-table",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-op-table.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "수술대"
+      },
+      {
+        "old_id": "jp-in-hp-bed-overturned",
+        "new_id": "jp-ogv2-in-hp-bed-overturned",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-bed-overturned.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "넘어진 병원 침대"
+      },
+      {
+        "old_id": "jp-in-hp-ceiling-fallen",
+        "new_id": "jp-ogv2-in-hp-ceiling-fallen",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-ceiling-fallen.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "떨어진 천장판"
+      },
+      {
+        "old_id": "jp-in-hp-light-flicker",
+        "new_id": "jp-ogv2-in-hp-light-flicker",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-light-flicker.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "깨진 형광등"
+      },
+      {
+        "old_id": "jp-in-hp-op-light",
+        "new_id": "jp-ogv2-in-hp-op-light",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-op-light.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "무영등"
+      },
+      {
+        "old_id": "jp-in-hp-pipes",
+        "new_id": "jp-ogv2-in-hp-pipes",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-pipes.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "드러난 배관"
+      },
+      {
+        "old_id": "jp-in-hp-shelf-fallen",
+        "new_id": "jp-ogv2-in-hp-shelf-fallen",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-shelf-fallen.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "넘어진 쇠 선반"
+      },
+      {
+        "old_id": "jp-in-hp-xray-box",
+        "new_id": "jp-ogv2-in-hp-xray-box",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-xray-box.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "엑스레이 판독 상자"
+      },
+      {
+        "old_id": "jp-in-hp-bench-torn-n",
+        "new_id": "jp-ogv2-in-hp-bench-torn-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-bench-torn-n.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "찢긴 대기 의자 3인(북향)"
+      },
+      {
+        "old_id": "jp-in-hp-bench-torn-s",
+        "new_id": "jp-ogv2-in-hp-bench-torn-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-bench-torn-s.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "찢긴 대기 의자 3인(남향)"
+      },
+      {
+        "old_id": "jp-in-hp-morgue-drawers",
+        "new_id": "jp-ogv2-in-hp-morgue-drawers",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hp-morgue-drawers.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "냉장 서랍 벽(영안실)"
+      },
+      {
+        "old_id": "jp-in-hs-bed-headwall",
+        "new_id": "jp-ogv2-in-hs-bed-headwall",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-bed-headwall.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "침대 머리맡 벽 단자 띠"
+      },
+      {
+        "old_id": "jp-in-hs-wheelchair",
+        "new_id": "jp-ogv2-in-hs-wheelchair",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-wheelchair.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "휠체어(접이식·남향)"
+      },
+      {
+        "old_id": "jp-in-hs-ward-bed",
+        "new_id": "jp-ogv2-in-hs-ward-bed",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-ward-bed.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "병실 침대(난간·하늘색 이불)"
+      },
+      {
+        "old_id": "jp-in-hs-kids-mat",
+        "new_id": "jp-ogv2-in-hs-kids-mat",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-kids-mat.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "키즈 코너 퍼즐 매트"
+      },
+      {
+        "old_id": "jp-in-hs-pickup-window",
+        "new_id": "jp-ogv2-in-hs-pickup-window",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-pickup-window.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "투약 창구"
+      },
+      {
+        "old_id": "jp-in-hs-tv-wall",
+        "new_id": "jp-ogv2-in-hs-tv-wall",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-tv-wall.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "벽걸이 TV(대기실)"
+      },
+      {
+        "old_id": "jp-in-hs-xray-viewer",
+        "new_id": "jp-ogv2-in-hs-xray-viewer",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-xray-viewer.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "판독용 라이트 박스"
+      },
+      {
+        "old_id": "jp-in-hs-bench-row-n",
+        "new_id": "jp-ogv2-in-hs-bench-row-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-bench-row-n.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "대기실 연결 의자(3석·북향)"
+      },
+      {
+        "old_id": "jp-in-hs-bench-row-s",
+        "new_id": "jp-ogv2-in-hs-bench-row-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-bench-row-s.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "대기실 연결 의자(3석·남향)"
+      },
+      {
+        "old_id": "jp-in-hs-front-counter",
+        "new_id": "jp-ogv2-in-hs-front-counter",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-front-counter.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "종합 접수대(総合受付)"
+      },
+      {
+        "old_id": "jp-in-hs-nurse-counter",
+        "new_id": "jp-ogv2-in-hs-nurse-counter",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-hs-nurse-counter.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "간호사 대기소 카운터"
+      },
+      {
+        "old_id": "jp-in-ht-genkan-step",
+        "new_id": "jp-ogv2-in-ht-genkan-step",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-genkan-step.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "료칸 현관 큰 단(式台)"
+      },
+      {
+        "old_id": "jp-in-ht-luggage-rack",
+        "new_id": "jp-ogv2-in-ht-luggage-rack",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-luggage-rack.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "짐 받침"
+      },
+      {
+        "old_id": "jp-in-ht-bamboo-fence",
+        "new_id": "jp-ogv2-in-ht-bamboo-fence",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-bamboo-fence.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "대나무 울타리"
+      },
+      {
+        "old_id": "jp-in-ht-guest-futon",
+        "new_id": "jp-ogv2-in-ht-guest-futon",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-guest-futon.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "손님용 이부자리(료칸)"
+      },
+      {
+        "old_id": "jp-in-ht-stone-lantern",
+        "new_id": "jp-ogv2-in-ht-stone-lantern",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-stone-lantern.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "석등"
+      },
+      {
+        "old_id": "jp-in-ht-tea-set-table",
+        "new_id": "jp-ogv2-in-ht-tea-set-table",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-tea-set-table.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "객실 좌탁과 차 세트"
+      },
+      {
+        "old_id": "jp-in-ht-single-bed",
+        "new_id": "jp-ogv2-in-ht-single-bed",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ht-single-bed.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "싱글 침대(호텔)"
+      },
+      {
+        "old_id": "jp-in-kitchen-sink",
+        "new_id": "jp-ogv2-in-kitchen-sink",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kitchen-sink.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "싱크대"
+      },
+      {
+        "old_id": "jp-in-kitchen-worktop",
+        "new_id": "jp-ogv2-in-kitchen-worktop",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kitchen-worktop.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "조리대"
+      },
+      {
+        "old_id": "jp-in-kr-poster",
+        "new_id": "jp-ogv2-in-kr-poster",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-poster.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "노래방 홍보 포스터"
+      },
+      {
+        "old_id": "jp-in-kr-reclining-seat",
+        "new_id": "jp-ogv2-in-kr-reclining-seat",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-reclining-seat.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "리클라이닝 의자(북향)"
+      },
+      {
+        "old_id": "jp-in-kr-speaker-hang",
+        "new_id": "jp-ogv2-in-kr-speaker-hang",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-speaker-hang.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "벽걸이 스피커"
+      },
+      {
+        "old_id": "jp-in-kr-booth",
+        "new_id": "jp-ogv2-in-kr-booth",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-booth.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "개인 부스(문 남쪽)"
+      },
+      {
+        "old_id": "jp-in-kr-booth-n",
+        "new_id": "jp-ogv2-in-kr-booth-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-booth-n.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "개인 부스(문 북쪽)"
+      },
+      {
+        "old_id": "jp-in-kr-screen",
+        "new_id": "jp-ogv2-in-kr-screen",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-kr-screen.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "노래방 대형 화면"
+      },
+      {
+        "old_id": "jp-in-laundry-basket",
+        "new_id": "jp-ogv2-in-laundry-basket",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-laundry-basket.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "빨래 바구니"
+      },
+      {
+        "old_id": "jp-in-light-switch",
+        "new_id": "jp-ogv2-in-light-switch",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-light-switch.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "전등 스위치"
+      },
+      {
+        "old_id": "jp-in-mc-autolock",
+        "new_id": "jp-ogv2-in-mc-autolock",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-mc-autolock.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "오토록 조작반"
+      },
+      {
+        "old_id": "jp-in-mc-mailboxes",
+        "new_id": "jp-ogv2-in-mc-mailboxes",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-mc-mailboxes.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "집합 우편함"
+      },
+      {
+        "old_id": "jp-in-mc-stairwell-down",
+        "new_id": "jp-ogv2-in-mc-stairwell-down",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-mc-stairwell-down.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "내려가는 맨션 공용 계단통"
+      },
+      {
+        "old_id": "jp-in-ml-step",
+        "new_id": "jp-ogv2-in-ml-step",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-step.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "상영관 단(계단 띠)"
+      },
+      {
+        "old_id": "jp-in-ml-display-table",
+        "new_id": "jp-ogv2-in-ml-display-table",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-display-table.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "진열 탁자"
+      },
+      {
+        "old_id": "jp-in-ml-torso-stand",
+        "new_id": "jp-ogv2-in-ml-torso-stand",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-torso-stand.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "토르소 받침(옷)"
+      },
+      {
+        "old_id": "jp-in-ml-bench",
+        "new_id": "jp-ogv2-in-ml-bench",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-bench.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "몰 벤치(화분 붙음)"
+      },
+      {
+        "old_id": "jp-in-ml-screen",
+        "new_id": "jp-ogv2-in-ml-screen",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ml-screen.png",
+        "w": 8,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "상영관 스크린"
+      },
+      {
+        "old_id": "jp-in-of-stool",
+        "new_id": "jp-ogv2-in-of-stool",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-stool.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "둥근 스툴"
+      },
+      {
+        "old_id": "jp-in-of-copier",
+        "new_id": "jp-ogv2-in-of-copier",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-copier.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "복합기"
+      },
+      {
+        "old_id": "jp-in-of-desk-e",
+        "new_id": "jp-ogv2-in-of-desk-e",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-e.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "섬 사무 책상(동쪽 자리)"
+      },
+      {
+        "old_id": "jp-in-of-desk-n",
+        "new_id": "jp-ogv2-in-of-desk-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-n.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "섬 사무 책상(북쪽 줄)"
+      },
+      {
+        "old_id": "jp-in-of-desk-s",
+        "new_id": "jp-ogv2-in-of-desk-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-s.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "섬 사무 책상(남쪽 줄)"
+      },
+      {
+        "old_id": "jp-in-of-desk-w",
+        "new_id": "jp-ogv2-in-of-desk-w",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-desk-w.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "섬 사무 책상(서쪽 자리)"
+      },
+      {
+        "old_id": "jp-in-of-directory",
+        "new_id": "jp-ogv2-in-of-directory",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-directory.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "층 안내판"
+      },
+      {
+        "old_id": "jp-in-of-elevator-button",
+        "new_id": "jp-ogv2-in-of-elevator-button",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-elevator-button.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "엘리베이터 호출 버튼"
+      },
+      {
+        "old_id": "jp-in-of-partition",
+        "new_id": "jp-ogv2-in-of-partition",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-partition.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "낮은 칸막이"
+      },
+      {
+        "old_id": "jp-in-of-boss-desk-e",
+        "new_id": "jp-ogv2-in-of-boss-desk-e",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-boss-desk-e.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "과장 책상(섬 끝·동향)"
+      },
+      {
+        "old_id": "jp-in-of-boss-desk-w",
+        "new_id": "jp-ogv2-in-of-boss-desk-w",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-boss-desk-w.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "과장 책상(섬 끝·서향)"
+      },
+      {
+        "old_id": "jp-in-of-boss-desk",
+        "new_id": "jp-ogv2-in-of-boss-desk",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-boss-desk.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "과장 책상"
+      },
+      {
+        "old_id": "jp-in-of-mailbox-wall",
+        "new_id": "jp-ogv2-in-of-mailbox-wall",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-mailbox-wall.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "입주사 우편함"
+      },
+      {
+        "old_id": "jp-in-of-window-blind",
+        "new_id": "jp-ogv2-in-of-window-blind",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-window-blind.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "블라인드 창"
+      },
+      {
+        "old_id": "jp-in-of-stairwell-down",
+        "new_id": "jp-ogv2-in-of-stairwell-down",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-stairwell-down.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "비상계단 내려가는 구멍(철 난간)"
+      },
+      {
+        "old_id": "jp-in-of-whiteboard",
+        "new_id": "jp-ogv2-in-of-whiteboard",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-of-whiteboard.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "이동식 화이트보드"
+      },
+      {
+        "old_id": "jp-in-oshiire",
+        "new_id": "jp-ogv2-in-oshiire",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-oshiire.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "오시이레(押入れ)"
+      },
+      {
+        "old_id": "jp-in-ox-desk-wagon",
+        "new_id": "jp-ogv2-in-ox-desk-wagon",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-desk-wagon.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "책상 밑 사이드 왜건"
+      },
+      {
+        "old_id": "jp-in-ox-projector-screen",
+        "new_id": "jp-ogv2-in-ox-projector-screen",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-projector-screen.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "천장 영사 스크린(내려옴)"
+      },
+      {
+        "old_id": "jp-in-ox-security-desk",
+        "new_id": "jp-ogv2-in-ox-security-desk",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-security-desk.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "경비 데스크"
+      },
+      {
+        "old_id": "jp-in-ox-standing-table",
+        "new_id": "jp-ogv2-in-ox-standing-table",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-standing-table.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "스탠딩 높은 탁자"
+      },
+      {
+        "old_id": "jp-in-ox-whiteboard-wall",
+        "new_id": "jp-ogv2-in-ox-whiteboard-wall",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ox-whiteboard-wall.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "벽 붙박이 화이트보드"
+      },
+      {
+        "old_id": "jp-in-pb-wash-stool",
+        "new_id": "jp-ogv2-in-pb-wash-stool",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-wash-stool.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "목욕 의자·세숫대야"
+      },
+      {
+        "old_id": "jp-in-pb-bandai",
+        "new_id": "jp-ogv2-in-pb-bandai",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-bandai.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "반다이(번대)"
+      },
+      {
+        "old_id": "jp-in-pb-basket-shelf",
+        "new_id": "jp-ogv2-in-pb-basket-shelf",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-basket-shelf.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "탈의 바구니 선반"
+      },
+      {
+        "old_id": "jp-in-pb-curtain",
+        "new_id": "jp-ogv2-in-pb-curtain",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-curtain.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "진찰 커튼"
+      },
+      {
+        "old_id": "jp-in-pb-exam-bed",
+        "new_id": "jp-ogv2-in-pb-exam-bed",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-exam-bed.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "진찰 침대"
+      },
+      {
+        "old_id": "jp-in-pb-massage-chair",
+        "new_id": "jp-ogv2-in-pb-massage-chair",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-massage-chair.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "안마 의자"
+      },
+      {
+        "old_id": "jp-in-pb-med-cabinet",
+        "new_id": "jp-ogv2-in-pb-med-cabinet",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-med-cabinet.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "약장(유리문)"
+      },
+      {
+        "old_id": "jp-in-pb-office-chair-n",
+        "new_id": "jp-ogv2-in-pb-office-chair-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-office-chair-n.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "사무 의자(북향)"
+      },
+      {
+        "old_id": "jp-in-pb-office-chair-s",
+        "new_id": "jp-ogv2-in-pb-office-chair-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-office-chair-s.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "사무 의자(남향)"
+      },
+      {
+        "old_id": "jp-in-pb-wash-station",
+        "new_id": "jp-ogv2-in-pb-wash-station",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-wash-station.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "씻는 자리(거울·수도꼭지)"
+      },
+      {
+        "old_id": "jp-in-pb-doctor-desk",
+        "new_id": "jp-ogv2-in-pb-doctor-desk",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-doctor-desk.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "의사 책상·모니터"
+      },
+      {
+        "old_id": "jp-in-pb-map-board",
+        "new_id": "jp-ogv2-in-pb-map-board",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-map-board.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "동네 지도판"
+      },
+      {
+        "old_id": "jp-in-pb-mural",
+        "new_id": "jp-ogv2-in-pb-mural",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-pb-mural.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "후지산 벽화"
+      },
+      {
+        "old_id": "jp-in-po-mail-bag",
+        "new_id": "jp-ogv2-in-po-mail-bag",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-mail-bag.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "우편 자루"
+      },
+      {
+        "old_id": "jp-in-po-counter",
+        "new_id": "jp-ogv2-in-po-counter",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-counter.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "창구 카운터(아크릴 칸막이)"
+      },
+      {
+        "old_id": "jp-in-po-mail-cart",
+        "new_id": "jp-ogv2-in-po-mail-cart",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-mail-cart.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "우편 수레"
+      },
+      {
+        "old_id": "jp-in-po-poster",
+        "new_id": "jp-ogv2-in-po-poster",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-poster.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "게시 포스터"
+      },
+      {
+        "old_id": "jp-in-po-staff-desk",
+        "new_id": "jp-ogv2-in-po-staff-desk",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-po-staff-desk.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "직원 책상"
+      },
+      {
+        "old_id": "jp-in-rug",
+        "new_id": "jp-ogv2-in-rug",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-rug.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "러그"
+      },
+      {
+        "old_id": "jp-in-sc-chair-s",
+        "new_id": "jp-ogv2-in-sc-chair-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-chair-s.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "학교 나무 의자(남향)"
+      },
+      {
+        "old_id": "jp-in-sc-lab-stool",
+        "new_id": "jp-ogv2-in-sc-lab-stool",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-lab-stool.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "둥근 의자(이과실)"
+      },
+      {
+        "old_id": "jp-in-sc-music-chair-n",
+        "new_id": "jp-ogv2-in-sc-music-chair-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-music-chair-n.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "음악실 의자(북향)"
+      },
+      {
+        "old_id": "jp-in-sc-podium",
+        "new_id": "jp-ogv2-in-sc-podium",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-podium.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "교단(敎壇)"
+      },
+      {
+        "old_id": "jp-in-sc-staff-chair-n",
+        "new_id": "jp-ogv2-in-sc-staff-chair-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-staff-chair-n.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "교무실 의자(북향)"
+      },
+      {
+        "old_id": "jp-in-sc-staff-chair-s",
+        "new_id": "jp-ogv2-in-sc-staff-chair-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-staff-chair-s.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "교무실 의자(남향)"
+      },
+      {
+        "old_id": "jp-in-sc-sunoko",
+        "new_id": "jp-ogv2-in-sc-sunoko",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-sunoko.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "스노코(나무 발판)"
+      },
+      {
+        "old_id": "jp-in-sc-copy-machine",
+        "new_id": "jp-ogv2-in-sc-copy-machine",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-copy-machine.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "복사기"
+      },
+      {
+        "old_id": "jp-in-sc-lab-bench",
+        "new_id": "jp-ogv2-in-sc-lab-bench",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-lab-bench.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "실험대"
+      },
+      {
+        "old_id": "jp-in-sc-music-stand",
+        "new_id": "jp-ogv2-in-sc-music-stand",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-music-stand.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "보면대"
+      },
+      {
+        "old_id": "jp-in-sc-scale",
+        "new_id": "jp-ogv2-in-sc-scale",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-scale.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "체중계(보건실)"
+      },
+      {
+        "old_id": "jp-in-sc-sink",
+        "new_id": "jp-ogv2-in-sc-sink",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-sink.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "세면대(학교)"
+      },
+      {
+        "old_id": "jp-in-sc-urinal",
+        "new_id": "jp-ogv2-in-sc-urinal",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-urinal.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "학교 소변기"
+      },
+      {
+        "old_id": "jp-in-sc-nurse-bed",
+        "new_id": "jp-ogv2-in-sc-nurse-bed",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-nurse-bed.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "보건실 침대"
+      },
+      {
+        "old_id": "jp-in-sc-book-island",
+        "new_id": "jp-ogv2-in-sc-book-island",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-book-island.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "양면 낮은 서가"
+      },
+      {
+        "old_id": "jp-in-sc-whiteboard",
+        "new_id": "jp-ogv2-in-sc-whiteboard",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-whiteboard.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "일정 화이트보드"
+      },
+      {
+        "old_id": "jp-in-sc-back-locker",
+        "new_id": "jp-ogv2-in-sc-back-locker",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-back-locker.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "학급 사물함(교실 뒤)"
+      },
+      {
+        "old_id": "jp-in-sc-piano",
+        "new_id": "jp-ogv2-in-sc-piano",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-piano.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "그랜드 피아노"
+      },
+      {
+        "old_id": "jp-in-sc-washstand",
+        "new_id": "jp-ogv2-in-sc-washstand",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-washstand.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "복도 수세대(스테인리스)"
+      },
+      {
+        "old_id": "jp-in-sc-water-tank",
+        "new_id": "jp-ogv2-in-sc-water-tank",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-water-tank.png",
+        "w": 2,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "옥상 고가 수조"
+      },
+      {
+        "old_id": "jp-in-sc-blackboard",
+        "new_id": "jp-ogv2-in-sc-blackboard",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sc-blackboard.png",
+        "w": 4,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "칠판"
+      },
+      {
+        "old_id": "jp-in-sh-consult",
+        "new_id": "jp-ogv2-in-sh-consult",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-consult.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "상담 쇼케이스"
+      },
+      {
+        "old_id": "jp-in-sh-tray-stand",
+        "new_id": "jp-ogv2-in-sh-tray-stand",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-tray-stand.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "쟁반 스탠드"
+      },
+      {
+        "old_id": "jp-in-sh-barber-chair-n",
+        "new_id": "jp-ogv2-in-sh-barber-chair-n",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-barber-chair-n.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "이발 의자(북향)"
+      },
+      {
+        "old_id": "jp-in-sh-barber-chair-s",
+        "new_id": "jp-ogv2-in-sh-barber-chair-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-barber-chair-s.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "이발 의자(남향)"
+      },
+      {
+        "old_id": "jp-in-sh-dough-bench",
+        "new_id": "jp-ogv2-in-sh-dough-bench",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-dough-bench.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "반죽 작업대"
+      },
+      {
+        "old_id": "jp-in-sh-fish-ice",
+        "new_id": "jp-ogv2-in-sh-fish-ice",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-fish-ice.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "생선 얼음 진열"
+      },
+      {
+        "old_id": "jp-in-sh-shampoo",
+        "new_id": "jp-ogv2-in-sh-shampoo",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-shampoo.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "샴푸대"
+      },
+      {
+        "old_id": "jp-in-sh-shutter-2",
+        "new_id": "jp-ogv2-in-sh-shutter-2",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-shutter-2.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "셔터 문턱(2칸)"
+      },
+      {
+        "old_id": "jp-in-sh-washer",
+        "new_id": "jp-ogv2-in-sh-washer",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-washer.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "소형 세탁기"
+      },
+      {
+        "old_id": "jp-in-sh-wrap-table",
+        "new_id": "jp-ogv2-in-sh-wrap-table",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-wrap-table.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "포장 작업대"
+      },
+      {
+        "old_id": "jp-in-sh-shutter",
+        "new_id": "jp-ogv2-in-sh-shutter",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-shutter.png",
+        "w": 3,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "셔터 문턱(3칸)"
+      },
+      {
+        "old_id": "jp-in-sh-waiting-bench",
+        "new_id": "jp-ogv2-in-sh-waiting-bench",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sh-waiting-bench.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "대기 벤치"
+      },
+      {
+        "old_id": "jp-in-shoes-pair",
+        "new_id": "jp-ogv2-in-shoes-pair",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-shoes-pair.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "신발 한 켤레"
+      },
+      {
+        "old_id": "jp-in-shoji-window",
+        "new_id": "jp-ogv2-in-shoji-window",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-shoji-window.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "쇼지 창"
+      },
+      {
+        "old_id": "jp-in-slippers",
+        "new_id": "jp-ogv2-in-slippers",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-slippers.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "슬리퍼"
+      },
+      {
+        "old_id": "jp-in-st-edge",
+        "new_id": "jp-ogv2-in-st-edge",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-edge.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "승강장 끝(흰 선·노란 점자)"
+      },
+      {
+        "old_id": "jp-in-st-car-door-s",
+        "new_id": "jp-ogv2-in-st-car-door-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-car-door-s.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "전철 출입문(남쪽 줄, 그림만)"
+      },
+      {
+        "old_id": "jp-in-st-car-end",
+        "new_id": "jp-ogv2-in-st-car-end",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-car-end.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "차량 끝 연결 문"
+      },
+      {
+        "old_id": "jp-in-st-strap",
+        "new_id": "jp-ogv2-in-st-strap",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-strap.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "손잡이 끈 줄"
+      },
+      {
+        "old_id": "jp-in-st-long-seat-s",
+        "new_id": "jp-ogv2-in-st-long-seat-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-long-seat-s.png",
+        "w": 3,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "롱시트(남쪽 줄)"
+      },
+      {
+        "old_id": "jp-in-st-pole",
+        "new_id": "jp-ogv2-in-st-pole",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-pole.png",
+        "w": 1,
+        "h": 3,
+        "verdict": "DROP",
+        "name": "손잡이 기둥"
+      },
+      {
+        "old_id": "jp-in-st-priority-seat-s",
+        "new_id": "jp-ogv2-in-st-priority-seat-s",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-priority-seat-s.png",
+        "w": 3,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "우선석(남쪽 줄)"
+      },
+      {
+        "old_id": "jp-in-st-office-window",
+        "new_id": "jp-ogv2-in-st-office-window",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-office-window.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "역무실 창구"
+      },
+      {
+        "old_id": "jp-in-st-timetable",
+        "new_id": "jp-ogv2-in-st-timetable",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-timetable.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "발차 안내 LED 판"
+      },
+      {
+        "old_id": "jp-in-st-fare-map",
+        "new_id": "jp-ogv2-in-st-fare-map",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-fare-map.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "운임표(노선도)"
+      },
+      {
+        "old_id": "jp-in-st-long-seat",
+        "new_id": "jp-ogv2-in-st-long-seat",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-long-seat.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "롱시트(북쪽 벽)"
+      },
+      {
+        "old_id": "jp-in-st-priority-seat",
+        "new_id": "jp-ogv2-in-st-priority-seat",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-st-priority-seat.png",
+        "w": 3,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "우선석(북쪽 벽)"
+      },
+      {
+        "old_id": "jp-in-sx-class-plate",
+        "new_id": "jp-ogv2-in-sx-class-plate",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sx-class-plate.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "학급 표찰(문 위 돌출)"
+      },
+      {
+        "old_id": "jp-in-sx-hydrant-box",
+        "new_id": "jp-ogv2-in-sx-hydrant-box",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sx-hydrant-box.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "옥내 소화전함(빨간 함·위 표시등)"
+      },
+      {
+        "old_id": "jp-in-sx-pa-speaker",
+        "new_id": "jp-ogv2-in-sx-pa-speaker",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-sx-pa-speaker.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "교실 방송 스피커"
+      },
+      {
+        "old_id": "jp-in-toilet-handwash",
+        "new_id": "jp-ogv2-in-toilet-handwash",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet-handwash.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "화장실 손씻기"
+      },
+      {
+        "old_id": "jp-in-toilet-mat",
+        "new_id": "jp-ogv2-in-toilet-mat",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet-mat.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "화장실 매트"
+      },
+      {
+        "old_id": "jp-in-toilet-paper",
+        "new_id": "jp-ogv2-in-toilet-paper",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet-paper.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "화장지 홀더"
+      },
+      {
+        "old_id": "jp-in-toilet",
+        "new_id": "jp-ogv2-in-toilet",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-toilet.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "양변기"
+      },
+      {
+        "old_id": "jp-in-towel-rack",
+        "new_id": "jp-ogv2-in-towel-rack",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-towel-rack.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "수건걸이"
+      },
+      {
+        "old_id": "jp-in-tv-board",
+        "new_id": "jp-ogv2-in-tv-board",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-tv-board.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "TV보드"
+      },
+      {
+        "old_id": "jp-in-ug-debris",
+        "new_id": "jp-ogv2-in-ug-debris",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-debris.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "흩어진 잔해(종이·유리·콘크리트)"
+      },
+      {
+        "old_id": "jp-in-ug-item-firstaid",
+        "new_id": "jp-ogv2-in-ug-item-firstaid",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-item-firstaid.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "구급함"
+      },
+      {
+        "old_id": "jp-in-ug-item-lantern",
+        "new_id": "jp-ogv2-in-ug-item-lantern",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-item-lantern.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "작업 랜턴"
+      },
+      {
+        "old_id": "jp-in-ug-item-toolbox",
+        "new_id": "jp-ogv2-in-ug-item-toolbox",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-item-toolbox.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "공구함"
+      },
+      {
+        "old_id": "jp-in-ug-pipe-h",
+        "new_id": "jp-ogv2-in-ug-pipe-h",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-pipe-h.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "큰 관(가로)"
+      },
+      {
+        "old_id": "jp-in-ug-pipe-v",
+        "new_id": "jp-ogv2-in-ug-pipe-v",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-pipe-v.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "큰 관(세로)"
+      },
+      {
+        "old_id": "jp-in-ug-puddle",
+        "new_id": "jp-ogv2-in-ug-puddle",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-puddle.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "물웅덩이"
+      },
+      {
+        "old_id": "jp-in-ug-light-emergency",
+        "new_id": "jp-ogv2-in-ug-light-emergency",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-light-emergency.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "비상 유도등(초록)"
+      },
+      {
+        "old_id": "jp-in-ug-light-off",
+        "new_id": "jp-ogv2-in-ug-light-off",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-light-off.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "꺼진 형광등"
+      },
+      {
+        "old_id": "jp-in-ug-rat-hole",
+        "new_id": "jp-ogv2-in-ug-rat-hole",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-rat-hole.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "벽 밑 구멍"
+      },
+      {
+        "old_id": "jp-in-ug-cable-rack",
+        "new_id": "jp-ogv2-in-ug-cable-rack",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-ug-cable-rack.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "케이블 선반"
+      },
+      {
+        "old_id": "jp-in-wall-clock",
+        "new_id": "jp-ogv2-in-wall-clock",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wall-clock.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "벽시계"
+      },
+      {
+        "old_id": "jp-in-wardrobe",
+        "new_id": "jp-ogv2-in-wardrobe",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wardrobe.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "옷장"
+      },
+      {
+        "old_id": "jp-in-wh-catwalk-rail",
+        "new_id": "jp-ogv2-in-wh-catwalk-rail",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-catwalk-rail.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "캣워크 난간"
+      },
+      {
+        "old_id": "jp-in-wh-crate",
+        "new_id": "jp-ogv2-in-wh-crate",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-crate.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "나무 상자"
+      },
+      {
+        "old_id": "jp-in-wh-debris-paper",
+        "new_id": "jp-ogv2-in-wh-debris-paper",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-debris-paper.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "흩어진 종이·전단"
+      },
+      {
+        "old_id": "jp-in-wh-drum",
+        "new_id": "jp-ogv2-in-wh-drum",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-drum.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "드럼통"
+      },
+      {
+        "old_id": "jp-in-wh-fallen-panel",
+        "new_id": "jp-ogv2-in-wh-fallen-panel",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-fallen-panel.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "떨어진 천장 판"
+      },
+      {
+        "old_id": "jp-in-wh-glass-shards",
+        "new_id": "jp-ogv2-in-wh-glass-shards",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-glass-shards.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "깨진 유리 조각"
+      },
+      {
+        "old_id": "jp-in-wh-item-bag",
+        "new_id": "jp-ogv2-in-wh-item-bag",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-item-bag.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "버려진 가방(보물)"
+      },
+      {
+        "old_id": "jp-in-wh-item-safe",
+        "new_id": "jp-ogv2-in-wh-item-safe",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-item-safe.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "작은 금고(단서)"
+      },
+      {
+        "old_id": "jp-in-wh-ladder-hatch",
+        "new_id": "jp-ogv2-in-wh-ladder-hatch",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-ladder-hatch.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "사다리 구멍(아래로)"
+      },
+      {
+        "old_id": "jp-in-wh-puddle",
+        "new_id": "jp-ogv2-in-wh-puddle",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-puddle.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "물웅덩이"
+      },
+      {
+        "old_id": "jp-in-wh-rope-coil",
+        "new_id": "jp-ogv2-in-wh-rope-coil",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-rope-coil.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "계류 밧줄 타래"
+      },
+      {
+        "old_id": "jp-in-wh-rubble",
+        "new_id": "jp-ogv2-in-wh-rubble",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-rubble.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "콘크리트 잔해 더미"
+      },
+      {
+        "old_id": "jp-in-wh-chain-hoist",
+        "new_id": "jp-ogv2-in-wh-chain-hoist",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-chain-hoist.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "체인 호이스트"
+      },
+      {
+        "old_id": "jp-in-wh-emergency-lamp",
+        "new_id": "jp-ogv2-in-wh-emergency-lamp",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-emergency-lamp.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "빨간 비상등"
+      },
+      {
+        "old_id": "jp-in-wh-exit-sign",
+        "new_id": "jp-ogv2-in-wh-exit-sign",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-exit-sign.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "비상구 유도등(초록)"
+      },
+      {
+        "old_id": "jp-in-wh-item-manifest",
+        "new_id": "jp-ogv2-in-wh-item-manifest",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-item-manifest.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "적하 목록 서류판(단서)"
+      },
+      {
+        "old_id": "jp-in-wh-light-hang",
+        "new_id": "jp-ogv2-in-wh-light-hang",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-light-hang.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "매단 창고 등(켜짐)"
+      },
+      {
+        "old_id": "jp-in-wh-mall-bench",
+        "new_id": "jp-ogv2-in-wh-mall-bench",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-mall-bench.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "지하상가 벤치"
+      },
+      {
+        "old_id": "jp-in-wh-pallet",
+        "new_id": "jp-ogv2-in-wh-pallet",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-pallet.png",
+        "w": 1,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "팔레트 짐(랩 감긴 상자)"
+      },
+      {
+        "old_id": "jp-in-wh-fluor-broken",
+        "new_id": "jp-ogv2-in-wh-fluor-broken",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-fluor-broken.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "떨어진 형광등(꺼짐)"
+      },
+      {
+        "old_id": "jp-in-wh-fountain-dry",
+        "new_id": "jp-ogv2-in-wh-fountain-dry",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-fountain-dry.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "마른 분수대"
+      },
+      {
+        "old_id": "jp-in-wh-office-cabin",
+        "new_id": "jp-ogv2-in-wh-office-cabin",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-office-cabin.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "창고 사무 칸 창(블라인드)"
+      },
+      {
+        "old_id": "jp-in-wh-tarp-pile",
+        "new_id": "jp-ogv2-in-wh-tarp-pile",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-tarp-pile.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "DROP",
+        "name": "방수포 덮은 밀수품 상자"
+      },
+      {
+        "old_id": "jp-in-wh-container-v",
+        "new_id": "jp-ogv2-in-wh-container-v",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-v.png",
+        "w": 2,
+        "h": 7,
+        "verdict": "BORDER",
+        "name": "20피트 컨테이너(세로, 빨강)"
+      },
+      {
+        "old_id": "jp-in-wh-container-v-blue",
+        "new_id": "jp-ogv2-in-wh-container-v-blue",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-v-blue.png",
+        "w": 2,
+        "h": 7,
+        "verdict": "BORDER",
+        "name": "20피트 컨테이너(세로, 파랑)"
+      },
+      {
+        "old_id": "jp-in-wh-container-v-green",
+        "new_id": "jp-ogv2-in-wh-container-v-green",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-v-green.png",
+        "w": 2,
+        "h": 7,
+        "verdict": "BORDER",
+        "name": "20피트 컨테이너(세로, 초록)"
+      },
+      {
+        "old_id": "jp-in-wh-container-h",
+        "new_id": "jp-ogv2-in-wh-container-h",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-h.png",
+        "w": 6,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "20피트 컨테이너(가로, 빨강)"
+      },
+      {
+        "old_id": "jp-in-wh-container-h-blue",
+        "new_id": "jp-ogv2-in-wh-container-h-blue",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-h-blue.png",
+        "w": 6,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "20피트 컨테이너(가로, 파랑)"
+      },
+      {
+        "old_id": "jp-in-wh-container-h-green",
+        "new_id": "jp-ogv2-in-wh-container-h-green",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-wh-container-h-green.png",
+        "w": 6,
+        "h": 3,
+        "verdict": "BORDER",
+        "name": "20피트 컨테이너(가로, 초록)"
+      },
+      {
+        "old_id": "jp-in-window-sash-small",
+        "new_id": "jp-ogv2-in-window-sash-small",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-window-sash-small.png",
+        "w": 1,
+        "h": 1,
+        "verdict": "BORDER",
+        "name": "작은 불투명 창"
+      },
+      {
+        "old_id": "jp-in-window-sash",
+        "new_id": "jp-ogv2-in-window-sash",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-window-sash.png",
+        "w": 2,
+        "h": 2,
+        "verdict": "BORDER",
+        "name": "새시 창 + 레이스 커튼"
+      },
+      {
+        "old_id": "jp-in-zataku",
+        "new_id": "jp-ogv2-in-zataku",
+        "png": "tiledata/jp-audit-remakes/w4_jp_interior/all_pieces/jp-ogv2-in-zataku.png",
+        "w": 2,
+        "h": 1,
+        "verdict": "DROP",
+        "name": "자타쿠(긴 낮은 탁자)"
+      }
+    ]
+  }
+}

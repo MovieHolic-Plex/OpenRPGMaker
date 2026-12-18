@@ -1,0 +1,293 @@
+{
+  "batchId": "prehistoric-b03",
+  "tileset": "prehistoric",
+  "paletteAbs": "harness/object-gen-v2/palettes/prehistoric.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/prehistoric/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/prehistoric/batches/prehistoric-b03.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/prehistoric/qa/prehistoric-b03",
+  "items": [
+    {
+      "id": "ph-fossil-rock",
+      "replacesKitId": "ph-fossil-rock",
+      "name": "화석 박힌 바위(암모나이트)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "선사",
+        "야영·의식·화석·물 건너기",
+        "화석",
+        "바위",
+        "prop"
+      ],
+      "desc": "화석 박힌 바위(암모나이트). 선사 시대 원시 세계 야외 야영·의식·화석·물 건너기, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-fur-bed",
+      "replacesKitId": "ph-fur-bed",
+      "name": "털 잠자리(고사리 단 위 털가죽 두 겹 + 가죽 베개)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "선사",
+        "실내",
+        "실내",
+        "잠자리",
+        "털",
+        "실내"
+      ],
+      "desc": "털 잠자리(고사리 단 위 털가죽 두 겹 + 가죽 베개). 선사 시대 원시 세계 실내 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-hearth",
+      "replacesKitId": "ph-hearth",
+      "name": "화덕(큰 돌 테 + 숯불 + 뒤 테 위 작은 냄비)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "선사",
+        "실내",
+        "실내",
+        "불",
+        "화덕",
+        "요리"
+      ],
+      "desc": "화덕 — 3프레임 반복(칸 2×2). 화덕(큰 돌 테 + 숯불 + 뒤 테 위 작은 냄비). 선사 시대 원시 세계 실내 실내, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-hide-frame",
+      "replacesKitId": "ph-hide-frame",
+      "name": "가죽 펴는 틀(낮은 통나무 틀 안 가죽)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "선사",
+        "야영·의식·화석·물 건너기",
+        "가죽",
+        "작업",
+        "prop"
+      ],
+      "desc": "가죽 펴는 틀(낮은 통나무 틀 안 가죽). 선사 시대 원시 세계 야외 야영·의식·화석·물 건너기, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-horsetail",
+      "replacesKitId": "ph-horsetail",
+      "name": "속새 무리(마디 줄기)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "선사",
+        "식물·바위",
+        "속새",
+        "물가",
+        "늪",
+        "prop"
+      ],
+      "desc": "속새 무리(마디 줄기). 선사 시대 원시 세계 야외 식물·바위, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-jungle-tree",
+      "replacesKitId": "ph-jungle-tree",
+      "name": "정글 나무(넓은 잎 덩이)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "선사",
+        "식물·바위",
+        "나무",
+        "정글",
+        "숲",
+        "prop"
+      ],
+      "desc": "정글 나무(넓은 잎 덩이). 선사 시대 원시 세계 야외 식물·바위, 칸 4×5, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-lamp",
+      "replacesKitId": "ph-lamp",
+      "name": "돌 등잔",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "선사",
+        "실내",
+        "실내",
+        "불",
+        "등잔",
+        "동굴"
+      ],
+      "desc": "돌 등잔 — 3프레임 반복(칸 1×1). 돌 등잔. 선사 시대 원시 세계 실내 실내, 칸 1×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-log-seat",
+      "replacesKitId": "ph-log-seat",
+      "name": "통나무 의자",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "선사",
+        "야영·의식·화석·물 건너기",
+        "의자",
+        "모닥불",
+        "prop"
+      ],
+      "desc": "통나무 의자. 선사 시대 원시 세계 야외 야영·의식·화석·물 건너기, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-longneck",
+      "replacesKitId": "ph-longneck",
+      "name": "긴 목 공룡 뼈대(땅에 누운 화석, 위에서 본 모습)",
+      "w": 6,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "tags": [
+        "선사",
+        "야영·의식·화석·물 건너기",
+        "화석",
+        "공룡",
+        "뼈대",
+        "overhead"
+      ],
+      "desc": "긴 목 공룡 뼈대(땅에 누운 화석, 위에서 본 모습). 선사 시대 원시 세계 야외 야영·의식·화석·물 건너기, 칸 6×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "ph-mat-reed",
+      "replacesKitId": "ph-mat-reed",
+      "name": "갈대 자리",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "선사",
+        "실내",
+        "실내",
+        "깔개",
+        "갈대",
+        "실내"
+      ],
+      "desc": "갈대 자리. 선사 시대 원시 세계 실내 실내, 칸 2×1, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    }
+  ]
+}

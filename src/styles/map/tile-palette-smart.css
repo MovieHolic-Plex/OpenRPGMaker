@@ -666,13 +666,15 @@
 }
 
 .palette-context-chrome { display: flex; flex-direction: column; gap: 6px; padding: 0 6px; }
-.palette-context-chrome:has(.palette-smart-search[hidden]) { display: none; }
+.palette-context-chrome:not(:has(.palette-context-head)):has(.palette-smart-search[hidden]) { display: none; }
 .palette-context-head { position: relative; display: flex; align-items: center; gap: 4px; min-height: 0; }
 .palette-context-head.is-on-swatch { flex: none; margin-left: auto; }
-.palette-shortcut-row .palette-icon-button {
+.palette-shortcut-row .palette-icon-button,
+.palette-context-chrome .palette-context-head .palette-icon-button {
   width: 22px; height: 22px; border-radius: 6px; box-shadow: none;
 }
-.palette-shortcut-row .palette-more-menu { top: calc(100% + 4px); }
+.palette-shortcut-row .palette-more-menu,
+.palette-context-chrome .palette-context-head .palette-more-menu { top: calc(100% + 4px); }
 .palette-icon-button .palette-search-icon {
   position: static; top: auto; left: auto; transform: none; color: inherit;
 }

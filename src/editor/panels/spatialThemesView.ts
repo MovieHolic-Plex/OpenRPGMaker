@@ -296,6 +296,31 @@ function renderLegacyMenu(
   return wrap;
 }
 
+function softenPendingCanvas(node: HTMLElement): HTMLElement {
+  if (node instanceof HTMLCanvasElement && node.dataset.previewState === "pending") {
+    node.style.opacity = "0";
+    node.style.transition = "opacity 160ms ease";
+    if (typeof MutationObserver !== "undefined") {
+      const observer = new MutationObserver(() => {
+        if (node.dataset.previewState === "pending") return;
+        observer.disconnect();
+        node.style.opacity = "";
+      });
+      observer.observe(node, { attributes: true, attributeFilter: ["data-preview-state"] });
+    }
+  }
+  return node;
+}
+
+function deferredThemeCardThumb(
+  card: SpatialGalleryCard,
+  cacheKey?: ReturnType<typeof objectThumbCacheKey>,
+): HTMLElement {
+  const slot = deferredSpatialCardThumb(card, () => softenPendingCanvas(renderSpatialCardThumb(card)), cacheKey);
+  slot.style.backgroundColor = "var(--db-studio-inset, var(--surface-subtle, rgba(148, 163, 184, 0.14)))";
+  return slot;
+}
+
 function renderThemeCover(pack: ResolvedThemePack): HTMLElement {
   const hasScene = Boolean(pack.coverPlacePreviewUrl) && pack.coverObjects.length >= 2;
   const cover = el("div", {
@@ -313,14 +338,14 @@ function renderThemeCover(pack: ResolvedThemePack): HTMLElement {
       }),
       ...pack.coverObjects.slice(0, 2).map((card) => el("div", {
         class: "spatial-theme-cover-tile",
-        children: [deferredSpatialCardThumb(card, () => renderSpatialCardThumb(card), objectThumbCacheKey(card))],
+        children: [deferredThemeCardThumb(card, objectThumbCacheKey(card))],
       })),
     );
   } else if (pack.coverObjects.length > 0) {
     for (const card of pack.coverObjects.slice(0, 4)) {
       cover.append(el("div", {
         class: "spatial-theme-cover-tile",
-        children: [deferredSpatialCardThumb(card, () => renderSpatialCardThumb(card), objectThumbCacheKey(card))],
+        children: [deferredThemeCardThumb(card, objectThumbCacheKey(card))],
       }));
     }
   } else if (pack.primaryTileset) {
@@ -384,7 +409,7 @@ function renderObjectSampleCard(
     children: [
       el("div", {
         class: "spatial-theme-obj-art",
-        children: [deferredSpatialCardThumb(card, () => renderSpatialCardThumb(card), objectThumbCacheKey(card))],
+        children: [deferredThemeCardThumb(card, objectThumbCacheKey(card))],
       }),
       el("strong", { text: card.name }),
       ...(card.subtitle ? [el("small", { text: card.subtitle })] : []),
@@ -499,7 +524,7 @@ function renderThemeDetailView(
       children: pack.placeCards.map((place) => {
         const art = place.regionReferenceId
           ? regionReferenceImage(place.regionReferenceId, true)
-          : deferredSpatialCardThumb(place, () => renderSpatialCardThumb(place));
+          : deferredThemeCardThumb(place);
         const canPlace = Boolean(place.regionReferenceId);
         return el("article", {
           class: "spatial-theme-place-card",
@@ -591,7 +616,7 @@ function renderThemeDetailView(
         children: [
           el("div", {
             class: "spatial-theme-selection-art",
-            children: [renderSpatialCardThumb(card)],
+            children: [softenPendingCanvas(renderSpatialCardThumb(card))],
           }),
           el("div", {
             class: "spatial-theme-selection-info",

@@ -29,8 +29,11 @@ import { downloadBlob } from "../../util/downloadBlob";
 import { toast } from "../../util/toast";
 import { t } from "../../i18n";
 import { auditProjectAssetLicenses } from "../../project/assetLicenseAudit";
+import { hasElectronBridge } from "../../project/persistence/electronRepository";
 import type { FetchBytes } from "../../project/playerDeploymentTypes";
 import type { Project } from "../../project/types";
+
+const RUNTIME_ARCHIVE_CHECK_TIMEOUT_MS = 6_000;
 
 export interface PublishingDialogOptions {
   readonly project: Project;
@@ -76,6 +79,7 @@ export async function openPublishingDialog(options: PublishingDialogOptions): Pr
   const verifiedRuntimes = new Map<string, RuntimeManifest>();
   let upgradePredecessor: string | undefined;
   let closed = false;
+  const dialogAbort = new AbortController();
 
   // Desktop & Steam Build State
   let selectedPlatform: DesktopExportPlatform = "win64-steam";
@@ -92,9 +96,11 @@ export async function openPublishingDialog(options: PublishingDialogOptions): Pr
   let desktopConfigNote: HTMLElement | undefined;
   let desktopConfigControls: HTMLElement | undefined;
   let primaryBuildButton: HTMLButtonElement | undefined;
+  let secondaryWebZipButton: HTMLButtonElement | undefined;
 
   const close = () => {
     closed = true;
+    dialogAbort.abort();
     unregisterModal(overlay);
     overlay.remove();
     if (opener instanceof HTMLElement && opener.isConnected) opener.focus();
@@ -291,6 +297,11 @@ export async function openPublishingDialog(options: PublishingDialogOptions): Pr
       primaryBuildButton.textContent = web
         ? "웹 서버 번들 내보내기 (.zip)"
         : "데스크톱 · Steam 패키징 키트 내보내기 (.zip)";
+    }
+    if (secondaryWebZipButton) {
+      secondaryWebZipButton.hidden = web;
+      secondaryWebZipButton.disabled = web;
+      secondaryWebZipButton.style.display = web ? "none" : "";
     }
 
     for (const [platformId, btn] of platformButtons.entries()) {
@@ -798,6 +809,8 @@ export async function openPublishingDialog(options: PublishingDialogOptions): Pr
     true,
   );
   primaryBuildButton = buildDesktopButton;
+  const secondaryWebZip = action("zip", "웹 서버 ZIP 내보내기", () => exportAction("zip"));
+  secondaryWebZipButton = secondaryWebZip;
 
   card.append(
     headerBar,
@@ -818,7 +831,7 @@ export async function openPublishingDialog(options: PublishingDialogOptions): Pr
             prepare,
             upgrade,
             fork,
-            action("zip", "웹 서버 ZIP 내보내기", () => exportAction("zip")),
+            secondaryWebZip,
             action("html", "단일 HTML 파일 내보내기 (더블클릭 실행)", () => exportAction("html"), false, STANDALONE_HTML_GITHUB_PAGES_HINT),
           ],
         }),
@@ -855,7 +868,38 @@ export async function openPublishingDialog(options: PublishingDialogOptions): Pr
   refresh();
   version.focus();
 
-  const fetchBytes = options.fetchBytes ?? defaultFetchBytes;
+  // 브라우저 Vite 개발 서버(Electron 브리지·사전 빌드 런타임 아카이브 없음)에서는
+  // /runtime-archive/default.json 요청이 devPlayerBundlesPlugin 의 전체 프로덕션 빌드를 유발해
+  // '설치된 엔진 확인 중...' 에 10초 이상 멈춘다. 개발 모드 안내로 즉시 전환한다.
+  if (!options.fetchBytes && import.meta.env?.DEV && !hasElectronBridge()) {
+    status.textContent =
+      "개발 서버(Vite) 모드 — 사전 빌드된 런타임 아카이브가 없어 엔진 검증을 건너뜁니다. 데스크톱·Steam 패키징 키트와 웹/HTML 내보내기를 바로 실행할 수 있습니다.";
+    return;
+  }
+
+  const fetchBytes: FetchBytes = options.fetchBytes ?? (async (path) => {
+    const controller = new AbortController();
+    let timedOut = false;
+    const onDialogAbort = () => controller.abort();
+    dialogAbort.signal.addEventListener("abort", onDialogAbort, { once: true });
+    const timer = window.setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, RUNTIME_ARCHIVE_CHECK_TIMEOUT_MS);
+    try {
+      const response = await fetch(path, { signal: controller.signal });
+      if (!response.ok) throw new Error("Web export dependency request failed");
+      return new Uint8Array(await response.arrayBuffer());
+    } catch (error) {
+      if (timedOut) {
+        throw new Error("런타임 아카이브 응답 시간 초과 — 데스크톱·Steam 패키징 키트와 웹/HTML 내보내기는 바로 실행할 수 있습니다");
+      }
+      throw error;
+    } finally {
+      window.clearTimeout(timer);
+      dialogAbort.signal.removeEventListener("abort", onDialogAbort);
+    }
+  });
   const verifyRuntime = async (runtimeTarget: string) => {
     const manifest = await parseRuntimeManifest(
       JSON.parse(new TextDecoder().decode(await fetchBytes(`${RUNTIME_ARCHIVE_BASE}${runtimeTarget}/runtime.json`))),

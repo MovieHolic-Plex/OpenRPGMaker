@@ -1,0 +1,258 @@
+{
+  "batchId": "pirate_isles-b07",
+  "tileset": "pirate_isles",
+  "paletteAbs": "harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/batches/pirate_isles-b07.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/pirate_isles/qa/pirate_isles-b07",
+  "items": [
+    {
+      "id": "pi-lobster-traps",
+      "replacesKitId": "pi-lobster-traps",
+      "name": "two stacked slatted wooden lobster traps, slatted lids seen from above",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "box",
+        "통발",
+        "항구"
+      ],
+      "desc": "쌓은 나무 통발.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-log-bench",
+      "replacesKitId": "pi-log-bench",
+      "name": "log bench: a split log seat with flat light top seen from above, resting on two",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "seat",
+        "의자",
+        "마을",
+        "모닥불"
+      ],
+      "desc": "통나무 의자(모닥불·광장 곁).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-low-table-hut",
+      "replacesKitId": "pi-low-table-hut",
+      "name": "low bamboo table with a bowl of rice, a coconut shell cup and a bunch of bananas",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "오두막",
+        "탁자",
+        "대나무"
+      ],
+      "desc": "대나무 낮은 상(밥 사발·코코넛 잔·바나나). 오두막, 돗자리 앞. 2칸 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-map-table",
+      "replacesKitId": "pi-map-table",
+      "name": "large chart table covered with a sea chart showing islands, a dotted route line,",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "low_furniture",
+        "선장실",
+        "탁자",
+        "지도"
+      ],
+      "desc": "해도 탁자(윗면 전체에 섬·점선 항로·나침도·디바이더). 선장실 가운데. 2×2 전부 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-mast-base",
+      "replacesKitId": "pi-mast-base",
+      "name": "stump of a thick ship mast with a sawn round top face, iron rings, standing in a",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "column",
+        "돛대",
+        "선창",
+        "배"
+      ],
+      "desc": "돛대 밑동(둥근 위 단면·쇠테, 쐐기 두른 둥근 받침, 감은 밧줄). 선창·갑판 아래 가운데. 막힘.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-mat-hut",
+      "replacesKitId": "pi-mat-hut",
+      "name": "woven reed sleeping mat on the floor with a cloth pillow and a folded patterned",
+      "w": 2,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "실내 가구",
+        "flat",
+        "오두막",
+        "잠자리"
+      ],
+      "desc": "짚 돗자리 잠자리(천 베개·접은 무늬 담요). 오두막 바닥, 걸어 지나간다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-net-rack",
+      "replacesKitId": "pi-net-rack",
+      "name": "low wooden drying table seen from above at an angle, slatted top face covered by",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "그물",
+        "항구"
+      ],
+      "desc": "그물 말리는 나무 틀(아래 줄 막힘).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-nets",
+      "replacesKitId": "pi-nets",
+      "name": "heap of fishing nets with floats lying on the ground",
+      "w": 1,
+      "h": 1,
+      "block": [
+        [
+          0,
+          0
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "debris",
+        "그물",
+        "항구"
+      ],
+      "desc": "그물 더미(부표 달림, 걸어 지나간다).",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-oar-rack",
+      "replacesKitId": "pi-oar-rack",
+      "name": "wooden oar stand box seen from above with oars standing upright in it",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "소품",
+        "frame",
+        "노",
+        "항구"
+      ],
+      "desc": "세워 둔 노 걸이.",
+      "source": "today-cull"
+    },
+    {
+      "id": "pi-palm",
+      "replacesKitId": "pi-palm",
+      "name": "coconut palm tree with curved ringed trunk and drooping fronds",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "해적 군도",
+        "자연",
+        "organic",
+        "야자",
+        "나무"
+      ],
+      "desc": "야자수(코코넛). 밑동 칸만 막힘, 잎은 사람 위에 그려진다. 모래·풀 어디에나.",
+      "source": "today-cull"
+    }
+  ]
+}

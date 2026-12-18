@@ -1,0 +1,3725 @@
+{
+  "packId": "world-obj-wasteland-ruins-wl01",
+  "title": "폐허·황무지 WL01 — 고철 요새·살롱·차고·벙커·시장 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 폐허·황무지 RPG objects (고철 요새·살롱·차고·벙커·시장, 100 sprites)",
+  "description": "폐허·황무지 WL01 (고철 요새·살롱·차고·벙커·시장), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "wasteland_ruins",
+    "폐허·황무지",
+    "wl01",
+    "3/4",
+    "object-gen-v2",
+    "고철",
+    "요새",
+    "살롱",
+    "차고",
+    "벙커",
+    "시장"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "wl-w01-frt-twr",
+      "name": "고철 감시 망루",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "고철 감시 망루 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Welded steel-beam scrap watchtower with corrugated guard box and ladder.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "고철 감시 망루"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-frt-rad",
+      "name": "단파 무전기 관제 데스크",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "단파 무전기 관제 데스크 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Metal desk packed with analog ham radio transceivers, mic, and tangled wires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "단파 무전기 관제 데스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-frt-dsh",
+      "name": "녹슨 레이더 안테나 접시",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 레이더 안테나 접시 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Tilted rusted mesh radar dish mounted on a bolted steel tripod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "녹슨 레이더 안테나 접시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-frt-gat",
+      "name": "함석판 요새 바리케이드 문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "함석판 요새 바리케이드 문 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Heavy sliding corrugated-iron fort gate reinforced with welded rebar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "함석판 요새 바리케이드 문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-frt-lgt",
+      "name": "서치라이트 투광기 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "서치라이트 투광기 기둥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Salvaged floodlight tower powered by a strapped car battery.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "서치라이트 투광기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-frt-amm",
+      "name": "군용 탄약 상자 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "군용 탄약 상자 더미 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Stacked olive-drab steel ammo boxes and stenciled wooden supply crates.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "군용 탄약 상자 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-frt-gun",
+      "name": "총기 정비 작업대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "총기 정비 작업대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Steel workbench with vise grip, rifle parts, oil can, and cleaning rods.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "총기 정비 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-frt-map",
+      "name": "황무지 작전 지도 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "황무지 작전 지도 탁자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Scrap-wood table covered in pinned wasteland sector map and red markers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "황무지 작전 지도 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-frt-tur",
+      "name": "수동 기관총 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "수동 기관총 거치대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Sandbagged steel tripod mount holding a salvaged heavy machine gun.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "수동 기관총 거치대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-frt-grt",
+      "name": "녹슨 철제 바닥 그레이팅",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 철제 바닥 그레이팅 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Flat diamond-plate rusted steel floor grating decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "녹슨 철제 바닥 그레이팅"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-bar-cnt",
+      "name": "드럼통 주점 바 카운터",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "드럼통 주점 바 카운터 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Welded oil-drum and plank bar counter with chipped mugs and bottles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "드럼통 주점 바 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-wtr",
+      "name": "정수 물탱크 배급기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "정수 물탱크 배급기 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Pressurized steel purified-water tank with hand tap and pressure gauge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "정수 물탱크 배급기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-bth",
+      "name": "찢어진 가죽 살롱 부스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "찢어진 가죽 살롱 부스 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Patched diner booth seat with bolted steel table and empty glasses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "찢어진 가죽 살롱 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-sgn",
+      "name": "깜빡이는 고철 네온 간판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "깜빡이는 고철 네온 간판 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Crooked corrugated-metal bar sign frame with glowing amber neon tubing.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "깜빡이는 고철 네온 간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-shf",
+      "name": "병 진열 선반대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "병 진열 선반대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Makeshift pipe-and-plank shelf lined with dusty glass bottles and tins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "병 진열 선반대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-juk",
+      "name": "개조 주크박스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "개조 주크박스 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Battered retro jukebox patched with duct tape and warm amber glow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "개조 주크박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-pkr",
+      "name": "포커 탄약통 테이블",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "포커 탄약통 테이블 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Crate table with scattered playing cards, bottle caps, and tin cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "포커 탄약통 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-stl",
+      "name": "구리 밀주 증류기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "구리 밀주 증류기 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Salvaged copper-coil moonshine still over a rusted firebox barrel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "구리 밀주 증류기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bar-stl2",
+      "name": "철제 바 스툴 세트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "철제 바 스툴 세트 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Pair of mismatched bolted metal stools with cracked vinyl tops.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "철제 바 스툴 세트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-bar-mat",
+      "name": "얼룩진 살롱 바닥 매트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "얼룩진 살롱 바닥 매트 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Faded dust-stained entry mat decal with spilled liquid stains.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "얼룩진 살롱 바닥 매트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-gar-bug",
+      "name": "개조 스파이크 버기 차체",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "개조 스파이크 버기 차체 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Stripped tubular-frame desert buggy chassis with exposed V8 engine.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "개조 스파이크 버기 차체"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-gar-wld",
+      "name": "산소 용접 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "산소 용접 카트 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Wheeled steel cart holding twin gas welding tanks and coiled hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "산소 용접 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-gar-hst",
+      "name": "엔진 호이스트 크레인",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "엔진 호이스트 크레인 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Red rusted A-frame engine hoist with dangling chain and motor block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "엔진 호이스트 크레인"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-gar-tir",
+      "name": "폐타이어 방벽 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐타이어 방벽 더미 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Stacked worn rubber tires lashed together with rusty wire.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "폐타이어 방벽 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-gar-lft",
+      "name": "유압 차량 리프트 프레임",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유압 차량 리프트 프레임 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Heavy two-post weathered hydraulic car lift with greasy floor rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "유압 차량 리프트 프레임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-gar-bat",
+      "name": "자동차 배터리 충전 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "자동차 배터리 충전 랙 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Metal rack wiring six salvaged car batteries with jumper cables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "자동차 배터리 충전 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-gar-oil",
+      "name": "연료 드럼통 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "연료 드럼통 거치대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Tilted fuel drums on a steel cradle with hand crank siphon pump.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "연료 드럼통 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-gar-peg",
+      "name": "공구 걸이 타공판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공구 걸이 타공판 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Rusty pegboard wall rack holding wrenches, crowbar, and saw.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "공구 걸이 타공판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-gar-cmp",
+      "name": "에어 컴프레서 탱크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "에어 컴프레서 탱크 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cylindrical red air compressor unit with gauge and coiled air hose.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "에어 컴프레서 탱크"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-gar-pdl",
+      "name": "폐오일 얼룩 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐오일 얼룩 바닥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Flat dark grease and motor oil puddle decal on concrete.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "폐오일 얼룩 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-bnk-dor",
+      "name": "원형 기어 벙커 방폭문",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "원형 기어 벙커 방폭문 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Thick steel circular blast vault door with heavy locking wheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "원형 기어 벙커 방폭문"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-bed",
+      "name": "철제 2층 벙커 침대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "철제 2층 벙커 침대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Double-decker military steel bunk bed with drab wool blankets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "철제 2층 벙커 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-air",
+      "name": "공기 정화 필터 유닛",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "공기 정화 필터 유닛 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Boxy industrial air scrubber with intake louvers and status dial.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "공기 정화 필터 유닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-can",
+      "name": "비상 식량 통조림 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비상 식량 통조림 선반 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Steel shelving unit stocked with rows of ration tins and water jugs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "비상 식량 통조림 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-gen",
+      "name": "디젤 비상 발전기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "디젤 비상 발전기 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Heavy yellow-and-rust diesel generator block with exhaust muffler.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "디젤 비상 발전기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-crt",
+      "name": "구형 CRT 벙커 단말기",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구형 CRT 벙커 단말기 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Steel console desk with glowing green phosphor CRT monitor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "구형 CRT 벙커 단말기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-lck",
+      "name": "벙커 군용 사물함 열",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "벙커 군용 사물함 열 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Bank of three dented olive-gray metal lockers, one slightly ajar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "벙커 군용 사물함 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-aid",
+      "name": "응급 구급 벽장",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "응급 구급 벽장 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — White-enamel metal first-aid cabinet with chipped red cross emblem.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "응급 구급 벽장"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-bnk-shw",
+      "name": "녹슨 간이 샤워 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 간이 샤워 부스 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Corrugated metal bunker shower stall with overhead copper pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "녹슨 간이 샤워 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-bnk-vnt",
+      "name": "벙커 바닥 환풍구",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "벙커 바닥 환풍구 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Flat bolted steel ventilation grate decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "벙커 바닥 환풍구"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-mkt-stl",
+      "name": "천막 고철 노점대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천막 고철 노점대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Tattered canvas awning stall displaying gears, circuit boards, and tins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "천막 고철 노점대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-mkt-crt",
+      "name": "물통 운반 손수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물통 운반 손수레 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Welded handcart loaded with strapped plastic jerrycans of water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "물통 운반 손수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-mkt-scl",
+      "name": "고물 계량 저울 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고물 계량 저울 카운터 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Scrap-plank barter counter with hanging brass scale and cap jar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "고물 계량 저울 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-mkt-bin",
+      "name": "부품 분류 고철통",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "부품 분류 고철통 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Divided metal scrap bin overflowing with pipes, springs, and coils.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "부품 분류 고철통"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-mkt-clo",
+      "name": "방독면·가죽옷 행거",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "방독면·가죽옷 행거 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Pipe clothing rack hanging patched leather coats and gas masks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "방독면·가죽옷 행거"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-mkt-sol",
+      "name": "휴대용 태양광 판넬 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "휴대용 태양광 판넬 거치대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Folding dust-covered solar panel wired to a battery box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "휴대용 태양광 판넬 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-mkt-tin",
+      "name": "탄약·잡화 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "탄약·잡화 진열대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Stepped crate display holding batteries, canned food, and flares.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "탄약·잡화 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-mkt-bnn",
+      "name": "교역소 깃발 표지 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "교역소 깃발 표지 기둥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Scrap signpost pole with painted arrow boards and tattered cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "교역소 깃발 표지 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-mkt-chk",
+      "name": "고철 닭장 거래 우리",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고철 닭장 거래 우리 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Wire-mesh salvage cage crate with feed bowl.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "고철 닭장 거래 우리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-mkt-rug",
+      "name": "해어진 누더기 시장 깔개",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "해어진 누더기 시장 깔개 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Flat sun-faded woven bazaar rug decal on dirt.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "해어진 누더기 시장 깔개"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-med-cot",
+      "name": "야전 수술용 철제 침대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야전 수술용 철제 침대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Rust-stained field hospital cot with stained canvas mattress.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "야전 수술용 철제 침대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-ivp",
+      "name": "링거 수액 거치대",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "링거 수액 거치대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Metal IV drip pole holding hanging saline pouch and rubber tube.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "링거 수액 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-aut",
+      "name": "고압 멸균기 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "고압 멸균기 탁자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Steel cart holding a boxy autoclave sterilizer and forceps tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "고압 멸균기 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-frg",
+      "name": "약품 냉장 보관함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "약품 냉장 보관함 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Chipped white medical fridge with padlock and warning sticker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "약품 냉장 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-dec",
+      "name": "방사능 제염 샤워 게이트",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "방사능 제염 샤워 게이트 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Yellow industrial decontamination frame with side spray nozzles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "방사능 제염 샤워 게이트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-str",
+      "name": "바퀴 달린 들것 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바퀴 달린 들것 카트 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Foldable canvas-and-steel ambulance gurney with straps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "바퀴 달린 들것 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-bio",
+      "name": "바이오해저드 폐기물 드럼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "바이오해저드 폐기물 드럼 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Sealed yellow-and-rust biohazard drum with hazard trefoil.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "바이오해저드 폐기물 드럼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-med-dsk",
+      "name": "야전 의무관 진료 책상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "야전 의무관 진료 책상 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cluttered steel desk with desk lamp, syringe tin, and ledger.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "야전 의무관 진료 책상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-scr",
+      "name": "천막 병실 가림막",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "천막 병실 가림막 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Folding hospital privacy screen with yellowing cloth panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "천막 병실 가림막"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-med-til",
+      "name": "금이 간 병동 타일 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "금이 간 병동 타일 바닥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cracked dirty clinic floor tiles decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "금이 간 병동 타일 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-hyd-rck",
+      "name": "다단 수경재배 파이프 랙",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "다단 수경재배 파이프 랙 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Three-tier PVC hydroponic pipe rack sprouting green leafy crops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "다단 수경재배 파이프 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hyd-lmp",
+      "name": "자외선 생장등 프레임",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "자외선 생장등 프레임 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Suspended magenta-tinted UV grow lamp frame over planter tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "자외선 생장등 프레임"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hyd-cis",
+      "name": "빗물 집수 대형 탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "빗물 집수 대형 탱크 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Ribbed galvanized rainwater cistern with funnel gutter pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "빗물 집수 대형 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hyd-flt",
+      "name": "역삼투 정수 필터 탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역삼투 정수 필터 탱크 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Twin blue-gray filtration cylinders connected by brass manifolds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "역삼투 정수 필터 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hyd-cmp",
+      "name": "회전 퇴비 드럼통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "회전 퇴비 드럼통 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Horizontal mounted barrel composter on a welded iron stand.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "회전 퇴비 드럼통"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-hyd-sde",
+      "name": "모종 트레이 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모종 트레이 작업대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Wooden bench lined with soil trays and small green sprouts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "모종 트레이 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hyd-pmp",
+      "name": "양수 펌프 매니폴드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "양수 펌프 매니폴드 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cast-iron electric water pump with red valve wheel and pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "양수 펌프 매니폴드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hyd-hos",
+      "name": "고무 호스 릴 거치대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고무 호스 릴 거치대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Steel reel cart wound with patched green irrigation hose.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "고무 호스 릴 거치대"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-hyd-can",
+      "name": "물뿌리개·비료 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "물뿌리개·비료 상자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Crate with galvanized watering cans and burlap fertilizer sacks.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "물뿌리개·비료 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-hyd-wet",
+      "name": "습기 찬 배수 바닥 격자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "습기 찬 배수 바닥 격자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Damp rusted floor drain grate decal with mossy edge.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "습기 찬 배수 바닥 격자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-rdr-cag",
+      "name": "가시 철창 포로 감옥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "가시 철창 포로 감옥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Welded rebar prison cage topped with coiled barbed wire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "가시 철창 포로 감옥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-rdr-tot",
+      "name": "고철 해골 토템 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고철 해골 토템 기둥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Intimidating raider totem pole with scrap spikes and faded banner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "고철 해골 토템 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-rdr-bar",
+      "name": "철조망 스파이크 방벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "철조망 스파이크 방벽 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Angled scrap-metal roadblock bristling with rebar spikes and wire.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "철조망 스파이크 방벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-rdr-flm",
+      "name": "화염방사기 연료 탱크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "화염방사기 연료 탱크 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Red pressurized fuel drum cluster with warning stencils.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "화염방사기 연료 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-rdr-thr",
+      "name": "고철 타이어 보스 의자",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "고철 타이어 보스 의자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Raider warlord throne welded from car seat, gears, and exhaust pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "고철 타이어 보스 의자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-rdr-lut",
+      "name": "약탈품 철제 금고 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약탈품 철제 금고 더미 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Pried-open lockbox piled with salvage crates and chains.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "약탈품 철제 금고 더미"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-rdr-fir",
+      "name": "불타는 드럼통 화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "불타는 드럼통 화덕 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Perforated rusted oil drum glowing with bright embers and flames.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "불타는 드럼통 화덕"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-rdr-map",
+      "name": "습격 경로 작전 보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "습격 경로 작전 보드 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Corrugated metal board pinned with route maps and warning signs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "습격 경로 작전 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-rdr-chn",
+      "name": "족쇄 걸린 쇠사슬 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "족쇄 걸린 쇠사슬 기둥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Heavy iron mooring post draped with thick rusty chains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "족쇄 걸린 쇠사슬 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-rdr-ash",
+      "name": "그을린 잿더미 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "그을린 잿더미 바닥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Scorched ash and soot floor patch decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "그을린 잿더미 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-ref-shf",
+      "name": "쓰러진 도서관 책장",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "쓰러진 도서관 책장 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Toppled wooden bookcase spilling dusty weathered volumes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "쓰러진 도서관 책장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-ref-bar",
+      "name": "책상 바리케이드 벽",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "책상 바리케이드 벽 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Piled school desks and chairs lashed together as shelter barricade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "책상 바리케이드 벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-ref-chk",
+      "name": "금이 간 칠판·피난 메모",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "금이 간 칠판·피난 메모 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Wall-framed green chalkboard covered in chalk survival tallies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "금이 간 칠판·피난 메모"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-ref-bag",
+      "name": "피난민 침낭·담요 자리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "피난민 침낭·담요 자리 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cluster of rolled-out sleeping bags, backpacks, and lantern.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "피난민 침낭·담요 자리"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-ref-drp",
+      "name": "구호품 낙하산 보급 상자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "구호품 낙하산 보급 상자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Battered white-and-orange relief supply crate with folded chute.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "구호품 낙하산 보급 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-ref-glb",
+      "name": "먼지 낀 지구본 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "먼지 낀 지구본 스탠드 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Tilted brass-framed classroom globe on a cracked wooden base.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "먼지 낀 지구본 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-ref-trp",
+      "name": "깨진 진열장 케이스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "깨진 진열장 케이스 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Shattered wooden trophy display cabinet with empty glass shelves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "깨진 진열장 케이스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-ref-brd",
+      "name": "찢어진 실종자 게시판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "찢어진 실종자 게시판 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cork noticeboard covered in yellowed flyers and pinned photos.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "찢어진 실종자 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-ref-stv",
+      "name": "간이 난로·주전자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "간이 난로·주전자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Small salvaged tin stove with smoke pipe and dented kettle.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "간이 난로·주전자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-ref-bks",
+      "name": "흩어진 고서·종이 바닥",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "흩어진 고서·종이 바닥 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Flat scattered torn pages and dust decal.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "흩어진 고서·종이 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-hwy-pmp",
+      "name": "녹슨 구형 주유기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 구형 주유기 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Weathered retro gas pump with cracked dial and dangling nozzle hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "녹슨 구형 주유기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hwy-sgn",
+      "name": "쓰러진 고속도로 표지판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "쓰러진 고속도로 표지판 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Bent green steel highway exit sign half-buried in sand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "쓰러진 고속도로 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hwy-car",
+      "name": "불탄 승용차 폐차 잔해",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "불탄 승용차 폐차 잔해 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Rusted gutted sedan wreck with flat tires and open hood.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "불탄 승용차 폐차 잔해"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hwy-bar",
+      "name": "부서진 콘크리트 중앙분리대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "부서진 콘크리트 중앙분리대 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cracked jersey barrier with exposed rebar and hazard stripes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "부서진 콘크리트 중앙분리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hwy-phn",
+      "name": "파손된 공중전화 부스",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "파손된 공중전화 부스 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Shattered aluminum payphone booth with dangling handset cord.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "파손된 공중전화 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hwy-bus",
+      "name": "녹슨 버스 정류장 쉼터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 버스 정류장 쉼터 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Battered metal bus shelter with missing glass panes and bent bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "녹슨 버스 정류장 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hwy-vnd",
+      "name": "부서진 도로변 자판기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "부서진 도로변 자판기 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Rusted tilted soda vending machine with smashed front panel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "부서진 도로변 자판기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w01-hwy-flr",
+      "name": "도로 비상 발연통 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 비상 발연통 상자 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Orange emergency roadside toolbox with flares and warning triangle.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "도로 비상 발연통 상자"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-hwy-con",
+      "name": "찌그러진 라바콘·드럼",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "찌그러진 라바콘·드럼 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cluster of faded traffic cones and a dented striped highway barrel.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "찌그러진 라바콘·드럼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "wl-w01-hwy-asp",
+      "name": "갈라진 아스팔트 균열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "갈라진 아스팔트 균열 (폐허·황무지 · 고철 요새·살롱·차고·벙커·시장) — Cracked weathered asphalt pavement decal with dry weeds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "wasteland_ruins",
+        "폐허·황무지",
+        "wl01_scrap_town_bunker",
+        "고철",
+        "요새",
+        "살롱",
+        "차고",
+        "벙커",
+        "시장",
+        "갈라진 아스팔트 균열"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

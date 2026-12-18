@@ -1,0 +1,870 @@
+{
+  "code": "CP03",
+  "slug": "cp03_slum_transit_vehicles",
+  "nameKo": "차량·지하철·정비소·빈민가·항만",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "cp03_b01": {
+      "title": "사이버펑크 차량·스피너·네온 바이크 (10)",
+      "items": [
+        {
+          "id": "cp-w03-veh-sport",
+          "nameKo": "네온 언더글로우 사이버 스포츠카",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wedge-shaped matte-black cyberpunk coupe with glowing cyan rear lightbar and gullwing lines."
+        },
+        {
+          "id": "cp-w03-veh-spin",
+          "nameKo": "수직이착륙 경찰 플라잉 스피너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored futuristic hovering police spinner with ducted thrusters and red-blue lightbar."
+        },
+        {
+          "id": "cp-w03-veh-bike",
+          "nameKo": "레드 네온 휠 사이버 슈퍼바이크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low-slung crimson cyberpunk racing motorcycle with glowing hubless wheel rims."
+        },
+        {
+          "id": "cp-w03-veh-taxi",
+          "nameKo": "노란 체커 무인 자율주행 사이버 택시",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Boxy yellow-and-black autonomous city cab with glowing roof holo-sign."
+        },
+        {
+          "id": "cp-w03-veh-van",
+          "nameKo": "넷러너 감청·위성 안테나 검은 밴",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy matte-charcoal surveillance van fitted with roof radar dish and tinted armor."
+        },
+        {
+          "id": "cp-w03-veh-truck",
+          "nameKo": "네온 컨테이너 화물 운송 사이버 트럭",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Angular armored cyber cargo truck hauling a glowing-trimmed freight pod."
+        },
+        {
+          "id": "cp-w03-veh-scoot",
+          "nameKo": "배달용 전기 네온 킥보드·스쿠터 2대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pair of docked futuristic delivery e-scooters with glowing cyan headlamps."
+        },
+        {
+          "id": "cp-w03-veh-amb",
+          "nameKo": "트라우마 대응 무장 구급 호버밴",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "White-and-crimson armored cyber ambulance with glowing medical cross and beacons."
+        },
+        {
+          "id": "cp-w03-veh-fork",
+          "nameKo": "물류창고 자동 주행 무인 지게차",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact orange industrial robotic forklift carrying a glowing strapped cargo crate."
+        },
+        {
+          "id": "cp-w03-veh-park",
+          "nameKo": "자율주행차 전용 LED 주차 구획선(바닥)",
+          "w": 4,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark asphalt parking bay outlined with glowing cyan smart-park markings.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b02": {
+      "title": "자기부상 지하철·모노레일 승강장 (10)",
+      "items": [
+        {
+          "id": "cp-w03-trn-gate",
+          "nameKo": "지하철 스마트 자동 개찰구 3연열",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bank of brushed-steel metro fare gates with glowing cyan-green pass indicators."
+        },
+        {
+          "id": "cp-w03-trn-tkt",
+          "nameKo": "홀로 노선도 승차권 자동발매기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide backlit transit ticket kiosk showing glowing color-coded metro lines."
+        },
+        {
+          "id": "cp-w03-trn-scr",
+          "nameKo": "스크린도어 안전 유리 벽체·도착 안내",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Platform glass safety screen door frame topped with glowing amber arrival ticker."
+        },
+        {
+          "id": "cp-w03-trn-bnch",
+          "nameKo": "승강장 스테인리스 4인 대기 벤치",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Sleek contoured stainless metro waiting bench with central armrest dividers."
+        },
+        {
+          "id": "cp-w03-trn-sign",
+          "nameKo": "행선지·환승 LED 천장 매달림 표지판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated subway directional hanging sign displaying numbered lines and arrows."
+        },
+        {
+          "id": "cp-w03-trn-map",
+          "nameKo": "발광 대형 메가시티 노선 안내 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Freestanding glass lightbox displaying glowing neon metro districts and lines."
+        },
+        {
+          "id": "cp-w03-trn-sos",
+          "nameKo": "승강장 비상 호출·제세동기 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright red-and-grey emergency intercom pillar with blue strobe beacon on top."
+        },
+        {
+          "id": "cp-w03-trn-car",
+          "nameKo": "자기부상 열차 선두부 차체 섹션",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek aerodynamic white-and-cyan maglev train nose with glowing LED windshield strip."
+        },
+        {
+          "id": "cp-w03-trn-lock",
+          "nameKo": "지하철역 코인·생체인식 물품보관함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bank of metallic station luggage lockers with glowing status indicators."
+        },
+        {
+          "id": "cp-w03-trn-line",
+          "nameKo": "승강장 노란 점자블록·안전선(바닥)",
+          "w": 4,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable yellow tactile safety paving strip with subtle glowing edge LEDs.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b03": {
+      "title": "사이버 정비소·차고·개조 튜닝샵 (10)",
+      "items": [
+        {
+          "id": "cp-w03-gar-lift",
+          "nameKo": "유압식 차량 정비 2주식 리프트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy red-and-steel automotive hydraulic lift posts with adjustable swing arms."
+        },
+        {
+          "id": "cp-w03-gar-tool",
+          "nameKo": "붉은 철제 이동식 공구함 캐비닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Multi-drawer red steel mechanic tool chest topped with wrenches and diagnostics pad."
+        },
+        {
+          "id": "cp-w03-gar-eng",
+          "nameKo": "호이스트에 매달린 사이버 터빈 엔진",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Engine crane hoisting a detailed chrome-and-copper cyber hover-turbine block."
+        },
+        {
+          "id": "cp-w03-gar-tire",
+          "nameKo": "네온 림 광폭 타이어 적재 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Steel garage rack holding sleek wide cyber tires with glowing wheel hubs."
+        },
+        {
+          "id": "cp-w03-gar-diag",
+          "nameKo": "차량 ECU 튜닝 진단 컴퓨터 카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rolling diagnostic terminal displaying a glowing 3D wireframe car engine telemetry."
+        },
+        {
+          "id": "cp-w03-gar-weld",
+          "nameKo": "플라즈마 용접기·가스 실린더 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled welding rig carrying twin pressurized gas tanks and blue arc torch."
+        },
+        {
+          "id": "cp-w03-gar-work",
+          "nameKo": "바이스·부품함 장착 대형 정비 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Oil-stained steel mechanic bench with heavy vise, circuit parts, and work lamp."
+        },
+        {
+          "id": "cp-w03-gar-comp",
+          "nameKo": "대형 적색 에어 컴프레서·호스 릴",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pressurized industrial air compressor tank with coiled yellow pneumatic hose."
+        },
+        {
+          "id": "cp-w03-gar-oil",
+          "nameKo": "폐오일 수거 탱크·부품 세척조",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Metal parts-washer basin next to a funnel-topped mobile waste oil drum."
+        },
+        {
+          "id": "cp-w03-gar-pit",
+          "nameKo": "정비소 바닥 기름 자국·안전선(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable stained garage concrete patch framed with faded yellow bay stripes.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b04": {
+      "title": "빈민가 판자촌·컨테이너 셸터·고철장 (10)",
+      "items": [
+        {
+          "id": "cp-w03-slm-shack",
+          "nameKo": "양철·방수포 기워 만든 간이 노점 셸터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Makeshift corrugated-iron slum shelter patched with blue tarp and hanging bulbs."
+        },
+        {
+          "id": "cp-w03-slm-fire",
+          "nameKo": "드럼통 모닥불·철제 의자 노숙 쉼터",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Perforated rusted barrel crackling with warm orange fire next to a milk crate seat."
+        },
+        {
+          "id": "cp-w03-slm-water",
+          "nameKo": "고철 배관 빗물 집수 탱크·필터",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Improvised plastic water cistern elevated on scrap scaffolding with brass tap."
+        },
+        {
+          "id": "cp-w03-slm-scrap",
+          "nameKo": "폐기된 로봇 부품·고철 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Jumbled heap of broken droid limbs, CRT monitors, and rusted corrugated panels."
+        },
+        {
+          "id": "cp-w03-slm-bed",
+          "nameKo": "팔레트 위 낡은 매트리스·침낭",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Worn stained mattress laid over wooden shipping pallets with patched sleeping bag."
+        },
+        {
+          "id": "cp-w03-slm-wash",
+          "nameKo": "낡은 양동이·빨랫줄 임시 세탁대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "String of patched neon-faded clothes drying between iron pipes above wash buckets."
+        },
+        {
+          "id": "cp-w03-slm-stove",
+          "nameKo": "폐자재 개조 간이 화덕·냄비",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Improvised cinderblock street stove heating a blackened soup pot."
+        },
+        {
+          "id": "cp-w03-slm-dish",
+          "nameKo": "불법 해적 방송 개조 위성 안테나",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scrap-welded rooftop pirate radio dish wrapped in copper wire and duct tape."
+        },
+        {
+          "id": "cp-w03-slm-bar",
+          "nameKo": "폐타이어·철근 용접 빈민가 바리케이드",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ramshackle street barricade built from tires, corrugated steel, and warning signs."
+        },
+        {
+          "id": "cp-w03-slm-plank",
+          "nameKo": "진흙 위 깐 철판·합판 임시 발판(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable mismatched steel plate and weathered plywood laid over muddy alley ground.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b05": {
+      "title": "물류 항만·컨테이너 야드·자동 크레인 (10)",
+      "items": [
+        {
+          "id": "cp-w03-prt-cnt-b",
+          "nameKo": "파란색 메가코프 20피트 화물 컨테이너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated dark-blue shipping container stamped with crisp corporate serial markings."
+        },
+        {
+          "id": "cp-w03-prt-cnt-o",
+          "nameKo": "주황색 위험물 냉동 화물 컨테이너",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial safety-orange refrigerated cargo container with front cooling unit."
+        },
+        {
+          "id": "cp-w03-prt-pal",
+          "nameKo": "랩핑된 자동창고 화물 팔레트 적재물",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Shrink-wrapped stack of high-tech polymer freight boxes on a composite pallet."
+        },
+        {
+          "id": "cp-w03-prt-gate",
+          "nameKo": "항만 화물 스캔 검문 아치·차단기",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial security checkpoint barrier arm with glowing green-red cargo scanner."
+        },
+        {
+          "id": "cp-w03-prt-booth",
+          "nameKo": "야드 경비·배차 통제 미니 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact armored glass-windowed gatehouse booth with roof floodlight."
+        },
+        {
+          "id": "cp-w03-prt-rack",
+          "nameKo": "대형 3단 물류창고 파렛트 선반",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy blue-and-orange industrial warehouse racking loaded with crates."
+        },
+        {
+          "id": "cp-w03-prt-conv",
+          "nameKo": "자동 분류 롤러 컨베이어 벨트 구간",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Motorized steel warehouse roller conveyor carrying barcode-scanned parcels."
+        },
+        {
+          "id": "cp-w03-prt-scale",
+          "nameKo": "화물 중량 계근대·디지털 전광판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flush diamond-plate industrial weighbridge wired to a glowing numeric readout."
+        },
+        {
+          "id": "cp-w03-prt-light",
+          "nameKo": "이동식 대형 LED 야간 작업 투광기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wheeled generator mast raising four blinding white-cyan construction floodlights."
+        },
+        {
+          "id": "cp-w03-prt-lane",
+          "nameKo": "물류 구역 번호 스텐실 바닥 표식(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable weathered dock concrete painted with crisp yellow bay number and arrow.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b06": {
+      "title": "지하 하수도·폐수 처리장·비밀 통로 (10)",
+      "items": [
+        {
+          "id": "cp-w03-sew-valve",
+          "nameKo": "거대 원형 적색 하수도 수문 밸브",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive corroded bulkhead pipe mouth fitted with a spoked red iron handwheel."
+        },
+        {
+          "id": "cp-w03-sew-pump",
+          "nameKo": "오수 배수 대형 산업용 원심 펌프",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy damp cast-iron sewer water pump bolted beside moss-streaked pipes."
+        },
+        {
+          "id": "cp-w03-sew-walk",
+          "nameKo": "녹슨 철제 그레이팅 지하 보행 다리",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Narrow rusted steel catwalk bridge with side handrails spanning a sewer channel."
+        },
+        {
+          "id": "cp-w03-sew-slime",
+          "nameKo": "형광 화학 폐수 고인 배수 웅덩이(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable shallow glowing toxic green chemical runoff puddle over wet concrete.",
+          "decal": true
+        },
+        {
+          "id": "cp-w03-sew-box",
+          "nameKo": "지하 방수 조명·배전 제어 박스",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy cast-metal waterproof junction box with glowing amber indicator bulb."
+        },
+        {
+          "id": "cp-w03-sew-lad",
+          "nameKo": "하수도 벽면 철제 사다리·맨홀 받침",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Damp galvanized steel vertical wall ladder descending into a dark shaft."
+        },
+        {
+          "id": "cp-w03-sew-filt",
+          "nameKo": "폐수 정화 원통형 침전 필터 탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Industrial riveted filtration tank with pressure dial and dripping outlet pipe."
+        },
+        {
+          "id": "cp-w03-sew-gril",
+          "nameKo": "지하 수로 대형 철창 배수구 격자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Thick rusted vertical iron sewer grating blocking a dark concrete culvert."
+        },
+        {
+          "id": "cp-w03-sew-camp",
+          "nameKo": "지하 도피처 캠핑 랜턴·비상식량 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hidden runner stash with glowing LED lantern, ration tins, and dry duffel bag."
+        },
+        {
+          "id": "cp-w03-sew-man",
+          "nameKo": "열려 있는 원형 철제 맨홀 덮개(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable heavy patterned cast-iron city manhole cover set into asphalt.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b07": {
+      "title": "메가시티 공원·인공 연못·디지털 광장 (10)",
+      "items": [
+        {
+          "id": "cp-w03-prk-fnt",
+          "nameKo": "네온 수중 조명 현대식 계단 분수대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Geometric slate-and-glass urban fountain glowing cyan under cascading water sheets."
+        },
+        {
+          "id": "cp-w03-prk-tree",
+          "nameKo": "LED 테두리 플랜터 도시 가로수",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Clustered multi-lobed lush city maple tree planted in an illuminated concrete ring."
+        },
+        {
+          "id": "cp-w03-prk-holo",
+          "nameKo": "광장 중앙 홀로그램 기념비 오벨리스크",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Brushed dark-steel obelisk projecting shifting luminous cyan geometric ribbons."
+        },
+        {
+          "id": "cp-w03-prk-bnch",
+          "nameKo": "목재·메탈 곡선형 스마트 공원 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern slatted timber-and-steel park bench with built-in glowing USB charging port."
+        },
+        {
+          "id": "cp-w03-prk-perg",
+          "nameKo": "태양광 유리 지붕 미니 공원 파고라",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek dark-steel urban shade canopy with tinted solar glass roof slats."
+        },
+        {
+          "id": "cp-w03-prk-bike",
+          "nameKo": "공유 전기 자전거 도킹 스테이션",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of four illuminated smart-docking e-bikes in matching cyan-and-black frames."
+        },
+        {
+          "id": "cp-w03-prk-flow",
+          "nameKo": "인공 조명 아래 원형 도시 화단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low illuminated granite planter overflowing with bright crimson and white city blooms."
+        },
+        {
+          "id": "cp-w03-prk-info",
+          "nameKo": "광장 미세먼지·날씨 전광판 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall sleek display totem showing glowing teal air-quality icons and city time."
+        },
+        {
+          "id": "cp-w03-prk-drink",
+          "nameKo": "스테인리스 공공 음수대·반려봇 급수",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Minimalist chrome drinking fountain with glowing cyan filtration ring."
+        },
+        {
+          "id": "cp-w03-prk-path",
+          "nameKo": "발광 LED 라인 박힌 광장 보도블록(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable clean grey plaza paving slabs inlaid with thin glowing cyan light strips.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b08": {
+      "title": "로봇 공방·안드로이드 수리점·배터리샵 (10)",
+      "items": [
+        {
+          "id": "cp-w03-bot-crad",
+          "nameKo": "수리 중인 안드로이드 수직 도킹 크래들",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated steel service rig holding a sleek white-and-chrome humanoid droid chassis."
+        },
+        {
+          "id": "cp-w03-bot-pet",
+          "nameKo": "소형 4족 보행 사이버 경비견 도크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Charging pad cradling a compact yellow-and-black quadruped cyber robot dog."
+        },
+        {
+          "id": "cp-w03-bot-part",
+          "nameKo": "로봇 관절·서보모터 부품 정리 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Metal workshop shelving stocked with labeled bins of actuators, hands, and sensors."
+        },
+        {
+          "id": "cp-w03-bot-bnch",
+          "nameKo": "정밀 마이크로 납땜·현미경 수리대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "ESD-safe electronics workbench with magnifying lamp, hot-air rework gun, and PCB."
+        },
+        {
+          "id": "cp-w03-bot-3d",
+          "nameKo": "대형 산업용 메탈 3D 프린터 챔버",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass-fronted industrial additive printer glowing orange inside as it prints a part."
+        },
+        {
+          "id": "cp-w03-bot-chg",
+          "nameKo": "배달·청소 미니 로봇 다중 충전 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Low charging dock lined with three cute round glowing-eyed utility bots."
+        },
+        {
+          "id": "cp-w03-bot-head",
+          "nameKo": "안드로이드 헤드·광학센서 진열장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Glass display case holding chrome synthetic heads and glowing camera eye modules."
+        },
+        {
+          "id": "cp-w03-bot-arm",
+          "nameKo": "테스트 벤치 위 작동 중인 로봇 의수",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mounted articulated silver prosthetic arm connected to glowing telemetry wires."
+        },
+        {
+          "id": "cp-w03-bot-cell",
+          "nameKo": "리튬-플라즈마 충전 배터리 판매대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated retail stand stocked with glowing cyan and amber energy packs."
+        },
+        {
+          "id": "cp-w03-bot-grid",
+          "nameKo": "로봇 공방 정전기 방지 격자 매트(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable dark teal-grid ESD workshop floor mat.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b09": {
+      "title": "네온 카지노·하이롤러 룸·경마 단말 (10)",
+      "items": [
+        {
+          "id": "cp-w03-cas-roul",
+          "nameKo": "네온 테두리 하이테크 룰렛 테이블",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Emerald-and-gold cyber casino roulette table with glowing spinning wheel and chips."
+        },
+        {
+          "id": "cp-w03-cas-card",
+          "nameKo": "홀로 카드 프로젝션 블랙잭 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Semi-circular dark velvet card table with glowing cyan betting circles and chip tray."
+        },
+        {
+          "id": "cp-w03-cas-slot",
+          "nameKo": "네온 잭팟 디지털 슬롯머신 3연대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Trio of ornate gold-and-magenta cyber slot machines with bright spinning reels."
+        },
+        {
+          "id": "cp-w03-cas-cage",
+          "nameKo": "강화유리 칩 환전소·캐셔 부스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gilded armored casino cashier window with glowing exchange rates and chip stacks."
+        },
+        {
+          "id": "cp-w03-cas-bet",
+          "nameKo": "홀로 드론레이싱 베팅 터미널 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek angled betting kiosk displaying glowing live race odds and ticket slot."
+        },
+        {
+          "id": "cp-w03-cas-bar",
+          "nameKo": "카지노 골드 샴페인 타워 서빙 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rolling brass cocktail trolley holding glowing crystal flutes and ice bucket."
+        },
+        {
+          "id": "cp-w03-cas-chip",
+          "nameKo": "고액 칩·크레딧 스틱 유리 전시대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Velvet-lined glass cube displaying stacked glowing gold-and-crimson high-roller chips."
+        },
+        {
+          "id": "cp-w03-cas-rope",
+          "nameKo": "금색 기둥 벨벳 VIP 입장 통제선",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Polished brass stanchions linked by lush crimson velvet crowd ropes."
+        },
+        {
+          "id": "cp-w03-cas-scr",
+          "nameKo": "대형 실시간 잭팟 카운터 전광판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright flashing gold-and-magenta overhead casino jackpot display sign."
+        },
+        {
+          "id": "cp-w03-cas-rug",
+          "nameKo": "화려한 금빛·자주 카지노 카펫(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable deep burgundy casino carpet patterned with ornate gold art-deco diamonds.",
+          "decal": true
+        }
+      ]
+    },
+    "cp03_b10": {
+      "title": "공사 현장·비계·중장비·네온 경고 표지 (10)",
+      "items": [
+        {
+          "id": "cp-w03-con-excv",
+          "nameKo": "소형 하이테크 유압 굴착기·로더",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact yellow-and-black cyber tracked mini-excavator with armored glass cab."
+        },
+        {
+          "id": "cp-w03-con-scaf",
+          "nameKo": "네온 경고등 부착 철골 작업 비계",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modular galvanized steel construction scaffolding with plank deck and work light."
+        },
+        {
+          "id": "cp-w03-con-barr",
+          "nameKo": "LED 화살표 점멸 도로 공사 차단벽",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Orange-and-white striped plastic highway barrier topped with glowing arrow sign."
+        },
+        {
+          "id": "cp-w03-con-cone",
+          "nameKo": "발광 링 안전 라바콘 3개 묶음",
+          "w": 2,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Cluster of three bright orange safety cones with luminous reflective collars."
+        },
+        {
+          "id": "cp-w03-con-beam",
+          "nameKo": "적재된 H형 철골 빔·철근 묶음",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stacked heavy steel I-beams and strapped rebar bundles resting on timber blocks."
+        },
+        {
+          "id": "cp-w03-con-mix",
+          "nameKo": "전동 소형 콘크리트 믹서기·포대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Orange wheeled drum cement mixer beside stacked grey polymer mortar sacks."
+        },
+        {
+          "id": "cp-w03-con-box",
+          "nameKo": "현장 감독관 철제 공구·도면 보관함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy padlocked yellow jobsite gang-box topped with hardhats and rolled plans."
+        },
+        {
+          "id": "cp-w03-con-sign",
+          "nameKo": "홀로그램 '공사중 우회' 입간판",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "A-frame industrial caution board projecting an amber glowing detour icon."
+        },
+        {
+          "id": "cp-w03-con-pipe",
+          "nameKo": "매설용 대형 주황색 광통신 관로 묶음",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pyramidal stack of thick corrugated orange underground conduit pipes."
+        },
+        {
+          "id": "cp-w03-con-plate",
+          "nameKo": "도로 굴착부 덮는 대형 철제 복공판(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable heavy diamond-tread steel road plate bolted over street trench.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -3,6 +3,7 @@
 // 모든 배경(480×270)·보스(128×128)·몬스터(48×48)·유령(64×64)·화톳불(32×32)·캐릭터(24×32)를
 // 1:1 원본 픽셀 정수 배율로만 그려 찌그러짐을 원천 제거했다.
 import { el } from "@/util/dom";
+import { t as translate } from "@/i18n";
 import type { FirstRunBladeId } from "./firstRunBlades";
 import {
   drawHurtVignette,
@@ -966,7 +967,7 @@ export function createBladeLiveController(rootEl: HTMLElement): BladeLiveControl
       const showDlg = cyc >= 1.9 && cyc < 6.65;
       dlg.classList.toggle("is-visible", showDlg);
       if (showDlg) {
-        const full = cyc < 4.35 ? "노을 지기 전에, 꼭 전하고 싶은 말이 있었어." : "이 이야기의 결말은 네가 직접 정해 줘.";
+        const full = translate(cyc < 4.35 ? "노을 지기 전에, 꼭 전하고 싶은 말이 있었어." : "이 이야기의 결말은 네가 직접 정해 줘.");
         const elapsedLine = cyc < 4.35 ? cyc - 1.9 : cyc - 4.35;
         txt.textContent = full.slice(0, Math.min(full.length, Math.floor(elapsedLine * 24)));
       }

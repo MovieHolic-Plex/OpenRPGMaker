@@ -204,10 +204,10 @@ export const DIRECT_ARCHETYPES: readonly DirectArchetypeDef[] = [
     label: "퍼즐·기믹",
     summary: "레버·스위치·석상·비밀길",
     memoPlaceholder: "예: 레버를 당기면 비밀 통로가 열리는 장치",
-    tools: ["list_puzzle_presets", "author_map_puzzle", "compile_puzzle"],
+    tools: ["compile_puzzle", "place_door", "lock_door", "add_event"],
     specLines: [
       "역할: 선택 영역 안에 탐험 재미를 주는 1회성 퍼즐/기믹을 원자적으로 설치한다.",
-      "필수 구성: list_puzzle_presets 로 적합한 템플릿(레버·순서 스위치·압력판·암호·비밀길 등)을 고르고 author_map_puzzle 또는 compile_puzzle 로 스위치·연출·결과를 한 번에 연결한다.",
+      "필수 구성: compile_puzzle 로 레버·순서 스위치·압력판·암호·비밀길 등의 조건·연출·결과를 직접 구성하고 필요 시 place_door·lock_door·add_event 로 출입과 보상을 연결한다.",
       "검증: 퍼즐 해결 전후 모두 소프트락 없이 이동·도달 가능한지 확인한다.",
     ],
   },

@@ -471,6 +471,8 @@ export interface InterpreterState {
   listenerFace?: FaceGraphic;
   /** 마지막 대사 뒤에 「얼굴 바꾸기」가 이미 한 번 있었다. */
   faceSinceText?: boolean;
+  /** 현재 currentFace 에 묶인 화자 이름 — changeFace 없이 다른 화자로 바뀌면 이전 흉상을 비운다(JRPG R6 P1). */
+  faceSpeaker?: string;
   // 현재 실행 중인 이벤트 id. 셀프 스위치 조작/평가 기준.
   currentEventId?: string;
   /** 지금 떠 있는 조건 붙은 선택지의 화면 번호 표(choiceView.ts). 조건 없는 선택지면 없다. */

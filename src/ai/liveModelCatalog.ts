@@ -7,6 +7,7 @@
 // 프리셋(코드에 박힌 권장 목록)은 그대로다 — 이 모듈은 거기에 «덧붙일» 모델만 안다. 모델을 바꿔치기하지 않는다.
 import { fetchCompanion } from "@/ai/companionConnection";
 import { isLiveModelFamily, LIVE_MODEL_FAMILIES, type LiveModel, type LiveModelFamily, type LiveModelResult, type LiveModelSource } from "@/ai/liveModels";
+import { localCliProviderId } from "@/ai/localCliEngine";
 import { registerLiveModelIds } from "@/ai/modelCatalog";
 import { CODEX_PROVIDER_ID } from "@/ai/oauth/credentials";
 import { ANTHROPIC_PROVIDER_ID } from "@/ai/ohMyPiProviders";
@@ -30,7 +31,14 @@ export interface LiveModelState {
   readonly message?: string;
 }
 
-const PROVIDER_OF: Readonly<Record<LiveModelFamily, string>> = { gpt: CODEX_PROVIDER_ID, claude: ANTHROPIC_PROVIDER_ID };
+const PROVIDERS_OF: Readonly<Record<LiveModelFamily, readonly string[]>> = {
+  gpt: [CODEX_PROVIDER_ID, localCliProviderId("codex")],
+  claude: [ANTHROPIC_PROVIDER_ID, localCliProviderId("claude")],
+};
+
+function registerFamilyLiveIds(family: LiveModelFamily, ids: readonly string[]): void {
+  for (const providerId of PROVIDERS_OF[family]) registerLiveModelIds(providerId, ids);
+}
 
 const states = new Map<LiveModelFamily, LiveModelState>();
 const inflight = new Map<LiveModelFamily, Promise<LiveModelState>>();
@@ -72,7 +80,7 @@ function hydrate(): void {
       const fetchedAt = typeof entry?.fetchedAt === "number" && Number.isFinite(entry.fetchedAt) ? entry.fetchedAt : undefined;
       if (!models.length || fetchedAt === undefined) continue;
       states.set(family, { status: "ok", models, fetchedAt, ...(typeof entry?.source === "string" ? { source: entry.source as LiveModelSource } : {}) });
-      registerLiveModelIds(PROVIDER_OF[family], models.map((model) => model.id));
+      registerFamilyLiveIds(family, models.map((model) => model.id));
     }
   } catch { /* 깨진 캐시는 없는 것으로 */ }
 }
@@ -118,7 +126,7 @@ function applyResult(family: LiveModelFamily, result: LiveModelResult | null, fa
   let next: LiveModelState;
   if (result?.ok) {
     next = { status: "ok", models: result.models, source: result.source, fetchedAt: result.fetchedAt };
-    registerLiveModelIds(PROVIDER_OF[family], result.models.map((model) => model.id));
+    registerFamilyLiveIds(family, result.models.map((model) => model.id));
   } else {
     // 실패해도 마지막 성공 목록은 지우지 않는다 — 네트워크가 잠깐 끊겼다고 새 모델이 선택지에서 사라지면 안 된다.
     next = {

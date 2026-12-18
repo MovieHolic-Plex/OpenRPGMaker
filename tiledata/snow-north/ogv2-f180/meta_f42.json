@@ -1,0 +1,116 @@
+[
+  {
+    "id": "sn-f18-in-wall-log-cabin",
+    "name": "노르딕 가문비 귀틀 통나무 오두막 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "interior",
+      "wall",
+      "log-cabin",
+      "spruce",
+      "frosted-window",
+      "oil-lamp",
+      "snowshoes",
+      "seamless"
+    ],
+    "description": "3/4 상단 가문비 통나무 인방과 귀틀 맞물림 기둥 아래, 황혼 하늘과 눈 덮인 전나무 숲이 비치는 서리 낀 4분할 격자창, 황동 벽걸이 등잔과 생가죽 설피 한 쌍, 피오르 화강암 걸레받이 기단을 갖춘 좌우 심리스 통나무 산장 실내 벽체."
+  },
+  {
+    "id": "sn-f18-in-cast-iron-woodstove",
+    "name": "북방 흑색 주철 응접실 장작 난로·구리 주전자",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "furniture",
+      "indoor",
+      "woodstove",
+      "cast-iron",
+      "hearth",
+      "copper-kettle",
+      "birch-firewood"
+    ],
+    "description": "피오르 점판암 방화 바닥판 위에 세운 높은 연통과 황동 댐퍼 손잡이, 이글거리는 자작나무 잉걸불이 비치는 아치형 화구 창, 하얀 김을 내뿜는 구리 주전자 및 자작나무 장작 바구니를 갖춘 북유럽 주철 난로."
+  },
+  {
+    "id": "sn-f18-in-furrier-tailor-table",
+    "name": "북방 모피 장인 재단 작업대·설원늑대 모피",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "furniture",
+      "indoor",
+      "furrier",
+      "tailor",
+      "workbench",
+      "wolf-pelt",
+      "seal-pelt",
+      "winter-boots"
+    ],
+    "description": "오일 마감 가문비 작업대 상판 위에 순백의 설원늑대 모피와 은회색 점박이물범 가죽을 펼치고, 강철 재단 가위·뼈 송곳·삼색 양모 실타래와 털 단 순록가죽 방한화 한 켤레 및 하단 무두질 가죽 두루마리를 갖춘 모피 공방 작업대."
+  },
+  {
+    "id": "sn-f18-in-expedition-map-table",
+    "name": "북극 탐험가 피오르 해도·육분의 나침반 작전 탁자",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "furniture",
+      "indoor",
+      "guild",
+      "expedition",
+      "map-table",
+      "sea-chart",
+      "compass",
+      "spyglass",
+      "lantern"
+    ],
+    "description": "철제 모서리 보강 다크 가문비 탁자 위에 설산 군도 실루엣과 항로 점선이 그려진 양피지 피오르 해도를 펼치고, 황동 나침반·가죽 경통 단안경·불 켜진 황동 폭풍 랜턴과 전면 해도 두루마리 수납칸을 갖춘 탐험 길드 작전 탁자."
+  },
+  {
+    "id": "sn-f18-in-nordic-carved-wardrobe",
+    "name": "노르딕 서리장미 조각 다크 가문비 양문 옷장",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "furniture",
+      "indoor",
+      "wardrobe",
+      "armoire",
+      "skap",
+      "frost-rosette",
+      "wool-blankets"
+    ],
+    "description": "3/4 상판 위에 피오르 남색·진홍·양털 크림색 접은 양모 담요 세 겹을 얹고, 기하학 8각 서리장미(셀부로세) 문양을 채색한 양문 패널과 단조 철제 띠 경첩 네 개, 황동 자물쇠판 및 하단 침구 서랍을 갖춘 북유럽 스코프(Skåp) 옷장."
+  },
+  {
+    "id": "sn-f18-in-antler-iron-chandelier",
+    "name": "순록 뿔·단조 철제 링 6구 수지 촛불 샹들리에",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": true,
+    "tags": [
+      "snow-north",
+      "furniture",
+      "indoor",
+      "chandelier",
+      "lighting",
+      "reindeer-antler",
+      "wrought-iron",
+      "candles",
+      "hanging"
+    ],
+    "description": "세 줄의 단조 철제 사슬로 천장에 매단 리벳 철제 원형 링 둘레에 자연 순록 뿔 가지를 엮어 결속하고, 여섯 개의 철제 촛농 받침 접시 위에서 따뜻한 수지 양초 불꽃이 타오르는 산장 천장 샹들리에."
+  }
+]

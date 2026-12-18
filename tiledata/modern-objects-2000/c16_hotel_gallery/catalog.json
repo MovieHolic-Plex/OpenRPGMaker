@@ -1,0 +1,857 @@
+{
+  "category": "c16_hotel_gallery",
+  "nameKo": "호텔·웨딩·미술관·전시",
+  "total": 100,
+  "batches": {
+    "c16_b01": {
+      "title": "5성급 호텔 로비·프론트·컨시어지 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-hotel-front-desk",
+          "nameKo": "5성급 호텔 대리석 프론트 체크인 데스크",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Grand luxury hotel front reception counter with veined ivory marble top, warm walnut fluted paneling, brass trim, and dual POS terminals"
+        },
+        {
+          "id": "mo2k-c16-concierge-podium",
+          "nameKo": "호텔 컨시어지 원목 포디엄 & 골드 키랙",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished walnut and brushed-brass hotel concierge desk with leather guest ledger, gold service bell, and city map holder"
+        },
+        {
+          "id": "mo2k-c16-bellboy-cart",
+          "nameKo": "호텔 골드 벨보이 러기지 카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Iconic gleaming brass birdcage hotel bellman luggage trolley with burgundy carpeted deck loaded with two hard-shell suitcases"
+        },
+        {
+          "id": "mo2k-c16-lobby-flower-urn",
+          "nameKo": "호텔 로비 대형 생화 센터피스 대리석 화병",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Monumental hotel atrium floral centerpiece in a tall marble pedestal urn overflowing with white lilies, roses, and trailing greenery"
+        },
+        {
+          "id": "mo2k-c16-lobby-velvet-sofa",
+          "nameKo": "호텔 로비 라운드 벨벳 라운지 소파",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Plush emerald-teal tufted velvet luxury hotel lobby sofa with brass tapered legs and cream silk accent cushions"
+        },
+        {
+          "id": "mo2k-c16-keycard-kiosk",
+          "nameKo": "호텔 무인 셀프 체크인·키카드 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Sleek matte-bronze and glass hotel self-check-in kiosk with passport scanner, glowing touch screen, and RFID keycard dispenser"
+        },
+        {
+          "id": "mo2k-c16-revolving-door",
+          "nameKo": "호텔 정문 골드 프레임 회전 유리문",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Grand 4-wing brass-framed glass hotel revolving entrance door assembly with domed canopy rim and red welcome runner edge"
+        },
+        {
+          "id": "mo2k-c16-world-clock-wall",
+          "nameKo": "호텔 프론트 뒤 세계시계 4구 월패널",
+          "w": 4,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Slim brushed-brass wall bar displaying four synchronized analog world clocks for Seoul, Tokyo, London, and New York"
+        },
+        {
+          "id": "mo2k-c16-stanchion-velvet",
+          "nameKo": "호텔 VIP 골드 스탠션 & 버건디 벨벳 로프",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of weighted polished-brass hotel queue stanchion posts linked by a draped deep-crimson braided velvet barrier rope"
+        },
+        {
+          "id": "mo2k-c16-umbrella-stand-ht",
+          "nameKo": "호텔 로비 우산 포장기 & 대리석 우산꽂이",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless-steel hotel automatic rain umbrella wrapper machine beside a compact brass-ringed marble umbrella stand"
+        }
+      ]
+    },
+    "c16_b02": {
+      "title": "호텔 스위트룸·객실·룸서비스 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-suite-king-bed",
+          "nameKo": "호텔 스위트 킹베드 & 패브릭 헤드보드",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Opulent 5-star hotel king bed with tall cream upholstered headboard, crisp white duvet, navy bed runner, and four plump pillows"
+        },
+        {
+          "id": "mo2k-c16-roomservice-cart",
+          "nameKo": "호텔 룸서비스 은식기 클로슈 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "White-linen-draped hotel room-service rolling dining trolley topped with silver dome cloches, champagne bucket, and a red rose bud vase"
+        },
+        {
+          "id": "mo2k-c16-housekeep-cart",
+          "nameKo": "호텔 하우스키핑 객실정비 린넨 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dark-walnut and canvas hotel housekeeping service cart neatly stacked with white folded towels, bedding, amenities, and laundry bag"
+        },
+        {
+          "id": "mo2k-c16-minibar-cabinet",
+          "nameKo": "호텔 객실 미니바·캡슐커피 & 와인글라스 장",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact dark-oak hotel room minibar credenza with glass-door mini fridge, espresso pod machine, electric kettle, and stemmed wine glasses"
+        },
+        {
+          "id": "mo2k-c16-luggage-rack-hd",
+          "nameKo": "호텔 객실 접이식 원목 캐리어 받침대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Folding walnut hotel luggage rack with tan leather straps holding an open weekend duffel bag"
+        },
+        {
+          "id": "mo2k-c16-bathrobe-rack",
+          "nameKo": "호텔 화이트 샤워가운·슬리퍼 오픈 워드로브",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open-frame luxury hotel wardrobe alcove displaying two fluffy white cotton bathrobes on wood hangers, safe box, and hotel slippers"
+        },
+        {
+          "id": "mo2k-c16-suite-chaise",
+          "nameKo": "스위트룸 창가 셰즈롱 데이베드 & 사이드테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Curved cream boucle hotel suite chaise lounge with bolster pillow paired with a petite brass-top marble drink table"
+        },
+        {
+          "id": "mo2k-c16-ice-vending-alc",
+          "nameKo": "호텔 복도 제빙기 & 아이스버킷 코너",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brushed-stainless hotel corridor commercial ice dispenser machine with recessed chute, drip grate, and small chrome ice bucket"
+        },
+        {
+          "id": "mo2k-c16-hotel-valet-std",
+          "nameKo": "호텔 신사복 정장 발렛 스탠드",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic mahogany hotel suite suit-valet stand holding a neatly draped navy blazer, tie bar, and brass pocket tray"
+        },
+        {
+          "id": "mo2k-c16-dnd-door-panel",
+          "nameKo": "호텔 객실 호수판 & 초인종·방해금지 패널",
+          "w": 1,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek backlit brushed-brass hotel room number plate with illuminated 'Do Not Disturb' red indicator and keycard reader"
+        }
+      ]
+    },
+    "c16_b03": {
+      "title": "호텔 조식 뷔페·이그제큐티브 라운지 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-buffet-chafing",
+          "nameKo": "호텔 조식 뷔페 실버 채핑디시 온열 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long granite-topped hotel breakfast buffet island fitted with three gleaming stainless roll-top chafing dishes and serving tongs"
+        },
+        {
+          "id": "mo2k-c16-salad-ice-bar",
+          "nameKo": "호텔 뷔페 샐러드·해산물 얼음 콜드바",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Chilled recessed-ice hotel buffet counter displaying colorful fresh greens, salmon platters, fruit bowls, and glass sneeze guard"
+        },
+        {
+          "id": "mo2k-c16-omelet-station",
+          "nameKo": "호텔 조식 라이브 오믈렛·에그 스테이션",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open chef's live breakfast cooking counter with twin induction skillets, egg bowl, chopped toppings, and brass heat lamp"
+        },
+        {
+          "id": "mo2k-c16-juice-dispenser",
+          "nameKo": "호텔 조식 3구 유리 주스·우유 디스펜서",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Three tall glass buffet beverage dispensers on brass stands filled with orange juice, green detox juice, and cold milk"
+        },
+        {
+          "id": "mo2k-c16-champagne-tower",
+          "nameKo": "호텔 라운지 샴페인 글라스 타워 테이블",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Glittering 4-tier pyramid of crystal coupe champagne glasses sparkling atop a crisp white-linen round cocktail table"
+        },
+        {
+          "id": "mo2k-c16-afternoon-tea",
+          "nameKo": "애프터눈티 3단 디저트 트레이 & 티세트 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Intimate marble hotel lounge tea table set with a 3-tier silver cake stand loaded with macarons, scones, and porcelain teapot"
+        },
+        {
+          "id": "mo2k-c16-grand-piano-lby",
+          "nameKo": "호텔 로비 라운지 블랙 그랜드 피아노",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glossy ebony concert grand piano with propped open lid showing golden harp strings, ivory keys, brass pedals, and tufted bench"
+        },
+        {
+          "id": "mo2k-c16-wine-cellar-wall",
+          "nameKo": "이그제큐티브 라운지 유리 와인셀러 캐비닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Warm amber-backlit glass-front luxury hotel wine vault cabinet packed with horizontal vintage bottles on dark wood racks"
+        },
+        {
+          "id": "mo2k-c16-plate-warmer-st",
+          "nameKo": "뷔페 접시 보온 디스펜서 & 커트러리 스테이션",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stainless-and-wood hotel buffet self-serve station with twin recessed spring-loaded white plate stacks and neatly rolled napkin baskets"
+        },
+        {
+          "id": "mo2k-c16-dessert-fountain",
+          "nameKo": "호텔 뷔페 3단 초콜릿 퐁듀 분수 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cascading 3-tier stainless chocolate fondue fountain surrounded by skewers of fresh strawberries and marshmallows on a linen table"
+        }
+      ]
+    },
+    "c16_b04": {
+      "title": "웨딩홀·채플·야외결혼식 세레모니 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-wedding-arch-fl",
+          "nameKo": "웨딩홀 생화 화이트 플라워 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Romantic white-and-blush rose floral wedding ceremony arch draped with sheer ivory chiffon fabric on slender gold pillars"
+        },
+        {
+          "id": "mo2k-c16-wedding-pulpit",
+          "nameKo": "예식장 주례단상 & 플라워 코사지 마이크",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elegant white-and-acrylic wedding officiant lectern decorated with a cascading white orchid bouquet and slender gooseneck microphone"
+        },
+        {
+          "id": "mo2k-c16-virgin-road-fl",
+          "nameKo": "버진로드 플라워 페데스탈 & 캔들 기둥 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of crystal-and-gold aisle pedestals topped with lush white hydrangea globes and glowing glass pillar candles"
+        },
+        {
+          "id": "mo2k-c16-wedding-cake-5t",
+          "nameKo": "5단 웨딩 케이크 & 대리석 턴테이블",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall ornate 5-tier ivory fondant wedding cake trimmed with delicate pastel sugar roses resting on a white-draped cake table"
+        },
+        {
+          "id": "mo2k-c16-guestbook-desk",
+          "nameKo": "예식장 축의금 접수대 & 방명록 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Korean wedding reception desk draped in crisp white satin with open guestbook, ribboned envelope box, and groom/bride nameplates"
+        },
+        {
+          "id": "mo2k-c16-wedding-wreath",
+          "nameKo": "결혼식 축하 3단 화환(리본 스탠드)",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Traditional Korean tall 3-tier celebratory wedding floral wreath stand packed with bright gerbera daisies and dual white ribbon banners"
+        },
+        {
+          "id": "mo2k-c16-bride-sofa-thr",
+          "nameKo": "신부대기실 화이트 벨벳 플라워 소파",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Dreamy cream velvet scalloped bridal waiting-room loveseat framed by pastel floral garlands and golden side lamps"
+        },
+        {
+          "id": "mo2k-c16-wedding-photo-tb",
+          "nameKo": "예식장 로비 웨딩 포토테이블 & 액자 장식",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ivory-draped wedding gallery photo table arranged with gold-framed couple portraits, fairy candles, and miniature eucalyptus vases"
+        },
+        {
+          "id": "mo2k-c16-banquet-round-8",
+          "nameKo": "웨딩 연회장 8인 원형 만찬 테이블",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Formal circular wedding banquet table with floor-length white linen, central tall floral centerpiece, fine china plates, and Chiavari chairs"
+        },
+        {
+          "id": "mo2k-c16-wedding-dress-mn",
+          "nameKo": "웨딩드레스 숍 쇼윈도 마네킹 & 베일",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Couture white lace ballgown wedding dress with flowing sheer cathedral veil displayed on a velvet boutique mannequin podium"
+        }
+      ]
+    },
+    "c16_b05": {
+      "title": "현대미술관·화랑·갤러리 전시 작품 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-art-oil-landscape",
+          "nameKo": "미술관 대형 풍경 유화 골드 액자(벽걸이)",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Museum-scale framed impressionist coastal landscape oil painting inside an ornate antique-gold frame with subtle picture spotlight"
+        },
+        {
+          "id": "mo2k-c16-art-abstract-pop",
+          "nameKo": "현대미술관 컬러블록 추상화 대형 캔버스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crisp museum gallery modern geometric color-field abstract painting in cobalt, ochre, and vermilion with thin white floating frame"
+        },
+        {
+          "id": "mo2k-c16-art-triptych",
+          "nameKo": "갤러리 3연작(트립티크) 모노톤 판화 세트",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Three synchronized slim black-framed contemporary gallery art prints hung in a clean horizontal triptych with wall caption plaque"
+        },
+        {
+          "id": "mo2k-c16-marble-bust-ped",
+          "nameKo": "미술관 화이트 플린스 위 고전 대리석 흉상",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Sculpted white classical marble portrait bust displayed atop a minimalist gallery-white square plinth with small brass title label"
+        },
+        {
+          "id": "mo2k-c16-modern-metal-sc",
+          "nameKo": "현대미술관 추상 브론즈·크롬 조형물 좌대",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Twisting abstract gleaming brass-and-steel ribbon sculpture mounted on a low charcoal museum gallery pedestal"
+        },
+        {
+          "id": "mo2k-c16-gallery-bench",
+          "nameKo": "미술관 전시실 미니멀 가죽 중앙 감상 벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Iconic modernist gallery viewing bench with tufted black leather seat cushion and sleek stainless-steel legs"
+        },
+        {
+          "id": "mo2k-c16-gallery-wall-div",
+          "nameKo": "미술관 이동식 화이트 가벽 & 스포트라이트",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Freestanding gallery exhibition partition wall mounting a vibrant portrait painting beneath twin ceiling-bar track lights"
+        },
+        {
+          "id": "mo2k-c16-media-art-screen",
+          "nameKo": "미디어아트 전시 대형 프로젝션 큐브 월",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Dark contemporary media-art installation monolith screen glowing with flowing cyan and magenta digital wave visuals"
+        },
+        {
+          "id": "mo2k-c16-audio-guide-desk",
+          "nameKo": "미술관 오디오가이드 대여·도슨트 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Minimalist white museum visitor desk displaying a charging dock of black audio-guide handsets, headphones, and folded exhibition maps"
+        },
+        {
+          "id": "mo2k-c16-rope-barrier-gal",
+          "nameKo": "갤러리 와이어 보호선 & 작품 해설 스탠드",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Low minimalist museum matte-black protective tension-wire stanchions with an angled white exhibition curatorial placard"
+        }
+      ]
+    },
+    "c16_b06": {
+      "title": "박물관 유물 유리진열관·자연사·역사전시 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-museum-celadon",
+          "nameKo": "박물관 유리 진열관(고려청자 매병 전시)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Museum climate-controlled tall glass vitrine showcase illuminating a jade-green Korean celadon vase on a dark velvet pedestal"
+        },
+        {
+          "id": "mo2k-c16-museum-crown",
+          "nameKo": "박물관 중앙 유리관(황금 왕관 국보 전시)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spotlighted four-sided museum glass display cube protecting an intricate ancient golden royal crown with tiny jade comma-beads"
+        },
+        {
+          "id": "mo2k-c16-museum-scroll-cs",
+          "nameKo": "박물관 가로형 고문서·고지도 경사 유리케이스",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide museum slanted glass table vitrine displaying an unrolled aged calligraphic scroll and hand-drawn historical map"
+        },
+        {
+          "id": "mo2k-c16-dino-skull-ped",
+          "nameKo": "자연사박물관 티라노 공룡 두개골 화석 전시",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Dramatic fossilized Tyrannosaurus dinosaur skull mounted on dark steel rods atop a charcoal natural-history museum plinth with plaque"
+        },
+        {
+          "id": "mo2k-c16-mineral-vitrine",
+          "nameKo": "자연사박물관 수정·운석 광물 표본 진열장",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Illuminated museum glass cabinet holding purple amethyst geodes, golden pyrite cubes, and a dark iron meteorite specimen"
+        },
+        {
+          "id": "mo2k-c16-ship-model-case",
+          "nameKo": "해양박물관 유리관 속 목조 범선 모형",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Detailed miniature wooden historical tall ship with furled sails enclosed inside a polished walnut-base glass museum showcase"
+        },
+        {
+          "id": "mo2k-c16-armor-display",
+          "nameKo": "역사박물관 유리관 속 전통 갑옷·투구 전시",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall museum security vitrine displaying an ornate lacquered historical warrior armor suit and helmet on an upright stand"
+        },
+        {
+          "id": "mo2k-c16-globe-orrery",
+          "nameKo": "과학박물관 대형 황동 천구의·행성 모형",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Intricate museum brass armillary sphere and planetary orrery sculpture resting on a dark oak octagonal display pedestal"
+        },
+        {
+          "id": "mo2k-c16-museum-touch-tbl",
+          "nameKo": "박물관 인터랙티브 유물 탐색 터치 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern angled museum interactive multi-touch digital kiosk table displaying 3D artifact blueprints and glowing timeline buttons"
+        },
+        {
+          "id": "mo2k-c16-museum-shop-rack",
+          "nameKo": "박물관 뮤지엄숍 도록·엽서·굿즈 매대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright museum gift-shop birch-wood display stand neatly stocked with glossy art catalogs, tote bags, and miniature souvenir replicas"
+        }
+      ]
+    },
+    "c16_b07": {
+      "title": "컨벤션·박람회·팝업스토어·행사부스 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-expo-booth-wall",
+          "nameKo": "박람회(코엑스형) 모듈형 전시 부스 백월",
+          "w": 5,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Trade-show aluminum-truss exhibition booth backdrop with crisp illuminated graphic banner, mounted demo monitor, and shelving"
+        },
+        {
+          "id": "mo2k-c16-expo-reg-counter",
+          "nameKo": "박람회 사전등록·명찰 발급 인포 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek white-and-blue convention registration counter with barcode badge printers, lanyard racks, and 'CHECK-IN' signage"
+        },
+        {
+          "id": "mo2k-c16-rollup-xbanner",
+          "nameKo": "행사장 X배너 & 롤업 스탠드 2종 세트",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Pair of slim portable convention pull-up vertical banner stands printed with crisp bold event graphics and color blocks"
+        },
+        {
+          "id": "mo2k-c16-indie-game-kiosk",
+          "nameKo": "게임쇼(지스타형) 시연대 & 헤드셋 키오스크",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Vibrant gaming expo demo kiosk stand with glowing neon edge trim, mounted monitor, twin gamepads, and hanging headphones"
+        },
+        {
+          "id": "mo2k-c16-popup-plinth-set",
+          "nameKo": "성수동 팝업스토어 컬러 아크릴 진열 좌대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trendy stepped pastel-and-cobalt acrylic pop-up store product display plinths showcasing limited-edition sneakers and bottles"
+        },
+        {
+          "id": "mo2k-c16-photozone-neon",
+          "nameKo": "팝업·행사장 포토존 월 & 네온사인 스탠드",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Instagrammable event photo-wall backdrop with patterned grid, glowing pink-cyan neon sign, and red carpet floor marker"
+        },
+        {
+          "id": "mo2k-c16-capsule-prize-wh",
+          "nameKo": "박람회 이벤트 룰렛 원판 돌림판 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Colorful multi-slice spinning prize-wheel fortune roulette mounted on a white tripod event stand with red pointer flap"
+        },
+        {
+          "id": "mo2k-c16-brochure-rack-ex",
+          "nameKo": "전시장 지그재그 아크릴 카탈로그·팸플릿 랙",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Slender silver metal zig-zag trade-show literature rack packed with crisp colorful folded event brochures"
+        },
+        {
+          "id": "mo2k-c16-conference-stage",
+          "nameKo": "컨퍼런스 강연자 연단 & 패널 토크 의자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern tech-conference presentation setup with illuminated acrylic lectern and three crisp white shell panelist armchairs"
+        },
+        {
+          "id": "mo2k-c16-swag-bag-table",
+          "nameKo": "행사장 웰컴키트·에코백 배포 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Black-skirted convention giveaway table neatly lined with canvas conference tote bags, bottled water, and printed lanyards"
+        }
+      ]
+    },
+    "c16_b08": {
+      "title": "공연장·오페라극장·클래식 콘서트홀 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-opera-box-seats",
+          "nameKo": "공연장 버건디 벨벳 객석 4연석",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Row of four plush burgundy velvet fold-down theater auditorium seats with polished walnut armrests and brass seat numbers"
+        },
+        {
+          "id": "mo2k-c16-ticket-box-off",
+          "nameKo": "극장·공연장 클래식 박스오피스 매표 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate dark-wood and brass theater box-office ticket booth with arched speaking grille, LED showtime marquee, and ticket roll"
+        },
+        {
+          "id": "mo2k-c16-conductor-stand",
+          "nameKo": "오케스트라 지휘자 포디엄 & 악보대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Carpeted wooden orchestra conductor's podium with safety rail, black music stand holding open symphony score, and baton"
+        },
+        {
+          "id": "mo2k-c16-timpani-pair",
+          "nameKo": "콘서트홀 구리 팀파니 드럼 2구 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of gleaming hammered-copper orchestral kettledrum timpani with white drumheads, tuning pedals, and felt mallets"
+        },
+        {
+          "id": "mo2k-c16-concert-harp",
+          "nameKo": "클래식 콘서트 그랜드 골드 하프",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Majestic carved gilt-gold concert pedal harp with taut vertical strings and curved wooden soundboard"
+        },
+        {
+          "id": "mo2k-c16-cello-music-std",
+          "nameKo": "오케스트라 첼로 스탠드 & 악보대·의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Glossy amber-varnished wooden cello resting upright on a floor stand next to a black metal orchestral sheet-music stand"
+        },
+        {
+          "id": "mo2k-c16-backstage-mirror",
+          "nameKo": "공연장 분장실 전구 할리우드 메이크업 경대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Backstage theater dressing-room vanity lined with glowing warm-white Hollywood mirror bulbs, makeup palette, wig head, and floral bouquet"
+        },
+        {
+          "id": "mo2k-c16-costume-rack-th",
+          "nameKo": "공연장 백스테이지 무대의상 행거 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Heavy rolling steel backstage wardrobe rack packed with colorful theatrical velvet cloaks, sequined gowns, and numbered garment tags"
+        },
+        {
+          "id": "mo2k-c16-playbill-frame",
+          "nameKo": "극장 로비 뮤지컬 포스터 백라이트 액자",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Slim gold-framed backlit theater lobby showcase box displaying a dramatic crimson-and-gold musical stage poster"
+        },
+        {
+          "id": "mo2k-c16-coat-check-cntr",
+          "nameKo": "공연장 로비 물품·외투 보관소(코트체크)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Polished-wood theater cloakroom counter with numbered claim tags, opera-glasses rental tray, and visible hanging coat rail behind"
+        }
+      ]
+    },
+    "c16_b09": {
+      "title": "루프탑 풀·리조트·고급 스파 라운지 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-cabana-daybed",
+          "nameKo": "리조트 풀사이드 화이트 린넨 카바나 데이베드",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Luxury poolside four-poster teak cabana draped with breezy white curtains shading a plush cushioned resort daybed"
+        },
+        {
+          "id": "mo2k-c16-pool-sunbed-pair",
+          "nameKo": "인피니티풀 리조트 선베드 & 파라솔 세트",
+          "w": 3,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Two white-cushioned teak poolside loungers with rolled mint resort towels flanking a crisp cream cantilever pool umbrella"
+        },
+        {
+          "id": "mo2k-c16-towel-hut-pool",
+          "nameKo": "호텔 수영장 비치타월·구명조끼 대여대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Teak-slat hotel poolside towel cabinet neatly stacked with crisp striped white-and-navy pool towels and a bin for returns"
+        },
+        {
+          "id": "mo2k-c16-pool-bar-tiki",
+          "nameKo": "리조트 루프탑 풀바 칵테일 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Resort outdoor marble-and-rattan poolside bar counter lined with tropical cocktails, blender, fruit garnish bowls, and woven stools"
+        },
+        {
+          "id": "mo2k-c16-floating-tray",
+          "nameKo": "풀빌라 조식 플로팅 라탄 트레이(수면용)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Woven circular resort rattan floating breakfast tray loaded with croissants, fresh berries, orange juice, and tropical hibiscus flowers"
+        },
+        {
+          "id": "mo2k-c16-outdoor-firepit",
+          "nameKo": "루프탑 라운지 원형 유리 파이어핏 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Contemporary low concrete-and-slate rooftop lounge fire-pit table with dancing orange gas flames behind a clear wind-guard rim"
+        },
+        {
+          "id": "mo2k-c16-patio-heater-ht",
+          "nameKo": "호텔 테라스 피라미드 불꽃 파티오 히터",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall brushed-bronze hotel terrace glass-tube pyramid patio flame heater radiating a warm amber glow"
+        },
+        {
+          "id": "mo2k-c16-rooftop-pergola",
+          "nameKo": "루프탑 바 스트링라이트 메탈 퍼걸러 프레임",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Open-frame matte-black steel rooftop lounge pergola draped with warm glowing Edison café string bulbs overhead"
+        },
+        {
+          "id": "mo2k-c16-golf-bag-valet",
+          "nameKo": "리조트 로비 골프백 발렛 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Polished-oak resort golf-club bag rack neatly holding three leather golf stand bags with gleaming iron and driver club heads"
+        },
+        {
+          "id": "mo2k-c16-jacuzzi-deck",
+          "nameKo": "루프탑 프라이빗 원형 제트 자쿠지 스파",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Teak-clad octagonal luxury hotel terrace hot-tub jacuzzi filled with bubbling turquoise water and recessed step deck"
+        }
+      ]
+    },
+    "c16_b10": {
+      "title": "도심 럭셔리 쇼품·샹들리에·연회 기물 10종",
+      "items": [
+        {
+          "id": "mo2k-c16-marble-pillar",
+          "nameKo": "호텔 대연회장 플루티드 대리석 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand hotel ballroom cream fluted marble architectural column with gilded brass capital and stepped plinth base"
+        },
+        {
+          "id": "mo2k-c16-crystal-lamp-fl",
+          "nameKo": "호텔 로비 대형 크리스탈 플로어 샹들리에",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall ornate standing brass-and-crystal candelabra floor lamp radiating warm golden chandelier shimmer"
+        },
+        {
+          "id": "mo2k-c16-banquet-easel",
+          "nameKo": "연회장 골드 이젤 & 행사 안내판",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Polished-brass tripod hotel banquet easel holding a crisp dark-navy framed event welcome directory board"
+        },
+        {
+          "id": "mo2k-c16-champagne-bucket",
+          "nameKo": "호텔 라운지 스탠드형 실버 샴페인 쿨러",
+          "w": 1,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Tall gleaming silver-plated pedestal wine and champagne ice bucket chilling a foil-necked champagne bottle"
+        },
+        {
+          "id": "mo2k-c16-fireplace-marble",
+          "nameKo": "부티크 호텔 라운지 대리석 벽난로 & 장작불",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved ivory-marble luxury hotel lounge hearth fireplace glowing with warm golden embers beneath a gilded mantel mirror"
+        },
+        {
+          "id": "mo2k-c16-console-table-ht",
+          "nameKo": "호텔 복도 골드 콘솔 테이블 & 도자기 램프",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slender marble-and-brass hallway console table decorated with twin blue-and-white ceramic table lamps and a reed diffuser"
+        },
+        {
+          "id": "mo2k-c16-mirror-gilded",
+          "nameKo": "호텔 엘리베이터 홀 대형 아치형 골드 거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Full-height arched brass-framed luxury hotel foyer mirror with crisp diagonal glass highlight reflections"
+        },
+        {
+          "id": "mo2k-c16-ashtray-urn-ht",
+          "nameKo": "호텔 입구 황동·블랙마블 스탠드 휴지통",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Upscale matte-black marble and brushed-brass hotel vestibule waste bin with sand-dish top tray"
+        },
+        {
+          "id": "mo2k-c16-shoe-polisher",
+          "nameKo": "호텔 로비 자동 구두광택기(슈폴리셔)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brass-and-walnut hotel lobby electric shoe-shine polisher machine with twin fluffy buffing rollers and vertical hand bar"
+        },
+        {
+          "id": "mo2k-c16-valet-key-box",
+          "nameKo": "호텔 현관 발렛파킹 데스크 & 키 캐비닛",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Outdoor weatherproof dark-navy and brass hotel valet-parking podium with numbered key-hook drawer and small 'VALET' sign"
+        }
+      ]
+    }
+  }
+}

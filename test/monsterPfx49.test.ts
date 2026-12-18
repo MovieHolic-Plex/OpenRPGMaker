@@ -147,7 +147,7 @@ describe("monsterReverseLock", () => {
       expect(text).not.toMatch(/- monster-[a-z-]+: READ/u);
     });
     it("몬스터 요청 턴·몬스터 프로젝트: 색인과 레시피가 그대로 실린다", () => {
-      for (const text of [prompt(jrpg(), "포켓몬 같은 몬스터 수집 게임 만들어 줘"), prompt(monsterProject(), "마을 하나 추가")]) {
+      for (const text of [prompt(jrpg(), "장르 프리셋: 몬스터 수집 — 첫 게임 만들어 줘"), prompt(monsterProject(), "마을 하나 추가")]) {
         expect(text).toContain("place_monster_center");
         expect(text).toMatch(/- monster-field-rules: READ/u);
       }
@@ -171,7 +171,7 @@ describe("monsterReverseLock", () => {
       const facts = (project: Project, userText: string) => buildIntentFacts({ project, userText, currentMapId: project.startMapId, hasActivePlan: false });
       expect(facts(jrpg(), "FF6풍 JRPG 만들어 줘").toolNames.filter(isMonsterOnlyTool)).toEqual([]);
       expect(facts(jrpg(), "FF6풍 JRPG 만들어 줘").monsterLocked).toBe(true);
-      expect(facts(jrpg(), "포켓몬 같은 몬스터 수집 게임 만들어 줘").toolNames.filter(isMonsterOnlyTool)).toHaveLength(MONSTER_ONLY_TOOLS.length);
+      expect(facts(jrpg(), "장르 프리셋: 몬스터 수집 — 첫 게임 만들어 줘").toolNames.filter(isMonsterOnlyTool)).toHaveLength(MONSTER_ONLY_TOOLS.length);
       expect(facts(monsterProject(), "맵 하나 더").toolNames.filter(isMonsterOnlyTool)).toHaveLength(MONSTER_ONLY_TOOLS.length);
       expect(facts(monsterProject(), "맵 하나 더").monsterLocked).toBeUndefined();
     });
@@ -195,8 +195,8 @@ describe("monsterReverseLock", () => {
       expect((result.initialToolNames ?? []).filter(isMonsterOnlyTool)).toEqual([]);
       expect(result.initialToolNames).toContain("upsert_enemy");
     });
-    it("진짜 몬스터 요청은 첫 턴부터 monsterKit·몬스터 도구 노출이다", async () => {
-      for (const text of ["포켓몬 같은 몬스터 수집 게임 만들어 줘. 체육관을 돌며 도감을 채우는 이야기", "화산 섬 몬스터 수집 게임 만들어 줘", "대회형 몬스터 배틀 게임 만들어 줘, 포획은 없고 트레이너 대전 중심"]) {
+    it("구조화된 몬스터 요청(프리셋·명시 도구)은 첫 턴부터 monsterKit·몬스터 도구 노출이다", async () => {
+      for (const text of ["장르 프리셋: 몬스터 수집 — 체육관을 돌며 도감을 채우는 이야기", "build_monster_expedition 으로 화산 섬 탐험 게임 만들어 줘", "build_monster_tournament 로 대회형 몬스터 배틀 게임 만들어 줘"]) {
         const result = await classify(createEmptyToolProject(), text);
         expect(result.monsterKit, text).toBe(true);
         expect((result.initialToolNames ?? []).filter(isMonsterOnlyTool).length, text).toBeGreaterThan(0);
@@ -399,10 +399,11 @@ describe("monsterReverseLock", () => {
       expect(isMonsterRequestTurn(text)).toBe(false);
     });
     const monsterSentences = [
-      "포켓몬 같은 몬스터 수집 게임 만들어 줘", "체육관 도는 게임", "몬스터를 잡아서 키우는 게임", "monster taming adventure with gyms", "용사가 몬스터를 포획해 동료로 삼는 JRPG 만들어 줘",
-      "마을 사이를 오가며 동료를 모으는 게임", "포획 없는 대회형 몬스터 배틀 게임 만들어 줘",
+      "선택한 시작 장르: monster-collect", "장르 프리셋: 몬스터 수집", "build_monster_game 으로 게임 만들어 줘",
+      "build_monster_tournament 로 대회형 배틀 만들어 줘", "build_monster_expedition 으로 탐험 게임 만들어 줘",
+      "define_monster_species 로 스타터 추가해 줘",
     ];
-    it.each(monsterSentences)("몬스터 요청은 첫 턴부터 도구가 풀린다: %s", (text) => {
+    it.each(monsterSentences)("구조화된 몬스터 요청은 첫 턴부터 도구가 풀린다: %s", (text) => {
       expect(isMonsterRequestTurn(text)).toBe(true);
     });
     it("그냥 「몬스터」(적·사냥터·몬스터 헌터)는 요청이 아니다 — 막지 않는다", () => {
@@ -468,8 +469,8 @@ describe("monsterReverseLock", () => {
       const trainer = run(ctx, "place_trainer", { mapId: ctx.project.startMapId, x: 9, y: 6, name: "트레이너", team: [{ speciesId: species, level: 5 }] });
       expect(trainer.issues?.[0]?.message ?? "").not.toMatch(/몬스터 수집 잠금/u);
     });
-    it("한 줄 요청이 같은 판정으로 monsterKit 과 요청 턴 둘 다 켠다", () => {
-      for (const text of ["포켓몬 라이크 만들어 줘", "몬스터 도감 채우는 게임 만들어줘", "장르 프리셋: 몬스터 수집", "/goal 장르 프리셋: 몬스터 수집 — 첫 게임을 만들어줘"]) {
+    it("구조화된 몬스터 프리셋·도구 요청이 같은 판정으로 monsterKit 과 요청 턴 둘 다 켠다", () => {
+      for (const text of ["선택한 시작 장르: 몬스터 수집", "build_monster_game 만들어 줘", "장르 프리셋: 몬스터 수집", "/goal 장르 프리셋: 몬스터 수집 — 첫 게임을 만들어줘"]) {
         expect(isMonsterRequestTurn(text), text).toBe(true);
       }
     });

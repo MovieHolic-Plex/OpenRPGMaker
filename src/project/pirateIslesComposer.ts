@@ -17,22 +17,26 @@
 //   cave    보물 동굴 안(실내): 바위 벽 굴 + 안쪽 보물 방.
 // 이 파일은 순수 함수다: GameMap·TilesetDef 를 받아 칸을 쓴다(도구 compose_pirate_isles_map 이 복제본에서 부른다).
 
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { setLayerTileAt, layerTileAt } from "@/project/mapLayers";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
-import type { GameMap, StructureKitDef, TilesetDef } from "@/project/types";
+import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
+import type { GameMap, StructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 import { exitRoadCells, type ExitSide } from "./composerExitRoads";
 
-export type PirateMapKind = "harbor" | "beach" | "fort" | "wreck" | "ship" | "tavern" | "hut" | "cave" | "field";
+export type PirateMapKind = "harbor" | "beach" | "fort" | "wreck" | "ship" | "tavern" | "hut" | "cave" | "field" | "deck";
 // 순서를 바꾸지 않는다 — 종류의 자리가 씨앗 소금이다(composePirateIslesMap). 새 종류는 끝에 붙인다.
-export const PIRATE_MAP_KINDS: readonly PirateMapKind[] = ["harbor", "beach", "fort", "wreck", "ship", "tavern", "hut", "cave", "field"];
-export const PIRATE_OUTDOOR_KINDS: readonly PirateMapKind[] = ["harbor", "beach", "fort", "wreck", "field"];
+export const PIRATE_MAP_KINDS: readonly PirateMapKind[] = ["harbor", "beach", "fort", "wreck", "ship", "tavern", "hut", "cave", "field", "deck"];
+export const PIRATE_OUTDOOR_KINDS: readonly PirateMapKind[] = ["harbor", "beach", "fort", "wreck", "field", "deck"];
 export const PIRATE_MIN_SIZE: Readonly<Record<PirateMapKind, { w: number; h: number }>> = {
   harbor: { w: 44, h: 34 }, beach: { w: 40, h: 32 }, fort: { w: 40, h: 34 }, wreck: { w: 36, h: 30 },
   ship: { w: 30, h: 22 }, tavern: { w: 26, h: 20 }, hut: { w: 14, h: 12 }, cave: { w: 30, h: 24 }, field: { w: 36, h: 28 },
+  deck: { w: 36, h: 24 },
 };
 export const PIRATE_DEFAULT_SIZE: Readonly<Record<PirateMapKind, { w: number; h: number }>> = {
   harbor: { w: 56, h: 40 }, beach: { w: 52, h: 40 }, fort: { w: 48, h: 40 }, wreck: { w: 46, h: 36 },
   ship: { w: 36, h: 26 }, tavern: { w: 32, h: 24 }, hut: { w: 16, h: 14 }, cave: { w: 36, h: 28 }, field: { w: 48, h: 34 },
+  deck: { w: 46, h: 30 },
 };
 
 export interface PiratePlaced { readonly id: string; readonly x: number; readonly y: number }
@@ -132,6 +136,7 @@ class Board {
   readonly clear: boolean[];
   private journal: { layer: 1 | 2 | 3; i: number; prev: number }[] | null = null;
   readonly placed: PiratePlaced[] = [];
+  readonly placements: StructurePlacement[] = [];
   /** 이동 이벤트로 이어지는 두 칸(요새 대문 안팎 등) — 통행 검사에서 붙어 있다고 본다. */
   readonly portals: [Pt, Pt][] = [];
   /** 건물 키트를 고른 횟수(맵 전체) — 같은 건물이 되풀이되지 않게. */
@@ -289,6 +294,8 @@ class Board {
         }
       }
     }
+    const rect = { x, y, w: k.width, h: k.height };
+    const before = structureRectFitsMap(rect, this.map) ? captureStructureTiles(this.map, rect) : undefined;
     for (let r = 0; r < k.height; r++) for (let c = 0; c < k.width; c++) {
       const lo = k.rows[r]!.tiles[c] ?? -1, up = k.rows[r]!.upperTiles?.[c] ?? -1;
       const i = this.idx(x + c, y + r);
@@ -298,6 +305,7 @@ class Board {
         this.taken[i] = true;
       }
     }
+    if (before) this.placements.push(makeStructurePlacement(this.map, { kitId: k.id, rect, before, source: "ai" }));
     this.placed.push({ id, x, y });
     return true;
   }
@@ -307,6 +315,7 @@ class Board {
     const pocketsBefore = this.strandedCount(start);
     this.journal = [];
     const takenBefore = this.taken.slice();
+    const plLen = this.placements.length;
     const ok = this.stamp(id, x, y, ground);
     const journal = this.journal;
     this.journal = null;
@@ -316,6 +325,7 @@ class Board {
     for (let j = journal.length - 1; j >= 0; j--) setLayerTileAt(this.map, journal[j]!.layer, journal[j]!.i, journal[j]!.prev);
     for (let i = 0; i < this.taken.length; i++) this.taken[i] = takenBefore[i]!;
     this.placed.pop();
+    this.placements.length = plLen;
     return false;
   }
 
@@ -477,6 +487,14 @@ function smooth(b: Board, codes: string, into: string, passes = 2): void {
 interface Plot { id: string; x: number; y: number; w: number; h: number; door: Pt | null; access: Pt | null; name: string; tag: string }
 
 const NAME_KO: Readonly<Record<string, string>> = {
+  "bgen-colonial-governor-bastion": "총독부 산호석 해안 요새",
+  "bgen-buccaneer-tavern-arcade": "해적 선술집·럼주 창고",
+  "bgen-shipyard-rigging-skybridge": "조선소 쌍둥이 독",
+  "bgen-admirals-lighthouse-keep": "등대 해군 관측소",
+  "bgen-smuggler-trade-courtyard": "자유항 밀수상 상관",
+  "ogv2-bld-smuggler-tavern": "밀수꾼 선체 주점",
+  "ogv2-bld-governor-fort": "총독 해안요새",
+  "ogv2-bld-shipwright-slipway": "열대 선박 조선소",
   tavern: "해적 술집", warehouse: "부두 창고", "harbor-office": "항만 사무소", boathouse: "배 창고", "fish-shack": "어부 오두막", smokehouse: "생선 훈제막",
   "captain-house": "선장의 집", "house-plaster": "회벽 집", cabin: "통나무 오두막", "hut-thatch": "짚 오두막", "hut-round": "둥근 오두막", "hut-palm": "야자잎 오두막",
   longhouse: "마을 긴 집", "stilt-hut": "수상 가옥", lighthouse: "등대", chapel: "바닷가 예배당", "fort-gate": "요새 문루", "fort-barracks": "요새 병영",
@@ -618,15 +636,21 @@ function composeHarbor(b: Board): { areas: PirateArea[]; spawn: Pt } {
   b.rect(plazaRect.x, plazaRect.y, plazaRect.w, plazaRect.h, "c");
   const plots: Plot[] = [];
   // 북쪽 줄: 술집은 꼭 하나(광장 맞은편 근처) + 선장의 집·회벽 집·통나무집·예배당
-  const tavernX = Math.max(1, Math.min(Wd - 7, plazaX + Math.floor(plazaW / 2) - 3 + b.int(-2, 2)));
-  const tv = plotOf(b, "tavern", tavernX, northFoot - 5);
-  const northIds = ["captain-house", "house-plaster", "cabin", "chapel", "house-plaster", "hut-thatch", "fish-shack"];
+  const tavernId = northFoot >= 9 && b.has("bgen-buccaneer-tavern-arcade") && Wd >= 50
+    ? "bgen-buccaneer-tavern-arcade"
+    : b.has("ogv2-bld-smuggler-tavern")
+      ? "ogv2-bld-smuggler-tavern"
+      : "tavern";
+  const tvSz = b.kitSize(tavernId) ?? { w: 6, h: 6 };
+  const tavernX = Math.max(1, Math.min(Wd - tvSz.w - 1, plazaX + Math.floor(plazaW / 2) - Math.floor(tvSz.w / 2) + b.int(-2, 2)));
+  const tv = plotOf(b, tavernId, tavernX, Math.max(1, northFoot - tvSz.h + 1));
+  const northIds = ["ogv2-bld-shipwright-slipway", "captain-house", "house-plaster", "cabin", "chapel", "hut-thatch", "fish-shack"].filter((id) => b.has(id));
   if (tv) { b.rect(tv.x, tv.y, tv.w, tv.h, "g"); plots.push(tv); }
   // 북쪽으로 나가는 맵이면 술집 옆에 골목 한 줄을 비워 큰길에서 북쪽 가장자리까지 모랫길을 낸다.
-  const northLane = !b.exitSides.includes("north") ? -1 : tavernX >= 7 ? tavernX - 4 : Math.min(Wd - 4, tavernX + 8);
+  const northLane = !b.exitSides.includes("north") ? -1 : tavernX >= 7 ? tavernX - 4 : Math.min(Wd - 4, tavernX + tvSz.w + 2);
   const laneSkip = (x: number, w: number) => northLane >= 0 && x + w > northLane - 1 && x < northLane + 3;
   buildingRow(b, northIds, 1 + b.int(0, 2), tavernX - 1, northFoot, northTop - 1, "g", plots, 1, 3, laneSkip, 1);
-  buildingRow(b, northIds.slice().reverse(), tavernX + 7, Wd - 1, northFoot, northTop - 1, "g", plots, 1, 3, laneSkip, 1);
+  buildingRow(b, northIds.slice().reverse(), tavernX + tvSz.w + 1, Wd - 1, northFoot, northTop - 1, "g", plots, 1, 3, laneSkip, 1);
   if (northLane >= 0) for (let y = 0; y < street; y++) { b.set(northLane, y, "v"); b.set(northLane + 1, y, "v"); }
   // 남쪽 줄(방파제 앞, 문이 방파제로): 창고·항만 사무소·배 창고·생선 훈제막 — 광장 칸은 비운다
   const southIds = ["warehouse", "harbor-office", "warehouse", "fish-shack", "smokehouse", "boathouse"];
@@ -634,7 +658,8 @@ function composeHarbor(b: Board): { areas: PirateArea[]; spawn: Pt } {
   // 문 앞 가지길(접근칸 → 큰길·방파제)
   for (const p of plots) {
     if (!p.access) continue;
-    if (p.access.y < street) for (let y = p.access.y; y < street; y++) b.set(p.access.x, y, "v");
+    const roadStartY = Math.max(p.access.y, p.y + p.h);
+    if (roadStartY < street) for (let y = roadStartY; y < street; y++) b.set(p.access.x, y, "v");
     else if (p.access.y >= quayTop) { /* 방파제 위 */ }
   }
   // 큰길 ↔ 방파제 골목(남쪽 건물 사이 빈 틈 중 두 곳) + 광장
@@ -925,14 +950,19 @@ function composeFort(b: Board): { areas: PirateArea[]; spawn: Pt } {
   }
   tidyCoast(b);
   // 요새 사각: 성벽 두께 2(윗면) + 남쪽 바깥 앞면 2. 안뜰 위쪽 벽의 앞면 2줄은 안뜰 안. 안뜰은 쓸 만큼만(빈 포석 마당이 남지 않게).
-  const fw = Math.min(Wd - 10, 22 + b.int(0, 3)), fh = Math.min(shore - 8, 15 + b.int(0, 1));
-  const fx = Math.floor((Wd - fw) / 2) + b.int(-2, 2), fy = 3;
+  const wantGovernorBastion = Wd >= 38 && shore >= 28 && b.has("bgen-colonial-governor-bastion");
+  const fw = wantGovernorBastion ? Math.min(Wd - 10, 24 + b.int(0, 2)) : Math.min(Wd - 10, 22 + b.int(0, 3));
+  const fh = wantGovernorBastion ? Math.min(shore - 8, 20) : Math.min(shore - 8, 15 + b.int(0, 1));
+  const fx = Math.floor((Wd - fw) / 2) + b.int(-2, 2), fy = wantGovernorBastion ? 2 : 3;
   b.rect(fx, fy, fw, fh, "F");
   b.rect(fx + 2, fy + 2, fw - 4, fh - 4, "c");                        // 안뜰 포석
   for (let x = fx + 2; x < fx + fw - 2; x++) { b.set(x, fy + 2, "f"); b.set(x, fy + 3, "f"); }
   for (let x = fx; x < fx + fw; x++) { b.set(x, fy + fh, "f"); b.set(x, fy + fh + 1, "f"); }
   // 문루: 남벽 가운데(문 = 잠긴 대문, 이동 이벤트로 안뜰과 잇는다). 문 앞에서 해변까지 곧은 흙길(모래에 닿으면 멈춘다)
   const gateX = fx + Math.floor(fw / 2) - 2;
+  for (let y = fy + fh + 1; y <= Math.min(Hd - 2, fy + fh + 3); y++) {
+    for (const gx of [gateX + 1, gateX + 2]) if (b.g(gx, y) === "~") b.set(gx, y, "s");
+  }
   for (let y = fy + fh + 2; y < Hd && b.g(gateX + 1, y) === "g"; y++) { b.set(gateX + 1, y, "p"); if (b.g(gateX + 2, y) === "g") b.set(gateX + 2, y, "p"); }
   shallowRing(b, 3);
   b.carveExitRoads([{ x: fx - 3, y: fy - 3, w: fw + 6, h: fh + 6 }]);       // 성벽·포대 탑 둘레 두 칸은 비운다
@@ -958,8 +988,17 @@ function composeFort(b: Board): { areas: PirateArea[]; spawn: Pt } {
   for (let x = cx0; x < cx0 + cw; x++) { b.near[b.idx(x, cy0)] = true; b.near[b.idx(x, cy0 + ch - 1)] = true; }
   for (let y = cy0; y < cy0 + ch; y++) { b.near[b.idx(cx0, y)] = true; b.near[b.idx(cx0 + cw - 1, y)] = true; }
   // 병영(북쪽, 앞면에서 한 줄 띄움) — 옆에 보급 마당(상자·자루·통)
-  const bar = plotOf(b, "fort-barracks", cx0 + 2, cy0 + 1);
-  if (bar && b.stamp("fort-barracks", bar.x, bar.y)) {
+  const fitsCourt = (id: string): boolean => {
+    const s = b.kitSize(id);
+    return !!s && s.w + 3 <= cw && s.h + 3 <= ch;
+  };
+  const barId = fitsCourt("bgen-colonial-governor-bastion")
+    ? "bgen-colonial-governor-bastion"
+    : fitsCourt("ogv2-bld-governor-fort")
+      ? "ogv2-bld-governor-fort"
+      : "fort-barracks";
+  const bar = plotOf(b, barId, cx0 + 2, cy0 + 1);
+  if (bar && b.stamp(bar.id, bar.x, bar.y)) {
     b.markNear(bar.x, bar.y, bar.w, bar.h);
     if (bar.access) { must.push(bar.access); b.markClear(bar.access.x - 1, bar.access.y, 3, 2); }
     areas.push({ name: bar.name, x: bar.x, y: bar.y, w: bar.w, h: bar.h, tag: "fort-barracks", ...(bar.door ? { door: bar.door } : {}), ...(bar.access ? { access: bar.access } : {}) });
@@ -1205,6 +1244,339 @@ function composeField(b: Board): { areas: PirateArea[]; spawn: Pt } {
   return { areas, spawn };
 }
 
+// ─────────────────────────────── 해적선 갑판(야외 선상)
+/**
+ * 망망대해 위 해적 갤리온 주갑판: 깊은 바다·항적 물결 위에 티크 갑판 널빤지·북/서/동 뱃전 난간·남측 포문 외벽 선체·동측 뱃머리 활대·
+ * 서측 고물 선장실 목조 선루·중앙 검은 돛대 주마스트·밧줄 슈라우드·화물 해치·황동 조타륜·권양기/선박종·현측 함포·폭풍 등불을 짠다.
+ */
+function composeDeck(b: Board): { areas: PirateArea[]; spawn: Pt } {
+  const { w: Wd, h: Hd } = b;
+  const areas: PirateArea[] = [];
+  b.grid.fill("~");
+  const hasSteppedGalleon = b.has("gal-stern-nw") && b.has("gal-stern-mid") && b.has("gal-stern-sw")
+    && b.has("gal-qd-rail-n") && b.has("gal-qd-hull-s")
+    && b.has("gal-bow-north") && b.has("gal-bow-prow") && b.has("gal-bow-south")
+    && b.has("qd-bulk-door") && b.has("qd-bulk-stairs") && b.has("qd-bulk-stairs-s");
+
+  if (hasSteppedGalleon && Wd >= 36 && Hd >= 24) {
+    // ── 동향(→) 다단 3/4 갤리온 v3: 고물 선루(4+4) + 2단 단차 격벽·대각 계단(2) + 날렵한 중앙 허리갑판(10/14/18) + 선수루·예리한 함수·활대(10) ──
+    // 모든 구간 시작점이 4칸(64px) 배수에 맞물려 4×4 티크 갑판 널빤지 이음새 오차가 0px 이다.
+    const waistW = Wd >= 44 ? 18 : Wd >= 40 ? 14 : 10;
+    const totalW = 4 + 4 + 2 + waistW + 10;
+    const masterH = 16; // y_rel = 0(주마스트 깃발 꼭대기) .. 15(고물 갤러리 흘수선·항적)
+    const x0 = Math.max(2, Math.floor((Wd - totalW) / 2));
+    const yBase = Math.max(2, Math.floor((Hd - masterH) / 2));
+    const qdX = x0 + 4;
+    const bulkX = x0 + 8;
+    const waistX = x0 + 10;
+    const bowX = waistX + waistW;
+
+    // 1층 바닥: 고물 쿼터덱(y_rel=3..10), 단차 격벽(y_rel=4..10 + 동남 모서리), 허리갑판(y_rel=4..12)만 "d", 외곽 바다는 순수 깊은 바다("~")
+    b.rect(qdX, yBase + 3, 4, 8, "d");
+    b.rect(bulkX, yBase + 4, 2, 7, "d");
+    b.set(bulkX + 1, yBase + 11, "d");
+    b.set(bulkX + 1, yBase + 12, "d");
+    b.rect(waistX, yBase + 4, waistW, 9, "d");
+    for (const side of b.exitSides) b.exitsMissing.push(side);
+    b.paintGround();
+
+    const solidDeep = b.autoTile("at-deep", 255);
+    if (solidDeep >= 0) {
+      for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) if (b.g(x, y) === "~") b.setLower(x, y, solidDeep);
+    }
+    const deckKit = b.kit("ship-deck-planks");
+    if (deckKit && deckKit.width >= 4 && deckKit.height >= 4) {
+      for (let y = 0; y < Hd; y++) {
+        for (let x = 0; x < Wd; x++) {
+          if (b.g(x, y) !== "d") continue;
+          const ry = (((y - yBase) % deckKit.height) + deckKit.height) % deckKit.height;
+          const rx = (((x - x0) % deckKit.width) + deckKit.width) % deckKit.width;
+          const t = deckKit.rows[ry]?.tiles[rx] ?? -1;
+          if (t >= 0) b.setLower(x, y, t);
+        }
+      }
+    }
+
+    // 1) 고물 선미 성채(서쪽 4×15) + 상층 쿼터덱 난간·선장실 갤러리 외벽(4×15)
+    b.stamp("gal-stern-nw", x0, yBase + 1, "wall");
+    b.stamp("gal-stern-mid", x0, yBase + 5, "wall");
+    b.stamp("gal-stern-sw", x0, yBase + 10, "wall");
+    for (let x = qdX; x <= bulkX - 2; x += 2) {
+      b.stamp("gal-qd-rail-n", x, yBase + 1, "wall");
+      b.stamp("gal-qd-hull-s", x, yBase + 10, "wall");
+    }
+
+    // 2) 동향(→) 2칸 높이(32px) 단차 쿼터덱 격벽 + 남북 3/4 대각선 오르막 계단 + 매립형 선장실 쌍여닫이문
+    b.stamp("qd-bulk-n", bulkX, yBase + 1, "wall");
+    b.stamp("qd-bulk-stairs", bulkX, yBase + 4, "wall");
+    b.stamp("qd-bulk-door", bulkX, yBase + 6, "wall");
+    b.stamp("qd-bulk-stairs-s", bulkX, yBase + 9, "wall");
+    b.stamp("qd-bulk-s", bulkX, yBase + 11, "wall");
+
+    // 3) 중앙 허리갑판 북측 난간(일체형 마스트·슈라우드 구간 제외) & 남측 선체(포문 관통 함포·체인플레이트 데드아이 일체형)
+    const mastX = waistX + 2; // 6×9 주마스트(북현측 데드아이·슈라우드 일체형, 트렁크 중심 mastX+2..3)
+    const hasMainMast = b.has("gal-mast-east");
+    const foreOffset = waistW >= 18 ? 12 : waistW >= 14 ? 10 : -1;
+    const foreX = foreOffset >= 0 && b.has("gal-foremast-east") ? waistX + foreOffset : -1;
+    const chainOffsets = new Set<number>([4, ...(foreOffset >= 0 ? [foreOffset] : [])]);
+    const cannonOffsets = new Set<number>(
+      waistW >= 18 ? [2, 8, 14] : waistW >= 14 ? [2, 8] : [2, 8],
+    );
+
+    for (let dx = 0; dx <= waistW - 2; dx += 2) {
+      const x = waistX + dx;
+      const inMain = hasMainMast && x >= mastX && x < mastX + 6;
+      const inFore = foreX >= 0 && x >= foreX && x < foreX + 4;
+      if (!inMain && !inFore) {
+        b.stamp("ship-bulwark-n", x, yBase + 3, "wall");
+      }
+      if (cannonOffsets.has(dx) && b.has("gal-hull-cannon-s")) {
+        b.stamp("gal-hull-cannon-s", x, yBase + 11, "wall");
+        areas.push({ name: "남측 현측 함포", x, y: yBase + 11, w: 2, h: 2, tag: "cannon" });
+      } else if (chainOffsets.has(dx) && b.has("gal-hull-chain-s")) {
+        b.stamp("gal-hull-chain-s", x, yBase + 12, "wall");
+      } else {
+        b.stamp("ship-hull-s", x, yBase + 12, "wall");
+      }
+    }
+
+    // 4) 동측 1단 상승 선수루 + 예리한 포물선 함수·황금 선수상·활대(10×13)
+    b.stamp("gal-bow-north", bowX, yBase + 2, "wall");
+    b.stamp("gal-bow-prow", bowX, yBase + 6, "wall");
+    b.stamp("gal-bow-south", bowX, yBase + 10, "wall");
+
+    const cabinDoor = { x: bulkX + 1, y: yBase + 7 };
+    const cabinAccess = { x: waistX, y: yBase + 7 };
+    b.markClear(cabinAccess.x, cabinAccess.y - 1, 2, 3);
+    areas.push({
+      name: "선장실 쿼터덱 출입문",
+      x: x0 + 1,
+      y: yBase + 1,
+      w: bulkX - x0 + 1,
+      h: 14,
+      tag: "ship-stern-cabin",
+      door: cabinDoor,
+      access: cabinAccess,
+    });
+
+    // 5) 상층 고물 쿼터덱 위: 동향 황동 조타륜·나침반 + 대칭 황동 채광창 한 쌍
+    const helmX = bulkX - 2;
+    const helmY = yBase + 5;
+    if (b.has("qd-helm-east") && b.stamp("qd-helm-east", helmX, helmY, "wall")) {
+      areas.push({ name: "선미 조타륜", x: helmX, y: helmY, w: 2, h: 2, tag: "helm", access: { x: helmX - 1, y: helmY + 1 } });
+    }
+    if (b.has("qd-skylight")) {
+      b.stamp("qd-skylight", qdX, yBase + 3, "wall");
+      b.stamp("qd-skylight", qdX, yBase + 9, "wall");
+    }
+
+    const spawn: Pt = { x: cabinAccess.x + 1, y: yBase + 8 };
+    const must: Pt[] = [
+      cabinAccess,
+      { x: qdX + 1, y: yBase + 6 },
+      { x: bulkX, y: yBase + 4 },
+      { x: bulkX, y: yBase + 9 },
+      { x: bowX + 1, y: yBase + 8 },
+    ];
+    b.prune(spawn, must);
+
+    // 6) 북현측 데드아이·슈라우드 일체형 3/4 주마스트(6×9) & 앞마스트(4×8)
+    if (hasMainMast && b.stampSafe("gal-mast-east", mastX, yBase, spawn, must, "wall")) {
+      areas.push({ name: "일체형 해골 돛 주마스트", x: mastX, y: yBase, w: 6, h: 9, tag: "mainmast" });
+    }
+    if (foreX >= 0 && b.stampSafe("gal-foremast-east", foreX, yBase + 1, spawn, must, "wall")) {
+      areas.push({ name: "일체형 앞마스트 돛", x: foreX, y: yBase + 1, w: 4, h: 8, tag: "foremast" });
+    }
+
+    // 7) 정돈된 핵심 선상 설비: 중앙 격자 화물 해치 + 선수루 권양기·황동종 + 대칭 폭풍 등불(난잡한 잡동사니 0!)
+    if (waistW >= 14 && b.has("ship-cargo-hatch")) {
+      const hatchX = mastX + 6;
+      const hatchY = yBase + 7;
+      if (b.stampSafe("ship-cargo-hatch", hatchX, hatchY, spawn, must)) {
+        b.markClear(hatchX, hatchY + 2, 2, 1);
+        areas.push({ name: "갑판 화물 해치", x: hatchX, y: hatchY, w: 2, h: 2, tag: "cargo-hatch", access: { x: hatchX, y: hatchY + 2 } });
+      }
+    }
+    if (b.has("ship-capstan-bell") && b.stampSafe("ship-capstan-bell", bowX + 2, yBase + 6, spawn, must, "wall")) {
+      areas.push({ name: "선수루 권양기·선박종", x: bowX + 2, y: yBase + 6, w: 2, h: 2, tag: "capstan", access: { x: bowX + 1, y: yBase + 7 } });
+    }
+    if (b.has("ship-deck-lantern")) {
+      b.stampSafe("ship-deck-lantern", bowX - 1, yBase + 5, spawn, must);
+      b.stampSafe("ship-deck-lantern", bowX - 1, yBase + 9, spawn, must);
+    }
+
+    return { areas, spawn };
+  }
+
+  // 폴백(옛 시트나 좁은 맵)
+  const deckW = Math.min(26, Math.max(20, Math.floor((Wd - 14) / 2) * 2));
+  const deckH = Hd >= 28 ? 14 : 10;
+  const x0 = Math.max(4, Math.floor((Wd - deckW - 5) / 2));
+  const y0 = Math.max(4, Math.floor((Hd - deckH - 3) / 2));
+  b.rect(x0, y0, deckW, deckH, "d");
+  // 바다는 섬과 같아 가장자리로 길을 낼 수 없다
+  for (const side of b.exitSides) b.exitsMissing.push(side);
+  b.paintGround();
+  // 깊은 바다("~")가 갑판("d")과 맞닿는 좌우 변에 얕은 물 청록 테두리가 새지 않도록 모든 "~" 칸을 순수 깊은 바다(255)로 통일한다.
+  const solidDeep = b.autoTile("at-deep", 255);
+  if (solidDeep >= 0) {
+    for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) if (b.g(x, y) === "~") b.setLower(x, y, solidDeep);
+  }
+  // 전용 4×4 무이음 티크 갑판 널빤지 키트(pi-ship-deck-planks)가 있으면 아래층을 덮어 쓴다
+  const deckKit = b.kit("ship-deck-planks");
+  if (deckKit && deckKit.width >= 4 && deckKit.height >= 4) {
+    for (let y = y0; y < y0 + deckH; y++) {
+      for (let x = x0; x < x0 + deckW; x++) {
+        const t = deckKit.rows[(y - y0) % deckKit.height]?.tiles[(x - x0) % deckKit.width] ?? -1;
+        if (t >= 0) b.setLower(x, y, t);
+      }
+    }
+  }
+  // 1) 조립식 고물 선장실 목조 선루(서북쪽, 5×6 / 7×6 / 9×6 — 지붕·외벽·창문·출입문 모듈 파츠를 이어 조립)
+  const cabinX = x0 + 1;
+  const cabinY = y0 - 1;
+  const hasModularCabin = b.has("scab-roof-l") && b.has("scab-roof-mA") && b.has("scab-roof-r")
+    && b.has("scab-wall-l") && b.has("scab-wall-r") && b.has("scab-bay-door");
+  const hasShipKit = (hasModularCabin || b.has("ship-stern-cabin")) && b.has("ship-bulwark-n") && b.has("ship-hull-s");
+  const cabinW = hasModularCabin ? (deckW >= 26 && b.chance(0.45) ? 9 : deckW <= 20 ? 5 : 7) : 7;
+  if (hasShipKit) {
+    // 서측 고물 뱃전 난간(1×2, y0-1..y0+deckH-2 — 짝수 줄로 네 모서리 빈틈 0!)
+    for (let y = y0 - 1; y <= y0 + deckH - 3; y += 2) b.stamp("ship-bulwark-w", x0, y, "wall");
+    // 북측 뱃전 난간(선루 자리 x0+1..x0+cabinW 는 건너뛰고 끝까지 이어짐 — cabinW 가 홀수라 2칸 배수 정렬)
+    for (let x = x0 + 1 + cabinW; x <= x0 + deckW - 2; x += 2) b.stamp("ship-bulwark-n", x, y0 - 1, "wall");
+    // 남측 선체 외벽 + 포문 + 물보라 흘수선(2×3)
+    b.stamp("ship-hull-corner-sw", x0, y0 + deckH - 1, "wall");
+    for (let x = x0 + 2; x <= x0 + deckW - 4; x += 2) b.stamp("ship-hull-s", x, y0 + deckH - 1, "wall");
+    b.stamp("ship-hull-corner-se", x0 + deckW - 2, y0 + deckH - 1, "wall");
+    // 동측 선수 뱃전 난간(1×2) + 뱃머리 선수상·활대(5×4)
+    const prowY = y0 + 1 + 2 * Math.floor((deckH - 6) / 4);
+    for (let y = y0 + 1; y < prowY; y += 2) b.stamp("ship-bulwark-e", x0 + deckW - 1, y, "wall");
+    b.stamp("ship-bow-prow", x0 + deckW - 1, prowY, "wall");
+    for (let y = prowY + 4; y <= y0 + deckH - 3; y += 2) b.stamp("ship-bulwark-e", x0 + deckW - 1, y, "wall");
+    // 고물 선장실 선루 — 조립식 파츠 우선 조립(5×6 / 7×6 / 9×6), 구형 시트에만 단품 폴백
+    if (hasModularCabin) {
+      b.stamp("scab-roof-l", cabinX, cabinY, "wall");
+      for (let i = 1; i < cabinW - 1; i++) {
+        const useSkylight = cabinW === 7 ? (i >= 2 && i <= 4) : (i % 2 === 0);
+        b.stamp(useSkylight && b.has("scab-roof-mB") ? "scab-roof-mB" : "scab-roof-mA", cabinX + i, cabinY, "wall");
+      }
+      b.stamp("scab-roof-r", cabinX + cabinW - 1, cabinY, "wall");
+      const wallY = cabinY + 2;
+      const bays: readonly { id: string; w: number }[] = cabinW === 9
+        ? [
+          { id: "scab-wall-l", w: 1 }, { id: "scab-bay-window", w: 2 }, { id: "scab-wall-mB", w: 1 },
+          { id: "scab-bay-door", w: 1 }, { id: "scab-wall-mA", w: 1 }, { id: "scab-bay-window", w: 2 },
+          { id: "scab-wall-r", w: 1 },
+        ]
+        : cabinW === 5
+          ? [
+            { id: "scab-wall-l", w: 1 }, { id: "scab-bay-porthole", w: 1 }, { id: "scab-bay-door", w: 1 },
+            { id: "scab-bay-porthole", w: 1 }, { id: "scab-wall-r", w: 1 },
+          ]
+          : [
+            { id: "scab-wall-l", w: 1 }, { id: "scab-bay-window", w: 2 }, { id: "scab-bay-door", w: 1 },
+            { id: "scab-bay-window", w: 2 }, { id: "scab-wall-r", w: 1 },
+          ];
+      let bx = cabinX;
+      let doorX = cabinX + Math.floor(cabinW / 2);
+      for (const bay of bays) {
+        if (bay.id === "scab-bay-door") doorX = bx;
+        b.stamp(bay.id, bx, wallY, "wall");
+        bx += bay.w;
+      }
+      const door = { x: doorX, y: cabinY + 5 };
+      const access = { x: doorX, y: cabinY + 6 };
+      b.markClear(access.x - 1, access.y, 3, 2);
+      areas.push({ name: "선장실 선루", x: cabinX, y: cabinY, w: cabinW, h: 6, tag: "ship-stern-cabin", door, access });
+    } else if (b.stamp("ship-stern-cabin", cabinX, cabinY, "wall")) {
+      const door = { x: cabinX + 3, y: cabinY + 5 };
+      const access = { x: cabinX + 3, y: cabinY + 6 };
+      b.markClear(access.x - 1, access.y, 3, 2);
+      areas.push({ name: "선장실 선루", x: cabinX, y: cabinY, w: 7, h: 6, tag: "ship-stern-cabin", door, access });
+    }
+  }
+  const spawn: Pt = { x: cabinX + Math.floor(cabinW / 2) + 1, y: Math.min(y0 + deckH - 3, cabinY + 8) };
+  const must: Pt[] = areas.filter((a) => a.access).map((a) => a.access!);
+  must.push(
+    { x: x0 + Math.floor(deckW / 2), y: y0 + Math.floor(deckH / 2) + 2 },
+    { x: x0 + deckW - 4, y: y0 + Math.floor(deckH / 2) },
+  );
+  b.prune(spawn, must);
+  // 2) 중앙 검은 돛대 주마스트(4×6, 바닥 가운데 2×1 만 막힘) + 밧줄 슈라우드
+  const mastX = Math.min(x0 + deckW - 10, Math.max(cabinX + cabinW + 4, x0 + Math.floor(deckW * 0.52) - 2));
+  const mastY = y0 + 1;
+  if (b.has("ship-mainmast-sail") && b.stampSafe("ship-mainmast-sail", mastX, mastY, spawn, must, "wall")) {
+    areas.push({ name: "검은 돛 주마스트", x: mastX, y: mastY, w: 4, h: 6, tag: "mainmast" });
+    b.stampSafe("ship-rigging-shroud", mastX - 3, y0 + 1, spawn, must, "wall");
+    if (mastX + 5 + 2 <= x0 + deckW - 2) b.stampSafe("ship-rigging-shroud", mastX + 5, y0 + 1, spawn, must, "wall");
+  } else if (b.has("ogv2-pirate-jolly-roger-mast")) {
+    b.stampSafe("ogv2-pirate-jolly-roger-mast", mastX + 1, y0 + 1, spawn, must);
+  }
+  // 3) 고물갑판 계단(걸을 수 있는 평면 2×2) + 항해 규율 게시판(슈라우드와 겹치지 않는 우선 후보 순회)
+  if (b.has("ship-quarterdeck-steps")) b.stampSafe("ship-quarterdeck-steps", cabinX + cabinW, cabinY + 4, spawn, must);
+  const boardId = b.has("deck-notice-board") ? "deck-notice-board" : b.has("ship-rules-post") ? "ship-rules-post" : null;
+  if (boardId) {
+    const bs = b.kitSize(boardId)!;
+    const boardSpots: readonly [number, number][] = [
+      [x0 + deckW - 7, y0 + 1],
+      [cabinX + cabinW, y0 + 1],
+      [cabinX + cabinW + 2, y0 + 1],
+      [cabinX + 1, cabinY + 6],
+    ];
+    for (const [bx, by] of boardSpots) {
+      if (b.stampSafe(boardId, bx, by, spawn, must)) {
+        areas.push({ name: "선상 규율 게시판", x: bx, y: by, w: bs.w, h: bs.h, tag: "rules-post" });
+        break;
+      }
+    }
+  }
+  // 4) 조타륜·나침반대(서남 고물쪽)
+  const helmId = b.has("ogv2-captain-brass-helm-binnacle") ? "ogv2-captain-brass-helm-binnacle" : "barrel";
+  const helmX = x0 + 2;
+  const helmY = y0 + deckH - 4;
+  if (b.stampSafe(helmId, helmX, helmY, spawn, must)) {
+    areas.push({ name: "조타륜", x: helmX, y: helmY, w: 2, h: 2, tag: "helm", access: { x: helmX + 2, y: helmY + 1 } });
+  }
+  // 5) 갑판 화물 해치(중앙-선수쪽, 선창 내려가는 입구)
+  const hatchX = Math.min(x0 + deckW - 6, mastX + 5);
+  const hatchY = y0 + Math.floor(deckH / 2);
+  if (b.has("ship-cargo-hatch") && b.stampSafe("ship-cargo-hatch", hatchX, hatchY, spawn, must)) {
+    const hAcc = { x: hatchX, y: hatchY + 2 };
+    b.markClear(hatchX, hatchY + 2, 2, 1);
+    areas.push({ name: "갑판 화물 해치", x: hatchX, y: hatchY, w: 2, h: 2, tag: "cargo-hatch", access: hAcc });
+  }
+  // 6) 선수 닻 권양기·황동 선박종(2×2)
+  if (b.has("ship-capstan-bell")) {
+    const capX = x0 + deckW - 4;
+    const capY = y0 + 2;
+    if (b.stampSafe("ship-capstan-bell", capX, capY, spawn, must)) {
+      areas.push({ name: "선수 권양기·선박종", x: capX, y: capY, w: 2, h: 2, tag: "capstan" });
+    }
+  }
+  // 7) 남측 현측 함포 포열 + 포탄·밧줄 타래
+  const cannonId = b.has("ogv2-heavy-naval-cannon-carriage") ? "ogv2-heavy-naval-cannon-carriage" : "cannon";
+  for (let cx = x0 + 7; cx + 2 <= x0 + deckW - 5; cx += 6) {
+    if (b.stampSafe(cannonId, cx, y0 + deckH - 3, spawn, must)) {
+      b.stampSafe(b.chance(0.5) ? "cannonballs" : "rope-coil", cx + 2, y0 + deckH - 2, spawn, must);
+    }
+  }
+  // 8) 폭풍 등불(고물·선수 양측) + 럼주 오크통·거대 닻 사슬
+  const lampId = b.has("ship-deck-lantern") ? "ship-deck-lantern" : "lantern-post";
+  b.stampSafe(lampId, cabinX + 1, cabinY + 6, spawn, must);
+  b.stampSafe(lampId, x0 + deckW - 3, y0 + deckH - 4, spawn, must);
+  if (b.has("ogv2-rum-barrel-pyramid-tap")) b.stampSafe("ogv2-rum-barrel-pyramid-tap", x0 + 2, cabinY + 8, spawn, must);
+  if (b.has("ogv2-barnacle-giant-anchor-chain")) b.stampSafe("ogv2-barnacle-giant-anchor-chain", x0 + deckW - 5, y0 + deckH - 3, spawn, must);
+  // 9) 먼 바다 암초 장식(배에서 멀리 떨어진 깊은 바다에만)
+  const seaBox = { x: 1, y: 1, w: Wd - 2, h: Hd - 2 };
+  for (let t = 0, placed = 0; t < 24 && placed < 2; t++) {
+    const sx = b.int(seaBox.x, seaBox.x + seaBox.w - 3);
+    const sy = b.int(seaBox.y, seaBox.y + seaBox.h - 3);
+    if (sx >= x0 - 4 && sx <= x0 + deckW + 6 && sy >= y0 - 3 && sy <= y0 + deckH + 4) continue;
+    if (b.g(sx, sy) === "~" && b.stamp("sea-stack", sx, sy, "water")) placed++;
+  }
+  return { areas, spawn };
+}
+
 // ─────────────────────────────── 실내
 interface Room { name: string; tag: string; x: number; y: number; w: number; h: number; floor: string }
 
@@ -1421,7 +1793,7 @@ type InteriorPlan = Readonly<Record<string, RoomPlan>>;
 
 export const PIRATE_INTERIOR_PLANS: Readonly<Record<"ship" | "tavern" | "hut" | "cave", InteriorPlan>> = {
   ship: {
-    captain: { back: ["captain-bed", "bookshelf-ship", "wardrobe-ship", "globe", "bookshelf-ship"], face: ["ship-window", "wall-map", "lantern-wall", "cutlass-rack", "porthole"], center: { ids: ["map-table", "captain-desk"], count: 2 }, scatter: { ids: ["chest-big", "chair-ship", "sea-chest", "globe"], count: 3 } },
+    captain: { back: ["cabin-candelabra", "captain-bed", "bookshelf-ship", "cabin-pistol-table", "wardrobe-ship", "globe"], face: ["lantern-wall", "ship-window", "wall-map", "lantern-wall", "cutlass-rack", "porthole"], center: { ids: ["map-table", "captain-desk"], count: 2 }, scatter: { ids: ["cabin-candelabra", "chest-big", "chair-ship", "sea-chest", "globe"], count: 4 } },
     crew: { back: ["bunk-ship", "bunk-ship", "bunk-ship", "sea-chest", "bunk-ship"], face: ["porthole", "lantern-wall", "dartboard"], scatter: { ids: ["hammock-int", "sea-chest", "stool-int", "rope-coil", "hammock-int"], count: 4 } },
     galley: { back: ["galley-stove", "galley-shelf", "water-barrel", "galley-shelf"], face: ["pot-rack", "hanging-herbs", "porthole"], center: { ids: ["galley-table"], count: 1 }, scatter: { ids: ["sacks", "barrel", "stool-int", "water-barrel"], count: 3 } },
     hold: { back: ["cargo-barrels", "crates", "cargo-barrels"], face: ["lantern-wall", "porthole"], scatter: { ids: ["crates", "barrel", "sacks", "keg-powder", "rope-coil", "water-barrel"], count: 6 } },
@@ -1450,16 +1822,18 @@ export function composePirateIslesMap(map: GameMap, tileset: TilesetDef, kind: P
   const salt = PIRATE_MAP_KINDS.indexOf(kind) * 7919;
   const b = new Board(map, tileset, seed + salt);
   if (PIRATE_OUTDOOR_KINDS.includes(kind)) b.exitSides = [...new Set(options.exits ?? [])];
+  else map.climate = { ...(map.climate ?? {}), mode: "indoor" };
   for (let i = 0; i < map.width * map.height; i++) { setLayerTileAt(map, 2, i, -1); setLayerTileAt(map, 3, i, -1); setLayerTileAt(map, 4, i, -1); }
   const out = kind === "harbor" ? composeHarbor(b) : kind === "beach" ? composeBeach(b) : kind === "fort" ? composeFort(b) : kind === "wreck" ? composeWreck(b)
-    : kind === "field" ? composeField(b) : composeInterior(b, kind, plans[kind]);
+    : kind === "field" ? composeField(b) : kind === "deck" ? composeDeck(b) : composeInterior(b, kind, plans[kind]);
+  applyComposerPlacements(map, tileset, b.placements);
   // 마지막 통행 검사: 출발점에서 문 앞 접근칸에 닿지 않는 곳을 센다(보고용)
   const seen = b.reach(out.spawn);
   const unreachable = out.areas.filter((a) => a.access && !seen[b.idx(a.access.x, a.access.y)]).length;
   const counts = new Map<string, number>();
   for (const p of b.placed) counts.set(p.id, (counts.get(p.id) ?? 0) + 1);
   const top = [...counts.entries()].sort((a, c) => c[1] - a[1]).slice(0, 8).map(([id, n]) => `${id}×${n}`).join(", ");
-  const kindKo: Record<PirateMapKind, string> = { harbor: "해적 항구 마을", beach: "열대 섬 해변 마을", fort: "해안 요새", wreck: "난파선·보물 동굴 섬", ship: "배 안", tavern: "해적 술집 안", hut: "섬 오두막 안", cave: "보물 동굴 안", field: "해안 들판" };
+  const kindKo: Record<PirateMapKind, string> = { harbor: "해적 항구 마을", beach: "열대 섬 해변 마을", fort: "해안 요새", wreck: "난파선·보물 동굴 섬", ship: "배 안", tavern: "해적 술집 안", hut: "섬 오두막 안", cave: "보물 동굴 안", field: "해안 들판", deck: "해적선 갑판" };
   // 나가는 길: 가장자리 칸이 시작 칸에서 걸어 닿는 것만 남긴다.
   const exits = b.exits.filter((e) => seen[b.idx(e.x, e.y)] === 1);
   const exitsMissing = [...b.exitsMissing, ...b.exits.filter((e) => !exits.includes(e)).map((e) => e.side)];
@@ -1485,6 +1859,7 @@ export function labelPirateAreas(map: GameMap, areas: readonly PirateArea[]): st
 
 /** 요청 글 → 맵 종류 추정. */
 export function pirateKindFromText(text: string): PirateMapKind {
+  if (/갑판|선상|배\s*위|해적선\s*갑판|ship\s*deck|main\s*deck|pirate\s*ship\s*deck|galleon\s*deck/iu.test(text) && !/갑판\s*아래/iu.test(text)) return "deck";
   if (/선실|선창|배\s*안|배\s*내부|갑판\s*아래|선장실|ship\s*(?:interior|cabin)|cabin|hold/iu.test(text)) return "ship";
   if (/술집\s*안|술집\s*내부|주점\s*안|tavern\s*interior|inside\s*the\s*tavern/iu.test(text)) return "tavern";
   if (/동굴\s*안|동굴\s*내부|보물\s*방|treasure\s*room|inside\s*the\s*cave/iu.test(text)) return "cave";

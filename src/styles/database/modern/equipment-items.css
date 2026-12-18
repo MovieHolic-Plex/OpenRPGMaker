@@ -341,7 +341,7 @@
   align-items: center;
   color: var(--db-studio-text-3);
   display: flex;
-  font: 700 10.5px/1.4 var(--font-ui);
+  font: 700 11px/1.4 var(--font-ui);
   gap: 8px;
   letter-spacing: 0.1em;
   margin: 6px 0 -2px;
@@ -366,6 +366,11 @@
 .database-modal-backdrop .db-item-basics > .db-ws-card-body > p,
 .database-modal-backdrop .db-equipment-rules > .db-ws-card-body > .db-eq-grid {
   grid-column: 1 / -1;
+}
+/* L3-11: Keep Items description input full-width so long Korean copy is never squeezed to ~160px. */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-item-basics > .db-ws-card-body > .db-field:has([data-testid="db-field-item-description"]) {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(84px, 110px) minmax(0, 1fr);
 }
 .database-modal-backdrop .db-item-ws .db-ws-card.collapsed,
 .database-modal-backdrop .db-eq-ws .db-ws-card.collapsed {

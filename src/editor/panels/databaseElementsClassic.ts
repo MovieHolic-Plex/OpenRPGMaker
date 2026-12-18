@@ -125,7 +125,6 @@ function elementListPane(elements: readonly DatabaseElementRecord[], rerender: (
     toolbar: listToolbar([
       {
         label: "+ 추가",
-        kind: "primary",
         testid: "db-elements-add",
         disabled: elements.length >= 99,
         title: elements.length >= 99 ? "속성은 최대 99개까지 만들 수 있습니다" : "속성 목록 끝에 새 속성을 추가합니다",

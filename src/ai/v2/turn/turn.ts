@@ -20,13 +20,13 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
   const turn = createTurnContext(request, options, io);
   const { store, state } = turn;
   const { onEvent } = turnEvents(turn);
-  const { vqaStep } = turnVqa(turn);
+  const { vqaStep, mapVqaStep } = turnVqa(turn);
   const { refreshChecks, stamp } = turnRecheck(turn);
   const { reinject, newBatch } = turnReinject(turn);
   const { autoBuild, lateBuildPending } = turnAutoBuild(turn);
   const { lateTool } = turnLateTools(turn);
   const { tools, stateCard, firstPromptSuffix, beforeFirstPrompt, keepToolsOn } = turnModelHooks(turn, lateTool);
-  const { afterMain } = turnAfterMain({ ...turn, vqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
+  const { afterMain } = turnAfterMain({ ...turn, vqaStep, mapVqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
   const { finishTurn } = turnFinish({ ...turn, refreshChecks, stamp });
   const hooks: PiAssistantV2Hooks = {
     tools,
@@ -49,12 +49,33 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
       if (!state.resume) return;
       if (call && call.name !== "todo") {
         const before = state.resume.dropped ?? 0;
-        state.resume = withAppliedCall(state.resume, { k: appliedCallKey(call.name, call.args), tool: call.name, at: Date.now() });
+        const next = withAppliedCall(state.resume, { k: appliedCallKey(call.name, call.args), tool: call.name, at: Date.now() });
+        if (next !== state.resume) state.resumeDirty = true;
+        state.resume = next;
         if ((state.resume.dropped ?? 0) > before && before === 0) env.emit({ type: "execution_status", name: "v2.resume.trimmed", ok: false, summary: `이어 하기 기록이 상한을 넘어 오래된 호출부터 버림 — 앱이 꺼지면 그 호출들은 중복 검사 없이 다시 불릴 수 있다` });
       }
       stamp(env);
     },
     skipAppliedCall: (env, name, args) => {
+      // 턴 시간 예산 가드: 모델이 9.5~11.5분 넘게 장식 도트·이미지 생성·반복 테스트를 계속 호출해 15분 타임아웃에 빠지는 사고 방지(rom5-03·rom5-23·rom5-26).
+      const softBudgetMs = (() => {
+        const raw = typeof process !== "undefined" ? Number(process.env?.OPRN_V2_TURN_BUDGET_MS ?? 630_000) : 630_000;
+        return Number.isFinite(raw) && raw > 0 ? raw : 630_000;
+      })();
+      const elapsed = Date.now() - turn.started;
+      const OPTIONAL_HEAVY_TOOLS = new Set([
+        "author_pixel_art", "generate_art", "generate_character_appearance", "generate_battle_backdrop",
+        "generate_game_over_image", "generate_walk_chip", "run_scene_test", "inspect",
+        "simulate_battle", "stamp_tileset_object", "store_search", "store_install",
+      ]);
+      if (elapsed >= Math.max(360_000, softBudgetMs + 30_000) && OPTIONAL_HEAVY_TOOLS.has(name)) {
+        env.emit({ type: "execution_status", name: "v2.budget.skip_heavy", ok: true, summary: `턴 시간 예산(${Math.round(elapsed / 1000)}초) — 선택 장식/검사 도구(${name}) 생략하고 마감 유도` });
+        return `[Turn time budget notice: ${Math.round(elapsed / 1000)}s elapsed] Skip optional decorative/heavy tool "${name}" now. Finish any essential story/ending wiring immediately and end your turn with a concise summary so autoBuild can finalize cleanly before the timeout.`;
+      }
+      if (elapsed >= softBudgetMs + 120_000 && name !== "todo") {
+        env.emit({ type: "execution_status", name: "v2.budget.wrap", ok: true, summary: `턴 마감 임박(${Math.round(elapsed / 1000)}초) — 추가 도구(${name}) 중단하고 즉시 마감` });
+        return `[Turn time budget reached: ${Math.round(elapsed / 1000)}s elapsed] Stop calling tools now and reply with your concise completion summary immediately so deterministic finalization runs before the turn deadline.`;
+      }
       if (!state.resumeSkip.size || !state.resumeSkip.delete(appliedCallKey(name, args))) return undefined;
       env.emit({ type: "execution_status", name: "v2.resume.skip", ok: true, summary: `이어 하기 — ${name} 는 앞 실행에서 이미 적용돼 다시 하지 않음` });
       return `Already applied: the run interrupted by the app restart made this exact ${name} call and its result is in the project now, so it was not run again. Check the project and move on to the next open item.`;

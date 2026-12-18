@@ -1,0 +1,857 @@
+{
+  "category": "c17_salon_studio",
+  "nameKo": "미용·방송·녹음·공방",
+  "total": 100,
+  "batches": {
+    "c17_b01": {
+      "title": "헤어살롱·미용실·바버숍 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-salon-mirror-stn",
+          "nameKo": "미용실 아치형 LED 경대 & 스타일링 체어",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chic modern hair-salon styling station with warm backlit arched mirror, marble shelf with hairdryer, and cream hydraulic swivel chair"
+        },
+        {
+          "id": "mo2k-c17-shampoo-bed",
+          "nameKo": "미용실 리클라이닝 세라믹 샴푸대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sleek black-leather reclining salon hair-wash bed integrated with a glossy white ceramic backwash shampoo bowl and chrome sprayer"
+        },
+        {
+          "id": "mo2k-c17-barber-chair-cl",
+          "nameKo": "클래식 바버숍 레드 가죽·크롬 이발 의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Vintage-modern barbershop heavy chrome hydraulic reclining barber chair upholstered in rich oxblood tufted leather with footrest"
+        },
+        {
+          "id": "mo2k-c17-barber-pole-sp",
+          "nameKo": "바버숍 회전 삼색 사인볼(바버폴)",
+          "w": 1,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Classic illuminated chrome-capped wall/stand barbershop spinning glass cylinder pole with crisp red-white-blue diagonal stripes"
+        },
+        {
+          "id": "mo2k-c17-perm-steamer",
+          "nameKo": "미용실 디지털 세팅펌기 & 헤어스팀기",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Rolling salon digital heat-perm machine on caster stand with radiating curly heater cords and glowing LED control panel"
+        },
+        {
+          "id": "mo2k-c17-salon-trolley",
+          "nameKo": "미용실 4단 이동식 가위·염색 트롤리 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact matte-black rolling hairstylist tool trolley holding dye bowls, tint brushes, comb tray, and spray bottles"
+        },
+        {
+          "id": "mo2k-c17-color-bar-shelf",
+          "nameKo": "미용실 염색약 컬러바 & 샴푸 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated salon wooden wall shelving packed with neat color-coded hair-dye tubes, salon shampoo bottles, and mixing bowls"
+        },
+        {
+          "id": "mo2k-c17-towel-steamer-sb",
+          "nameKo": "바버숍 스팀 타월 온장고 & 면도도구 선반",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brushed-steel barbershop hot-towel cabinet stacked with steaming white face towels beside shaving brush and tonic bottles"
+        },
+        {
+          "id": "mo2k-c17-salon-reception",
+          "nameKo": "헤어살롱 예약 카운터 & 스타일북 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Minimalist cream-and-terrazzo hair-salon front reception desk with booking tablet, pampas vase, and business card holder"
+        },
+        {
+          "id": "mo2k-c17-salon-waiting-bn",
+          "nameKo": "미용실 대기 라운지 소파 & 잡지 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Soft blush-cream hair-salon waiting sofa paired with a slim brass magazine rack holding glossy fashion lookbooks"
+        }
+      ]
+    },
+    "c17_b02": {
+      "title": "네일숍·에스테틱·피부관리실·반려동물미용 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-nail-art-desk",
+          "nameKo": "네일숍 UV 젤램프·팔받침대 시술 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crisp white marble-top nail-art manicure table with cushioned pink hand rest, glowing UV gel curing lamp, and neat brush cup"
+        },
+        {
+          "id": "mo2k-c17-nail-polish-wall",
+          "nameKo": "네일숍 무지개 젤네일 폴리시 벽면 진열랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek multi-tier white salon wall organizer displaying rainbow rows of tiny colorful gel nail-polish bottles"
+        },
+        {
+          "id": "mo2k-c17-pedicure-spa-ch",
+          "nameKo": "네일숍 페디큐어 리클라이너 & 족욕 스파체어",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Plush cream leather pedicure throne chair mounted above a glowing glass-basin bubbling whirlpool foot-spa tub"
+        },
+        {
+          "id": "mo2k-c17-esthetic-bed",
+          "nameKo": "에스테틱 피부관리실 침대 & 확대경 스팀기",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean spa-white facial treatment bed draped with folded towel next to a wheeled magnifying ring-lamp and facial steamer"
+        },
+        {
+          "id": "mo2k-c17-makeup-vanity-st",
+          "nameKo": "청담동 메이크업숍 전문가용 화장대 & 링라이트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pro beauty-studio makeup station with tall bulb-lit vanity mirror, acrylic lipstick towers, brush roll, and high director's chair"
+        },
+        {
+          "id": "mo2k-c17-tattoo-studio-ch",
+          "nameKo": "타투 스튜디오 시술 체어 & 잉크 워크스테이션",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Matte-black ergonomic tattoo-artist client bed paired with a red steel tool cart lined with ink caps, rotary pen, and flash art"
+        },
+        {
+          "id": "mo2k-c17-pet-groom-table",
+          "nameKo": "애견미용실 유압식 그루밍 테이블 & 고정 암",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Mint-rubber-topped hydraulic pet-grooming table with stainless overhead restraint arm, clippers, and slicker brush"
+        },
+        {
+          "id": "mo2k-c17-pet-spa-tub",
+          "nameKo": "반려동물 미용실 스텐 펫 스파 욕조 & 드라이룸",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Elevated stainless-steel dog-washing salon bath tub with ramp step and overhead showerhead next to a glass-door pet dry-room box"
+        },
+        {
+          "id": "mo2k-c17-perfume-organ",
+          "nameKo": "니치 향수 공방 조향 오르간 & 에센스 보틀",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tiered amphitheater-style walnut perfumer's organ shelf gleaming with dozens of amber glass essential-oil bottles and scent strips"
+        },
+        {
+          "id": "mo2k-c17-waxing-cart-spa",
+          "nameKo": "에스테틱 왁싱 워머 & 아로마 오일 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clean white two-tier beauty clinic rolling cart holding a dual wax-melter pot, wooden spatulas, and amber aroma bottles"
+        }
+      ]
+    },
+    "c17_b03": {
+      "title": "세탁소·코인빨래방·수선실·맞춤양복점 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-coin-washer-row",
+          "nameKo": "24시 코인빨래방 대형 드럼세탁기 2연식",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Side-by-side stainless-steel commercial laundromat front-loading giant drum washers with round glass portholes and coin slots"
+        },
+        {
+          "id": "mo2k-c17-coin-dryer-stack",
+          "nameKo": "코인빨래방 2단 스택형 대형 건조기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall stacked commercial laundromat stainless tumbler dryer unit with twin glowing digital timers and circular lint doors"
+        },
+        {
+          "id": "mo2k-c17-detergent-vend",
+          "nameKo": "빨래방 동전교환기 & 세제·바운스 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact pastel-blue laundromat wall vending machine dispensing single-use detergent pods, dryer sheets, and coin change"
+        },
+        {
+          "id": "mo2k-c17-laundry-fold-tbl",
+          "nameKo": "빨래방 빨래 개는 테이블 & 이동식 철제 바구니",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean oak-top laundromat folding table stacked with crisp folded sweaters beside a chrome rolling wire laundry cart"
+        },
+        {
+          "id": "mo2k-c17-dryclean-convey",
+          "nameKo": "동네 세탁소 자동 회전 옷걸이 컨베이어 랙",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Overhead dry-cleaner mechanized clothing rack densely hung with clear-plastic-wrapped pressed dress shirts, coats, and tag tickets"
+        },
+        {
+          "id": "mo2k-c17-steam-press-iron",
+          "nameKo": "세탁소 업소용 진공 스팀 다림질 프레스대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Professional dry-cleaner industrial ironing table with suspended heavy chrome steam iron, boiler tank, and sleeve buck"
+        },
+        {
+          "id": "mo2k-c17-tailor-sewing",
+          "nameKo": "수선실·양복점 공업용 본봉 재봉틀 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial white Juki-style heavy-duty tailor sewing machine inset into a laminated worktable with tall spool thread stand and foot pedal"
+        },
+        {
+          "id": "mo2k-c17-tailor-cutting",
+          "nameKo": "맞춤양복점 원단 재단 테이블 & 재단가위·패턴",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide bespoke tailor worktable unrolled with navy tweed suiting wool, yellow measuring tape, chalk, pattern paper, and brass shears"
+        },
+        {
+          "id": "mo2k-c17-tailor-mannequin",
+          "nameKo": "양복점 린넨 재단 마네킹 & 원단 샘플북 선반",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Beige linen dressmaker's torso form pinned with a basted tailored jacket beside a wooden shelf of rolled wool fabric bolts"
+        },
+        {
+          "id": "mo2k-c17-shoe-repair-bnch",
+          "nameKo": "구두수선방 굽갈이 그라인더 & 가죽 수선대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional cobbler's leather-repair workbench equipped with a belt finishing grinder, iron shoe last, polish tins, and leather loafers"
+        }
+      ]
+    },
+    "c17_b04": {
+      "title": "사진관·셀프포토부스·촬영 스튜디오 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-photo-backdrop",
+          "nameKo": "사진관 호리존 롤스크린 배경지 스탠드",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Photo studio heavy tripod crossbar system unrolling a smooth seamless sky-blue paper backdrop curving cleanly onto the studio floor"
+        },
+        {
+          "id": "mo2k-c17-softbox-strobe",
+          "nameKo": "촬영 스튜디오 팔각 소프트박스 스트로보 조명",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall black aluminum C-stand supporting a large octagonal studio strobe softbox diffuser angled gently downward"
+        },
+        {
+          "id": "mo2k-c17-tripod-cinema",
+          "nameKo": "스튜디오 시네마 카메라 삼각대 & 모니터",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Professional matte-box cinema video camera with telephoto lens and bright top field monitor mounted on a sturdy fluid-head tripod"
+        },
+        {
+          "id": "mo2k-c17-self-photo-booth",
+          "nameKo": "인생네컷·셀프 즉석사진 포토부스 기기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Trendy pastel-pink and cream Korean 4-cut self-photo booth kiosk with striped fabric curtain doorway, illuminated logo, and print slot"
+        },
+        {
+          "id": "mo2k-c17-photo-prop-rack",
+          "nameKo": "셀프사진관 선글라스·머리띠 소품 거울대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Fun photo-booth prep station with round LED vanity mirror, hair straightener, funky sunglasses, and animal-ear headbands on pegs"
+        },
+        {
+          "id": "mo2k-c17-reflector-cstand",
+          "nameKo": "스튜디오 은반사판·디퓨저 C스탠드 세트",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Chrome studio C-stand weighted with a sandbag holding a tilted silver-white oval photo light reflector disc"
+        },
+        {
+          "id": "mo2k-c17-darkroom-enlarge",
+          "nameKo": "필름 사진관 암실 확대기 & 현상 트레이 대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Analog film darkroom workbench with tall column photo enlarger, red safelight glow, developing trays, and hanging negative strips"
+        },
+        {
+          "id": "mo2k-c17-photo-retouch-pc",
+          "nameKo": "사진관 보정·인화 듀얼 모니터 & 포토프린터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Color-calibrated photo studio editing desk with hooded wide-gamut monitor, pen tablet, and wide-format ink photo printer"
+        },
+        {
+          "id": "mo2k-c17-camera-dry-cab",
+          "nameKo": "스튜디오 카메라·망원렌즈 전자 제습보관함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Matte-black glass-door electronic camera dry-cabinet with glowing humidity gauge neatly displaying DSLR bodies and white zoom lenses"
+        },
+        {
+          "id": "mo2k-c17-chroma-greenscr",
+          "nameKo": "영상 스튜디오 크로마키 그린스크린 월",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Taut bright chroma-key emerald green studio backdrop frame with clean corner tracking crosses and floor edge sweep"
+        }
+      ]
+    },
+    "c17_b05": {
+      "title": "방송국 뉴스스튜디오·라디오·유튜브 1인방송 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-news-anchor-desk",
+          "nameKo": "방송국 뉴스 스튜디오 LED 커브드 앵커 데스크",
+          "w": 5,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Broadcast TV newsroom curved glass-and-navy illuminated anchor desk with glowing cyan trim, twin laptops, cue scripts, and desk mics"
+        },
+        {
+          "id": "mo2k-c17-broadcast-cam-pd",
+          "nameKo": "방송국 페데스탈 스튜디오 카메라 & 프롬프터",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Heavy wheeled studio television broadcast camera with box zoom lens, angled glass teleprompter hood, and glowing red ON-AIR tally light"
+        },
+        {
+          "id": "mo2k-c17-radio-dj-desk",
+          "nameKo": "라디오 보이는 방송부스 DJ 원형 테이블 & 마이크암",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Broadcast radio studio table fitted with dual articulated boom condenser mics, red pop filters, studio headphones, and mixing fader bay"
+        },
+        {
+          "id": "mo2k-c17-onair-sign-wall",
+          "nameKo": "방송·녹음실 빨간 'ON AIR' 네온 사인박스",
+          "w": 2,
+          "h": 1,
+          "formClass": "B",
+          "brief": "Classic illuminated broadcast studio metal light-box wall sign glowing bright crimson with crisp 'ON AIR' lettering"
+        },
+        {
+          "id": "mo2k-c17-switcher-control",
+          "nameKo": "방송국 부조정실(주조) 멀티뷰 모니터 & 스위처",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "TV production control-room console packed with rainbow-lit live video switcher buttons beneath a 6-grid multiview preview monitor wall"
+        },
+        {
+          "id": "mo2k-c17-streamer-setup",
+          "nameKo": "유튜브·치치직 1인 방송 풀세팅 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "RGB-lit creator livestreaming desk with dual monitors, key-light panel, boom podcast mic, stream-deck keypad, and webcam"
+        },
+        {
+          "id": "mo2k-c17-boom-mic-crane",
+          "nameKo": "촬영장 오디오 붐마이크 & 이동식 사운드카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Film-set rolling audio mixer cart holding a multi-track recorder alongside a tall extended furry-windscreen shotgun boom pole"
+        },
+        {
+          "id": "mo2k-c17-director-chair-cl",
+          "nameKo": "촬영장 감독 의자 & 슬레이트(클래퍼보드) 스탠드",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Classic folding black-canvas film director's chair next to a wooden crate holding a striped black-and-white cinema clapperboard and megaphone"
+        },
+        {
+          "id": "mo2k-c17-podcast-sofa-set",
+          "nameKo": "유튜브 토크쇼·팟캐스트 2인 체어 & 사이드마이크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm podcast talk-show interview set with two caramel leather armchairs, low wood table with mugs, and dual floor-stand studio mics"
+        },
+        {
+          "id": "mo2k-c17-acoustic-foam-wl",
+          "nameKo": "스튜디오 우드 디퓨저 & 방음 흡음패널 벽체",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Studio acoustic treatment wall module combining geometric dark-grey wedge foam tiles and warm vertical slatted oak sound diffusers"
+        }
+      ]
+    },
+    "c17_b06": {
+      "title": "녹음실·믹싱스튜디오·밴드 합주실 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-mixing-console",
+          "nameKo": "녹음실 대형 32채널 아날로그 믹싱 콘솔 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Flagship SSL-style recording studio analog mixing console packed with rows of motorized faders, glowing VU meters, and studio monitors"
+        },
+        {
+          "id": "mo2k-c17-vocal-booth-gl",
+          "nameKo": "방음 유리문 1인 보컬 녹음 부스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Soundproof wood-and-glass studio vocal isolation booth with acoustic foam interior and visible suspended condenser microphone inside"
+        },
+        {
+          "id": "mo2k-c17-drum-kit-rock",
+          "nameKo": "합주실 5기통 어쿠스틱 드럼 풀세트",
+          "w": 4,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Full band-rehearsal 5-piece deep-crimson acoustic drum kit with gleaming brass crash/ride cymbals, snare, bass drum, and stool"
+        },
+        {
+          "id": "mo2k-c17-guitar-amp-stack",
+          "nameKo": "밴드 합주실 마샬형 진공관 기타 앰프 풀스택",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic black-tolex and gold-trim guitar amplifier head stacked atop twin 4x12 speaker cabinets with coiled instrument cable"
+        },
+        {
+          "id": "mo2k-c17-synth-stand-2t",
+          "nameKo": "작곡실 2단 신디사이저·MIDI 마스터키보드 스탠드",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Two-tier black A-frame keyboard stand holding an 88-key digital stage piano below and a glowing modular analog synthesizer above"
+        },
+        {
+          "id": "mo2k-c17-guitar-rack-5",
+          "nameKo": "녹음실 일렉·베이스·통기타 5구 멀티 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Padded studio multi-guitar floor rack holding five colorful electric, sunburst acoustic, and bass guitars side by side"
+        },
+        {
+          "id": "mo2k-c17-outboard-rack-eq",
+          "nameKo": "마스터링실 아웃보드 랙(컴프레서·진공관 EQ)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "19-inch studio oak equipment rack stacked with glowing warm amber VU-meter tube compressors, patchbays, and power conditioner"
+        },
+        {
+          "id": "mo2k-c17-dj-turntable-bth",
+          "nameKo": "디제잉 스튜디오 듀얼 턴테이블·CDJ 부스",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern DJ rehearsal console table fitted with twin glowing jog-wheel CDJ decks, 4-channel club mixer, and coiled DJ headphones"
+        },
+        {
+          "id": "mo2k-c17-vinyl-crate-rack",
+          "nameKo": "음악작업실 LP 바이닐 레코드 수납장 & 턴테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Mid-century walnut vinyl-collector credenza packed with colorful record sleeves and topped with a dust-cover hi-fi turntable"
+        },
+        {
+          "id": "mo2k-c17-pa-speaker-pair",
+          "nameKo": "합주실 스탠드 PA 스피커 & 플로어 모니터",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tripod-mounted matte-black concert PA loudspeaker beside an angled floor wedge vocal monitor speaker"
+        }
+      ]
+    },
+    "c17_b07": {
+      "title": "도예공방·목공방·가죽·금속공예 작업실 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-pottery-wheel",
+          "nameKo": "도예공방 전동 물레 & 흙 반죽 그릇",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Ceramic studio electric potter's wheel with splash pan holding a freshly thrown wet terracotta clay vase, sponge, and wooden stool"
+        },
+        {
+          "id": "mo2k-c17-ceramic-kiln",
+          "nameKo": "도예공방 대형 전기 도자기 가마(킬른)",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Octagonal brushed-steel electric pottery kiln with hinged firebrick lid, digital temperature controller, and stacked kiln shelves"
+        },
+        {
+          "id": "mo2k-c17-pottery-dry-rack",
+          "nameKo": "도예공방 초벌 도자기 건조 원목 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open pine pottery-studio drying rack shelves crowded with handmade mugs, bowls, celadon pitchers, and unfired bisque vases"
+        },
+        {
+          "id": "mo2k-c17-woodwork-bench",
+          "nameKo": "목공방 원목 바이스 작업대 & 대패·끌 세트",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy solid-beech carpenter's workbench with front wood vise, hand planes, chisels, mallet, and curled golden wood shavings"
+        },
+        {
+          "id": "mo2k-c17-table-saw-wood",
+          "nameKo": "목공방 테이블쏘(원형톱 기계) & 집진 호스",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Industrial cast-iron cabinet woodworking table saw with gleaming circular blade, rip fence, safety guard, and sawdust exhaust hose"
+        },
+        {
+          "id": "mo2k-c17-lumber-rack-wall",
+          "nameKo": "목공방 각재·합판 원목 자재 적재 랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy workshop wall lumber rack neatly storing stacked walnut, oak, and birch planks of varying widths and grain tones"
+        },
+        {
+          "id": "mo2k-c17-leather-craft-tb",
+          "nameKo": "가죽공방 가죽 재단대 & 치즐·염료 작업 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Artisan leathercraft bench covered with a green cutting mat, rolled vegetable-tanned saddle hides, brass rivets, and stitching pony"
+        },
+        {
+          "id": "mo2k-c17-jewelry-bench",
+          "nameKo": "금속·반지공방 귀금속 세공대 & 토치·집진판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Jeweler's cutout wooden bench with leather catch tray, miniature gas torch, ring mandrel, loupe, and silver wire spools"
+        },
+        {
+          "id": "mo2k-c17-glass-lampwork",
+          "nameKo": "유리·스테인드글라스 공방 색유리 랙 & 인두대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stained-glass studio workbench with vertical slot rack of jewel-toned colored glass sheets, copper foil roll, and soldering iron"
+        },
+        {
+          "id": "mo2k-c17-3d-print-farm",
+          "nameKo": "메이커스페이스 3D 프린터 2대 & 필라멘트 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Modern fab-lab workbench running two enclosed glass-front 3D printers fed by colorful overhead PLA filament spools"
+        }
+      ]
+    },
+    "c17_b08": {
+      "title": "화실·웹툰작업실·꽃집(플라워숍)·베이킹클래스 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-artist-easel-oil",
+          "nameKo": "화실 대형 H형 원목 이젤 & 유화 캔버스",
+          "w": 2,
+          "h": 3,
+          "formClass": "C",
+          "brief": "Tall paint-flecked wooden H-frame studio artist easel supporting a half-painted vibrant canvas with wooden palette and brush jar"
+        },
+        {
+          "id": "mo2k-c17-paint-cart-art",
+          "nameKo": "화실 유화·아크릴 물감 랙 & 붓 세척 트롤리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rolling art-studio metal utility cart overflowing with rainbow paint tubes, mason jars of brushes, turpentine tin, and linen rags"
+        },
+        {
+          "id": "mo2k-c17-plaster-cast-sh",
+          "nameKo": "미술학원·화실 아그리파·비너스 석고상 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Art-atelier wooden display shelves holding classic white plaster drawing busts, geometric polyhedra, and stacked charcoal sketch pads"
+        },
+        {
+          "id": "mo2k-c17-webtoon-desk",
+          "nameKo": "웹툰·일러스트 작업실 대형 액정타블렛 데스크",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Pro comic-artist workstation featuring an angled 24-inch glowing pen-display drawing tablet, reference monitor, and articulated wooden figure"
+        },
+        {
+          "id": "mo2k-c17-flower-fridge",
+          "nameKo": "플라워숍 생화 유리 쇼케이스 냉장고",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall glass-door florist cooler display glowing softly over galvanized buckets brimming with fresh red roses, tulips, and sunflowers"
+        },
+        {
+          "id": "mo2k-c17-florist-wrap-tb",
+          "nameKo": "꽃집 꽃다발 포장 작업대 & 리본 롤 스탠드",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Rustic white-wood florist wrapping counter cluttered with kraft paper rolls, colorful satin ribbon spools, floral shears, and a finished bouquet"
+        },
+        {
+          "id": "mo2k-c17-flower-step-rack",
+          "nameKo": "꽃집 야외 3단 계단형 생화 양동이 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Stepped 3-tier iron florist display stand filled with zinc pails bursting with colorful daisies, lavender, and pastel hydrangeas"
+        },
+        {
+          "id": "mo2k-c17-candle-craft-tb",
+          "nameKo": "캔들·비누 공방 왁스 용해기 & 실리콘 몰드 대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cozy DIY candle-making studio table with stainless wax pouring pitcher, pastel handmade pillar candles, dried flowers, and fragrance jars"
+        },
+        {
+          "id": "mo2k-c17-baking-class-is",
+          "nameKo": "쿠킹·베이킹 공방 4인 원목 아일랜드 조리대",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Bright baking-class wooden island table set with marble pastry boards, stand mixer, rolling pins, whisks, and dusted flour bowls"
+        },
+        {
+          "id": "mo2k-c17-calligraphy-desk",
+          "nameKo": "캘리그라피·서예 공방 화선지·먹·붓걸이 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Serene calligraphy workshop table spread with felt pad, white rice paper, black inkstone, brass paperweight, and wooden brush-hanger rack"
+        }
+      ]
+    },
+    "c17_b09": {
+      "title": "인쇄소·문구출력실·복사방·인테리어 쇼룸 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-plotter-printer",
+          "nameKo": "출력소·설계사무소 대형 도면 플로터 프린터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide-format architectural plotter printer on wheeled stand outputting a crisp blue-line building blueprint into a fabric catch basket"
+        },
+        {
+          "id": "mo2k-c17-pro-press-copy",
+          "nameKo": "인쇄소 고속 디지털 인쇄기 & 제본 피니셔",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Long commercial print-shop production digital press with multi-tray paper feeders, touch console, and booklet stapler finisher"
+        },
+        {
+          "id": "mo2k-c17-paper-guillotine",
+          "nameKo": "인쇄소 대형 종이 재단기(기요틴 커터)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy industrial light-grey print-shop electric paper-stack guillotine cutter with orange safety shield and stacked white reams"
+        },
+        {
+          "id": "mo2k-c17-binding-station",
+          "nameKo": "복사방 스프링 제본기·코팅기 작업 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Copy-shop finishing table equipped with a spiral coil punch binder, thermal pouch laminator, and neat bins of colored binding spines"
+        },
+        {
+          "id": "mo2k-c17-paper-swatch-wl",
+          "nameKo": "디자인 스튜디오 색지·종이 샘플 벽면 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graphic-design studio tall cubby wall neatly organized with gradient-sorted pastel and vivid cardstock paper reams"
+        },
+        {
+          "id": "mo2k-c17-architect-model",
+          "nameKo": "건축설계사무소 백색 건축 모형 & 커팅 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Architect's studio table showcasing an intricate white foamcore modern skyscraper scale model surrounded by scale rulers and X-Acto knives"
+        },
+        {
+          "id": "mo2k-c17-tile-sample-rack",
+          "nameKo": "인테리어 쇼룸 대리석·타일·마루 자재 샘플랙",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Interior-design showroom sliding display rack showcasing vertical sample boards of herringbone oak, terrazzo, and veined marble"
+        },
+        {
+          "id": "mo2k-c17-paint-mixer-shop",
+          "nameKo": "페인트숍 자동 조색기 & 컬러칩 팬톤 월",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Paint-store automated tinting dispenser machine flanked by a vibrant rainbow wall of hundreds of paint color-chip swatches"
+        },
+        {
+          "id": "mo2k-c17-frame-shop-wall",
+          "nameKo": "표구·액자공방 원목 프레임 코너샘플 보드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Custom framing-shop wall display board lined with angled L-shaped corner samples of gold, walnut, oak, and matte-black picture frames"
+        },
+        {
+          "id": "mo2k-c17-sign-vinyl-cut",
+          "nameKo": "간판·시트지 공방 대형 커팅플로터 & 아크릴 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Signmaker's studio vinyl roll-cutter plotter feeding bright yellow adhesive lettering film beside stacked colorful acrylic sheets"
+        }
+      ]
+    },
+    "c17_b10": {
+      "title": "악기점·서점공방·열쇠·시계수리·생활서비스 10종",
+      "items": [
+        {
+          "id": "mo2k-c17-watchmaker-desk",
+          "nameKo": "시계수리점 정밀 시계작업대 & 루페·부품함",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "High-rimmed wooden watchmaker's repair bench with articulated task lamp, green bench mat, tiny screwdriver carousel, and watch movement"
+        },
+        {
+          "id": "mo2k-c17-key-cutter-booth",
+          "nameKo": "열쇠·도장방 열쇠복제기 & 만능 키블랭크 벽면",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Locksmith counter with mechanical brass key-duplicating machine in front of a dense pegboard glittering with rows of silver and gold blank keys"
+        },
+        {
+          "id": "mo2k-c17-phone-repair-bn",
+          "nameKo": "스마트폰·노트북 사설수리점 전자현미경 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Electronics repair bench with ESD blue silicone mat, binocular soldering microscope, hot-air rework station, and opened smartphone"
+        },
+        {
+          "id": "mo2k-c17-instrument-wall",
+          "nameKo": "낙원상가형 악기점 기타·바이올린 벽면 쇼룸",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Warm-wood music shop slatwall gallery neatly hanging a gleaming lineup of electric guitars, acoustic dreadnoughts, and violins"
+        },
+        {
+          "id": "mo2k-c17-optical-lens-lab",
+          "nameKo": "안경원 검안실 자동 굴절검사기(검안기)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Optometrist examination table mounting a crisp white auto-refractor eye-test machine with chin rest and optical lens trial case"
+        },
+        {
+          "id": "mo2k-c17-optical-display",
+          "nameKo": "안경원 조명 유리 안경테 진열장 & 거울",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern eyewear boutique lit wooden display tower holding rows of trendy eyeglasses and sunglasses with integrated try-on mirror"
+        },
+        {
+          "id": "mo2k-c17-fortune-tarot-tb",
+          "nameKo": "홍대 타로·사주카페 벨벳 테이블 & 크리스탈볼",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Atmospheric deep-indigo velvet-draped tarot reading table spread with golden-backed tarot cards, glowing crystal orb, and brass candle"
+        },
+        {
+          "id": "mo2k-c17-stamp-engraver",
+          "nameKo": "도장·인장 공방 레이저 각인기 & 목재 도장 진열",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Compact craft desktop laser-engraver box next to a glass tray of carved wooden seal stamps and crimson ink pads"
+        },
+        {
+          "id": "mo2k-c17-drone-repair-tb",
+          "nameKo": "드론·RC카 공방 정비 테이블 & 배터리 충전대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hobby-tech workshop table displaying a quadcopter drone under maintenance, spare propellers, RC controller, and balance charger"
+        },
+        {
+          "id": "mo2k-c17-antique-clock-wl",
+          "nameKo": "시계·골동품 공방 벽시계·괘종시계 진열 코너",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charming clock-shop wooden display corner featuring a tall walnut pendulum grandfather clock flanked by vintage brass wall clocks"
+        }
+      ]
+    }
+  }
+}

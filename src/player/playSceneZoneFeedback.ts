@@ -4,6 +4,7 @@ import { stampEmeraldSurface } from "@/player/emeraldSurfaces";
 import type { RuntimeEventView } from "@/project/runtimeEventState"
 import type { PlaySceneContext } from "@/player/playSceneTypes";
 import { footprintBounds, footprintContains } from "@/project/footprint";
+import { inBounds, isPassable } from "@/project/collision";
 import { resolvePlayerBody } from "@/project/playerFootprint";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { fieldGuidesOn, objectiveShown, promptTargetName } from "@/player/objectiveTarget";
@@ -174,7 +175,13 @@ export function syncPlaySceneZoneFeedback(
   });
   feedback.model = update.model;
   // 목표 꼬리의 「<맵> 입구: <자리>」 는 그 맵에 들어선 뒤에는 틀린 말이다 — 지금 맵에서 읽는 글로 보인다(objectiveTextOnMap).
-  const view = objectiveViewOnMap(scene, feedback, update.view);
+  const baseView = objectiveViewOnMap(scene, feedback, update.view);
+  // 자동 지역명 표지판(autoLocationBanner)이 켜져 있으면 같은 자리에 겹치는 구형 지역 배너를 숨긴다.
+  const project = store.getCurrent();
+  const autoBannerOn = project.system.autoLocationBanner ?? (project.system.monsterCollection === true);
+  const hasAutoBanner = Boolean(host?.querySelector('[data-testid="auto-location-banner"]'));
+  const sameMapBanner = Boolean(autoBannerOn && baseView.banner && scene.map?.name && baseView.banner.trim() === scene.map.name.trim());
+  const view = (hasAutoBanner || sameMapBanner) && baseView.banner ? { ...baseView, banner: null } : baseView;
   feedback.dom?.render(view, update.effects);
   // 안내를 먼저 놓는다 — 목표 창은 안내(다른 HUD)를 피해 자리를 고른다.
   if (host && feedback.dom && view.prompt && !view.suppressed) placePrompt(scene, feedback, host, view.prompt);
@@ -495,7 +502,11 @@ function facingPrompt(scene: ZoneFeedbackScene): string | null {
   const target = promptForEvent(faced) ? faced
     : events.find((event) => event.page?.interaction?.kind === "hiding" && Math.abs(event.x - scene.tileX) + Math.abs(event.y - scene.tileY) === 1)
       // 정면에 없으면 Z 가 실제로 열 곁의 대상(performAction 과 같은 고르기)을 알려 준다.
-      ?? pickNearbyActionTarget(events, scene.tileX, scene.tileY, { front: { x: targetX, y: targetY }, usable: (view) => promptForEvent(view) !== null })?.view
+      ?? pickNearbyActionTarget(events, scene.tileX, scene.tileY, {
+        front: { x: targetX, y: targetY },
+        usable: (view) => promptForEvent(view) !== null,
+        isCellBlocked: scene.map ? (x, y) => !inBounds(scene.map!, x, y) || !isPassable(store.getCurrent(), scene.map!, x, y) : undefined,
+      })?.view
       ?? faced;
   const label = promptForEvent(target);
   return rememberPrompt(scene.session, label && target ? `${(scene.session as { currentMapId?: string }).currentMapId ?? ""}:${target.event.id}:${target.pageId ?? ""}:${label}` : null) ? namedPrompt(scene, target, label) : null;
@@ -540,7 +551,7 @@ function namedPrompt(scene: ZoneFeedbackScene, target: RuntimeEventView | undefi
   const project = store.getCurrent();
   const map = scene.map;
   const tile = map ? objectClusterAt(project, map, target.x, target.y)?.label : undefined;
-  const name = promptTargetName(project, target, label, tile);
+  const name = promptTargetName(project, target, label, tile, scene.session.partyActorIds);
   return name ? `${label} · ${name}` : label;
 }
 

@@ -16,6 +16,7 @@ export const COMMAND_KINDS = [
   "choices",
   "presentItem",
   "fork",
+  "chance",
   "wait",
   "inputWait",
   "inputNumber",

@@ -63,7 +63,7 @@ export function normalizeHudWidget(value: unknown, index = 0): HudWidget {
     kind: choice(raw.kind, HUD_KINDS, "gauge"), source: choice(raw.source, HUD_SOURCES, "hp"),
     label: typeof raw.label === "string" ? raw.label.slice(0, 60) : "체력",
     shape: choice(raw.shape, HUD_SHAPES, "bar"), anchor: choice(raw.anchor, HUD_ANCHORS, "top-left"),
-    x: number(raw.x, 10, 0, 1920), y: number(raw.y, 10, 0, 1080), width: number(raw.width, 90, 8, 640), height: number(raw.height, 30, 8, 480),
+    x: number(raw.x, 10, 0, 1920), y: number(raw.y, 10, 0, 1080), width: number(raw.width, 116, 8, 640), height: number(raw.height, 36, 8, 480),
     color: typeof raw.color === "string" && /^#[\da-f]{6}$/i.test(raw.color) ? raw.color : "#e5c878",
     panel: choice(raw.panel, HUD_PANELS, "none"),
     condition: choice(raw.condition, HUD_CONDITIONS, "always"),

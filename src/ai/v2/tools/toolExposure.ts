@@ -10,7 +10,9 @@
 //      광고하는 스키마만 느슨해지고, 실제 검증은 v1 레지스트리(runToolDefinition validateArgs)가 원래 스키마로 한다 — 받던 인자는 계속 받는다.
 // 실행기(scripts/lib/piAgentRuntime.ts)는 env.declareTool 로 실은 도구를 다음 모델 호출부터 선언하고, 이름만 부른 호출은 options.v2.lazyTool 로 이 사본을 찾는다.
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
+import { isParallelWrapperToolName, PARALLEL_WRAPPER_REJECTION_HINT_EN } from "@/ai/parallelToolCallUnpack";
 import { getTool } from "@/editor/tools/toolRegistry";
+import { TILESET_REFERENCE_READ_TOOLS, TILESET_REFERENCE_TILE_CHOOSERS } from "@/editor/tools/tilesetReferenceTools";
 import { DB_UPSERT_TOOLS } from "@/editor/tools/dbUpsertEnvelope";
 import { stripDeep } from "@/ai/piAgent/cliContextBudget";
 import type { Project } from "@/project/types";
@@ -33,10 +35,11 @@ import { fastApplyTurn } from "../turn/fastApply";
 export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "get_event", "find_events", "get_database_records", "get_story_state", "find_switch_usage", "list_endings", "read_npc_layout",
   "list_npc_graphics", "list_resources", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area",
+  "read_village_canvas_catalog", "lay_village_canvas",
   "move_event", "remove_event", "patch_event_page", "add_event_page", "upsert_event", "run_scene_test",
-  "create_transfer_pair", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
-  "simulate_battle", "upsert_actor", "generate_character_appearance", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
-  "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
+  "create_transfer_pair", "lock_door", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
+  "simulate_battle", "upsert_actor", "generate_character_appearance", "generate_battle_backdrop", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
+  "get_opening", "get_opening_direction", "preview_opening_animatic", "review_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "make_opening_storybook", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
   "inspect_opening_timeline", "set_opening_caption", "author_forest_route",
   // 지형 감사·복구·오토타일 다듬기 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도구(kits:['terrain'] 선언 시 즉시 상단에 노출 — 미선언 게임 요청에는 실리지 않는다).
   "audit_terrain", "repair_terrain", "polish_terrain",
@@ -53,8 +56,8 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
  * 필요하면 load_tools 로 싣는다(구성기 세계의 장소 짓기 동사가 이미 그렇게 간다). 재는 법: openwiki/assistant-v2.md 「게임 하나 요청의 처음 목록」.
  */
 const WHOLE_GAME_LATER: ReadonlySet<string> = new Set([
-  "edit_place", "make_place", "set_project_settings", "upsert_event", "set_opening", "upsert_actor",
-  "add_scene", "draw_object", "place_object", "dungeon_parts", "set_start_position", "place_chest", "furnish_outdoor_area",
+  "edit_place", "set_project_settings", "upsert_event", "set_opening", "upsert_actor",
+  "add_scene", "place_object", "dungeon_parts", "set_start_position", "place_chest", "furnish_outdoor_area",
   "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
 ]);
 /** 게임 하나 요청에는 요청 묶음 밖이라도 처음부터 싣는다 — list_endings 는 잇는 턴 10번에 10번 불렸다(167자). */
@@ -71,7 +74,9 @@ const WHOLE_GAME_FIRST_BUILD: ReadonlySet<string> = new Set(["set_world_canon"])
  */
 const WHOLE_GAME_REPAIR: ReadonlySet<string> = new Set([
   "todo", "ask_user", "get_event", "find_events", "inspect", "find_switch_usage", "get_story_state", "get_database_records", "read_npc_layout", "run_scene_test", "list_endings",
-  "patch_event_page", "move_event", "remove_event", "restore_event", "declare_story_flag", "set_objective", "set_field_hud", "define_ending", "generate_art", "generate_character_appearance",
+  "create_transfer_pair", "lock_door", "add_event", "add_event_page",
+  "patch_event_page", "move_event", "remove_event", "restore_event", "declare_story_flag", "set_objective", "set_field_hud", "define_ending", "generate_art", "generate_character_appearance", "generate_battle_backdrop", "author_pixel_art", "stamp_tileset_object",
+  "get_opening", "edit_opening", "preview_opening_animatic", "review_opening", "recommend_opening_engine", "compose_3d_opening", "compose_opening", "author_opening_stage", "make_opening_storybook", "set_title_screen",
   "stamp_object", "find_empty_ground", "list_resources", "list_spatial_designs",
 ]);
 /** 청사진의 단계마다 지은 이벤트가 적혀 있나(GameBlueprintStep.built — build_blueprint_path 가 적는다). 하나라도 비면 아직 짓는 턴이다. */
@@ -233,8 +238,10 @@ export const loadedSchema = (tool: PiToolShape): string => `- ${tool.name}: ${to
 /** 버들항 칩셋으로만 짓는 도구 — 구성기 세계의 게임에는 싣지 않는다. */
 const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"]);
 
-/** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 6.5천 자)을 더해 4만 자 안에 든다. */
-const SMALL_TOOL_CHARS = 32_500;
+/** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 6.5천 자)을 더해 4만 자 안에 든다(#5503 확률 명령 스키마 +250자 반영). */
+const SMALL_TOOL_CHARS = 32_750;
+/** 오프닝 단독/편집 턴은 6대 패러다임 핵심 도구(compose_opening·compose_3d_opening·author_opening_stage·make_opening_storybook·review_opening)가 한꺼번에 실려야 특정 도구 쏠림이 없다. */
+const OPENING_SMALL_TOOL_CHARS = 48_000;
 const FAST_REGION_TOOL_CHARS = 72_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "build_region_place", "create_transfer_pair", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
@@ -245,13 +252,19 @@ const REGION_DIRECT_UP_FRONT: readonly string[] = [
   "list_spatial_designs", "stamp_object", "tile_erase", "show_map_region", "find_empty_ground", "furnish_outdoor_area",
   "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain", "read_relief", "check_relief", "inspect_terrain",
   "read_tileset_reference", "lay_beodeul_grass", "place_props", "paint_road", "paint_tiles", "set_tile_passability", "fill_region", "fill_region_wfc", "create_transfer_pair",
-  "find_events", "upsert_event", "remove_event", "store_search", "store_install", "draw_object",
+  "find_events", "upsert_event", "remove_event", "store_search", "store_install",
   "move_object", "dress_room", "place_npc", "add_people", "add_event",
   "list_tileset_references", "read_tileset_reference", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];
 function parseArchetypeRecommendedTools(task: string): string[] {
-  const m = /\(권장 도구:\s*([^)\n]+)\)/u.exec(task);
-  return m ? m[1]!.split(",").map((s) => s.trim()).filter(Boolean) : [];
+  const marker = "(권장 도구:";
+  const start = task.indexOf(marker);
+  if (start < 0) return [];
+  const rest = task.slice(start + marker.length);
+  const end = rest.indexOf(")");
+  const nl = rest.indexOf("\n");
+  if (end < 0 || (nl >= 0 && nl < end)) return [];
+  return rest.slice(0, end).split(",").map((s) => s.trim()).filter(Boolean);
 }
 /** 앞(급한 것)부터 상한 안에 드는 도구 이름 — 안 드는 것은 건너뛰고 필요할 때 싣는다. */
 function withinSmallBudget(ordered: readonly PiToolShape[], maxChars = SMALL_TOOL_CHARS): Set<string> {
@@ -268,6 +281,16 @@ function withinSmallBudget(ordered: readonly PiToolShape[], maxChars = SMALL_TOO
   return keep;
 }
 
+/** 생성형 일러스트/CG/배경(generate_art)이 유용한 주제들 — canGenerateImages 일 때 일반 수정 턴에서도 처음부터 싣는다. */
+const ART_GEN_TOPICS: ReadonlySet<string> = new Set(["opening", "ending", "gameOver", "scene", "flashback", "staging", "battle", "boss"]);
+const wantsArtVerb = (intent: ReturnType<typeof classifyRequest>, openingCg: boolean): boolean =>
+  intent.wholeGame
+  || (openingCg && (
+    !!intent.turn.kits?.includes("art_gen")
+    || !!intent.turn.kits?.includes("opening")
+    || intent.topics.some((t) => ART_GEN_TOPICS.has(t))
+  ));
+
 /** 선언이 바랄 때만 처음부터 싣는 v2 동사 — 동사는 늘 지어지고(verbs.ts), 선언이 없거나 바라지 않으면 필요할 때 싣는다. */
 export const DECLARED_VERBS: ReadonlySet<string> = new Set(["make_game", "add_boss_encounter", "add_ending_scene", "author_puzzle_chain", "generate_art", "read_specs", "build_places"]);
 /** 이 선언(과 프로젝트 상태)이 그 동사를 처음부터 바라나 — 노출 단계와 선언 뒤 싣기(turn/declare.ts)가 같은 답을 쓴다. */
@@ -278,7 +301,7 @@ export function declaredVerbWanted(name: string, intent: ReturnType<typeof class
     case "add_ending_scene": return intent.ending;
     // 변주 카드 구조 축이 이름 댄 동사는 선언에 없어도 싣는다 — 카드가 «author_puzzle_chain 으로 지어라» 하는데 동사가 없으면 따를 수 없다.
     case "author_puzzle_chain": return intent.puzzle || (gameVariation(project, projectKey, task).variation?.structure?.tools ?? []).includes(name);
-    case "generate_art": return intent.wholeGame || (openingCg && intent.topics.includes("opening"));
+    case "generate_art": return wantsArtVerb(intent, openingCg);
     case "read_specs": return lean;
     // 세계 짓기는 이 게임에 세계가 있을 때만 처음부터 — 선언 전에는 세계를 고르지 않는다(request/world.ts), 선언 뒤 다시 잴 때 든다.
     case "build_places": return !!worldForRequest(project, projectKey, task);
@@ -308,6 +331,12 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const hideForOpeningPolicy = (name: string): boolean => !openingPolicy.canGenerateImages && !intent.wholeGame && name === "generate_art";
   const lean = leanPromptFor(env.ctx.project, task);
   const fastRegion = fastApplyTurn(task, env.ctx.project);
+  // 구성기 세계(composedWorld)에서도 야외 캔버스 직접 설계(Track C: make_place + spec.villageCanvas)를 바로 쓸 수 있게 make_place 는 처음부터 싣는다.
+  const isPlaceLazy = (name: string): boolean => {
+    if (!PLACE_BUILD_VERBS.has(name)) return false;
+    if (lean || fastRegion) return true;
+    return composedWorld && name !== "make_place";
+  };
   const placeLazy = lean || composedWorld || fastRegion;
   // 선택 영역 직행 턴: 권장 도구(구조화된 «(권장 도구: …)» 표지)·고정 영역 묶음을 처음부터 싣고 — 요청 낱말로 도구를 고르지 않는다(나머지는 load_tools) — 전체 맵 재작성 동사(make_place·write_blueprint)는 뒤로 뺀다.
   const regionNames = fastRegion
@@ -322,18 +351,27 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   // 실측(2026-11-11): 「이 NPC를 두 칸 왼쪽으로 옮겨 줘」에 도구 43개·9.7만 자가 처음부터 실렸고 첫 도구가 write_blueprint 였다.
   // 소리만 바라는 선언(scope audio): 맵 보기·묻기와 소리 묶음만 처음부터 — 맵·이벤트 쓰기 동사는 필요할 때 싣는다(동사는 늘 지어진다).
   const audioNames = intent.audio.only && !intent.wholeGame ? ["inspect", "ask_user", ...intent.tools.extra] : undefined;
-  const orderedNames = regionNames ?? audioNames ?? (lean && !intent.wholeGame && intent.scope !== "audio" ? intent.smallTools : undefined);
+  const artVerbInSmall = openingPolicy.allowGeneratedOpeningCg && wantsArtVerb(intent, true);
+  const smallNames = lean && !intent.wholeGame && intent.scope !== "audio"
+    ? (artVerbInSmall ? [...new Set(["generate_art", ...intent.smallTools])].slice(0, 18) : intent.smallTools)
+    : undefined;
+  const orderedNames = regionNames ?? audioNames ?? smallNames;
   const order = orderedNames ? new Map(orderedNames.map((name, i) => [name, i] as const)) : undefined;
   if (order) tools = [...tools].sort((x, y) => (order.get(x.name) ?? order.size) - (order.get(y.name) ?? order.size));
-  const small = order && withinSmallBudget(tools.filter((t) => order.has(t.name) && !hideForOpeningPolicy(t.name)), fastRegion ? FAST_REGION_TOOL_CHARS : SMALL_TOOL_CHARS);
+  const smallBudget = fastRegion
+    ? FAST_REGION_TOOL_CHARS
+    : intent.topics.includes("opening")
+      ? OPENING_SMALL_TOOL_CHARS
+      : SMALL_TOOL_CHARS;
+  const small = order && withinSmallBudget(tools.filter((t) => order.has(t.name) && !hideForOpeningPolicy(t.name)), smallBudget);
   // 게임 하나: 청사진의 단계가 다 지어져 있으면 잇는 턴(고치는 도구만 처음부터), 아니면 짓는 턴(안 쓰는 것 · 드물게 쓰는 큰 것만 뒤로). 요청 글이 아니라 프로젝트 상태로 가른다.
   const repairTurn = intent.wholeGame && pathBuilt(env.ctx.project);
   const later = (name: string) => repairTurn ? !WHOLE_GAME_REPAIR.has(name) : intent.wholeGame && WHOLE_GAME_LATER.has(name);
   // 뒤로 돌린 v2 동사도 load_tools 설명의 앞쪽 목록(이름 — 한 줄 뜻)에 든다.
   const offeredSet = new Set([
     ...intent.tools.extra,
-    ...(openingPolicy.allowGeneratedOpeningCg && intent.topics.includes("opening") ? ["generate_art"] : []),
-    ...(placeLazy ? PLACE_BUILD_VERBS : []),
+    ...(wantsArtVerb(intent, openingPolicy.allowGeneratedOpeningCg) ? ["generate_art"] : []),
+    ...(placeLazy ? [...PLACE_BUILD_VERBS].filter(isPlaceLazy) : []),
     ...(intent.wholeGame ? tools.filter((t) => !getTool(t.name) && later(t.name)).map((t) => t.name) : []),
   ].filter((name) => !hideForOpeningPolicy(name)));
   // 처음부터 = 이 요청 묶음에 들었고(offered) 기록에서 쓴 것(V2_UP_FRONT). 묶음 밖 도구(v2ToolPool 로만 들어온 것)는 늘 필요할 때.
@@ -345,7 +383,7 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const pinned = (name: string) => intent.wholeGame && (WHOLE_GAME_ALWAYS.has(name) || structureTools.has(name) || (repairTurn ? WHOLE_GAME_REPAIR.has(name) : WHOLE_GAME_FIRST_BUILD.has(name)));
   const unwanted = (name: string) => DECLARED_VERBS.has(name) && !declaredVerbWanted(name, intent, env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task, lean, openingPolicy.allowGeneratedOpeningCg);
   // declare_turn 은 늘 처음부터 — 첫 호출이다.
-  const isLazy = (t: PiToolShape) => t.name === "declare_turn" ? false : hideForOpeningPolicy(t.name) || unwanted(t.name) || !!options.later?.has(t.name) ? true : small ? !small.has(t.name) : pinned(t.name) ? false : later(t.name) || (placeLazy && PLACE_BUILD_VERBS.has(t.name))
+  const isLazy = (t: PiToolShape) => t.name === "declare_turn" ? false : hideForOpeningPolicy(t.name) || unwanted(t.name) || !!options.later?.has(t.name) ? true : small ? !small.has(t.name) : pinned(t.name) ? false : later(t.name) || isPlaceLazy(t.name)
     // v1 도구는 V2_UP_FRONT 또는 명시 선언 킷 ∩ 이 요청 묶음만 처음부터 싣는다 — 나머지는 load_tools·이름 호출·선언 뒤 싣기(turn/declare.ts)로 온다.
     || (!!getTool(t.name) && ((!V2_UP_FRONT.has(t.name) && !explicitKitSet.has(t.name)) || !offeredSet.has(t.name)));
   const seen: ShapeIndex = new Map();
@@ -380,6 +418,17 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
         loaded.add(name);
         env.declareTool?.(tool);
         got.push(tool);
+      }
+      // 타일 직접 선택 도구를 실을 때 참고문서 읽기 도구도 함께 실어 선행 읽기 차단에 갇히지 않게 한다.
+      if (got.some((t) => TILESET_REFERENCE_TILE_CHOOSERS.has(t.name))) {
+        for (const refName of TILESET_REFERENCE_READ_TOOLS) {
+          if (upFront.some((t) => t.name === refName) || (loaded.has(refName) && env.lazyToolsVia !== "call_tool")) continue;
+          const refTool = lazy.get(refName);
+          if (!refTool) continue;
+          loaded.add(refName);
+          env.declareTool?.(refTool);
+          got.push(refTool);
+        }
       }
       const viaCall = env.lazyToolsVia === "call_tool";
       const lines = [
@@ -425,6 +474,9 @@ function loadableByDomain(names: readonly string[]): string {
 
 /** 없는 도구 이름을 부른 호출에 돌려줄 영어 글(실행기가 v2 에서 «tool not found» 대신 쓴다). */
 export function unknownToolText(name: string, lazy: ReadonlyMap<string, PiToolShape>): string {
+  if (isParallelWrapperToolName(name)) {
+    return `Rejected: there is no tool named "${name}". ${PARALLEL_WRAPPER_REJECTION_HINT_EN}`;
+  }
   const near = [...lazy.keys()].filter((n) => n.includes(name.split("_").pop() ?? name) || name.includes(n.split("_").pop() ?? n)).slice(0, 6);
   return `Rejected: there is no tool named "${name}". Use a tool from your tool list${lazy.size ? `, or load one with load_tools{names:[…]}${near.length ? ` — similar names: ${near.join(", ")}` : ""}` : ""}.`;
 }

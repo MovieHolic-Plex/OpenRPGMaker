@@ -16,7 +16,7 @@ const simulateBattleTool: ToolDefinition = {
     type: "object",
     properties: {
       troopId: { type: "string" },
-      heroLevel: { type: "integer" },
+      heroLevel: { type: "integer", description: "기준 영웅 레벨(생략 시 파티 첫 배우의 initialLevel, 없으면 1)" },
       partyActorIds: { type: "array", items: { type: "string" }, description: "모의전 파티(배우 id). 생략하면 시작 파티 — 동료가 나중에 합류하는 게임은 합류가 끝난 파티로 보스를 재 볼 것" },
       inventory: {
         type: "object",
@@ -51,7 +51,7 @@ const simulateBattleTool: ToolDefinition = {
         },
       },
     },
-    required: ["troopId", "heroLevel"],
+    required: ["troopId"],
   },
   run(project, args): ToolExecResult {
     const troopId = args.troopId as string;
@@ -63,13 +63,20 @@ const simulateBattleTool: ToolDefinition = {
     if (missingActors.length > 0) {
       throw new ToolError(`partyActorIds 에 없는 배우: ${missingActors.join(", ")} — 배우 id: ${project.database.actors.slice(0, 8).map((actor) => actor.id).join(", ")}`, { code: "actor-not-found" });
     }
+    // heroLevel 생략 시 파티 대표 배우의 initialLevel(없으면 1)로 안전 폴백(jrpg4-01 보스 밸런스 검증 실패 방지).
+    const leadActorId = partyActorIds?.[0] ?? project.system.startActorIds?.[0];
+    const leadActor = (leadActorId ? project.database.actors.find((actor) => actor.id === leadActorId) : undefined) ?? project.database.actors[0];
+    const fallbackHeroLevel = Math.max(1, Math.trunc(leadActor?.initialLevel ?? 1));
+    const heroLevel = typeof args.heroLevel === "number" && Number.isFinite(args.heroLevel) && args.heroLevel >= 1
+      ? Math.trunc(args.heroLevel)
+      : fallbackHeroLevel;
     // 몬스터 파티 게임은 영웅이 아니라 몬스터가 싸운다 — 배우로 재면 «화염검·올려베기» 영웅 승률 100% 가 나와(2026-10-29 standin monster)
     // 실제 스타터의 승패와 무관했다. 배우를 따로 주지 않으면 스타터(첫 관장 다음 원정 전투는 잡고 키운 파티)를 heroLevel 로 맞춰 잰다.
-    const monsterParty = partyActorIds && partyActorIds.length > 0 ? null : monsterBalanceParty(project, troopId, args.heroLevel as number);
+    const monsterParty = partyActorIds && partyActorIds.length > 0 ? null : monsterBalanceParty(project, troopId, heroLevel);
     const result = simulateBattle({
       project,
       troopId,
-      heroLevel: args.heroLevel as number,
+      heroLevel,
       ...(partyActorIds && partyActorIds.length > 0 ? { partyActorIds } : {}),
       ...(monsterParty && monsterParty.length > 0 ? { monsterParty, useSkills: true } : {}),
       inventory: args.inventory as Record<string, number> | undefined,
@@ -115,7 +122,7 @@ const simulateBattleTool: ToolDefinition = {
       ? `, 결투 판정 승${result.outcomes.victory}·패${result.outcomes.defeat}·기권/무승부${result.outcomes.escape}`
       : "";
     return {
-      summary: `전투 시뮬(${troopId}, Lv${args.heroLevel}${monsterParty?.length ? ` 몬스터 ${monsterParty.map((monster) => monsterSpeciesById(project, monster.speciesId)?.name ?? monster.speciesId).join("·")}` : ""}, n=${result.samples}): 승률 ${(result.winRate * 100).toFixed(0)}%, 평균 ${result.avgTurns.toFixed(1)}타${outcomeNote}${phaseNote}${skillNote}${chargeNote}`,
+      summary: `전투 시뮬(${troopId}, Lv${heroLevel}${monsterParty?.length ? ` 몬스터 ${monsterParty.map((monster) => monsterSpeciesById(project, monster.speciesId)?.name ?? monster.speciesId).join("·")}` : ""}, n=${result.samples}): 승률 ${(result.winRate * 100).toFixed(0)}%, 평균 ${result.avgTurns.toFixed(1)}타${outcomeNote}${phaseNote}${skillNote}${chargeNote}`,
       data: result,
       ...(warnings.length > 0 ? { warnings } : {}),
     };

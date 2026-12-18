@@ -138,9 +138,13 @@ export const OPRN_CHANNELS = {
   updateStatus: "oprn:update.status",
   updateState: "oprn:update.state",
   updateCheck: "oprn:update.check",
+  updateDownload: "oprn:update.download",
+  updateCancel: "oprn:update.cancel",
   updateInstall: "oprn:update.install",
   updateOpenDownload: "oprn:update.openDownload",
   updateSetEnabled: "oprn:update.setEnabled",
+  updateSetPrefs: "oprn:update.setPrefs",
+  updateClearCache: "oprn:update.clearCache",
   updateTakeWhatsNew: "oprn:update.takeWhatsNew",
 } as const;
 

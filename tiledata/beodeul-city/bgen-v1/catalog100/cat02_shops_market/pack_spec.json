@@ -1,0 +1,2276 @@
+{
+  "schema": "oprn-modular-catalog100-pack/1",
+  "packSlug": "cat02_shops_market",
+  "title": "상점·시장·공방 10종",
+  "newPartsCount": 13,
+  "typesCount": 10,
+  "unique2LayerTiles": 656,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "buildings": [
+    {
+      "id": "c02_village_bakery",
+      "name": "마을 빵집(사다리 별채)",
+      "enName": "Village Bakery & Oven Annex",
+      "description": "구운 빵 진열창과 황금 식빵 간판, 화덕 벽돌 굴뚝, 우측 지붕 사다리 별채를 갖춘 정겨운 마을 빵집.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "빵집",
+        "베이커리",
+        "제과점",
+        "화덕",
+        "밀가루",
+        "shop",
+        "store",
+        "market",
+        "bakery",
+        "bread",
+        "pastry",
+        "oven"
+      ],
+      "width": 10,
+      "height": 10,
+      "stamps": [
+        {
+          "part": "ci_roof_hip_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "ci_roof_hip_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "ci_roof_hip_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "ci_roof_hip_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "ci_dormer_terracotta_1w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "left": "ci_wall_plaster2f_mA",
+          "mids": [
+            "ci_wall_plaster2f_mB",
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB"
+          ],
+          "right": "ci_wall_plaster2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 8,
+          "w": 5,
+          "left": "ci_wall_plaster1f_mA",
+          "mids": [
+            "ci_wall_plaster1f_mB",
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB"
+          ],
+          "right": "ci_wall_plaster1f_r"
+        },
+        {
+          "part": "ci_addon_roof_ladder_1x4",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "ci_win_green_shutter_2w",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "c02_addon_goods_crates_2x1",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "ci_gable_valley_6w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "ci_crown_weathervane_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "ci_gable_front_6w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "ci_chimney_hearth_2x2",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 6,
+          "left": "ci_wall_plaster2f_l",
+          "mids": [
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB",
+            "ci_wall_plaster2f_mA",
+            "ci_wall_plaster2f_mB"
+          ],
+          "right": "ci_wall_plaster2f_r"
+        },
+        {
+          "part": "ci_win_green_flowerbox_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "ci_win_green_flowerbox_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "ci_wall_plaster1f_l",
+          "mids": [
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB",
+            "ci_wall_plaster1f_mA",
+            "ci_wall_plaster1f_mB"
+          ],
+          "right": "ci_wall_plaster1f_r"
+        },
+        {
+          "part": "c02_sign_bakery_1x1",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "c02_win_bakery_display_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "ci_addon_twin_lamp_1w",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        },
+        {
+          "x": 8,
+          "y": 8,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 8,
+          "dy": 9,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 10
+        },
+        {
+          "dx": 8,
+          "dy": 10
+        }
+      ],
+      "dualCells": 34,
+      "pixelDiff": 0,
+      "preview": "previews/t01_c02_village_bakery.png"
+    },
+    {
+      "id": "c02_produce_greengrocer",
+      "name": "과일·채소 청과상",
+      "enName": "Fresh Produce Greengrocer",
+      "description": "삼색 줄무늬 차양의 사과·배추·오렌지 가판대와 오크통 처마 창고, 식료품 자루가 놓인 시골 청과상.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "청과상",
+        "과일가게",
+        "채소가게",
+        "농산물",
+        "식료품점",
+        "shop",
+        "store",
+        "market",
+        "greengrocer",
+        "produce",
+        "fruit",
+        "vegetable",
+        "stall"
+      ],
+      "width": 10,
+      "height": 6,
+      "stamps": [
+        {
+          "part": "tg_chimney_stone_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "left": "tg_roof_l",
+          "mids": [
+            "tg_roof_mA",
+            "tg_roof_mB",
+            "tg_roof_mA",
+            "tg_roof_mB"
+          ],
+          "right": "tg_roof_r"
+        },
+        {
+          "part": "tg_dormer_thatch_2w",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 8,
+          "left": "tg_wall_farm1f_mA",
+          "mids": [
+            "tg_wall_farm1f_mB",
+            "tg_wall_farm1f_mA"
+          ],
+          "right": "tg_wall_farm1f_r"
+        },
+        {
+          "part": "lf_leanto_roof_l_2w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "lf_leanto_barrels_l_2w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "c02_addon_produce_stall_2x2",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "c02_sign_grocer_1x1",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "c02_addon_goods_crates_2x1",
+          "x": 8,
+          "y": 5
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 5,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 6
+        }
+      ],
+      "dualCells": 16,
+      "pixelDiff": 0,
+      "preview": "previews/t02_c02_produce_greengrocer.png"
+    },
+    {
+      "id": "c02_brick_narrow_shop",
+      "name": "적벽돌 좁은 상점",
+      "enName": "Narrow Flemish Brick Shop",
+      "description": "플랑드르식 계단 박공과 적벽돌 상인 창문, 점판암 1층 아치 출입구가 조화를 이루는 좁은 길드 상점.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "적벽돌상점",
+        "소품점",
+        "만물상",
+        "길드상점",
+        "공방",
+        "shop",
+        "store",
+        "market",
+        "brick",
+        "narrow",
+        "merchant",
+        "guild"
+      ],
+      "width": 4,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "bg_roof_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "bg_roof_r",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "bg_chimney_2x2",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "bg_stepped_gable_4w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "bg_wall_brick2f_l",
+          "mids": [
+            "bg_wall_brick2f_mA",
+            "bg_wall_brick2f_mB"
+          ],
+          "right": "bg_wall_brick2f_r"
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "bg_band_l",
+          "mids": [
+            "bg_band_m"
+          ],
+          "right": "bg_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "c02_sign_jeweler_1x1",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "bg_win_merchant_1w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 2,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "small",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 9
+        }
+      ],
+      "dualCells": 10,
+      "pixelDiff": 0,
+      "preview": "previews/t03_c02_brick_narrow_shop.png"
+    },
+    {
+      "id": "c02_rowhouse_trio_shops",
+      "name": "3색 연립 상가 블록",
+      "enName": "Three-Color Rowhouse Shop Block",
+      "description": "목재·슬레이트·테라코타 3색 세로박공 연립 상가가 나란히 이어져 빵집·의상점·잡화점 3개의 출입구를 이루는 번화가 상가 블록.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "연립상가",
+        "상점가",
+        "번화가",
+        "빵집",
+        "의상점",
+        "서점",
+        "잡화점",
+        "shop",
+        "store",
+        "market",
+        "rowhouse",
+        "shopping_street",
+        "bazaar",
+        "trio"
+      ],
+      "width": 18,
+      "height": 12,
+      "stamps": [
+        {
+          "part": "nr_gable_cap_wood_5w",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "nr_gable_slope_wood_5w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "nr_gable_front_wood_5w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "nr_wall_timber2f_party_l",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_party_r",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "nr_band_oak_party_l",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_party_r",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "nr_wall_stone1f_party_l",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mA",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mB",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mA",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_party_r",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "lf_leanto_roof_l_2w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "lf_leanto_barrels_l_2w",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "nr_gable_cap_slate_6w",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "nr_gable_slope_slate_6w",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "nr_gable_front_slate_6w",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "nr_band_oak_party_l",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "nr_band_oak_party_r",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "nr_wall_plank2f_party_l",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_plank2f_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_plank2f_mB",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_plank2f_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_plank2f_mB",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_plank2f_party_r",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "nr_band_oak_party_l",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_party_r",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "nr_wall_stone1f_party_l",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mA",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mB",
+          "x": 9,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mA",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mB",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_party_r",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "nr_gable_cap_terra_5w",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "part": "nr_gable_slope_terra_5w",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "nr_gable_front_terra_5w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "nr_wall_timber2f_party_l",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_mA",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_mB",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_mA",
+          "x": 16,
+          "y": 7
+        },
+        {
+          "part": "nr_wall_timber2f_r",
+          "x": 17,
+          "y": 7
+        },
+        {
+          "part": "nr_band_oak_party_l",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "part": "nr_band_oak_r",
+          "x": 17,
+          "y": 9
+        },
+        {
+          "part": "nr_wall_stone1f_party_l",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mA",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mB",
+          "x": 15,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_mA",
+          "x": 16,
+          "y": 10
+        },
+        {
+          "part": "nr_wall_stone1f_r",
+          "x": 17,
+          "y": 10
+        },
+        {
+          "part": "nr_chimney_stone_2x2",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "nr_chimney_twinpot_2x2",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "part": "nr_chimney_stone_2x2",
+          "x": 16,
+          "y": 1
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "tc_win_casement_lit_1w",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "tc_win_oriel_bay_2w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "nr_win_mullion_3w",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "nr_hood_wood_2w",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "nr_hood_slate_2w",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "nr_hood_terra_2w",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "c02_win_bakery_display_2w",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "c02_sign_bakery_1x1",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "c02_sign_tailor_1x1",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 8,
+          "y": 10
+        },
+        {
+          "part": "c02_win_tailor_display_2w",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "c02_sign_bookshop_1x1",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 16,
+          "y": 10
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 10,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        },
+        {
+          "x": 8,
+          "y": 10,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        },
+        {
+          "x": 14,
+          "y": 10,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 11,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 8,
+          "dy": 11,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_3",
+          "kind": "entrance",
+          "dx": 14,
+          "dy": 11,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 12
+        },
+        {
+          "dx": 9,
+          "dy": 12
+        },
+        {
+          "dx": 15,
+          "dy": 12
+        }
+      ],
+      "dualCells": 51,
+      "pixelDiff": 0,
+      "preview": "previews/t04_c02_rowhouse_trio_shops.png"
+    },
+    {
+      "id": "c02_oriel_general_store",
+      "name": "오리엘 퇴창 잡화점",
+      "enName": "Oriel Bay General Goods Store",
+      "description": "돌출된 2층 오리엘 퇴창과 반목조 박공, 줄무늬 상점 차양과 화물 상자가 어우러진 모험가용 만물 잡화점.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "잡화점",
+        "도구점",
+        "만물상",
+        "모험가상점",
+        "아이템샵",
+        "shop",
+        "store",
+        "market",
+        "general_store",
+        "item_shop",
+        "sundries",
+        "oriel"
+      ],
+      "width": 7,
+      "height": 9,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB",
+            "tc_roof_hip_mA"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "part": "rd_gable_cap_4x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "tc_gable_front_4w",
+          "x": 1,
+          "y": 2
+        },
+        {
+          "part": "tc_addon_chimney_pair",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "tc_wall_timber2f_l",
+          "mids": [
+            "tc_wall_timber2f_mA",
+            "tc_wall_timber2f_mB"
+          ],
+          "right": "tc_wall_timber2f_r"
+        },
+        {
+          "part": "tc_win_oriel_bay_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "tc_win_flowerbox_lit_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c02_sign_grocer_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "c02_addon_goods_crates_2x1",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 9
+        }
+      ],
+      "dualCells": 20,
+      "pixelDiff": 0,
+      "preview": "previews/t05_c02_oriel_general_store.png"
+    },
+    {
+      "id": "c02_tailor_boutique",
+      "name": "의상·재봉사 부티크",
+      "enName": "Tailor & Clothier Boutique",
+      "description": "급경사 슬레이트 박공 아래 마네킹·비단 원단 진열창과 은빛 가위 간판이 걸린 고급 의상·방어구 재봉 부티크.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "의상점",
+        "재봉소",
+        "부티크",
+        "포목점",
+        "옷가게",
+        "방어구점",
+        "shop",
+        "store",
+        "market",
+        "tailor",
+        "boutique",
+        "clothier",
+        "fashion",
+        "armor"
+      ],
+      "width": 6,
+      "height": 11,
+      "stamps": [
+        {
+          "part": "nr_gable_cap_slate_6w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "nr_gable_slope_slate_6w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "nr_gable_front_slate_6w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "nr_chimney_twinpot_2x2",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "nr_wall_plank2f_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "nr_wall_plank2f_mA",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "nr_wall_plank2f_mB",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "nr_wall_plank2f_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "nr_wall_plank2f_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "nr_wall_plank2f_r",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "rm_win_juliette_lit_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "tc_win_ajar_laundry_2w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "nr_band_oak_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "nr_band_oak_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "nr_band_oak_r",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "nr_hood_slate_2w",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 6,
+          "left": "bg_wall_slate1f_l",
+          "mids": [
+            "bg_wall_slate1f_mA",
+            "bg_wall_slate1f_mB"
+          ],
+          "right": "bg_wall_slate1f_r"
+        },
+        {
+          "part": "c02_sign_tailor_1x1",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "c02_win_tailor_display_2w",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 5,
+          "y": 9
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 10,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 11
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "preview": "previews/t06_c02_tailor_boutique.png"
+    },
+    {
+      "id": "c02_jeweler_watchmaker",
+      "name": "보석·시계 세공점",
+      "enName": "Royal Jeweler & Watchmaker",
+      "description": "황금 시계탑과 백대리석 박공 파사드, 금장 아치창과 보석 반지 간판이 빛나는 귀금속·시계 세공 공방.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "보석상",
+        "시계방",
+        "세공점",
+        "장신구점",
+        "귀금속",
+        "공방",
+        "shop",
+        "store",
+        "market",
+        "jeweler",
+        "watchmaker",
+        "clockmaker",
+        "accessory",
+        "gem"
+      ],
+      "width": 10,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "c02_tower_hyphen_link_2x7",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "rm_roof_l",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "rm_roof_mA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "rm_roof_mA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "rm_roof_r",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "rm_pediment_4w",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 6,
+          "left": "rm_wall_marble2f_l",
+          "mids": [
+            "rm_wall_marble2f_mB",
+            "rm_wall_marble2f_mA",
+            "rm_wall_marble2f_mA",
+            "rm_wall_marble2f_mB"
+          ],
+          "right": "rm_wall_marble2f_r"
+        },
+        {
+          "part": "rs_win_arcane_arch",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "rm_band_l",
+          "mids": [
+            "rm_band_m"
+          ],
+          "right": "rm_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 7,
+          "w": 6,
+          "left": "rm_wall_rustic1f_l",
+          "mids": [
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB",
+            "rm_wall_rustic1f_mA",
+            "rm_wall_rustic1f_mB"
+          ],
+          "right": "rm_wall_rustic1f_r"
+        },
+        {
+          "part": "c02_sign_jeweler_1x1",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "c02_win_jeweler_display_2w",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "rm_cavity_marble_2x2",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "c39_sign_corner_clock_1x2",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "c02_tower_watchmaker_base_4x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cg_tower_belfry_frieze_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cg_tower_clock_shaft_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cg_tower_slate_clock_top",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "rm_cavity_marble_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "large",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 9
+        }
+      ],
+      "dualCells": 18,
+      "pixelDiff": 0,
+      "preview": "previews/t07_c02_jeweler_watchmaker.png"
+    },
+    {
+      "id": "c02_old_bookshop",
+      "name": "고서적·지도 상점",
+      "enName": "Antiquarian Book & Map Shop",
+      "description": "이끼 낀 자연석과 덩굴 외벽에 고서적·양피지 지도 진열창과 펼친 책 간판이 달린 학자 거리의 서점.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "서점",
+        "책방",
+        "고서점",
+        "지도상점",
+        "마법서점",
+        "스크롤상점",
+        "shop",
+        "store",
+        "market",
+        "bookshop",
+        "bookstore",
+        "cartographer",
+        "scroll",
+        "tome"
+      ],
+      "width": 7,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "mc_chimney_1x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "left": "mc_roof_l",
+          "mids": [
+            "mc_roof_mB",
+            "mc_roof_mA",
+            "mc_roof_mB"
+          ],
+          "right": "mc_roof_r"
+        },
+        {
+          "part": "lf_dormer_pointed_2w",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "left": "mc_wall_stucco2f_l",
+          "mids": [
+            "mc_wall_stucco2f_mB",
+            "mc_wall_stucco2f_mA"
+          ],
+          "right": "mc_wall_stucco2f_r"
+        },
+        {
+          "part": "mc_win_ivy_lit_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "tc_win_leaded_tavern_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "mc_band_l",
+          "mids": [
+            "mc_band_m"
+          ],
+          "right": "mc_band_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "left": "mc_wall_field1f_l",
+          "mids": [
+            "mc_wall_field1f_mB",
+            "mc_wall_field1f_mA"
+          ],
+          "right": "mc_wall_field1f_r"
+        },
+        {
+          "part": "mc_addon_ivy_wall_1x2",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "c02_win_book_display_2w",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "c02_sign_bookshop_1x1",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "cavity_arch_2x2",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 6,
+          "y": 7
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 4,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_arch_2x2",
+          "doorClosed": "door_arch_iron_f0",
+          "doorStrip": "door_arch_iron_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 4,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 5,
+          "dy": 9
+        }
+      ],
+      "dualCells": 21,
+      "pixelDiff": 0,
+      "preview": "previews/t08_c02_old_bookshop.png"
+    },
+    {
+      "id": "c02_arcade_market_hall",
+      "name": "아케이드 중앙 시장홀",
+      "enName": "Grand Arcade Market Hall",
+      "description": "종탑 큐폴라와 박공 지붕창 아래 과일·빵·화물 아케이드 회랑이 양옆으로 펼쳐진 도시 중앙 대시장홀.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "중앙시장",
+        "대시장",
+        "시장홀",
+        "아케이드",
+        "교역소",
+        "경매장",
+        "shop",
+        "store",
+        "market",
+        "market_hall",
+        "arcade",
+        "bazaar",
+        "emporium",
+        "exchange"
+      ],
+      "width": 16,
+      "height": 10,
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "tc_roof_hip_l",
+          "mids": [
+            "tc_roof_hip_mA",
+            "tc_roof_hip_mB"
+          ],
+          "right": "tc_roof_hip_r"
+        },
+        {
+          "part": "ci_dormer_terracotta_2x2",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "ci_dormer_terracotta_2x2",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "tc2_wall_plaster2f_l",
+          "mids": [
+            "tc2_wall_plaster2f_mA",
+            "tc2_wall_plaster2f_mB"
+          ],
+          "right": "tc2_wall_plaster2f_r"
+        },
+        {
+          "part": "tc2_win_guild_arch_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "tc2_win_guild_arch_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "tc2_banner_guild_1x2",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "tc2_banner_crest_alt_1x2",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "tc2_win_guild_arch_2w",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "tc2_win_guild_arch_2w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "tc_band_oak_l",
+          "mids": [
+            "tc_band_oak_m"
+          ],
+          "right": "tc_band_oak_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "tc_arcade_market_bayA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "tc_arcade_market_bayB",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 2,
+          "valley": "tc_gable_valley_4w",
+          "slope": "tc_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "tc_gable_front_4w"
+        },
+        {
+          "part": "tc_crown_belfry_cupola",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 6,
+          "w": 4,
+          "left": "tc2_wall_plaster2f_l",
+          "mids": [
+            "tc2_wall_plaster2f_mA",
+            "tc2_wall_plaster2f_mB"
+          ],
+          "right": "tc2_wall_plaster2f_r"
+        },
+        {
+          "part": "tc2_win_guild_flower_2w",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "left": "tc_wall_stone1f_l",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
+          "part": "c02_sign_grocer_1x1",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "c02_sign_bakery_1x1",
+          "x": 9,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        }
+      ],
+      "tier": "xlarge",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 7,
+          "dy": 9,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 8,
+          "dy": 10
+        }
+      ],
+      "dualCells": 42,
+      "pixelDiff": 0,
+      "preview": "previews/t09_c02_arcade_market_hall.png"
+    },
+    {
+      "id": "c02_cheese_corner_shop",
+      "name": "치즈·식료품 코너숍",
+      "enName": "Corner Cheese & Delicatessen",
+      "description": "숙성 오크통 처마 창고와 측면 줄무늬 차양, 황금 치즈 간판이 달린 L자 단차 모퉁이 식료품·치즈 전문점.",
+      "cat": "town",
+      "interior": [
+        "shop"
+      ],
+      "tags": [
+        "상점",
+        "가게",
+        "시장",
+        "치즈가게",
+        "식료품점",
+        "델리카트슨",
+        "정육점",
+        "주류상",
+        "코너숍",
+        "shop",
+        "store",
+        "market",
+        "deli",
+        "cheese",
+        "grocer",
+        "provisions",
+        "corner_shop"
+      ],
+      "width": 13,
+      "height": 9,
+      "stamps": [
+        {
+          "part": "lf_annex_roof_join_l",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "lf_roof_shingle_mA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "lf_roof_shingle_r",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "lf_wall_frieze_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "lf_wall_frieze_mB",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "lf_wall_frieze_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "lf_wall_frieze_mB",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "lf_wall_frieze_r",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "lf_wall_plaster1f_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_plaster1f_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_plaster1f_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_plaster1f_mB",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_plaster1f_r",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "lf_ao_wing_seam_1x3",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "tc_win_shop_awning_2w",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "cavity_single_1x2",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "lf_gable_ridge_6w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "lf_chimney_stone_2x2",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "lf_gable_tympanum_6w",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "lf_gable_junc_r_1x1",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "lf_win_attic_oculus_2w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "lf_wall_junc_frieze_l",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_frieze_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_frieze_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_frieze_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_frieze_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_junc_frieze_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "lf_wall_junc_plaster1f_l",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "lf_wall_plaster1f_mB",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "lf_wall_plaster1f_mA",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "lf_wall_plaster1f_mB",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "lf_wall_plaster1f_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "lf_wall_step_plaster1f_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "lf_leanto_roof_l_2w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "lf_leanto_barrels_l_2w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "addon_lantern_lit",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "cavity_double_2x2",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "c02_sign_grocer_1x1",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "lf_win_hood_flower_2w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "c02_addon_goods_crates_2x1",
+          "x": 5,
+          "y": 8
+        }
+      ],
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 7,
+          "w": 2,
+          "h": 2,
+          "cavity": "cavity_double_2x2",
+          "doorClosed": "door_tavern_double_f0",
+          "doorStrip": "door_tavern_double_strip"
+        },
+        {
+          "x": 11,
+          "y": 6,
+          "w": 1,
+          "h": 2,
+          "cavity": "cavity_single_1x2",
+          "doorClosed": "door_oak_single_f0",
+          "doorStrip": "door_oak_single_strip"
+        }
+      ],
+      "tier": "medium",
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 3,
+          "dy": 8,
+          "w": 2,
+          "h": 1,
+          "note": "출입구"
+        },
+        {
+          "id": "door_2",
+          "kind": "entrance",
+          "dx": 11,
+          "dy": 7,
+          "w": 1,
+          "h": 1,
+          "note": "출입구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 4,
+          "dy": 9
+        },
+        {
+          "dx": 11,
+          "dy": 8
+        }
+      ],
+      "dualCells": 25,
+      "pixelDiff": 0,
+      "preview": "previews/t10_c02_cheese_corner_shop.png"
+    }
+  ]
+}

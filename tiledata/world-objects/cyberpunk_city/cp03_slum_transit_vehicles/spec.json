@@ -1,0 +1,3816 @@
+{
+  "packId": "world-obj-cyberpunk-city-cp03",
+  "title": "사이버펑크 CP03 — 차량·지하철·정비소·빈민가·항만 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 사이버펑크 RPG objects (차량·지하철·정비소·빈민가·항만, 100 sprites)",
+  "description": "사이버펑크 CP03 (차량·지하철·정비소·빈민가·항만), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "cyberpunk_city",
+    "사이버펑크",
+    "cp03",
+    "3/4",
+    "object-gen-v2",
+    "차량",
+    "지하철",
+    "정비소",
+    "빈민가",
+    "항만"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "cp-w03-veh-sport",
+      "name": "네온 언더글로우 사이버 스포츠카",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 언더글로우 사이버 스포츠카 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Wedge-shaped matte-black cyberpunk coupe with glowing cyan rear lightbar and gullwing lines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "네온 언더글로우 사이버 스포츠카"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-spin",
+      "name": "수직이착륙 경찰 플라잉 스피너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "수직이착륙 경찰 플라잉 스피너 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Armored futuristic hovering police spinner with ducted thrusters and red-blue lightbar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "수직이착륙 경찰 플라잉 스피너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-bike",
+      "name": "레드 네온 휠 사이버 슈퍼바이크",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "레드 네온 휠 사이버 슈퍼바이크 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Low-slung crimson cyberpunk racing motorcycle with glowing hubless wheel rims.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "레드 네온 휠 사이버 슈퍼바이크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-taxi",
+      "name": "노란 체커 무인 자율주행 사이버 택시",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "노란 체커 무인 자율주행 사이버 택시 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Boxy yellow-and-black autonomous city cab with glowing roof holo-sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "노란 체커 무인 자율주행 사이버 택시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-van",
+      "name": "넷러너 감청·위성 안테나 검은 밴",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "넷러너 감청·위성 안테나 검은 밴 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Heavy matte-charcoal surveillance van fitted with roof radar dish and tinted armor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "넷러너 감청·위성 안테나 검은 밴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-truck",
+      "name": "네온 컨테이너 화물 운송 사이버 트럭",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 컨테이너 화물 운송 사이버 트럭 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Angular armored cyber cargo truck hauling a glowing-trimmed freight pod.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "네온 컨테이너 화물 운송 사이버 트럭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-scoot",
+      "name": "배달용 전기 네온 킥보드·스쿠터 2대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "배달용 전기 네온 킥보드·스쿠터 2대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Pair of docked futuristic delivery e-scooters with glowing cyan headlamps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "배달용 전기 네온 킥보드·스쿠터 2대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-amb",
+      "name": "트라우마 대응 무장 구급 호버밴",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "트라우마 대응 무장 구급 호버밴 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — White-and-crimson armored cyber ambulance with glowing medical cross and beacons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "트라우마 대응 무장 구급 호버밴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-fork",
+      "name": "물류창고 자동 주행 무인 지게차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물류창고 자동 주행 무인 지게차 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Compact orange industrial robotic forklift carrying a glowing strapped cargo crate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "물류창고 자동 주행 무인 지게차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-veh-park",
+      "name": "자율주행차 전용 LED 주차 구획선(바닥)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "자율주행차 전용 LED 주차 구획선(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable dark asphalt parking bay outlined with glowing cyan smart-park markings.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "자율주행차 전용 LED 주차 구획선(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-trn-gate",
+      "name": "지하철 스마트 자동 개찰구 3연열",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 스마트 자동 개찰구 3연열 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Bank of brushed-steel metro fare gates with glowing cyan-green pass indicators.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "지하철 스마트 자동 개찰구 3연열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-tkt",
+      "name": "홀로 노선도 승차권 자동발매기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로 노선도 승차권 자동발매기 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Wide backlit transit ticket kiosk showing glowing color-coded metro lines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "홀로 노선도 승차권 자동발매기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-scr",
+      "name": "스크린도어 안전 유리 벽체·도착 안내",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "스크린도어 안전 유리 벽체·도착 안내 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Platform glass safety screen door frame topped with glowing amber arrival ticker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "스크린도어 안전 유리 벽체·도착 안내"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-bnch",
+      "name": "승강장 스테인리스 4인 대기 벤치",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "승강장 스테인리스 4인 대기 벤치 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Sleek contoured stainless metro waiting bench with central armrest dividers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "승강장 스테인리스 4인 대기 벤치"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-sign",
+      "name": "행선지·환승 LED 천장 매달림 표지판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "행선지·환승 LED 천장 매달림 표지판 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Illuminated subway directional hanging sign displaying numbered lines and arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "행선지·환승 LED 천장 매달림 표지판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-map",
+      "name": "발광 대형 메가시티 노선 안내 보드",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "발광 대형 메가시티 노선 안내 보드 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Freestanding glass lightbox displaying glowing neon metro districts and lines.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "발광 대형 메가시티 노선 안내 보드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-sos",
+      "name": "승강장 비상 호출·제세동기 기둥",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 비상 호출·제세동기 기둥 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Bright red-and-grey emergency intercom pillar with blue strobe beacon on top.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "승강장 비상 호출·제세동기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-car",
+      "name": "자기부상 열차 선두부 차체 섹션",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "자기부상 열차 선두부 차체 섹션 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Sleek aerodynamic white-and-cyan maglev train nose with glowing LED windshield strip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "자기부상 열차 선두부 차체 섹션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-lock",
+      "name": "지하철역 코인·생체인식 물품보관함",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철역 코인·생체인식 물품보관함 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Bank of metallic station luggage lockers with glowing status indicators.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "지하철역 코인·생체인식 물품보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-trn-line",
+      "name": "승강장 노란 점자블록·안전선(바닥)",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "승강장 노란 점자블록·안전선(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable yellow tactile safety paving strip with subtle glowing edge LEDs.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "승강장 노란 점자블록·안전선(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-gar-lift",
+      "name": "유압식 차량 정비 2주식 리프트",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유압식 차량 정비 2주식 리프트 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Heavy red-and-steel automotive hydraulic lift posts with adjustable swing arms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "유압식 차량 정비 2주식 리프트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-tool",
+      "name": "붉은 철제 이동식 공구함 캐비닛",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "붉은 철제 이동식 공구함 캐비닛 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Multi-drawer red steel mechanic tool chest topped with wrenches and diagnostics pad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "붉은 철제 이동식 공구함 캐비닛"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-eng",
+      "name": "호이스트에 매달린 사이버 터빈 엔진",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "호이스트에 매달린 사이버 터빈 엔진 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Engine crane hoisting a detailed chrome-and-copper cyber hover-turbine block.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "호이스트에 매달린 사이버 터빈 엔진"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-tire",
+      "name": "네온 림 광폭 타이어 적재 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "네온 림 광폭 타이어 적재 랙 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Steel garage rack holding sleek wide cyber tires with glowing wheel hubs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "네온 림 광폭 타이어 적재 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-diag",
+      "name": "차량 ECU 튜닝 진단 컴퓨터 카트",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "차량 ECU 튜닝 진단 컴퓨터 카트 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Rolling diagnostic terminal displaying a glowing 3D wireframe car engine telemetry.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "차량 ECU 튜닝 진단 컴퓨터 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-weld",
+      "name": "플라즈마 용접기·가스 실린더 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "플라즈마 용접기·가스 실린더 카트 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Wheeled welding rig carrying twin pressurized gas tanks and blue arc torch.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "플라즈마 용접기·가스 실린더 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-work",
+      "name": "바이스·부품함 장착 대형 정비 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "바이스·부품함 장착 대형 정비 작업대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Oil-stained steel mechanic bench with heavy vise, circuit parts, and work lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "바이스·부품함 장착 대형 정비 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-comp",
+      "name": "대형 적색 에어 컴프레서·호스 릴",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 적색 에어 컴프레서·호스 릴 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Pressurized industrial air compressor tank with coiled yellow pneumatic hose.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "대형 적색 에어 컴프레서·호스 릴"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-oil",
+      "name": "폐오일 수거 탱크·부품 세척조",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "폐오일 수거 탱크·부품 세척조 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Metal parts-washer basin next to a funnel-topped mobile waste oil drum.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "폐오일 수거 탱크·부품 세척조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-gar-pit",
+      "name": "정비소 바닥 기름 자국·안전선(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정비소 바닥 기름 자국·안전선(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable stained garage concrete patch framed with faded yellow bay stripes.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "정비소 바닥 기름 자국·안전선(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-slm-shack",
+      "name": "양철·방수포 기워 만든 간이 노점 셸터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "양철·방수포 기워 만든 간이 노점 셸터 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Makeshift corrugated-iron slum shelter patched with blue tarp and hanging bulbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "양철·방수포 기워 만든 간이 노점 셸터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-fire",
+      "name": "드럼통 모닥불·철제 의자 노숙 쉼터",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "드럼통 모닥불·철제 의자 노숙 쉼터 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Perforated rusted barrel crackling with warm orange fire next to a milk crate seat.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "드럼통 모닥불·철제 의자 노숙 쉼터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-water",
+      "name": "고철 배관 빗물 집수 탱크·필터",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "고철 배관 빗물 집수 탱크·필터 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Improvised plastic water cistern elevated on scrap scaffolding with brass tap.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "고철 배관 빗물 집수 탱크·필터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-scrap",
+      "name": "폐기된 로봇 부품·고철 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐기된 로봇 부품·고철 더미 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Jumbled heap of broken droid limbs, CRT monitors, and rusted corrugated panels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "폐기된 로봇 부품·고철 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-bed",
+      "name": "팔레트 위 낡은 매트리스·침낭",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "팔레트 위 낡은 매트리스·침낭 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Worn stained mattress laid over wooden shipping pallets with patched sleeping bag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "팔레트 위 낡은 매트리스·침낭"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-wash",
+      "name": "낡은 양동이·빨랫줄 임시 세탁대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낡은 양동이·빨랫줄 임시 세탁대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — String of patched neon-faded clothes drying between iron pipes above wash buckets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "낡은 양동이·빨랫줄 임시 세탁대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-stove",
+      "name": "폐자재 개조 간이 화덕·냄비",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "폐자재 개조 간이 화덕·냄비 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Improvised cinderblock street stove heating a blackened soup pot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "폐자재 개조 간이 화덕·냄비"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-dish",
+      "name": "불법 해적 방송 개조 위성 안테나",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "불법 해적 방송 개조 위성 안테나 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Scrap-welded rooftop pirate radio dish wrapped in copper wire and duct tape.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "불법 해적 방송 개조 위성 안테나"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-bar",
+      "name": "폐타이어·철근 용접 빈민가 바리케이드",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "폐타이어·철근 용접 빈민가 바리케이드 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Ramshackle street barricade built from tires, corrugated steel, and warning signs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "폐타이어·철근 용접 빈민가 바리케이드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-slm-plank",
+      "name": "진흙 위 깐 철판·합판 임시 발판(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "진흙 위 깐 철판·합판 임시 발판(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable mismatched steel plate and weathered plywood laid over muddy alley ground.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "진흙 위 깐 철판·합판 임시 발판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-prt-cnt-b",
+      "name": "파란색 메가코프 20피트 화물 컨테이너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "파란색 메가코프 20피트 화물 컨테이너 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Corrugated dark-blue shipping container stamped with crisp corporate serial markings.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "파란색 메가코프 20피트 화물 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-cnt-o",
+      "name": "주황색 위험물 냉동 화물 컨테이너",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "주황색 위험물 냉동 화물 컨테이너 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Industrial safety-orange refrigerated cargo container with front cooling unit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "주황색 위험물 냉동 화물 컨테이너"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-pal",
+      "name": "랩핑된 자동창고 화물 팔레트 적재물",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "랩핑된 자동창고 화물 팔레트 적재물 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Shrink-wrapped stack of high-tech polymer freight boxes on a composite pallet.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "랩핑된 자동창고 화물 팔레트 적재물"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-gate",
+      "name": "항만 화물 스캔 검문 아치·차단기",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "항만 화물 스캔 검문 아치·차단기 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Industrial security checkpoint barrier arm with glowing green-red cargo scanner.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "항만 화물 스캔 검문 아치·차단기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-booth",
+      "name": "야드 경비·배차 통제 미니 부스",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "야드 경비·배차 통제 미니 부스 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Compact armored glass-windowed gatehouse booth with roof floodlight.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "야드 경비·배차 통제 미니 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-rack",
+      "name": "대형 3단 물류창고 파렛트 선반",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 3단 물류창고 파렛트 선반 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Heavy blue-and-orange industrial warehouse racking loaded with crates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "대형 3단 물류창고 파렛트 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-conv",
+      "name": "자동 분류 롤러 컨베이어 벨트 구간",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "자동 분류 롤러 컨베이어 벨트 구간 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Motorized steel warehouse roller conveyor carrying barcode-scanned parcels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "자동 분류 롤러 컨베이어 벨트 구간"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-scale",
+      "name": "화물 중량 계근대·디지털 전광판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화물 중량 계근대·디지털 전광판 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Flush diamond-plate industrial weighbridge wired to a glowing numeric readout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "화물 중량 계근대·디지털 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-light",
+      "name": "이동식 대형 LED 야간 작업 투광기",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "이동식 대형 LED 야간 작업 투광기 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Wheeled generator mast raising four blinding white-cyan construction floodlights.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "이동식 대형 LED 야간 작업 투광기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prt-lane",
+      "name": "물류 구역 번호 스텐실 바닥 표식(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물류 구역 번호 스텐실 바닥 표식(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable weathered dock concrete painted with crisp yellow bay number and arrow.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "물류 구역 번호 스텐실 바닥 표식(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-sew-valve",
+      "name": "거대 원형 적색 하수도 수문 밸브",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "거대 원형 적색 하수도 수문 밸브 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Massive corroded bulkhead pipe mouth fitted with a spoked red iron handwheel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "거대 원형 적색 하수도 수문 밸브"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-pump",
+      "name": "오수 배수 대형 산업용 원심 펌프",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "오수 배수 대형 산업용 원심 펌프 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Heavy damp cast-iron sewer water pump bolted beside moss-streaked pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "오수 배수 대형 산업용 원심 펌프"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-walk",
+      "name": "녹슨 철제 그레이팅 지하 보행 다리",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "녹슨 철제 그레이팅 지하 보행 다리 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Narrow rusted steel catwalk bridge with side handrails spanning a sewer channel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "녹슨 철제 그레이팅 지하 보행 다리"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-slime",
+      "name": "형광 화학 폐수 고인 배수 웅덩이(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "형광 화학 폐수 고인 배수 웅덩이(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable shallow glowing toxic green chemical runoff puddle over wet concrete.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "형광 화학 폐수 고인 배수 웅덩이(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-sew-box",
+      "name": "지하 방수 조명·배전 제어 박스",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 방수 조명·배전 제어 박스 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Heavy cast-metal waterproof junction box with glowing amber indicator bulb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "지하 방수 조명·배전 제어 박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-lad",
+      "name": "하수도 벽면 철제 사다리·맨홀 받침",
+      "w": 1,
+      "h": 3,
+      "type": "prop",
+      "description": "하수도 벽면 철제 사다리·맨홀 받침 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Damp galvanized steel vertical wall ladder descending into a dark shaft.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "하수도 벽면 철제 사다리·맨홀 받침"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-filt",
+      "name": "폐수 정화 원통형 침전 필터 탱크",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "폐수 정화 원통형 침전 필터 탱크 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Industrial riveted filtration tank with pressure dial and dripping outlet pipe.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "폐수 정화 원통형 침전 필터 탱크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-gril",
+      "name": "지하 수로 대형 철창 배수구 격자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 수로 대형 철창 배수구 격자 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Thick rusted vertical iron sewer grating blocking a dark concrete culvert.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "지하 수로 대형 철창 배수구 격자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-camp",
+      "name": "지하 도피처 캠핑 랜턴·비상식량 상자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 도피처 캠핑 랜턴·비상식량 상자 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Hidden runner stash with glowing LED lantern, ration tins, and dry duffel bag.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "지하 도피처 캠핑 랜턴·비상식량 상자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-sew-man",
+      "name": "열려 있는 원형 철제 맨홀 덮개(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "열려 있는 원형 철제 맨홀 덮개(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable heavy patterned cast-iron city manhole cover set into asphalt.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "열려 있는 원형 철제 맨홀 덮개(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-prk-fnt",
+      "name": "네온 수중 조명 현대식 계단 분수대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 수중 조명 현대식 계단 분수대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Geometric slate-and-glass urban fountain glowing cyan under cascading water sheets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "네온 수중 조명 현대식 계단 분수대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-tree",
+      "name": "LED 테두리 플랜터 도시 가로수",
+      "w": 3,
+      "h": 4,
+      "type": "prop",
+      "description": "LED 테두리 플랜터 도시 가로수 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Clustered multi-lobed lush city maple tree planted in an illuminated concrete ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "LED 테두리 플랜터 도시 가로수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-holo",
+      "name": "광장 중앙 홀로그램 기념비 오벨리스크",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "광장 중앙 홀로그램 기념비 오벨리스크 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Brushed dark-steel obelisk projecting shifting luminous cyan geometric ribbons.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "광장 중앙 홀로그램 기념비 오벨리스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-bnch",
+      "name": "목재·메탈 곡선형 스마트 공원 벤치",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "목재·메탈 곡선형 스마트 공원 벤치 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Modern slatted timber-and-steel park bench with built-in glowing USB charging port.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "목재·메탈 곡선형 스마트 공원 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-perg",
+      "name": "태양광 유리 지붕 미니 공원 파고라",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "태양광 유리 지붕 미니 공원 파고라 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Sleek dark-steel urban shade canopy with tinted solar glass roof slats.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "태양광 유리 지붕 미니 공원 파고라"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-bike",
+      "name": "공유 전기 자전거 도킹 스테이션",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "공유 전기 자전거 도킹 스테이션 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Row of four illuminated smart-docking e-bikes in matching cyan-and-black frames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "공유 전기 자전거 도킹 스테이션"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-flow",
+      "name": "인공 조명 아래 원형 도시 화단",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "인공 조명 아래 원형 도시 화단 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Low illuminated granite planter overflowing with bright crimson and white city blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "인공 조명 아래 원형 도시 화단"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-info",
+      "name": "광장 미세먼지·날씨 전광판 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "광장 미세먼지·날씨 전광판 기둥 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Tall sleek display totem showing glowing teal air-quality icons and city time.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "광장 미세먼지·날씨 전광판 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-drink",
+      "name": "스테인리스 공공 음수대·반려봇 급수",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "스테인리스 공공 음수대·반려봇 급수 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Minimalist chrome drinking fountain with glowing cyan filtration ring.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "스테인리스 공공 음수대·반려봇 급수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-prk-path",
+      "name": "발광 LED 라인 박힌 광장 보도블록(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "발광 LED 라인 박힌 광장 보도블록(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable clean grey plaza paving slabs inlaid with thin glowing cyan light strips.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "발광 LED 라인 박힌 광장 보도블록(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-bot-crad",
+      "name": "수리 중인 안드로이드 수직 도킹 크래들",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "수리 중인 안드로이드 수직 도킹 크래들 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Illuminated steel service rig holding a sleek white-and-chrome humanoid droid chassis.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "수리 중인 안드로이드 수직 도킹 크래들"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-pet",
+      "name": "소형 4족 보행 사이버 경비견 도크",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "소형 4족 보행 사이버 경비견 도크 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Charging pad cradling a compact yellow-and-black quadruped cyber robot dog.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "소형 4족 보행 사이버 경비견 도크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-part",
+      "name": "로봇 관절·서보모터 부품 정리 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "로봇 관절·서보모터 부품 정리 선반 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Metal workshop shelving stocked with labeled bins of actuators, hands, and sensors.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "로봇 관절·서보모터 부품 정리 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-bnch",
+      "name": "정밀 마이크로 납땜·현미경 수리대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "정밀 마이크로 납땜·현미경 수리대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — ESD-safe electronics workbench with magnifying lamp, hot-air rework gun, and PCB.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "정밀 마이크로 납땜·현미경 수리대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-3d",
+      "name": "대형 산업용 메탈 3D 프린터 챔버",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 산업용 메탈 3D 프린터 챔버 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Glass-fronted industrial additive printer glowing orange inside as it prints a part.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "대형 산업용 메탈 3D 프린터 챔버"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-chg",
+      "name": "배달·청소 미니 로봇 다중 충전 랙",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "배달·청소 미니 로봇 다중 충전 랙 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Low charging dock lined with three cute round glowing-eyed utility bots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "배달·청소 미니 로봇 다중 충전 랙"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-head",
+      "name": "안드로이드 헤드·광학센서 진열장",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "안드로이드 헤드·광학센서 진열장 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Glass display case holding chrome synthetic heads and glowing camera eye modules.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "안드로이드 헤드·광학센서 진열장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-arm",
+      "name": "테스트 벤치 위 작동 중인 로봇 의수",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "테스트 벤치 위 작동 중인 로봇 의수 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Mounted articulated silver prosthetic arm connected to glowing telemetry wires.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "테스트 벤치 위 작동 중인 로봇 의수"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-cell",
+      "name": "리튬-플라즈마 충전 배터리 판매대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "리튬-플라즈마 충전 배터리 판매대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Illuminated retail stand stocked with glowing cyan and amber energy packs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "리튬-플라즈마 충전 배터리 판매대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-bot-grid",
+      "name": "로봇 공방 정전기 방지 격자 매트(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "로봇 공방 정전기 방지 격자 매트(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable dark teal-grid ESD workshop floor mat.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "로봇 공방 정전기 방지 격자 매트(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-cas-roul",
+      "name": "네온 테두리 하이테크 룰렛 테이블",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 테두리 하이테크 룰렛 테이블 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Emerald-and-gold cyber casino roulette table with glowing spinning wheel and chips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "네온 테두리 하이테크 룰렛 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-card",
+      "name": "홀로 카드 프로젝션 블랙잭 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로 카드 프로젝션 블랙잭 테이블 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Semi-circular dark velvet card table with glowing cyan betting circles and chip tray.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "홀로 카드 프로젝션 블랙잭 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-slot",
+      "name": "네온 잭팟 디지털 슬롯머신 3연대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 잭팟 디지털 슬롯머신 3연대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Trio of ornate gold-and-magenta cyber slot machines with bright spinning reels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "네온 잭팟 디지털 슬롯머신 3연대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-cage",
+      "name": "강화유리 칩 환전소·캐셔 부스",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "강화유리 칩 환전소·캐셔 부스 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Gilded armored casino cashier window with glowing exchange rates and chip stacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "강화유리 칩 환전소·캐셔 부스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-bet",
+      "name": "홀로 드론레이싱 베팅 터미널 키오스크",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "홀로 드론레이싱 베팅 터미널 키오스크 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Sleek angled betting kiosk displaying glowing live race odds and ticket slot.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "홀로 드론레이싱 베팅 터미널 키오스크"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-bar",
+      "name": "카지노 골드 샴페인 타워 서빙 카트",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "카지노 골드 샴페인 타워 서빙 카트 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Rolling brass cocktail trolley holding glowing crystal flutes and ice bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "카지노 골드 샴페인 타워 서빙 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-chip",
+      "name": "고액 칩·크레딧 스틱 유리 전시대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "고액 칩·크레딧 스틱 유리 전시대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Velvet-lined glass cube displaying stacked glowing gold-and-crimson high-roller chips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "고액 칩·크레딧 스틱 유리 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-rope",
+      "name": "금색 기둥 벨벳 VIP 입장 통제선",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "금색 기둥 벨벳 VIP 입장 통제선 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Polished brass stanchions linked by lush crimson velvet crowd ropes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "금색 기둥 벨벳 VIP 입장 통제선"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-scr",
+      "name": "대형 실시간 잭팟 카운터 전광판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 실시간 잭팟 카운터 전광판 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Bright flashing gold-and-magenta overhead casino jackpot display sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "대형 실시간 잭팟 카운터 전광판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-cas-rug",
+      "name": "화려한 금빛·자주 카지노 카펫(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "화려한 금빛·자주 카지노 카펫(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable deep burgundy casino carpet patterned with ornate gold art-deco diamonds.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "화려한 금빛·자주 카지노 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "cp-w03-con-excv",
+      "name": "소형 하이테크 유압 굴착기·로더",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "소형 하이테크 유압 굴착기·로더 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Compact yellow-and-black cyber tracked mini-excavator with armored glass cab.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "소형 하이테크 유압 굴착기·로더"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-scaf",
+      "name": "네온 경고등 부착 철골 작업 비계",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "네온 경고등 부착 철골 작업 비계 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Modular galvanized steel construction scaffolding with plank deck and work light.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "네온 경고등 부착 철골 작업 비계"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-barr",
+      "name": "LED 화살표 점멸 도로 공사 차단벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "LED 화살표 점멸 도로 공사 차단벽 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Orange-and-white striped plastic highway barrier topped with glowing arrow sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "LED 화살표 점멸 도로 공사 차단벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-cone",
+      "name": "발광 링 안전 라바콘 3개 묶음",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "발광 링 안전 라바콘 3개 묶음 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Cluster of three bright orange safety cones with luminous reflective collars.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "발광 링 안전 라바콘 3개 묶음"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-beam",
+      "name": "적재된 H형 철골 빔·철근 묶음",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "적재된 H형 철골 빔·철근 묶음 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Stacked heavy steel I-beams and strapped rebar bundles resting on timber blocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "적재된 H형 철골 빔·철근 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-mix",
+      "name": "전동 소형 콘크리트 믹서기·포대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전동 소형 콘크리트 믹서기·포대 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Orange wheeled drum cement mixer beside stacked grey polymer mortar sacks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "전동 소형 콘크리트 믹서기·포대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-box",
+      "name": "현장 감독관 철제 공구·도면 보관함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현장 감독관 철제 공구·도면 보관함 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Heavy padlocked yellow jobsite gang-box topped with hardhats and rolled plans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "현장 감독관 철제 공구·도면 보관함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-sign",
+      "name": "홀로그램 '공사중 우회' 입간판",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "홀로그램 '공사중 우회' 입간판 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — A-frame industrial caution board projecting an amber glowing detour icon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "홀로그램 '공사중 우회' 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-pipe",
+      "name": "매설용 대형 주황색 광통신 관로 묶음",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "매설용 대형 주황색 광통신 관로 묶음 (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Pyramidal stack of thick corrugated orange underground conduit pipes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "매설용 대형 주황색 광통신 관로 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "cp-w03-con-plate",
+      "name": "도로 굴착부 덮는 대형 철제 복공판(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "도로 굴착부 덮는 대형 철제 복공판(바닥) (사이버펑크 · 차량·지하철·정비소·빈민가·항만) — Walkable heavy diamond-tread steel road plate bolted over street trench.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "cyberpunk_city",
+        "사이버펑크",
+        "cp03_slum_transit_vehicles",
+        "차량",
+        "지하철",
+        "정비소",
+        "빈민가",
+        "항만",
+        "도로 굴착부 덮는 대형 철제 복공판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

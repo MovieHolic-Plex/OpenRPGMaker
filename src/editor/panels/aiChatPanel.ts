@@ -107,7 +107,6 @@ import { builtMapOf, checkPlanFollow } from "@/editor/imagePlanFollowCheck";
 import { isLocalCliProviderId, loadAssistantEngine, localCliOfProvider, saveAssistantEngine } from "@/ai/localCliEngine";
 import { GOAL_MAX_TURNS, GOAL_TIMEOUT_MS } from "@/ai/piAgent/goalCommand";
 import { store } from "@/project/store";
-import { renderAiQuotaChip } from "./aiQuotaChip";
 import { parsePiCommand, plainPiCommand, runPiCommand, type ParsedPiCommand, type PiChangeReceipt, type PiRunOptions } from "./aiPiAgentCommand";
 import type { PiAgentEvent } from "@/ai/piAgent/protocol";
 import { reportImageGenerationUnavailable } from "./imageGenerationGate";
@@ -122,8 +121,6 @@ import { createJobEntry } from "./aiJobEntry";
 import { mountAiMapPresence } from "@/editor/aiMapPresence";
 import { createTilesetChangeCard } from "./aiTilesetChangeCard";
 import { createStoreCard, createStoreMusicCard, createStoreMusicNote } from "./aiStoreCard";
-import { createObjectGenBatch } from "./aiObjectGenCard";
-import { isObjectGenRequest } from "@/editor/workshop/objectRequest";
 import type { StoreCardRequest, StoreMusicChoice } from "@/editor/tools/storeTools";
 import type { TilesetChangeQuestion } from "@/editor/tools/tilesetChangeTools";
 import { createAssistantWide } from "./aiAssistantWide";
@@ -211,15 +208,12 @@ import { createAiActionMenuItems, type AiActionMenuActions } from "./aiActionMen
 import { downloadAiUsageLogText } from "./aiUsageLogDownload";
 import { createComposerElements, type ComposerElements, type ComposerMode, type ComposerPopover } from "./aiComposer";
 import { createPlanningReuseControl, type PlanningReuseControl } from "./aiPlanningReuse";
-import { activePlanningItems, describePlanningReuse } from "@/project/mapPlanningItems";
-import { listMapPlanningItems } from "@/editor/mapPlanningActions";
-import { currentPlanningMapId } from "@/editor/panels/aiPlanningList";
+import { describePlanningReuse } from "@/project/mapPlanningItems";
 import { deckIcon } from "./aiDeckIcons";
 import { createDeckMoveChrome } from "./aiDeckMoveChrome";
 import { createDeckRail, deckStateOfTone, type DeckState } from "./aiDeckRail";
 import { regionFromToolCall, renderMapChip } from "./aiMapChip";
 import { toolIconKey } from "./aiToolLabels";
-import { renderPreferenceMemorySettings } from "./aiPreferenceMemorySettings";
 import { createCollapsedUndoButton, createDirectorRestoreButton, setRestoreButtonState } from "./aiDirectorChrome";
 import { openAiSettingsModal, registerAiSettingsPanel } from "./aiSettingsModal";
 import { buildMapPlacementContext, formatChestRewardHint } from "@/ai/mapPlacementContext";
@@ -299,40 +293,10 @@ import {
 } from "./aiChatPanelHelpers";
 import { sourceAttributeOf, sourceTextOf } from "@/i18n/domTranslator";
 
-// 만든 것 카드의 「걷기 칩 만드는 중」 — 공방 작업 줄이 이 외형의 char-gen 작업을 아직 돌리는가. 줄 모듈은 처음 쓸 때 불러 둔다.
-let workshopQueueModule: typeof import("@/editor/workshop/queue/workshopQueue") | undefined;
-void import("@/editor/workshop/queue/workshopQueue").then((module) => { workshopQueueModule = module; }).catch(() => undefined);
-/** 카드가 보이는 동안(턴이 끝난 뒤에도) 작업 줄·스토어 변화로 인물 카드를 고친다 — 칩이 5~12분 뒤 들어오거나 실패해도 표시가 맞게. */
+/** 카드가 보이는 동안(턴이 끝난 뒤에도) 스토어 변화로 인물 카드를 고친다. */
 function watchCharacterMaking(feed: CreationFeed): () => void {
   const refresh = () => feed.refreshCharacters(store.getCurrent());
-  const offStore = store.subscribe(refresh);
-  let offQueue: (() => void) | undefined;
-  let released = false;
-  void import("@/editor/workshop/queue/workshopQueue").then((module) => {
-    workshopQueueModule = module;
-    if (released) return;
-    const queue = module.workshopQueue();
-    offQueue = queue.subscribe(refresh);
-    refresh();
-    // IndexedDB 작업 줄을 아직 읽지 않았으면(새로고침 직후 등) 지금 로드해 상태·폴링을 복구한다.
-    void queue.ensure().then(() => { if (!released) refresh(); }).catch(() => undefined);
-  }).catch(() => undefined);
-  return () => { released = true; offStore(); offQueue?.(); };
-}
-function appearanceChipState(appearanceId: string | undefined): { readonly state: "making" | "failed"; readonly error?: string } | null {
-  if (!appearanceId || !workshopQueueModule) return null;
-  const matching = workshopQueueModule.workshopQueue().snapshot().jobs
-    .filter((view) => view.job.remote?.kind === "char-gen" && view.job.remote.appearanceId === appearanceId);
-  if (!matching.length) return null;
-  // 다시 시도(retry)된 이전 작업이 진행 중일 수 있으므로 생성 시각보다 활성 상태를 우선 본다.
-  if (matching.some((view) => !["installed", "failed", "cancelled"].includes(view.state))) return { state: "making" };
-  const latest = [...matching].sort((a, b) => b.job.createdAt - a.job.createdAt)[0];
-  if (!latest || latest.state === "installed") return null;
-  if (latest.state === "failed" || latest.state === "cancelled") {
-    const error = latest.state === "cancelled" ? "걷기 칩 작업이 취소되었습니다." : latest.job.error ?? undefined;
-    return { state: "failed", ...(error ? { error } : {}) };
-  }
-  return null;
+  return store.subscribe(refresh);
 }
 
 // ── 테스트/외부 호환 re-export (기존 import 경로 유지) ──────────────
@@ -3111,6 +3075,14 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       return;
     }
     abortThreadTurn(viewed);
+    // 리드 스레드에서 중단할 때는 리드가 위임한 백그라운드 워커들도 함께 중단해 서버 맵 락을 해제한다.
+    if (isLeadThread(viewed)) {
+      for (const worker of leadOrchestrator.snapshot()) {
+        if (worker.status === "waiting" || worker.status === "running") {
+          leadOrchestrator.cancelWorker(worker.workerId);
+        }
+      }
+    }
   };
 
   // 이 턴이 손댈 범위 — 현재 맵의 선택 사각형(사실). 그 안에서 작업할지, 새 맵 시공이라 참고용인지는
@@ -3580,7 +3552,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           open: (item) => openChangeItem(item, { eventEditor: true }),
           announcePlacement: (project, item) => announceAiPlacement(project, item),
           reducedMotion: prefersReducedMotion,
-          appearanceChipState: (appearanceId) => appearanceChipState(appearanceId),
         });
     thread.creationFeed = turnCreations;
     if (turnCreations) thread.creationFeedRelease = watchCharacterMaking(turnCreations);
@@ -3648,7 +3619,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 유휴 판정을 갱신해야 로그 카드가 펼쳐진다 — 이 경로는 세션 턴 러너를 거치지 않아 스스로 부른다.
     syncGlassIdle();
     // 조수가 ask_tileset_change 로 물었으면 턴이 끝난 뒤 질문 카드를 띄운다(마지막 질문 하나).
-    // 스토어·없는 기물 카드 — 조수가 generate_missing_object 를 한 턴에 여러 번 부르면 모두 모아 함께 줄 세운다.
+    // 스토어 카드 — 음악·효과음·없는 타일·올리기 제안을 턴 뒤에 띄운다.
     // 요청 특징 확인표 — 짓기 턴에서 조수가 적은 항목과 1배 확인 바퀴별 결과(aiFeatureChecklist.ts).
     const polishRequest = opts?.polish?.request ?? command.task;
     const featureChecklist = createFeatureChecklistView((element) => { log.append(element); followConversationLog(log); }, {
@@ -3772,7 +3743,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
         ...piRunOptionsFor(plan, opts),
         ...(opts.leadOrchestrator ? { leadOrchestrator: true, ...(opts.leadWorkers ? { leadWorkers: opts.leadWorkers } : {}), ...(opts.leadSelection ? { leadSelection: opts.leadSelection } : {}) } : {}),
         ...(opts.independentMapIds?.length ? { independentMapIds: opts.independentMapIds } : {}),
-        resume: { key: runResumeKey, ...(resumed ? { from: resumed.from, ...(resumed.doneMapIds.length ? { doneMapIds: resumed.doneMapIds } : {}) } : {}) },
+        ...(!isLeadTurn && !plan?.readOnly && !plan?.planOnly ? {
+          resume: { key: runResumeKey, ...(resumed ? { from: resumed.from, ...(resumed.doneMapIds.length ? { doneMapIds: resumed.doneMapIds } : {}) } : {}) },
+        } : {}),
         ...(opts?.images?.length ? { userImages: opts.images } : {}),
         ...(command.goalMode ? { maxTurns: GOAL_MAX_TURNS, timeoutMs: GOAL_TIMEOUT_MS } : {}),
         // 다듬기: 바퀴마다 모델 차례가 10~20번 든다 — 차례·시간 상한을 다듬기 한도에 맞춘다.
@@ -3859,10 +3832,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const runPiTurn: typeof runPiTurnInner = (command, displayText, plan, opts) =>
     withActivePiForeground(() => runPiTurnInner(command, displayText, plan, opts));
   /**
-   * 스토어 카드(aiStoreCard). 넣기·그리기·있는 타일 고르기는 후속 요청을 평소 전송 경로로 보낸다. 올리기·숨기기는 카드 안에서 끝난다.
-   * 없는 기물 그리기 요청(generate_missing_object)은 이 턴의 것을 모두 한 묶음 카드로 — 공방 작업 줄에 함께 서서 동시에 그리고,
-   * 다 넣으면 후속 요청 하나로 조수가 한꺼번에 놓는다. 그 밖의 스토어 카드는 예전처럼 마지막 하나.
-   * 카드는 그 스레드 로그에 붙고, 「알아서 고르기」가 숨은 스레드에서 끝나도 그 스레드의 후속 턴으로 이어간다.
+   * 스토어 카드(aiStoreCard). 넣기·있는 타일 고르기는 후속 요청을 평소 전송 경로로 보낸다. 올리기·숨기기는 카드 안에서 끝난다.
    */
   const showStoreCards = (thread: AiThread, requests: readonly StoreCardRequest[]): void => {
     const log = thread.log;
@@ -3880,11 +3850,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
       void dispatchPiSend(thread, { text, handoff: null, selection: null });
     };
-    const objectRequests = requests.filter(isObjectGenRequest);
     // 음악 카드는 장면마다 따로 오므로(「게임 음악 전부」) 한 카드로 묶는다 — 장면마다 한 곡을 고르고 한 번에 넣는다.
     const musicChoices = requests.filter((request): request is StoreMusicChoice => request.kind === "store-music-choice");
-    const other = requests.filter((request) => !isObjectGenRequest(request) && request.kind !== "store-music-choice").at(-1);
-    if (objectRequests.length) log.append(createObjectGenBatch(objectRequests, followUp));
+    const other = requests.filter((request) => request.kind !== "store-music-choice").at(-1);
     // 기본: 조수가 이미 넣었다 → 「넣었어요 (바꾸기)」 쪽지. 「먼저 묻기」를 켠 사용자에게만 고르는 카드.
     const askChoices = musicChoices.filter((choice) => !choice.autoInstall);
     const note = createStoreMusicNote(musicChoices.filter((choice) => choice.autoInstall), followUp);
@@ -4181,6 +4149,20 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       ?? (thread.leadOwnerThreadId ? threads.get(thread.leadOwnerThreadId) : undefined);
     const isDelegated = Boolean(delegatedWorkerId);
     const isLead = isLeadThread(thread) && !isDelegated;
+    if (isDelegated && thread.homeMapId && !project.maps[thread.homeMapId]) {
+      const reason = `대상 맵('${thread.homeMapId}')이 삭제되어 위임 작업을 시작할 수 없습니다.`;
+      say("system", reason);
+      const targetLead = delegatedOwnerLead ?? leadThread;
+      if (delegatedWorkerId && !disposed && threads.get(targetLead.id) === targetLead) {
+        const reported = leadOrchestrator.reportWorkerSettled(thread.id, { status: "failed", error: reason }, targetLead.log);
+        if (reported) {
+          targetLead.controller.auditHistory.push({ kind: "status", text: reported.auditText, at: new Date(now()).toISOString() });
+          persistThread(targetLead);
+          syncGlassIdle();
+        }
+      }
+      return;
+    }
     const rawCurrentMapId = editorState.get().currentMapId;
     const currentMapId = rawCurrentMapId && project.maps[rawCurrentMapId] ? rawCurrentMapId : null;
     const runMapId = isLead
@@ -4188,8 +4170,8 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       : (thread.homeMapId && project.maps[thread.homeMapId] ? thread.homeMapId : null);
     const mapKey = runMapId ?? "__project__";
     const turnSelection = req.selection && (isLead || runMapId === null || req.selection.mapId === runMapId) ? req.selection : null;
-    const resolvedScope = !isLead && turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection) : null;
-    const effectiveTurnRegion = resolvedScope?.effective ?? (turnSelection ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height } : null);
+    let resolvedScope = !isLead && turnSelection ? resolveEffectiveRegionScope(project, turnSelection.mapId, turnSelection) : null;
+    let effectiveTurnRegion = resolvedScope?.effective ?? (turnSelection ? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height } : null);
     thread.regionTurn = !isLead && turnSelection && effectiveTurnRegion
       ? {
         mapId: turnSelection.mapId,
@@ -4202,14 +4184,16 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     const explicit = isDelegated ? null : parsePiCommand(runText, project, runMapId);
     const isWelcomeHandoff = Boolean(req.handoff && req.handoff.full.trim() !== req.handoff.display.trim());
     const isLeadOrchestrationTurn = isLead && !explicit && req.handoff?.team !== true && !isWelcomeHandoff;
+    // 프로젝트 전체 위임(runMapId === null)은 reviewer 포함해 대기열에서도 exclusive 로 줄 세워
+    // 앞선 빌더 완료 뒤 최신 스냅샷에서 검수하게 한다(leadOrchestrator queuedBehind·mapRunLocks 와 일치).
     const exclusive = isLeadOrchestrationTurn
       ? false
       : isDelegated
-        ? (runMapId === null && delegatedRole !== "reviewer")
+        ? (runMapId === null)
         : (req.handoff?.team === true || explicit?.mode === "team"
           || loadAiConfig().piTeam === true || isGenrePresetBriefRequest(baseText) || firstMvpRoute(project, baseText).team);
     const namesOtherMap = explicit?.mapIds.some((id) => id !== runMapId) ?? false;
-    const runRegion: MapRunRegion | null = !isLeadOrchestrationTurn && !exclusive && turnSelection && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
+    let runRegion: MapRunRegion | null = !isLeadOrchestrationTurn && !exclusive && turnSelection && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
       ? effectiveTurnRegion
       : null;
     const withRunRegion = (cmd: ParsedPiCommand): ParsedPiCommand =>
@@ -4306,6 +4290,31 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
             setStatusFor(thread, "대기");
           }
           return;
+        }
+        // 대기열에서 앞선 워커를 기다리는 사이 대상 맵이 삭제됐으면 깨진 ID로 실행하지 않고 즉시 실패 보고한다.
+        const freshProject = store.getCurrent();
+        if (runMapId && !freshProject.maps[runMapId]) {
+          const reason = `대상 맵('${runMapId}')이 대기 중 삭제되어 작업을 진행할 수 없습니다.`;
+          earlySettlement = { status: "failed", error: reason };
+          say("system", reason);
+          finishWorkCard({ ok: false, message: "실패" }, thread);
+          setStatusFor(thread, "대기");
+          return;
+        }
+        // 대기열에서 기다리는 동안 앞선 워커가 맵을 바꿨을 수 있으므로 영역 범위를 최신 프로젝트 기준으로 다시 계산한다.
+        if (!isLead && turnSelection && freshProject.maps[turnSelection.mapId]) {
+          resolvedScope = resolveEffectiveRegionScope(freshProject, turnSelection.mapId, turnSelection);
+          effectiveTurnRegion = resolvedScope?.effective ?? { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height };
+          runRegion = !isLeadOrchestrationTurn && !exclusive && effectiveTurnRegion && turnSelection.mapId === runMapId && !namesOtherMap
+            ? effectiveTurnRegion
+            : null;
+          thread.regionTurn = {
+            mapId: turnSelection.mapId,
+            region: effectiveTurnRegion,
+            selectedRegion: { x: turnSelection.x, y: turnSelection.y, width: turnSelection.width, height: turnSelection.height },
+            instruction: shown,
+          };
+          thread.foregroundRunRegion = isLeadOrchestrationTurn ? undefined : (runRegion ?? undefined);
         }
       }
       progress = startThreadCanvasProgress(thread, shown);
@@ -4832,8 +4841,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const setComposerPlaceholder = (text: string): void => {
     if (sourceAttributeOf(input, "placeholder") === text) return;
     input.setAttribute("placeholder", text);
+    // placeholder 변경은 CSS min/max-height 를 바꾸지 않으므로 force(getComputedStyle 재계산) 없이
+    // 입력창이 화면에 보일 때만 가볍게 높이를 맞춘다(맵 전환마다 70ms+ 스타일 재계산 방지).
     if (!input.value && typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(() => { if (!disposed && !input.value) syncInputHeight(true); });
+      requestAnimationFrame(() => {
+        if (!disposed && !input.value && input.isConnected && input.offsetParent !== null) {
+          const prevHeight = Number.parseFloat(input.style.height);
+          syncInputHeight(Number.isFinite(prevHeight) && prevHeight > 44);
+        }
+      });
     }
   };
   const refreshComposerPlaceholder = (): void => {
@@ -4890,7 +4906,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 선택 영역 칩 자동 부착(스펙 §4 3-C): 새 선택은 자동 활성, ×로 끈 선택은 키가 같는 동안 재부착 금지.
   const selectionKeyOf = (sel: { mapId: string; x: number; y: number; width: number; height: number } | null): string | null =>
     sel ? `${sel.mapId}:${sel.x}:${sel.y}:${sel.width}:${sel.height}` : null;
-  let syncPlanningMenu = (): void => {};
   let lastObservedSelectionKey: string | null = null;
   const refreshContextChips = (): void => {
     if (typeof document === "undefined") return; // fakeDom 해제 후 잔존 구독 가드(테스트).
@@ -4925,7 +4940,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       const reuseCount = planningReuseControl.resolvedItems().length;
       planningReuseControl.chip.hidden = reuseCount === 0;
       if (reuseCount > 0) chips.push(planningReuseControl.chip);
-      syncPlanningMenu();
     }
     // idle 상태는 컨텍스트 칩을 숨기지만, 선택 스코프가 붙어 있으면 그 칩만은 보여야 한다 —
     // 안 보이면 사용자는 스코프가 붙는지 모르고 ×도 누를 수 없다(2026-09-03 실측 7건 전부 display:none).
@@ -4956,17 +4970,32 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (previous.selection !== state.selection) refreshContextChips();
       return;
     }
+    // 이벤트 선택만 바뀐 통지는 조수 컨텍스트 칩·레일·패널 크기에 영향을 주지 않는다.
+    if (
+      previous.currentMapId === state.currentMapId
+      && previous.layer === state.layer
+      && previous.tool === state.tool
+      && previous.selection === state.selection
+      && (
+        previous.selectedEventId !== state.selectedEventId
+        || previous.selectedEventPageId !== state.selectedEventPageId
+        || previous.pendingEventCoordinate !== state.pendingEventCoordinate
+      )
+    ) {
+      return;
+    }
     // 맵을 바꾸면 재사용 선택은 그 맵의 것이 아니다 — 칩보다 먼저 범위를 갈아끈는다.
     planningReuseControl?.refresh();
     refreshContextChips();
     refreshComposerPlaceholder();
     // 패널 표면(폭·여백 변수·핸들 위치)은 편집기 상태를 읽지 않는다 — 데크 크기 변화는 ResizeObserver 가,
-    // 팝오버는 onPopoverChange 가 따로 맞춘다. 맵을 바꿀 때만 다시 맞추고 그 밖의 통지에서는 강제 레이아웃(rect 읽기)을 피한다.
+    // 팝오버는 onPopoverChange 가 따로 맞춘다. 맵 전환 시 DOM 변경 직후 동기 rect 읽기로
+    // 강제 레이아웃을 유발하지 않도록 다음 프레임으로 합쳐 적용한다.
     if (previous.currentMapId !== state.currentMapId) {
       if (state.currentMapId && store.getCurrent().maps[state.currentMapId]) {
         void markMapSeen(scopeOf(viewed), state.currentMapId, now());
       }
-      applyAssistantViewPolicy();
+      scheduleAssistantViewPolicy();
     }
     if (studioShell?.attached()) {
       studioShell.refreshScenes();
@@ -5105,6 +5134,24 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     on: { click: openHarness },
   });
   let applyAssistantViewPolicy: () => void = () => {};
+  let assistantViewPolicyRaf: number | null = null;
+  const cancelAssistantViewPolicy = (): void => {
+    if (assistantViewPolicyRaf !== null && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(assistantViewPolicyRaf);
+    }
+    assistantViewPolicyRaf = null;
+  };
+  const scheduleAssistantViewPolicy = (): void => {
+    if (typeof requestAnimationFrame !== "function") {
+      applyAssistantViewPolicy();
+      return;
+    }
+    if (assistantViewPolicyRaf !== null) return;
+    assistantViewPolicyRaf = requestAnimationFrame(() => {
+      assistantViewPolicyRaf = null;
+      if (!disposed) applyAssistantViewPolicy();
+    });
+  };
   let syncGlassIdle: () => void = () => {};
   // 도크 전환 진입점 5개(`chat-dock-toggle` 숨은 토글 · `ai-dock-mode-btn` 모드 배지 ·
   // `ai-chat-detach` 떼기 · 두 ☰ 메뉴의 「도크 전환」 항목)는 전부 걷었다. 남겨 두면
@@ -5401,13 +5448,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   });
   toolbar.inert = true;
 
-  // "AI 가 기억한 내 성향" — 컴포저 ⌾ 버튼이 여는 팝오버의 내용.
-  // 스코프를 **함수로** 넘긴다. `conversationScope` 는 '새 대화'·프로젝트 전환에서 재대입되는
-  // let 이라, 값으로 굳히면 프로젝트를 바꾼 뒤에도 이전 프로젝트 성향이 목록에 남는다.
-  const preferenceMemory = renderPreferenceMemorySettings({
-    projectScopeKey: () => scopeOf(viewed),
-  });
-
   // 맥락 게이지: 숫자는 전부 세션이 계산한다(자동 압축 임계와 동일 입력). 세션이 아직 없으면
   // usage 는 null 이고 게이지는 "맥락 —" 으로 남는다.
   let compactChip: HTMLButtonElement | null = null;
@@ -5483,9 +5523,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     contextMeterPopover: contextMeter.popover,
     onNewChat: () => startNewConversation("manual"),
     onPopoverChange: () => syncCommandBarClearance(),
-    preferenceContent: preferenceMemory.element,
-    // 대화 중 증류가 목록을 바꾼다 — 열 때마다 다시 읽어야 방금 배운 성향이 보인다.
-    onPreferenceOpen: () => preferenceMemory.refresh(),
     planningContent: planningReuse.content,
     // 팝오버를 여는 순간의 상자가 진상이다 — 맵 전환·항목 삭제가 그 사이에 있었을 수 있다.
     onPlanningOpen: () => planningReuse.refresh(),
@@ -5654,11 +5691,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   rail.root.querySelector(".ai-deck-rail-who")?.append(threadHead);
   // Primary actions stay in the header; secondary controls keep their original
   // handlers and popovers, but live in the labelled overflow menu.
-  // 작업 목록 입구 — 열린 도크 위쪽(rail.actions)과 접힌 레일(collapsedRestore 옆). 둘 다 상태 줄의 「작업 N개」 와 같은 목록을 연다.
-  const dockJobEntry = createJobEntry("dock");
+  // 작업 목록 입구 — 접힌 레일(collapsedRestore 옆)만 유지. 열린 상단 레일은 군더더기 없이 로그 복사·⋯·✕만 둔다.
   const railJobEntry = createJobEntry("rail");
-  // 버튼 줄이기 2회차: 「새 대화」·모델 칩은 ⋯ 메뉴 안으로(아래 secondaryActions). 레일 머리는 ⋯ 와 접기만 남는다.
-  rail.actions.append(dockJobEntry.button, composerShell.menuToggle, collapseButton);
+  rail.actions.append(composerShell.menuToggle, collapseButton);
   peek.headerButton.addEventListener("click", () => suggestions.refresh());
   const menuLabeled = (button: HTMLElement | null, label: string): void => {
     if (!button || button.querySelector(".ai-command-menu-label")) return;
@@ -5666,24 +5701,13 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     button.append(el("span", { class: "ai-command-menu-label", text: label }));
   };
   menuLabeled(composerShell.newChatButton, "새 대화");
-  menuLabeled(composerShell.preferenceToggle, "AI가 기억한 취향");
-  menuLabeled(composerShell.planningToggle, "저장한 기획");
-  const planningMenuItem = composerShell.planningToggle;
-  syncPlanningMenu = (): void => {
-    if (!planningMenuItem) return;
-    planningMenuItem.hidden = activePlanningItems(listMapPlanningItems(currentPlanningMapId())).length === 0;
-  };
-  syncPlanningMenu();
   // 메뉴 안에서 새 대화를 시작하면 메뉴를 닫는다 — 빈 대화 위에 메뉴가 남아 입력칸을 가리지 않게.
   composerShell.newChatButton.addEventListener("click", () => { if (composerPopoverKind() === "menu") openComposerPopover(null); });
   // 상태 문장은 레일이 든다 — 컴포저 행의 상태 그룹은 멈추기 버튼 자리만 남는다.
   rail.statusSlot.append(status);
-  const quotaChip = renderAiQuotaChip(() => openAiSettings("first"));
-  // 모델 이름은 설정 시트 맨 위에만 둔다. 연결이 없을 때는 잠금 막의 「AI 연결하기」가 같은 창을 연다.
-  void quotaChip;
-  // ⋯ 메뉴·성향·맥락 팝오버는 토글이 있는 레일 아래 오른쪽에 붙는다 — 열림/닫힘 기계는 컴포저 것 그대로.
+  // ⋯ 메뉴·기획·맥락 팝오버는 토글이 있는 레일 아래 오른쪽에 붙는다 — 열림/닫힘 기계는 컴포저 것 그대로.
   // 컴포저 위로 띄우면 기록과 레일을 덮어 토글 자신이 가려진다(실측 2026-09-03).
-  rail.root.append(commandMenu, composerShell.preferencePopover, composerShell.planningPopover, contextMeter.popover);
+  rail.root.append(commandMenu, composerShell.planningPopover, contextMeter.popover);
   // 팀 패널: 레일 아래 접힌 막대. 유휴 상태(본문 숨김)에서도 「누가 무엇을 하는지」 한 줄이 보인다.
   const teamPanel = createTeamPanel(loadAiConfig().piTeam ?? DEFAULT_PI_TEAM, { alwaysVisible: true });
   const deck = el("div", {
@@ -5935,7 +5959,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const syncCollapseButtonChrome = (): void => {
     const shut = collapsed;
     const label = shut ? "조수 펼치기" : "조수 접기";
-    collapseButton.replaceChildren(deckIcon(studio ? "chevron-down" : "chevron-right"));
+    collapseButton.replaceChildren(deckIcon(studio ? "chevron-down" : "x"));
     collapseButton.setAttribute("title", label);
     collapseButton.setAttribute("aria-label", label);
     collapseButton.setAttribute("aria-expanded", String(!shut));
@@ -6177,103 +6201,36 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 구 이름은 `refreshDockLabels` 였다 — 도크별 버튼 라벨을 다시 계산하는 일이 본업이었고,
   // 그 일이 없어진 지금 남은 것은 "패널 표면을 현재 상태에 맞춰 다시 그린다" 하나다.
   applyAssistantViewPolicy = (): void => {
-    panel.dataset.chatDock = "float";
+    if (panel.dataset.chatDock !== "float") panel.dataset.chatDock = "float";
     applyComposerViewPolicy();
     syncCommandBarClearance();
     applySize();
     mountResizeHandle();
   };
   applyAssistantViewPolicy();
-  // ⋯ 는 네 줄만. 나머지(지침·프리셋·진단)는 설정 시트. 모델 이름은 그 시트 맨 위.
-  const byTestId = (id: string): HTMLElement | null => composerMenu.items.find((item) => item.dataset.testid === id) ?? null;
-  const promoted = ["ai-command-menu-instructions", "ai-command-menu-acceptance-show", "feature16-open-quests-composer", "feature16-open-presets-composer", "feature16-open-library-composer"];
-  const promotedItems = promoted.flatMap((id) => { const node = byTestId(id); return node ? [node] : []; });
-  const devItems = composerMenu.advanced.filter((item) => !promoted.includes(item.dataset.testid ?? ""));
-  const compactItem = devItems.find((item) => item.dataset.testid === "ai-command-menu-compact");
-  if (compactItem) compactItem.hidden = true;
-  let sheet: HTMLElement | null = null;
-  let onSettingsEscape: (event: KeyboardEvent) => void = () => {};
-  const closeSheet = (): void => {
-    if (!sheet || sheet.hidden) return;
-    sheet.hidden = true;
-    document.removeEventListener("keydown", onSettingsEscape);
+  // ⋯ 메뉴는 핵심 2개만 남긴다(새 대화 · 설정). 2차 설정 시트와 감독 지침·진단/프리셋 항목은 제거한다.
+  const settingsMeta = el("span", { class: "ai-command-menu-meta" });
+  const paintSettingsMeta = (): void => {
+    const label = modelChipLabel();
+    settingsMeta.textContent = label ?? "";
+    settingsMeta.hidden = !label;
   };
-  const dev = el("details", { class: "ai-command-menu-advanced ai-assistant-settings-dev", dataset: { testid: "ai-command-menu-advanced" } });
-  dev.append(
-    el("summary", { class: "ai-command-menu-advanced-summary", children: [el("span", { text: "고급·진단" })] }),
-    ...devItems,
-    el("button", {
-      class: "ai-command-menu-item",
-      attrs: { type: "button", role: "menuitem" },
-      dataset: { testid: "ai-command-menu-wide" },
-      children: [deckIcon("expand"), el("span", { class: "ai-command-menu-label", text: "크게 보기" })],
-      on: { click: () => { closeSheet(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-wide-open']")?.click(); } },
-    }),
-    el("button", {
-      class: "ai-command-menu-item",
-      attrs: { type: "button", role: "menuitem" },
-      dataset: { testid: "ai-debug-meta-toggle" },
-      children: [deckIcon("eye"), el("span", { class: "ai-command-menu-label", text: "실행 정보" })],
-      on: { click: () => { const on = panel.dataset.aiDebug === "1"; if (on) delete panel.dataset.aiDebug; else panel.dataset.aiDebug = "1"; } },
-    }),
-  );
-  const modelLine = el("button", {
-    class: "ai-assistant-settings-model",
-    attrs: { type: "button", "aria-label": "AI 설정 열기" },
-    dataset: { testid: "ai-assistant-settings-model" },
-    on: { click: () => { closeSheet(); openAiSettings("first"); } },
-  }) as HTMLButtonElement;
-  const paintModelLine = (): void => { modelLine.textContent = modelChipLabel() ?? "모델"; };
-  paintModelLine();
-  if (typeof window !== "undefined") window.addEventListener(AI_CONFIG_CHANGED_EVENT, paintModelLine);
-  quotaChip.element.hidden = true;
-  const settingsSheet = el("div", {
-    class: "ai-composer-popover ai-assistant-settings-sheet",
-    attrs: { hidden: "", role: "dialog", "aria-label": "설정" },
-    dataset: { testid: "ai-assistant-settings-sheet" },
-    children: [modelLine, ...promotedItems, dev, quotaChip.element],
-  });
-  sheet = settingsSheet;
-  settingsSheet.hidden = true;
+  paintSettingsMeta();
+  if (typeof window !== "undefined") window.addEventListener(AI_CONFIG_CHANGED_EVENT, paintSettingsMeta);
   const settingsItem = el("button", {
     class: "ai-command-menu-item ai-assistant-menu-row",
-    attrs: { type: "button", role: "menuitem", "aria-label": "설정" },
+    attrs: { type: "button", role: "menuitem", "aria-label": "AI 설정 열기" },
     dataset: { testid: "ai-command-menu-settings" },
-    children: [deckIcon("gear"), el("span", { class: "ai-command-menu-label", text: "설정" })],
+    children: [deckIcon("gear"), el("span", { class: "ai-command-menu-label", text: "설정" }), settingsMeta],
     on: { click: () => {
       closeCommandMenu();
-      settingsSheet.hidden = false;
-      document.addEventListener("keydown", onSettingsEscape);
+      openAiSettings("first");
     } },
-  });
-  onSettingsEscape = (event: KeyboardEvent): void => {
-    if (event.key !== "Escape" || settingsSheet.hidden) return;
-    event.preventDefault();
-    closeSheet();
-    composerShell.menuToggle.focus();
-  };
-  const logItem = el("button", {
-    class: "ai-command-menu-item ai-assistant-menu-row",
-    attrs: { type: "button", role: "menuitem" },
-    dataset: { testid: "ai-command-menu-logs" },
-    children: [deckIcon("copy"), el("span", { class: "ai-command-menu-label", text: "로그 복사" })],
-    on: { click: () => { closeCommandMenu(); panel.querySelector<HTMLButtonElement>("[data-testid='ai-workspace-log-copy']")?.click(); } },
   });
   commandMenu.replaceChildren(
     composerShell.newChatButton,
     settingsItem,
-    ...(composerShell.preferenceToggle ? [composerShell.preferenceToggle] : []),
-    logItem,
-    ...(planningMenuItem ? [planningMenuItem] : []),
   );
-  rail.root.append(settingsSheet);
-  const onSettingsPointerDown = (event: Event): void => {
-    if (settingsSheet.hidden) return;
-    const target = event.target;
-    if (target instanceof Node && (settingsSheet.contains(target) || settingsItem.contains(target))) return;
-    closeSheet();
-  };
-  if (typeof document !== "undefined") document.addEventListener("pointerdown", onSettingsPointerDown);
   compactChip = el("button", {
     class: "ai-context-compact-chip",
     text: "맥락 압축",
@@ -6344,8 +6301,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   }
 
   // Ctrl/Cmd+K — 통합 커맨드 팔레트(명령+맵). 패널 수명주기와 함께 등록/해제한다.
+  // Shift 조합(Ctrl/Cmd+Shift+K)은 하단 빠른 지시 바(canvasCommandBar.ts) 단축키이므로 제외한다.
   const onCommandPaletteKeyDown = (event: KeyboardEvent): void => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+    if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === "k") {
       // 모달(자료집·리소스 관리자 등)이 떠 있으면 열지 않는다. 그때는 키를 «먹지» 않는다 — 기본 동작을 막으면
       // 그 모달의 자기 Ctrl+K(이벤트 편집기 등)가 defaultPrevented 를 보고 물러났다. 막는 것은 여는 경우뿐이다.
       if (hasOpenModalLayer()) return;
@@ -6666,11 +6624,11 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearWarmupTimers();
     flushWarmupWaiters();
     cancelInputHeightSync();
+    cancelAssistantViewPolicy();
     activePanelThreads = null;
     teamBusOwner = null;
     offLeadOrchestrator();
     leadOrchestrator.dispose();
-    quotaChip.dispose();
     const allThreads = [...new Set([...threads.values(), viewed])];
     for (const thread of allThreads) {
       thread.scroll.dispose();
@@ -6713,7 +6671,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     wideAssistant.dispose();
     unmountStatusBar();
     unmountMapPresence();
-    dockJobEntry.dispose();
     railJobEntry.dispose();
     workspace.dispose();
     teamSidebar.dispose();
@@ -6730,7 +6687,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     teamPanel.dispose();
 
     if (typeof window !== "undefined") {
-      window.removeEventListener(AI_CONFIG_CHANGED_EVENT, paintModelLine);
+      window.removeEventListener(AI_CONFIG_CHANGED_EVENT, paintSettingsMeta);
       window.removeEventListener(AI_SELECTION_CONTEXT_EVENT, handleSelectionContextEvent);
       window.removeEventListener(AI_REGION_HANDOFF_EVENT, handleRegionHandoff);
       window.removeEventListener(MAP_EDIT_HISTORY_EVENT, refreshUndoLastButton);
@@ -6746,9 +6703,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     }
     if (typeof document !== "undefined") {
       document.removeEventListener("pointerdown", onMoreMenuPointerDown);
-      document.removeEventListener("pointerdown", onSettingsPointerDown);
       document.removeEventListener("keydown", onMoreMenuKeyDown);
-      document.removeEventListener("keydown", onSettingsEscape);
       document.body?.classList.remove("ai-command-bar-active", "ai-panel-docked", "ai-studio-open", "ai-dock-collapsed", "has-assistant-open");
     }
 

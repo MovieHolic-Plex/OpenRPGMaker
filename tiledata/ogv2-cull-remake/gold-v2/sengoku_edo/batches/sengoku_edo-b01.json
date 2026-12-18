@@ -1,0 +1,286 @@
+{
+  "batchId": "sengoku_edo-b01",
+  "tileset": "sengoku_edo",
+  "paletteAbs": "harness/object-gen-v2/palettes/sengoku-edo.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/sengoku_edo/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/sengoku_edo/batches/sengoku_edo-b01.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/sengoku_edo/qa/sengoku_edo-b01",
+  "items": [
+    {
+      "id": "se-bridge-arch",
+      "replacesKitId": "se-bridge-arch",
+      "name": "붉은 무지개다리(남북으로 건넌다, 강 폭 3)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "다리",
+        "강",
+        "해자",
+        "신사"
+      ],
+      "desc": "붉은 무지개다리(남북으로 건넌다, 강 폭 3). 전국·에도 소품·나무, 칸 4×5, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-bridge-plain",
+      "replacesKitId": "se-bridge-plain",
+      "name": "나무 다리(남북으로 건넌다, 강 폭 3)",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "다리",
+        "강",
+        "마을",
+        "가도"
+      ],
+      "desc": "나무 다리(남북으로 건넌다, 강 폭 3). 전국·에도 소품·나무, 칸 4×5, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-cart",
+      "replacesKitId": "se-cart",
+      "name": "짐수레(나무 바퀴 둘 + 짐)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "수레",
+        "짐",
+        "가도",
+        "농촌"
+      ],
+      "desc": "짐수레(나무 바퀴 둘 + 짐). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-chozuya",
+      "replacesKitId": "se-chozuya",
+      "name": "데미즈야(손 씻는 곳, 지붕 + 돌 물확)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "신사",
+        "절",
+        "데미즈야",
+        "prop"
+      ],
+      "desc": "데미즈야(손 씻는 곳, 지붕 + 돌 물확). 전국·에도 소품·나무, 칸 2×3, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-ema-rack",
+      "replacesKitId": "se-ema-rack",
+      "name": "에마 걸이(작은 지붕 + 나무 판 여럿)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "신사",
+        "에마",
+        "prop"
+      ],
+      "desc": "에마 걸이(작은 지붕 + 나무 판 여럿). 전국·에도 소품·나무, 칸 2×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-hokora",
+      "replacesKitId": "se-hokora",
+      "name": "길가 작은 사당(호코라, 붉은 문)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "소품·나무",
+        "신사",
+        "사당",
+        "농촌",
+        "가도"
+      ],
+      "desc": "길가 작은 사당(호코라, 붉은 문). 전국·에도 소품·나무, 칸 1×2, 3/4 탑뷰(윗면 + 남쪽 앞면).",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-futon-stack",
+      "replacesKitId": "se-in-futon-stack",
+      "name": "갠 이불 더미",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "이불",
+        "방",
+        "여관"
+      ],
+      "desc": "개어 쌓은 이불 세 채 — 쪽빛·흰·감물빛 층, 윗면 밝게.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-goods-shelf",
+      "replacesKitId": "se-in-goods-shelf",
+      "name": "물건 선반(피륙·상자, 벽 앞)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "가게",
+        "선반",
+        "포목",
+        "상가"
+      ],
+      "desc": "세 단 나무 선반 — 피륙 두루마리·상자·쌀자루가 빛깔별 덩이로.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-kamidana",
+      "replacesKitId": "se-in-kamidana",
+      "name": "가미다나(집 신단, 선반 + 작은 사당)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "신단",
+        "가미다나",
+        "방",
+        "가게"
+      ],
+      "desc": "벽 높이 단 선반 위 작은 나무 사당과 비쭈기 나무 화병 둘, 금줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "se-in-kimono-rack",
+      "replacesKitId": "se-in-kimono-rack",
+      "name": "옷걸이 틀(이코, 걸린 기모노)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "전국·에도",
+        "실내",
+        "기모노",
+        "포목",
+        "가게",
+        "방"
+      ],
+      "desc": "검은 옻칠 가로대 틀에 소매를 편 기모노 — 쪽빛 바탕 흰 무늬.",
+      "source": "today-cull"
+    }
+  ]
+}

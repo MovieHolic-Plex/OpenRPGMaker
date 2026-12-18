@@ -25,6 +25,7 @@ export {
 } from "@/project/dialogueSystem";
 export const DIALOGUE_STYLE_IDS = [
   "glass",
+  "cinematic-bust-veil",
   "dual-fullbody-veil",
   "pixel-cinematic",
   "classic",
@@ -83,6 +84,11 @@ export interface DialogueStyleDefinition {
 }
 
 export const DIALOGUE_STYLES: Readonly<Record<DialogueStyleId, DialogueStyleDefinition>> = {
+  "cinematic-bust-veil": {
+    id: "cinematic-bust-veil", label: "시네마틱 흉상 · 베일", defaultVoice: "soft",
+    description: "화면 양쪽 안쪽에 고해상도 흉상·반신을 세우고 화자만 밝게 비추며, 하단에는 테두리 없는 깊은 다크 그라데이션 베일과 부드러운 산세리프 대화창을 겹칩니다.",
+    fit: "비주얼 노벨 · 판타지/로맨스 스토리 컷신 · 양쪽 흉상 대화 장면.",
+  },
   "dual-fullbody-veil": {
     id: "dual-fullbody-veil", label: "양쪽 전신 · 반투명 베일", defaultVoice: "soft",
     description: "화면 양쪽에 전신 스탠딩 초상을 함께 세우고, 하단에는 테두리 없는 반투명 다크 그라데이션 대화창을 겹칩니다.",

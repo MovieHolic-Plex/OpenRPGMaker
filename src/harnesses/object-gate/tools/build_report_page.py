@@ -2,7 +2,7 @@
 
     python3 src/harnesses/object-gate/tools/build_report_page.py <프로필 해시> [--out ~/claude-viz/gate-argon.html]
 
-읽는 것: calibration/run-<해시>.json, calibration/{style,interior,murim}, style-refs, view34-guide.png, audit/rereview-*.json(있으면).
+읽는 것: calibration/run-<해시>.json, calibration/{style,interior,murim}, style-refs, view34-pairs.png, audit/rereview-*.json(있으면).
 그림은 data URI 로 박는다. 외부 참조 없음.
 """
 import base64
@@ -143,7 +143,7 @@ figure img{image-rendering:pixelated;display:block;background:#464a56}figcaption
     parts.append(examples("PR 병합 후 판인데도 화풍 FAIL(남은 결함 후보)", lambda it, r: it["group"] == "quality-after" and r["style"]["verdict"] == "fail", 12))
     parts.append(examples("PR 병합 후 판이 화풍 PASS", lambda it, r: it["group"] == "quality-after" and r["style"]["verdict"] == "pass", 8))
 
-    parts.append("<h2>3/4 안내 그림(판정자 3번째 이미지)</h2>" + card(REPO / "harness-data/object-gate/view34-guide.png", 1, "view34-guide.png"))
+    parts.append("<h2>3/4 실제 비교 쌍(판정자 2번째 이미지)</h2>" + card(REPO / "harness-data/object-gate/view34-pairs.png", 1, "view34-pairs.png"))
 
     audits = sorted((REPO / "harness-data/object-gate/audit").glob(f"rereview-*-{profile}.json")) if (REPO / "harness-data/object-gate/audit").exists() else []
     if audits:

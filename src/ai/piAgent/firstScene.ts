@@ -14,13 +14,19 @@ export function firstSceneObjectCatalog(): unknown {
   return {
     staticObjects: CC0_ICON_ASSETS.filter(asset => asset.id.startsWith('cc0-jetrel-') && !asset.id.includes('-gen'))
       .map(asset => ({label:asset.name,nativeGraphic:{sprite:{type:'bundled',id:asset.id},pattern:0}})),
-    charsetObjects: CHARSET_SEMANTICS.filter(asset => /_object[12]$/.test(asset.textureKey))
+    charsetObjects: CHARSET_SEMANTICS.filter(asset => asset.textureKey.endsWith('_object1') || asset.textureKey.endsWith('_object2'))
       .map(asset => ({label:asset.label,tags:asset.tags,nativeGraphic:{sprite:{type:'bundled',id:asset.textureKey},
         pattern:charsetFrameIndex({characterIndex:asset.characterIndex,direction:'down',pattern:1})}})),
   };
 }
 
-const STORY_ROUTE_PROP = /^(bd-prop-(bench_wood|hedge|flowerbed|lamp_crook|lamp_double|tree_planter|planter_round|statue_sage|column_monument|well_roofed|door_pots|flowerbox_long)|bd-mpart-(lamp-post|flower-patch|hedge|cypress-tub|shrub-tub|ivy-arch|low-wall)|bd-garden-gate)$/;
+const STORY_ROUTE_PROPS: ReadonlySet<string> = new Set([
+  'bd-prop-bench_wood', 'bd-prop-hedge', 'bd-prop-flowerbed', 'bd-prop-lamp_crook', 'bd-prop-lamp_double',
+  'bd-prop-tree_planter', 'bd-prop-planter_round', 'bd-prop-statue_sage', 'bd-prop-column_monument',
+  'bd-prop-well_roofed', 'bd-prop-door_pots', 'bd-prop-flowerbox_long',
+  'bd-mpart-lamp-post', 'bd-mpart-flower-patch', 'bd-mpart-hedge', 'bd-mpart-cypress-tub',
+  'bd-mpart-shrub-tub', 'bd-mpart-ivy-arch', 'bd-mpart-low-wall', 'bd-garden-gate',
+]);
 
 /** 스토리 첫 구간의 길 맵 안내 — 뼈대가 깐 산책길을 보존하고, 실제로 찍을 수 있는 버들항 소품만 목록으로 준다. */
 export function storyRouteBrief(project: Project): string[] {
@@ -35,7 +41,7 @@ export function storyRouteBrief(project: Project): string[] {
       ];
     }
   }
-  const kits = (project.tilesets[route.tilesetId]?.structureKits ?? []).filter(kit => STORY_ROUTE_PROP.test(kit.id));
+  const kits = (project.tilesets[route.tilesetId]?.structureKits ?? []).filter(kit => STORY_ROUTE_PROPS.has(kit.id));
   if (!kits.length) return [];
   return [
     `${SEGMENT_ROUTE_MAP_ID}(${route.name})에는 뼈대가 포석 산책길과 길 끝 만남 광장(석상·벤치·가로등·꽃밭·산울타리)을 이미 깔았다. 마무리 대상은 광장 벤치 앞에 선다. `
@@ -127,7 +133,7 @@ export function inspectFirstScene(base: Project, project: Project, receipt: Firs
         if (Array.isArray(value)) { value.forEach(visit); return; }
         const record = value as Record<string, unknown>;
         if (record.kind === 'text' && typeof record.body === 'string') {
-          if (/\\+"/.test(record.body)) issues.push(`대사에 JSON 이스케이프 문자가 보입니다: ${event.id}. 따옴표 앞 역슬래시를 제거하세요.`);
+          if (record.body.includes('\\"')) issues.push(`대사에 JSON 이스케이프 문자가 보입니다: ${event.id}. 따옴표 앞 역슬래시를 제거하세요.`);
           if (/\(\s*\d+\s*,\s*\d+\s*\)/.test(record.body)) issues.push(`대사가 플레이어에게 내부 타일 좌표를 보여줍니다: ${event.id}. 보이는 물체/방향으로 안내하세요.`);
         }
         Object.values(record).forEach(visit);

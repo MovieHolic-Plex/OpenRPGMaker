@@ -265,15 +265,21 @@ export function runStartupAiHealthCheck(options: { readonly force?: boolean; rea
   return inFlight;
 }
 
-/** 사용자가 설정 화면에서 특정 AI(GPT · Claude · Gemini)의 「연결 확인」을 눌렀을 때. */
-export async function checkSingleProviderHealth(family: CoreProviderFamily): Promise<CoreProviderHealth> {
-  snapshot[family] = { ...snapshot[family], state: "checking" };
-  emit();
+/** 사용자가 설정 화면에서 특정 AI(GPT · Claude · Gemini)의 「연결 확인」을 눌렀을 때(liveHealth=false 면 추론 없이 CLI 메타데이터만 재감지). */
+export async function checkSingleProviderHealth(
+  family: CoreProviderFamily,
+  options?: { readonly liveHealth?: boolean },
+): Promise<CoreProviderHealth> {
+  const liveHealth = options?.liveHealth ?? true;
+  if (liveHealth) {
+    snapshot[family] = { ...snapshot[family], state: "checking" };
+    emit();
+  }
   const clis = localAgentsEnabled()
     ? await createLocalAgentsApi().detect(true).then((report) => report.clis, () => [] as readonly LocalCliStatus[])
     : [];
   const cli = clis.find((row) => row.id === CLI_ID_FOR[family]);
-  const next = await evaluateFamily(family, cli, { fresh: true, liveHealth: true });
+  const next = await evaluateFamily(family, cli, { fresh: true, liveHealth });
   snapshot[family] = next;
   emit();
   return next;

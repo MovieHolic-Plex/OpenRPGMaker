@@ -51,15 +51,9 @@ export function pathTextProblems(project: Project, text: readonly PathStepText[]
   return out;
 }
 
-/** 모델 대사에 적힌 번호(3~6자리) 하나 — 둘 이상이면 고르지 않는다. */
-export function modelCode(run: BuildRun, lines: readonly string[], kept: { mapId: string; eventId: string } | undefined): string | undefined {
-  const texts = [...lines];
-  if (kept) {
-    const ev = run.ctx.project.maps[kept.mapId]?.events.find((e) => e.id === kept.eventId);
-    for (const m of JSON.stringify(ev?.pages ?? []).matchAll(/"body":"((?:[^"\\]|\\.)*)"/gu)) texts.push(m[1]!);
-  }
-  const nums = [...new Set(texts.filter((l) => /비밀번호|번호|암호|숫자|자물쇠|code|password/iu.test(l)).flatMap((l) => l.match(/(?<!\d)\d{3,6}(?!\d)/gu) ?? []))];
-  return nums.length === 1 ? nums[0] : undefined;
+/** 정답 코드는 명시적 step.text.code 필드로 전달한다(자연어 대사 스크래핑 제거). */
+export function modelCode(_run: BuildRun, _lines: readonly string[], _kept: { mapId: string; eventId: string } | undefined): string | undefined {
+  return undefined;
 }
 
 /** 앞선 빌드가 남긴 「X 조사를 살펴보았다」(이벤트 이름 그대로) 대사를 「X를 살펴보았다」로 — 2026-10-29 vm2 flash 판정 「이벤트 이름을 그대로 노출」. */

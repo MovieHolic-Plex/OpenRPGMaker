@@ -1,0 +1,1295 @@
+{
+  "packId": "fantasy-280-t4-dungeon",
+  "title": "판타지 던전 보스 봉인·유물·함정·이벤트 기믹 40종",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 던전 보스 봉인·유물·함정·이벤트 기믹 40종 (40종, fable-city.json)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "bd-v8-dng-arcane-teleport-circle-cyan",
+      "name": "이중 룬 고리 고대 청색 전이 마법진",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "마법진",
+        "전이",
+        "청색",
+        "룬",
+        "던전바닥"
+      ],
+      "words": [
+        "이중 룬 고리 고대 청색 전이 마법진",
+        "bd-v8-dng-arcane-teleport-circle-cyan"
+      ],
+      "description": "팔각 별과 발광 청색 고대 문양이 동심원으로 새겨진 바닥 전이 마법진.",
+      "block": []
+    },
+    {
+      "id": "bd-v8-dng-crimson-summon-pentagram",
+      "name": "심연 불꽃 문양 보스방 진홍 마법진",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "마법진",
+        "진홍",
+        "소환진",
+        "보스방",
+        "불꽃"
+      ],
+      "words": [
+        "심연 불꽃 문양 보스방 진홍 마법진",
+        "bd-v8-dng-crimson-summon-pentagram"
+      ],
+      "description": "네 모서리 강철 화로와 육각 진홍 화염 고리가 타오르는 심연 소환 마법진.",
+      "block": []
+    },
+    {
+      "id": "bd-v8-dng-sword-in-stone-excalibur",
+      "name": "이끼 바위 성소에 꽂힌 황금 성검 단상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "성검",
+        "바위단상",
+        "유물",
+        "이끼성소",
+        "전설검"
+      ],
+      "words": [
+        "이끼 바위 성소에 꽂힌 황금 성검 단상",
+        "bd-v8-dng-sword-in-stone-excalibur"
+      ],
+      "description": "이끼 낀 성소 갈라진 바위 한가운데 찬란한 황금 자루 성검이 꽂힌 단상.",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-boss-chained-seal-monolith",
+      "name": "마력 사슬 네 줄 결박된 마왕 구속비석",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "구속비석",
+        "봉인비석",
+        "쇠사슬",
+        "보스봉인",
+        "흑요석"
+      ],
+      "words": [
+        "마력 사슬 네 줄 결박된 마왕 구속비석",
+        "bd-v8-dng-boss-chained-seal-monolith"
+      ],
+      "description": "진홍 마력이 맥동하는 균열 흑요석 기둥을 굵은 쇠사슬 네 줄로 묶은 봉인 비석.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-dragon-treasure-gold-hoard",
+      "name": "성배와 마법검 파묻힌 황금 보물산",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "보물산",
+        "황금더미",
+        "금화",
+        "성배",
+        "드래곤보물"
+      ],
+      "words": [
+        "성배와 마법검 파묻힌 황금 보물산",
+        "bd-v8-dng-dragon-treasure-gold-hoard"
+      ],
+      "description": "왕관과 황금 성배 및 마법검이 루비·사파이어와 함께 파묻힌 금화 보물산.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-royal-vault-coin-chest-pile",
+      "name": "열린 미스릴 상자와 쏟아진 금화 더미",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "미스릴상자",
+        "보물상자",
+        "금화더미",
+        "왕실금고",
+        "보석"
+      ],
+      "words": [
+        "열린 미스릴 상자와 쏟아진 금화 더미",
+        "bd-v8-dng-royal-vault-coin-chest-pile"
+      ],
+      "description": "은청색 미스릴 테두리 보물상자가 활짝 열려 금화와 에메랄드가 쏟아진 더미.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-mimic-toothed-chest-open",
+      "name": "송곳니와 보랏빛 혀 드러낸 미믹 상자",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "미믹",
+        "함정상자",
+        "송곳니",
+        "몬스터상자",
+        "미궁"
+      ],
+      "words": [
+        "송곳니와 보랏빛 혀 드러낸 미믹 상자",
+        "bd-v8-dng-mimic-toothed-chest-open"
+      ],
+      "description": "벌어진 참나무 상자 아가리 사이로 날카로운 송곳니와 보랏빛 혀가 뻗어 나온 미믹.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-ornate-boss-key-chest",
+      "name": "해골 황금 자물쇠 대형 보스 보물상자",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "보스상자",
+        "황금자물쇠",
+        "해골장식",
+        "보물상자",
+        "유물함"
+      ],
+      "words": [
+        "해골 황금 자물쇠 대형 보스 보물상자",
+        "bd-v8-dng-ornate-boss-key-chest"
+      ],
+      "description": "붉은 루비 눈의 뿔 달린 황금 해골 자물쇠로 잠긴 진홍·강철 대형 보스 상자.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-ancient-dragon-skull-fossil",
+      "name": "거대 뿔과 송곳니 태고 고룡 두개골",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "고룡두개골",
+        "용화석",
+        "거대뼈",
+        "태고유골",
+        "던전상징"
+      ],
+      "words": [
+        "거대 뿔과 송곳니 태고 고룡 두개골",
+        "bd-v8-dng-ancient-dragon-skull-fossil"
+      ],
+      "description": "휘어진 거대 뿔과 송곳니가 남고 안와 속 잔불이 일렁이는 태고 고룡 화석 두개골.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-dragon-ribcage-spine-arch",
+      "name": "거룡 갈비뼈가 이룬 유골 통로 관문",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "갈비뼈관문",
+        "유골아치",
+        "용뼈통로",
+        "보스입구",
+        "뼈아치"
+      ],
+      "words": [
+        "거룡 갈비뼈가 이룬 유골 통로 관문",
+        "bd-v8-dng-dragon-ribcage-spine-arch"
+      ],
+      "description": "암반에 박힌 거대한 백골 갈비뼈와 척추 마디가 아치를 이룬 통과형 유골 관문.",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-mana-crystal-geode-blue",
+      "name": "암벽 뚫고 솟은 육각 청색 마정석 광맥",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "마정석",
+        "청색수정",
+        "광맥",
+        "정동결정",
+        "마력광석"
+      ],
+      "words": [
+        "암벽 뚫고 솟은 육각 청색 마정석 광맥",
+        "bd-v8-dng-mana-crystal-geode-blue"
+      ],
+      "description": "어두운 정동 암반을 뚫고 투명한 사파이어빛 육각 결정 기둥이 솟아난 마정석 광맥.",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-blood-ruby-crystal-cluster",
+      "name": "화산암 위 자라난 화염 루비 결정군",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "루비결정",
+        "화염광석",
+        "화산암",
+        "붉은수정",
+        "광물"
+      ],
+      "words": [
+        "화산암 위 자라난 화염 루비 결정군",
+        "bd-v8-dng-blood-ruby-crystal-cluster"
+      ],
+      "description": "용암 맥이 흐르는 현무암 위로 날카로운 진홍빛 화염 루비 각기둥이 돋아난 결정군.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-emerald-leyline-pylon",
+      "name": "공중 부유 에메랄드 코어 지맥 공명탑",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "지맥공명탑",
+        "에메랄드코어",
+        "부유수정",
+        "마력기둥",
+        "유적탑"
+      ],
+      "words": [
+        "공중 부유 에메랄드 코어 지맥 공명탑",
+        "bd-v8-dng-emerald-leyline-pylon"
+      ],
+      "description": "청동 테두리 쌍갈래 석조 기둥 사이에 팔면체 에메랄드 코어가 떠 있는 지맥 공명탑.",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-save-goddess-crystal-fount",
+      "name": "황금 빛기둥 성배와 수정 기억의 성소",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "기억의성소",
+        "회복성소",
+        "대리석성배",
+        "날개기둥",
+        "빛기둥"
+      ],
+      "words": [
+        "황금 빛기둥 성배와 수정 기억의 성소",
+        "bd-v8-dng-save-goddess-crystal-fount"
+      ],
+      "description": "날개 돋친 백대리석 성배 기둥 위로 황금 고리와 청빛 수정이 빛나는 기억의 성소.",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-ancient-prophecy-stele",
+      "name": "푸른 발광 고대문자 반파된 예언 석판",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "예언석판",
+        "고대비석",
+        "발광문양",
+        "태양부조",
+        "유적석판"
+      ],
+      "words": [
+        "푸른 발광 고대문자 반파된 예언 석판",
+        "bd-v8-dng-ancient-prophecy-stele"
+      ],
+      "description": "모서리가 깨진 풍화 석판에 황금 태양 부조와 푸른 고대 점자 문양이 빛나는 예언비.",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-demon-horned-bone-throne",
+      "name": "백골과 흑요석 뿔 마계 군주 대옥좌",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "마계옥좌",
+        "보스왕좌",
+        "흑요석뿔",
+        "백골장식",
+        "마왕성"
+      ],
+      "words": [
+        "백골과 흑요석 뿔 마계 군주 대옥좌",
+        "bd-v8-dng-demon-horned-bone-throne"
+      ],
+      "description": "진홍 융단 단상 위에 거대한 마족 뿔과 백골 해골 팔걸이로 장식한 흑요석 대옥좌.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-void-portal-obsidian-gate",
+      "name": "차원 소용돌이 흑요석 고대 포탈 관문",
+      "type": "prop",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "차원관문",
+        "포탈아치",
+        "흑요석문",
+        "소용돌이",
+        "이계입구"
+      ],
+      "words": [
+        "차원 소용돌이 흑요석 고대 포탈 관문",
+        "bd-v8-dng-void-portal-obsidian-gate"
+      ],
+      "description": "청색 룬이 박힌 거대 흑요석 고리 아치 한가운데 남보랏빛 차원 소용돌이가 도는 관문.",
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-sun-mirror-reflector-pillar",
+      "name": "회전식 황금 태양 반사경 퍼즐 기둥",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "반사경기둥",
+        "빛퍼즐",
+        "태양거울",
+        "회전장치",
+        "유적기믹"
+      ],
+      "words": [
+        "회전식 황금 태양 반사경 퍼즐 기둥",
+        "bd-v8-dng-sun-mirror-reflector-pillar"
+      ],
+      "description": "손잡이 달린 황동 회전판 사암 기둥 위에 빛을 반사하는 황금 태양 거울을 얹은 장치.",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-elemental-pedestal-quartet",
+      "name": "사원소 보주 올리는 고대 공물 받침대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "사원소보주",
+        "공물받침대",
+        "퍼즐석대",
+        "원소구슬",
+        "신전유물"
+      ],
+      "words": [
+        "사원소 보주 올리는 고대 공물 받침대",
+        "bd-v8-dng-elemental-pedestal-quartet"
+      ],
+      "description": "사각형 석조 상판 네 홈에 불·물·바람·빛 사원소 보주가 안치된 고대 공물 받침대.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-fallen-colossus-stone-hand",
+      "name": "이끼 유적 위로 솟은 고대 거신병 석조손",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "거신병손",
+        "석조유물",
+        "고대골렘",
+        "이끼유적",
+        "마력코어"
+      ],
+      "words": [
+        "이끼 유적 위로 솟은 고대 거신병 석조손",
+        "bd-v8-dng-fallen-colossus-stone-hand"
+      ],
+      "description": "흙과 이끼 유적 위로 솟아오른 거대 석조 손바닥 안에 청빛 고대 코어가 떠 있는 유물.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-floor-pressure-plate-rune",
+      "name": "황동 톱니와 룬 문양 석조 압력발판",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "압력발판",
+        "바닥스위치",
+        "룬발판",
+        "던전기믹",
+        "석조장치"
+      ],
+      "words": [
+        "황동 톱니와 룬 문양 석조 압력발판",
+        "bd-v8-dng-floor-pressure-plate-rune"
+      ],
+      "description": "네 모서리 황동 톱니 볼트와 호박빛 기하 룬이 새겨진 함몰식 석조 바닥 스위치 발판",
+      "block": []
+    },
+    {
+      "id": "bd-v8-dng-retracted-floor-spike-trap",
+      "name": "강철 격자 위로 돋아난 창날 바닥함정",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "가시함정",
+        "바닥함정",
+        "강철격자",
+        "창날트랩",
+        "지하미궁"
+      ],
+      "words": [
+        "강철 격자 위로 돋아난 창날 바닥함정",
+        "bd-v8-dng-retracted-floor-spike-trap"
+      ],
+      "description": "리벳 박힌 흑철 바닥 격자 아홉 구멍에서 예리한 강철 창날이 솟구친 관통 함정",
+      "block": []
+    },
+    {
+      "id": "bd-v8-dng-gear-lever-mechanism-box",
+      "name": "황동 톱니바퀴와 붉은 손잡이 기관레버",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "기관장치",
+        "톱니바퀴",
+        "작동손잡이",
+        "기계함",
+        "던전퍼즐"
+      ],
+      "words": [
+        "황동 톱니바퀴와 붉은 손잡이 기관레버",
+        "bd-v8-dng-gear-lever-mechanism-box"
+      ],
+      "description": "석조 받침 위 주철 기어함 사이로 황동 톱니가 맞물린 붉은 구형 손잡이 작동기",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-gargoyle-flame-thrower-head",
+      "name": "불씨 머금은 화염함정 석조 가고일주",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "가고일상",
+        "화염함정",
+        "불꽃석주",
+        "방어기믹",
+        "악마부조"
+      ],
+      "words": [
+        "불씨 머금은 화염함정 석조 가고일주",
+        "bd-v8-dng-gargoyle-flame-thrower-head"
+      ],
+      "description": "벌어진 악마 조각상 아가리 속에서 주홍빛 화염 불씨가 이글거리는 화염 방사 석주",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-heavy-boss-skull-door",
+      "name": "황금 뿔해골 부조 사슬 보스방 대철문",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "보스방문",
+        "대철문",
+        "해골부조",
+        "사슬문",
+        "성채관문"
+      ],
+      "words": [
+        "황금 뿔해골 부조 사슬 보스방 대철문",
+        "bd-v8-dng-heavy-boss-skull-door"
+      ],
+      "description": "두꺼운 석조 아치 아래 쇠사슬이 교차하고 황금 뿔해골 문고리가 달린 보스방 철문",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-dwarven-mithril-gear-vault",
+      "name": "원형 톱니 자물쇠 드워프 미스릴 금고문",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "금고문",
+        "미스릴문",
+        "드워프금고",
+        "톱니자물쇠",
+        "보물고"
+      ],
+      "words": [
+        "원형 톱니 자물쇠 드워프 미스릴 금고문",
+        "bd-v8-dng-dwarven-mithril-gear-vault"
+      ],
+      "description": "청록 기하 문양이 빛나는 절석 문틀에 황동 동심원 톱니 바퀴를 맞춘 미스릴 금고문",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-minecart-gold-ore-full",
+      "name": "금광석 원석 가득 실은 무쇠 광산수레",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "광산수레",
+        "금광석",
+        "무쇠광차",
+        "황금원석",
+        "갱도소품"
+      ],
+      "words": [
+        "금광석 원석 가득 실은 무쇠 광산수레",
+        "bd-v8-dng-minecart-gold-ore-full"
+      ],
+      "description": "강철 바퀴 달린 리벳 무쇠 광차 안에 반짝이는 황금 광맥 원석과 수정이 수북한 수레",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-minecart-explosive-barrels",
+      "name": "도화선 달린 붉은 화약통 갱도 폭파광차",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "폭파광차",
+        "화약수레",
+        "도화선",
+        "갱도폭약",
+        "광산기믹"
+      ],
+      "words": [
+        "도화선 달린 붉은 화약통 갱도 폭파광차",
+        "bd-v8-dng-minecart-explosive-barrels"
+      ],
+      "description": "붉게 칠한 화약 나무통 두 개와 발파기 및 불꽃 튀는 도화선을 실은 무쇠 폭파광차",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-chained-skeleton-pillar",
+      "name": "녹슨 쇠사슬 감긴 지하감옥 유골 석주",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "유골석주",
+        "지하묘지기둥",
+        "쇠사슬기둥",
+        "백골유해",
+        "감옥기둥"
+      ],
+      "words": [
+        "녹슨 쇠사슬 감긴 지하감옥 유골 석주",
+        "bd-v8-dng-chained-skeleton-pillar"
+      ],
+      "description": "균열 간 지하 석주 둘레에 붉게 녹슨 쇠사슬이 감기고 기둥 밑에 백골이 기댄 기둥",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-iron-brazier-soul-blue",
+      "name": "푸른 영혼불꽃 타오르는 지하묘지 화로",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "영혼화로",
+        "푸른불꽃",
+        "지하묘지조명",
+        "연철화로",
+        "마법불빛"
+      ],
+      "words": [
+        "푸른 영혼불꽃 타오르는 지하묘지 화로",
+        "bd-v8-dng-iron-brazier-soul-blue"
+      ],
+      "description": "가시 돋친 연철 삼각 화로 바구니 위로 서늘한 청록빛 영혼 불꽃이 일렁이는 화로",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-iron-brazier-hellfire-red",
+      "name": "주홍 업화 타오르는 뿔장식 성채 화로",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "성채화로",
+        "업화불꽃",
+        "뿔장식화로",
+        "화산조명",
+        "무쇠화로"
+      ],
+      "words": [
+        "주홍 업화 타오르는 뿔장식 성채 화로",
+        "bd-v8-dng-iron-brazier-hellfire-red"
+      ],
+      "description": "양옆에 뿔 장식이 달린 묵직한 무쇠 화로에서 맹렬한 주홍빛 업화가 솟구치는 화로",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-cracked-pillar-ruin-pair",
+      "name": "상단 부러지고 넝쿨 감긴 신전 열주쌍",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "신전열주",
+        "부러진기둥",
+        "폐허석주",
+        "덩굴기둥",
+        "고대유적"
+      ],
+      "words": [
+        "상단 부러지고 넝쿨 감긴 신전 열주쌍",
+        "bd-v8-dng-cracked-pillar-ruin-pair"
+      ],
+      "description": "푸른 덩굴이 감긴 온전한 석회암 기둥과 허리가 꺾여 원통 석재가 굴러떨어진 열주쌍",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-frozen-crystal-hero-statue",
+      "name": "투명한 빙하 얼음 속에 갇힌 고대전사상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "얼음석상",
+        "빙하수정",
+        "고대전사상",
+        "설원던전",
+        "결빙기둥"
+      ],
+      "words": [
+        "투명한 빙하 얼음 속에 갇힌 고대전사상",
+        "bd-v8-dng-frozen-crystal-hero-statue"
+      ],
+      "description": "각진 청백색 만년빙 수정 기둥 내부에 대검을 짚고 선 고대 무사의 형상이 비치는 얼음상",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-sand-hourglass-switch-pillar",
+      "name": "황금 모래 흐르는 시간제한 모래시계주",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "모래시계",
+        "시간제한기믹",
+        "사암기둥",
+        "황동퍼즐",
+        "고대신전"
+      ],
+      "words": [
+        "황금 모래 흐르는 시간제한 모래시계주",
+        "bd-v8-dng-sand-hourglass-switch-pillar"
+      ],
+      "description": "사암과 황동 기둥 틀 사이의 대형 유리관 속으로 황금빛 모래가 가늘게 흐르는 퍼즐 기둥",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-poison-spore-pod-nest",
+      "name": "보랏빛 독안개 포자주머니 미궁 식충둥지",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "독포자",
+        "식충둥지",
+        "독안개",
+        "늪지함정",
+        "기생식물"
+      ],
+      "words": [
+        "보랏빛 독안개 포자주머니 미궁 식충둥지",
+        "bd-v8-dng-poison-spore-pod-nest"
+      ],
+      "description": "가시 돋친 녹색 뿌리 덩굴에 감싸인 채 청록 독안개를 뿜어내는 자줏빛 포자주머니 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-spider-cocoon-web-cluster",
+      "name": "거미줄 고치와 부러진 방패 동굴 군락",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "거미줄군락",
+        "거미고치",
+        "부러진방패",
+        "동굴위험물",
+        "생태흔적"
+      ],
+      "words": [
+        "거미줄 고치와 부러진 방패 동굴 군락",
+        "bd-v8-dng-spider-cocoon-web-cluster"
+      ],
+      "description": "바위 사이에 얽힌 하얀 거미줄에 매달린 고치와 백골 및 찌그러진 철방패가 엉킨 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-stone-sarcophagus-king-gold",
+      "name": "황금 가면과 성검 부조 지하왕릉 석관",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "왕릉석관",
+        "황금가면",
+        "사암관",
+        "고대무덤",
+        "지하묘지"
+      ],
+      "words": [
+        "황금 가면과 성검 부조 지하왕릉 석관",
+        "bd-v8-dng-stone-sarcophagus-king-gold"
+      ],
+      "description": "청금석 띠를 두른 사암 덮개 위에 황금 왕 가면과 성검 부조를 새긴 지하왕릉 석관",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-alchemy-abandoned-camp",
+      "name": "부서진 약상자와 마도서 선행탐색대 흔적",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "탐색대흔적",
+        "마도서",
+        "연금약상자",
+        "야영잔해",
+        "모험배낭"
+      ],
+      "words": [
+        "부서진 약상자와 마도서 선행탐색대 흔적",
+        "bd-v8-dng-alchemy-abandoned-camp"
+      ],
+      "description": "해진 천막 위에 푸른 물약병 든 부서진 상자와 배낭 및 불 꺼진 등불과 마도서가 남은 흔적",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-obsidian-lava-anvil-forge",
+      "name": "마그마 열기 품은 화산 심층 흑요석 모루",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "흑요석모루",
+        "용암대장간",
+        "화산모루",
+        "마그마연단",
+        "고대단조대"
+      ],
+      "words": [
+        "마그마 열기 품은 화산 심층 흑요석 모루",
+        "bd-v8-dng-obsidian-lava-anvil-forge"
+      ],
+      "description": "용암 줄기가 흐르는 현무암 연단 위에서 화염 기하 문양이 빛나는 칠흑빛 흑요석 모루",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-dng-spiral-abyss-stair-well",
+      "name": "심층 계층으로 감겨 내려가는 나선 계단구",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "나선계단구",
+        "심연계단",
+        "지하통로",
+        "원형석난간",
+        "심층진입구"
+      ],
+      "words": [
+        "심층 계층으로 감겨 내려가는 나선 계단구",
+        "bd-v8-dng-spiral-abyss-stair-well"
+      ],
+      "description": "횃불 기둥이 선 원형 돌난간 안쪽으로 돌계단이 칠흑 같은 심연을 향해 감겨 내려가는 입구",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ]
+}

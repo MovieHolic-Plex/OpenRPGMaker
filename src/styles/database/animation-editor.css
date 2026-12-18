@@ -216,6 +216,8 @@
 .database-modal-backdrop .database-modal-window .db-animation-pattern-preview {
   display: block;
   height: 96px;
+  background-color: color-mix(in srgb, var(--black-soft) 88%, black);
   background-repeat: no-repeat;
+  border-radius: var(--radius-1);
   image-rendering: pixelated;
 }

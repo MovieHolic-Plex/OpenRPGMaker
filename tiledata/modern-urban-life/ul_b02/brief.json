@@ -1,0 +1,66 @@
+{
+  "schema": "oprn-object-gen-v5-batch/1",
+  "chipset": "modern_city",
+  "batch": "ul_b02",
+  "title": "UL_B02 — 노천카페·네온 자판기·거리 활력 기물 본체 (7종)",
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "items": [
+    {
+      "id": "mc-ul-street-cafe-parasol",
+      "nameKo": "노천카페 파라솔 테이블",
+      "w": 2,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Sidewalk 3/4 emerald-and-cream striped café parasol table with bistro chairs and 4-frame valance breeze."
+    },
+    {
+      "id": "mc-ul-street-led-vending",
+      "nameKo": "네온 음료 자판기",
+      "w": 1,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Blue 3/4 urban cold-drink vending machine with 4-frame neon LED marquee chase and lit can display."
+    },
+    {
+      "id": "mc-ul-street-ac-fan-unit",
+      "nameKo": "상가 외벽 실외기 환풍 유닛",
+      "w": 1,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Stacked 3/4 shopfront outdoor HVAC condenser unit with 4-frame rotating fan impeller."
+    },
+    {
+      "id": "mc-ul-street-pojang-lantern",
+      "nameKo": "야시장 포장마차 스트링 전구대",
+      "w": 2,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Night-market 3/4 festoon lantern frame & menu chalkboard with 4-frame warm string-bulb twinkle."
+    },
+    {
+      "id": "mc-ul-street-banner-flag",
+      "nameKo": "거리 문화제 배너 깃발",
+      "w": 1,
+      "h": 3,
+      "formClass": "A",
+      "brief": "Teal-and-gold 3/4 street cultural festival cantilever flag banner with 4-frame cloth wave."
+    },
+    {
+      "id": "mc-ul-street-steam-grate",
+      "nameKo": "지하철 환기구 수증기 그레이트",
+      "w": 2,
+      "h": 1,
+      "formClass": "C",
+      "brief": "Walkable 3/4 sidewalk subway ventilation grate decal with 4-frame rising steam wisps.",
+      "decal": true
+    },
+    {
+      "id": "mc-ul-street-bus-stop-led",
+      "nameKo": "스마트 버스정류장 도착안내기",
+      "w": 1,
+      "h": 2,
+      "formClass": "A",
+      "brief": "Modern 3/4 smart-city bus arrival LED kiosk totem with 4-frame scrolling BIS ticker."
+    }
+  ]
+}

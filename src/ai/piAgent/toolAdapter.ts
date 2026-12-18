@@ -271,7 +271,13 @@ export function scopeFindToolsResult(result: ToolResult, callable: (name: string
   const outside = data.matches.map(nameOf).filter((name): name is string => name !== undefined && !callable(name));
   if (outside.length === 0) return result;
   const note = `범위 밖(이 실행에서는 호출할 수 없음 — 꼭 필요하면 결과 보고에 적어 넘기세요): ${outside.join(", ")}`;
-  const missing = /\. 없는 툴 이름: .*$/.exec(result.summary)?.[0] ?? "";
+  const missingNames = Array.isArray((data as { missingNames?: unknown }).missingNames)
+    ? ((data as { missingNames: unknown[] }).missingNames).filter((n): n is string => typeof n === "string" && n.length > 0)
+    : [];
+  const missingIdx = result.summary.indexOf(". 없는 툴 이름: ");
+  const missing = missingNames.length > 0
+    ? `. 없는 툴 이름: ${missingNames.join(", ")}`
+    : missingIdx >= 0 ? result.summary.slice(missingIdx) : "";
   return {
     ...result,
     summary: inside.length > 0

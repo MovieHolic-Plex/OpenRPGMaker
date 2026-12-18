@@ -150,6 +150,7 @@ function nestedLists(command: Command): readonly (readonly Command[])[] {
   switch (command.kind) {
     case "choices": return [...command.options.map((o) => o.branch), ...(command.cancelBranch ? [command.cancelBranch] : [])];
     case "fork": return [command.then, ...(command.else ? [command.else] : [])];
+    case "chance": return command.branches.map((branch) => branch.then);
     case "loop": return [command.body];
     default: return [];
   }
@@ -484,6 +485,11 @@ function replay(ctx: Ctx, st: Replay, commands: readonly Command[] | undefined, 
       case "fork":
         replay(ctx, cloneReplay(st), command.then, `${path}[${i}].then`);
         if (command.else) replay(ctx, cloneReplay(st), command.else, `${path}[${i}].else`);
+        break;
+      case "chance":
+        for (const [index, branch] of command.branches.entries()) {
+          replay(ctx, cloneReplay(st), branch.then, `${path}[${i}].branches[${index}].then`);
+        }
         break;
       case "setSwitch":
         if (typeof command.value === "boolean") st.switches.set(command.switchId, command.value);

@@ -1,0 +1,869 @@
+{
+  "code": "WL03",
+  "slug": "wl03_desert_mutant_nomad",
+  "nameKo": "사막 유목민·개조 차량·변이 둥지·위성 잔해",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "batches": {
+    "wl03_b01": {
+      "title": "유목민 캐러밴·사막 야영지 (10)",
+      "items": [
+        {
+          "id": "wl-w03-nom-tnt",
+          "nameKo": "누더기 유목민 사막 텐트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Patchwork canvas-and-tarp nomad shelter propped by scrap poles."
+        },
+        {
+          "id": "wl-w03-nom-sld",
+          "nameKo": "사막 화물 썰매·수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy wooden cargo cart strapped with water jugs and rolled carpets."
+        },
+        {
+          "id": "wl-w03-nom-awn",
+          "nameKo": "천막 그늘막 차양",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sun-bleached canvas shade canopy stretched over four steel stakes."
+        },
+        {
+          "id": "wl-w03-nom-pot",
+          "nameKo": "삼각대 야영 솥 화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Iron tripod suspending a blackened cooking pot over glowing coals."
+        },
+        {
+          "id": "wl-w03-nom-wtr",
+          "nameKo": "가죽 물주머니 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden tripod rack hanging leather water skins and tin canteens."
+        },
+        {
+          "id": "wl-w03-nom-bat",
+          "nameKo": "휴대용 태양광 축전지함",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rugged metal camp battery box wired to a folded solar strip."
+        },
+        {
+          "id": "wl-w03-nom-wnd",
+          "nameKo": "소형 풍력 충전기 폴",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall salvaged pipe mast topped with a three-blade camp turbine."
+        },
+        {
+          "id": "wl-w03-nom-bed",
+          "nameKo": "말아놓은 침낭·배낭 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked dusty canvas bedrolls, saddlebags, and rope coils."
+        },
+        {
+          "id": "wl-w03-nom-lnt",
+          "nameKo": "야영지 등불 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crooked metal stake hanging a warm glowing oil storm lantern."
+        },
+        {
+          "id": "wl-w03-nom-fir",
+          "nameKo": "모닥불 돌무더기 화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat ring of scorched stones and glowing campfire ash decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b02": {
+      "title": "황무지 개조 차량·장갑 트럭·바이크 (10)",
+      "items": [
+        {
+          "id": "wl-w03-veh-rig",
+          "nameKo": "장갑 개조 워 리그 트럭",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored scrap-plated heavy truck cab with cowcatcher ram and stacks."
+        },
+        {
+          "id": "wl-w03-veh-bug",
+          "nameKo": "사막 정찰 개조 버기",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open roll-cage dune buggy with chunky tires and rear spare wheel."
+        },
+        {
+          "id": "wl-w03-veh-bik",
+          "nameKo": "고철 삼륜 바이크",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Welded wasteland trike motorcycle with rusty exhaust and saddlebags."
+        },
+        {
+          "id": "wl-w03-veh-flb",
+          "nameKo": "고철 운반 평판 트럭",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered pickup truck bed piled with scrap steel and fuel drums."
+        },
+        {
+          "id": "wl-w03-veh-tnk",
+          "nameKo": "녹슨 유조차 탱크 트레일러",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cylindrical rusted tanker trailer chassis with hazard markings."
+        },
+        {
+          "id": "wl-w03-veh-bus",
+          "nameKo": "요새화된 폐버스 셸터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored rusted bus hull with welded steel window shutters."
+        },
+        {
+          "id": "wl-w03-veh-whl",
+          "nameKo": "예비 타이어 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Steel rack holding oversized knobby off-road spare tires."
+        },
+        {
+          "id": "wl-w03-veh-can",
+          "nameKo": "차량용 연료통 랙",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Welded frame holding red steel fuel jerrycans and funnel."
+        },
+        {
+          "id": "wl-w03-veh-tur",
+          "nameKo": "차량 지붕 포탑 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Armored circular roof turret ring with salvaged twin barrels."
+        },
+        {
+          "id": "wl-w03-veh-rut",
+          "nameKo": "황무지 타이어 바퀴 자국",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dusty parallel tire tracks on cracked wasteland earth.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b03": {
+      "title": "사막 오아시스·황야 고사목·풍차 (10)",
+      "items": [
+        {
+          "id": "wl-w03-oas-spr",
+          "nameKo": "황무지 오아시스 웅덩이",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Small rocky desert spring basin ringed by scrub grass and stones."
+        },
+        {
+          "id": "wl-w03-oas-tre",
+          "nameKo": "뒤틀린 황야 고사목",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Gnarled sun-bleached desert tree with irregular multi-lobed sparse scrub canopy clusters."
+        },
+        {
+          "id": "wl-w03-oas-rib",
+          "nameKo": "거대 짐승 갈비뼈 화석",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-bleached curving giant beast ribcage half-buried in sand."
+        },
+        {
+          "id": "wl-w03-oas-wml",
+          "nameKo": "녹슨 양수 풍차 타워",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall skeletal rusted windmill tower with battered metal fan blades."
+        },
+        {
+          "id": "wl-w03-oas-trg",
+          "nameKo": "나무 물구유 통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered wooden livestock watering trough fed by a rusty pipe."
+        },
+        {
+          "id": "wl-w03-oas-cac",
+          "nameKo": "사막 선인장 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cluster of ribbed dusty-green desert cacti with spiky arms."
+        },
+        {
+          "id": "wl-w03-oas-crn",
+          "nameKo": "길잡이 돌무덤 케언",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked sun-baked trail marker cairn wrapped in faded cloth."
+        },
+        {
+          "id": "wl-w03-oas-rck",
+          "nameKo": "소금 껍질 황무지 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Layered eroded sandstone boulder dusted with pale alkali salt."
+        },
+        {
+          "id": "wl-w03-oas-rds",
+          "nameKo": "마른 갈대·덤불 떨기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Clump of dry ochre desert scrub grass and reeds."
+        },
+        {
+          "id": "wl-w03-oas-mud",
+          "nameKo": "갈라진 마른 진흙 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat polygonal sun-cracked dry mudflat decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b04": {
+      "title": "돌연변이 둥지·독성 늪지대 (10)",
+      "items": [
+        {
+          "id": "wl-w03-mut-pod",
+          "nameKo": "발광 변이 포자 낭종",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bulbous organic spore pod pulsing with pale toxic green veins."
+        },
+        {
+          "id": "wl-w03-mut-gey",
+          "nameKo": "산성 진흙 간헐천 분화구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crusted rocky vent bubbling with glowing green acid froth."
+        },
+        {
+          "id": "wl-w03-mut-nst",
+          "nameKo": "뼈와 점액 변이체 둥지",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Mound of bleached bones and dark organic resin forming a lair."
+        },
+        {
+          "id": "wl-w03-mut-vin",
+          "nameKo": "변이 가시 덩굴 덤불",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Twisted dark thorny mutant vines with toxic green tips."
+        },
+        {
+          "id": "wl-w03-mut-cys",
+          "nameKo": "점액질 바이오 알 무더기",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cluster of translucent greenish mutant eggs nestled in slime."
+        },
+        {
+          "id": "wl-w03-mut-tre",
+          "nameKo": "독성 고사목(변이 나무)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Corrupted dead tree with jagged branches and clustered glowing moss lobes."
+        },
+        {
+          "id": "wl-w03-mut-cry",
+          "nameKo": "방사능 결정체 바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Jagged dark rock pierced by glowing yellow-green crystal shards."
+        },
+        {
+          "id": "wl-w03-mut-hsk",
+          "nameKo": "거대 갑충 탈피 껍질",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Hollow cracked chitin shell of a giant wasteland beetle."
+        },
+        {
+          "id": "wl-w03-mut-drm",
+          "nameKo": "덩굴 감긴 독성 드럼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rusted hazard drum swallowed by mutant tendrils."
+        },
+        {
+          "id": "wl-w03-mut-slm",
+          "nameKo": "독성 점액 늪 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat shimmering acidic green slime puddle decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b05": {
+      "title": "태양광·풍력 발전 전초기지 (10)",
+      "items": [
+        {
+          "id": "wl-w03-pwr-sol",
+          "nameKo": "대형 태양광 패널 어레이",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Angled weathered photovoltaic solar array on steel strut frame."
+        },
+        {
+          "id": "wl-w03-pwr-trb",
+          "nameKo": "고철 풍력 발전기 기둥",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Salvaged metal mast with three-blade generator nacelle."
+        },
+        {
+          "id": "wl-w03-pwr-bat",
+          "nameKo": "축전지 뱅크 보관함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated metal battery bank shed with thick red power cables."
+        },
+        {
+          "id": "wl-w03-pwr-pyl",
+          "nameKo": "송전 분배 철탑",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Rusted lattice steel power pylon with ceramic insulators."
+        },
+        {
+          "id": "wl-w03-pwr-rel",
+          "nameKo": "전력 케이블 릴 수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wheeled steel reel dispensing armored black power cable."
+        },
+        {
+          "id": "wl-w03-pwr-trf",
+          "nameKo": "구리 코일 승압 변압기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Open-frame salvaged copper-coil transformer box on concrete pad."
+        },
+        {
+          "id": "wl-w03-pwr-mtr",
+          "nameKo": "전압 계측 분전함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered steel junction box with analog voltmeter and switches."
+        },
+        {
+          "id": "wl-w03-pwr-lad",
+          "nameKo": "정비용 철제 작업 사다리",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rolling steel maintenance step-ladder with handrail."
+        },
+        {
+          "id": "wl-w03-pwr-arc",
+          "nameKo": "전선 지지 아치 게이트",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steel pipe gantry arching insulated cables across a path."
+        },
+        {
+          "id": "wl-w03-pwr-pad",
+          "nameKo": "접지 콘크리트 패드",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat cracked concrete equipment pad decal with anchor bolts.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b06": {
+      "title": "황무지 농장·온실·가축 우리 (10)",
+      "items": [
+        {
+          "id": "wl-w03-frm-ghs",
+          "nameKo": "패치 유리 간이 온실",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted frame greenhouse patched with mismatched glass and plastic sheets."
+        },
+        {
+          "id": "wl-w03-frm-pen",
+          "nameKo": "고철 목재 가축 울타리",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scrap-timber and sheet-metal livestock pen fence with gate."
+        },
+        {
+          "id": "wl-w03-frm-trg",
+          "nameKo": "녹슨 사료 급여통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Half-cut oil drum welded onto legs filled with dry grain."
+        },
+        {
+          "id": "wl-w03-frm-pln",
+          "nameKo": "타이어 화단 변이 작물",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Row of halved tires planted with hardy wasteland root crops."
+        },
+        {
+          "id": "wl-w03-frm-scr",
+          "nameKo": "방독면 고철 허수아비",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cross-pole scarecrow wearing a tattered poncho and old gas mask."
+        },
+        {
+          "id": "wl-w03-frm-wel",
+          "nameKo": "수동 펌프 우물가",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stone-rimmed desert well with cast-iron hand pump and bucket."
+        },
+        {
+          "id": "wl-w03-frm-hay",
+          "nameKo": "건초 더미·천막 창고",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked dry golden hay bales lashed under a weathered tarp."
+        },
+        {
+          "id": "wl-w03-frm-cop",
+          "nameKo": "철망 닭장 우리",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scrap-wood and chicken-wire coop box with tiny ramp."
+        },
+        {
+          "id": "wl-w03-frm-trnk",
+          "nameKo": "종자 보관 철제 트렁크",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sealed airtight metal seed vault trunk with latch locks."
+        },
+        {
+          "id": "wl-w03-frm-sol",
+          "nameKo": "메마른 밭고랑 흙바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dry furrowed soil patch decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b07": {
+      "title": "인공위성 추락지·우주 잔해 (10)",
+      "items": [
+        {
+          "id": "wl-w03-sat-dsh",
+          "nameKo": "추락한 대형 위성 안테나",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scorched gold-foil satellite dish embedded at an angle in dirt."
+        },
+        {
+          "id": "wl-w03-sat-cap",
+          "nameKo": "그을린 귀환 우주 캡슐",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Charred conical re-entry capsule with heat shield and open hatch."
+        },
+        {
+          "id": "wl-w03-sat-wng",
+          "nameKo": "부러진 태양전지 날개",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shattered blue-black satellite solar wing panel half-buried."
+        },
+        {
+          "id": "wl-w03-sat-hul",
+          "nameKo": "티타늄 선체 파편 벽",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Curved scorched aerospace hull plating with stenciled serial digits."
+        },
+        {
+          "id": "wl-w03-sat-bcn",
+          "nameKo": "점멸 비상 비콘 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Deployed telemetry beacon mast blinking a bright amber signal."
+        },
+        {
+          "id": "wl-w03-sat-rck",
+          "nameKo": "운석 충돌구 바위 턱",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Scorched upturned crater-rim boulders and melted glass slag."
+        },
+        {
+          "id": "wl-w03-sat-thr",
+          "nameKo": "녹아내린 로켓 노즐 벨",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Large blackened aerospace thruster bell lying on its side."
+        },
+        {
+          "id": "wl-w03-sat-rig",
+          "nameKo": "잔해 인양 삼각 크레인",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Salvager tripod hoist rig lifting a metallic satellite core."
+        },
+        {
+          "id": "wl-w03-sat-tap",
+          "nameKo": "방사선 통제 폴·테이프",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of hazard stakes strung with tattered yellow caution tape."
+        },
+        {
+          "id": "wl-w03-sat-crt",
+          "nameKo": "추락 충격 그을음 흔적",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat scorched impact crater gouge decal on wasteland sand.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b08": {
+      "title": "협곡 광산·채석장·발파 장비 (10)",
+      "items": [
+        {
+          "id": "wl-w03-min-crt",
+          "nameKo": "녹슨 철제 광차",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Battered iron ore mine cart overflowing with jagged dark rocks."
+        },
+        {
+          "id": "wl-w03-min-cht",
+          "nameKo": "목재 광석 슈트 투입대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber-and-sheet-metal gravity ore chute supported on crossbeams."
+        },
+        {
+          "id": "wl-w03-min-crs",
+          "nameKo": "암석 파쇄기 기계",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy rusted jaw-crusher quarry machine with flywheel."
+        },
+        {
+          "id": "wl-w03-min-dyn",
+          "nameKo": "다이너마이트 발파 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stenciled wooden explosives crate with red blasting sticks and plunger."
+        },
+        {
+          "id": "wl-w03-min-drl",
+          "nameKo": "삼각대 착암기 드릴",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pneumatic rock-drill rig mounted on a dusty steel tripod."
+        },
+        {
+          "id": "wl-w03-min-tbl",
+          "nameKo": "광석 선별 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slatted sorting bench holding rock samples, sledgehammer, and sieve."
+        },
+        {
+          "id": "wl-w03-min-lnt",
+          "nameKo": "갱도 등불 걸이 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rough timber mine prop post with hanging brass carbide lamp."
+        },
+        {
+          "id": "wl-w03-min-ore",
+          "nameKo": "채굴 광석 바위 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heap of rough metallic ore boulders and gravel."
+        },
+        {
+          "id": "wl-w03-min-hst",
+          "nameKo": "도르래 인양 프레임",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber A-frame shaft hoist with iron pulley wheel and bucket."
+        },
+        {
+          "id": "wl-w03-min-trk",
+          "nameKo": "광산 침목 흙길 조각",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat narrow-gauge mine rail sleepers in gravel decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b09": {
+      "title": "모래폭풍 대피소·감시 초소 (10)",
+      "items": [
+        {
+          "id": "wl-w03-stm-bus",
+          "nameKo": "모래 묻힌 벙커 버스",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Half-buried rusted bus shell converted into a sandstorm shelter."
+        },
+        {
+          "id": "wl-w03-stm-box",
+          "nameKo": "모래주머니 감시 초소",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sandbag-walled sheet-metal lookout box with narrow viewing slit."
+        },
+        {
+          "id": "wl-w03-stm-anm",
+          "nameKo": "풍속계 기상 관측 폴",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steel mast fitted with spinning cup anemometer and wind vane."
+        },
+        {
+          "id": "wl-w03-stm-htc",
+          "nameKo": "방풍 셔터 지하 해치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy angled steel storm cellar hatch bolted into concrete."
+        },
+        {
+          "id": "wl-w03-stm-flr",
+          "nameKo": "신호탄 발사 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Iron tripod launcher rack loaded with orange signal flare tubes."
+        },
+        {
+          "id": "wl-w03-stm-tet",
+          "nameKo": "콘크리트 방벽 삼각뿔",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Weathered precast concrete anti-vehicle tetrahedron block."
+        },
+        {
+          "id": "wl-w03-stm-sgn",
+          "nameKo": "황무지 방향 이정표",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Leaning timber post nailed with jagged painted directional arrows."
+        },
+        {
+          "id": "wl-w03-stm-lck",
+          "nameKo": "비상 보급 철제 보관함",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Padlocked orange weatherproof emergency cache chest."
+        },
+        {
+          "id": "wl-w03-stm-wnd",
+          "nameKo": "천막 방풍 가림막 벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angled scrap-metal and canvas windbreak wall anchored by ropes."
+        },
+        {
+          "id": "wl-w03-stm-snd",
+          "nameKo": "바람에 날린 모래 언덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat wind-rippled desert sand drift decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl03_b10": {
+      "title": "종말 교단·고철 성소·기념비 (10)",
+      "items": [
+        {
+          "id": "wl-w03-clt-alt",
+          "nameKo": "기어와 철골 종말 제단",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ceremonial wasteland altar welded from giant gears, chains, and candles."
+        },
+        {
+          "id": "wl-w03-clt-crt",
+          "nameKo": "고장난 모니터 성상탑",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked dead CRT monitors wired into an eerie glowing totem shrine."
+        },
+        {
+          "id": "wl-w03-clt-cnd",
+          "nameKo": "촛농 흐르는 드럼통 단",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Rusted drum covered in dripping wax candles and offerings."
+        },
+        {
+          "id": "wl-w03-clt-sta",
+          "nameKo": "녹슨 구문명 동상 좌대",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered stone plinth holding a headless corroded bronze statue."
+        },
+        {
+          "id": "wl-w03-clt-chm",
+          "nameKo": "쇠사슬·파이프 풍경 틀",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scrap archway hanging clanging steel pipes and cogwheels."
+        },
+        {
+          "id": "wl-w03-clt-brd",
+          "nameKo": "예언 낙서 함석 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated metal panel painted with stark apocalyptic symbols."
+        },
+        {
+          "id": "wl-w03-clt-rel",
+          "nameKo": "유물 봉안 철망 케이지",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Padlocked wire pedestal enclosing a glowing pre-war tech core."
+        },
+        {
+          "id": "wl-w03-clt-brz",
+          "nameKo": "성소 화로 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall welded iron brazier stand burning bright orange flames."
+        },
+        {
+          "id": "wl-w03-clt-bnc",
+          "nameKo": "타이어·판자 예배 벤치",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crude congregation bench made from planks over halved tires."
+        },
+        {
+          "id": "wl-w03-clt-cir",
+          "nameKo": "분필 의식 마법진 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat chalk-drawn radial gear ritual symbol decal.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

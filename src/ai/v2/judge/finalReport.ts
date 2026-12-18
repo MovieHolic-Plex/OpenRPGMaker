@@ -6,25 +6,26 @@ import type { Project } from "@/project/types";
 import { walkBlueprint } from "../story/blueprint";
 import type { TodoStore } from "../loop/todoStore";
 import { checkLabel } from "../loop/todoStore";
-import type { TodoItem } from "../todo/types";
 import { artGapText } from "@/project/artGap";
 
-const GENERIC = [
-  /^\s*(i'?m )?sorry[,.!]? (but )?something went wrong/iu,
-  /^\s*i seem to be (encountering|having) (an )?(error|trouble|issue)/iu,
-  /^\s*i encountered an error/iu,
-  /^\s*i'?m having (a hard time|trouble)/iu,
-  /^\s*something went wrong/iu,
-  /^\s*(an )?(unexpected |internal )?error (has )?occurred/iu,
-  /^\s*i (can(no|')t|am unable to) (help|do|fulfil)/iu,
-];
+const GENERIC_PREFIXES = [
+  "sorry, something went wrong",
+  "i'm sorry, something went wrong",
+  "i seem to be encountering an error",
+  "i seem to be having trouble",
+  "i encountered an error",
+  "something went wrong",
+  "an unexpected error occurred",
+  "an internal error occurred",
+] as const;
 
-/** 한글이 없고 짧은 영어 사과·오류 문장(제공자 기본 응답). 한글 보고에 섞인 영어 낱말은 해당하지 않는다. */
+/** 빈 답이거나 한글이 없는 짧은 영문 제공자 일반 오류 문장인가. */
 export function isProviderErrorReply(text: string): boolean {
   const t = text.trim();
   if (!t) return true;
   if (/[가-힣]/u.test(t) || t.length > 300) return false;
-  return GENERIC.some((re) => re.test(t)) || /\b(try (your request )?again|something else (for|instead))\b/iu.test(t);
+  const lower = t.toLowerCase();
+  return GENERIC_PREFIXES.some((p) => lower.startsWith(p));
 }
 
 /** 앞 보고가 없을 때 쓰는 결정적 보고 — 실제 프로젝트 상태만 적는다. */
@@ -42,31 +43,8 @@ export function assembledReport(project: Project, extra: readonly string[] = [])
 }
 
 // ── 할 일 고리의 최종 보고(2026-10-30 omo 고리) ──────────────────────────────────────────────
-// 「완료」는 열린 항목 0 · 완료를 막는 막힘 0(TodoStore.holds) · 기계 확인이 달린 항목 전부 ✓ 일 때만. 아니면 항목별 ✓/✗/막힘 표를 기계 결과로 만들고,
-// 조수 보고가 «만들었다»고 쓴 항목이 ✗ 면 그 줄을 기계 결과로 고친다(claim receipt). 조수 보고는 참고로 뒤에 둔다.
-// 화면 검수의 다듬기 항목과 장부(모델 밖·건네지 않은 다듬기)는 보고에 그대로 적되 완료를 막지 않는다. 건네지 못한 막음은 항목이 아니어도 막는다.
-
-const SUCCESS_WORD = /만들|지었|짓고|지어|추가|넣었|넣어|세웠|두었|놓았|완료|마쳤|됐|되었|했습니다|했다|이었|연결|붙였|걸었|열린다|열리|싸운|싸우|말을 ?(겁|건|걸)|나온다|나옵니다|등장|바뀐다|바뀝니다|받는다|받습니다/u;
-const FAIL_WORD = /못\s|못했|안\s?됐|실패|하지 않|않았|없었|거부|거절|막혔|미완|남은/u;
-
-function subjects(item: TodoItem): string[] {
-  const c = item.check;
-  const fromCheck = !c ? [] : c.kind === "place" || c.kind === "person" || c.kind === "item" ? [c.name]
-    : c.kind === "talk" ? [c.who] : c.kind === "battle" ? [c.who ?? ""]
-    : c.kind === "link" ? [c.to] : c.kind === "present_evidence" ? [c.item] : c.kind === "reachable" ? [c.target] : c.kind === "party_join" ? [c.name] : c.kind === "ending" ? ["엔딩"] : [];
-  return fromCheck.map((s) => s.trim()).filter((s) => s.length >= 2);
-}
-
-/** 조수 보고에서 이 항목을 «했다»고 쓴 문장. 없으면 undefined. */
-function claimedSentence(draft: string, item: TodoItem): string | undefined {
-  const names = subjects(item);
-  if (!names.length) return undefined;
-  for (const sentence of draft.split(/(?<=[.!?。])\s+|\n+/u)) {
-    if (!names.some((n) => sentence.includes(n))) continue;
-    if (SUCCESS_WORD.test(sentence) && !FAIL_WORD.test(sentence)) return sentence.trim().slice(0, 200);
-  }
-  return undefined;
-}
+// 「완료」는 열린 항목 0 · 완료를 막는 막힘 0(TodoStore.holds) · 기계 확인이 달린 항목 전부 ✓ 일 때만.
+// 자연어 동사 정규식으로 초안을 추측하지 않고 TodoStore 기계 검증 결과 표를 단일 정본으로 쓴다.
 
 interface TodoReportInput {
   readonly store: TodoStore;
@@ -86,19 +64,20 @@ interface TodoReportInput {
   readonly dataChanges?: readonly string[];
 }
 
-/** 끝맺음 자동 짓기 글(조수에게 주던 «[자동으로 지음] … 그대로 적는다» 머리 포함)을 사람이 읽을 줄로 — 머리를 빼고 같은 줄은 한 번만. */
+/** 끝맺음 자동 짓기 글을 사람이 읽을 줄로 — 머리를 빼고 같은 줄은 한 번만. */
 function autoLines(notes: readonly string[] | undefined): string[] {
   const seen = new Set<string>();
   const out: string[] = [];
   for (const note of notes ?? []) for (const raw of note.split("\n")) {
     const line = raw.replace(/^\s*-\s*/u, "").trim();
-    if (!line || /^\[자동으로 지음\]/u.test(line) || seen.has(line)) continue;
+    if (!line || line.startsWith("[자동으로 지음]") || seen.has(line)) continue;
     seen.add(line); out.push(line);
   }
   return out;
 }
 
 const cell = (text: string) => text.replace(/\|/gu, "/").replace(/\n+/gu, " ").slice(0, 160);
+const REVISED_PREFIX = "최종 보고(앞 보고를 고침):";
 
 export function todoReport(input: TodoReportInput): { text: string; complete: boolean; receipts: string[] } {
   const { store, draft } = input;
@@ -120,10 +99,6 @@ export function todoReport(input: TodoReportInput): { text: string; complete: bo
     else if (item.status === "dropped") { mark = "뺌"; why = item.blockedReason ?? ""; }
     else { mark = "✗"; why = m?.lastCheck && !m.lastCheck.pass ? m.lastCheck.detail : m?.lastFail ?? "끝내지 않음"; failing += 1; }
     rows.push(`| ${item.id} ${cell(item.content)}${item.source === "model" ? "" : ` (${item.source === "gate" ? "함수 검사" : item.source === "critic" ? "비평" : "화면 검수"})`} | ${mark} | ${cell(why)} |`);
-    if (mark === "✗" || mark === "막힘") {
-      const claim = claimedSentence(draft, item);
-      if (claim) receipts.push(`- 보고에 «${claim}» 라고 썼지만 기계 결과는 ${mark}: ${cell(why)}`);
-    }
   }
   const c = store.counts();
   const unoffered = input.vqaUnoffered ?? [];
@@ -139,13 +114,14 @@ export function todoReport(input: TodoReportInput): { text: string; complete: bo
     ...(autoLines(input.autoNotes).length ? ["자동으로 지음(함수):", ...autoLines(input.autoNotes).map((n) => `- ${n.slice(0, 300)}`)] : []),
     ...(input.dataChanges?.length ? ["자료집에서 바뀐 것(요청 시작과 비교 — 완료를 막지 않음):", ...input.dataChanges.map((l) => `- ${l.slice(0, 400)}`)] : []),
   ];
+  const trimmedDraft = draft.trim();
+  const cleanDraft = trimmedDraft.startsWith(REVISED_PREFIX) ? trimmedDraft.slice(REVISED_PREFIX.length).trimStart() : trimmedDraft;
   if (complete) {
-    return { complete, receipts, text: [draft.trim(), "", `[할 일 ${c.done}/${c.total} ✓${soft ? ` · 다듬기 남음 ${soft}(완료를 막지 않음)` : ""} — 기계 확인]`, ...table, ...(tail.length ? ["", ...tail] : [])].join("\n") };
+    return { complete, receipts, text: [trimmedDraft, "", `[할 일 ${c.done}/${c.total} ✓${soft ? ` · 다듬기 남음 ${soft}(완료를 막지 않음)` : ""} — 기계 확인]`, ...table, ...(tail.length ? ["", ...tail] : [])].join("\n") };
   }
   const head = `최종 보고(기계 확인 — 아직 완료 아님: 열림 ${c.open} · 막힘 ${held} · ✗ ${failing - c.open}${soft ? ` · 다듬기 남음 ${soft}` : ""}${unoffered.length ? ` · 건네지 못한 화면 검수 막음 ${unoffered.length}` : ""}${input.loopStop ? ` · 고리 멈춤: ${input.loopStop}` : ""}):`;
   return { complete, receipts, text: [head, ...table,
-    ...(receipts.length ? ["", "보고와 다른 것(기계 결과로 고침):", ...receipts] : []),
     ...(tail.length ? ["", ...tail] : []),
-    ...(draft.trim() ? ["", "조수 보고(참고 — 위 표가 우선):", draft.trim().replace(/^최종 보고\(앞 보고를 고침\):\s*/u, "")] : []),
+    ...(cleanDraft ? ["", "조수 보고(참고 — 위 표가 우선):", cleanDraft] : []),
   ].join("\n") };
 }

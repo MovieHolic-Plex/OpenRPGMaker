@@ -684,16 +684,18 @@ describe("리뷰에서 확인한 맵 타일 경계", () => {
   it("배치 기록이 없는 긴 의자의 반쪽을 복사하거나 옮기거나 덮을 수 없다", () => {
     const { project, map } = fixture("built", BUILT_MAP);
     const stamped = execute(project, map, "map.object.stamp", { objectId: "sn-bench" }, rect(5, 6, 2));
-    const source = stamped.maps[map.id];
+    const { structurePlacements: _, ...withoutPlacements } = stamped.maps[map.id]!;
+    const source = map.structurePlacements ? { ...withoutPlacements, structurePlacements: map.structurePlacements } : withoutPlacements;
+    const unrecorded = withMap(stamped, source);
     for (const id of ["map.region.copy", "map.region.move"]) {
-      expect(() => execute(stamped, source, id, { ...rect(5, 6), dx: 3, dy: 0 }, rect(5, 6, 4)))
+      expect(() => execute(unrecorded, source, id, { ...rect(5, 6), dx: 3, dy: 0 }, rect(5, 6, 4)))
         .toThrow("물건의 일부만");
     }
-    expect(() => execute(stamped, source, "map.region.copy", { ...rect(7, 6), dx: -1, dy: 0 }, rect(5, 6, 3)))
+    expect(() => execute(unrecorded, source, "map.region.copy", { ...rect(7, 6), dx: -1, dy: 0 }, rect(5, 6, 3)))
       .toThrow("물건의 일부만");
-    expect(() => execute(stamped, source, "map.region.mirror", { axis: "horizontal" }, rect(5, 6, 2)))
+    expect(() => execute(unrecorded, source, "map.region.mirror", { axis: "horizontal" }, rect(5, 6, 2)))
       .toThrow("물건의 그림이 조각나요.");
-    const moved = execute(stamped, source, "map.region.move", { ...rect(5, 6, 2), dx: 1, dy: 0 }, rect(5, 6, 3));
+    const moved = execute(unrecorded, source, "map.region.move", { ...rect(5, 6, 2), dx: 1, dy: 0 }, rect(5, 6, 3));
     const index = source.width * 6 + 5;
     expect(moved.maps[map.id].upperTiles.slice(index, index + 3)).toEqual([-1, 607, 608]);
   });

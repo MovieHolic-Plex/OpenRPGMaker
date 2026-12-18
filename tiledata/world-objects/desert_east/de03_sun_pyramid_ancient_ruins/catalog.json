@@ -1,0 +1,880 @@
+{
+  "code": "DE03",
+  "slug": "de03_sun_pyramid_ancient_ruins",
+  "nameKo": "고대 태양 피라미드·스핑크스·상형문자 오벨리스크·사막 유적",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "de03_b01": {
+      "title": "상형문자 사암 오벨리스크·스핑크스·아누비스·태양신 석상 (10)",
+      "items": [
+        {
+          "id": "de-w03-egy-obe",
+          "nameKo": "황금 피라미디온 상형문자 오벨리스크",
+          "w": 2,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Tall tapering warm-sandstone ancient obelisk carved with hieroglyphs and gleaming gold apex."
+        },
+        {
+          "id": "de-w03-egy-sph",
+          "nameKo": "모래에 반묻힌 고대 스핑크스 석상",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered majestic sandstone sphinx statue wearing striped nemes headdress amid sand drifts."
+        },
+        {
+          "id": "de-w03-egy-anu",
+          "nameKo": "자칼 머리 아누비스 수호신 좌상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sleek dark-basalt and gold-collared ancient jackal guardian statue holding ankh staff."
+        },
+        {
+          "id": "de-w03-egy-hor",
+          "nameKo": "매 머리 태양신 호루스 사암 석상",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Monumental carved sandstone falcon-headed deity statue crowned with gleaming golden sun disk."
+        },
+        {
+          "id": "de-w03-egy-cat",
+          "nameKo": "황금 귀걸이 바스테트 고양이 좌상",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful dark-obsidian seated temple cat statue wearing turquoise and gold collar."
+        },
+        {
+          "id": "de-w03-egy-pha",
+          "nameKo": "쌍둥이 파라오 좌상 기념비",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered monumental seated pharaoh sandstone colossus with carved hieroglyph plinth."
+        },
+        {
+          "id": "de-w03-egy-scr",
+          "nameKo": "거대 황금·청금석 스카라브 기념석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sculpted giant turquoise-and-gold sacred scarab beetle resting atop carved sandstone pedestal."
+        },
+        {
+          "id": "de-w03-egy-stl",
+          "nameKo": "상형문자 가득한 고대 로제타 석비",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rounded-top weathered dark granite stele densely incised with crisp ancient glyphs."
+        },
+        {
+          "id": "de-w03-egy-cob",
+          "nameKo": "날개 펼친 황금 코브라 수호 석주",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved sandstone temple pier topped with rearing golden uraeus cobra sculpture."
+        },
+        {
+          "id": "de-w03-egy-sun",
+          "nameKo": "빛나는 태양 원반 사암 기념 아치",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Weathered ancient temple pylons framing a carved winged golden solar disk lintel."
+        }
+      ]
+    },
+    "de03_b02": {
+      "title": "피라미드 신전 기둥·파피루스 주두·태양 관문·제단 (10)",
+      "items": [
+        {
+          "id": "de-w03-tmp-col",
+          "nameKo": "연꽃·파피루스 주두 신전 대기둥",
+          "w": 2,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Thick carved sandstone temple column painted with faded teal, red, and gold lotus capital."
+        },
+        {
+          "id": "de-w03-tmp-alt",
+          "nameKo": "황금 태양 원반 고대 신전 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped sandstone temple sanctuary altar inlaid with lapis blue and glowing gold sun emblem."
+        },
+        {
+          "id": "de-w03-tmp-pyl",
+          "nameKo": "경사진 피라미드 신전 입구 탑문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sloping trapezoid ancient sandstone pylon gateway carved with sun wings and torches."
+        },
+        {
+          "id": "de-w03-tmp-brz",
+          "nameKo": "코브라 조각 고대 황금 성화 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lotus-pedestal ancient bronze temple brazier blazing with bright solar orange flames."
+        },
+        {
+          "id": "de-w03-tmp-scl",
+          "nameKo": "심장·깃털 달아보는 아누비스 천칭",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ceremonial gilded stone balance scale weighing a crimson heart against a white feather."
+        },
+        {
+          "id": "de-w03-tmp-bwl",
+          "nameKo": "신전 정화수 청금석 성수 수반",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved sandstone temple basin inlaid with turquoise bands holding luminous blue water."
+        },
+        {
+          "id": "de-w03-tmp-thr",
+          "nameKo": "황금·흑단 파라오 신전 옥좌",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Regal ancient gilded wooden throne with carved lion paws and turquoise lotus back."
+        },
+        {
+          "id": "de-w03-tmp-wll",
+          "nameKo": "채색 상형문자 신전 벽화 석판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved ochre limestone temple wall relief painted in teal, red, and gold hieroglyphs.",
+          "hang": true
+        },
+        {
+          "id": "de-w03-tmp-str",
+          "nameKo": "모래 쌓인 피라미드 신전 돌계단",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wide weathered sandstone temple staircase dusted with windblown sand drifts.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-tmp-bnr",
+          "nameKo": "태양·앙크 문양 고대 신전 깃발대",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall gilded temple flagpole fluttering a deep cobalt-and-gold solar emblem banner."
+        }
+      ]
+    },
+    "de03_b03": {
+      "title": "파라오 황금 석관·카노푸스 단지·미라 붕대·부장품 보물 (10)",
+      "items": [
+        {
+          "id": "de-w03-tmb-sar",
+          "nameKo": "황금·청금석 파라오 인형 석관",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Gleaming gilded-and-cobalt striped pharaoh sarcophagus resting atop a stepped stone bier."
+        },
+        {
+          "id": "de-w03-tmb-opn",
+          "nameKo": "뚜껑 열린 고대 사암 석관과 붕대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy carved limestone sarcophagus pushed half-open revealing dusty linen wrappings."
+        },
+        {
+          "id": "de-w03-tmb-can",
+          "nameKo": "사신 머리 카노푸스 단지 4종대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low gilded shrine chest displaying four animal-headed alabaster canopic funerary jars."
+        },
+        {
+          "id": "de-w03-tmb-msk",
+          "nameKo": "황금·터키석 파라오 장례 가면대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Padded dark-wood pedestal showcasing an iconic gleaming gold-and-blue pharaoh burial mask."
+        },
+        {
+          "id": "de-w03-tmb-chr",
+          "nameKo": "고대 황금 전차 부장품 전시대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Antique gilded two-wheeled pharaoh burial chariot dusted with desert sand."
+        },
+        {
+          "id": "de-w03-tmb-bot",
+          "nameKo": "태양의 배 모형 황금 부장선",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ceremonial carved cedar-and-gold solar funerary barque model resting on stone chocks."
+        },
+        {
+          "id": "de-w03-tmb-chs",
+          "nameKo": "앙크 봉인 고대 파라오 부장품궤",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polychrome gold-and-turquoise tomb shrine chest topped with a crouching jackal lid."
+        },
+        {
+          "id": "de-w03-tmb-urn",
+          "nameKo": "봉인된 고대 석고·황금 부장 항아리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of translucent cream alabaster funerary urns banded in gold leaf."
+        },
+        {
+          "id": "de-w03-tmb-shb",
+          "nameKo": "작은 흙인형 우샤브티 부장 선반",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped sandstone tomb shelf lined with rows of turquoise glazed shabti servant figurines."
+        },
+        {
+          "id": "de-w03-tmb-ank",
+          "nameKo": "발광 황금 앙크 열쇠 제단석",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved temple pedestal cradling a radiant glowing golden ankh relic."
+        }
+      ]
+    },
+    "de03_b04": {
+      "title": "모래에 반묻힌 고대 사암 유적·무너진 기둥·석상 잔해 (10)",
+      "items": [
+        {
+          "id": "de-w03-rui-col",
+          "nameKo": "부러져 모래에 박힌 사암 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cracked weathered hieroglyph temple column snapped mid-shaft amid drifting dunes."
+        },
+        {
+          "id": "de-w03-rui-fln",
+          "nameKo": "쓰러진 사암 기둥 토막들과 모래",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Toppled drum segments of an ancient sandstone pillar half-submerged in ochre sand."
+        },
+        {
+          "id": "de-w03-rui-hd1",
+          "nameKo": "모래 속 거대 파라오 석상 머리",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Colossal eroded sandstone pharaoh statue head emerging dramatically at an angle from sand."
+        },
+        {
+          "id": "de-w03-rui-arc",
+          "nameKo": "반쯤 무너진 고대 태양 신전 아치",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Crumbling weathered sandstone temple lintel archway streaked with cracks and sand."
+        },
+        {
+          "id": "de-w03-rui-wal",
+          "nameKo": "상형문자 남은 무너진 사암 벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Jagged ruined sandstone temple wall bearing faded turquoise and red glyphs."
+        },
+        {
+          "id": "de-w03-rui-obe",
+          "nameKo": "둘로 쪼개져 쓰러진 오벨리스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fractured ancient granite obelisk lying split in two across desert gravel."
+        },
+        {
+          "id": "de-w03-rui-pyr",
+          "nameKo": "모래 언덕 뚫고 나온 소형 피라미드",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Half-buried miniature stepped sandstone pyramid capstone jutting out of golden dunes."
+        },
+        {
+          "id": "de-w03-rui-rub",
+          "nameKo": "풍화된 사암 석재·토기 파편더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heap of tumbled ancient carved stone blocks, broken pottery shards, and dry scrub."
+        },
+        {
+          "id": "de-w03-rui-pit",
+          "nameKo": "모래 속 드러난 지하 유적 계단구",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Excavated square sandstone trap entrance descending into shadowed ancient tomb steps.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-rui-hnd",
+          "nameKo": "모래 위 불쑥 솟은 거대 석상 손",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Eroded colossal carved sandstone statue hand reaching upward out of golden sand."
+        }
+      ]
+    },
+    "de03_b05": {
+      "title": "태양광 반사 거울 장치·스카라브 봉인판·고대 함정·레버 (10)",
+      "items": [
+        {
+          "id": "de-w03-pzl-mir",
+          "nameKo": "회전식 고대 황금 태양광 반사거울",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pivoting antique bronze solar mirror disc mounted on a geared sandstone pedestal."
+        },
+        {
+          "id": "de-w03-pzl-lvr",
+          "nameKo": "스카라브 조각 고대 석조 레버",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy carved sandstone floor mechanism housing a gilded bronze pull-lever."
+        },
+        {
+          "id": "de-w03-pzl-pad",
+          "nameKo": "태양·달 문양 사암 압력 발판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slightly raised square carved sandstone pressure switch plate inlaid with gold sun.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-pzl-spk",
+          "nameKo": "사암 바닥 숨겨진 청동 가시 함정",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Slotted desert temple floor tile bristling with sharp bronze-tipped mechanical spikes.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-pzl-sel",
+          "nameKo": "회전 원반 상형문자 퍼즐 다이얼",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "Concentric rotating sandstone puzzle rings engraved with glowing turquoise glyphs.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-pzl-prs",
+          "nameKo": "태양빛 모으는 수정 피라미드대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved stone altar elevating a translucent radiant cyan-gold crystal pyramid."
+        },
+        {
+          "id": "de-w03-pzl-dor",
+          "nameKo": "스카라브 3구 봉인 고대 석문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive sliding sandstone vault door inset with three glowing turquoise scarab locks."
+        },
+        {
+          "id": "de-w03-pzl-dart",
+          "nameKo": "벽면 사자입 고대 독화살 함정판",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved sandstone wall lion mask concealing dark dart-firing apertures.",
+          "hang": true
+        },
+        {
+          "id": "de-w03-pzl-key",
+          "nameKo": "태양석 끼우는 고대 기둥 소켓",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Fluted sandstone receptacle pillar crowned with a hollow glowing gold socket."
+        },
+        {
+          "id": "de-w03-pzl-flm",
+          "nameKo": "바닥 분출 고대 화염 석조 노즐",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scorched carved stone temple vent flickering with ready orange pilot embers."
+        }
+      ]
+    },
+    "de03_b06": {
+      "title": "사막 고고학 탐사 캠프·발굴 천막·측량기·유물 상자 (10)",
+      "items": [
+        {
+          "id": "de-w03-arc-tnt",
+          "nameKo": "고고학 발굴대 캔버스 본부 천막",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sun-bleached khaki canvas expedition field tent guyed with ropes beside wooden crates."
+        },
+        {
+          "id": "de-w03-arc-tbl",
+          "nameKo": "유물 복원·붓·돋보기 야전 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Folding wooden archaeology table spread with broken pottery, brushes, calipers, and notes."
+        },
+        {
+          "id": "de-w03-arc-crt",
+          "nameKo": "발굴 유물 포장 짚·목재 상자더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stamped expedition shipping crates stuffed with straw and a peeking golden artifact."
+        },
+        {
+          "id": "de-w03-arc-srv",
+          "nameKo": "유적 측량 삼각대·나침반 관측기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Brass optical transit theodolite mounted on wooden survey tripod over desert sand."
+        },
+        {
+          "id": "de-w03-arc-sft",
+          "nameKo": "모래 거르는 경사 목제 발굴 체틀",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "A-frame wire-mesh archaeological sand sifting screen beside shovel and trowels."
+        },
+        {
+          "id": "de-w03-arc-cam",
+          "nameKo": "고풍 목제 주름상자 탐사 사진기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Vintage brass-lens bellows field camera perched atop wooden tripod with dark cloth."
+        },
+        {
+          "id": "de-w03-arc-trp",
+          "nameKo": "발굴 구덩이 도르래 삼각 인양틀",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall lashed cedar tripod hoist suspending a rope-netted stone tablet out of sand."
+        },
+        {
+          "id": "de-w03-arc-grd",
+          "nameKo": "유물 발굴 격자 말뚝·실 구획",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Four small wooden stakes strung with taut white archaeological grid cord over gravel.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-arc-wat",
+          "nameKo": "탐사대 식수 나무통·수통 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Canvas-shaded wooden water cask with brass tap and hanging leather canteens."
+        },
+        {
+          "id": "de-w03-arc-lnt",
+          "nameKo": "야간 발굴용 가스 랜턴 삼각대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall brass field tripod hanging a bright warm-gold expedition pressure lantern."
+        }
+      ]
+    },
+    "de03_b07": {
+      "title": "고대 지하 묘실 화로·벽화 석판·봉인 석문·보석 열쇠단 (10)",
+      "items": [
+        {
+          "id": "de-w03-chm-brz",
+          "nameKo": "지하 묘실 청록 영혼불 화로대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered bronze tripod crypt brazier burning bright mystical cyan-emerald desert flame."
+        },
+        {
+          "id": "de-w03-chm-mrl",
+          "nameKo": "태양의 배 대형 채색 신전 벽화",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide ancient tomb wall relief painted in ochre, turquoise, and gold showing the solar barque.",
+          "hang": true
+        },
+        {
+          "id": "de-w03-chm-dor",
+          "nameKo": "파라오 인장 봉인 거대 화강암문",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Massive dark-granite inner tomb chamber doors bound with gleaming golden glyph seals."
+        },
+        {
+          "id": "de-w03-chm-cnd",
+          "nameKo": "코브라 받침 고대 기름 등잔 기둥",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Slender sandstone-and-bronze tomb lamp stand flickering with warm oil flame."
+        },
+        {
+          "id": "de-w03-chm-alt",
+          "nameKo": "파라오의 저주 황금·흑요석 제단",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Dark obsidian-inlaid tomb ritual altar topped with glowing golden scarab and urns."
+        },
+        {
+          "id": "de-w03-chm-scr",
+          "nameKo": "봉인 파피루스 보관 황금 석조함",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved limestone reliquary coffer cradling ancient gold-capped papyrus scrolls."
+        },
+        {
+          "id": "de-w03-chm-pil",
+          "nameKo": "자칼·매 부조 지하 묘실 사각기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Square carved sandstone burial-chamber pillar bearing deep blue-and-gold reliefs."
+        },
+        {
+          "id": "de-w03-chm-grt",
+          "nameKo": "모래 쏟아지는 지하실 석조 격자",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Ancient carved stone floor grate partially filled with trickling golden sand.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-chm-urn",
+          "nameKo": "거미줄 낀 고대 토기 항아리 무리",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of dusty pointed-base antique clay tomb jars tied with dry linen."
+        },
+        {
+          "id": "de-w03-chm-eye",
+          "nameKo": "벽면 빛나는 호루스의 눈 석판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Carved sandstone wall medallion inlaid with luminous turquoise Eye of Horus.",
+          "hang": true
+        }
+      ]
+    },
+    "de03_b08": {
+      "title": "사막 수정·청금석·황금 광맥·고대 채석장·석재 썰매 (10)",
+      "items": [
+        {
+          "id": "de-w03-ore-lap",
+          "nameKo": "짙은 푸른 청금석 원석 광맥 바위",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-baked desert rock outcrop veined with brilliant deep-blue lapis lazuli and gold pyrite."
+        },
+        {
+          "id": "de-w03-ore-trq",
+          "nameKo": "하늘빛 터키석 보석 광맥 노두",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked terracotta desert boulder studded with vivid turquoise crystal pockets."
+        },
+        {
+          "id": "de-w03-ore-gld",
+          "nameKo": "사막 황금 사금·원석 광맥 암석",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered sandstone seam sparkling brightly with rich raw golden ore veins."
+        },
+        {
+          "id": "de-w03-ore-sld",
+          "nameKo": "거대 사암 석재 운반 목제 썰매",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy Egyptian wooden stone-hauling sledge strapped with a massive quarried sandstone block."
+        },
+        {
+          "id": "de-w03-ore-blk",
+          "nameKo": "채석장 정교히 깎인 사암 블록더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Staggered stack of freshly dressed golden sandstone blocks with bronze chisels nearby."
+        },
+        {
+          "id": "de-w03-ore-crn",
+          "nameKo": "채석장 목제 밧줄 인양 기중기",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Braced cedar quarry hoist with wooden spoked drum lifting a slung stone block."
+        },
+        {
+          "id": "de-w03-ore-cry",
+          "nameKo": "사막 동굴 황금 호박 수정 군락",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sharp cluster of glowing sunlit amber-gold desert crystals erupting from red rock."
+        },
+        {
+          "id": "de-w03-ore-pck",
+          "nameKo": "청동 곡괭이·끌·망치 채석 공구대",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Timber quarry rack holding bronze pickaxes, wooden mallets, and coiled hemp ropes."
+        },
+        {
+          "id": "de-w03-ore-slt",
+          "nameKo": "소금 사막 백색 암염 결정 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crystalline pale-white salt-flat crust spire sparkling in bright sunlight."
+        },
+        {
+          "id": "de-w03-ore-crt",
+          "nameKo": "청금석·금광석 가득한 목제 광차",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sturdy wooden desert mine cart loaded high with blue lapis and glinting gold ore."
+        }
+      ]
+    },
+    "de03_b09": {
+      "title": "거대 모래벌레·용골 사막 백골 화석·풍화 기암·아치바위 (10)",
+      "items": [
+        {
+          "id": "de-w03-bon-rib",
+          "nameKo": "사막 거대 모래용 갈비뼈 아치",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Enormous sun-bleached colossal desert beast ribcage arching dramatically above dunes."
+        },
+        {
+          "id": "de-w03-bon-skl",
+          "nameKo": "모래에 반묻힌 거대 괴수 두개골",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Massive weathered horned desert dragon skull resting half-buried in golden sand."
+        },
+        {
+          "id": "de-w03-bon-cml",
+          "nameKo": "사막 길가 탈색된 낙타 백골 유골",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-bleached caravan beast skull and scattered ribs resting beside dry desert scrub."
+        },
+        {
+          "id": "de-w03-bon-hod",
+          "nameKo": "바람에 깎인 적사암 버섯 기암",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Dramatic wind-eroded ochre sandstone desert hoodoo rock balancing broad flat cap."
+        },
+        {
+          "id": "de-w03-bon-arc",
+          "nameKo": "천연 사암 사막 협곡 바위 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Striated warm terracotta natural desert stone bridge arching over ochre gravel."
+        },
+        {
+          "id": "de-w03-bon-spi",
+          "nameKo": "뾰족한 사암 사막 바위 첨탑군",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Jagged layered red-and-ochre desert sandstone rock spires casting crisp shadows."
+        },
+        {
+          "id": "de-w03-bon-bld",
+          "nameKo": "풍화된 둥근 사막 사암 바위군",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluster of sun-warmed layered desert boulders partly drifted over by golden sand."
+        },
+        {
+          "id": "de-w03-bon-shp",
+          "nameKo": "사막에 좌초된 고대 목선 잔해",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sun-bleached splintered ribs and tilted prow of an ancient sand-buried desert vessel."
+        },
+        {
+          "id": "de-w03-bon-crn",
+          "nameKo": "사막 길잡이 사암 돌무더기 탑",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stacked flat desert sandstone trail cairn tied with a faded crimson cloth streamer."
+        },
+        {
+          "id": "de-w03-bon-den",
+          "nameKo": "협곡 바위 밑 사막 전갈·야수 굴",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shadowed ochre sandstone rock overhang cave littered with scattered small bones."
+        }
+      ]
+    },
+    "de03_b10": {
+      "title": "모래 물결·상형문자 석판·금화 산포·낙타 발자국 데칼 (10)",
+      "items": [
+        {
+          "id": "de-w03-dec-rip",
+          "nameKo": "바람결 새겨진 황금 모래 물결",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat wind-sculpted golden desert sand ripples with soft warm shadows.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-fpt",
+          "nameKo": "모래 위 이어진 낙타·사람 발자국",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Recessed caravan boot and padded camel footprints trailing across ochre sand.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-gly",
+          "nameKo": "모래 속 드러난 상형문자 바닥판",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Partially uncovered weathered sandstone temple floor slab incised with ancient glyphs.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-crk",
+          "nameKo": "바싹 마른 황토 거북등 갈라짐",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sun-baked polygonal cracked dry desert clay lakebed surface.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-bon",
+          "nameKo": "모래 위 흩어진 작은 백골 조각",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of sun-bleached animal vertebrae and rib fragments in sand.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-pot",
+          "nameKo": "깨진 고대 채색 토기 파편 산포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Flat scatter of broken terracotta and turquoise glazed pottery sherds.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-sun",
+          "nameKo": "바닥 새겨진 태양신 원형 마법진",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Flat glowing golden-and-turquoise solar hieroglyphic ritual circle on sandstone.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-pbl",
+          "nameKo": "사막 자갈·붉은 돌멩이 산포",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Natural flat scatter of ochre desert gravel and wind-polished red pebbles.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-scr",
+          "nameKo": "모래 위 떨어진 고대 파피루스 조각",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Weathered curled papyrus scroll fragment half-dusted with golden sand.",
+          "decal": true
+        },
+        {
+          "id": "de-w03-dec-oas",
+          "nameKo": "오아시스 가장자리 젖은 모래 웅덩이",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Shallow shimmering blue desert spring puddle edged with damp darker sand.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

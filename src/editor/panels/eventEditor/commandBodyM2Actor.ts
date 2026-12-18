@@ -255,12 +255,10 @@ function changeStateCommandBody(context: CommandEditContext, cmd: M2Command): HT
   });
   let currentStateId = String(cmd.fields.value ?? "").trim();
   if (currentStateId && !states.some((entry) => entry.id === currentStateId)) {
-    currentStateId = states[0]?.id ?? "";
-  } else if (!currentStateId) {
-    currentStateId = states[0]?.id ?? "";
+    currentStateId = "";
   }
   const stateSelect = el("select", {
-    class: "record-browser-hidden-select",
+    class: "record-browser-hidden-select actor-m2-hidden-select",
     dataset: { testid: "change-state-state-select" },
     attrs: { "aria-hidden": "true", tabindex: "-1" },
   }) as HTMLSelectElement;

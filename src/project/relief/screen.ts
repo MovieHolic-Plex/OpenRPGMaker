@@ -22,6 +22,8 @@ export interface ReliefLiftField {
   readonly maxLift: number;
   /** 북쪽(y=0 위)으로 가장 많이 돌출한 높이(단). reliefTopOverhangPx O(1) 조회용. */
   readonly topOverhang: number;
+  /** 깎아지른(sheer) 양식에서 남쪽 끝 전체가 위로 들려 맵 아래쪽에 남는 연장 여백(단). reliefBottomInsetPx O(1) 조회용. */
+  readonly bottomInset: number;
 }
 
 const fields = new WeakMap<ReliefData, { signature: number; field: ReliefLiftField }>();
@@ -53,7 +55,9 @@ export function reliefLiftField(relief: ReliefData): ReliefLiftField {
       slopeOwners[y * width + x] = id;
     }
   }
+  const bridges = K > 1 ? reliefBridgeMask(relief) : undefined;
   let topOverhang = 0;
+  let maxBottom = -Infinity;
   for (let y = 0; y < height; y++) {
     const rowOffset = y * width;
     for (let x = 0; x < width; x++) {
@@ -61,10 +65,23 @@ export function reliefLiftField(relief: ReliefData): ReliefLiftField {
       if (h > maxLift) maxLift = h;
       const over = h - y;
       if (over > topOverhang) topOverhang = over;
+      if (K > 1) {
+        const bottom = y + 1 - h;
+        if (bottom > maxBottom) maxBottom = bottom;
+        const deck = bridges?.[rowOffset + x] ?? 0;
+        if (deck > 0) {
+          const deckBottom = y + 1 - (deck - 1) * K;
+          if (deckBottom > maxBottom) maxBottom = deckBottom;
+        }
+      }
     }
   }
-  for (const s of slopes) maxLift = Math.max(maxLift, s.hi);
-  const field = { width, height, elevation, slopes, slopeOwners, maxLift, topOverhang };
+  for (const s of slopes) {
+    maxLift = Math.max(maxLift, s.hi);
+    if (K > 1) maxBottom = Math.max(maxBottom, s.y + s.h - s.lo);
+  }
+  const bottomInset = K > 1 && Number.isFinite(maxBottom) ? Math.max(0, height - maxBottom) : 0;
+  const field = { width, height, elevation, slopes, slopeOwners, maxLift, topOverhang, bottomInset };
   fields.set(relief, { signature, field });
   return field;
 }
@@ -101,7 +118,7 @@ export function reliefRenderOptions(relief: ReliefData, ground?: ReliefRenderOpt
  * 경사로 번호(slopes 순서)는 climbs 를 뺀 목록 기준이다.
  */
 function sheerRenderOptions(relief: ReliefData, ground: ReliefRenderOptions["ground"], bridges: Uint8Array | undefined): ReliefRenderOptions {
-  const all = reliefSlopes(relief), slopes = all.filter((s) => !s.climb), climbs = all.filter((s) => !!s.climb), art = sheerArt();
+  const all = reliefSlopes(relief), slopes = all.filter((s) => !s.climb), climbs = all.filter((s) => !!s.climb), art = sheerArt(relief.style);
   const slopeArt = slopes.map((s) => (s.dir === "n" && s.w === 2 && (relief.ramps?.[s.y * relief.width + s.x] ?? 0) > 4 ? art.stairs[s.hi - s.lo] ?? null : null));
   return { transparentGround: !ground, ground, slopes, style: relief.style, ...(climbs.length ? { climbs } : {}), ...(slopeArt.some(Boolean) ? { slopeArt } : {}), ...(bridges ? { bridges } : {}), ...(relief.falls?.length ? { falls: relief.falls } : {}) };
 }

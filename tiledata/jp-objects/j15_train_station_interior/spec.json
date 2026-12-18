@@ -1,0 +1,3457 @@
+{
+  "packId": "jp-j15-train-station-interior",
+  "title": "일본 오브젝트 J15 — 전철·무인역·승강장·개찰구·객차 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 Japanese urban/rural RPG objects (전철·무인역·승강장·개찰구·객차, 100 sprites, fable-city locked)",
+  "description": "Japanese Objects J15 (전철·무인역·승강장·개찰구·객차), 100 blank-slate 1-pass sprites generated via object-gen-v2 (gemini-4-carbon medium) locked to fable-city.json.",
+  "tags": [
+    "jp-city",
+    "japan",
+    "j15",
+    "3/4",
+    "object-gen-v2",
+    "일본",
+    "전철",
+    "무인역",
+    "승강장",
+    "개찰구",
+    "객차"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "jXX_bYY/pieces (batched)",
+  "items": [
+    {
+      "id": "jp-j15-ticket-gate-3l",
+      "name": "IC카드 자동 개찰구 3레인(Suica)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "IC카드 자동 개찰구 3레인(Suica) (전철·무인역·승강장·개찰구·객차 · j15_b01) — Modern silver-and-green Japanese commuter train station 3-lane automated IC-card ticket gate bank with glowing blue tap pads and red/green directional arrows. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "IC카드 자동 개찰구 3레인(Suica)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-ticket-gate-1w",
+      "name": "휠체어·캐리어용 와이드 개찰구",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "휠체어·캐리어용 와이드 개찰구 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Wide barrier-free silver Japanese station IC ticket gate aisle with glowing blue touch reader and wheelchair accessibility symbol.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "휠체어·캐리어용 와이드 개찰구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-ticket-vending-2",
+      "name": "전철역 터치식 승차권 발권기 2대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전철역 터치식 승차권 발권기 2대 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Pair of crisp green-and-silver Japanese JR-style commuter rail touchscreen ticket vending machines beneath an overhead route fare map.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "전철역 터치식 승차권 발권기 2대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-fare-adjust-mch",
+      "name": "노란색 운임 정산기·IC 충전기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "노란색 운임 정산기·IC 충전기 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Bright yellow-header Japanese train-station fare adjustment and IC-card top-up kiosk beside exit gates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "노란색 운임 정산기·IC 충전기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-office-w",
+      "name": "유리 개찰 역무실·미도리노마도구치 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "유리 개찰 역무실·미도리노마도구치 창구 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Unmanned bright Japanese station attendant glass booth and green ticket reservation window with microphone grille and timetable binders. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "유리 개찰 역무실·미도리노마도구치 창구"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-route-map-board",
+      "name": "대형 조명 전철 노선도·운임표",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 조명 전철 노선도·운임표 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Backlit wide Tokyo urban Japanese railway network route-and-fare map board displaying color-coded train lines and station nodes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "대형 조명 전철 노선도·운임표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-depart-led-board",
+      "name": "천장형 3색 LED 전철 발차 안내판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천장형 3색 LED 전철 발차 안내판 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Hanging dark-metal Japanese station concourse LED departure display showing glowing orange, green and red train times, types and track numbers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "천장형 3색 LED 전철 발차 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-coin-locker-bk",
+      "name": "역 구내 IC카드 코인락커 뱅크",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "역 구내 IC카드 코인락커 뱅크 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Tall metallic grey-and-blue Japanese train-station coin-locker bank with small, medium and large doors and central digital touch terminal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 구내 IC카드 코인락커 뱅크"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-stamp-rally-st",
+      "name": "일본 기차역 기념 에키 스탬프대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "일본 기차역 기념 에키 스탬프대 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Warm wooden Japanese train-station souvenir eki-stamp podium holding a red ink pad, chained rubber stamp and stamp book.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "일본 기차역 기념 에키 스탬프대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-clock-w",
+      "name": "역 대합실 대형 원형 시계와 안내표",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "역 대합실 대형 원형 시계와 안내표 (전철·무인역·승강장·개찰구·객차 · j15_b01) — Classic crisp white-faced Japanese railway station wall clock paired with a blue-and-yellow directional track arrow plaque.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 대합실 대형 원형 시계와 안내표"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-platform-door-cl",
+      "name": "승강장 하프형 스크린도어(닫힘)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "승강장 하프형 스크린도어(닫힘) (전철·무인역·승강장·개찰구·객차 · j15_b02) — Modern waist-high silver-and-glass Japanese commuter platform safety screen doors closed with green line stripe and yellow warning bands.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 하프형 스크린도어(닫힘)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-door-arch",
+      "name": "승강장 하프형 스크린도어(열림 아치)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "승강장 하프형 스크린도어(열림 아치) (전철·무인역·승강장·개찰구·객차 · j15_b02) — Modern waist-high silver-and-glass Japanese commuter platform safety screen doors slid wide open for train boarding. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 하프형 스크린도어(열림 아치)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-name-hang",
+      "name": "천장 매달린 일본 역명판(한자·히라가나)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "천장 매달린 일본 역명판(한자·히라가나) (전철·무인역·승강장·개찰구·객차 · j15_b02) — Classic white-and-green horizontal hanging Japanese railway platform station-name signboard with previous and next station arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "천장 매달린 일본 역명판(한자·히라가나)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-bench-mod",
+      "name": "승강장 선로 수직형 플라스틱 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "승강장 선로 수직형 플라스틱 벤치 (전철·무인역·승강장·개찰구·객차 · j15_b02) — Modern Japanese commuter platform 4-seat contoured blue-and-grey fiberglass bench bolted on silver legs. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 선로 수직형 플라스틱 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-kiosk-news",
+      "name": "승강장 작은 신문·음료 키오스크 매점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 작은 신문·음료 키오스크 매점 (전철·무인역·승강장·개찰구·객차 · j15_b02) — Unmanned compact bright Japanese train-platform KIOSK newsstand displaying folded newspapers, bottled tea, mints and snack packs. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 작은 신문·음료 키오스크 매점"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-soba-stand",
+      "name": "승강장 서서 먹는 타치구이 소바집",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 서서 먹는 타치구이 소바집 (전철·무인역·승강장·개찰구·객차 · j15_b02) — Unmanned nostalgic Japanese station-platform standing soba noodle stall with dark-blue noren, steaming soup counter and ticket box. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 서서 먹는 타치구이 소바집"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-vend-ic",
+      "name": "승강장 IC카드 전용 Acure 자판기",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 IC카드 전용 Acure 자판기 (전철·무인역·승강장·개찰구·객차 · j15_b02) — Sleek modern silver-and-white Japanese train-platform digital touch beverage vending machine with IC card reader and recycling bin.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 IC카드 전용 Acure 자판기"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-mirror-drv",
+      "name": "승강장 기관사 안전확인 거울과 모니터",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 기관사 안전확인 거울과 모니터 (전철·무인역·승강장·개찰구·객차 · j15_b02) — Platform-edge pole holding a bright hooded train-driver safety mirror and dual CCTV platform monitoring screens.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 기관사 안전확인 거울과 모니터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-emer-btn",
+      "name": "승강장 열차 비상정지 버튼 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 열차 비상정지 버튼 기둥 (전철·무인역·승강장·개찰구·객차 · j15_b02) — Bright red-and-yellow Japanese station platform emergency train-stop push-button column with flashing amber beacon.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 열차 비상정지 버튼 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-plat-tactile-ln",
+      "name": "승강장 노란 점자블록과 승차 대기선",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "승강장 노란 점자블록과 승차 대기선 (전철·무인역·승강장·개찰구·객차 · j15_b02) — Walkable ground decal of bright yellow Japanese tactile warning paving blocks alongside white-and-green painted train boarding queue marks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 노란 점자블록과 승차 대기선"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j15-inaka-wood-bench",
+      "name": "시골 무인역 낡은 원목 벤치와 방석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "시골 무인역 낡은 원목 벤치와 방석 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Weathered warm-cedar rural Japanese unmanned station waiting bench topped with handmade patchwork cloth zabuton cushions. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "시골 무인역 낡은 원목 벤치와 방석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-ic-pole",
+      "name": "시골 무인역 간이 IC카드 터치 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 무인역 간이 IC카드 터치 기둥 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Standalone slim silver-and-blue Japanese rural unmanned station IC card tap-in and tap-out reader pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "시골 무인역 간이 IC카드 터치 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-ticket-bx",
+      "name": "무인역 철제 표 회수함과 요금표",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "무인역 철제 표 회수함과 요금표 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Weathered green-grey metal rural train-station ticket collection drop box mounted beside a small timetable frame.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "무인역 철제 표 회수함과 요금표"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-plat-sign",
+      "name": "녹슨 철제 시골역 스탠드 역명판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "녹슨 철제 시골역 스탠드 역명판 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Nostalgic slightly weathered white enamel rural Japanese railway platform standing station-name sign framed by two rust-flecked iron posts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "녹슨 철제 시골역 스탠드 역명판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-timetable",
+      "name": "하루 6대 시골 로컬선 시간표 게시판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "하루 6대 시골 로컬선 시간표 게시판 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Vintage wooden-framed rural Japanese train-station departure timetable showing sparse morning and evening local-line trains.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "하루 6대 시골 로컬선 시간표 게시판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-station-nt",
+      "name": "무인역 여행자 방명록(역 노트) 선반",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "무인역 여행자 방명록(역 노트) 선반 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Heartwarming tiny shelf inside an unmanned rural station holding an open handwritten traveler's station notebook, pen and dry-flower jar.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "무인역 여행자 방명록(역 노트) 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-stove-wait",
+      "name": "겨울 시골역 대합실 석유난로와 주전자",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "겨울 시골역 대합실 석유난로와 주전자 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Cozy rural northern Japanese station waiting-room round kerosene heater stove topped with a steaming aluminum kettle and safety guard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "겨울 시골역 대합실 석유난로와 주전자"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-wood-arch",
+      "name": "목조 시골역 출입구와 삼각 현판 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "목조 시골역 출입구와 삼각 현판 아치 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Charming aged-timber rural Japanese station entrance doorway arch with hanging wooden station plaque and warm bare bulb. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "목조 시골역 출입구와 삼각 현판 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-shelter-p",
+      "name": "시골 승강장 나무 지붕 간이 대합실",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 승강장 나무 지붕 간이 대합실 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Open-front weathered wooden rural Japanese platform rain shelter with corrugated tin roof, small bench and timetable. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "시골 승강장 나무 지붕 간이 대합실"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-inaka-cracked-pl",
+      "name": "풀 돋은 시골 승강장 금간 아스팔트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "풀 돋은 시골 승강장 금간 아스팔트 (전철·무인역·승강장·개찰구·객차 · j15_b03) — Walkable ground decal of cracked weathered grey rural train-platform concrete with tiny green grass tufts sprouting along the edge.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "풀 돋은 시골 승강장 금간 아스팔트"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j15-train-long-seat",
+      "name": "통근 전철 초록·파란 롱시트 좌석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "통근 전철 초록·파란 롱시트 좌석 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Classic Japanese commuter train interior plush green upholstered 7-person long bench seat with chrome divider bars and overhead luggage rack. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "통근 전철 초록·파란 롱시트 좌석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-prior-seat",
+      "name": "전철 노약자 우선석(파란 시트)과 스티커",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "전철 노약자 우선석(파란 시트)과 스티커 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Japanese commuter train priority seating bench upholstered in distinct blue-and-silver pattern with overhead priority window decals. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "전철 노약자 우선석(파란 시트)과 스티커"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-door-pair",
+      "name": "통근 전철 양문형 스테인리스 출입문",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "통근 전철 양문형 스테인리스 출입문 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Gleaming brushed-stainless Japanese commuter train sliding double doors with glass windows, yellow safety edge tape and overhead LCD route screen.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "통근 전철 양문형 스테인리스 출입문"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-cab-desk",
+      "name": "전철 선두차 운전실 계기판·마스콘",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전철 선두차 운전실 계기판·마스콘 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Unmanned Japanese commuter train driver's cab interior showing dual-handle master controller, analog pressure gauges, brake valve and front windshield. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "전철 선두차 운전실 계기판·마스콘"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-window-ad",
+      "name": "전철 창문·선반·천장 중조 광고",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전철 창문·선반·천장 중조 광고 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Commuter train interior side window framing bright sky, chrome overhead parcel rack and hanging paper nakazuri advertisements.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "전철 창문·선반·천장 중조 광고"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-straps-row",
+      "name": "전철 천장 하얀 원형·삼각 손잡이 열",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "전철 천장 하얀 원형·삼각 손잡이 열 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Overhead commuter train stainless handrail bar hung with a neat rhythmic row of white triangular and circular plastic hanging straps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "전철 천장 하얀 원형·삼각 손잡이 열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-gangway",
+      "name": "객차 사이 관통문과 주름 연결 통로",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "객차 사이 관통문과 주름 연결 통로 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Japanese train inter-car stainless sliding bulkhead door with narrow glass window and pleated dark-grey accordion gangway passage.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "객차 사이 관통문과 주름 연결 통로"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-box-seat",
+      "name": "로컬선·근교형 마주보는 크로스 시트",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "로컬선·근교형 마주보는 크로스 시트 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Nostalgic Japanese regional train 4-person facing blue-plush box-seat booth with tiny window sill table and metal bottle opener. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "로컬선·근교형 마주보는 크로스 시트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-fare-box",
+      "name": "원맨(1인승무) 시골 열차 정리권·요금함",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "원맨(1인승무) 시골 열차 정리권·요금함 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Rural Japanese one-man local train front boarding fare box, orange numbered boarding-ticket dispenser and digital fare chart.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "원맨(1인승무) 시골 열차 정리권·요금함"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-floor-st",
+      "name": "통근 전철 객차 내부 점박이 바닥",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "통근 전철 객차 내부 점박이 바닥 (전철·무인역·승강장·개찰구·객차 · j15_b04) — Walkable ground decal of a clean speckled grey-and-cream Japanese commuter train interior non-slip linoleum floor strip with yellow door threshold.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "통근 전철 객차 내부 점박이 바닥"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j15-shinkansen-seat",
+      "name": "신칸센 3열 리클라이닝 시트와 테이블",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "신칸센 3열 리클라이닝 시트와 테이블 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Sleek Japanese Shinkansen bullet-train plush blue 3-abreast reclining seats with crisp white headrest covers and fold-down tray tables. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "신칸센 3열 리클라이닝 시트와 테이블"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-green-car-seat",
+      "name": "신칸센 그린샤(특실) 고급 리클라이닝석",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "신칸센 그린샤(특실) 고급 리클라이닝석 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Luxurious warm burgundy-and-gold Japanese Shinkansen Green Car wide reclining twin seats with footrests and reading lamps. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "신칸센 그린샤(특실) 고급 리클라이닝석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-shinkansen-cart",
+      "name": "특급·신칸센 차내판매 이동 카트",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "특급·신칸센 차내판매 이동 카트 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Gleaming aluminum Japanese express-train aisle refreshment cart stacked with hot coffee pot, vanilla ice cream cups and ekiben boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "특급·신칸센 차내판매 이동 카트"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-ekiben-shop-cnt",
+      "name": "역 구내 에키벤(역 도시락) 전문 매대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "역 구내 에키벤(역 도시락) 전문 매대 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Unmanned warm-lit Japanese station concourse ekiben bento shop counter showcasing colorful regional wooden lunchboxes and tea bottles. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 구내 에키벤(역 도시락) 전문 매대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-sleeper-bunk-2",
+      "name": "선라이즈 침대특급 노비노비·2층 침대",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "선라이즈 침대특급 노비노비·2층 침대 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Cozy wood-paneled Japanese sleeper-train private berth cabin with crisp white-sheeted twin bunks, tiny ladder and reading light. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "선라이즈 침대특급 노비노비·2층 침대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-washbasin",
+      "name": "특급·신칸센 데크 스테인리스 세면대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "특급·신칸센 데크 스테인리스 세면대 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Compact stainless-steel Japanese Shinkansen vestibule washbasin nook with backlit mirror, sensor faucet and folding curtain.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "특급·신칸센 데크 스테인리스 세면대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-shinkansen-door",
+      "name": "신칸센 객실 자동문과 전광판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "신칸센 객실 자동문과 전광판 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Clean cream-and-grey Japanese bullet-train interior sliding automatic cabin door crowned by a scrolling orange LED station ticker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "신칸센 객실 자동문과 전광판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-luggage-rk",
+      "name": "신칸센·공항특급 대형 캐리어 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "신칸센·공항특급 대형 캐리어 선반 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Sturdy two-tier stainless Japanese airport-express luggage rack loaded with colorful hard-shell travel suitcases and security straps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "신칸센·공항특급 대형 캐리어 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-souvenir",
+      "name": "역 오미야게(지역 특산 과자) 진열대",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "역 오미야게(지역 특산 과자) 진열대 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Bright Japanese train-station souvenir gift counter neatly stacked with wrapped regional sweet boxes, matcha cookies and gift tins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 오미야게(지역 특산 과자) 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-toilet-dr",
+      "name": "신칸센 데크 곡면 화장실 문과 표시등",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "신칸센 데크 곡면 화장실 문과 표시등 (전철·무인역·승강장·개찰구·객차 · j15_b05) — Curved white Japanese express-train vestibule multi-purpose restroom door with glowing green vacant indicator and blue accessibility sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "신칸센 데크 곡면 화장실 문과 표시등"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-signal-3l",
+      "name": "철도 3등식 적·황·녹 신호기 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "철도 3등식 적·황·녹 신호기 기둥 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Tall steel Japanese railway trackside 3-aspect signal mast glowing crisp green, amber and red round hooded signal lenses.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "철도 3등식 적·황·녹 신호기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-bumper-end",
+      "name": "종착역 선로 끝 차막이(버퍼스톱)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "종착역 선로 끝 차막이(버퍼스톱) (전철·무인역·승강장·개찰구·객차 · j15_b06) — Heavy yellow-and-black striped steel railway terminus buffer stop mounted over gravel ballast with glowing red end-of-track lamp.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "종착역 선로 끝 차막이(버퍼스톱)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-catenary-mast",
+      "name": "철도 전차선 철골 가선주(H빔)",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "철도 전차선 철골 가선주(H빔) (전철·무인역·승강장·개찰구·객차 · j15_b06) — Weathered galvanized lattice steel Japanese railway overhead catenary support mast with cantilevered wire arm and porcelain insulators.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "철도 전차선 철골 가선주(H빔)"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-switch-box",
+      "name": "선로 분기기 전환 레버와 전기함",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선로 분기기 전환 레버와 전기함 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Trackside electric railway point-switch machine box with yellow-and-black striped indicator disc and steel conduit.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "선로 분기기 전환 레버와 전기함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-fumikiri-light",
+      "name": "건널목 X표지·교대 점멸 적색등 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "건널목 X표지·교대 점멸 적색등 기둥 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Iconic Japanese level-crossing yellow-black striped signal post with crossed white warning boards, twin glowing red flashers and amber arrow.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "건널목 X표지·교대 점멸 적색등 기둥"
+      ],
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-fumikiri-gate",
+      "name": "내려온 노란·검정 건널목 차단봉",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "내려온 노란·검정 건널목 차단봉 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Lowered yellow-and-black diagonal-striped Japanese railway crossing barrier arm mounted on a heavy grey motor box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "내려온 노란·검정 건널목 차단봉"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-relay-hut-rail",
+      "name": "선로변 콘크리트 신호 계전기실",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "선로변 콘크리트 신호 계전기실 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Compact boxy weathered white-concrete Japanese trackside railway signal relay cabinet with vents, warning stripes and cable ducts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "선로변 콘크리트 신호 계전기실"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-speed-post",
+      "name": "선로변 제한속도 표지와 거리말뚝",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "선로변 제한속도 표지와 거리말뚝 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Pair of crisp white Japanese railway trackside signage posts showing a black '60' speed-limit disc and kilometer marker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "선로변 제한속도 표지와 거리말뚝"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-track-str",
+      "name": "자갈 도상과 침목 직선 철도 선로",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "자갈 도상과 침목 직선 철도 선로 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Walkable ground decal of detailed Japanese grey-gravel ballast railway trackbed with weathered wooden sleepers and twin gleaming steel rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "자갈 도상과 침목 직선 철도 선로"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j15-rail-track-crs",
+      "name": "선로 보행자 횡단용 나무 판자길",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "선로 보행자 횡단용 나무 판자길 (전철·무인역·승강장·개찰구·객차 · j15_b06) — Walkable ground decal of steel railway rails inlaid with sturdy dark-grey timber level-crossing walkway planks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "선로 보행자 횡단용 나무 판자길"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j15-subway-exit-arch",
+      "name": "도심 지하철 계단 출입구 캐노피 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 지하철 계단 출입구 캐노피 아치 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Clean glass-and-steel Tokyo street-level subway entrance canopy arch marked with a colorful round line badge and 'EXIT 3'. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "도심 지하철 계단 출입구 캐노피 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-escalator-up",
+      "name": "역 구내 상행 에스컬레이터와 유리난간",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역 구내 상행 에스컬레이터와 유리난간 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Gleaming stainless-steel Japanese station escalator with yellow-edged moving steps, black rubber handrails and tempered glass balustrades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 구내 상행 에스컬레이터와 유리난간"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-elev-dr",
+      "name": "승강장 유리 엘리베이터 문과 버튼",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 유리 엘리베이터 문과 버튼 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Modern silver-and-glass Japanese station accessibility elevator doorway with illuminated floor indicator and wheelchair call button.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 유리 엘리베이터 문과 버튼"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-transfer-sign-h",
+      "name": "지하 환승통로 다색 노선 천장 안내판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "지하 환승통로 다색 노선 천장 안내판 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Illuminated hanging Tokyo subway corridor wayfinding light-box displaying multiple colorful line-circle badges, arrows and exit numbers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "지하 환승통로 다색 노선 천장 안내판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-pillar-exit-map",
+      "name": "지하철역 사각 기둥과 주변 안내지도",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "지하철역 사각 기둥과 주변 안내지도 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Tiled Japanese subway concourse square pillar featuring a backlit neighborhood exit street map and line-color accent band.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "지하철역 사각 기둥과 주변 안내지도"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-subway-vent-bl",
+      "name": "지하철 환승통로 대형 광고 라이트박스",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "지하철 환승통로 대형 광고 라이트박스 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Brightly lit recessed Japanese subway corridor poster display light-box showing crisp graphic travel posters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "지하철 환승통로 대형 광고 라이트박스"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-locker-s",
+      "name": "역 구내 구형 열쇠식 동전 락커",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역 구내 구형 열쇠식 동전 락커 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Retro beige-and-orange Japanese station mechanical key-and-coin locker bank with numbered metal doors and hanging keys.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 구내 구형 열쇠식 동전 락커"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-water-f",
+      "name": "역 승강장 스테인리스 음수대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "역 승강장 스테인리스 음수대 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Classic Japanese station platform brushed-steel pedestal drinking fountain with chrome push-button spout.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 승강장 스테인리스 음수대"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-trash-4",
+      "name": "역 구내 투명 테러방지 분리수거함",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "역 구내 투명 테러방지 분리수거함 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Modern Japanese train-station transparent clear-window security recycling bins sorted for newspapers, cans, PET bottles and general trash.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 구내 투명 테러방지 분리수거함"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-guide-arrow-fl",
+      "name": "환승통로 바닥 노선색 유도 화살표",
+      "w": 4,
+      "h": 1,
+      "type": "prop",
+      "description": "환승통로 바닥 노선색 유도 화살표 (전철·무인역·승강장·개찰구·객차 · j15_b07) — Walkable ground decal of vibrant color-coded Japanese station floor directional transfer stripes and painted arrows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "환승통로 바닥 노선색 유도 화살표"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j15-station-arch-f",
+      "name": "동네 전철역 정면 캐노피와 시계 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "동네 전철역 정면 캐노피와 시계 아치 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Welcoming mid-size Japanese neighborhood train-station front facade arch with tiled columns, illuminated 'STATION' canopy and round clock. Open walkthrough, NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "동네 전철역 정면 캐노피와 시계 아치"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-plaza-m",
+      "name": "역 앞 광장 동상·만남의 장소 시계탑",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역 앞 광장 동상·만남의 장소 시계탑 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Iconic Japanese station-front plaza meeting-spot bronze-and-stone clock monument perched on a stepped planter pedestal.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 광장 동상·만남의 장소 시계탑"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-taxi-stand-pole",
+      "name": "역 로터리 택시 승강장 표지와 대기줄",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역 로터리 택시 승강장 표지와 대기줄 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Blue-and-white Japanese station rotary taxi-stand overhead canopy sign beside stainless queue guide rails.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 로터리 택시 승강장 표지와 대기줄"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-bus-rotary-stop",
+      "name": "역 앞 버스 로터리 승강장 쉘터",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "역 앞 버스 로터리 승강장 쉘터 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Modern glass-and-grey Japanese station plaza bus-terminal shelter with illuminated route timetable and seating bench. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 버스 로터리 승강장 쉘터"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-bike-parking-2t",
+      "name": "역 앞 2단 기계식 자전거 주차장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "역 앞 2단 기계식 자전거 주차장 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Authentic Japanese commuter station two-tier metal mechanical bicycle parking rack packed with commuter bicycles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 2단 기계식 자전거 주차장"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-tourist-info-bt",
+      "name": "역 앞 관광안내소(?) 부스와 팸플릿",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "역 앞 관광안내소(?) 부스와 팸플릿 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Unmanned bright Japanese station-plaza Tourist Information kiosk marked with green '?' icon, map brochures and glowing counter. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 관광안내소(?) 부스와 팸플릿"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-smoke-a",
+      "name": "역 앞 유리 칸막이 야외 흡연구역",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "역 앞 유리 칸막이 야외 흡연구역 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Modern frosted-glass walled Japanese station-front outdoor smoking zone booth with steel standing ashtrays and 'SMOKING AREA' sign. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 유리 칸막이 야외 흡연구역"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-flower-b",
+      "name": "역 앞 광장 계절 꽃화단과 원목 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "역 앞 광장 계절 꽃화단과 원목 벤치 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Cheerful stone-rimmed Japanese station plaza planter blooming with red and yellow marigolds backed by a wooden public bench. NO people.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 광장 계절 꽃화단과 원목 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-map-ksk",
+      "name": "역 앞 대형 지역 관광 안내도 입간판",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역 앞 대형 지역 관광 안내도 입간판 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Roofed dark-metal Japanese station-front regional tourist map board highlighting local shrines, shopping streets and parks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 대형 지역 관광 안내도 입간판"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-crosswalk-st-d",
+      "name": "역 앞 광장 점자블록·보도블록 데칼",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "역 앞 광장 점자블록·보도블록 데칼 (전철·무인역·승강장·개찰구·객차 · j15_b08) — Walkable ground decal of neat interlocking cream-and-terracotta Japanese station-plaza paving tiles crossed by yellow tactile guide blocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 앞 광장 점자블록·보도블록 데칼"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "jp-j15-train-front-loc",
+      "name": "시골 로컬선 크림·파랑 기동차 앞모습",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "시골 로컬선 크림·파랑 기동차 앞모습 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Charming classic Japanese rural single-car cream-and-blue diesel railcar front nose with round headlight, destination rollsign and front coupler.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "시골 로컬선 크림·파랑 기동차 앞모습"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-front-mod",
+      "name": "도심 은색·초록 통근전철 선두부",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "도심 은색·초록 통근전철 선두부 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Modern Japanese silver-stainless commuter train front face with vibrant green stripe, LED destination board and wide panoramic windshield.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "도심 은색·초록 통근전철 선두부"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-handcar-mt",
+      "name": "선로 보선용 노란 궤도 모터카·트로코",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "선로 보선용 노란 궤도 모터카·트로코 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Compact bright yellow Japanese railway track-maintenance flat trolley car loaded with spare wooden sleepers and orange toolboxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "선로 보선용 노란 궤도 모터카·트로코"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-wheel-set",
+      "name": "차량기지 예비 철도 차륜(바퀴) 거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "차량기지 예비 철도 차륜(바퀴) 거치대 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Heavy dark-steel spare Japanese train bogie wheelset resting on wooden chocks beside a depot inspection rack.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "차량기지 예비 철도 차륜(바퀴) 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-sleeper-pk",
+      "name": "선로변 쌓아둔 예비 침목과 자갈 더미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "선로변 쌓아둔 예비 침목과 자갈 더미 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Weathered creosote wooden railway sleepers and concrete ties stacked neatly beside a heap of grey track ballast.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "선로변 쌓아둔 예비 침목과 자갈 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-depot-tool-cab",
+      "name": "차량기지 빨간 공구함과 안전모 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "차량기지 빨간 공구함과 안전모 선반 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Railway depot steel cabinet holding yellow safety helmets, signal flags, heavy wrenches and oil cans.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "차량기지 빨간 공구함과 안전모 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-retro-headmark",
+      "name": "레트로 침대특급 원형 헤드마크 전시벽",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "레트로 침대특급 원형 헤드마크 전시벽 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Nostalgic railway-buff wooden wall mount displaying three colorful circular vintage Japanese express-train headmark emblems.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "레트로 침대특급 원형 헤드마크 전시벽"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-bell-st",
+      "name": "승강장 발차 벨 스위치와 확성기 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "승강장 발차 벨 스위치와 확성기 기둥 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Platform pillar fitted with a classic Japanese train-departure melody push-button box, microphone handset and overhead speaker.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "승강장 발차 벨 스위치와 확성기 기둥"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-lost-found-shf",
+      "name": "역 유실물 센터 분실 우산·가방 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "역 유실물 센터 분실 우산·가방 선반 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Station lost-and-found storage rack crowded with tagged clear vinyl umbrellas, forgotten backpacks and numbered cardboard boxes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 유실물 센터 분실 우산·가방 선반"
+      ],
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-mop-crt",
+      "name": "역 청소용 밀대 카트와 노란 주의 표지",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "역 청소용 밀대 카트와 노란 주의 표지 (전철·무인역·승강장·개찰구·객차 · j15_b09) — Station custodian cleaning bucket cart with wringer mop beside a folding yellow 'WET FLOOR' A-frame caution sign.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 청소용 밀대 카트와 노란 주의 표지"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-ekiben-tea-set",
+      "name": "에키벤 나무도시락·폴리차병·젓가락",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "에키벤 나무도시락·폴리차병·젓가락 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Traditional wrapped Japanese railway ekiben bento box beside a nostalgic retro poly-bottle of green tea and chopsticks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "에키벤 나무도시락·폴리차병·젓가락"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-suica-ticket-h",
+      "name": "IC교통카드·종이승차권·노선표",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "IC교통카드·종이승차권·노선표 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Green penguin-style IC transit card resting beside a tiny pink magnetic paper train ticket and folded timetable.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "IC교통카드·종이승차권·노선표"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-hat-flg",
+      "name": "역무원 제복 모자·녹색 깃발·호루라기",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "역무원 제복 모자·녹색 깃발·호루라기 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Crisp navy-and-gold Japanese stationmaster peaked cap beside a rolled green-and-red signal flag and silver whistle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역무원 제복 모자·녹색 깃발·호루라기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-suitcase-omiyg",
+      "name": "기내용 캐리어·지역 오미야게 종이가방",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "기내용 캐리어·지역 오미야게 종이가방 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Compact sky-blue wheeled travel suitcase paired with a bright souvenir paper gift bag from a railway trip.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "기내용 캐리어·지역 오미야게 종이가방"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-commuter-brief",
+      "name": "샐러리맨 서류가방·접은 신문·캔커피",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "샐러리맨 서류가방·접은 신문·캔커피 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Dark leather Japanese commuter briefcase beside a folded morning newspaper and warm canned coffee.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "샐러리맨 서류가방·접은 신문·캔커피"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-train-strap-sp",
+      "name": "전철 손잡이·열차 번호판·펀치기",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "전철 손잡이·열차 번호판·펀치기 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Collectible white commuter train hanging strap beside a vintage steel ticket-punch clipper and route plate.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "전철 손잡이·열차 번호판·펀치기"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-rail-lantern-s",
+      "name": "철도원 3색 신호 등불(합도등)과 장갑",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "철도원 3색 신호 등불(합도등)과 장갑 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Classic Japanese railway signalman's steel tri-color handheld lantern beside crisp white conductor gloves.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "철도원 3색 신호 등불(합도등)과 장갑"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-station-stamp-b",
+      "name": "에키 스탬프 수첩·붉은 인주·펜",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "에키 스탬프 수첩·붉은 인주·펜 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Open cream Japanese station-stamp notebook showing crisp circular ink stamps beside a red stamp pad.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "에키 스탬프 수첩·붉은 인주·펜"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-newspaper-bndl",
+      "name": "역 매점 조간신문 묶음과 잡지",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "역 매점 조간신문 묶음과 잡지 (전철·무인역·승강장·개찰구·객차 · j15_b10) — String-tied stack of Japanese morning newspapers and a colorful weekly magazine awaiting kiosk display.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "역 매점 조간신문 묶음과 잡지"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "jp-j15-safety-vest-ht",
+      "name": "보선원 형광 안전조끼·안전모·적색봉",
+      "w": 2,
+      "h": 1,
+      "type": "prop",
+      "description": "보선원 형광 안전조끼·안전모·적색봉 (전철·무인역·승강장·개찰구·객차 · j15_b10) — Yellow Japanese railway worker helmet resting beside a reflective safety vest and glowing red LED signal baton.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "jp-city",
+        "jp-objects",
+        "j15_train_station_interior",
+        "일본",
+        "전철",
+        "무인역",
+        "승강장",
+        "개찰구",
+        "객차",
+        "보선원 형광 안전조끼·안전모·적색봉"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    }
+  ]
+}

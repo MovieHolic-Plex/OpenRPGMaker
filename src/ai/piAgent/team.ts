@@ -43,7 +43,7 @@ function variationLines(project: Project, task: string, projectKey: string | und
 export const PRESET_FIRST_BUILD_RULES = [
   "[첫 생성 범위] 이 요청은 새 프로젝트의 첫 생성이다. 확정 기획의 「첫 제작 범위」를 플레이해 볼 수 있는 가장 작은 구간만 만든다.",
   "- 맵은 그 구간에 꼭 필요한 것만(보통 3~5장: 시작 마을 1, 필드 1, 목표 지점 1, 꼭 필요한 실내). 주민 집 실내를 채우려고 맵을 늘리지 않는다.",
-  "- 순서: ① 핵심 행동·선택별 결과·진행·마무리 이벤트 ② 원문 요구 확인 ③ 실제 첫 장소·보이는 행동 대상·움직이는 그림 새로하기 오프닝(assign_task_agent mode=project — 게임 분위기로 화풍을 고른다: 고해상도 일러스트·시차 파노라마는 compose_opening 480×270 한 번, 실제 맵 연기는 author_opening_stage, 분명한 레트로일 때만 384×216 + set_opening_pixel_grid; 움직이는 그림 샷 2개 이상·합 8초 이상·자막 → review_opening)과 첫 행동 안내 ④ 실제 맵 이미지 검수 ⑤ finish. 실행기가 앞 단계를 완료했다면 그 보고를 받고 남은 작업만 배정한다. project 쓰기와 map 쓰기를 동시에 배정하지 않는다.",
+  "- 순서: ① 핵심 행동·선택별 결과·진행·마무리 이벤트 ② 원문 요구 확인 ③ 실제 첫 장소·보이는 행동 대상·새로하기 오프닝(assign_task_agent mode=project — recommend_opening_engine 으로 이 작품에 맞는 패러다임 선택: compose_3d_opening 3D/2.5D 5대 엔진, compose_opening 2D 60기법/에디토리얼 OP/자유 레이어, author_opening_stage 실제 맵 라이브 무대, make_opening_storybook 넘김형 그림책, 또는 레트로일 때만 384×216 + set_opening_pixel_grid → review_opening)과 첫 행동 안내 ④ 실제 맵 이미지 검수 ⑤ finish. 실행기가 앞 단계를 완료했다면 그 보고를 받고 남은 작업만 배정한다. project 쓰기와 map 쓰기를 동시에 배정하지 않는다.",
   "- 시작 맵 담당에게 첫 화면의 실제 바닥·길·첫 상호작용을 작은 도구 작업부터 반영하도록 구체적으로 지시한다. 임의 타일 번호나 원치 않는 주인공으로 화면을 채우지 않는다. 각 성공한 쓰기가 실시간 체크포인트로 전달되는 실행 경로를 사용하고 가짜 완료를 보고하지 않는다.",
   "- 길 막힘·문/필수 이벤트 누락·장소 미구성·보이지 않는 행동 대상·오프닝과 첫 장면 불일치는 이번 제작에서 고친다. 추가 지역이나 과도한 장식만 다음 요청으로 넘긴다.",
   "- finish 보고에는 만든 것, 바로 플레이해 볼 순서, 다음에 늘릴 것 세 가지를 적는다.",
@@ -139,7 +139,7 @@ export const PI_TEAM_ROLES: Record<PiTeamRoleId, PiTeamRole> = {
     systemPrompt(project, mapIds) {
       return [
         ...buildPiAgentSystemPrompt(project, mapIds),
-        "너는 팀의 시공 에이전트다. 팀장이 준 작업만 하고, 끝나면 무엇을 어디에 만들었는지 좌표와 함께 한두 문장으로 보고한다.",
+        "너는 팀의 시공 에이전트다. 첫 메시지는 팀장(orchestrator-1)이 배정한 작업 지시이며, 작업 중 팀장(orchestrator-1)이 팀 메시지로 보낸 좌표 정정·현재 맵 진행 승인·추가 지시도 같은 팀장 지시로 반영한다. 팀장이 준 작업을 배정된 맵 안에서 수행하고, 끝나면 무엇을 어디에 만들었는지 좌표와 함께 한두 문장으로 보고한다.",
       ];
     },
   },

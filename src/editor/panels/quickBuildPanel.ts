@@ -2,6 +2,7 @@ import { el } from "@/util/dom";
 import { isTileCellChange, store } from "@/project/store";
 import { editorState } from "../editorState";
 import { quickHouseCatalog, quickHouseKit, quickHouseStyles, quickHouseStyleName, quickHouseMinWidth, quickHouseOptions } from "../quickHouse";
+import { isBeodeulManorRoofToggleable } from "../beodeulQuickHouse";
 import { structureKitUnitCells } from "../harnessSuggestion/structureKitModel";
 import { renderTileCellsToCanvas } from "../harnessSuggestion/kitRender";
 
@@ -72,7 +73,7 @@ export function mountQuickBuildPanel(host: HTMLElement): () => void {
     stories.closest("label")!.querySelector("span")!.textContent = roofMode ? "벽 층수" : "집 층수";
     for (const option of roofWidth.options) option.disabled = Number(option.value) < s.terrainHouseWidth;
     const effectiveStyle = styles.includes(s.terrainHouseStyle) ? s.terrainHouseStyle : styles[0];
-    roofForm.closest("label")!.hidden = !!effectiveKit || !effectiveStyle?.startsWith("beodeul-manor-");
+    roofForm.closest("label")!.hidden = !!effectiveKit || !isBeodeulManorRoofToggleable(effectiveStyle ?? "");
     roofForm.options[0]!.text = roofMode ? "기존 형태 유지" : "기본 · 뾰족한 박공";
     for (const option of width.options) option.disabled = !!effectiveStyle && Number(option.value) < quickHouseMinWidth(effectiveStyle);
     instructions.textContent = effectiveKit ? "저장된 집은 원본 크기로 배치합니다. 끌어서 위치를 잡거나 문 위치를 한 번 누르세요." : "끌어서 집 너비·높이를 정하고 놓으세요. 한 번 클릭하면 선택한 크기로 문 위치에 놓습니다. 초록은 배치 가능 · 빨강은 불가 · Esc는 취소.";

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "fm-f18-bld-riverside-millhouse",
+    "name": "물레방아 제분소",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "millhouse",
+      "waterwheel",
+      "grain",
+      "flour",
+      "cottage"
+    ],
+    "description": "이끼 낀 강돌과 목재 골조 벽, 우측 나무 수로에서 물보라가 쏟아지는 3/4 목조 물레방아와 물레방아·밀이삭 픽토그램 간판이 달린 제분소"
+  },
+  {
+    "id": "fm-f18-bld-honey-apiary-shed",
+    "name": "양봉 꿀 채밀 오두막",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "apiary",
+      "honey",
+      "bee",
+      "honeycomb",
+      "cottage"
+    ],
+    "description": "따뜻한 황금빛 삼나무 싱글 지붕과 꿀병 진열 창문 선반, 꽃상자·벌통, 육각 벌집·꿀벌 픽토그램 현판을 갖춘 양봉 꿀 채밀 오두막"
+  },
+  {
+    "id": "fm-f18-bld-flower-conservatory",
+    "name": "유리 화훼 온실원",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "farm-valley",
+      "building",
+      "conservatory",
+      "greenhouse",
+      "flower",
+      "tulip",
+      "glass"
+    ],
+    "description": "정교한 연철 리브와 곡면 유리 아치 지붕 너머 다채로운 실내 화단이 비치는 빅토리안 온실원과 분홍 튤립·태양 물방울 픽토그램 현판"
+  }
+]

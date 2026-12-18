@@ -142,9 +142,17 @@ describe("aiV2EndingClosing", () => {
       expect(names).not.toContain("리안");
     });
   });
-  describe("칩 고르기는 영어 looks·아주머니도 여성으로 읽는다", () => {
-    it("«young woman» · «옆집 아주머니» 에 남성 칩을 주지 않는다", () => {
-      for (const text of ["리나 young woman 견습 사제", "옆집 아주머니"]) expect(pickChip(text, new Set(), undefined)?.label ?? "").not.toMatch(/남성|청년|소년/u);
+  describe("칩 고르기는 자연어 추측 없이 유효한 공용 칩을 중립으로 고른다", () => {
+    it("기본 칩을 고르고 avoid 에 든 칩은 건너뛴다", () => {
+      const first = pickChip("리나 young woman 견습 사제", new Set(), undefined);
+      expect(first).toBeDefined();
+      expect(first!.resourceId).toBeTruthy();
+      expect(first!.label).toBeTruthy();
+      expect(first!.face).toBeTruthy();
+      const firstKey = `${first!.resourceId}#${first!.index}`;
+      const second = pickChip("옆집 아주머니", new Set([firstKey]), undefined);
+      expect(second).toBeDefined();
+      expect(`${second!.resourceId}#${second!.index}`).not.toBe(firstKey);
     });
   });
 });

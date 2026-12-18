@@ -1,0 +1,432 @@
+[
+  {
+    "id": "abi-ogv2-guild-quest-notice-board",
+    "name": "모험가 길드 봉랍 의뢰 공고판",
+    "desc": "작은 지붕 아래 봉랍 의뢰서와 단검이 꽂힌 참나무 길드 공고판",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "guild",
+    "category_ko": "길드",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "길드",
+      "의뢰",
+      "공고판",
+      "봉랍",
+      "모험가",
+      "단검"
+    ]
+  },
+  {
+    "id": "abi-ogv2-guild-reception-counter",
+    "name": "모험가 길드 등급패 접수 카운터",
+    "desc": "황동 천칭과 등급 휘장함, 호출 종을 갖춘 참나무 석재 접수대",
+    "w": 4,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "counter",
+    "category_ko": "카운터",
+    "use": [
+      "counter"
+    ],
+    "tags": [
+      "길드",
+      "카운터",
+      "접수대",
+      "천칭",
+      "등급패",
+      "모험가"
+    ]
+  },
+  {
+    "id": "abi-ogv2-monster-trophy-wyvern-head",
+    "name": "참나무 방패판 와이번 뿔 박제",
+    "desc": "참나무 문장 방패판에 고정한 진홍 비늘 와이번 머리 박제 장식",
+    "w": 2,
+    "total_h": 2,
+    "h": 0,
+    "up": 32,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "decor",
+    "category_ko": "장식",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "와이번",
+      "박제",
+      "트로피",
+      "방패판",
+      "길드",
+      "벽장식"
+    ]
+  },
+  {
+    "id": "abi-ogv2-adventurer-gear-locker-rack",
+    "name": "모험가 배낭과 랜턴 장비 보관대",
+    "desc": "가죽 배낭과 밧줄, 황동 랜턴과 망토를 수납한 목재 장비 선반",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "storage",
+    "category_ko": "수납",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "모험가",
+      "배낭",
+      "랜턴",
+      "밧줄",
+      "보관대",
+      "장비"
+    ]
+  },
+  {
+    "id": "abi-ogv2-tavern-oak-tap-bar",
+    "name": "황동 맥주 탭과 거품 잔 주점 바",
+    "desc": "삼구 황동 생맥주 탭과 거품 가득한 잔이 놓인 참나무 주점 바",
+    "w": 4,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "counter",
+    "category_ko": "카운터",
+    "use": [
+      "counter"
+    ],
+    "tags": [
+      "주점",
+      "카운터",
+      "맥주탭",
+      "생맥주",
+      "참나무",
+      "술집"
+    ]
+  },
+  {
+    "id": "abi-ogv2-stacked-ale-keg-cradle",
+    "name": "무쇠 테 에일 오크통 이단 거치대",
+    "desc": "무쇠 테를 두른 에일 오크통과 물받이 양동이가 놓인 이단 거치대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "tavern",
+    "category_ko": "주점",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "주점",
+      "오크통",
+      "에일",
+      "맥주통",
+      "거치대",
+      "양조"
+    ]
+  },
+  {
+    "id": "abi-ogv2-hearth-roast-spit-fire",
+    "name": "회전 통구이 꼬치와 무쇠솥 화덕",
+    "desc": "이글거리는 숯불 위 통구이 고기와 무쇠 수프 솥이 걸린 돌 화덕",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "structure",
+    "category": "hearth",
+    "category_ko": "벽난로",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "화덕",
+      "벽난로",
+      "통구이",
+      "무쇠솥",
+      "모닥불",
+      "주점"
+    ]
+  },
+  {
+    "id": "abi-ogv2-tavern-round-mug-table",
+    "name": "맥주 조끼와 스튜 통나무 원탁",
+    "desc": "거품 맥주잔과 구운 빵, 따뜻한 스튜 그릇이 차려진 주점 원탁",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "table",
+    "category_ko": "식탁",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "원탁",
+      "식탁",
+      "주점",
+      "맥주잔",
+      "스튜",
+      "의자"
+    ]
+  },
+  {
+    "id": "abi-ogv2-bard-lute-stage-corner",
+    "name": "류트와 작은 북 음유시인 연주단",
+    "desc": "붉은 융단 위 류트와 손북, 보면대와 촛불을 갖춘 목재 연주단",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "tavern",
+    "category_ko": "주점",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "음유시인",
+      "류트",
+      "연주단",
+      "무대",
+      "주점",
+      "악기"
+    ]
+  },
+  {
+    "id": "abi-ogv2-inn-bunk-bed-oak",
+    "name": "양모 담요 참나무 여관 이층침대",
+    "desc": "측면 사다리와 격자무늬 양모 담요를 갖춘 튼튼한 참나무 이층침대",
+    "w": 2,
+    "total_h": 3,
+    "h": 2,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "bed",
+    "category_ko": "침대",
+    "use": [
+      "sleep"
+    ],
+    "tags": [
+      "여관",
+      "이층침대",
+      "침대",
+      "참나무",
+      "양모담요",
+      "숙소"
+    ]
+  },
+  {
+    "id": "abi-ogv2-inn-washstand-pitcher",
+    "name": "백자 물주전자와 대야 여관 세면대",
+    "desc": "푸른 테 백자 대야와 물주전자, 비누와 수건이 걸린 삼나무 세면대",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "low_furniture",
+    "category": "inn",
+    "category_ko": "여관",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "여관",
+      "세면대",
+      "물주전자",
+      "대야",
+      "수건",
+      "삼나무"
+    ]
+  },
+  {
+    "id": "abi-ogv2-bounty-poster-pillar-rack",
+    "name": "수배 초상화 육각 기둥 알림대",
+    "desc": "랜턴 지붕 아래 수배 초상화 전단이 둘러 붙은 참나무 육각 기둥",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "guild",
+    "category_ko": "길드",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "길드",
+      "수배서",
+      "초상화",
+      "기둥",
+      "알림대",
+      "랜턴"
+    ]
+  },
+  {
+    "id": "abi-ogv2-tavern-bottle-backbar",
+    "name": "호박빛 증류주와 와인 주점 뒷선반",
+    "desc": "거울 아치 선반마다 호박빛 증류주와 루비 와인병이 진열된 뒷선반",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "tavern",
+    "category_ko": "주점",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "주점",
+      "뒷선반",
+      "술병",
+      "와인",
+      "증류주",
+      "진열장"
+    ]
+  },
+  {
+    "id": "abi-ogv2-traveler-trunk-bedroll",
+    "name": "가죽 벨트 여장 궤짝과 침낭 묶음",
+    "desc": "황동 모서리 나무 궤짝 옆에 둥글게 만 양모 침낭과 수통을 둔 짐",
+    "w": 2,
+    "total_h": 1,
+    "h": 1,
+    "up": 0,
+    "kind": "floor",
+    "gate_kind": "container",
+    "category": "storage",
+    "category_ko": "수납",
+    "use": [
+      "open"
+    ],
+    "tags": [
+      "궤짝",
+      "침낭",
+      "여행짐",
+      "수통",
+      "모험가",
+      "수납"
+    ]
+  },
+  {
+    "id": "abi-ogv2-fireplace-kettle-armchair",
+    "name": "누빔 가죽 안락의자와 양털 발받침",
+    "desc": "황동 징을 박은 갈색 가죽 날개 안락의자와 복슬한 양털 발받침",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "chair",
+    "category_ko": "의자",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "안락의자",
+      "의자",
+      "가죽",
+      "발받침",
+      "양털",
+      "여관"
+    ]
+  },
+  {
+    "id": "abi-ogv2-hanging-cured-ham-herbs",
+    "name": "훈제 햄 다리와 마늘 향초 들보걸이",
+    "desc": "무쇠 갈고리 들보에 훈제 햄과 엮은 마늘, 말린 향초를 매단 걸이",
+    "w": 2,
+    "total_h": 2,
+    "h": 0,
+    "up": 32,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "kitchen",
+    "category_ko": "주방",
+    "use": [],
+    "tags": [
+      "훈제햄",
+      "마늘",
+      "향초",
+      "소시지",
+      "주방",
+      "들보걸이"
+    ]
+  },
+  {
+    "id": "abi-ogv2-dice-card-gambler-table",
+    "name": "상아 주사위와 금화 녹색 유희탁",
+    "desc": "녹색 천 팔각 탁자 위에 상아 주사위와 금화 더미, 패를 펼친 유희탁",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "table",
+    "category_ko": "식탁",
+    "use": [
+      "sit"
+    ],
+    "tags": [
+      "유희탁",
+      "주사위",
+      "금화",
+      "팔각탁자",
+      "주점",
+      "식탁"
+    ]
+  },
+  {
+    "id": "abi-ogv2-inn-room-tag-pigeonhole",
+    "name": "황동 객실 번호패 여관 벽걸이함",
+    "desc": "객실 번호패 걸이판과 봉인 서신, 황동 종을 갖춘 호두나무 벽걸이함",
+    "w": 2,
+    "total_h": 2,
+    "h": 0,
+    "up": 32,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "inn",
+    "category_ko": "여관",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "여관",
+      "객실번호패",
+      "걸이판",
+      "서신함",
+      "벽걸이함",
+      "황동종"
+    ]
+  }
+]

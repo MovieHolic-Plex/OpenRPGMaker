@@ -1,0 +1,6684 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "무림 강호 MU04 — 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대 (20종)",
+  "summary": "Carbon Medium 1-pass 3/4 무림 강호 RPG objects (무림 강호 명검 주조방·죽림 정자·비급 서고·비무대, 20 sprites)",
+  "description": "무림 강호 MU04 (무림 강호 명검 주조방·죽림 정자·비급 서고·비무대), 20 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "murim_wuxia",
+    "무림 강호",
+    "mu04",
+    "3/4",
+    "object-gen-v2",
+    "무림",
+    "강호",
+    "명검",
+    "주조방",
+    "죽림",
+    "정자",
+    "비급"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_world-obj-murim-wuxia-mu04": {
+        "id": "tex_world-obj-murim-wuxia-mu04",
+        "name": "world-obj-murim-wuxia-mu04.png",
+        "kind": "tileset",
+        "blob": "1025702214dc9e5d1dd518a94921042dd556310c177abafc41e82901144a6225",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 112,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 160
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_world-obj-murim-wuxia-mu04": {
+        "id": "ts_world-obj-murim-wuxia-mu04",
+        "name": "무림 강호 MU04 — 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대 (20종)",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_world-obj-murim-wuxia-mu04"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 160,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (1,1)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (2,1)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (3,1)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (1,2)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (2,2)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (3,2)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (1,3)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (2,3)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "푸른 영화 타오르는 무림 신병기 단조 용광로 (3,3)",
+            "description": "Part of kit mu-w04-frg-kil. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "푸른 영화 타오르는 무림 신병기 단조 용광로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (1,1)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (2,1)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (3,1)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (1,2)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (2,2)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (3,2)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (1,3)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (2,3)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (3,3)",
+            "description": "Part of kit mu-w04-frg-rck. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천년 한철 벼리는 검은 현철 모루·담금질 수조 (1,1)",
+            "description": "Part of kit mu-w04-frg-anv. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "천년 한철 벼리는 검은 현철 모루·담금질 수조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천년 한철 벼리는 검은 현철 모루·담금질 수조 (2,1)",
+            "description": "Part of kit mu-w04-frg-anv. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "천년 한철 벼리는 검은 현철 모루·담금질 수조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천년 한철 벼리는 검은 현철 모루·담금질 수조 (1,2)",
+            "description": "Part of kit mu-w04-frg-anv. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "천년 한철 벼리는 검은 현철 모루·담금질 수조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "천년 한철 벼리는 검은 현철 모루·담금질 수조 (2,2)",
+            "description": "Part of kit mu-w04-frg-anv. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "천년 한철 벼리는 검은 현철 모루·담금질 수조"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (1,1)",
+            "description": "Part of kit mu-w04-frg-swd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (2,1)",
+            "description": "Part of kit mu-w04-frg-swd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (1,2)",
+            "description": "Part of kit mu-w04-frg-swd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (2,2)",
+            "description": "Part of kit mu-w04-frg-swd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (1,3)",
+            "description": "Part of kit mu-w04-frg-swd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (2,3)",
+            "description": "Part of kit mu-w04-frg-swd. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (1,1)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (2,1)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (3,1)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (1,2)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (2,2)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (3,2)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (1,3)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (2,3)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용 문양 새겨진 비무대회 개시 대형 전고 북 (3,3)",
+            "description": "Part of kit mu-w04-frg-drm. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "용 문양 새겨진 비무대회 개시 대형 전고 북"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (1,1)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (2,1)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (1,2)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (2,2)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (1,3)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (2,3)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (1,4)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (2,4)",
+            "description": "Part of kit mu-w04-frg-bnr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (1,1)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (2,1)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (1,2)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (2,2)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (1,3)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (2,3)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (1,4)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (2,4)",
+            "description": "Part of kit mu-w04-frg-stl. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 수련용 회전 팔 달린 목인장 무술 인형 (1,1)",
+            "description": "Part of kit mu-w04-frg-dmy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무림 수련용 회전 팔 달린 목인장 무술 인형"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 수련용 회전 팔 달린 목인장 무술 인형 (2,1)",
+            "description": "Part of kit mu-w04-frg-dmy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무림 수련용 회전 팔 달린 목인장 무술 인형"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 수련용 회전 팔 달린 목인장 무술 인형 (1,2)",
+            "description": "Part of kit mu-w04-frg-dmy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무림 수련용 회전 팔 달린 목인장 무술 인형"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 수련용 회전 팔 달린 목인장 무술 인형 (2,2)",
+            "description": "Part of kit mu-w04-frg-dmy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무림 수련용 회전 팔 달린 목인장 무술 인형"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 수련용 회전 팔 달린 목인장 무술 인형 (1,3)",
+            "description": "Part of kit mu-w04-frg-dmy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무림 수련용 회전 팔 달린 목인장 무술 인형"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무림 수련용 회전 팔 달린 목인장 무술 인형 (2,3)",
+            "description": "Part of kit mu-w04-frg-dmy. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무림 수련용 회전 팔 달린 목인장 무술 인형"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "영약·금창약 담긴 청자 호리병·약절구 선반대 (1,1)",
+            "description": "Part of kit mu-w04-frg-med. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "영약·금창약 담긴 청자 호리병·약절구 선반대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "영약·금창약 담긴 청자 호리병·약절구 선반대 (2,1)",
+            "description": "Part of kit mu-w04-frg-med. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "영약·금창약 담긴 청자 호리병·약절구 선반대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "영약·금창약 담긴 청자 호리병·약절구 선반대 (3,1)",
+            "description": "Part of kit mu-w04-frg-med. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "영약·금창약 담긴 청자 호리병·약절구 선반대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "영약·금창약 담긴 청자 호리병·약절구 선반대 (1,2)",
+            "description": "Part of kit mu-w04-frg-med. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "영약·금창약 담긴 청자 호리병·약절구 선반대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "영약·금창약 담긴 청자 호리병·약절구 선반대 (2,2)",
+            "description": "Part of kit mu-w04-frg-med. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "영약·금창약 담긴 청자 호리병·약절구 선반대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "영약·금창약 담긴 청자 호리병·약절구 선반대 (3,2)",
+            "description": "Part of kit mu-w04-frg-med. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "영약·금창약 담긴 청자 호리병·약절구 선반대"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (1,1)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (2,1)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (3,1)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (4,1)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (1,2)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (2,2)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (3,2)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (4,2)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (1,3)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (2,3)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (3,3)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (4,3)",
+            "description": "Part of kit mu-w04-frg-yin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (1,1)",
+            "description": "Part of kit mu-w04-pav-qng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (2,1)",
+            "description": "Part of kit mu-w04-pav-qng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (3,1)",
+            "description": "Part of kit mu-w04-pav-qng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (1,2)",
+            "description": "Part of kit mu-w04-pav-qng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (2,2)",
+            "description": "Part of kit mu-w04-pav-qng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (3,2)",
+            "description": "Part of kit mu-w04-pav-qng. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (1,1)",
+            "description": "Part of kit mu-w04-pav-go. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (2,1)",
+            "description": "Part of kit mu-w04-pav-go. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (3,1)",
+            "description": "Part of kit mu-w04-pav-go. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (1,2)",
+            "description": "Part of kit mu-w04-pav-go. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (2,2)",
+            "description": "Part of kit mu-w04-pav-go. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (3,2)",
+            "description": "Part of kit mu-w04-pav-go. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (1,1)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (2,1)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (3,1)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (1,2)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (2,2)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (3,2)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (1,3)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (2,3)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (3,3)",
+            "description": "Part of kit mu-w04-pav-shf. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (1,1)",
+            "description": "Part of kit mu-w04-pav-inc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (2,1)",
+            "description": "Part of kit mu-w04-pav-inc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (1,2)",
+            "description": "Part of kit mu-w04-pav-inc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (2,2)",
+            "description": "Part of kit mu-w04-pav-inc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (1,3)",
+            "description": "Part of kit mu-w04-pav-inc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (2,3)",
+            "description": "Part of kit mu-w04-pav-inc. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (1,1)",
+            "description": "Part of kit mu-w04-pav-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (2,1)",
+            "description": "Part of kit mu-w04-pav-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (1,2)",
+            "description": "Part of kit mu-w04-pav-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (2,2)",
+            "description": "Part of kit mu-w04-pav-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (1,3)",
+            "description": "Part of kit mu-w04-pav-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (2,3)",
+            "description": "Part of kit mu-w04-pav-lnt. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (1,1)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (2,1)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (3,1)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (1,2)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (2,2)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (3,2)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (1,3)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (2,3)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (3,3)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (1,4)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (2,4)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (3,4)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (1,5)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (2,5)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (3,5)",
+            "description": "Part of kit mu-w04-pav-bmb. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (1,1)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (2,1)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (3,1)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (1,2)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (2,2)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (3,2)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (4,2)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (1,3)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (2,3)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (3,3)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (4,3)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (1,4)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (2,4)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (3,4)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (4,4)",
+            "description": "Part of kit mu-w04-pav-pin. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (1,1)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (2,1)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (3,1)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (4,1)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (1,2)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (2,2)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (3,2)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (4,2)",
+            "description": "Part of kit mu-w04-pav-brg. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (1,1)",
+            "description": "Part of kit mu-w04-pav-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (2,1)",
+            "description": "Part of kit mu-w04-pav-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (1,2)",
+            "description": "Part of kit mu-w04-pav-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (2,2)",
+            "description": "Part of kit mu-w04-pav-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (1,3)",
+            "description": "Part of kit mu-w04-pav-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (2,3)",
+            "description": "Part of kit mu-w04-pav-scr. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (1,1)",
+            "description": "Part of kit mu-w04-pav-ltx. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (2,1)",
+            "description": "Part of kit mu-w04-pav-ltx. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (3,1)",
+            "description": "Part of kit mu-w04-pav-ltx. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (1,2)",
+            "description": "Part of kit mu-w04-pav-ltx. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (2,2)",
+            "description": "Part of kit mu-w04-pav-ltx. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (3,2)",
+            "description": "Part of kit mu-w04-pav-ltx. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "walkable",
+            "defaultLayer": "lower",
+            "tags": [
+              "murim_wuxia",
+              "무림 강호",
+              "mu04_sword_forge_bamboo_pavilion",
+              "무림",
+              "강호",
+              "명검",
+              "주조방",
+              "죽림",
+              "정자",
+              "비급",
+              "서고",
+              "비무대",
+              "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "mu-w04-frg-kil",
+            "kind": "section",
+            "name": "푸른 영화 타오르는 무림 신병기 단조 용광로",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  3,
+                  4,
+                  5
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  8
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "푸른 영화 타오르는 무림 신병기 단조 용광로 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Carved dragon-relief stone wuxia master-swordsmith forge blazing fierce amber-and-cyan spirit fire.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "푸른 영화 타오르는 무림 신병기 단조 용광로"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-rck",
+            "kind": "section",
+            "name": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16,
+                  17
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Ornate crimson-and-gold hardwood martial sect weapon rack displaying jian swords, guandao halberd, and spear.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "청룡언월도·보검·창 꽂힌 무림 십팔반 병기대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-anv",
+            "kind": "section",
+            "name": "천년 한철 벼리는 검은 현철 모루·담금질 수조",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  18,
+                  19
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  20,
+                  21
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "천년 한철 벼리는 검은 현철 모루·담금질 수조 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Heavy dark meteoric-iron wuxia anvil set on banded hardwood stump beside steaming quenching trough.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "천년 한철 벼리는 검은 현철 모루·담금질 수조"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-swd",
+            "kind": "section",
+            "name": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  24,
+                  25
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  26,
+                  27
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "바위 제단에 꽂혀 검기 서린 무림 전설의 보검 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Craggy jade-veined mountain rock pedestal pierced upright by a gleaming silver wuxia sword with cyan aura.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "바위 제단에 꽂혀 검기 서린 무림 전설의 보검"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-drm",
+            "kind": "section",
+            "name": "용 문양 새겨진 비무대회 개시 대형 전고 북",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29,
+                  30
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  32,
+                  33
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  34,
+                  35,
+                  36
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "용 문양 새겨진 비무대회 개시 대형 전고 북 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Massive crimson-lacquered wuxia tournament war drum painted with a gold dragon on carved timber stand.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "용 문양 새겨진 비무대회 개시 대형 전고 북"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-bnr",
+            "kind": "section",
+            "name": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대",
+            "width": 2,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  37,
+                  38
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  39,
+                  40
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  41,
+                  42
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  43,
+                  44
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall jade-finial hardwood banner pole flying a dramatic crimson-and-gold martial sect swallowtail flag.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "문파 한자 펄럭이는 비무장 대형 비단 군기 깃대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-stl",
+            "kind": "section",
+            "name": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비",
+            "width": 2,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  45,
+                  46
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  47,
+                  48
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  49,
+                  50
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  51,
+                  52
+                ],
+                "upperTiles": [
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Weathered tall carved granite wuxia sword-intent monument stele etched with glowing gold calligraphy.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "고대 검법 초식 새겨진 이끼 낀 무림 검의 석비"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-dmy",
+            "kind": "section",
+            "name": "무림 수련용 회전 팔 달린 목인장 무술 인형",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  56
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  57,
+                  58
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무림 수련용 회전 팔 달린 목인장 무술 인형 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Polished dark-rosewood traditional martial-arts Wing Chun wooden training dummy anchored to cross base.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "무림 수련용 회전 팔 달린 목인장 무술 인형"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-med",
+            "kind": "section",
+            "name": "영약·금창약 담긴 청자 호리병·약절구 선반대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  59,
+                  60,
+                  61
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  62,
+                  63,
+                  64
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "영약·금창약 담긴 청자 호리병·약절구 선반대 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Carved sandalwood martial-clinic table lined with celadon healing gourds, bronze mortar, and scrolls.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "영약·금창약 담긴 청자 호리병·약절구 선반대"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-w04-frg-yin",
+            "kind": "section",
+            "name": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  65,
+                  66,
+                  67,
+                  68
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  69,
+                  70,
+                  71,
+                  72
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  73,
+                  74,
+                  75,
+                  76
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "비무대 돌바닥 상감 대형 흑백 태극 문양 원반 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Flat inlaid marble-and-slate circular taiji yin-yang martial arena floor medallion.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "비무대 돌바닥 상감 대형 흑백 태극 문양 원반"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-qng",
+            "kind": "section",
+            "name": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78,
+                  79
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  80,
+                  81,
+                  82
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거문고·향로·찻잔 놓인 죽림 고수 원목 서안 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Elegant dark-rosewood scholar table holding a seven-string guqin zither, bronze censer, and celadon cups.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "거문고·향로·찻잔 놓인 죽림 고수 원목 서안"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-go",
+            "kind": "section",
+            "name": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  83,
+                  84,
+                  85
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  86,
+                  87,
+                  88
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Carved pale-stone garden Weiqi go-game table set with inlaid grid, bamboo bowls, and twin stone stools.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "흑백 바둑돌 놓인 돌탁자·돌걸상 무림 바둑판"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-shf",
+            "kind": "section",
+            "name": "무공 비급·두루마리 가득한 문파 장경각 대형 서가",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  89,
+                  90,
+                  91
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  92,
+                  93,
+                  94
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  95,
+                  96,
+                  97
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무공 비급·두루마리 가득한 문파 장경각 대형 서가 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall carved red-sandalwood wuxia library scroll cabinet packed with silk-bound martial manuals and scrolls.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "무공 비급·두루마리 가득한 문파 장경각 대형 서가"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-inc",
+            "kind": "section",
+            "name": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  98,
+                  99
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  100,
+                  101
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  102,
+                  103
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "학 조각·향 연기 피어오르는 청동 삼족 대형 향로 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Ornate patinated bronze tripod temple incense cauldron curling pale fragrant smoke above carved plinth.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "학 조각·향 연기 피어오르는 청동 삼족 대형 향로"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-lnt",
+            "kind": "section",
+            "name": "비단 술 드리운 육각 홍목 문파 궁등 스탠드",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  104,
+                  105
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  106,
+                  107
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  108,
+                  109
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "비단 술 드리운 육각 홍목 문파 궁등 스탠드 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall carved rosewood palace floor lantern framed with warm glowing silk panels and red tassels.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "비단 술 드리운 육각 홍목 문파 궁등 스탠드"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-bmb",
+            "kind": "section",
+            "name": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락",
+            "width": 3,
+            "height": 5,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  110,
+                  111,
+                  112
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  113,
+                  114,
+                  115
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  116,
+                  117,
+                  118
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  119,
+                  120,
+                  121
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  122,
+                  123,
+                  124
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Tall cluster of slender jointed jade wuxia bamboo culms crowned with serrated feathery organic leaf sprays.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "바람에 흔들리는 푸른 무림 절벽 대나무 숲 군락"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 4
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-pin",
+            "kind": "section",
+            "name": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무",
+            "width": 4,
+            "height": 4,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  125,
+                  126,
+                  127,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  128,
+                  129,
+                  130,
+                  131
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  132,
+                  133,
+                  134,
+                  135
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  136,
+                  137,
+                  138,
+                  139
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Dramatic twisted cliffside martial-peak pine tree with layered irregular dark-needle cloud pads and gnarled roots.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "절벽 바위 위 기묘하게 뻗은 무림 영송 소나무"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 3
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-brg",
+            "kind": "section",
+            "name": "연못 건너는 붉은 난간 아치형 무림 정원 목교",
+            "width": 4,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  140,
+                  141,
+                  142,
+                  143
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  144,
+                  145,
+                  146,
+                  147
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "연못 건너는 붉은 난간 아치형 무림 정원 목교 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Graceful arched vermilion-railed Chinese garden wooden footbridge spanning a misty lotus pond.",
+              "placementRules": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "연못 건너는 붉은 난간 아치형 무림 정원 목교"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-scr",
+            "kind": "section",
+            "name": "수묵 산수화 그려진 벽걸이 비단 대형 족자",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  148,
+                  149
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  150,
+                  151
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  152,
+                  153
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "수묵 산수화 그려진 벽걸이 비단 대형 족자 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Hanging silk scroll painting depicting misty mountain peaks and cranes with jade roller rod.",
+              "placementRules": "벽면 위층에 건다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "수묵 산수화 그려진 벽걸이 비단 대형 족자"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "mu-w04-pav-ltx",
+            "kind": "section",
+            "name": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  154,
+                  155,
+                  156
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  157,
+                  158,
+                  159
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락 (무림 강호 · 무림 강호 명검 주조방·죽림 정자·비급 서고·비무대) — Flat floating emerald lotus pads accented with delicate pink wuxia pond lotus blossoms.",
+              "placementRules": "바닥 데칼로 밟고 지나간다.",
+              "tags": [
+                "murim_wuxia",
+                "무림 강호",
+                "mu04_sword_forge_bamboo_pavilion",
+                "무림",
+                "강호",
+                "명검",
+                "주조방",
+                "죽림",
+                "정자",
+                "비급",
+                "서고",
+                "비무대",
+                "연못 수면 위 피어난 분홍 연꽃·비취 연잎 군락"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "lower",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "58dab6cbc91727a55fee759b795be057299aa80baa2567060ace10aa049b305d"
+  ],
+  "blobs": [
+    {
+      "sha256": "1025702214dc9e5d1dd518a94921042dd556310c177abafc41e82901144a6225",
+      "mime": "image/png",
+      "bytes": 21577
+    },
+    {
+      "sha256": "58dab6cbc91727a55fee759b795be057299aa80baa2567060ace10aa049b305d",
+      "mime": "image/png",
+      "bytes": 25758
+    }
+  ]
+}

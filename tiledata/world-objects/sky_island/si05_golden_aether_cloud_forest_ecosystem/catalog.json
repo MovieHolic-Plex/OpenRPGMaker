@@ -1,0 +1,478 @@
+{
+  "code": "SI05",
+  "slug": "si05_golden_aether_cloud_forest_ecosystem",
+  "nameKo": "하늘섬 황금 천상수·에테르 수정목·구름 폭포·부유 성소림 수림생태계",
+  "count": 48,
+  "palette": "harness/object-gen-v2/palettes/sky-island.json",
+  "batches": {
+    "si05_b01": {
+      "title": "SI05 si05_b01 (8 items)",
+      "items": [
+        {
+          "id": "si-w05-elder-cloud-waterfall-tree",
+          "nameKo": "구름폭포 품은 황금 천상세계수",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Majestic 3/4 white-barked celestial giant tree crowned in golden-yellow foliage over floating marble ledge with cascading sky-blue waterfall."
+        },
+        {
+          "id": "si-w05-elder-aether-prism-banyan",
+          "nameKo": "에테르 수정 성소 대거목",
+          "w": 5,
+          "h": 5,
+          "formClass": "A",
+          "brief": "Grand 3/4 sky-island banyan cradling a glowing cyan-teal aether crystal core inside white marble roots."
+        },
+        {
+          "id": "si-w05-grove-celestial-ginkgo",
+          "nameKo": "천상 황금림 4주 군상",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Radiant 3/4 overlapping grove of golden-amber and emerald sky trees over white stone."
+        },
+        {
+          "id": "si-w05-arch-marble-gold-bough",
+          "nameKo": "백대리석·황금수 생목아치",
+          "w": 5,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Walkable 3/4 celestial archway of fluted white marble pillars wrapped by living golden-leaf boughs."
+        },
+        {
+          "id": "si-w05-tree-golden-sky-oak",
+          "nameKo": "하늘섬 황금 수관 참나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Luminous 3/4 tiered golden-yellow and amber Keyaki canopy over smooth cream-white bark."
+        },
+        {
+          "id": "si-w05-tree-cloud-sakura",
+          "nameKo": "구름빛 천상 벚나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Airy 3/4 soft-pink and coolwhite blossom crown floating over pale-wood trunk."
+        },
+        {
+          "id": "si-w05-tree-azure-aether-pine",
+          "nameKo": "청옥 에테르 소나무",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Sculpted 3/4 turquoise-and-emerald cloud-pad pine anchored to a mossy sky boulder."
+        },
+        {
+          "id": "si-w05-tree-silver-wing-birch",
+          "nameKo": "은날개 흰자작나무",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Slender 3/4 gleaming white birch with fresh spring-green and gold leaf clusters."
+        }
+      ]
+    },
+    "si05_b02": {
+      "title": "SI05 si05_b02 (8 items)",
+      "items": [
+        {
+          "id": "si-w05-tree-weeping-starlight",
+          "nameKo": "별빛 수양 빛버들",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Graceful 3/4 trailing seafoam-and-gold willow curtains with glowing cyan tips."
+        },
+        {
+          "id": "si-w05-tree-sunburst-maple",
+          "nameKo": "태양빛 주홍 천상단풍",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Warm 3/4 coral-orange and gold tiered canopy tree."
+        },
+        {
+          "id": "si-w05-tree-wind-column-cypress",
+          "nameKo": "하늘바람 원주 편백",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall 3/4 crisp emerald cypress spire swaying in high-altitude breeze."
+        },
+        {
+          "id": "si-w05-tree-floating-root-sapling",
+          "nameKo": "부유석 감싼 어린 황금수",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Young 3/4 golden-leafed sapling gripping a small pale sky-stone."
+        },
+        {
+          "id": "si-w05-bush-cloud-puff-shrub",
+          "nameKo": "구름방울 꽃관목",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 rounded green shrub topped with fluffy coolwhite and pale-blue blossoms."
+        },
+        {
+          "id": "si-w05-bush-golden-nectar-berry",
+          "nameKo": "천상 황금열매 덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 emerald bush studded with glowing yellow-orange nectar berries."
+        },
+        {
+          "id": "si-w05-bush-sky-hydrangea",
+          "nameKo": "하늘빛 수국 꽃덤불",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 lush shrub covered in sky-blue and white hydrangea clusters."
+        },
+        {
+          "id": "si-w05-fern-feather-plume",
+          "nameKo": "깃털 양치 수풀",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 graceful mint-and-emerald fern plumes."
+        }
+      ]
+    },
+    "si05_b03": {
+      "title": "SI05 si05_b03 (8 items)",
+      "items": [
+        {
+          "id": "si-w05-rock-aether-marble-crag",
+          "nameKo": "에테르 수정 백대리석 바위",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 white-and-grey sky stone boulder embedded with glowing cyan aether prisms."
+        },
+        {
+          "id": "si-w05-log-golden-moss-column",
+          "nameKo": "이끼 낀 부러진 신전 기둥·통나무",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Fallen 3/4 fluted white marble column segment wrapped in golden moss and roots."
+        },
+        {
+          "id": "si-w05-stump-sundial-root",
+          "nameKo": "황금 나이테 천상 그루터기",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 pale-barked stump with golden heartwood and tiny cyan sprouts."
+        },
+        {
+          "id": "si-w05-water-celestial-basin",
+          "nameKo": "천상 구름샘 연못",
+          "w": 4,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 white-stone rimmed sky pool filled with sparkling azure water and golden petals."
+        },
+        {
+          "id": "si-w05-water-aether-fountain",
+          "nameKo": "에테르 물줄기 작은샘",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 carved marble spout pouring rippling blue sky-water."
+        },
+        {
+          "id": "si-w05-craft-sacred-flame-brazier",
+          "nameKo": "하늘신전 성화 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 white-stone tripod brazier burning with vivid orange-gold sacred flame."
+        },
+        {
+          "id": "si-w05-fungi-aether-lumen",
+          "nameKo": "에테르 발광 수정버섯",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 glowing cyan-and-blue translucent sky mushrooms."
+        },
+        {
+          "id": "si-w05-craft-ambrosia-beehive",
+          "nameKo": "황금 암브로시아 벌통",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 golden-domed celestial beehive with orbiting golden honeybees."
+        }
+      ]
+    },
+    "si05_b04": {
+      "title": "SI05 si05_b04 (8 items)",
+      "items": [
+        {
+          "id": "si-w05-fauna-starwisp-reeds",
+          "nameKo": "별빛 반딧불 하늘갈대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "3/4 pale-gold reeds twinkling with floating yellow-and-cyan light motes."
+        },
+        {
+          "id": "si-w05-ruin-wing-waystone",
+          "nameKo": "날개 조각 이끼 이정표석",
+          "w": 2,
+          "h": 3,
+          "formClass": "B",
+          "brief": "3/4 weathered white sky-stone stele carved with a relief wing."
+        },
+        {
+          "id": "si-w05-rock-cloud-moss-trio",
+          "nameKo": "하늘이끼 조경석 3연",
+          "w": 2,
+          "h": 2,
+          "formClass": "B",
+          "brief": "3/4 cluster of pale sky pebbles capped with emerald and gold moss."
+        },
+        {
+          "id": "si-w05-flora-golden-leaf-carpet",
+          "nameKo": "황금 천상수 낙엽 카펫",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 bright yellow-and-amber fallen leaf drift ground decal.",
+          "decal": true
+        },
+        {
+          "id": "si-w05-flora-cloud-petal-mat",
+          "nameKo": "구름꽃 백색·분홍 꽃잎매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 soft pink and white blossom petals scattered on grass.",
+          "decal": true
+        },
+        {
+          "id": "si-w05-water-sky-mirror-puddle",
+          "nameKo": "하늘 비치는 맑은 물웅덩이",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 sky-blue mirror puddle decal edged with white pebbles.",
+          "decal": true
+        },
+        {
+          "id": "si-w05-flora-marble-mosaic-steps",
+          "nameKo": "백대리석 황금 디딤돌",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 white marble stepping stones rimmed with green turf.",
+          "decal": true
+        },
+        {
+          "id": "si-w05-flora-aether-clover-mat",
+          "nameKo": "천상 클로버·별꽃 매트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable 3/4 green clover patch dotted with cyan and gold blossoms.",
+          "decal": true
+        }
+      ]
+    },
+    "si05_v01": {
+      "title": "SI05 Variants A (12 items)",
+      "items": [
+        {
+          "id": "si-w05-tree-golden-sky-oak-v2",
+          "nameKo": "하늘섬 황금 수관 참나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-golden-sky-oak",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-golden-sky-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-tree-golden-sky-oak (Luminous 3/4 tiered golden-yellow and amber Keyaki canopy over smooth cream-white bark.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-golden-sky-oak-v3",
+          "nameKo": "하늘섬 황금 수관 참나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-golden-sky-oak",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-golden-sky-oak.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-tree-golden-sky-oak (Luminous 3/4 tiered golden-yellow and amber Keyaki canopy over smooth cream-white bark.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-cloud-sakura-v2",
+          "nameKo": "구름빛 천상 벚나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-cloud-sakura",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-cloud-sakura.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-tree-cloud-sakura (Airy 3/4 soft-pink and coolwhite blossom crown floating over pale-wood trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-cloud-sakura-v3",
+          "nameKo": "구름빛 천상 벚나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-cloud-sakura",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-cloud-sakura.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-tree-cloud-sakura (Airy 3/4 soft-pink and coolwhite blossom crown floating over pale-wood trunk.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-azure-aether-pine-v2",
+          "nameKo": "청옥 에테르 소나무 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-azure-aether-pine",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-azure-aether-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-tree-azure-aether-pine (Sculpted 3/4 turquoise-and-emerald cloud-pad pine anchored to a mossy sky boulder.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-azure-aether-pine-v3",
+          "nameKo": "청옥 에테르 소나무 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-azure-aether-pine",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-azure-aether-pine.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-tree-azure-aether-pine (Sculpted 3/4 turquoise-and-emerald cloud-pad pine anchored to a mossy sky boulder.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-silver-wing-birch-v2",
+          "nameKo": "은날개 흰자작나무 (개체변형 B)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-silver-wing-birch",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-silver-wing-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-tree-silver-wing-birch (Slender 3/4 gleaming white birch with fresh spring-green and gold leaf clusters.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-silver-wing-birch-v3",
+          "nameKo": "은날개 흰자작나무 (개체변형 C)",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-silver-wing-birch",
+          "variantScope": "site",
+          "basePng": "si05_b01/pieces/si-w05-tree-silver-wing-birch.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-tree-silver-wing-birch (Slender 3/4 gleaming white birch with fresh spring-green and gold leaf clusters.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-weeping-starlight-v2",
+          "nameKo": "별빛 수양 빛버들 (개체변형 B)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-weeping-starlight",
+          "variantScope": "site",
+          "basePng": "si05_b02/pieces/si-w05-tree-weeping-starlight.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-tree-weeping-starlight (Graceful 3/4 trailing seafoam-and-gold willow curtains with glowing cyan tips.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-tree-weeping-starlight-v3",
+          "nameKo": "별빛 수양 빛버들 (개체변형 C)",
+          "w": 4,
+          "h": 4,
+          "formClass": "A",
+          "variantOf": "si-w05-tree-weeping-starlight",
+          "variantScope": "site",
+          "basePng": "si05_b02/pieces/si-w05-tree-weeping-starlight.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-tree-weeping-starlight (Graceful 3/4 trailing seafoam-and-gold willow curtains with glowing cyan tips.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-bush-cloud-puff-shrub-v2",
+          "nameKo": "구름방울 꽃관목 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "si-w05-bush-cloud-puff-shrub",
+          "variantScope": "site",
+          "basePng": "si05_b02/pieces/si-w05-bush-cloud-puff-shrub.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-bush-cloud-puff-shrub (3/4 rounded green shrub topped with fluffy coolwhite and pale-blue blossoms.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-bush-cloud-puff-shrub-v3",
+          "nameKo": "구름방울 꽃관목 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "variantOf": "si-w05-bush-cloud-puff-shrub",
+          "variantScope": "site",
+          "basePng": "si05_b02/pieces/si-w05-bush-cloud-puff-shrub.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-bush-cloud-puff-shrub (3/4 rounded green shrub topped with fluffy coolwhite and pale-blue blossoms.) matching occupied 16x16 cell mask."
+        }
+      ]
+    },
+    "si05_v02": {
+      "title": "SI05 Variants B (4 items)",
+      "items": [
+        {
+          "id": "si-w05-rock-aether-marble-crag-v2",
+          "nameKo": "에테르 수정 백대리석 바위 (개체변형 B)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "si-w05-rock-aether-marble-crag",
+          "variantScope": "site",
+          "basePng": "si05_b03/pieces/si-w05-rock-aether-marble-crag.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-rock-aether-marble-crag (3/4 white-and-grey sky stone boulder embedded with glowing cyan aether prisms.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-rock-aether-marble-crag-v3",
+          "nameKo": "에테르 수정 백대리석 바위 (개체변형 C)",
+          "w": 3,
+          "h": 3,
+          "formClass": "B",
+          "variantOf": "si-w05-rock-aether-marble-crag",
+          "variantScope": "site",
+          "basePng": "si05_b03/pieces/si-w05-rock-aether-marble-crag.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-rock-aether-marble-crag (3/4 white-and-grey sky stone boulder embedded with glowing cyan aether prisms.) matching occupied 16x16 cell mask."
+        },
+        {
+          "id": "si-w05-flora-golden-leaf-carpet-v2",
+          "nameKo": "황금 천상수 낙엽 카펫 (개체변형 B)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "si-w05-flora-golden-leaf-carpet",
+          "variantScope": "site",
+          "basePng": "si05_b04/pieces/si-w05-flora-golden-leaf-carpet.png",
+          "brief": "Distinct non-mirrored sibling variant -v2 of si-w05-flora-golden-leaf-carpet (Walkable 3/4 bright yellow-and-amber fallen leaf drift ground decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        },
+        {
+          "id": "si-w05-flora-golden-leaf-carpet-v3",
+          "nameKo": "황금 천상수 낙엽 카펫 (개체변형 C)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "variantOf": "si-w05-flora-golden-leaf-carpet",
+          "variantScope": "site",
+          "basePng": "si05_b04/pieces/si-w05-flora-golden-leaf-carpet.png",
+          "brief": "Distinct non-mirrored sibling variant -v3 of si-w05-flora-golden-leaf-carpet (Walkable 3/4 bright yellow-and-amber fallen leaf drift ground decal.) matching occupied 16x16 cell mask.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3985 @@
+{
+  "packId": "world-obj-murim-wuxia-mu02",
+  "title": "무림 강호 MU02 — 객잔·찻집·대장간·약방·저잣거리·비무대 (100종)",
+  "summary": "Carbon Medium 1-pass 3/4 무림 강호 RPG objects (객잔·찻집·대장간·약방·저잣거리·비무대, 100 sprites)",
+  "description": "무림 강호 MU02 (객잔·찻집·대장간·약방·저잣거리·비무대), 100 blank-slate 1-pass sprites via object-gen-v2 (gemini-4-carbon medium).",
+  "tags": [
+    "murim_wuxia",
+    "무림 강호",
+    "mu02",
+    "3/4",
+    "object-gen-v2",
+    "객잔",
+    "찻집",
+    "대장간",
+    "약방",
+    "저잣거리",
+    "비무대"
+  ],
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "piecesDir": "bXX/pieces (batched)",
+  "items": [
+    {
+      "id": "mu-w02-inn-cnt",
+      "name": "객잔 장궤(주인) 목재 계산 카운터·주판",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "객잔 장궤(주인) 목재 계산 카운터·주판 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Warm timber innkeeper counter with brass abacus, ledger, and hanging key board.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "객잔 장궤(주인) 목재 계산 카운터·주판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-wine",
+      "name": "붉은 천 봉인 죽엽청·소흥주 술항아리 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 천 봉인 죽엽청·소흥주 술항아리 선반 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Sturdy wooden wine rack lined with clay liquor jars sealed in red cloth.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "붉은 천 봉인 죽엽청·소흥주 술항아리 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-tbl8",
+      "name": "객잔 팔선탁(사각 원목 식탁)·의자 4개",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "객잔 팔선탁(사각 원목 식탁)·의자 4개 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Classic square Eight-Immortals tavern table laid with wine pot, bowls, and 4 stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "객잔 팔선탁(사각 원목 식탁)·의자 4개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-tblr",
+      "name": "객잔 원형 연회 탁자·요리 접시",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "객잔 원형 연회 탁자·요리 접시 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Round varnished tavern table crowded with roast duck, dumplings, and porcelain cups.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "객잔 원형 연회 탁자·요리 접시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-keg",
+      "name": "대형 백주·황주 토기 술독 3개 묶음",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 백주·황주 토기 술독 3개 묶음 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Trio of belly-shaped glazed brown earthenware wine vats with bamboo dipper.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대형 백주·황주 토기 술독 3개 묶음"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-flag",
+      "name": "바람에 날리는 '주(酒)' 자 객잔 깃발",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "바람에 날리는 '주(酒)' 자 객잔 깃발 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Bamboo tavern pole flying a weathered blue-and-white cloth wine pennant.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "바람에 날리는 '주(酒)' 자 객잔 깃발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-menu",
+      "name": "벽걸이 목패 요리·술값 메뉴판 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "벽걸이 목패 요리·술값 메뉴판 거치대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Standing dark wood frame hung with rows of dangling bamboo dish-name plaques.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "벽걸이 목패 요리·술값 메뉴판 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-tea",
+      "name": "끓는 구리 대형 찻주전자 화덕",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "끓는 구리 대형 찻주전자 화덕 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Brick tea-boiler stove topped with a gleaming oversized long-spout copper kettle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "끓는 구리 대형 찻주전자 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-part",
+      "name": "객잔 좌석 칸막이 격자 나무 발",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "객잔 좌석 칸막이 격자 나무 발 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Carved lattice rosewood tavern divider screen separating dining tables.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "객잔 좌석 칸막이 격자 나무 발"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-inn-rug",
+      "name": "객잔 입구 붉은 복(福)자 바닥 깔개(바닥)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "객잔 입구 붉은 복(福)자 바닥 깔개(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable faded crimson woven tavern entrance runner with gold border.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "객잔 입구 붉은 복(福)자 바닥 깔개(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w02-rm-bed",
+      "name": "비단 휘장 쳐진 고급 가자침대(상방)",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비단 휘장 쳐진 고급 가자침대(상방) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Canopy carved dark-wood inn guest bed draped with sheer crimson and cream silk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "비단 휘장 쳐진 고급 가자침대(상방)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-van",
+      "name": "청동 거울·화장함 놓인 경대 화장대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "청동 거울·화장함 놓인 경대 화장대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Lacquered dressing table topped with a round polished bronze mirror and comb box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "청동 거울·화장함 놓인 경대 화장대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-pipa",
+      "name": "비파·피리 놓인 기루 연주 좌식 평상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비파·피리 놓인 기루 연주 좌식 평상 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Silk-cushioned low performance dais holding a carved wooden pipa lute and flute.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "비파·피리 놓인 기루 연주 좌식 평상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-lamp",
+      "name": "오색 비단 수술 달린 대형 궁등 스탠드",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "오색 비단 수술 달린 대형 궁등 스탠드 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Ornate hexagonal painted-silk palace lantern on a tall carved rosewood stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "오색 비단 수술 달린 대형 궁등 스탠드"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-tbl",
+      "name": "술상 차려진 난간 옆 2인 풍류 찻상",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "술상 차려진 난간 옆 2인 풍류 찻상 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Intimate carved tea table with porcelain wine flask, peaches, and two cushioned stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "술상 차려진 난간 옆 2인 풍류 찻상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-ward",
+      "name": "자개 상감 고급 의류 장롱",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "자개 상감 고급 의류 장롱 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Dark lacquered wardrobe cabinet decorated with delicate floral trim and brass plates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "자개 상감 고급 의류 장롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-scrn",
+      "name": "모란 자수 원형 반투명 비단 병풍",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "모란 자수 원형 반투명 비단 병풍 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Round rosewood-framed translucent silk embroidery screen depicting blooming peonies.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "모란 자수 원형 반투명 비단 병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-pot",
+      "name": "향 피우는 도자기 옥수수 모양 화로",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "향 피우는 도자기 옥수수 모양 화로 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Celadon ceramic room warmer resting on a carved tripod stand.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "향 피우는 도자기 옥수수 모양 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-rail",
+      "name": "2층 회랑 붉은 조각 목재 난간 구간",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "2층 회랑 붉은 조각 목재 난간 구간 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Carved vermilion second-story tavern balcony balustrade.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "2층 회랑 붉은 조각 목재 난간 구간"
+      ],
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-rm-rug",
+      "name": "모란 무늬 비단 객실 원형 양탄자(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "모란 무늬 비단 객실 원형 양탄자(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable plush crimson-and-cream floral silk guestroom rug.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "모란 무늬 비단 객실 원형 양탄자(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w02-tea-stall",
+      "name": "천막 친 길거리 호빵·왕만두 노점",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천막 친 길거리 호빵·왕만두 노점 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Cloth-canopied street stall with steaming bamboo bun baskets and signboard.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "천막 친 길거리 호빵·왕만두 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-nood",
+      "name": "국수 삶는 솥·면발 거치대 포장마차",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "국수 삶는 솥·면발 거치대 포장마차 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Wheeled wooden street noodle cart with boiling broth pot and hanging dried noodles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "국수 삶는 솥·면발 거치대 포장마차"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-bar",
+      "name": "찻집 찻잎 항아리·다기 진열 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "찻집 찻잎 항아리·다기 진열 카운터 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Warm timber teahouse counter lined with ceramic tea caddies and bamboo scoops.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "찻집 찻잎 항아리·다기 진열 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-tbl",
+      "name": "대나무 찻집 원탁·다과 접시",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 찻집 원탁·다과 접시 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Light bamboo teahouse table set with celadon teapot, mooncakes, and stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대나무 찻집 원탁·다과 접시"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-cand",
+      "name": "빨간 탕후루(산사과 꼬치) 짚단 거치대",
+      "w": 1,
+      "h": 2,
+      "type": "prop",
+      "description": "빨간 탕후루(산사과 꼬치) 짚단 거치대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Straw-wrapped bamboo post bristling with glossy red candied hawthorn skewers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "빨간 탕후루(산사과 꼬치) 짚단 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-roast",
+      "name": "화덕 군밤·고구마 파는 솥 노점",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "화덕 군밤·고구마 파는 솥 노점 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Small brick-and-iron street roaster filled with glossy chestnuts and paper cones.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "화덕 군밤·고구마 파는 솥 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-umbr",
+      "name": "대형 기름종이 양산 아래 야외 찻상",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대형 기름종이 양산 아래 야외 찻상 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Oiled-paper crimson market parasol shading a rustic tea table and two stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대형 기름종이 양산 아래 야외 찻상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-jar",
+      "name": "청자·백자 명차 찻잎 보관 찬장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "청자·백자 명차 찻잎 보관 찬장 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Wooden apothecary-style tea shelf neatly displaying labeled porcelain tea canisters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "청자·백자 명차 찻잎 보관 찬장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-ket",
+      "name": "숯불 풍로 위 다기 끓이는 옹기 주전자",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "숯불 풍로 위 다기 끓이는 옹기 주전자 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Clay charcoal brazier simmering a rustic ceramic teapot beside a bamboo fan.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "숯불 풍로 위 다기 끓이는 옹기 주전자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-tea-mat",
+      "name": "노점 앞 대나무 엮은 바닥 깔개(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "노점 앞 대나무 엮은 바닥 깔개(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable rustic woven bamboo mat laid in front of a street tea stall.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "노점 앞 대나무 엮은 바닥 깔개(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w02-fge-furn",
+      "name": "붉은 불꽃 뿜는 돌 화덕·대형 풀무",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 불꽃 뿜는 돌 화덕·대형 풀무 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Stone-and-brick wuxia blacksmith forge glowing hot orange beside a wooden box bellows.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "붉은 불꽃 뿜는 돌 화덕·대형 풀무"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-anvl",
+      "name": "통나무 위 육중한 무쇠 모루·망치",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "통나무 위 육중한 무쇠 모루·망치 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Heavy forged iron anvil mounted on an oak stump with tongs and glowing blank.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "통나무 위 육중한 무쇠 모루·망치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-qun",
+      "name": "달군 검 식히는 나무 담금질 수조",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "달군 검 식히는 나무 담금질 수조 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Hoop-bound oak quenching trough rising with wisps of white steam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "달군 검 식히는 나무 담금질 수조"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-rack",
+      "name": "명검·보도 전시용 붉은 비단 칼거치대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "명검·보도 전시용 붉은 비단 칼거치대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Ornate lacquered display stand showcasing three masterwork jian and dao blades.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "명검·보도 전시용 붉은 비단 칼거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-arm",
+      "name": "황동 찰갑·호심경 마네킹 갑주 거치대",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "황동 찰갑·호심경 마네킹 갑주 거치대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Timber armor stand displaying polished lamellar bronze-and-leather warrior armor.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "황동 찰갑·호심경 마네킹 갑주 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-grind",
+      "name": "발판식 원형 회전 숫돌 연마기",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "발판식 원형 회전 숫돌 연마기 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Wooden treadle-driven circular sandstone wheel for honing sword edges.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "발판식 원형 회전 숫돌 연마기"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-ore",
+      "name": "현철·구리·광석 담긴 광물 수레",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "현철·구리·광석 담긴 광물 수레 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Sturdy wooden handcart overflowing with dark iron ore and gleaming meteoric nuggets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "현철·구리·광석 담긴 광물 수레"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-work",
+      "name": "검집·손잡이 세공 장인 작업대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "검집·손잡이 세공 장인 작업대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Cluttered swordsmith table with brass guards, silk cord wraps, and leather scabbards.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "검집·손잡이 세공 장인 작업대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-coal",
+      "name": "검은 숯 자루·장작 쌓인 연료통",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "검은 숯 자루·장작 쌓인 연료통 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Open timber bin heaped with dark charcoal lumps and iron shovel.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "검은 숯 자루·장작 쌓인 연료통"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-fge-ash",
+      "name": "대장간 바닥 숯검댕·불티 자국(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "대장간 바닥 숯검댕·불티 자국(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable scorched stone forge floor dusted with dark charcoal ash.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대장간 바닥 숯검댕·불티 자국(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w02-med-cab",
+      "name": "백자관(100칸 약재 서랍장) 대형 약장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "백자관(100칸 약재 서랍장) 대형 약장 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Iconic towering dark wood Chinese medicine cabinet with dozens of brass-ringed drawers.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "백자관(100칸 약재 서랍장) 대형 약장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-cnt",
+      "name": "약방 진맥 쿠션·약봉지 조제 카운터",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약방 진맥 쿠션·약봉지 조제 카운터 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Clean wooden apothecary counter with silk pulse-pillow, small brass scale, and paper wraps.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "약방 진맥 쿠션·약봉지 조제 카운터"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-pot",
+      "name": "한약 달이는 약탕기 3구 화덕",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "한약 달이는 약탕기 3구 화덕 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Brick decoction stove simmering three clay herbal medicine pots with rising steam.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "한약 달이는 약탕기 3구 화덕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-dry",
+      "name": "인삼·영지·약초 말리는 대나무 채반",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "인삼·영지·약초 말리는 대나무 채반 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Timber trestle holding round woven bamboo trays of drying ginseng and red herbs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "인삼·영지·약초 말리는 대나무 채반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-mill",
+      "name": "약재 갈아내는 배 모양 무쇠 약연(약갈이)",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "약재 갈아내는 배 모양 무쇠 약연(약갈이) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Traditional boat-shaped cast-iron herb grinder with rolling iron wheel on a table.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "약재 갈아내는 배 모양 무쇠 약연(약갈이)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-jar",
+      "name": "영약·단약 보관 청자·백자 유리병 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "영약·단약 보관 청자·백자 유리병 선반 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Wooden shelf lined with labeled ceramic jars and pickled-ginseng glass vessels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "영약·단약 보관 청자·백자 유리병 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-bed",
+      "name": "침술·진료용 나무 침상·병풍",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "침술·진료용 나무 침상·병풍 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Tidy clinic treatment cot with white linen sheet and small acupuncture needle box.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "침술·진료용 나무 침상·병풍"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-gord",
+      "name": "단약 담는 주렁주렁 매달린 호리병 걸이",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "단약 담는 주렁주렁 매달린 호리병 걸이 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Wooden frame hung with polished golden-brown lacquered medicine gourds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "단약 담는 주렁주렁 매달린 호리병 걸이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-pest",
+      "name": "대형 돌절구·약초 다지는 나무 공이",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "대형 돌절구·약초 다지는 나무 공이 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Carved granite mortar brimming with crushed green herbs and wooden pestle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대형 돌절구·약초 다지는 나무 공이"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-med-herb",
+      "name": "약방 앞 작은 약초 재배 화단(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "약방 앞 작은 약초 재배 화단(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Low timber-bordered apothecary herb patch lush with medicinal leaves and blooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "약방 앞 작은 약초 재배 화단(바닥)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-silk",
+      "name": "오색 비단 두루마리 포목점 진열대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오색 비단 두루마리 포목점 진열대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Timber drapery shelf displaying bolts of crimson, jade, gold, and indigo silk.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "오색 비단 두루마리 포목점 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-antq",
+      "name": "옥기·청동기·도자기 골동품 격자 장식장",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "옥기·청동기·도자기 골동품 격자 장식장 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Asymmetric traditional bogu display shelf holding jade discs, vases, and bronze relics.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "옥기·청동기·도자기 골동품 격자 장식장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-art",
+      "name": "산수화·서예 족자 걸린 서화점 가판대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "산수화·서예 족자 걸린 서화점 가판대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Covered street art stall hanging ink-wash scrolls and displaying fans and brushes.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "산수화·서예 족자 걸린 서화점 가판대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-fruit",
+      "name": "복숭아·배·석류 담은 대나무 과일 좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "복숭아·배·석류 담은 대나무 과일 좌판 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Slanted wooden market stand heaped with bright peaches, pears, and red pomegranates.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "복숭아·배·석류 담은 대나무 과일 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-fish",
+      "name": "활어·잉어 담긴 나무 수조 어물전",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "활어·잉어 담긴 나무 수조 어물전 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Wide shallow wooden fishmonger tubs filled with glistening carp and woven baskets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "활어·잉어 담긴 나무 수조 어물전"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-jade",
+      "name": "비취·옥패·노리개 붉은 비단 보석함 진열대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비취·옥패·노리개 붉은 비단 보석함 진열대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Market jeweler counter displaying glowing green jade pendants on crimson velvet trays.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "비취·옥패·노리개 붉은 비단 보석함 진열대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-fan",
+      "name": "종이접선·부채·비녀 잡화 좌판",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "종이접선·부채·비녀 잡화 좌판 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Colorful street merchant booth fanned out with painted folding fans and hairpins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "종이접선·부채·비녀 잡화 좌판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-mask",
+      "name": "경극 탈·종이 등롱 파는 축제 노점",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "경극 탈·종이 등롱 파는 축제 노점 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Festive wooden stall hung with painted opera masks and bright paper lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "경극 탈·종이 등롱 파는 축제 노점"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-cart",
+      "name": "비단 꾸러미 실은 외바퀴 손수레(독륜거)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비단 꾸러미 실은 외바퀴 손수레(독륜거) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Traditional Chinese single-wheel wooden pushcart stacked with tied cloth bundles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "비단 꾸러미 실은 외바퀴 손수레(독륜거)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-mkt-pave",
+      "name": "저잣거리 닳은 청석 시장 보도(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "저잣거리 닳은 청석 시장 보도(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable worn market street cobblestones scattered with a few fallen petals.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "저잣거리 닳은 청석 시장 보도(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w02-gam-dice",
+      "name": "대소(大小) 주사위·은자 도박 긴 탁자",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대소(大小) 주사위·은자 도박 긴 탁자 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Busy red-cloth gambling table painted with big/small squares, dice cup, and silver ingots.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대소(大小) 주사위·은자 도박 긴 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-mahj",
+      "name": "사각 마작·골패 탁자·의자 4개",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "사각 마작·골패 탁자·의자 4개 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Square rosewood table tiled with ivory mahjong walls and flanked by four stools.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "사각 마작·골패 탁자·의자 4개"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-cage",
+      "name": "전당포 높은 목재 창살 감정 창구",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "전당포 높은 목재 창살 감정 창구 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Elevated barred dark-wood pawnshop counter with '당(當)' plaque and brass scale.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "전당포 높은 목재 창살 감정 창구"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-rack",
+      "name": "전당 잡힌 칼·비단·도자기 창고 선반",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "전당 잡힌 칼·비단·도자기 창고 선반 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Crowded pawnshop backroom rack holding tagged swords, rolls of silk, and antiques.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "전당 잡힌 칼·비단·도자기 창고 선반"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-chip",
+      "name": "죽패·동전·은자 산더미 환전 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "죽패·동전·은자 산더미 환전 탁자 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Gambling house cashier desk stacked with bamboo tally chips and strung copper coins.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "죽패·동전·은자 산더미 환전 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-ring",
+      "name": "대나무 울타리 원형 투계·내기의 장",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 울타리 원형 투계·내기의 장 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Circular woven-bamboo gambling pit scattered with packed earth and betting slips.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대나무 울타리 원형 투계·내기의 장"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-lamp",
+      "name": "도박장 천장·기둥 붉은 8각 초롱",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "도박장 천장·기둥 붉은 8각 초롱 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Ornate red-and-gold wooden pillar lantern illuminating dim gambling rooms.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "도박장 천장·기둥 붉은 8각 초롱"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-safe",
+      "name": "쇠테 두른 대형 이중 자물쇠 금고궤",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "쇠테 두른 대형 이중 자물쇠 금고궤 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Heavy iron-strapped hardwood vault chest secured with twin brass padlocks.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "쇠테 두른 대형 이중 자물쇠 금고궤"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-sign",
+      "name": "입구 '당(當)'·'도(賭)' 목재 입간판",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "입구 '당(當)'·'도(賭)' 목재 입간판 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Freestanding lacquered signboard framed with carved clouds and red tassels.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "입구 '당(當)'·'도(賭)' 목재 입간판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-gam-rug",
+      "name": "낡은 붉은 도박장 멍석 카펫(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "낡은 붉은 도박장 멍석 카펫(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable scuffed deep-red wool gambling hall floor rug.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "낡은 붉은 도박장 멍석 카펫(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w02-riv-boat",
+      "name": "붉은 등롱 매단 강남 풍류 화방(유람선)",
+      "w": 5,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 등롱 매단 강남 풍류 화방(유람선) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Graceful covered timber river pleasure-boat with curved tiled canopy and red lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "붉은 등롱 매단 강남 풍류 화방(유람선)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-samp",
+      "name": "대나무 삿대 얹힌 소형 나룻배(삼판선)",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "대나무 삿대 얹힌 소형 나룻배(삼판선) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Slender wooden river sampan skiff with arched woven-bamboo rain hood and pole.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대나무 삿대 얹힌 소형 나룻배(삼판선)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-pier",
+      "name": "강변 목재 선착장 잔교·계류 말뚝",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "강변 목재 선착장 잔교·계류 말뚝 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Weathered plank river jetty supported on timber pilings with coiled hemp rope.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "강변 목재 선착장 잔교·계류 말뚝"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-net",
+      "name": "대나무 프레임 사각 들망 어망 거치대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "대나무 프레임 사각 들망 어망 거치대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Traditional levered bamboo fishing dip-net frame overlooking river water.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "대나무 프레임 사각 들망 어망 거치대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-bask",
+      "name": "생선·게 담은 대나무 어망 통발 더미",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "생선·게 담은 대나무 어망 통발 더미 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Cluster of woven bamboo fish creels and drying nets beside wooden buckets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "생선·게 담은 대나무 어망 통발 더미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-cargo",
+      "name": "나루터 하역 차 상자·도자기 꾸러미",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "나루터 하역 차 상자·도자기 꾸러미 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Straw-wrapped porcelain crates and stamped tea chests piled on dockside pallets.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "나루터 하역 차 상자·도자기 꾸러미"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-will",
+      "name": "강변 늘어진 수양버들 나무(클러스터 잎)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "강변 늘어진 수양버들 나무(클러스터 잎) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Graceful lakeside weeping willow with cascading layered emerald frond clusters.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "강변 늘어진 수양버들 나무(클러스터 잎)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-pav",
+      "name": "나루터 대기용 작은 사각 목재 정자 기둥",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "나루터 대기용 작은 사각 목재 정자 기둥 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Open riverfront timber waiting shelter with curved grey roof eaves and bench.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "나루터 대기용 작은 사각 목재 정자 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-lnt",
+      "name": "나루터 야간 항로 안내 높은 등대 기둥",
+      "w": 2,
+      "h": 4,
+      "type": "prop",
+      "description": "나루터 야간 항로 안내 높은 등대 기둥 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Tall wooden riverside beacon mast suspending a bright glowing oil lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "나루터 야간 항로 안내 높은 등대 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-riv-reed",
+      "name": "물가 무성한 갈대·부들 수초 군락(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "물가 무성한 갈대·부들 수초 군락(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Lush cluster of riverbank reeds, cattails, and smooth wet pebbles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "물가 무성한 갈대·부들 수초 군락(바닥)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-bar",
+      "name": "성문 검문 나무 거마(바리케이드)·창",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "성문 검문 나무 거마(바리케이드)·창 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Spiked timber cheval-de-frise street barricade flanked by guard halberds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "성문 검문 나무 거마(바리케이드)·창"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-arch",
+      "name": "저잣거리 홍등 줄 매단 나무 가로 아치",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "저잣거리 홍등 줄 매단 나무 가로 아치 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Spanning timber street beam strung with five glowing vermilion festival lanterns.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "저잣거리 홍등 줄 매단 나무 가로 아치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-well",
+      "name": "마을 광장 팔각 돌우물·나무 지붕",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "마을 광장 팔각 돌우물·나무 지붕 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Carved octagonal granite village well under a curved tiled wooden roof with bucket.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "마을 광장 팔각 돌우물·나무 지붕"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-sedan",
+      "name": "붉은 비단 4인용 가마(꽃가마/관가마)",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "붉은 비단 4인용 가마(꽃가마/관가마) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Ornate crimson-and-gold curtained wooden sedan chair resting on long carrying poles.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "붉은 비단 4인용 가마(꽃가마/관가마)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-horse",
+      "name": "안장 얹힌 갈색 강호 준마(대기)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "안장 얹힌 갈색 강호 준마(대기) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Well-groomed chestnut martial-world steed saddled with brocade blanket and bridle.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "안장 얹힌 갈색 강호 준마(대기)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-drum",
+      "name": "야경꾼 순찰 딱따기·등롱 초소대",
+      "w": 2,
+      "h": 2,
+      "type": "prop",
+      "description": "야경꾼 순찰 딱따기·등롱 초소대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Small street nightwatchman stand with wooden clapper, bronze gong, and lantern.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "야경꾼 순찰 딱따기·등롱 초소대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-tree",
+      "name": "거리 모퉁이 큰 느티나무·돌화단(클러스터)",
+      "w": 4,
+      "h": 4,
+      "type": "prop",
+      "description": "거리 모퉁이 큰 느티나무·돌화단(클러스터) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Ancient village zelkova shade tree with rich multi-lobed canopy in a stone curb.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "거리 모퉁이 큰 느티나무·돌화단(클러스터)"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-sign",
+      "name": "성내 갈림길 나무 방향 이정표 기둥",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "성내 갈림길 나무 방향 이정표 기둥 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Carved timber crossroads post with hanging direction plaques pointing to town districts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "성내 갈림길 나무 방향 이정표 기둥"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-braz",
+      "name": "야시장 모퉁이 철제 횃불 화로",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "야시장 모퉁이 철제 횃불 화로 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Tall cast-iron street torch tripod crackling with bright warm orange flames.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "야시장 모퉁이 철제 횃불 화로"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-st-drain",
+      "name": "석조 거리 빗물 배수로 석판(바닥)",
+      "w": 3,
+      "h": 1,
+      "type": "prop",
+      "description": "석조 거리 빗물 배수로 석판(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable carved granite street drainage channel slab with slotted water grates.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "석조 거리 빗물 배수로 석판(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    },
+    {
+      "id": "mu-w02-trn-stag",
+      "name": "비무대회 붉은 기둥·용무늬 중앙 단상",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "비무대회 붉은 기둥·용무늬 중앙 단상 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Elevated timber martial tournament stage corner with vermilion posts and carved trim.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "비무대회 붉은 기둥·용무늬 중앙 단상"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-rank",
+      "name": "천하제일 영웅방 대진표 대형 목재 판",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "천하제일 영웅방 대진표 대형 목재 판 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Grand tile-capped tournament bracket wall displaying brush-written fighter plaques.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "천하제일 영웅방 대진표 대형 목재 판"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-seat",
+      "name": "무림맹 귀빈석 천막·태사 의자 3석",
+      "w": 4,
+      "h": 3,
+      "type": "prop",
+      "description": "무림맹 귀빈석 천막·태사 의자 3석 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Gold-fringed crimson viewing canopy shading three carved elder judges' chairs.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "무림맹 귀빈석 천막·태사 의자 3석"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-prize",
+      "name": "우승 상품 명검·황금패 전시대",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "우승 상품 명검·황금패 전시대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Crimson-draped prize plinth showcasing a glowing jade token and masterwork sword.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "우승 상품 명검·황금패 전시대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-drum",
+      "name": "비무대회 대형 쌍북 연주대",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "비무대회 대형 쌍북 연주대 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Twin ornate war drums mounted on dragon-carved stands to signal bouts.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "비무대회 대형 쌍북 연주대"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-flag",
+      "name": "오대세가·구파일방 형형색색 깃발 3열",
+      "w": 3,
+      "h": 3,
+      "type": "prop",
+      "description": "오대세가·구파일방 형형색색 깃발 3열 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Trio of colorful embroidered sect banners planted in heavy stone socket bases.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "오대세가·구파일방 형형색색 깃발 3열"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-reg",
+      "name": "참가자 명부·신분패 접수 천막 탁자",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "참가자 명부·신분패 접수 천막 탁자 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Registration table stacked with wooden competitor badges, ink brushes, and scroll.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "참가자 명부·신분패 접수 천막 탁자"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-inc",
+      "name": "시간 측정용 대형 청동 선향 타이머",
+      "w": 2,
+      "h": 3,
+      "type": "prop",
+      "description": "시간 측정용 대형 청동 선향 타이머 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Ornate bronze incense-stick timekeeper stand measuring tournament round duration.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "시간 측정용 대형 청동 선향 타이머"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-bnch",
+      "name": "관중용 2단 계단식 나무 관람 벤치",
+      "w": 4,
+      "h": 2,
+      "type": "prop",
+      "description": "관중용 2단 계단식 나무 관람 벤치 (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Two-tier rustic timber spectator bleachers for martial tournament crowds.",
+      "rule": "키트 단위로 위층에 배치. 낱칸 분할 금지.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "관중용 2단 계단식 나무 관람 벤치"
+      ],
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "mu-w02-trn-ring",
+      "name": "비무대 경계 황금 백선 바닥 마크(바닥)",
+      "w": 3,
+      "h": 2,
+      "type": "prop",
+      "description": "비무대 경계 황금 백선 바닥 마크(바닥) (무림 강호 · 객잔·찻집·대장간·약방·저잣거리·비무대) — Walkable pale timber arena floorboards inlaid with crisp crimson boundary corner.",
+      "rule": "바닥 데칼로 밟고 지나간다.",
+      "tags": [
+        "murim_wuxia",
+        "무림 강호",
+        "mu02_inn_teahouse_market",
+        "객잔",
+        "찻집",
+        "대장간",
+        "약방",
+        "저잣거리",
+        "비무대",
+        "비무대 경계 황금 백선 바닥 마크(바닥)"
+      ],
+      "block": [],
+      "place": "decal"
+    }
+  ]
+}

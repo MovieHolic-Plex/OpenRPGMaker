@@ -1,0 +1,869 @@
+{
+  "code": "WL01",
+  "slug": "wl01_scrap_town_bunker",
+  "nameKo": "고철 요새·살롱·차고·벙커·시장",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "batches": {
+    "wl01_b01": {
+      "title": "고철 요새·관제실·라디오 타워 (10)",
+      "items": [
+        {
+          "id": "wl-w01-frt-twr",
+          "nameKo": "고철 감시 망루",
+          "w": 3,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Welded steel-beam scrap watchtower with corrugated guard box and ladder."
+        },
+        {
+          "id": "wl-w01-frt-rad",
+          "nameKo": "단파 무전기 관제 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Metal desk packed with analog ham radio transceivers, mic, and tangled wires."
+        },
+        {
+          "id": "wl-w01-frt-dsh",
+          "nameKo": "녹슨 레이더 안테나 접시",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted rusted mesh radar dish mounted on a bolted steel tripod."
+        },
+        {
+          "id": "wl-w01-frt-gat",
+          "nameKo": "함석판 요새 바리케이드 문",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy sliding corrugated-iron fort gate reinforced with welded rebar."
+        },
+        {
+          "id": "wl-w01-frt-lgt",
+          "nameKo": "서치라이트 투광기 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Salvaged floodlight tower powered by a strapped car battery."
+        },
+        {
+          "id": "wl-w01-frt-amm",
+          "nameKo": "군용 탄약 상자 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked olive-drab steel ammo boxes and stenciled wooden supply crates."
+        },
+        {
+          "id": "wl-w01-frt-gun",
+          "nameKo": "총기 정비 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel workbench with vise grip, rifle parts, oil can, and cleaning rods."
+        },
+        {
+          "id": "wl-w01-frt-map",
+          "nameKo": "황무지 작전 지도 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scrap-wood table covered in pinned wasteland sector map and red markers."
+        },
+        {
+          "id": "wl-w01-frt-tur",
+          "nameKo": "수동 기관총 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sandbagged steel tripod mount holding a salvaged heavy machine gun."
+        },
+        {
+          "id": "wl-w01-frt-grt",
+          "nameKo": "녹슨 철제 바닥 그레이팅",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat diamond-plate rusted steel floor grating decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b02": {
+      "title": "황무지 살롱·고철 주점·정수 교역소 (10)",
+      "items": [
+        {
+          "id": "wl-w01-bar-cnt",
+          "nameKo": "드럼통 주점 바 카운터",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Welded oil-drum and plank bar counter with chipped mugs and bottles."
+        },
+        {
+          "id": "wl-w01-bar-wtr",
+          "nameKo": "정수 물탱크 배급기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pressurized steel purified-water tank with hand tap and pressure gauge."
+        },
+        {
+          "id": "wl-w01-bar-bth",
+          "nameKo": "찢어진 가죽 살롱 부스",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Patched diner booth seat with bolted steel table and empty glasses."
+        },
+        {
+          "id": "wl-w01-bar-sgn",
+          "nameKo": "깜빡이는 고철 네온 간판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crooked corrugated-metal bar sign frame with glowing amber neon tubing."
+        },
+        {
+          "id": "wl-w01-bar-shf",
+          "nameKo": "병 진열 선반대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Makeshift pipe-and-plank shelf lined with dusty glass bottles and tins."
+        },
+        {
+          "id": "wl-w01-bar-juk",
+          "nameKo": "개조 주크박스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Battered retro jukebox patched with duct tape and warm amber glow."
+        },
+        {
+          "id": "wl-w01-bar-pkr",
+          "nameKo": "포커 탄약통 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Crate table with scattered playing cards, bottle caps, and tin cups."
+        },
+        {
+          "id": "wl-w01-bar-stl",
+          "nameKo": "구리 밀주 증류기",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Salvaged copper-coil moonshine still over a rusted firebox barrel."
+        },
+        {
+          "id": "wl-w01-bar-stl2",
+          "nameKo": "철제 바 스툴 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of mismatched bolted metal stools with cracked vinyl tops."
+        },
+        {
+          "id": "wl-w01-bar-mat",
+          "nameKo": "얼룩진 살롱 바닥 매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Faded dust-stained entry mat decal with spilled liquid stains.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b03": {
+      "title": "폐차장·매드맥스 개조 차고 (10)",
+      "items": [
+        {
+          "id": "wl-w01-gar-bug",
+          "nameKo": "개조 스파이크 버기 차체",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stripped tubular-frame desert buggy chassis with exposed V8 engine."
+        },
+        {
+          "id": "wl-w01-gar-wld",
+          "nameKo": "산소 용접 카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wheeled steel cart holding twin gas welding tanks and coiled hose."
+        },
+        {
+          "id": "wl-w01-gar-hst",
+          "nameKo": "엔진 호이스트 크레인",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red rusted A-frame engine hoist with dangling chain and motor block."
+        },
+        {
+          "id": "wl-w01-gar-tir",
+          "nameKo": "폐타이어 방벽 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Stacked worn rubber tires lashed together with rusty wire."
+        },
+        {
+          "id": "wl-w01-gar-lft",
+          "nameKo": "유압 차량 리프트 프레임",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy two-post weathered hydraulic car lift with greasy floor rails."
+        },
+        {
+          "id": "wl-w01-gar-bat",
+          "nameKo": "자동차 배터리 충전 랙",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Metal rack wiring six salvaged car batteries with jumper cables."
+        },
+        {
+          "id": "wl-w01-gar-oil",
+          "nameKo": "연료 드럼통 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tilted fuel drums on a steel cradle with hand crank siphon pump."
+        },
+        {
+          "id": "wl-w01-gar-peg",
+          "nameKo": "공구 걸이 타공판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusty pegboard wall rack holding wrenches, crowbar, and saw."
+        },
+        {
+          "id": "wl-w01-gar-cmp",
+          "nameKo": "에어 컴프레서 탱크",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cylindrical red air compressor unit with gauge and coiled air hose."
+        },
+        {
+          "id": "wl-w01-gar-pdl",
+          "nameKo": "폐오일 얼룩 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dark grease and motor oil puddle decal on concrete.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b04": {
+      "title": "지하 벙커·방공호 생활실 (10)",
+      "items": [
+        {
+          "id": "wl-w01-bnk-dor",
+          "nameKo": "원형 기어 벙커 방폭문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Thick steel circular blast vault door with heavy locking wheel."
+        },
+        {
+          "id": "wl-w01-bnk-bed",
+          "nameKo": "철제 2층 벙커 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Double-decker military steel bunk bed with drab wool blankets."
+        },
+        {
+          "id": "wl-w01-bnk-air",
+          "nameKo": "공기 정화 필터 유닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Boxy industrial air scrubber with intake louvers and status dial."
+        },
+        {
+          "id": "wl-w01-bnk-can",
+          "nameKo": "비상 식량 통조림 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steel shelving unit stocked with rows of ration tins and water jugs."
+        },
+        {
+          "id": "wl-w01-bnk-gen",
+          "nameKo": "디젤 비상 발전기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy yellow-and-rust diesel generator block with exhaust muffler."
+        },
+        {
+          "id": "wl-w01-bnk-crt",
+          "nameKo": "구형 CRT 벙커 단말기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel console desk with glowing green phosphor CRT monitor."
+        },
+        {
+          "id": "wl-w01-bnk-lck",
+          "nameKo": "벙커 군용 사물함 열",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bank of three dented olive-gray metal lockers, one slightly ajar."
+        },
+        {
+          "id": "wl-w01-bnk-aid",
+          "nameKo": "응급 구급 벽장",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "White-enamel metal first-aid cabinet with chipped red cross emblem."
+        },
+        {
+          "id": "wl-w01-bnk-shw",
+          "nameKo": "녹슨 간이 샤워 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated metal bunker shower stall with overhead copper pipe."
+        },
+        {
+          "id": "wl-w01-bnk-vnt",
+          "nameKo": "벙커 바닥 환풍구",
+          "w": 2,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat bolted steel ventilation grate decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b05": {
+      "title": "고물 시장·물물교환 노점 (10)",
+      "items": [
+        {
+          "id": "wl-w01-mkt-stl",
+          "nameKo": "천막 고철 노점대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tattered canvas awning stall displaying gears, circuit boards, and tins."
+        },
+        {
+          "id": "wl-w01-mkt-crt",
+          "nameKo": "물통 운반 손수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Welded handcart loaded with strapped plastic jerrycans of water."
+        },
+        {
+          "id": "wl-w01-mkt-scl",
+          "nameKo": "고물 계량 저울 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Scrap-plank barter counter with hanging brass scale and cap jar."
+        },
+        {
+          "id": "wl-w01-mkt-bin",
+          "nameKo": "부품 분류 고철통",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Divided metal scrap bin overflowing with pipes, springs, and coils."
+        },
+        {
+          "id": "wl-w01-mkt-clo",
+          "nameKo": "방독면·가죽옷 행거",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Pipe clothing rack hanging patched leather coats and gas masks."
+        },
+        {
+          "id": "wl-w01-mkt-sol",
+          "nameKo": "휴대용 태양광 판넬 거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Folding dust-covered solar panel wired to a battery box."
+        },
+        {
+          "id": "wl-w01-mkt-tin",
+          "nameKo": "탄약·잡화 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Stepped crate display holding batteries, canned food, and flares."
+        },
+        {
+          "id": "wl-w01-mkt-bnn",
+          "nameKo": "교역소 깃발 표지 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Scrap signpost pole with painted arrow boards and tattered cloth."
+        },
+        {
+          "id": "wl-w01-mkt-chk",
+          "nameKo": "고철 닭장 거래 우리",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Wire-mesh salvage cage crate with feed bowl."
+        },
+        {
+          "id": "wl-w01-mkt-rug",
+          "nameKo": "해어진 누더기 시장 깔개",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat sun-faded woven bazaar rug decal on dirt.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b06": {
+      "title": "폐허 병동·야전 의무실 (10)",
+      "items": [
+        {
+          "id": "wl-w01-med-cot",
+          "nameKo": "야전 수술용 철제 침대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Rust-stained field hospital cot with stained canvas mattress."
+        },
+        {
+          "id": "wl-w01-med-ivp",
+          "nameKo": "링거 수액 거치대",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Metal IV drip pole holding hanging saline pouch and rubber tube."
+        },
+        {
+          "id": "wl-w01-med-aut",
+          "nameKo": "고압 멸균기 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel cart holding a boxy autoclave sterilizer and forceps tray."
+        },
+        {
+          "id": "wl-w01-med-frg",
+          "nameKo": "약품 냉장 보관함",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chipped white medical fridge with padlock and warning sticker."
+        },
+        {
+          "id": "wl-w01-med-dec",
+          "nameKo": "방사능 제염 샤워 게이트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Yellow industrial decontamination frame with side spray nozzles."
+        },
+        {
+          "id": "wl-w01-med-str",
+          "nameKo": "바퀴 달린 들것 카트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Foldable canvas-and-steel ambulance gurney with straps."
+        },
+        {
+          "id": "wl-w01-med-bio",
+          "nameKo": "바이오해저드 폐기물 드럼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Sealed yellow-and-rust biohazard drum with hazard trefoil."
+        },
+        {
+          "id": "wl-w01-med-dsk",
+          "nameKo": "야전 의무관 진료 책상",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cluttered steel desk with desk lamp, syringe tin, and ledger."
+        },
+        {
+          "id": "wl-w01-med-scr",
+          "nameKo": "천막 병실 가림막",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Folding hospital privacy screen with yellowing cloth panels."
+        },
+        {
+          "id": "wl-w01-med-til",
+          "nameKo": "금이 간 병동 타일 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Cracked dirty clinic floor tiles decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b07": {
+      "title": "수경재배실·정수 플랜트 (10)",
+      "items": [
+        {
+          "id": "wl-w01-hyd-rck",
+          "nameKo": "다단 수경재배 파이프 랙",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Three-tier PVC hydroponic pipe rack sprouting green leafy crops."
+        },
+        {
+          "id": "wl-w01-hyd-lmp",
+          "nameKo": "자외선 생장등 프레임",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Suspended magenta-tinted UV grow lamp frame over planter tray."
+        },
+        {
+          "id": "wl-w01-hyd-cis",
+          "nameKo": "빗물 집수 대형 탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ribbed galvanized rainwater cistern with funnel gutter pipe."
+        },
+        {
+          "id": "wl-w01-hyd-flt",
+          "nameKo": "역삼투 정수 필터 탱크",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin blue-gray filtration cylinders connected by brass manifolds."
+        },
+        {
+          "id": "wl-w01-hyd-cmp",
+          "nameKo": "회전 퇴비 드럼통",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Horizontal mounted barrel composter on a welded iron stand."
+        },
+        {
+          "id": "wl-w01-hyd-sde",
+          "nameKo": "모종 트레이 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Wooden bench lined with soil trays and small green sprouts."
+        },
+        {
+          "id": "wl-w01-hyd-pmp",
+          "nameKo": "양수 펌프 매니폴드",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cast-iron electric water pump with red valve wheel and pipes."
+        },
+        {
+          "id": "wl-w01-hyd-hos",
+          "nameKo": "고무 호스 릴 거치대",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Steel reel cart wound with patched green irrigation hose."
+        },
+        {
+          "id": "wl-w01-hyd-can",
+          "nameKo": "물뿌리개·비료 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Crate with galvanized watering cans and burlap fertilizer sacks."
+        },
+        {
+          "id": "wl-w01-hyd-wet",
+          "nameKo": "습기 찬 배수 바닥 격자",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Damp rusted floor drain grate decal with mossy edge.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b08": {
+      "title": "레이더 약탈단 아지트·감옥 (10)",
+      "items": [
+        {
+          "id": "wl-w01-rdr-cag",
+          "nameKo": "가시 철창 포로 감옥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Welded rebar prison cage topped with coiled barbed wire."
+        },
+        {
+          "id": "wl-w01-rdr-tot",
+          "nameKo": "고철 해골 토템 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Intimidating raider totem pole with scrap spikes and faded banner."
+        },
+        {
+          "id": "wl-w01-rdr-bar",
+          "nameKo": "철조망 스파이크 방벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Angled scrap-metal roadblock bristling with rebar spikes and wire."
+        },
+        {
+          "id": "wl-w01-rdr-flm",
+          "nameKo": "화염방사기 연료 탱크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Red pressurized fuel drum cluster with warning stencils."
+        },
+        {
+          "id": "wl-w01-rdr-thr",
+          "nameKo": "고철 타이어 보스 의자",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Raider warlord throne welded from car seat, gears, and exhaust pipes."
+        },
+        {
+          "id": "wl-w01-rdr-lut",
+          "nameKo": "약탈품 철제 금고 더미",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pried-open lockbox piled with salvage crates and chains."
+        },
+        {
+          "id": "wl-w01-rdr-fir",
+          "nameKo": "불타는 드럼통 화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Perforated rusted oil drum glowing with bright embers and flames."
+        },
+        {
+          "id": "wl-w01-rdr-map",
+          "nameKo": "습격 경로 작전 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Corrugated metal board pinned with route maps and warning signs."
+        },
+        {
+          "id": "wl-w01-rdr-chn",
+          "nameKo": "족쇄 걸린 쇠사슬 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy iron mooring post draped with thick rusty chains."
+        },
+        {
+          "id": "wl-w01-rdr-ash",
+          "nameKo": "그을린 잿더미 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Scorched ash and soot floor patch decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b09": {
+      "title": "폐교·폐도서관 피난처 (10)",
+      "items": [
+        {
+          "id": "wl-w01-ref-shf",
+          "nameKo": "쓰러진 도서관 책장",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Toppled wooden bookcase spilling dusty weathered volumes."
+        },
+        {
+          "id": "wl-w01-ref-bar",
+          "nameKo": "책상 바리케이드 벽",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Piled school desks and chairs lashed together as shelter barricade."
+        },
+        {
+          "id": "wl-w01-ref-chk",
+          "nameKo": "금이 간 칠판·피난 메모",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wall-framed green chalkboard covered in chalk survival tallies."
+        },
+        {
+          "id": "wl-w01-ref-bag",
+          "nameKo": "피난민 침낭·담요 자리",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cluster of rolled-out sleeping bags, backpacks, and lantern."
+        },
+        {
+          "id": "wl-w01-ref-drp",
+          "nameKo": "구호품 낙하산 보급 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Battered white-and-orange relief supply crate with folded chute."
+        },
+        {
+          "id": "wl-w01-ref-glb",
+          "nameKo": "먼지 낀 지구본 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tilted brass-framed classroom globe on a cracked wooden base."
+        },
+        {
+          "id": "wl-w01-ref-trp",
+          "nameKo": "깨진 진열장 케이스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shattered wooden trophy display cabinet with empty glass shelves."
+        },
+        {
+          "id": "wl-w01-ref-brd",
+          "nameKo": "찢어진 실종자 게시판",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cork noticeboard covered in yellowed flyers and pinned photos."
+        },
+        {
+          "id": "wl-w01-ref-stv",
+          "nameKo": "간이 난로·주전자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Small salvaged tin stove with smoke pipe and dented kettle."
+        },
+        {
+          "id": "wl-w01-ref-bks",
+          "nameKo": "흩어진 고서·종이 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat scattered torn pages and dust decal.",
+          "decal": true
+        }
+      ]
+    },
+    "wl01_b10": {
+      "title": "붕괴된 고속도로·주유소 잔해 (10)",
+      "items": [
+        {
+          "id": "wl-w01-hwy-pmp",
+          "nameKo": "녹슨 구형 주유기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Weathered retro gas pump with cracked dial and dangling nozzle hose."
+        },
+        {
+          "id": "wl-w01-hwy-sgn",
+          "nameKo": "쓰러진 고속도로 표지판",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bent green steel highway exit sign half-buried in sand."
+        },
+        {
+          "id": "wl-w01-hwy-car",
+          "nameKo": "불탄 승용차 폐차 잔해",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted gutted sedan wreck with flat tires and open hood."
+        },
+        {
+          "id": "wl-w01-hwy-bar",
+          "nameKo": "부서진 콘크리트 중앙분리대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Cracked jersey barrier with exposed rebar and hazard stripes."
+        },
+        {
+          "id": "wl-w01-hwy-phn",
+          "nameKo": "파손된 공중전화 부스",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Shattered aluminum payphone booth with dangling handset cord."
+        },
+        {
+          "id": "wl-w01-hwy-bus",
+          "nameKo": "녹슨 버스 정류장 쉼터",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Battered metal bus shelter with missing glass panes and bent bench."
+        },
+        {
+          "id": "wl-w01-hwy-vnd",
+          "nameKo": "부서진 도로변 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rusted tilted soda vending machine with smashed front panel."
+        },
+        {
+          "id": "wl-w01-hwy-flr",
+          "nameKo": "도로 비상 발연통 상자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Orange emergency roadside toolbox with flares and warning triangle."
+        },
+        {
+          "id": "wl-w01-hwy-con",
+          "nameKo": "찌그러진 라바콘·드럼",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Cluster of faded traffic cones and a dented striped highway barrel."
+        },
+        {
+          "id": "wl-w01-hwy-asp",
+          "nameKo": "갈라진 아스팔트 균열",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Cracked weathered asphalt pavement decal with dry weeds.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,867 @@
+{
+  "code": "MU02",
+  "slug": "mu02_inn_teahouse_market",
+  "nameKo": "객잔·찻집·대장간·약방·저잣거리·비무대",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/murim-wuxia.json",
+  "batches": {
+    "mu02_b01": {
+      "title": "강호 객잔 1층 홀·주방 카운터·술항아리 (10)",
+      "items": [
+        {
+          "id": "mu-w02-inn-cnt",
+          "nameKo": "객잔 장궤(주인) 목재 계산 카운터·주판",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm timber innkeeper counter with brass abacus, ledger, and hanging key board."
+        },
+        {
+          "id": "mu-w02-inn-wine",
+          "nameKo": "붉은 천 봉인 죽엽청·소흥주 술항아리 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sturdy wooden wine rack lined with clay liquor jars sealed in red cloth."
+        },
+        {
+          "id": "mu-w02-inn-tbl8",
+          "nameKo": "객잔 팔선탁(사각 원목 식탁)·의자 4개",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Classic square Eight-Immortals tavern table laid with wine pot, bowls, and 4 stools."
+        },
+        {
+          "id": "mu-w02-inn-tblr",
+          "nameKo": "객잔 원형 연회 탁자·요리 접시",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Round varnished tavern table crowded with roast duck, dumplings, and porcelain cups."
+        },
+        {
+          "id": "mu-w02-inn-keg",
+          "nameKo": "대형 백주·황주 토기 술독 3개 묶음",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Trio of belly-shaped glazed brown earthenware wine vats with bamboo dipper."
+        },
+        {
+          "id": "mu-w02-inn-flag",
+          "nameKo": "바람에 날리는 '주(酒)' 자 객잔 깃발",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bamboo tavern pole flying a weathered blue-and-white cloth wine pennant."
+        },
+        {
+          "id": "mu-w02-inn-menu",
+          "nameKo": "벽걸이 목패 요리·술값 메뉴판 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Standing dark wood frame hung with rows of dangling bamboo dish-name plaques."
+        },
+        {
+          "id": "mu-w02-inn-tea",
+          "nameKo": "끓는 구리 대형 찻주전자 화덕",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brick tea-boiler stove topped with a gleaming oversized long-spout copper kettle."
+        },
+        {
+          "id": "mu-w02-inn-part",
+          "nameKo": "객잔 좌석 칸막이 격자 나무 발",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved lattice rosewood tavern divider screen separating dining tables."
+        },
+        {
+          "id": "mu-w02-inn-rug",
+          "nameKo": "객잔 입구 붉은 복(福)자 바닥 깔개(바닥)",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable faded crimson woven tavern entrance runner with gold border.",
+          "decal": true
+        }
+      ]
+    },
+    "mu02_b02": {
+      "title": "객잔 2층 객실·기루·풍류 연회장 (10)",
+      "items": [
+        {
+          "id": "mu-w02-rm-bed",
+          "nameKo": "비단 휘장 쳐진 고급 가자침대(상방)",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Canopy carved dark-wood inn guest bed draped with sheer crimson and cream silk."
+        },
+        {
+          "id": "mu-w02-rm-van",
+          "nameKo": "청동 거울·화장함 놓인 경대 화장대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lacquered dressing table topped with a round polished bronze mirror and comb box."
+        },
+        {
+          "id": "mu-w02-rm-pipa",
+          "nameKo": "비파·피리 놓인 기루 연주 좌식 평상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Silk-cushioned low performance dais holding a carved wooden pipa lute and flute."
+        },
+        {
+          "id": "mu-w02-rm-lamp",
+          "nameKo": "오색 비단 수술 달린 대형 궁등 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate hexagonal painted-silk palace lantern on a tall carved rosewood stand."
+        },
+        {
+          "id": "mu-w02-rm-tbl",
+          "nameKo": "술상 차려진 난간 옆 2인 풍류 찻상",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Intimate carved tea table with porcelain wine flask, peaches, and two cushioned stools."
+        },
+        {
+          "id": "mu-w02-rm-ward",
+          "nameKo": "자개 상감 고급 의류 장롱",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Dark lacquered wardrobe cabinet decorated with delicate floral trim and brass plates."
+        },
+        {
+          "id": "mu-w02-rm-scrn",
+          "nameKo": "모란 자수 원형 반투명 비단 병풍",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Round rosewood-framed translucent silk embroidery screen depicting blooming peonies."
+        },
+        {
+          "id": "mu-w02-rm-pot",
+          "nameKo": "향 피우는 도자기 옥수수 모양 화로",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Celadon ceramic room warmer resting on a carved tripod stand."
+        },
+        {
+          "id": "mu-w02-rm-rail",
+          "nameKo": "2층 회랑 붉은 조각 목재 난간 구간",
+          "w": 3,
+          "h": 1,
+          "formClass": "A",
+          "brief": "Carved vermilion second-story tavern balcony balustrade."
+        },
+        {
+          "id": "mu-w02-rm-rug",
+          "nameKo": "모란 무늬 비단 객실 원형 양탄자(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable plush crimson-and-cream floral silk guestroom rug.",
+          "decal": true
+        }
+      ]
+    },
+    "mu02_b03": {
+      "title": "강남 찻집·만두집·국수 노점 (10)",
+      "items": [
+        {
+          "id": "mu-w02-tea-stall",
+          "nameKo": "천막 친 길거리 호빵·왕만두 노점",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Cloth-canopied street stall with steaming bamboo bun baskets and signboard."
+        },
+        {
+          "id": "mu-w02-tea-nood",
+          "nameKo": "국수 삶는 솥·면발 거치대 포장마차",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wheeled wooden street noodle cart with boiling broth pot and hanging dried noodles."
+        },
+        {
+          "id": "mu-w02-tea-bar",
+          "nameKo": "찻집 찻잎 항아리·다기 진열 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Warm timber teahouse counter lined with ceramic tea caddies and bamboo scoops."
+        },
+        {
+          "id": "mu-w02-tea-tbl",
+          "nameKo": "대나무 찻집 원탁·다과 접시",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Light bamboo teahouse table set with celadon teapot, mooncakes, and stools."
+        },
+        {
+          "id": "mu-w02-tea-cand",
+          "nameKo": "빨간 탕후루(산사과 꼬치) 짚단 거치대",
+          "w": 1,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Straw-wrapped bamboo post bristling with glossy red candied hawthorn skewers."
+        },
+        {
+          "id": "mu-w02-tea-roast",
+          "nameKo": "화덕 군밤·고구마 파는 솥 노점",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small brick-and-iron street roaster filled with glossy chestnuts and paper cones."
+        },
+        {
+          "id": "mu-w02-tea-umbr",
+          "nameKo": "대형 기름종이 양산 아래 야외 찻상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Oiled-paper crimson market parasol shading a rustic tea table and two stools."
+        },
+        {
+          "id": "mu-w02-tea-jar",
+          "nameKo": "청자·백자 명차 찻잎 보관 찬장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden apothecary-style tea shelf neatly displaying labeled porcelain tea canisters."
+        },
+        {
+          "id": "mu-w02-tea-ket",
+          "nameKo": "숯불 풍로 위 다기 끓이는 옹기 주전자",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clay charcoal brazier simmering a rustic ceramic teapot beside a bamboo fan."
+        },
+        {
+          "id": "mu-w02-tea-mat",
+          "nameKo": "노점 앞 대나무 엮은 바닥 깔개(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable rustic woven bamboo mat laid in front of a street tea stall.",
+          "decal": true
+        }
+      ]
+    },
+    "mu02_b04": {
+      "title": "명검 대장간·병기포·갑주 장인 공방 (10)",
+      "items": [
+        {
+          "id": "mu-w02-fge-furn",
+          "nameKo": "붉은 불꽃 뿜는 돌 화덕·대형 풀무",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Stone-and-brick wuxia blacksmith forge glowing hot orange beside a wooden box bellows."
+        },
+        {
+          "id": "mu-w02-fge-anvl",
+          "nameKo": "통나무 위 육중한 무쇠 모루·망치",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy forged iron anvil mounted on an oak stump with tongs and glowing blank."
+        },
+        {
+          "id": "mu-w02-fge-qun",
+          "nameKo": "달군 검 식히는 나무 담금질 수조",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Hoop-bound oak quenching trough rising with wisps of white steam."
+        },
+        {
+          "id": "mu-w02-fge-rack",
+          "nameKo": "명검·보도 전시용 붉은 비단 칼거치대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Ornate lacquered display stand showcasing three masterwork jian and dao blades."
+        },
+        {
+          "id": "mu-w02-fge-arm",
+          "nameKo": "황동 찰갑·호심경 마네킹 갑주 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber armor stand displaying polished lamellar bronze-and-leather warrior armor."
+        },
+        {
+          "id": "mu-w02-fge-grind",
+          "nameKo": "발판식 원형 회전 숫돌 연마기",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wooden treadle-driven circular sandstone wheel for honing sword edges."
+        },
+        {
+          "id": "mu-w02-fge-ore",
+          "nameKo": "현철·구리·광석 담긴 광물 수레",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Sturdy wooden handcart overflowing with dark iron ore and gleaming meteoric nuggets."
+        },
+        {
+          "id": "mu-w02-fge-work",
+          "nameKo": "검집·손잡이 세공 장인 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluttered swordsmith table with brass guards, silk cord wraps, and leather scabbards."
+        },
+        {
+          "id": "mu-w02-fge-coal",
+          "nameKo": "검은 숯 자루·장작 쌓인 연료통",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Open timber bin heaped with dark charcoal lumps and iron shovel."
+        },
+        {
+          "id": "mu-w02-fge-ash",
+          "nameKo": "대장간 바닥 숯검댕·불티 자국(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable scorched stone forge floor dusted with dark charcoal ash.",
+          "decal": true
+        }
+      ]
+    },
+    "mu02_b05": {
+      "title": "한의원·약방·영약 창고·탕약실 (10)",
+      "items": [
+        {
+          "id": "mu-w02-med-cab",
+          "nameKo": "백자관(100칸 약재 서랍장) 대형 약장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Iconic towering dark wood Chinese medicine cabinet with dozens of brass-ringed drawers."
+        },
+        {
+          "id": "mu-w02-med-cnt",
+          "nameKo": "약방 진맥 쿠션·약봉지 조제 카운터",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Clean wooden apothecary counter with silk pulse-pillow, small brass scale, and paper wraps."
+        },
+        {
+          "id": "mu-w02-med-pot",
+          "nameKo": "한약 달이는 약탕기 3구 화덕",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Brick decoction stove simmering three clay herbal medicine pots with rising steam."
+        },
+        {
+          "id": "mu-w02-med-dry",
+          "nameKo": "인삼·영지·약초 말리는 대나무 채반",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Timber trestle holding round woven bamboo trays of drying ginseng and red herbs."
+        },
+        {
+          "id": "mu-w02-med-mill",
+          "nameKo": "약재 갈아내는 배 모양 무쇠 약연(약갈이)",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional boat-shaped cast-iron herb grinder with rolling iron wheel on a table."
+        },
+        {
+          "id": "mu-w02-med-jar",
+          "nameKo": "영약·단약 보관 청자·백자 유리병 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden shelf lined with labeled ceramic jars and pickled-ginseng glass vessels."
+        },
+        {
+          "id": "mu-w02-med-bed",
+          "nameKo": "침술·진료용 나무 침상·병풍",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Tidy clinic treatment cot with white linen sheet and small acupuncture needle box."
+        },
+        {
+          "id": "mu-w02-med-gord",
+          "nameKo": "단약 담는 주렁주렁 매달린 호리병 걸이",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden frame hung with polished golden-brown lacquered medicine gourds."
+        },
+        {
+          "id": "mu-w02-med-pest",
+          "nameKo": "대형 돌절구·약초 다지는 나무 공이",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Carved granite mortar brimming with crushed green herbs and wooden pestle."
+        },
+        {
+          "id": "mu-w02-med-herb",
+          "nameKo": "약방 앞 작은 약초 재배 화단(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Low timber-bordered apothecary herb patch lush with medicinal leaves and blooms."
+        }
+      ]
+    },
+    "mu02_b06": {
+      "title": "강호 저잣거리·비단포목·골동품·서화점 (10)",
+      "items": [
+        {
+          "id": "mu-w02-mkt-silk",
+          "nameKo": "오색 비단 두루마리 포목점 진열대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Timber drapery shelf displaying bolts of crimson, jade, gold, and indigo silk."
+        },
+        {
+          "id": "mu-w02-mkt-antq",
+          "nameKo": "옥기·청동기·도자기 골동품 격자 장식장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Asymmetric traditional bogu display shelf holding jade discs, vases, and bronze relics."
+        },
+        {
+          "id": "mu-w02-mkt-art",
+          "nameKo": "산수화·서예 족자 걸린 서화점 가판대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Covered street art stall hanging ink-wash scrolls and displaying fans and brushes."
+        },
+        {
+          "id": "mu-w02-mkt-fruit",
+          "nameKo": "복숭아·배·석류 담은 대나무 과일 좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slanted wooden market stand heaped with bright peaches, pears, and red pomegranates."
+        },
+        {
+          "id": "mu-w02-mkt-fish",
+          "nameKo": "활어·잉어 담긴 나무 수조 어물전",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Wide shallow wooden fishmonger tubs filled with glistening carp and woven baskets."
+        },
+        {
+          "id": "mu-w02-mkt-jade",
+          "nameKo": "비취·옥패·노리개 붉은 비단 보석함 진열대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Market jeweler counter displaying glowing green jade pendants on crimson velvet trays."
+        },
+        {
+          "id": "mu-w02-mkt-fan",
+          "nameKo": "종이접선·부채·비녀 잡화 좌판",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Colorful street merchant booth fanned out with painted folding fans and hairpins."
+        },
+        {
+          "id": "mu-w02-mkt-mask",
+          "nameKo": "경극 탈·종이 등롱 파는 축제 노점",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Festive wooden stall hung with painted opera masks and bright paper lanterns."
+        },
+        {
+          "id": "mu-w02-mkt-cart",
+          "nameKo": "비단 꾸러미 실은 외바퀴 손수레(독륜거)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Traditional Chinese single-wheel wooden pushcart stacked with tied cloth bundles."
+        },
+        {
+          "id": "mu-w02-mkt-pave",
+          "nameKo": "저잣거리 닳은 청석 시장 보도(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable worn market street cobblestones scattered with a few fallen petals.",
+          "decal": true
+        }
+      ]
+    },
+    "mu02_b07": {
+      "title": "도박장·투계장·주사위 방·전당포 (10)",
+      "items": [
+        {
+          "id": "mu-w02-gam-dice",
+          "nameKo": "대소(大小) 주사위·은자 도박 긴 탁자",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Busy red-cloth gambling table painted with big/small squares, dice cup, and silver ingots."
+        },
+        {
+          "id": "mu-w02-gam-mahj",
+          "nameKo": "사각 마작·골패 탁자·의자 4개",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Square rosewood table tiled with ivory mahjong walls and flanked by four stools."
+        },
+        {
+          "id": "mu-w02-gam-cage",
+          "nameKo": "전당포 높은 목재 창살 감정 창구",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated barred dark-wood pawnshop counter with '당(當)' plaque and brass scale."
+        },
+        {
+          "id": "mu-w02-gam-rack",
+          "nameKo": "전당 잡힌 칼·비단·도자기 창고 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Crowded pawnshop backroom rack holding tagged swords, rolls of silk, and antiques."
+        },
+        {
+          "id": "mu-w02-gam-chip",
+          "nameKo": "죽패·동전·은자 산더미 환전 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Gambling house cashier desk stacked with bamboo tally chips and strung copper coins."
+        },
+        {
+          "id": "mu-w02-gam-ring",
+          "nameKo": "대나무 울타리 원형 투계·내기의 장",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Circular woven-bamboo gambling pit scattered with packed earth and betting slips."
+        },
+        {
+          "id": "mu-w02-gam-lamp",
+          "nameKo": "도박장 천장·기둥 붉은 8각 초롱",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate red-and-gold wooden pillar lantern illuminating dim gambling rooms."
+        },
+        {
+          "id": "mu-w02-gam-safe",
+          "nameKo": "쇠테 두른 대형 이중 자물쇠 금고궤",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Heavy iron-strapped hardwood vault chest secured with twin brass padlocks."
+        },
+        {
+          "id": "mu-w02-gam-sign",
+          "nameKo": "입구 '당(當)'·'도(賭)' 목재 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Freestanding lacquered signboard framed with carved clouds and red tassels."
+        },
+        {
+          "id": "mu-w02-gam-rug",
+          "nameKo": "낡은 붉은 도박장 멍석 카펫(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable scuffed deep-red wool gambling hall floor rug.",
+          "decal": true
+        }
+      ]
+    },
+    "mu02_b08": {
+      "title": "강변 나루터·화방(유람선)·수상 시장 (10)",
+      "items": [
+        {
+          "id": "mu-w02-riv-boat",
+          "nameKo": "붉은 등롱 매단 강남 풍류 화방(유람선)",
+          "w": 5,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Graceful covered timber river pleasure-boat with curved tiled canopy and red lanterns."
+        },
+        {
+          "id": "mu-w02-riv-samp",
+          "nameKo": "대나무 삿대 얹힌 소형 나룻배(삼판선)",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Slender wooden river sampan skiff with arched woven-bamboo rain hood and pole."
+        },
+        {
+          "id": "mu-w02-riv-pier",
+          "nameKo": "강변 목재 선착장 잔교·계류 말뚝",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Weathered plank river jetty supported on timber pilings with coiled hemp rope."
+        },
+        {
+          "id": "mu-w02-riv-net",
+          "nameKo": "대나무 프레임 사각 들망 어망 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Traditional levered bamboo fishing dip-net frame overlooking river water."
+        },
+        {
+          "id": "mu-w02-riv-bask",
+          "nameKo": "생선·게 담은 대나무 어망 통발 더미",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Cluster of woven bamboo fish creels and drying nets beside wooden buckets."
+        },
+        {
+          "id": "mu-w02-riv-cargo",
+          "nameKo": "나루터 하역 차 상자·도자기 꾸러미",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Straw-wrapped porcelain crates and stamped tea chests piled on dockside pallets."
+        },
+        {
+          "id": "mu-w02-riv-will",
+          "nameKo": "강변 늘어진 수양버들 나무(클러스터 잎)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Graceful lakeside weeping willow with cascading layered emerald frond clusters."
+        },
+        {
+          "id": "mu-w02-riv-pav",
+          "nameKo": "나루터 대기용 작은 사각 목재 정자 기둥",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Open riverfront timber waiting shelter with curved grey roof eaves and bench."
+        },
+        {
+          "id": "mu-w02-riv-lnt",
+          "nameKo": "나루터 야간 항로 안내 높은 등대 기둥",
+          "w": 2,
+          "h": 4,
+          "formClass": "A",
+          "brief": "Tall wooden riverside beacon mast suspending a bright glowing oil lantern."
+        },
+        {
+          "id": "mu-w02-riv-reed",
+          "nameKo": "물가 무성한 갈대·부들 수초 군락(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Lush cluster of riverbank reeds, cattails, and smooth wet pebbles."
+        }
+      ]
+    },
+    "mu02_b09": {
+      "title": "객잔 밖 거리·성문 검문·방범 초소 (10)",
+      "items": [
+        {
+          "id": "mu-w02-st-bar",
+          "nameKo": "성문 검문 나무 거마(바리케이드)·창",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Spiked timber cheval-de-frise street barricade flanked by guard halberds."
+        },
+        {
+          "id": "mu-w02-st-arch",
+          "nameKo": "저잣거리 홍등 줄 매단 나무 가로 아치",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Spanning timber street beam strung with five glowing vermilion festival lanterns."
+        },
+        {
+          "id": "mu-w02-st-well",
+          "nameKo": "마을 광장 팔각 돌우물·나무 지붕",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved octagonal granite village well under a curved tiled wooden roof with bucket."
+        },
+        {
+          "id": "mu-w02-st-sedan",
+          "nameKo": "붉은 비단 4인용 가마(꽃가마/관가마)",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate crimson-and-gold curtained wooden sedan chair resting on long carrying poles."
+        },
+        {
+          "id": "mu-w02-st-horse",
+          "nameKo": "안장 얹힌 갈색 강호 준마(대기)",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Well-groomed chestnut martial-world steed saddled with brocade blanket and bridle."
+        },
+        {
+          "id": "mu-w02-st-drum",
+          "nameKo": "야경꾼 순찰 딱따기·등롱 초소대",
+          "w": 2,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Small street nightwatchman stand with wooden clapper, bronze gong, and lantern."
+        },
+        {
+          "id": "mu-w02-st-tree",
+          "nameKo": "거리 모퉁이 큰 느티나무·돌화단(클러스터)",
+          "w": 4,
+          "h": 4,
+          "formClass": "B",
+          "brief": "Ancient village zelkova shade tree with rich multi-lobed canopy in a stone curb."
+        },
+        {
+          "id": "mu-w02-st-sign",
+          "nameKo": "성내 갈림길 나무 방향 이정표 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Carved timber crossroads post with hanging direction plaques pointing to town districts."
+        },
+        {
+          "id": "mu-w02-st-braz",
+          "nameKo": "야시장 모퉁이 철제 횃불 화로",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall cast-iron street torch tripod crackling with bright warm orange flames."
+        },
+        {
+          "id": "mu-w02-st-drain",
+          "nameKo": "석조 거리 빗물 배수로 석판(바닥)",
+          "w": 3,
+          "h": 1,
+          "formClass": "C",
+          "brief": "Walkable carved granite street drainage channel slab with slotted water grates.",
+          "decal": true
+        }
+      ]
+    },
+    "mu02_b10": {
+      "title": "비무대회 특설 무대·관중석·영웅방 (10)",
+      "items": [
+        {
+          "id": "mu-w02-trn-stag",
+          "nameKo": "비무대회 붉은 기둥·용무늬 중앙 단상",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated timber martial tournament stage corner with vermilion posts and carved trim."
+        },
+        {
+          "id": "mu-w02-trn-rank",
+          "nameKo": "천하제일 영웅방 대진표 대형 목재 판",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Grand tile-capped tournament bracket wall displaying brush-written fighter plaques."
+        },
+        {
+          "id": "mu-w02-trn-seat",
+          "nameKo": "무림맹 귀빈석 천막·태사 의자 3석",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Gold-fringed crimson viewing canopy shading three carved elder judges' chairs."
+        },
+        {
+          "id": "mu-w02-trn-prize",
+          "nameKo": "우승 상품 명검·황금패 전시대",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Crimson-draped prize plinth showcasing a glowing jade token and masterwork sword."
+        },
+        {
+          "id": "mu-w02-trn-drum",
+          "nameKo": "비무대회 대형 쌍북 연주대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin ornate war drums mounted on dragon-carved stands to signal bouts."
+        },
+        {
+          "id": "mu-w02-trn-flag",
+          "nameKo": "오대세가·구파일방 형형색색 깃발 3열",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Trio of colorful embroidered sect banners planted in heavy stone socket bases."
+        },
+        {
+          "id": "mu-w02-trn-reg",
+          "nameKo": "참가자 명부·신분패 접수 천막 탁자",
+          "w": 3,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Registration table stacked with wooden competitor badges, ink brushes, and scroll."
+        },
+        {
+          "id": "mu-w02-trn-inc",
+          "nameKo": "시간 측정용 대형 청동 선향 타이머",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Ornate bronze incense-stick timekeeper stand measuring tournament round duration."
+        },
+        {
+          "id": "mu-w02-trn-bnch",
+          "nameKo": "관중용 2단 계단식 나무 관람 벤치",
+          "w": 4,
+          "h": 2,
+          "formClass": "A",
+          "brief": "Two-tier rustic timber spectator bleachers for martial tournament crowds."
+        },
+        {
+          "id": "mu-w02-trn-ring",
+          "nameKo": "비무대 경계 황금 백선 바닥 마크(바닥)",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Walkable pale timber arena floorboards inlaid with crisp crimson boundary corner.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

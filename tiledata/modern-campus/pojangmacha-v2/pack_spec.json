@@ -1,0 +1,1192 @@
+{
+  "schema": "oprn-building-gen-v2-pack/1",
+  "packSlug": "pojangmacha-v2",
+  "title": "Korean Pojangmacha Modular Stall Kit (True 2-Layer building-gen-v2, Vertical 3/4 Roof Edges)",
+  "palette": "harness/building-gen/palettes/fable-city.json",
+  "gates": {
+    "pv": 0,
+    "av": 0,
+    "pureBlackPx": 0,
+    "maxDark0Ratio": 0.28,
+    "maxBotLum": 95.0,
+    "pixelDiff": 0,
+    "diagonalRoofSlantPx": 0
+  },
+  "lowerPartsCount": 8,
+  "upperPartsCount": 4,
+  "newPartsCount": 12,
+  "typesCount": 3,
+  "unique2LayerTiles": 19,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "parts": [
+    {
+      "id": "mc-poj2-roof-l",
+      "file": "parts/mc-poj2-roof-l.png",
+      "layer": "lower",
+      "role": "roof_left",
+      "widthTiles": 1,
+      "heightTiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "opaquePx": 221,
+      "uniqueColors": 15,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "c9a3493adce967612f73d19dfdbbc99b790c14d252eaeb63b614da3c7c70a6f5"
+    },
+    {
+      "id": "mc-poj2-roof-mA",
+      "file": "parts/mc-poj2-roof-mA.png",
+      "layer": "lower",
+      "role": "roof_mid",
+      "widthTiles": 1,
+      "heightTiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "opaquePx": 240,
+      "uniqueColors": 11,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "c12b1e9243dbaf7e623396e0a4da78418ccbb21876b01070905306966d039f75"
+    },
+    {
+      "id": "mc-poj2-roof-mB",
+      "file": "parts/mc-poj2-roof-mB.png",
+      "layer": "lower",
+      "role": "roof_mid",
+      "widthTiles": 1,
+      "heightTiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "opaquePx": 240,
+      "uniqueColors": 12,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "538c4344dab23f0988856eff9fc74c9bfece367659284fe58c09faf33a964e5f"
+    },
+    {
+      "id": "mc-poj2-roof-r",
+      "file": "parts/mc-poj2-roof-r.png",
+      "layer": "lower",
+      "role": "roof_right",
+      "widthTiles": 1,
+      "heightTiles": 1,
+      "widthPx": 16,
+      "heightPx": 16,
+      "opaquePx": 221,
+      "uniqueColors": 15,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "78d6ba43de5b6258ea188410796d5ced063ae23c415c7e2757b2286a5ffe7877"
+    },
+    {
+      "id": "mc-poj2-bay-l",
+      "file": "parts/mc-poj2-bay-l.png",
+      "layer": "lower",
+      "role": "wall_left",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 450,
+      "uniqueColors": 33,
+      "dark0Ratio": 0.0,
+      "botLum4": 33.41,
+      "pixelSha256": "24c282b12273b57bd2e6208510879bb1d686597fea38b0aa959df7ac6292fb9b"
+    },
+    {
+      "id": "mc-poj2-bay-mA",
+      "file": "parts/mc-poj2-bay-mA.png",
+      "layer": "lower",
+      "role": "wall_mid",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 512,
+      "uniqueColors": 28,
+      "dark0Ratio": 0.0,
+      "botLum4": 32.89,
+      "pixelSha256": "ca59a7ea68d24f3722ec57c12ab9bcc64771afaf1ce25d74c1ce4d41b8d71958"
+    },
+    {
+      "id": "mc-poj2-bay-mB",
+      "file": "parts/mc-poj2-bay-mB.png",
+      "layer": "lower",
+      "role": "wall_mid",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 512,
+      "uniqueColors": 29,
+      "dark0Ratio": 0.0,
+      "botLum4": 33.52,
+      "pixelSha256": "d62b2fa1eb9420d974ea2f40cccc8ad56c0aff228ed735de32e4b29862ec2c4f"
+    },
+    {
+      "id": "mc-poj2-bay-r",
+      "file": "parts/mc-poj2-bay-r.png",
+      "layer": "lower",
+      "role": "wall_right",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 450,
+      "uniqueColors": 30,
+      "dark0Ratio": 0.0,
+      "botLum4": 33.41,
+      "pixelSha256": "00ba898ac72b37ee8ac815d6d12d4361008cf4976eb6f0b291294ef59d48d105"
+    },
+    {
+      "id": "mc-poj2-ov-odeng",
+      "file": "parts/mc-poj2-ov-odeng.png",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 129,
+      "uniqueColors": 25,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "f88a2bee4ac00591bdf350da17ad25f269f2cb2761f89bf561b4b9bc217c3172"
+    },
+    {
+      "id": "mc-poj2-ov-grill",
+      "file": "parts/mc-poj2-ov-grill.png",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 87,
+      "uniqueColors": 26,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "86246cb0dd12c6701bdba95685b6e2c93f731db871f527aa59cf2eed722f6cc9"
+    },
+    {
+      "id": "mc-poj2-ov-curtain",
+      "file": "parts/mc-poj2-ov-curtain.png",
+      "layer": "upper",
+      "role": "window",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 251,
+      "uniqueColors": 27,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "f6c62dde829a4beed048c47befe2fe8f590a2e9d64f540b8587f1453ac1774fd"
+    },
+    {
+      "id": "mc-poj2-ov-crate",
+      "file": "parts/mc-poj2-ov-crate.png",
+      "layer": "upper",
+      "role": "prop_addon",
+      "widthTiles": 1,
+      "heightTiles": 2,
+      "widthPx": 16,
+      "heightPx": 32,
+      "opaquePx": 142,
+      "uniqueColors": 20,
+      "dark0Ratio": 0.0,
+      "botLum4": null,
+      "pixelSha256": "4875b9d62428d4258d09e5366cda124b45bad2bff36ba21e377deeff8c24ecfd"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "mc-poj2-cart-3x3",
+      "slug": "cart-3x3",
+      "name": "조립식 2-Layer 한국 소형 포장마차 (3×3)",
+      "width": 3,
+      "height": 3,
+      "tier": "small",
+      "cat": "commercial",
+      "lowerFile": "assembled/cart-3x3/lower.png",
+      "upperFile": "assembled/cart-3x3/upper.png",
+      "flatFile": "assembled/cart-3x3/flat.png",
+      "stamps": [
+        {
+          "part": "mc-poj2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-r",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-l",
+          "x": 0,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 1,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-r",
+          "x": 2,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 1,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-crate",
+          "x": 2,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            2
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            3,
+            4,
+            6
+          ],
+          "upperTiles": [
+            -1,
+            5,
+            7
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            10,
+            12
+          ]
+        }
+      ],
+      "lowerOnlyCells": 5,
+      "upperOnlyCells": 0,
+      "dualCells": 4,
+      "pixelDiff": 0,
+      "botLum4Lower": 33.23,
+      "botLum4Flat": 38.73,
+      "lowerSha256": "b5ef2b0b4a2ac69cbff42998bd5ea94ebc150897edc18777da5fa8b295bf8d75",
+      "upperSha256": "84ec944ece2f4af37425bc72dd71d0d4d79f82ba1422b9883704aa2ee8f80ada",
+      "flatSha256": "28b3acecde0269499df5ffe983be98e9eb5f43c92f41f07d116ec5e0cca62bb7",
+      "door": {
+        "dx": 1,
+        "dy": 2,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 2,
+          "w": 1,
+          "h": 1,
+          "note": "매대 정면 접객구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 3
+        }
+      ]
+    },
+    {
+      "id": "mc-poj2-stall-4x3",
+      "slug": "stall-4x3",
+      "name": "조립식 2-Layer 한국 표준 포장마차 (4×3)",
+      "width": 4,
+      "height": 3,
+      "tier": "small",
+      "cat": "commercial",
+      "lowerFile": "assembled/stall-4x3/lower.png",
+      "upperFile": "assembled/stall-4x3/upper.png",
+      "flatFile": "assembled/stall-4x3/flat.png",
+      "stamps": [
+        {
+          "part": "mc-poj2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mB",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-r",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-l",
+          "x": 0,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 1,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mB",
+          "x": 2,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-r",
+          "x": 3,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 1,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-grill",
+          "x": 2,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-crate",
+          "x": 3,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            13,
+            2
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            3,
+            4,
+            14,
+            6
+          ],
+          "upperTiles": [
+            -1,
+            5,
+            15,
+            7
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            16,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            10,
+            -1,
+            12
+          ]
+        }
+      ],
+      "lowerOnlyCells": 7,
+      "upperOnlyCells": 0,
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "botLum4Lower": 33.3,
+      "botLum4Flat": 37.36,
+      "lowerSha256": "53cac8ac00c043f8f445366dfb26976759118f0f5162077bb6b26fe780bb6fb2",
+      "upperSha256": "0201ef6e04560437f0a2b830000efb26d3f30582f35eadf27c52e457ea3272a0",
+      "flatSha256": "c591bd6391f9fa47a8c1e025f0fb2a6320a6c0814d9dfa314e0543cd015d2b7c",
+      "door": {
+        "dx": 1,
+        "dy": 2,
+        "w": 2,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 2,
+          "w": 2,
+          "h": 1,
+          "note": "매대 정면 접객구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 3
+        }
+      ]
+    },
+    {
+      "id": "mc-poj2-row-6x3",
+      "slug": "row-6x3",
+      "name": "조립식 2-Layer 한국 대형 야시장 포장마차 (6×3)",
+      "width": 6,
+      "height": 3,
+      "tier": "medium",
+      "cat": "commercial",
+      "lowerFile": "assembled/row-6x3/lower.png",
+      "upperFile": "assembled/row-6x3/upper.png",
+      "flatFile": "assembled/row-6x3/flat.png",
+      "stamps": [
+        {
+          "part": "mc-poj2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mB",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mB",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-r",
+          "x": 5,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-l",
+          "x": 0,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 1,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mB",
+          "x": 2,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 3,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mB",
+          "x": 4,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-r",
+          "x": 5,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 1,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-grill",
+          "x": 2,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-curtain",
+          "x": 3,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 4,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-crate",
+          "x": 5,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            13,
+            1,
+            13,
+            2
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            3,
+            4,
+            14,
+            4,
+            14,
+            6
+          ],
+          "upperTiles": [
+            -1,
+            5,
+            15,
+            17,
+            5,
+            7
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            16,
+            9,
+            16,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            10,
+            -1,
+            18,
+            10,
+            12
+          ]
+        }
+      ],
+      "lowerOnlyCells": 9,
+      "upperOnlyCells": 0,
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "botLum4Lower": 33.27,
+      "botLum4Flat": 37.09,
+      "lowerSha256": "5c42605d834403761b1361a1c9eb27c86cfa1697c6639ee52ecb97c10c1aa0ad",
+      "upperSha256": "2d1abb1c6e4f1ee54e1528a7d7acd5a1e69946231028684797fadadc3e06e656",
+      "flatSha256": "2e21dce5adb9dab3365ad4c314f85fe4e92a5cc641e45069d5124446d6d21b48",
+      "door": {
+        "dx": 2,
+        "dy": 2,
+        "w": 2,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 2,
+          "w": 2,
+          "h": 1,
+          "note": "매대 정면 접객구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 3
+        }
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "mc-poj2-cart-3x3",
+      "slug": "cart-3x3",
+      "name": "조립식 2-Layer 한국 소형 포장마차 (3×3)",
+      "width": 3,
+      "height": 3,
+      "tier": "small",
+      "cat": "commercial",
+      "lowerFile": "assembled/cart-3x3/lower.png",
+      "upperFile": "assembled/cart-3x3/upper.png",
+      "flatFile": "assembled/cart-3x3/flat.png",
+      "stamps": [
+        {
+          "part": "mc-poj2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-r",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-l",
+          "x": 0,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 1,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-r",
+          "x": 2,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 1,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-crate",
+          "x": 2,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            2
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            3,
+            4,
+            6
+          ],
+          "upperTiles": [
+            -1,
+            5,
+            7
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            10,
+            12
+          ]
+        }
+      ],
+      "lowerOnlyCells": 5,
+      "upperOnlyCells": 0,
+      "dualCells": 4,
+      "pixelDiff": 0,
+      "botLum4Lower": 33.23,
+      "botLum4Flat": 38.73,
+      "lowerSha256": "b5ef2b0b4a2ac69cbff42998bd5ea94ebc150897edc18777da5fa8b295bf8d75",
+      "upperSha256": "84ec944ece2f4af37425bc72dd71d0d4d79f82ba1422b9883704aa2ee8f80ada",
+      "flatSha256": "28b3acecde0269499df5ffe983be98e9eb5f43c92f41f07d116ec5e0cca62bb7",
+      "door": {
+        "dx": 1,
+        "dy": 2,
+        "w": 1,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 2,
+          "w": 1,
+          "h": 1,
+          "note": "매대 정면 접객구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 1,
+          "dy": 3
+        }
+      ]
+    },
+    {
+      "id": "mc-poj2-stall-4x3",
+      "slug": "stall-4x3",
+      "name": "조립식 2-Layer 한국 표준 포장마차 (4×3)",
+      "width": 4,
+      "height": 3,
+      "tier": "small",
+      "cat": "commercial",
+      "lowerFile": "assembled/stall-4x3/lower.png",
+      "upperFile": "assembled/stall-4x3/upper.png",
+      "flatFile": "assembled/stall-4x3/flat.png",
+      "stamps": [
+        {
+          "part": "mc-poj2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mB",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-r",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-l",
+          "x": 0,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 1,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mB",
+          "x": 2,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-r",
+          "x": 3,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 1,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-grill",
+          "x": 2,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-crate",
+          "x": 3,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            13,
+            2
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            3,
+            4,
+            14,
+            6
+          ],
+          "upperTiles": [
+            -1,
+            5,
+            15,
+            7
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            16,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            10,
+            -1,
+            12
+          ]
+        }
+      ],
+      "lowerOnlyCells": 7,
+      "upperOnlyCells": 0,
+      "dualCells": 5,
+      "pixelDiff": 0,
+      "botLum4Lower": 33.3,
+      "botLum4Flat": 37.36,
+      "lowerSha256": "53cac8ac00c043f8f445366dfb26976759118f0f5162077bb6b26fe780bb6fb2",
+      "upperSha256": "0201ef6e04560437f0a2b830000efb26d3f30582f35eadf27c52e457ea3272a0",
+      "flatSha256": "c591bd6391f9fa47a8c1e025f0fb2a6320a6c0814d9dfa314e0543cd015d2b7c",
+      "door": {
+        "dx": 1,
+        "dy": 2,
+        "w": 2,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 1,
+          "dy": 2,
+          "w": 2,
+          "h": 1,
+          "note": "매대 정면 접객구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 2,
+          "dy": 3
+        }
+      ]
+    },
+    {
+      "id": "mc-poj2-row-6x3",
+      "slug": "row-6x3",
+      "name": "조립식 2-Layer 한국 대형 야시장 포장마차 (6×3)",
+      "width": 6,
+      "height": 3,
+      "tier": "medium",
+      "cat": "commercial",
+      "lowerFile": "assembled/row-6x3/lower.png",
+      "upperFile": "assembled/row-6x3/upper.png",
+      "flatFile": "assembled/row-6x3/flat.png",
+      "stamps": [
+        {
+          "part": "mc-poj2-roof-l",
+          "x": 0,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 1,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mB",
+          "x": 2,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mA",
+          "x": 3,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-mB",
+          "x": 4,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-roof-r",
+          "x": 5,
+          "y": 0,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-l",
+          "x": 0,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 1,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mB",
+          "x": 2,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mA",
+          "x": 3,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-mB",
+          "x": 4,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-bay-r",
+          "x": 5,
+          "y": 1,
+          "layer": "lower"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 1,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-grill",
+          "x": 2,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-curtain",
+          "x": 3,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-odeng",
+          "x": 4,
+          "y": 1,
+          "layer": "upper"
+        },
+        {
+          "part": "mc-poj2-ov-crate",
+          "x": 5,
+          "y": 1,
+          "layer": "upper"
+        }
+      ],
+      "rows": [
+        {
+          "tiles": [
+            0,
+            1,
+            13,
+            1,
+            13,
+            2
+          ],
+          "upperTiles": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "tiles": [
+            3,
+            4,
+            14,
+            4,
+            14,
+            6
+          ],
+          "upperTiles": [
+            -1,
+            5,
+            15,
+            17,
+            5,
+            7
+          ]
+        },
+        {
+          "tiles": [
+            8,
+            9,
+            16,
+            9,
+            16,
+            11
+          ],
+          "upperTiles": [
+            -1,
+            10,
+            -1,
+            18,
+            10,
+            12
+          ]
+        }
+      ],
+      "lowerOnlyCells": 9,
+      "upperOnlyCells": 0,
+      "dualCells": 9,
+      "pixelDiff": 0,
+      "botLum4Lower": 33.27,
+      "botLum4Flat": 37.09,
+      "lowerSha256": "5c42605d834403761b1361a1c9eb27c86cfa1697c6639ee52ecb97c10c1aa0ad",
+      "upperSha256": "2d1abb1c6e4f1ee54e1528a7d7acd5a1e69946231028684797fadadc3e06e656",
+      "flatSha256": "2e21dce5adb9dab3365ad4c314f85fe4e92a5cc641e45069d5124446d6d21b48",
+      "door": {
+        "dx": 2,
+        "dy": 2,
+        "w": 2,
+        "h": 1
+      },
+      "parts": [
+        {
+          "id": "door",
+          "kind": "entrance",
+          "dx": 2,
+          "dy": 2,
+          "w": 2,
+          "h": 1,
+          "note": "매대 정면 접객구"
+        }
+      ],
+      "access": [
+        {
+          "dx": 3,
+          "dy": 3
+        }
+      ]
+    }
+  ]
+}

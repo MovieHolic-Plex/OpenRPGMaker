@@ -1,6 +1,8 @@
 import { switchDatabaseActiveTab, type DatabaseTab } from "@/editor/panels/database";
 import { databasePanelRootFrom } from "@/editor/panels/databaseLifeUi";
 import { makeDatabaseTabIcon } from "@/editor/panels/databaseTabIcons";
+import { isFieldBattleMode } from "@/project/battleMethod";
+import { store } from "@/project/store";
 import { el } from "@/util/dom";
 
 export type BattleStudioTab = "animations" | "retroChoreographies" | "battleScreen" | "battleCommands" | "terrain";
@@ -13,11 +15,19 @@ const BATTLE_STUDIO_TABS: readonly { readonly id: BattleStudioTab; readonly labe
 ];
 
 export function battleStudioNav(active: BattleStudioTab): HTMLElement {
+  const fieldSpace = isFieldBattleMode(store.getCurrent());
   return el("nav", {
     class: "db-battle-studio-nav",
     attrs: { "aria-label": "전투 스튜디오" },
     dataset: { testid: "db-battle-studio-nav" },
-    children: BATTLE_STUDIO_TABS.map(({ id, label }) => battleStudioNavButton(id, label, active)),
+    children: BATTLE_STUDIO_TABS.map(({ id, label }) => {
+      const btn = battleStudioNavButton(id, label, active);
+      if (fieldSpace && id === "retroChoreographies" && active !== "retroChoreographies") {
+        btn.hidden = true;
+        btn.style.display = "none";
+      }
+      return btn;
+    }),
   });
 }
 

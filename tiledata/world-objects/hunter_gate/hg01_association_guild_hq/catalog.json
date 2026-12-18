@@ -1,0 +1,869 @@
+{
+  "code": "HG01",
+  "slug": "hg01_association_guild_hq",
+  "nameKo": "헌터 협회·S급 길드·감정소·강화실·연구소",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "batches": {
+    "hg01_b01": {
+      "title": "헌터 협회 로비·각성 등급 측정실 (10)",
+      "items": [
+        {
+          "id": "hg-w01-ass-orb",
+          "nameKo": "마력 각성 등급 측정 수정구",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek brushed-steel pedestal cradling a glowing cyan mana-rank appraisal orb."
+        },
+        {
+          "id": "hg-w01-ass-dsk",
+          "nameKo": "헌터 협회 안내 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Curved modern white-and-navy reception desk with dual holographic monitors."
+        },
+        {
+          "id": "hg-w01-ass-brd",
+          "nameKo": "실시간 게이트 현황 전광판",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark-frame digital wall display showing glowing blue and red gate alerts."
+        },
+        {
+          "id": "hg-w01-ass-gat",
+          "nameKo": "헌터 라이선스 보안 게이트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Glass-and-steel lobby turnstile scanner glowing with blue card-reader strips."
+        },
+        {
+          "id": "hg-w01-ass-sof",
+          "nameKo": "협회 로비 가죽 소파",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean modern dark-slate leather lobby sofa with chrome legs."
+        },
+        {
+          "id": "hg-w01-ass-ksk",
+          "nameKo": "의뢰 수주 무인 키오스크",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Standing touchscreen hunter quest terminal with illuminated blue screen."
+        },
+        {
+          "id": "hg-w01-ass-trp",
+          "nameKo": "S급 헌터 명예 진열장",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated glass cabinet displaying guild medals and mana-stone trophies."
+        },
+        {
+          "id": "hg-w01-ass-stn",
+          "nameKo": "협회 대기열 차단봉 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chrome stanchion posts linked by taut navy barrier straps."
+        },
+        {
+          "id": "hg-w01-ass-emb",
+          "nameKo": "헌터 협회 문장 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Polished dark marble lobby pillar bearing a metallic blue association crest."
+        },
+        {
+          "id": "hg-w01-ass-rug",
+          "nameKo": "협회 문장 로비 바닥 매트",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dark-blue lobby carpet runner decal with pale emblem trim.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b02": {
+      "title": "S급 길드 본부·레이드 브리핑실 (10)",
+      "items": [
+        {
+          "id": "hg-w01-gld-map",
+          "nameKo": "홀로그램 레이드 작전 테이블",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-tech dark steel war-room table projecting a glowing cyan dungeon wireframe."
+        },
+        {
+          "id": "hg-w01-gld-dsk",
+          "nameKo": "길드장 집무 책상",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Executive dark-wood and steel guildmaster desk with dual screens and nameplate."
+        },
+        {
+          "id": "hg-w01-gld-scr",
+          "nameKo": "작전 브리핑 대형 스크린",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wide wall-mounted tactical display panel showing raid squad schematics."
+        },
+        {
+          "id": "hg-w01-gld-bnn",
+          "nameKo": "길드 문장 대형 깃발 스탠드",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall chrome pole hanging a crisp crimson-and-gold hunter guild banner."
+        },
+        {
+          "id": "hg-w01-gld-pod",
+          "nameKo": "브리핑 연단 포디움",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern angled briefing lectern with microphone and glowing guild badge."
+        },
+        {
+          "id": "hg-w01-gld-brd",
+          "nameKo": "공격대 편성 화이트보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Rolling glass planning board covered in colored squad notes and arrows."
+        },
+        {
+          "id": "hg-w01-gld-cnf",
+          "nameKo": "길드 회의실 대형 테이블",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Polished conference table lined with notebooks, water glasses, and mic."
+        },
+        {
+          "id": "hg-w01-gld-chr",
+          "nameKo": "고급 가죽 임원 의자 세트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Pair of sleek ergonomic high-back black leather office chairs."
+        },
+        {
+          "id": "hg-w01-gld-crt",
+          "nameKo": "회의실 커피·다과 카트",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Chrome rolling cart holding coffee carafe, cups, and tablet."
+        },
+        {
+          "id": "hg-w01-gld-cpt",
+          "nameKo": "길드 본부 고급 카펫",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dark geometric executive carpet tile decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b03": {
+      "title": "마정석 감정소·던전 경매장 (10)",
+      "items": [
+        {
+          "id": "hg-w01-auc-bnc",
+          "nameKo": "마정석 정밀 감정 작업대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean steel appraisal desk with optical loupe, glowing blue crystal, and caliper."
+        },
+        {
+          "id": "hg-w01-auc-pod",
+          "nameKo": "경매사 진행 단상",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Elevated dark-wood and glass auctioneer podium with gavel and monitor."
+        },
+        {
+          "id": "hg-w01-auc-vlt",
+          "nameKo": "강화유리 마핵 진열 금고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Security-glass pedestal housing a radiant violet high-grade mana core."
+        },
+        {
+          "id": "hg-w01-auc-scl",
+          "nameKo": "디지털 마력 중량 저울",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Precision metallic electronic scale weighing glowing blue mana shards."
+        },
+        {
+          "id": "hg-w01-auc-cry",
+          "nameKo": "원석 마정석 적재 팔레트",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Reinforced steel pallet loaded with raw glowing blue-cyan mana crystals."
+        },
+        {
+          "id": "hg-w01-auc-row",
+          "nameKo": "경매 입찰자 좌석 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Tiered dark-metal bidder bench with glowing bid-paddle terminals."
+        },
+        {
+          "id": "hg-w01-auc-dsp",
+          "nameKo": "희귀 아티팩트 전시대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Velvet-draped lighted showcase holding an enchanted dagger and ring."
+        },
+        {
+          "id": "hg-w01-auc-anl",
+          "nameKo": "스펙트럼 마력 분석기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Compact desktop spectrometer displaying crystal purity waveform."
+        },
+        {
+          "id": "hg-w01-auc-las",
+          "nameKo": "보안 레이저 차단 기둥",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Twin brushed-steel security pylons projecting crisp red laser lines."
+        },
+        {
+          "id": "hg-w01-auc-til",
+          "nameKo": "경매장 광택 타일 바닥",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Polished slate-and-silver showroom floor tile decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b04": {
+      "title": "헌터 아티팩트 대장간·강화실 (10)",
+      "items": [
+        {
+          "id": "hg-w01-fge-anv",
+          "nameKo": "마력 주입 룬 모루",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy steel anvil etched with glowing cyan mana-channel runes."
+        },
+        {
+          "id": "hg-w01-fge-enc",
+          "nameKo": "장비 강화 마법진 제단",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "High-tech arcane pedestal projecting concentric glowing blue upgrade rings."
+        },
+        {
+          "id": "hg-w01-fge-sml",
+          "nameKo": "마광석 플라즈마 용해로",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact enclosed industrial smelter glowing bright amber-blue inside."
+        },
+        {
+          "id": "hg-w01-fge-wpn",
+          "nameKo": "S급 헌터 병기 진열대",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated steel rack holding glowing mana-infused swords and spear."
+        },
+        {
+          "id": "hg-w01-fge-arm",
+          "nameKo": "헌터 갑주 마네킹 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored hunter combat suit displayed on a sleek metallic stand."
+        },
+        {
+          "id": "hg-w01-fge-vat",
+          "nameKo": "마력 냉각수 담금질 통",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Steel quenching vat filled with shimmering luminescent blue coolant."
+        },
+        {
+          "id": "hg-w01-fge-grd",
+          "nameKo": "전동 고속 연마기 작업대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Workshop bench with motorized whetstone wheel and tool tray."
+        },
+        {
+          "id": "hg-w01-fge-trm",
+          "nameKo": "장비 설계도 단말기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Standing CAD console showing glowing blue weapon schematics."
+        },
+        {
+          "id": "hg-w01-fge-mat",
+          "nameKo": "마수 부산물 재료 상자",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Labeled reinforced crates holding monster fangs, scales, and mana dust."
+        },
+        {
+          "id": "hg-w01-fge-mat2",
+          "nameKo": "강화실 룬 작업 매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dark anti-static floor mat decal with glowing rune trim.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b05": {
+      "title": "길드 훈련장·전투력 측정실 (10)",
+      "items": [
+        {
+          "id": "hg-w01-trn-dmy",
+          "nameKo": "강화 마력 타격 허수아비",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored combat training dummy mounted on a heavy shock-absorbing base."
+        },
+        {
+          "id": "hg-w01-trn-pch",
+          "nameKo": "근력·마력 펀치 측정기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced digital power-testing machine with glowing LED score readout."
+        },
+        {
+          "id": "hg-w01-trn-wpn",
+          "nameKo": "훈련용 모의 무기 거치대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Steel rack lined with training swords, staffs, and wooden daggers."
+        },
+        {
+          "id": "hg-w01-trn-rng",
+          "nameKo": "대련 링 코너 포스트",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Padded steel sparring-ring corner post with tensioned training ropes."
+        },
+        {
+          "id": "hg-w01-trn-rfl",
+          "nameKo": "반응속도 발광 타겟 패널",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wall-mounted reflex training grid lit with bright cyan target pads."
+        },
+        {
+          "id": "hg-w01-trn-hrd",
+          "nameKo": "민첩성 훈련 허들 세트",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Pair of lightweight metal agility hurdles with neon stripe bars."
+        },
+        {
+          "id": "hg-w01-trn-wgt",
+          "nameKo": "초고중량 아령·바벨 랙",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy steel gym rack holding oversized hunter-grade barbells and plates."
+        },
+        {
+          "id": "hg-w01-trn-hyd",
+          "nameKo": "전해질·포션 급수대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek sports hydration dispenser stocked with blue recovery flasks."
+        },
+        {
+          "id": "hg-w01-trn-lck",
+          "nameKo": "훈련장 탈의 사물함 열",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean dark-gray steel gym lockers with numbered ventilation slots."
+        },
+        {
+          "id": "hg-w01-trn-mat",
+          "nameKo": "충격 흡수 대련 매트",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat interlocking blue-gray padded gym floor mat decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b06": {
+      "title": "헌터 전용 병원·힐러 회복실 (10)",
+      "items": [
+        {
+          "id": "hg-w01-med-pod",
+          "nameKo": "마력 재생 캡슐 포드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek curved glass-and-white recovery chamber glowing with soft cyan mist."
+        },
+        {
+          "id": "hg-w01-med-bed",
+          "nameKo": "힐러 치유 병상 침대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern motorized hospital bed with crisp white sheets and blue mana-strip."
+        },
+        {
+          "id": "hg-w01-med-ivp",
+          "nameKo": "포션 수액 링거 폴",
+          "w": 1,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Chrome medical IV stand hanging a glowing teal healing-elixir bag."
+        },
+        {
+          "id": "hg-w01-med-mon",
+          "nameKo": "바이탈·마력 모니터 카트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wheeled medical cart with crisp ECG and mana-wave dual screen."
+        },
+        {
+          "id": "hg-w01-med-cab",
+          "nameKo": "치유 포션 약품 캐비닛",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass-front sterile cabinet stocked with rows of red and blue vials."
+        },
+        {
+          "id": "hg-w01-med-scr",
+          "nameKo": "무균 병실 이동 칸막이",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean white-and-blue translucent medical privacy screen on casters."
+        },
+        {
+          "id": "hg-w01-med-str",
+          "nameKo": "응급 구급 들것 침대",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern red-and-silver paramedic stretcher with safety straps."
+        },
+        {
+          "id": "hg-w01-med-dsk",
+          "nameKo": "간호·힐러 스테이션 데스크",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Clean white curved nurse desk with glowing medical monitor and trays."
+        },
+        {
+          "id": "hg-w01-med-frz",
+          "nameKo": "혈청·엘릭서 초저온 냉동고",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Compact stainless medical freezer with digital temp display."
+        },
+        {
+          "id": "hg-w01-med-til",
+          "nameKo": "무균 병원 바닥 타일",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Clean pale-slate clinical floor tile decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b07": {
+      "title": "마력 공학 연구소·게이트 관측실 (10)",
+      "items": [
+        {
+          "id": "hg-w01-lab-osc",
+          "nameKo": "게이트 파형 관측 콘솔",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Multi-screen research desk displaying dimensional rift wave graphs."
+        },
+        {
+          "id": "hg-w01-lab-sph",
+          "nameKo": "차원 균열 격리 구체 장치",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored magnetic containment ring suspending a pulsing blue rift orb."
+        },
+        {
+          "id": "hg-w01-lab-anl",
+          "nameKo": "마정석 성분 분석기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "White-and-steel lab analyzer scanning a glowing blue crystal sample."
+        },
+        {
+          "id": "hg-w01-lab-srv",
+          "nameKo": "마력 연산 서버 랙",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall dark server cabinet blinking with orderly cyan status LEDs."
+        },
+        {
+          "id": "hg-w01-lab-tub",
+          "nameKo": "마수 표본 배양 원통관",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated glass stasis cylinder holding a preserved glowing specimen."
+        },
+        {
+          "id": "hg-w01-lab-shd",
+          "nameKo": "마력 차폐 방호 유리벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced steel-framed transparent blast partition with warning trim."
+        },
+        {
+          "id": "hg-w01-lab-drn",
+          "nameKo": "관측 드론 충전 패드",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Compact metallic landing pad charging a sleek white quad-rotor drone."
+        },
+        {
+          "id": "hg-w01-lab-brd",
+          "nameKo": "차원 방정식 투명 보드",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated glass research board scribbled with cyan equations."
+        },
+        {
+          "id": "hg-w01-lab-box",
+          "nameKo": "고위험 마핵 보관함",
+          "w": 3,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy shielded yellow-and-black containment chest with digital lock."
+        },
+        {
+          "id": "hg-w01-lab-cbl",
+          "nameKo": "연구소 바닥 케이블 덕트",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat modular floor cable-channel panel decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b08": {
+      "title": "헌터 장비점·포션·스킬북 부티크 (10)",
+      "items": [
+        {
+          "id": "hg-w01-shp-pot",
+          "nameKo": "포션 유리 진열 선반",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Lit boutique shelf lined with ruby health and sapphire mana potions."
+        },
+        {
+          "id": "hg-w01-shp-bok",
+          "nameKo": "스킬북 보안 유리 케이스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Illuminated glass display holding glowing leather-bound skill tomes."
+        },
+        {
+          "id": "hg-w01-shp-scr",
+          "nameKo": "귀환·버프 스크롤 진열대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Wooden-and-steel rack holding rolled magic scrolls tied with ribbon."
+        },
+        {
+          "id": "hg-w01-shp-arm",
+          "nameKo": "헌터 방어구 쇼케이스",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Glass boutique display showcasing sleek black-and-blue combat gear."
+        },
+        {
+          "id": "hg-w01-shp-cnt",
+          "nameKo": "장비점 홀로그램 계산대",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Sleek retail counter with glass jewelry tray and card reader."
+        },
+        {
+          "id": "hg-w01-shp-run",
+          "nameKo": "룬스톤 벨벳 전시 테이블",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Display table holding glowing carved rune stones on dark velvet."
+        },
+        {
+          "id": "hg-w01-shp-dag",
+          "nameKo": "단검·보조무기 유리 진열장",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Horizontal glass counter displaying gleaming enchanted daggers."
+        },
+        {
+          "id": "hg-w01-shp-bag",
+          "nameKo": "레이드 배낭·장비 거치대",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Retail stand displaying tactical hunter backpacks and grappling hooks."
+        },
+        {
+          "id": "hg-w01-shp-sgn",
+          "nameKo": "헌터 마켓 네온 입간판",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek A-frame sidewalk sign with glowing cyan sword-and-potion icon."
+        },
+        {
+          "id": "hg-w01-shp-mat",
+          "nameKo": "부티크 입구 웰컴 매트",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat dark boutique entry rug decal with neat metallic border.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b09": {
+      "title": "길드 휴게 라운지·카페·숙소 (10)",
+      "items": [
+        {
+          "id": "hg-w01-lng-bar",
+          "nameKo": "길드 카페 에스프레소 바",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Modern wood-and-steel coffee bar with espresso machine and pastry case."
+        },
+        {
+          "id": "hg-w01-lng-sof",
+          "nameKo": "라운지 L자 패브릭 소파",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Plush slate-blue sectional sofa with accent cushions and side table."
+        },
+        {
+          "id": "hg-w01-lng-pol",
+          "nameKo": "휴게실 당구대 테이블",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Sleek dark-framed billiards table with crisp teal felt and cues."
+        },
+        {
+          "id": "hg-w01-lng-vnd",
+          "nameKo": "에너지·포션 음료 자판기",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Bright glowing modern vending machine stocked with hunter energy cans."
+        },
+        {
+          "id": "hg-w01-lng-bed",
+          "nameKo": "길드 합숙실 모던 2층 침대",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Clean dark-steel dormitory bunk bed with neat blue-gray bedding."
+        },
+        {
+          "id": "hg-w01-lng-lck",
+          "nameKo": "개인 장비 보관 옷장",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tall sleek dark wardrobe with glass upper display for hunter gear."
+        },
+        {
+          "id": "hg-w01-lng-tv",
+          "nameKo": "헌터 뉴스 대형 TV 스탠드",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Minimalist console holding a wide flat-screen TV showing breaking news."
+        },
+        {
+          "id": "hg-w01-lng-plt",
+          "nameKo": "실내 대형 관엽수 화분",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Modern white ceramic planter holding a lush clustered broad-leaf plant."
+        },
+        {
+          "id": "hg-w01-lng-tbl",
+          "nameKo": "라운지 원형 카페 테이블",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Round marble-top bistro table with two coffee mugs and tablet."
+        },
+        {
+          "id": "hg-w01-lng-rug",
+          "nameKo": "라운지 모던 패턴 러그",
+          "w": 4,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat soft-slate geometric lounge carpet decal.",
+          "decal": true
+        }
+      ]
+    },
+    "hg01_b10": {
+      "title": "협회 지하 구금실·각성자 감옥 (10)",
+      "items": [
+        {
+          "id": "hg-w01-jll-cel",
+          "nameKo": "마력 억제 에너지 감방 벽",
+          "w": 4,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Heavy steel detention cell front sealed with glowing blue energy bars."
+        },
+        {
+          "id": "hg-w01-jll-con",
+          "nameKo": "감시 통제실 보안 콘솔",
+          "w": 4,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Security guard desk with quad CCTV monitors and red lock switches."
+        },
+        {
+          "id": "hg-w01-jll-chr",
+          "nameKo": "마력 봉인 구속 의자",
+          "w": 2,
+          "h": 2,
+          "formClass": "C",
+          "brief": "Heavy bolted metallic restraint chair fitted with glowing blue cuffs."
+        },
+        {
+          "id": "hg-w01-jll-dor",
+          "nameKo": "생체인식 합금 격벽문",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Reinforced sliding vault bulkhead door with illuminated palm scanner."
+        },
+        {
+          "id": "hg-w01-jll-lck",
+          "nameKo": "압수 아티팩트 보관함",
+          "w": 3,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Numbered steel evidence locker bank sealed with red warning tags."
+        },
+        {
+          "id": "hg-w01-jll-tbl",
+          "nameKo": "심문실 철제 테이블·의자",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Bolted stainless interrogation table with microphone and two chairs."
+        },
+        {
+          "id": "hg-w01-jll-lgt",
+          "nameKo": "감시 투광 서치라이트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Tripod-mounted high-intensity security floodlight aimed forward."
+        },
+        {
+          "id": "hg-w01-jll-bar",
+          "nameKo": "출입 통제 보안 차단기",
+          "w": 3,
+          "h": 2,
+          "formClass": "B",
+          "brief": "Heavy yellow-and-black motorized security barrier arm."
+        },
+        {
+          "id": "hg-w01-jll-cam",
+          "nameKo": "천장·기둥 보안 센서 포스트",
+          "w": 2,
+          "h": 3,
+          "formClass": "A",
+          "brief": "Armored steel pillar topped with dual security dome camera and beacon."
+        },
+        {
+          "id": "hg-w01-jll-grt",
+          "nameKo": "지하 구금실 배수 격자",
+          "w": 3,
+          "h": 2,
+          "formClass": "D",
+          "brief": "Flat heavy galvanized security floor grate decal.",
+          "decal": true
+        }
+      ]
+    }
+  }
+}

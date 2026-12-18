@@ -1,0 +1,89 @@
+{
+  "version": 3,
+  "parts": [
+    {
+      "id": "pi-qd-bulk-n",
+      "size": [
+        32,
+        48
+      ],
+      "sha256": "c4164dc5e9effedc2fa830b71d7e894010a3c90218e276b77f6c76a29f72dc9b",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0175
+    },
+    {
+      "id": "pi-qd-bulk-stairs",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "0bd51c074408a94eb1d6f86280e0c3ac3b81522859fbdd6387c048251f0cf14c",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0166
+    },
+    {
+      "id": "pi-qd-bulk-door",
+      "size": [
+        32,
+        48
+      ],
+      "sha256": "6e699cb2d8937f4f74daa9af54fe714b1d64dc34756bdbf746973ee4f46faca1",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.1778
+    },
+    {
+      "id": "pi-qd-bulk-stairs-s",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "689cf974d4e1f50724543c85c37c1acbbb4b1455f64e8416b9031eb0a398583e",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0166
+    },
+    {
+      "id": "pi-qd-bulk-s",
+      "size": [
+        32,
+        80
+      ],
+      "sha256": "e4cf178e61fb2f16155d25e591ba1ef7f274fa40f3cb49888609876502f03e67",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.107
+    },
+    {
+      "id": "pi-qd-helm-east",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "88097e1d60448675219d06a7407584fc73c68ff1a26878765e55020ca64f02cd",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.142
+    },
+    {
+      "id": "pi-qd-skylight",
+      "size": [
+        32,
+        16
+      ],
+      "sha256": "d7a94f397dc596d1c30cde94e7da7aa773d4fb063090c14865793cb06f6e734f",
+      "pv": 0,
+      "av": 0,
+      "black": 0,
+      "dark0": 0.0
+    }
+  ]
+}

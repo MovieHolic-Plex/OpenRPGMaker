@@ -126,6 +126,11 @@ gh release upload v0.3.0 dist-packages/OPRN\ Studio-0.3.0.*
   `desktop-release.yml` 은 Electron·렌더러 빌드, 세 패키지 타깃(AppImage·NSIS·Portable, 각 독립 출력·TMPDIR), 9개 자산 업로드(최대 4병렬 + 자산별 3회 재시도)를 병렬화하되
   초안 생성 → 업로드 → 9개 자산 이름·크기 검증 → 발행(최고 태그만 latest) 순서 계약은 그대로 유지한다.
   수동 복구에는 저장소 브랜치·태그 이름이나 기본 브랜치 이력의 SHA 를 `source_ref` 로 쓸 수 있다.
+  **맥 dmg (2026-12-16, 오너 «서명없이 배포하자»):** 워크플로는 `plan`(대상·모자란 자산) → `packages`(리눅스·윈도, mdc2) | `mac`(소유자 맥북 `mac-owner`)
+  → `publish`(둘 다 올린 뒤 검증·발행) 네 job 이다. 0.652.1 부터 `OPRN.Studio-mac-arm64.dmg`·`OPRN.Studio-mac-x64.dmg` 와 버전 이름 둘이 더 있어야 발행한다
+  (jq `mac()`, 리눅스·윈도와 따로 판정해 모자란 쪽만 굽는다). Apple 개발자 서명·공증은 없고 ad-hoc 봉인(`mac.identity: "-"`)만 한다 —
+  봉인 없이 내면 macOS 가 «손상됨»으로 막아 «그래도 열기»가 없다. 발행 단계가 본문 끝에 맥 설치 안내를 한 번 붙인다(`<!-- oprn-mac-install -->`).
+  맥북이 꺼져 있으면 `mac` 이 러너를 기다리는 동안 발행도 멈춘다(초안 유지, latest 는 직전 판). 맥북에는 gh 가 없어 업로드는 curl 로 한다.
   **윈도우 zip 은 2026-11-23 에 버렸다**(app-size). zip 과 portable exe 가 둘 다 무설치 실행이라 같은 앱을
   1GB 씩 두 번 올렸다. 그 뒤 릴리스에서는 `releases/latest/download/OPRN.Studio-windows.zip` 이 404 다 — README 배지를 빼고,
   옛 릴리스(v0.416.0 까지)의 zip 은 그대로 남는다. 로컬 `scripts/release-desktop.mjs` 는
@@ -249,6 +254,10 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   사용자 스크린샷만 봐도 판을 안다. `src/app/versionTag.ts`(testid `app-version-tag`), 진입점 `src/main.ts` 가 한 번 단다. 커밋·빌드 시각은 도움말 버전 줄·`window.__oprnVersion()`.
 - 수동 확인: 설정 「일반·언어」·「정보」 탭, 시작 화면 `⋯` 메뉴, 에디터 「프로젝트 → 도움말 → 업데이트 확인」, 에디터 가이드 버전 줄, ⌘K 「도움말: 업데이트 확인」 에서 언제든 `oprn:update.check` 로 즉시 확인할 수 있다(15초 타임아웃, 확인 즉시 스피너·토스트 표시 후 새 버전 감지 시 진행 대화상자 자동 오픈, blockmap 계산 중에는 0% 대신 불확정 진행 막대·「준비 중…」 표시). 자동 업데이트가 꺼져 있거나 `mode === "off"`(개발·맥 등)일 때도 GitHub 최신 릴리스와 비교해 결과를 알리고 다운로드·재시작으로 이어진다.
 - 설치 즉시 피드백(2026-11-29): 「지금 업데이트」 클릭 시 즉시 스피너와 단계 문구를 보이고, 일반 모드 저장 대기에도 10초 상한을 둔다(`src/editor/appUpdateRestart.ts`). 메인 `installAppUpdate` 는 Windows NSIS(`oneClick: true`)에서 `quitAndInstall(false, true)` + `autoRunAppAfterInstall=true` 로 원클릭 진행 창을 즉시 보여 15~40초 무음 공백을 없앤다(`appUpdateQuitAndInstallOptions`). `quitAndInstall` 이 성공해 `before-quit` 에 진입하면 AI 워커·호스트·보조 창을 즉시 정리하고, 설치가 오류 이벤트로 실패하면 `installing` 플래그를 되돌려 재시도·정상 저장 종료를 유지한다. IPC 응답이 동기 `mv`(Linux AppImage)에 막히지 않게 `quitAndInstall` 은 `setImmediate` 로 넘긴다. 시작 화면 토스트는 `palette-player.css` 가 `tokens.css` 정본 토큰으로 폴백해 투명 깨짐을 막는다.
+- 업데이트 UX · 세션 복원 · NSIS 속도 개선(2026-12-14):
+  - **작업 프로젝트 자동 복원:** `installAppUpdate` 가 재시작 직전 열려 있던 편집기 프로젝트 목록(포커스 창 우선)을 `app-update.json` (`reopenAfterUpdate`, TTL 15분)에 남기고, 새 버전 부팅 시(`electron/main/main.ts` `startApp`) 시작 화면 대신 작업하던 프로젝트(들)를 바로 복원한다. 스플래시에도 `v<판> 업데이트 완료 · 작업하던 프로젝트를 여는 중…` 을 표시한다.
+  - **투명한 다운로드 · 취소/재개 · 정책 제어:** `download-progress` 가 전송량(`transferredBytes`/`totalBytes`), 속도(`bytesPerSecond`), 예상 남은 시간, 차등 패치 여부(`isDeltaUpdateTransfer`, 250MB 미만)를 함께 보낸다. 상단 칩에 SVG 원형 프로그레스 링을, 모달에 3단계 스테퍼·카테고리 배지·다운로드 취소(`CancellationToken`)·1시간 숨기기(스누즈)를 제공한다. 설정 「일반·언어」 에서 백그라운드 자동 내려받기·종료 시 자동 적용 토글과 업데이터 캐시 비우기(`clearCache`)를 제어한다.
+  - **NSIS 고속 업데이트:** `build/installer.nsh` 가 자동 업데이트(`--updated`)에서 앱 정상 종료 확인 후 불필요한 PowerShell 콜드 스타트를 건너뛰고 즉시 O(1) `Rename "$INSTDIR" "$INSTDIR.old-<tick>"` 을 시도(잠금 시에만 PowerShell 정리 재시도)하며, 설치 드라이브 여유가 4,500MB 이상이면 2,200+개 구버전 파일 동기 삭제를 새 앱 부팅 뒤 백그라운드(`scheduleCleanupStagedOldInstallDirs`)로 미룬다.
 - 설치 형태: 윈도 NSIS 설치판·리눅스 AppImage 는 자동, portable exe 는 「새 버전 있음 · 내려받기」 링크만, 개발 실행·맥은 끔.
 - AppImage 함정: `isForceRunAfter` 로 새 파일을 바로 띄우면 한 번만 실행 잠금 때문에 새 실행이 꺼진다. 설치만 하고
   `app.relaunch({ execPath: 새 파일 })` 로 이전 실행이 끝난 뒤 띄운다. 설치 확인용 실행(`APPIMAGE_EXIT_AFTER_INSTALL=true`)은
@@ -397,7 +406,7 @@ npm run release:auto -- --dry-run    # 계획만 (아무것도 쓰지 않음)
 
 **사전 차단 및 자가 복구 가드 (2026-11-29):**
 - **PR 조건부 `bake:demos` 가드 (`.github/workflows/ci-fast.yml`)**: 데모·번들 타일셋(`*Tileset.json` 등)·직렬화·충돌 코어 파일을 건드린 PR 에서만 `bake-flagship-demos.mjs --no-bgm --no-cache` 를 돌려 데모 굽기 깨짐이 `main` 으로 들어오는 일을 머지 전에 막는다(무관한 일반 PR 은 0초 스킵).
-- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다.
+- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다. 직전 실패가 코드 오류가 아닌 셀프호스트 러너 통신 끊김(`isRunnerDisconnectJob`: 실패 스텝 0 + 러너 통신 끊김 annotation)이면 새 커밋을 기다리지 않고 초안당 최대 1회(`draft-recovery-disconnect` 마커·실패 횟수 이중 상한) 5분 회차에서 즉시 재시도한다(2026-12-02).
 - **빨간 `main` PR 생성 차단 및 뒤처진 실패 자동 PR 자가 복구 (`decideAutoRelease` · `evaluateStaleAutoReleasePrRecovery`, 2026-12-01)**: `origin/main` 의 `ci-fast` 가 이미 실패(취소 제외) 상태이면 깨진 커밋 위에 `release/next` PR 을 열지 않고 다음 회차로 보류한다. 이미 열린 `auto-release` 라벨 PR 이 실패·방치된 뒤 새 초록 `origin/main` 커밋이 들어오면(사람 PR·`hold-release`·진행 중 워크플로 없음·생성 5분 경과 확인) 자동으로 닫고 같은 회차에서 새 릴리스를 재개한다.
 
 판정만 보려면: `node scripts/release-scheduled.mjs --dry-run` (로컬, gh 인증) 또는

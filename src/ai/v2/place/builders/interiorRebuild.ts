@@ -73,7 +73,7 @@ export function interiorEditFromArgs(run: BuildRun, spec: PlaceSpec, base: { til
   let backDoor = prev?.backDoor;
   const mapIds = [mapId];
   if (req.north && !backDoor) {
-    const door = addBackDoor(run, roomSpec, base.tilesetId, args, rb, mapId, spec.name, undefined, /kitchen|storeroom|pantry|cellar|corridor|hall/u);
+    const door = addBackDoor(run, roomSpec, base.tilesetId, args, rb, mapId, spec.name, undefined, new Set(["kitchen", "storeroom", "pantry", "cellar", "corridor", "hall"]));
     args = door.args; notes.push(door.note);
     if (door.backDoor) backDoor = door.backDoor; else missing.push(door.note);
   }
@@ -138,7 +138,12 @@ export interface ObjectEdit {
   readonly remove?: boolean;
 }
 
-const FACE_WORD = /\s+(?:N|S|E|W|north|south|east|west)$/iu;
+const FACE_SUFFIXES = [" north", " south", " east", " west", " n", " s", " e", " w"];
+function stripFaceSuffix(id: string): string {
+  const low = id.toLowerCase();
+  const hit = FACE_SUFFIXES.find((suf) => low.endsWith(suf));
+  return hit ? id.slice(0, -hit.length).trimEnd() : id;
+}
 
 /** 그 칸을 덮는 물건(원점이 같으면 그것, 아니면 몸체가 덮는 것). */
 function objectAt(spec: HandInteriorSpec, objects: readonly Obj[], at: { x: number; y: number }): number {
@@ -154,8 +159,8 @@ function objectAt(spec: HandInteriorSpec, objects: readonly Obj[], at: { x: numb
 /** 같은 물건의 다른 방향 그림 id(「chair S」 → 「chair E」). 없으면 undefined. */
 function facedPart(spec: HandInteriorSpec, id: string, face: string): string | undefined {
   const [base, ...rest] = id.split(":");
-  const family = base!.replace(FACE_WORD, "");
-  const hit = Object.keys(spec.objects).find((k) => k !== base && k.replace(FACE_WORD, "") === family && (spec.objects[k] as { facing?: string }).facing === face);
+  const family = stripFaceSuffix(base!);
+  const hit = Object.keys(spec.objects).find((k) => k !== base && stripFaceSuffix(k) === family && (spec.objects[k] as { facing?: string }).facing === face);
   return hit ? [hit, ...rest].join(":") : undefined;
 }
 

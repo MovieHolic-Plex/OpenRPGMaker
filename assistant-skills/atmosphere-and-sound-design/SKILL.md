@@ -34,6 +34,7 @@ description: Use when designing map atmosphere, BGM, BGS ambience, SE, battle/bo
 2. **시간대(`configure_time_system`):** `{enabled:true,restMenu:{enabled:true,allowOnMaps:"safe"}}` 로 ESC 「쉬기」(`morning`·`noon`·`evening`·`midnight`) 개방(`configure_field_menu` 에 `rest` 추가, 해제는 `enabled:false`).
 3. **`fadeOut` 검정 보호 (`scene-tint-clears-fade`):** `fadeOut` 뒤 `fadeIn` 전 `tint`(예: `"neutral"`)는 검정을 덮어 인물·맵을 노출한다. **새 장면 `fadeIn` 뒤**에 바꾸거나 덮인 동안 `value:"0,0,0,1"` 유지, 검은 화면 `transfer` 는 `fade:"none"`.
 4. **지속 효과 해제 (`read_directing_guide`):** `setWeather`/`weather`·`tint`·`distort`·`look`·`bgs` 는 컷신 뒤에도 남는다. 끝에 `weather:{weather:"none"}`·`tint:{color:"neutral",durationMs:600}`·`distort:{effect:"clear"}`·`look:{target,reset:true}` 복원, 실내 맵은 `set_game_audio({role:"bgs",mapIds:[실내맵],resourceId:""})`. `mosaic` 은 대사 전 `clear`, 대사 중 `letterbox` 금지(`scene-letterbox-dialogue`).
+5. **HD-2D 4겹 활성화 & 다중 밴드·이식 타일셋(`grafts`) 야외 빛:** 고급 JRPG 톤에서는 전 맵을 `postFx:none`·`atmosphereEffects:[]`·빈 광원으로 방치하지 말고 `uiLook`(예: `"gilded"`) + `postFx`(`ghibli-day`/`hd2d-warm`/`dawn-mist`, `preserveEmissive:true`, `spriteRimLight:true`, `waterReflections:true`) + `atmosphereEffects`(꽃잎·햇살·먼지·반딧불·낙엽) + `defaultLighting.sources`(가로등·촛불·화로·모닥불) 4겹을 조합한다. 다중 밴드·이식 타일셋(`*__grafts_*`) 맵에서도 `SunlightLayer` 는 타일 프레임 단위로 안전 조회하지만, 야외 HD-2D 깊이감은 `postFx.godRays` + `cloudShadows` 조합을 기본으로 두고 `map.sunlight` 는 실제 건물 그림자 방향이 필요한 야외 맵에만 선별 적용한다.
 
 ## 4. 검증된 도구 호출 레시피
 

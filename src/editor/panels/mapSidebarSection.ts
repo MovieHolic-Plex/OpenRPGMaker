@@ -6,8 +6,8 @@ import { el } from "@/util/dom";
 import { editorState } from "@/editor/editorState";
 import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
-import { isTileCellChange, store } from "@/project/store";
-import { getMapFilterQuery, renderMapList, setMapListLead } from "./mapList";
+import { isEventOnlyMapChange, isTileCellChange, store } from "@/project/store";
+import { getMapFilterQuery, renderMapList, syncMountedMapListActiveSelection, syncMountedMapRowMeta } from "./mapList";
 
 /** Painting emits per pointer sample; the tree only needs the settled stroke (thumbnails). */
 const TILE_PAINT_SETTLE_MS = 500;
@@ -16,7 +16,7 @@ const TILE_PAINT_SETTLE_MS = 500;
  * 왼쪽 열의 「맵」 섹션 — 어느 맵을 고칠지 고르는 트리 하나. 이름 검색칸은 열 맨 위(`search`)가 갖는다.
  * 맵 속성은 행을 두 번 누르거나 행 메뉴의 「맵 설정」으로 연다(mapPropertiesDialog).
  */
-export function createMapSidebarSection(search: HTMLInputElement | null = null): { root: HTMLElement; show(): void; setLead(node: HTMLElement | null): void; dispose(): void } {
+export function createMapSidebarSection(search: HTMLInputElement | null = null): { root: HTMLElement; show(): void; dispose(): void } {
   let mapId = editorState.get().currentMapId;
   let settleTimer: ReturnType<typeof setTimeout> | null = null;
   let coalesceTimer: ReturnType<typeof setTimeout> | null = null;
@@ -62,7 +62,7 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     const searchBox = search?.parentElement;
     if (searchBox) {
       const threads = aiThreadList().snapshot();
-      const hasThreads = threads.gameWide.length > 0 || threads.byMap.size > 0 || threads.echoes.size > 0;
+      const hasThreads = threads.byMap.size > 0 || threads.echoes.size > 0;
       searchBox.hidden = Object.keys(store.getCurrent().maps).length <= 1 && !hasThreads && !search.value;
     }
   }
@@ -147,7 +147,7 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
     if (next !== mapId) {
       mapId = next;
       markCurrentMapSeen(next);
-      refresh();
+      if (!syncMountedMapListActiveSelection(list)) refresh();
     }
   });
   const unsubscribeStore = store.subscribe((_project, change) => {
@@ -166,14 +166,15 @@ export function createMapSidebarSection(search: HTMLInputElement | null = null):
       }, TILE_PAINT_SETTLE_MS);
       return;
     }
+    if (isEventOnlyMapChange(change) && change.scope === "map") {
+      if (syncMountedMapRowMeta(change.mapId, list)) return;
+    }
     if (deferUntilGestureIdle()) return;
     scheduleCoalescedRefresh();
   });
   return {
     root,
     show: refresh,
-    // 트리 맨 위(머리 바로 아래)에 끼울 줄 — 왼쪽 열의 「게임 전체」(방향 C).
-    setLead: (node) => setMapListLead(list, node),
     dispose: () => {
       clearCoalesced();
       if (settleTimer !== null) clearTimeout(settleTimer);

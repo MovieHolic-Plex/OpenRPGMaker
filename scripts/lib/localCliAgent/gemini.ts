@@ -4,7 +4,7 @@
 // 실제 한 차례는 못 돌렸고, 모양은 녹화한 stream-json 으로만 검증했다(test/fixtures/localCli/gemini-stream.ndjson).
 //
 // - 설정은 시스템 설정 파일(GEMINI_CLI_SYSTEM_SETTINGS_PATH)로 덮는다 — 사용자 설정보다 우선이고 사용자 파일은 건드리지 않는다.
-//   우리 MCP 서버 하나만 허용, 내장 도구(셸·파일·웹·메모리)는 제외, 훅·폴더 지침 파일 끔.
+//   우리 MCP 서버 하나만 허용, 내장 도구(셸·파일·web_fetch·메모리)는 제외(허용된 조수 세션에서만 google_web_search 만 선별 허용), 훅·폴더 지침 파일 끔.
 // - 승인 방식은 기본(default)으로 둔다: 비대화형에서 확인이 필요한 도구는 거절된다. 우리 서버만 trust:true 라 확인 없이 돈다.
 // - 뒤이은 차례는 같은 임시 폴더에서 `--resume latest` 로 대화를 잇는다.
 
@@ -26,17 +26,18 @@ export const GEMINI_INSTALL_BY_OS: LocalCliInstallByOs = {
   linux: { command: GEMINI_NPM, help: GEMINI_HELP, requires: "node" },
 };
 
-/** 끄는 내장 도구. 이름은 gemini-cli 0.3x 의 도구 이름. */
-const EXCLUDED_BUILTINS = [
+/** 항상 끄는 내장 도구(셸·파일·web_fetch·메모리). 이름은 gemini-cli 0.3x 의 도구 이름. */
+const EXCLUDED_BUILTINS_BASE = [
   "run_shell_command", "write_file", "replace", "read_file", "read_many_files", "glob", "search_file_content",
-  "list_directory", "web_fetch", "google_web_search", "save_memory", "write_todos", "activate_skill",
+  "list_directory", "web_fetch", "save_memory", "write_todos", "activate_skill",
 ];
 
-export function geminiSystemSettings(mcpUrl: string | undefined): Record<string, unknown> {
+export function geminiSystemSettings(mcpUrl: string | undefined, options: { webSearch?: boolean } = {}): Record<string, unknown> {
+  const allowWebSearch = Boolean(mcpUrl) && options.webSearch !== false;
   return {
     ...(mcpUrl ? { mcpServers: { oprn: { httpUrl: mcpUrl, headers: { Authorization: `Bearer $${MCP_TOKEN_ENV}` }, trust: true, timeout: 900_000 } } } : { mcpServers: {} }),
     mcp: { allowed: mcpUrl ? ["oprn"] : [] },
-    tools: { exclude: EXCLUDED_BUILTINS },
+    tools: { exclude: allowWebSearch ? EXCLUDED_BUILTINS_BASE : [...EXCLUDED_BUILTINS_BASE, "google_web_search"] },
     hooksConfig: { enabled: false },
     hooks: {},
     context: { fileName: ["OPRN_NO_CONTEXT_FILE.md"] },
@@ -65,6 +66,7 @@ export function createGeminiLineReader(emit: LocalCliSessionOptions["onEvent"]):
   let session = "";
   let error: string | undefined;
   const names = new Map<string, string>();
+  const nativeQueries = new Map<string, string>();
   return (line) => {
     const assistant = (blocks: { type: "text" | "tool_use"; text?: string; name?: string }[]) => {
       if (afterDelivery) { seq += 1; calls += 1; }
@@ -73,11 +75,31 @@ export function createGeminiLineReader(emit: LocalCliSessionOptions["onEvent"]):
     };
     if (line.type === "init" && typeof line.session_id === "string") session = line.session_id;
     else if (line.type === "message" && line.role === "assistant" && typeof line.content === "string" && line.content) assistant([{ type: "text", text: line.content }]);
-    else if (line.type === "tool_use") { names.set(String(line.tool_id ?? ""), String(line.tool_name ?? "")); assistant([{ type: "tool_use", name: String(line.tool_name ?? "") }]); }
-    else if (line.type === "tool_result") {
+    else if (line.type === "tool_use") {
+      const toolId = String(line.tool_id ?? "");
+      const toolName = String(line.tool_name ?? "");
+      names.set(toolId, toolName);
+      assistant([{ type: "tool_use", name: toolName }]);
+      if (toolName === "google_web_search") {
+        const params = line.parameters as { query?: unknown } | undefined;
+        const query = typeof params?.query === "string" ? params.query.trim() : "";
+        const id = toolId || `gemini_ws_${calls}`;
+        nativeQueries.set(id, query);
+        emit({ kind: "native_tool_start", id, name: "web_search", ...(query ? { args: { query } } : {}) });
+      }
+    } else if (line.type === "tool_result") {
+      const toolId = String(line.tool_id ?? "");
+      const toolName = names.get(toolId) ?? "";
+      const ok = line.status === "success";
+      if (toolName === "google_web_search") {
+        const id = toolId || `gemini_ws_${calls}`;
+        const query = nativeQueries.get(id) ?? "";
+        nativeQueries.delete(id);
+        emit({ kind: "native_tool_end", id, name: "web_search", ok, summary: ok ? (query ? `웹 검색: ${query}` : "웹 검색 완료") : "웹 검색 실패" });
+      }
       // gemini 는 도구 결과를 글(output)로만, 그림 없이 되돌려 준다 — 원문 대신 «이 호출의 결과를 모델에 넘겼다»는 확인만 보낸다.
       // 루프가 그 호출에 우리가 돌려준 원문(글·그림)을 짝지어 관문에 넘긴다.
-      emit({ kind: "acknowledged", toolName: names.get(String(line.tool_id ?? "")) ?? "", ok: line.status === "success" });
+      emit({ kind: "acknowledged", toolName, ok });
       afterDelivery = true;
     } else if (line.type === "error") error ??= String(line.message ?? "Gemini CLI 오류");
     else if (line.type === "result") {
@@ -95,7 +117,8 @@ function openGeminiSession(options: LocalCliSessionOptions, toolsEnabled = true)
   const work = emptyWorkDir("gemini");
   const settingsPath = join(work.dir, "system-settings.json");
   const systemPromptPath = join(work.dir, "system.md");
-  writeFileSync(settingsPath, JSON.stringify(geminiSystemSettings(toolsEnabled ? options.mcpUrl : undefined)), { mode: 0o600 });
+  const allowWebSearch = toolsEnabled && options.webSearch !== false;
+  writeFileSync(settingsPath, JSON.stringify(geminiSystemSettings(toolsEnabled ? options.mcpUrl : undefined, { webSearch: allowWebSearch })), { mode: 0o600 });
   writeFileSync(systemPromptPath, options.systemPrompt, { mode: 0o600 });
   let started = false;
   let current: ReturnType<typeof spawnJsonLines> | undefined;

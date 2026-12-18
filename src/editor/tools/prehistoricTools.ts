@@ -4,6 +4,7 @@
 // 모양은 다른 테마 구성 도구(steampunk·gothic)와 같다.
 import { isPrehistoricTilesetDef, PREHISTORIC_TILESET_ID } from "@/ai/prehistoricPolicy";
 import { isPassable } from "@/project/collision";
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { EXIT_SIDES_SCHEMA, exitSidesArg } from "@/project/composerExitRoads";
 import { setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -108,6 +109,7 @@ export const COMPOSE_PREHISTORIC_MAP_TOOL: ToolDefinition = {
     for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
     target.lowerTiles = [...r.lower];
     target.upperTiles = [...r.upper];
+    applyComposerPlacements(target, tileset, r.placements);
     const errs: string[] = [];
     const W = target.width;
     if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);

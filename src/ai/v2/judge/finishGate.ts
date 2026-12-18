@@ -18,14 +18,18 @@ import { placeLayoutProblems } from "../place/builders/placeLayout";
 import { V2Session } from "../turn/session";
 import { placeFixVerbs } from "./placeFix";
 import { repairCapOf } from "../turn/session";
-import { stageOpensBattle } from "../story/stageBattle";
-import { findingKey, findingLine, tagged, type Finding } from "./finding";
+import { findingBody, findingKey, findingLine, tagged, type Finding } from "./finding";
 import { findingEn, refNames, type RefNames } from "./findingEn";
 import { endsAtMvp } from "./blueprintScale";
 import { jsonEqual } from "@/util/structuralJson";
 
-/** 안 바뀌어도 정상인 쓰기 도구 — 설정(이미 기본값일 수 있다)·스토어 평가/답글/소식 카드. */
-const NO_CHANGE_OK = (name: string): boolean => name === "set_project_settings" || /^store_(game|review)_/u.test(name);
+/** 안 바뀌어도 정상인 도구 — 설정(이미 기본값일 수 있다) 및 프로젝트 파일을 바꾸지 않는 스토어 조회·제안 카드 도구. */
+const NO_CHANGE_OK_TOOLS: ReadonlySet<string> = new Set([
+  "set_project_settings",
+  "store_search", "store_my_items", "store_game_reviews", "store_game_changes",
+  "store_game_post", "store_review_reply", "store_publish", "store_set_visibility",
+]);
+const NO_CHANGE_OK = (name: string): boolean => NO_CHANGE_OK_TOOLS.has(name);
 
 /** 음악 요청의 일감인 게임 검사 — 나머지(이미 있던 위협·출하 차단 등)는 음악만 바라는 요청에서 참고다. */
 const MUSIC_WORK: ReadonlySet<string> = new Set(["음악", "효과음", "실행", "부작용"]);
@@ -82,7 +86,7 @@ function gameFindings(before: Project, after: Project, task: string, writes?: St
  */
 export function v2BaselineGameKeys(project: Project, task: string): Set<string> {
   const baselineGame = gameFindings(project, project, task).filter(
-    (f) => !(f.judge === "game" && /^\[게임 검사 [^\]]+\] 요청(?:에|은)(?=\s)/u.test(f.ko)),
+    (f) => !(f.requestScoped === true || (f.judge === "game" && (findingBody(f).startsWith("요청에 ") || findingBody(f).startsWith("요청은 ")))),
   );
   return new Set([...baselineGame, ...autoPlayFindings(project, task)].map(textKey));
 }
@@ -93,24 +97,9 @@ function autoPlayFindings(project: Project, task: string): readonly Finding[] {
   try { return playProblems(project); } catch { return []; }
 }
 
-/**
- * 연출 비평가는 지도 틀만 본다 — 전투 화면은 그 틀에 없다. 컷신(또는 그 사람)이 지금 전투를 연다면 «싸움이 안 보인다»류 지적은 지난 일이다
- * (2026-10-30 omo-loop-1030b terra boss-room r1·r3: 컷신에 전투를 patch_event_page 로 붙이고 run_scene_test 로 전투 진입까지 확인했는데,
- * 붙이기 전에 받은 연출 비평 «요청한 싸움은 보이지 않는다»가 관문 항목으로 남아 두 판 모두 막힘으로 끝났다).
- */
-const FIGHT_WORD = /싸움|싸우|전투|결투|battle|fight/iu;
-
-function withoutStaleFightCritique(project: Project, session: V2Session, open: ReturnType<V2Session["unresolved"]>): ReturnType<V2Session["unresolved"]> {
-  return open.map((o) => {
-    const st = o.name.includes("컷신(") ? session.stages.get(o.mapId) : undefined;
-    if (!st || !stageOpensBattle(project, o.mapId, st.eventIds)) return o;
-    return { ...o, problems: o.problems.filter((p) => !(p.startsWith("[연출 비평]") && FIGHT_WORD.test(p))) };
-  }).filter((o) => o.problems.length);
-}
-
 export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { problems: V2GateProblem[]; leftovers: string[]; missing: string[] } {
   if (session.questions.length) return { problems: [], leftovers: [], missing: [] };
-  const open = env ? withoutStaleFightCritique(env.ctx.project, session, session.unresolved()) : session.unresolved();
+  const open = session.unresolved();
   const missing = [...session.missingArt];
   const fixable = open.filter((o) => o.rounds < o.cap);
   // 게임 내용 검사(날씨·엔딩·상태·물건 고르기·깃발·부작용) — 요청 낱말과 실제로 바뀐 이벤트를 맞댄다.
@@ -146,7 +135,12 @@ export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { pr
     if (outside.length) env.emit({ type: "execution_status", name: "v2.music-only.notes", ok: true, summary: `음악 요청 밖 참고 ${outside.length}건 — 고치지 않음`, data: { notes: outside.map(findingLine) } });
   }
   // 작은 수정·음악 요청 턴이 «게임으로 시작한 프로젝트»의 옛 맵 화면 그림 때문에 막히지 않게: 이번 턴이 게임 하나를 짓는 일(buildsWholeGame — 이어 하기 턴도)이거나 시작 저장본에는 없던 map-view 일 때만.
-  if (env && (buildsWholeGame(env.ctx.project, env.request.task) || mapViewArtProblems(env.request.project, session, !!env.generateImage, env.request.task).length === 0)) game.push(...mapViewArtProblems(env.ctx.project, session, !!env.generateImage, env.request.task));
+  if (env && (buildsWholeGame(env.ctx.project, env.request.task) || mapViewArtProblems(env.request.project, session, !!env.generateImage, env.request.task).length === 0)) {
+    game.push(
+      ...mapViewArtProblems(env.ctx.project, session, !!env.generateImage, env.request.task),
+      ...bespokeArtProblems(env.ctx.project, session, !!env.generateImage, env.request.task),
+    );
+  }
   const problems: V2GateProblem[] = [
     ...gateProblems([...game, ...(env && !settingsOrStoreOnly ? autoPlayFindings(env.ctx.project, env.request.task) : [])], env ? refNames(env.ctx.project, env.request.project) : undefined),
     // 열쇠는 맵(과 장소/컷신)마다 하나 — 고칠 때마다 문제 글이 바뀌어도 같은 항목이 다시 열려 시도 상한(3)이 센다.
@@ -178,5 +172,276 @@ export function mapViewArtProblems(project: Project, session: V2Session, canGene
     const bg = ending.presentation?.backgroundResourceId;
     if (isView(bg) && !accepted("ending")) { out.push(tagged("ship", "art-generation", "엔딩 「" + (ending.name || ending.id) + "」 그림이 게임 속 맵 화면(" + bg + ")이다 — generate_art{target:\"ending\", prompt:<엔딩 장면>} 으로 그림을 만든다. 생성이 오류로 실패하면(기록됨) 그때는 맵 화면을 받아 준다.", { variant: "ending" })); break; }
   }
+  return out;
+}
+
+const BOSS_TROOP_NAME = /보스|boss|수호자|마왕|드래곤|군주|지배자|왕|대장|guardian|lord|dragon/iu;
+
+function collectBattleEventTroops(project: Project): Array<{ readonly mapId: string; readonly troopId: string }> {
+  const hits: Array<{ readonly mapId: string; readonly troopId: string }> = [];
+  const walk = (mapId: string, node: unknown): void => {
+    if (!node || typeof node !== "object") return;
+    if (Array.isArray(node)) { for (const item of node) walk(mapId, item); return; }
+    const o = node as Record<string, unknown>;
+    if ((o.kind === "battle" || o.commandId === "m2-012-battle") && typeof o.troopId === "string" && o.troopId) {
+      hits.push({ mapId, troopId: o.troopId });
+    }
+    if (o.fields && typeof o.fields === "object") {
+      const f = o.fields as Record<string, unknown>;
+      if (typeof f.troopId === "string" && f.troopId) hits.push({ mapId, troopId: f.troopId });
+    }
+    for (const v of Object.values(o)) if (v && typeof v === "object") walk(mapId, v);
+  };
+  for (const map of Object.values(project.maps ?? {})) walk(map.id, map.events ?? []);
+  return hits;
+}
+
+/**
+ * 생성형 이미지가 켜진 전체 게임 제작 턴에서 핵심 비주얼(타이틀·주인공 흉상·보스 전투 배경·게임오버 배경·핵심 이벤트/오프닝 CG)을
+ * 번들 대역으로만 때우지 않고 실제로 생성하게 하는 마감 관문.
+ * 각 항목은 session.artAttempts 에 unavailable 또는 실패 2회 이상이 기록되면 문을 열어 무한 재시도를 막는다.
+ */
+export function bespokeArtProblems(project: Project, session: V2Session, canGenerate: boolean, task: string): Finding[] {
+  if (!canGenerate || !buildsWholeGame(project, task)) return [];
+  const out: Finding[] = [];
+  const uploaded = project.assets?.uploaded ?? {};
+  const isUploaded = (id: string | undefined): id is string => typeof id === "string" && !!id && !!uploaded[id];
+  const isView = (id: string | undefined): boolean => typeof id === "string" && id.startsWith("map-view:");
+  type ArtAttemptKey = "title" | "ending" | "opening" | "cg" | "gameOver" | "battleBackdrop" | "portrait";
+  const accepted = (t: ArtAttemptKey): boolean => {
+    const a = session.artAttempts.get(t);
+    return !!a && (a.status === "unavailable" || (a.status === "failed" && (a.failures ?? 1) >= 2));
+  };
+
+  // 1) 타이틀 원화 — map-view 는 mapViewArtProblems 가 짚으므로, 번들/기본/빈 타이틀을 여기서 잡는다.
+  const title = (project.system?.titleScreen ?? {}) as { backgroundResourceId?: string };
+  const titleBg = title.backgroundResourceId ?? ((project.system as unknown as { titleResourceId?: string } | undefined)?.titleResourceId);
+  if (!isUploaded(titleBg) && !isView(titleBg) && !accepted("title")) {
+    out.push(tagged("ship", "art-generation", "타이틀 화면에 이 게임 전용 생성 원화가 없다 — 이미지 생성이 가능하므로 번들/기본 배경 대신 generate_art{target:\"title\", prompt:<이 게임의 대표 장면>} 으로 타이틀 키아트를 만든다.", { variant: "title" }));
+  }
+
+  // 2) 주인공 + 핵심 주요 화자(라이벌·히로인·보스 등) 커스텀 흉상/초상 — 기본 번들 흉상(shared-*/easyrpg-*) 그대로 사용 금지
+  const appearances = project.database?.characterAppearances ?? [];
+  const hasUploadedAppearancePortrait = (app: (typeof appearances)[number] | undefined): boolean =>
+    Boolean(app && (isUploaded(app.bust?.resourceId) || isUploaded(app.face?.resourceId)));
+  const hero = project.database?.actors?.[0];
+  if (hero) {
+    const app = hero.appearanceId ? appearances.find((a) => a.id === hero.appearanceId) : undefined;
+    const hasHeroPortrait = hasUploadedAppearancePortrait(app) || isUploaded(hero.faceResourceId);
+    if (!hasHeroPortrait && !accepted("portrait")) {
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        `주인공 「${hero.name || hero.id}」(${hero.id})의 흉상·초상이 번들 기본 그림이다 — generate_character_appearance{name:${JSON.stringify(hero.name || "주인공")}, description:<외형·복장·분위기>, slot:"bust", portraitStyle:"pixel-hd", actorIds:[${JSON.stringify(hero.id)}], replace:true} 로 이 게임 전용 흉상을 그린다.`,
+        { variant: "hero-portrait" },
+      ));
+    }
+  }
+  if (!accepted("portrait")) {
+    const GENERIC_SPEAKER = /^(?:안내|시스템|나레이션|내레이션|해설|표지판|게시판|방송|목소리|주민|시민|행인|손님|직원|상인|경비원|경비병|병사|해적|선원|학생|선생님|의사|간호사|주인공|플레이어|narrator|system|voice|guard|villager)$/iu;
+    const heroName = (hero?.name ?? "").trim();
+    const speakerLines = new Map<string, number>();
+    const walkSpeakers = (node: unknown): void => {
+      if (!node || typeof node !== "object") return;
+      if (Array.isArray(node)) { for (const item of node) walkSpeakers(item); return; }
+      const o = node as Record<string, unknown>;
+      if (o.kind === "text" && typeof o.speaker === "string") {
+        const sp = o.speaker.trim();
+        if (sp.length >= 2 && sp !== heroName && !GENERIC_SPEAKER.test(sp) && !/[0-9_]/u.test(sp)) {
+          speakerLines.set(sp, (speakerLines.get(sp) ?? 0) + 1);
+        }
+      }
+      for (const v of Object.values(o)) if (v && typeof v === "object") walkSpeakers(v);
+    };
+    for (const m of Object.values(project.maps ?? {})) walkSpeakers(m.events ?? []);
+    const keySpeakers = [...speakerLines.entries()]
+      .filter(([, count]) => count >= 2)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, 1)
+      .map(([name]) => name);
+    const speakerHasCustomBust = (speakerName: string): boolean => {
+      if (appearances.some((a) => hasUploadedAppearancePortrait(a) && (a.name.trim() === speakerName || a.name.includes(speakerName) || speakerName.includes(a.name.trim())))) {
+        return true;
+      }
+      for (const m of Object.values(project.maps ?? {})) {
+        for (const ev of m.events ?? []) {
+          const en = (ev.name ?? "").trim();
+          if (!en || (en !== speakerName && !en.includes(speakerName) && !speakerName.includes(en))) continue;
+          for (const pg of ev.pages ?? []) {
+            const appId = (pg.graphic as { appearanceId?: string } | undefined)?.appearanceId;
+            if (appId && hasUploadedAppearancePortrait(appearances.find((a) => a.id === appId))) return true;
+          }
+        }
+      }
+      return false;
+    };
+    const missingCast = keySpeakers.filter((sp) => !speakerHasCustomBust(sp));
+    if (missingCast.length > 0) {
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        `핵심 화자 ${missingCast.map((n) => `「${n}」`).join("·")}이(가) 기본 번들 흉상(shared-*/easyrpg-*)을 그대로 쓰고 있다(기본 에셋 사용 감점) — 각 인물마다 generate_character_appearance{name:${JSON.stringify(missingCast[0])}, description:<외형·복장·표정>, slot:"bust", portraitStyle:"pixel-hd", replace:true} 로 전용 흉상을 생성해 대사에 연결한다.`,
+        { variant: "cast-portrait" },
+      ));
+    }
+  }
+
+  // 2.5) 엔딩 전용 배경 원화 (map-view 는 mapViewArtProblems 가 짚으므로, 비어 있거나 번들 기본 배경인 엔딩을 여기서 잡는다)
+  for (const ending of project.endings ?? []) {
+    const bg = ending.presentation?.backgroundResourceId;
+    if (!isUploaded(bg) && !isView(bg) && !accepted("ending")) {
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        `엔딩 「${ending.name || ending.id}」에 전용 생성 배경 원화가 없다 — 기본/빈 배경으로 두지 말고 generate_art{target:"ending", endingId:${JSON.stringify(ending.id)}, prompt:<엔딩 장면>} 으로 전용 엔딩 일러스트를 만든다.`,
+        { variant: "ending" },
+      ));
+      break;
+    }
+  }
+
+  // 3) 전투가 있는 게임: 보스/핵심 전투 측면 배경 + 게임오버 전용 배경
+  const battleHits = collectBattleEventTroops(project);
+  const maps = Object.values(project.maps ?? {});
+  const hasEncounters = maps.some((m) => Array.isArray((m as { encounters?: unknown[] }).encounters) && (m as { encounters?: unknown[] }).encounters!.length > 0);
+  const bpBattlesOff = project.gameBlueprint?.battles === false;
+  const hasBlueprintBattle = !!project.gameBlueprint?.steps?.some((s) => s.kind === "battle") || !!project.gameBlueprint?.cast?.boss;
+  const hasCombat = !bpBattlesOff && (battleHits.length > 0 || hasEncounters || hasBlueprintBattle);
+
+  if (hasCombat) {
+    const troops = project.database?.troops ?? [];
+    const troopsById = new Map(troops.map((t) => [t.id, t]));
+    const battleMapIds = new Set<string>();
+    for (const hit of battleHits) battleMapIds.add(hit.mapId);
+    for (const m of maps) {
+      if (Array.isArray((m as { encounters?: unknown[] }).encounters) && (m as { encounters?: unknown[] }).encounters!.length > 0) {
+        battleMapIds.add(m.id);
+      }
+    }
+    const hasAnyCustomBattleBg = troops.some((t) => isUploaded(t.previewBackgroundResourceId)) || maps.some((m) => isUploaded(m.battleBackground));
+    const uncoveredBattleMaps = hasAnyCustomBattleBg ? [] : [...battleMapIds].filter((mapId) => {
+      const m = project.maps?.[mapId];
+      if (!m) return false;
+      if (isUploaded(m.battleBackground)) return false;
+      const mapTroops = battleHits.filter((h) => h.mapId === mapId).map((h) => troopsById.get(h.troopId)).filter(Boolean);
+      if (mapTroops.length > 0 && mapTroops.every((t) => isUploaded(t?.previewBackgroundResourceId))) return false;
+      return true;
+    });
+    if ((uncoveredBattleMaps.length > 0 || (!battleMapIds.size && !troops.some((t) => isUploaded(t.previewBackgroundResourceId)) && !maps.some((m) => isUploaded(m.battleBackground)))) && !accepted("battleBackdrop")) {
+      const targetMapId = uncoveredBattleMaps[0] ?? battleHits[0]?.mapId ?? project.startMapId;
+      const targetMap = project.maps?.[targetMapId];
+      const mapHitTroopIds = new Set(battleHits.filter((h) => h.mapId === targetMapId).map((h) => h.troopId));
+      const bossTroop = troops.find((t) => BOSS_TROOP_NAME.test(t.name) && mapHitTroopIds.has(t.id))
+        ?? troops.find((t) => mapHitTroopIds.has(t.id))
+        ?? troops.find((t) => BOSS_TROOP_NAME.test(t.name))
+        ?? troops[0];
+      const callHint = `generate_battle_backdrop{mapId:${JSON.stringify(targetMapId)}, target:"map"} (또는 generate_art{target:"battleBackdrop", mapId:${JSON.stringify(targetMapId)}, prompt:<이 장소에 맞는 측면 전투 배경>})`;
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        `전투가 있는 맵 「${targetMap?.name || targetMapId}」의 전투 배경이 기본 바이옴/풀밭이다 — ${callHint} 로 이 장소에 맞는 320×180 측면 도트 전투 배경을 생성해 연결한다.`,
+        { variant: "battle-backdrop", target: { mapId: targetMapId, ...(bossTroop ? { troopId: bossTroop.id } : {}) } },
+      ));
+    }
+
+    const gameOverBg = project.system?.gameOver?.backgroundResourceId;
+    if (!isUploaded(gameOverBg) && !accepted("gameOver")) {
+      out.push(tagged(
+        "ship",
+        "art-generation",
+        "전투가 있는 게임인데 게임오버 화면 전용 배경 그림이 없다 — generate_art{target:\"gameOver\", prompt:<이 게임 분위기의 패배 장면>} 으로 게임오버 배경을 만들어 연결한다.",
+        { variant: "gameover" },
+      ));
+    }
+  }
+
+  // 4) 오프닝 연출 패러다임(생성 CG · 3D/2.5D 공간 엔진 · 2D 모션그래픽 · 인맵 라이브 무대 · 스토리북) 및 핵심 이벤트 CG
+  const openingSeq = (project.system as unknown as {
+    opening?: {
+      enabled?: boolean;
+      stage?: unknown;
+      scenes?: Array<{ id?: string; kind?: string; resourceId?: string; composition?: Record<string, unknown> }>;
+    };
+  } | undefined)?.opening;
+  const openingHasCustomArt = Boolean(
+    openingSeq?.enabled && Array.isArray(openingSeq.scenes) && openingSeq.scenes.some((sc) => {
+      if (sc.kind === "image") return isUploaded(sc.resourceId);
+      if (sc.kind === "animatic" && sc.composition) {
+        const serialized = JSON.stringify(sc.composition);
+        return Object.keys(uploaded).some((id) => !id.startsWith("appearance-") && serialized.includes(id));
+      }
+      return false;
+    }),
+  );
+  const openingHas3dEngine = Boolean(
+    openingSeq?.enabled && Array.isArray(openingSeq.scenes) && openingSeq.scenes.some((sc) =>
+      sc.kind === "animatic" && Boolean(sc.composition && sc.composition.engine3d)),
+  );
+  const openingHasLiveStage = Boolean(openingSeq?.enabled && openingSeq.stage);
+  const openingHasProcedural2dCraft = Boolean(
+    openingSeq?.enabled && Array.isArray(openingSeq.scenes) && openingSeq.scenes.some((sc) => {
+      if (String(sc.id ?? "").startsWith("bp-open-") || sc.kind !== "animatic" || !sc.composition) return false;
+      const comp = sc.composition as {
+        paper?: unknown;
+        ground?: unknown;
+        scanlines?: unknown;
+        layers?: Array<{ kind?: string; clip?: unknown; particles?: unknown; shaft?: unknown; glow?: unknown }>;
+      };
+      if (comp.paper || comp.ground || comp.scanlines) return true;
+      return (comp.layers ?? []).some((l) =>
+        l.kind === "path" || l.kind === "shape" || Boolean(l.clip) || Boolean(l.particles) || Boolean(l.shaft) || Boolean(l.glow));
+    }),
+  );
+  const openingHasStorybook = Boolean(
+    project.meta?.oprnOpeningBook
+    && openingSeq?.enabled
+    && Array.isArray(openingSeq.scenes)
+    && openingSeq.scenes.length >= 4
+    && !openingSeq.scenes.some((sc) => sc.kind === "image" && !isUploaded(sc.resourceId)),
+  );
+  const openingHasAuthoredParadigm =
+    openingHasCustomArt || openingHas3dEngine || openingHasLiveStage || openingHasProcedural2dCraft || openingHasStorybook;
+
+  if (openingSeq?.enabled && !openingHasAuthoredParadigm && !accepted("opening")) {
+    const refHint = isUploaded(titleBg) ? `, referenceResourceId:${JSON.stringify(titleBg)}` : "";
+    out.push(tagged(
+      "ship",
+      "art-generation",
+      `오프닝이 아직 자동 조립된 맵 캡처(bp-open-*)나 기본 스틸 수준에 머물러 있다 — recommend_opening_engine{genre, setting, mood} 로 이 작품에 가장 어울리는 방식을 골라 ① compose_3d_opening(hd2d-diorama · voxel-baked-ao · ps1-retro-3d · pixelated-3d · depth-mesh-25d), ② compose_opening(generate_art{target:"opening", prompt:<도입 핵심 장면>${refHint}} 전용 CG + 2D 60기법/에디토리얼 OP/자유 레이어), ③ author_opening_stage(실제 맵 라이브 무대), ④ make_opening_storybook(전용 삽화 그림책) 중 하나로 연출한다.`,
+      { variant: "opening-art" },
+    ));
+  }
+  const nonCgIds = new Set<string>();
+  if (titleBg) nonCgIds.add(titleBg);
+  if (project.system?.gameOver?.backgroundResourceId) nonCgIds.add(project.system.gameOver.backgroundResourceId);
+  for (const e of project.endings ?? []) if (e.presentation?.backgroundResourceId) nonCgIds.add(e.presentation.backgroundResourceId);
+  for (const t of project.database?.troops ?? []) if (t.previewBackgroundResourceId) nonCgIds.add(t.previewBackgroundResourceId);
+  for (const m of maps) if (m.battleBackground) nonCgIds.add(m.battleBackground);
+  for (const a of project.database?.characterAppearances ?? []) {
+    if (a.bust?.resourceId) nonCgIds.add(a.bust.resourceId);
+    if (a.face?.resourceId) nonCgIds.add(a.face.resourceId);
+    for (const id of Object.values(a.portraitExpressions?.bust ?? {})) if (id) nonCgIds.add(id);
+    for (const id of Object.values(a.portraitExpressions?.face ?? {})) if (id) nonCgIds.add(id);
+  }
+  const hasStoryCg = openingHasCustomArt || Object.values(uploaded).some((asset) => {
+    if (!asset || nonCgIds.has(asset.id)) return false;
+    if (asset.kind !== "picture" && asset.kind !== "backdrop") return false;
+    return !asset.id.startsWith("appearance-");
+  });
+  const totalEvents = maps.reduce((sum, m) => sum + (m.events?.length ?? 0), 0);
+  const hasOpening = Boolean(openingSeq?.enabled);
+  if ((hasOpening || totalEvents >= 2) && !hasStoryCg && !accepted("cg") && !accepted("opening")) {
+    const refHint = isUploaded(titleBg) ? `, referenceResourceId:${JSON.stringify(titleBg)}` : "";
+    const keepOpeningNote = (openingHas3dEngine || openingHasLiveStage || openingHasProcedural2dCraft || openingHasStorybook)
+      ? " (이미 연출한 3D·모션·라이브 무대·스토리북 오프닝은 덮어쓰지 말고 인게임 컷신용 target:\"cg\" 로 생성해 이벤트 picture 명령에 연결한다)"
+      : " (또는 target:\"opening\" 으로 생성해 compose_opening / depth-mesh-25d / make_opening_storybook 에 연결한다)";
+    out.push(tagged(
+      "ship",
+      "art-generation",
+      `이 게임에 핵심 장면용 전용 일러스트 CG가 한 장도 없다 — generate_art{target:"cg", prompt:<핵심 사건·회상·대면 장면>${refHint}} 로 1장 이상 생성해 이벤트 picture 명령에 연결한다${keepOpeningNote}.`,
+      { variant: "event-cg" },
+    ));
+  }
+
   return out;
 }

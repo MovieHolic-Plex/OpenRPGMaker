@@ -1,0 +1,82 @@
+[
+  {
+    "id": "pi-f18-in-captain-crimson-bunk",
+    "name": "선장실 금장 조각 티크 진홍 벨벳 드리개 침대·삼각모",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "indoor",
+      "furniture",
+      "captain-cabin",
+      "bunk-bed",
+      "crimson-velvet",
+      "porthole",
+      "tricorn-hat",
+      "sea-chest"
+    ],
+    "description": "황금 조개 문장과 피니얼을 조각한 티크목 선장실 붙박이 천개 침대 상판에 해도 두루마리와 황동 단안경을 얹고, 황동 원형 현창과 흔들 등잔이 달린 선체 벽감 앞 진홍 벨벳 휘장·금술 아래 삼각모가 놓인 금사 누빔 침구와 발치의 황동 장식 항해 궤짝을 갖춘 선장 침대."
+  },
+  {
+    "id": "pi-f18-in-iron-brig-prison-cell",
+    "name": "산호석 리벳 연철 해적 영창 철창 감옥·족쇄",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "indoor",
+      "furniture",
+      "brig",
+      "prison-cell",
+      "iron-bars",
+      "shackles",
+      "padlock",
+      "straw-pallet"
+    ],
+    "description": "풍화된 카리브 산호 석회암 기둥과 리벳 단조 연철 상부 천장 격자·전면 철창살 문을 결합한 해적 영창 감옥으로, 무거운 대형 황동 자물쇠가 걸린 철문 너머 이끼 낀 석벽에 매달린 쇠사슬 수갑 족쇄 2쌍과 바닥의 밀짚 거적 잠자리·주석 물잔·나무 사발을 갖춘 감방."
+  },
+  {
+    "id": "pi-f18-in-cutlass-flintlock-armory-rack",
+    "name": "함내 무기고 티크 커틀라스·머스킷·화약뿔 거치대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "indoor",
+      "furniture",
+      "armory",
+      "weapon-rack",
+      "cutlass",
+      "flintlock-musket",
+      "boarding-pike",
+      "powder-horn"
+    ],
+    "description": "선박 포실 티크목 무기 거치대 상단 선반에 함포 포환 상자와 밧줄 사리·황동 화약통을 올리고, 좌측 칸에 황동 바스켓 가드 곡도 커틀라스 4자루, 우측 칸에 황동 테 플린트락 머스킷·나팔총 3정, 우측 옆구리에 홍술 장식 현측 돌격창 2자루와 하단 서랍 앞 상아 화약뿔·탄약통을 거치한 무기고 선반."
+  },
+  {
+    "id": "pi-f18-in-doubloon-hoard-pile",
+    "name": "밀수 동굴 황금 더블룬 보물상자·보석 왕관 보물더미",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "pirate-isles",
+      "indoor",
+      "furniture",
+      "treasure-hoard",
+      "doubloons",
+      "treasure-chest",
+      "crown",
+      "goblet",
+      "pearls"
+    ],
+    "description": "밀수꾼의 해식 동굴 바닥에 쏟아져 내리는 황금 더블룬 금화와 은화 산더미 정상에 진홍 벨벳 안감의 철띠 해적 보물상자를 활짝 열어 보석을 가득 채우고, 좌우로 루비·에메랄드 세팅 순금 왕관과 황금 성배 2점, 진주 목걸이 줄과 흩뿌려진 보석 원석이 찬란하게 빛나는 보물 더미."
+  }
+]

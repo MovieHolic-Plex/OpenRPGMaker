@@ -34,7 +34,7 @@ on:
   pull_request:
     branches:
       - main
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, ready_for_review, labeled]
   workflow_dispatch:
     inputs:
       base:
@@ -65,7 +65,15 @@ permissions:
 jobs:
   select:
     name: related-select
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    # 언제 도는가(2026-12-14 리드 결정): 초안이 아닌 PR 이 열릴 때·draft 가 풀릴 때, 'ci-wide' 라벨이 붙을 때,
+    # 그리고 그 라벨이 붙은 PR 에 푸시할 때만. 라벨 없는 PR 의 이후 푸시는 건너뛴다 — 최근 10판 조각 22개 중 9개가 빨갔고
+    # 그 새 실패는 대부분 main 에서 이미 빨간 파일(낡은 기준선)이었다. 푸시마다 호스티드 자리(조각 최대 4 × 7.5분)를 쓰지 않는다.
+    # 다시 돌리려면 라벨을 붙이거나 수동 실행(아래 workflow_dispatch)을 쓴다.
+    if: >-
+      github.event_name != 'pull_request' || (!github.event.pull_request.draft && (
+        github.event.action == 'opened' || github.event.action == 'ready_for_review' ||
+        (github.event.action == 'labeled' && github.event.label.name == 'ci-wide') ||
+        (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'ci-wide'))))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -230,7 +238,7 @@ jobs:
     needs: select
     if: needs.select.result == 'success' && needs.select.outputs.count != '0'
     # related-select 가 조각마다 정한 러너(matrix.mdc2: mdc2 빈 자리만큼 true, 나머지 false → ubuntu-latest). 포크 PR 은 이 식에서도 호스티드다.
-    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && matrix.mdc2 && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci"]') || 'ubuntu-latest' }}
+    runs-on: ${{ github.event_name != 'pull_request_target' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && vars.CI_MDC2 != 'off' && matrix.mdc2 && fromJSON('["self-hosted","linux","x64","mdc2","mdc2-ci"]') || 'ubuntu-latest' }}
     # 넓은 변경은 시간 상자 없이 닿는 시험 전부를 돈다(조각 12개 — 한 조각 예상 40분 안팎).
     timeout-minutes: ${{ needs.select.outputs.mode == 'wide' && 120 || 20 }}
     strategy:

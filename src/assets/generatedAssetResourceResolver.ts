@@ -7,11 +7,13 @@ import { BATTLE_SCENERY_CATALOG, BATTLE_SCENERY_STILLS } from "./battleSceneryCa
 import { RETRO_PIXEL_FX_URLS } from "./retroPixelAnimations";
 import { EMERALD_OPENING_BACKDROP_URLS } from "./emeraldOpeningBackdrops";
 import { ASTRA_CAST_URLS, ASTRA_TITLE_ART_URLS } from "./astraCast";
+import { ASTRA_OST_URLS } from "./astraOstAssets";
+import { FESTIVAL_HEART_ASSET_URLS } from "./festivalHeartAssets";
 import { FALLEN_STAR_BACKDROP_URLS } from "./fallenStarOpeningBackdrops";
-import { FIRST_LOVE_OPENING_BACKDROP_URLS } from "./firstLoveOpeningBackdrops";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { withInlineAsset } from "./inlineAssetStore";
 import { resolveCc0IconAssetUrl } from "./cc0IconAssets";
+import { resolveBeodeulObjectUrl } from "./beodeulPlaceableObjects";
 import { resolveCc0AudioAssetUrl } from "./cc0AudioAssets";
 import { resolveBgmCatalogAssetUrl } from "./bgmCatalogResolver";
 import { resolveOprnBgmAssetUrl } from "./oprnBgmAssets";
@@ -23,12 +25,19 @@ import { resolveFarmingAssetUrl } from "./farmingSprites";
 import { resolveOprnMonsterCharsetUrl } from "./oprnMonsterCharsets";
 import { resolveHeroesCharsetUrl } from "./heroesCharsets";
 import { resolveFantasyPeopleCharsetUrl } from "./fantasyPeopleCharsets";
+import { resolveAstraMasterCharsetUrl } from "./astraMasterCharsets";
 import { resolveModernCharsetUrl } from "./modernCharsets";
+import { resolveModernSchoolCharsetUrl } from "./modernSchoolCharsets";
+import { resolveModernCityCharsetUrl } from "./modernCityCharsets";
+import { resolveFantasyCrowdCharsetUrl } from "./fantasyCrowdCharsets";
+import { resolveFantasyRealmsCharsetUrl } from "./fantasyRealmsCharsets";
+import { resolveThemeCrowdCharsetUrl } from "./themeCrowdCharsets";
 import { resolveScarloxyPeopleCharsetUrl } from "./scarloxyPeopleCharsets";
 import { resolveUndeadCharsetUrl } from "./undeadCharsets";
 import { resolveGiantBossCharsetUrl } from "./giantBossCharsets";
 import { resolveGiantAirshipCharsetUrl } from "./giantAirshipCharsets";
 import { resolveWizardingCharsetUrl } from "./wizardingCharsets";
+import { resolveJoseonCharsetUrl } from "./joseonCharsets";
 import { resolveFallenMirrorCharsetUrl } from "./fallenMirrorCharsets";
 import { resolveActorPosesCharsetUrl } from "./actorPosesCharsets";
 import { resolveGeneratedEffectAssetUrl } from "./generatedEffectSheets";
@@ -72,13 +81,14 @@ const BUILTIN_GENERATED_RESOURCE_URLS: Record<string, string | null> = {
   ...RETRO_PIXEL_FX_URLS,
   // 몬스터 수집 오프닝 애니메틱의 맵 배경(별빛섬 맵을 1:1 로 구운 그림).
   ...EMERALD_OPENING_BACKDROP_URLS,
-  // 아스트라 호라이즌 등장인물 흉상·전신(char-gen, 감독 선택, 원래 도트 크기).
+  // 아스트라 호라이즌 등장인물 흉상·전신(char-gen, 감독 선택, 원래 도트 크기) + 18종 44.1kHz 스테레오 OST.
   ...ASTRA_CAST_URLS,
   ...ASTRA_TITLE_ART_URLS,
+  ...ASTRA_OST_URLS,
+  // 『D-7: 축제의 밤에 고백할게!』 주연 5인 걷기·5표정 흉상·5종 CG (35종 도트 에셋).
+  ...FESTIVAL_HEART_ASSET_URLS,
   // 『폴른 스타』 오프닝·타이틀 배경(게임 맵을 1:1 로 구운 그림).
   ...FALLEN_STAR_BACKDROP_URLS,
-  // 『첫사랑』 오프닝 몽타주 배경(게임 맵을 1:1 로 구운 그림).
-  ...FIRST_LOVE_OPENING_BACKDROP_URLS,
   hero: null,
   "sample-movie.webm": "/assets/movies/sample-movie.webm",
   "oprn-title-bright": "/assets/generated/title/oprn-title-bright-v2.png",
@@ -91,46 +101,6 @@ const BUILTIN_GENERATED_RESOURCE_URLS: Record<string, string | null> = {
   "oprn-title-romance-school": "/assets/generated/title/romance-school.jpg",
   "oprn-title-romance-office": "/assets/generated/title/romance-office.jpg",
   "oprn-title-romance-town": "/assets/generated/title/romance-town.jpg",
-  // 『첫사랑』 엔딩 A·B·C 카드와 승강장 고백의 회상 그림 — 게임 속 맵(옥상·밤거리·방송실)을 찍은 그림 + 파노라마 + 걷기 칩으로 지은 16px 도트 장면
-  // (새로 생성한 사람·그림 없음). 생성기 scripts/content/first-love/bake_ending_cards.py.
-  "oprn-first-love-ending-a": "/assets/generated/title/first-love-ending-a.jpg",
-  "oprn-first-love-ending-b": "/assets/generated/title/first-love-ending-b.jpg",
-  "oprn-first-love-ending-c": "/assets/generated/title/first-love-ending-c.jpg",
-  "oprn-first-love-memory": "/assets/generated/title/first-love-memory.jpg",
-  "oprn-first-love-cg-op-collision": "/assets/generated/title/first-love-cg-op-collision.jpg",
-  "oprn-first-love-cg-meet": "/assets/generated/title/first-love-cg-meet.jpg",
-  "oprn-first-love-cg-roof-coffee": "/assets/generated/title/first-love-cg-roof-coffee.jpg",
-  "oprn-first-love-cg-konbini": "/assets/generated/title/first-love-cg-konbini.jpg",
-  "oprn-first-love-cg-flash-meet": "/assets/generated/title/first-love-cg-flash-meet.jpg",
-  "oprn-first-love-cg-flash-letter": "/assets/generated/title/first-love-cg-flash-letter.jpg",
-  "oprn-first-love-cg-wed-monitor": "/assets/generated/title/first-love-cg-wed-monitor.jpg",
-  "oprn-first-love-cg-wed-ramen": "/assets/generated/title/first-love-cg-wed-ramen.jpg",
-  "oprn-first-love-cg-fri-present": "/assets/generated/title/first-love-cg-fri-present.jpg",
-  "oprn-first-love-cg-platform": "/assets/generated/title/first-love-cg-platform.jpg",
-  "oprn-first-love-cg-confess": "/assets/generated/title/first-love-cg-confess.jpg",
-  "oprn-first-love-cg-end-a": "/assets/generated/title/first-love-cg-end-a.jpg",
-  "oprn-first-love-cg-end-b": "/assets/generated/title/first-love-cg-end-b.jpg",
-  "oprn-first-love-cg-end-c": "/assets/generated/title/first-love-cg-end-c.jpg",
-  "oprn-maou-konbini-title": "/assets/generated/title/maou-konbini-title.png",
-  "oprn-maou-konbini-end-best": "/assets/generated/title/maou-konbini-end-best.png",
-  "oprn-maou-konbini-end-ok": "/assets/generated/title/maou-konbini-end-ok.png",
-  "oprn-maou-konbini-end-power": "/assets/generated/title/maou-konbini-end-power.png",
-  // 『시타마치의 네 번째 계절』 타이틀·오프닝 5컷·엔딩 4장(2026-10-25, 같은 모델·같은 화풍, 공용 전신 초상 참조 시트로 인물 일치). 후보 2~3장 중 감독 선택 —
-  // 출처·프롬프트: public/assets/generated/title/shitamachi-keyart-provenance.json.
-  "oprn-shitamachi-title": "/assets/generated/title/shitamachi-title.jpg",
-  "oprn-shitamachi-yuna": "/assets/generated/title/shitamachi-yuna.jpg",
-  "oprn-shitamachi-op-train": "/assets/generated/title/shitamachi-op-train.jpg",
-  "oprn-shitamachi-op-arcade": "/assets/generated/title/shitamachi-op-arcade.jpg",
-  "oprn-shitamachi-op-bakery": "/assets/generated/title/shitamachi-op-bakery.jpg",
-  "oprn-shitamachi-op-office": "/assets/generated/title/shitamachi-op-office.jpg",
-  "oprn-shitamachi-op-gate": "/assets/generated/title/shitamachi-op-gate.jpg",
-  "oprn-shitamachi-end-seoyeon": "/assets/generated/title/shitamachi-end-seoyeon.jpg",
-  "oprn-shitamachi-end-jiho": "/assets/generated/title/shitamachi-end-jiho.jpg",
-  "oprn-shitamachi-end-friends": "/assets/generated/title/shitamachi-end-friends.jpg",
-  "oprn-shitamachi-roof-seoyeon": "/assets/generated/title/shitamachi-roof-seoyeon.jpg",
-  "oprn-shitamachi-roof-jiho": "/assets/generated/title/shitamachi-roof-jiho.jpg",
-  "oprn-shitamachi-roof-yuna": "/assets/generated/title/shitamachi-roof-yuna.jpg",
-  "oprn-shitamachi-photo": "/assets/generated/title/shitamachi-photo.jpg",
   // 몬스터 수집 프리셋 오프닝 박사 반신상(2026-10-16) — gpt-image-2.5-sunburst 생성 → 격자 복원 도트화. 출처·프롬프트: public/assets/emerald-monster/professor-bust-provenance.json.
   "oprn_emerald_professor_bust": "/assets/emerald-monster/professor-bust.png",
   "horror-mystery-blue-gallery": "/assets/generated/title/horror-mystery-blue-gallery.png",
@@ -298,9 +268,16 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveFarmingAssetUrl(resourceId) ??
     resolveOprnMonsterCharsetUrl(resourceId) ??
     resolveWizardingCharsetUrl(resourceId) ??
+    resolveJoseonCharsetUrl(resourceId) ??
     resolveHeroesCharsetUrl(resourceId) ??
     resolveFantasyPeopleCharsetUrl(resourceId) ??
+    resolveAstraMasterCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??
+    resolveModernSchoolCharsetUrl(resourceId) ??
+    resolveModernCityCharsetUrl(resourceId) ??
+    resolveFantasyCrowdCharsetUrl(resourceId) ??
+    resolveFantasyRealmsCharsetUrl(resourceId) ??
+    resolveThemeCrowdCharsetUrl(resourceId) ??
     resolveUndeadCharsetUrl(resourceId) ??
     resolveGiantBossCharsetUrl(resourceId) ??
     resolveGiantAirshipCharsetUrl(resourceId) ??
@@ -308,6 +285,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveActorPosesCharsetUrl(resourceId) ??
     resolveScarloxyPeopleCharsetUrl(resourceId) ??
     resolveCc0IconAssetUrl(resourceId) ??
+    resolveBeodeulObjectUrl(resourceId) ??
     resolveOgaBackdropAssetUrl(resourceId) ??
     resolveOgaCraftpixAssetUrl(resourceId) ??
     resolveOprnPanoramaAssetUrl(resourceId) ??

@@ -1,6 +1,9 @@
 {
   "_doc": "조작하면 표면이 바뀌는(=조건부 표시 로직이 걸린) 컨트롤 목록. 여기 있던 항목이 no-change / self-only 로 퇴화하면 조건부 표시 로직이 죽은 것이다. 측정으로 생성한다: INTERACTION_ALLOWLIST_UPDATE=1 npx vitest run test/eventEditorInteractionSurface.baseline.test.ts",
   "reacting": {
+    "actionGauge": [
+      "action-gauge-result-switch>select#0"
+    ],
     "addFollower": [
       "event-command-add-follower-use-graphic"
     ],
@@ -20,6 +23,9 @@
       "battle-processing-lose-select",
       "battle-processing-troop-select",
       "battle-processing-troop-source"
+    ],
+    "chance": [
+      "chance-result-variable>select#0"
     ],
     "changeActorHp": [
       "change-actor-hp-actor-select"
@@ -72,8 +78,15 @@
       "event-choice-cancel-branch",
       "event-choice-cancel-choice1"
     ],
+    "combinationLock": [
+      "combination-lock-success-switch>select#0"
+    ],
     "craftRecipe": [
       "craft-recipe-result-variable>select#0"
+    ],
+    "crisisCountdown": [
+      "crisis-countdown-expire-switch>select#0",
+      "crisis-countdown-mode-select"
     ],
     "enterHeroName": [
       "enter-hero-name-actor-select"
@@ -110,8 +123,15 @@
     "inputNumber": [
       "input-number-variable>select#0"
     ],
+    "inputText": [
+      "input-text-allow-cancel-select",
+      "input-text-cancel-switch>select#0"
+    ],
     "inputWait": [
       "event-command-input-wait-variable>select#0"
+    ],
+    "inspectHotspot": [
+      "inspect-hotspot-completed-switch>select#0"
     ],
     "learnSkill": [
       "learn-skill-action-select",
@@ -152,6 +172,14 @@
     "promoteActor": [
       "promote-actor-select",
       "promote-class-select"
+    ],
+    "pushPullObject": [
+      "push-pull-goal-enable-select",
+      "push-pull-goal-switch>select#0",
+      "push-pull-success-switch>select#0"
+    ],
+    "radialChoiceWheel": [
+      "radial-wheel-variable>select#0"
     ],
     "recoverAll": [
       "recover-all-actor-select"
@@ -212,6 +240,9 @@
       "event-command-text-body",
       "event-command-text-speaker"
     ],
+    "throwProjectile": [
+      "throw-projectile-hit-switch>select#0"
+    ],
     "tradeMonster": [
       "trade-monster-from-select",
       "trade-monster-to-select"
@@ -225,41 +256,13 @@
       "transfer-player-fade-none",
       "transfer-player-fade-white"
     ],
-    "wait": [
-      "event-wait-mode-variable",
-      "event-wait-variable>select#0"
-    ],
-    "inputText": [
-      "input-text-allow-cancel-select",
-      "input-text-cancel-switch>select#0"
-    ],
-    "actionGauge": [
-      "action-gauge-result-switch>select#0"
-    ],
-    "pushPullObject": [
-      "push-pull-goal-enable-select",
-      "push-pull-goal-switch>select#0",
-      "push-pull-success-switch>select#0"
-    ],
-    "inspectHotspot": [
-      "inspect-hotspot-completed-switch>select#0"
-    ],
-    "combinationLock": [
-      "combination-lock-success-switch>select#0"
-    ],
-    "throwProjectile": [
-      "throw-projectile-hit-switch>select#0"
-    ],
-    "radialChoiceWheel": [
-      "radial-wheel-variable>select#0"
-    ],
     "visionCone": [
       "vision-cone-detected-switch>select#0",
       "vision-cone-mode-select"
     ],
-    "crisisCountdown": [
-      "crisis-countdown-expire-switch>select#0",
-      "crisis-countdown-mode-select"
+    "wait": [
+      "event-wait-mode-variable",
+      "event-wait-variable>select#0"
     ]
   }
 }

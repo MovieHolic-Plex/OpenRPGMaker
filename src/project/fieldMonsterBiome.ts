@@ -44,22 +44,22 @@ export const FIELD_BIOME_SPECS: Readonly<Record<FieldBiome, FieldBiomeSpec>> = {
   crypt: {
     id: "crypt",
     label: "묘지·폐허·성",
-    foes: ["ghost_pale", "skeleton_bone", "mine_skel_archer", "zombie_rot", "ghoul_grave", "wraith_dark", "bat_cave", "spider_cave", "armor_living", "eye_floating"],
+    foes: ["rune_warden", "cursed_grimoire", "dark_wizard", "ghost_pale", "skeleton_bone", "mine_skel_archer", "zombie_rot", "ghoul_grave", "wraith_dark", "bat_cave", "spider_cave", "armor_living", "eye_floating"],
   },
   snow: {
     id: "snow",
     label: "설원·빙굴",
-    foes: ["wolf_grey", "wolf_dire", "bear_brown", "wisp_blue", "ghost_pale", "bird_hawk", "golem_crystal", "yeti_frost"],
+    foes: ["blizzard_wolf", "frost_wraith", "frost_knight", "yeti_frost", "wolf_grey", "wolf_dire", "bear_brown", "wisp_blue", "ghost_pale", "bird_hawk", "golem_crystal"],
   },
   desert: {
     id: "desert",
     label: "사막·황무지",
-    foes: ["beetle_horn", "snake_viper", "bandit_mask", "spirit_fire", "golem_clay", "centipede_fire", "scorpion_sand", "worm_sand"],
+    foes: ["dune_raider", "scarab_beetle", "anubis_guard", "rust_marauder", "rad_scorpion", "scrap_hound", "beetle_horn", "snake_viper", "bandit_mask", "spirit_fire", "golem_clay", "centipede_fire", "scorpion_sand", "worm_sand"],
   },
   water: {
     id: "water",
     label: "해안·늪·물가",
-    foes: ["crab_rock", "eel_electric", "spirit_water", "snake_viper", "lizardman_spear", "bandit_mask", "slime_green"],
+    foes: ["pirate_deckhand", "pirate_gunner", "corsair_raider", "crab_rock", "eel_electric", "spirit_water", "snake_viper", "lizardman_spear", "slime_green"],
   },
   volcano: {
     id: "volcano",
@@ -74,7 +74,7 @@ export const FIELD_BIOME_SPECS: Readonly<Record<FieldBiome, FieldBiomeSpec>> = {
   "scifi-steam": {
     id: "scifi-steam",
     label: "SF·스팀펑크",
-    foes: ["security_bot", "clockwork_soldier", "steam_golem", "golem_iron", "eye_floating", "bandit_mask", "hound_hell"],
+    foes: ["steam_drone", "furnace_trooper", "bronze_golem", "cyber_punk", "cyber_drone", "cyber_enforcer", "security_bot", "clockwork_soldier", "steam_golem", "eye_floating"],
   },
   modern: {
     id: "modern",

@@ -81,10 +81,24 @@ export function instantEndings(project: Project, near = 3): string[] {
 }
 
 /** 단서 건너뛰기: 같은 이벤트에서 단서 스위치 조건 페이지가 주는 물건·스위치를, 그 조건이 없는 아래 페이지도 준다(괘종시계 G25). */
-export function skippableClues(project: Project): string[] {
+export function skippableClues(project: Project, before?: Project): string[] {
   const out: string[] = [];
+  const beforeEvents = before ? eventsOf(before) : undefined;
   for (const ev of eventsOf(project).values()) {
     if (ev.mapId === "common" || ev.pages.length < 2) continue;
+    const prevEv = beforeEvents?.get(`${ev.mapId}/${ev.id}`);
+    const prevSwitchConds = new Set<string>();
+    const prevGivenItems = new Set<string>();
+    if (prevEv) {
+      for (const pg of prevEv.pages) {
+        for (const c of flatConditions(pg.conditions)) {
+          if (c.kind === "switch" && c.value !== false && typeof c.switchId === "string") prevSwitchConds.add(c.switchId);
+        }
+        walkCommands(pg.commands, (cmd) => {
+          if (cmd.kind === "changeItem" && typeof cmd.itemId === "string" && cmd.op !== "-=" && !(Number(cmd.amount) < 0)) prevGivenItems.add(`item:${cmd.itemId}`);
+        });
+      }
+    }
     const gives = (pg: Obj): Set<string> => {
       const g = new Set<string>();
       walkCommands(pg.commands, (cmd) => {
@@ -97,11 +111,14 @@ export function skippableClues(project: Project): string[] {
       if (!clue.length) return;
       const reward = gives(pg);
       if (!reward.size) return;
+      // 기존 NPC 에 원래 있던 진행 상태 분기 스위치(예: sw_ember_q1_clear)에 대해 이번에 새로 1회성 아이템 선물을
+      // 기본 페이지와 기존 상태 페이지 양쪽에 공평하게 넣은 경우(꼬마 미루 실측 2026-12-05)는 단서 퍼즐 건너뛰기가 아니다.
+      const allPreExistingState = prevEv && clue.every((c) => prevSwitchConds.has(String(c.switchId)));
       for (let j = 0; j < i; j++) {
         const lower = ev.pages[j]!;
         const lowerConds = new Set(flatConditions(lower.conditions).map((c) => String(c.switchId ?? "")));
         if (clue.every((c) => lowerConds.has(String(c.switchId)))) continue;
-        const same = [...gives(lower)].filter((k) => reward.has(k));
+        const same = [...gives(lower)].filter((k) => reward.has(k) && !(allPreExistingState && !prevGivenItems.has(k)));
         if (!same.length) continue;
         out.push(`「${ev.name}」(${ev.id}) ${i + 1}쪽은 단서 스위치 ${clue.map((c) => String(c.switchId)).join(",")} 가 켜져야 ${same.map((k) => k.slice(5)).join(",")} 를 주는데, 그 조건이 없는 ${j + 1}쪽도 같은 것을 준다 — 단서 없이 풀린다`);
         break;
@@ -172,12 +189,13 @@ export function vanishingChasers(project: Project): string[] {
 /** 같은 이름·같은 역할의 맵(「저택 2층」 둘, 「지하 예배당」과 「저택 지하 예배당」) — 이번 실행이 새로 만들거나 이름을 바꾼 맵이 낀 쌍만(G19). */
 export function duplicateMaps(before: Project, after: Project): string[] {
   const norm = (s: string) => s.replace(/\s+/gu, "").replace(/\(.*?\)|（.*?）/gu, "");
-  const maps = Object.values(after.maps).map((m) => ({ id: m.id, name: m.name ?? m.id, key: norm(m.name ?? ""), touched: !before.maps[m.id] || before.maps[m.id]!.name !== m.name }));
+  const maps = Object.values(after.maps)
+    .filter((m) => { const meta = m as unknown as { archived?: boolean; unused?: boolean }; return !meta.archived && !meta.unused; })
+    .map((m) => ({ id: m.id, name: m.name ?? m.id, key: norm(m.name ?? ""), touched: !before.maps[m.id] || before.maps[m.id]!.name !== m.name }));
   const out: string[] = [];
   for (let i = 0; i < maps.length; i++) for (let j = i + 1; j < maps.length; j++) {
     const a = maps[i]!, b = maps[j]!;
     if (!a.touched && !b.touched) continue;
-    if (/미사용|unused|백업|backup|사본|copy/iu.test(`${a.name}${b.name}`)) continue;
     const [short, long] = a.key.length <= b.key.length ? [a.key, b.key] : [b.key, a.key];
     if (short.length < 4 || !(long === short || long.endsWith(short))) continue;
     out.push(`「${a.name}」(${a.id}) 와 「${b.name}」(${b.id})`);
@@ -199,9 +217,9 @@ export function flatPerDayPeople(project: Project, task: string, asked: Readonly
     row.ids.push(ev.id);
     const note = (c: Obj) => {
       const id = String(c.variableId ?? (c.kind === "var" ? c.id : "") ?? "");
-      if (!id || /affection|호감|love|like|heart/iu.test(id)) return;
-      const name = project.variables.find((v) => v.id === id)?.name ?? "";
-      if (/호감|affection/iu.test(name)) return;
+      if (!id) return;
+      const v = project.variables.find((entry) => entry.id === id) as ({ role?: string } | undefined);
+      if (v?.role === "affection") return;
       row.values.add(`${id}:${String(c.value)}`);
     };
     for (const pg of pages) {

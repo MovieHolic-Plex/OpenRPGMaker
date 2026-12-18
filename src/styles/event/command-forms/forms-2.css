@@ -260,7 +260,9 @@
 }
 
 .event-fork-branch-summary-card.absent {
-  opacity: 0.55;
+  border-style: dashed;
+  color: var(--text-2);
+  opacity: 0.86;
 }
 
 .event-condition-error,

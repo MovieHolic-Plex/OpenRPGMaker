@@ -1,0 +1,141 @@
+{
+  "slug": "07_narrow_rowhouses",
+  "title": "좁은 세로 박공 연립 상가 · 3색 거리",
+  "partsCount": 54,
+  "unique2LayerTiles": 261,
+  "estimatedCombinatorialSets": 1608,
+  "pvErrors": 0,
+  "overlapErrors": 0,
+  "maxInteriorDark0Ratio": 0.0028,
+  "houses": [
+    {
+      "id": "house_01_rowhouse_trio",
+      "name": "3색 지붕 중세 세로박공 연립 상가 블록 (15w 3연동)",
+      "archetype": "rowhouse_trio",
+      "file": "house_01_rowhouse_trio.png",
+      "widthTiles": 15,
+      "heightTiles": 11,
+      "buildingPixelSize": [
+        240,
+        176
+      ],
+      "scenePixelSize": [
+        272,
+        216
+      ],
+      "lowerOnlyCells": 81,
+      "upperOnlyCells": 33,
+      "dualLayerCells": 47,
+      "fallbackCompositeCells": 13,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        },
+        {
+          "x": 6,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        },
+        {
+          "x": 11,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_02_tall_apothecary",
+      "name": "고층 3층 급경사 슬레이트 약초상점 박공관 (6w 3층)",
+      "archetype": "tall_apothecary",
+      "file": "house_02_tall_apothecary.png",
+      "widthTiles": 6,
+      "heightTiles": 14,
+      "buildingPixelSize": [
+        96,
+        224
+      ],
+      "scenePixelSize": [
+        128,
+        264
+      ],
+      "lowerOnlyCells": 32,
+      "upperOnlyCells": 25,
+      "dualLayerCells": 26,
+      "fallbackCompositeCells": 5,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 3,
+          "y": 12,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        }
+      ]
+    },
+    {
+      "id": "house_03_narrow_double",
+      "name": "단차 지붕 좁은 앞박공 상인 연립 2채 (10w 4w+6w)",
+      "archetype": "narrow_double",
+      "file": "house_03_narrow_double.png",
+      "widthTiles": 10,
+      "heightTiles": 12,
+      "buildingPixelSize": [
+        160,
+        192
+      ],
+      "scenePixelSize": [
+        192,
+        232
+      ],
+      "lowerOnlyCells": 52,
+      "upperOnlyCells": 25,
+      "dualLayerCells": 33,
+      "fallbackCompositeCells": 5,
+      "pixelDiffVsFlat": 0,
+      "doorEvents": [
+        {
+          "x": 2,
+          "y": 10,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_arch_2x2",
+          "doorStrip": "door_arch_iron_strip",
+          "doorClosedPart": "door_arch_iron_f0",
+          "frames": 4
+        },
+        {
+          "x": 5,
+          "y": 10,
+          "w": 2,
+          "h": 2,
+          "cavityPart": "cavity_double_2x2",
+          "doorStrip": "door_tavern_double_strip",
+          "doorClosedPart": "door_tavern_double_f0",
+          "frames": 4
+        }
+      ]
+    }
+  ]
+}

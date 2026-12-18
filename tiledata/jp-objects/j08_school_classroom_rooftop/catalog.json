@@ -1,0 +1,159 @@
+{
+  "code": "J08",
+  "slug": "j08_school_classroom_rooftop",
+  "nameKo": "일본 학교 교실·신발장·보건실·옥상",
+  "count": 100,
+  "palette": "harness/object-gen-v2/palettes/fable-city.json",
+  "batches": {
+    "j08_b01": {
+      "title": "교실 책걸상·교탁·칠판·청소함 (10)",
+      "items": [
+        { "id": "jp-j08-student-desk-sgl", "nameKo": "일본 학교 학생 책걸상", "w": 2, "h": 2, "formClass": "B", "brief": "Classic Japanese high school single wooden-top desk on grey steel tube legs with matching wooden chair tucked in and a dark leather school bag hanging on side hook. NO people." },
+        { "id": "jp-j08-student-desk-pair", "nameKo": "나란히 놓인 학생 책상 2조", "w": 3, "h": 2, "formClass": "B", "brief": "Two Japanese classroom student desks placed side by side with open notebook, textbooks, pencil case and cloth shoe-bag hanging from hook. NO people." },
+        { "id": "jp-j08-student-desk-lunch", "nameKo": "점심시간 도시락 책상", "w": 2, "h": 2, "formClass": "B", "brief": "Japanese student classroom desk at lunchtime topped with colorful bento box, carton of white milk with straw, chopsticks and folded cloth handkerchief. NO people." },
+        { "id": "jp-j08-teacher-podium-lg", "nameKo": "교탁과 나무 단상", "w": 3, "h": 2, "formClass": "B", "brief": "Raised wooden Japanese classroom teaching dais platform with dark timber teacher lectern desk holding attendance roster, chalk box and wooden pointer. NO people." },
+        { "id": "jp-j08-chalkboard-green-lg", "nameKo": "교실 대형 녹색 칠판", "w": 4, "h": 3, "formClass": "A", "brief": "Wide dark-green Japanese classroom blackboard framed in oak with chalk tray, yellow-orange duster erasers, white chalk notes/math diagram and date/duty column on right." },
+        { "id": "jp-j08-classroom-locker-r", "nameKo": "교실 뒤 학생 사물함 줄", "w": 4, "h": 2, "formClass": "B", "brief": "Long row of waist-high classroom cubby lockers in cream-grey steel with textbooks, gym bag and spare books tucked inside open compartments." },
+        { "id": "jp-j08-cleaning-locker-cl", "nameKo": "교실 청소도구함", "w": 2, "h": 3, "formClass": "A", "brief": "Tall narrow Japanese classroom cleaning supply cabinet with door slightly ajar showing bamboo broom, floor mop, dustpan and blue water bucket." },
+        { "id": "jp-j08-bulletin-board-cls", "nameKo": "교실 학급 게시판", "w": 3, "h": 2, "formClass": "A", "brief": "Cork classroom noticeboard framed in wood pinned with class timetable, lunch menu, cultural festival flyer and colorful magnet pins." },
+        { "id": "jp-j08-classroom-window-s", "nameKo": "교실 미닫이 창문과 흰 커튼", "w": 3, "h": 3, "formClass": "A", "brief": "Tall Japanese school classroom sliding aluminum window panes with soft sheer white curtains billowing slightly inward in afternoon sunlight." },
+        { "id": "jp-j08-tv-cart-school", "nameKo": "교실 이동식 TV·비디오 카트", "w": 2, "h": 3, "formClass": "A", "brief": "Tall wheeled steel school AV cart holding a boxy grey CRT television on upper tier and VHS/DVD player with tape cases on middle shelf." }
+      ]
+    },
+    "j08_b02": {
+      "title": "현관 신발장(게타바코)·복도·계단 (10)",
+      "items": [
+        { "id": "jp-j08-getabako-lockers-lg", "nameKo": "현관 학생 신발장 게타바코", "w": 4, "h": 3, "formClass": "A", "brief": "Iconic Japanese school entrance shoe locker bank (getabako) with neat grid of cubbies holding white uwabaki indoor shoes, loafers and one white envelope love-letter sticking out of a cubby." },
+        { "id": "jp-j08-getabako-half-unit", "nameKo": "손님용 신발장과 슬리퍼 선반", "w": 3, "h": 3, "formClass": "A", "brief": "Compact wooden visitor shoe rack by school genkan lined with neatly paired green and tan vinyl guest slippers and small flower vase on top." },
+        { "id": "jp-j08-hallway-sink-row", "nameKo": "복도 타일 세면대 줄", "w": 4, "h": 2, "formClass": "B", "brief": "Long white ceramic-tiled Japanese school corridor handwashing trough with four chrome faucets, bars of soap hanging in orange mesh nets and mop bucket underneath." },
+        { "id": "jp-j08-fire-hydrant-box", "nameKo": "복도 붉은 소화전과 비상벨", "w": 2, "h": 3, "formClass": "A", "brief": "Wall-mounted Japanese school corridor red metal fire hydrant cabinet with round red alarm bell, indicator lamp and white kanji panel." },
+        { "id": "jp-j08-trophy-case-hall", "nameKo": "현관 유리 트로피 진열장", "w": 3, "h": 3, "formClass": "A", "brief": "Tall oak-and-glass school entrance display cabinet glittering with golden championship cups, red-gold club pennant banner and framed awards." },
+        { "id": "jp-j08-umbrella-stand-sch", "nameKo": "현관 대형 철제 우산꽂이", "w": 2, "h": 2, "formClass": "B", "brief": "Grid steel school entrance umbrella rack packed full of clear plastic vinyl umbrellas, bright yellow student umbrellas and navy folding umbrellas." },
+        { "id": "jp-j08-hallway-bench-wood", "nameKo": "복도 나무 긴 의자", "w": 3, "h": 2, "formClass": "B", "brief": "Classic slatted oak Japanese school hallway waiting bench with steel legs and a folded school newspaper resting on one end." },
+        { "id": "jp-j08-wall-speaker-clock", "nameKo": "복도 방송 스피커와 시계", "w": 2, "h": 2, "formClass": "A", "brief": "Wall-mounted square cream school PA announcement speaker grille paired beside a round white-faced classroom corridor clock." },
+        { "id": "jp-j08-classroom-door-sign", "nameKo": "교실 미닫이문과 2-A 팻말", "w": 3, "h": 3, "formClass": "A", "brief": "Japanese school sliding wooden-glass classroom door slid open with overhanging horizontal classroom plate sign above. Open walkthrough, NO people." },
+        { "id": "jp-j08-stair-mirror-sign", "nameKo": "계단 참 거울과 안전 표어판", "w": 2, "h": 3, "formClass": "A", "brief": "School stairwell landing wall mirror flanked by a colorful student-drawn safety poster sign reading 'walk in halls' and fire escape map." }
+      ]
+    },
+    "j08_b03": {
+      "title": "보건실·양호실 (10)",
+      "items": [
+        { "id": "jp-j08-infirmary-bed-curt", "nameKo": "보건실 침대와 흰 가림막 커튼", "w": 3, "h": 3, "formClass": "A", "brief": "Japanese school infirmary white steel single bed with crisp white sheets, soft mint blanket, pillow and overhead ceiling-track pale curtain half-drawn. NO people." },
+        { "id": "jp-j08-infirmary-bed-open", "nameKo": "보건실 간이 침대와 얼음주머니", "w": 2, "h": 3, "formClass": "B", "brief": "Single white infirmary rest bed with neatly folded pale-blue blanket, white pillow and classic pleated cloth ice-pack resting on nightstand." },
+        { "id": "jp-j08-medicine-cabinet-gl", "nameKo": "보건실 유리 약품장", "w": 2, "h": 3, "formClass": "A", "brief": "White enameled steel medical glass cabinet stocked with green-cross first aid kits, amber antiseptic bottles, white gauze rolls and cotton jars." },
+        { "id": "jp-j08-height-weight-scl", "nameKo": "신장계와 체중계 세트", "w": 2, "h": 3, "formClass": "A", "brief": "Classic Japanese school health-check wooden stadiometer height rod standing beside a cream analog step-on mechanical weight scale." },
+        { "id": "jp-j08-eye-chart-stand", "nameKo": "시력검사표와 가림막 스탠드", "w": 2, "h": 3, "formClass": "A", "brief": "Standing white Landolt-C vision test chart mounted on metal tripod stand with black plastic eye-occluder spoon hooked on the side." },
+        { "id": "jp-j08-nurse-desk-infirm", "nameKo": "보건 선생님 책상", "w": 3, "h": 2, "formClass": "B", "brief": "Clean white school nurse desk holding health ledger binder, red-cross first-aid box, thermometer cup, desk lamp and swivel chair. NO people." },
+        { "id": "jp-j08-folding-screen-med", "nameKo": "보건실 3폭 흰 칸막이", "w": 3, "h": 2, "formClass": "A", "brief": "Three-panel chrome-framed hospital privacy screen with crisp pale mint-white washable cloth panels on tiny rolling casters." },
+        { "id": "jp-j08-anatomy-model-sgl", "nameKo": "인체 골격·해부 모형 스탠드", "w": 2, "h": 3, "formClass": "A", "brief": "Classic school nurse/biology room standing white anatomical skeleton model mounted on a wheeled metal pole stand." },
+        { "id": "jp-j08-handwash-sink-med", "nameKo": "보건실 세면대와 소독제", "w": 2, "h": 2, "formClass": "B", "brief": "Compact white porcelain clinic sink with chrome swan-neck faucet, pump disinfectant bottle, mirror and paper-towel box." },
+        { "id": "jp-j08-first-aid-cart", "nameKo": "이동식 처치 카트", "w": 2, "h": 2, "formClass": "B", "brief": "Two-tier stainless-steel wheeled medical treatment trolley holding kidney tray, bandage rolls, medical scissors and spray bottle." }
+      ]
+    },
+    "j08_b04": {
+      "title": "교무실·도서실·방송실·학생회실 (10)",
+      "items": [
+        { "id": "jp-j08-staffroom-desk-cl", "nameKo": "교무실 서류 쌓인 교사 책상", "w": 3, "h": 2, "formClass": "B", "brief": "Cluttered grey steel Japanese teachers' room desk stacked with exam paper bundles, red grading pens, green tea mug, desk calendar and chair. NO people." },
+        { "id": "jp-j08-mimeograph-copier", "nameKo": "교무실 인쇄기·복사기", "w": 3, "h": 2, "formClass": "B", "brief": "Boxy beige-grey school Risograph handout duplicator copier machine with stacks of freshly printed B4 exam sheets in the output tray." },
+        { "id": "jp-j08-staff-mailbox-wall", "nameKo": "교무실 학급별 출석부 선반", "w": 3, "h": 3, "formClass": "A", "brief": "Tall wooden faculty room pigeonhole organizer labeled by class holding colored attendance binders, chalk boxes and notice envelopes." },
+        { "id": "jp-j08-library-shelf-tall", "nameKo": "도서실 원목 대형 책장", "w": 3, "h": 3, "formClass": "A", "brief": "Tall warm-oak school library bookshelf packed tightly with colorful hardcover novels, encyclopedias and white classification header labels." },
+        { "id": "jp-j08-library-reading-tb", "nameKo": "도서실 열람 테이블과 스탠드", "w": 4, "h": 2, "formClass": "B", "brief": "Long wooden library study table topped with two classic emerald-shade reading lamps, open reference books and four wooden chairs neatly tucked. NO people." },
+        { "id": "jp-j08-library-counter-un", "nameKo": "무인 도서실 대출 카운터", "w": 3, "h": 2, "formClass": "B", "brief": "Unmanned wooden school library checkout desk with barcode scanner, book-return bin, date stamp, library card tray and monitor. NO people." },
+        { "id": "jp-j08-book-return-cart", "nameKo": "도서실 철제 북카트", "w": 2, "h": 2, "formClass": "B", "brief": "Wheeled pale-grey steel two-shelf library book return trolley slanted with neatly lined colorful returned books." },
+        { "id": "jp-j08-broadcast-console", "nameKo": "방송실 믹싱 콘솔과 마이크", "w": 3, "h": 2, "formClass": "B", "brief": "Japanese school broadcasting club studio console desk with fader mixer board, gooseneck desk microphone, glowing ON-AIR sign and CD deck. NO people." },
+        { "id": "jp-j08-student-council-tb", "nameKo": "학생회실 대형 회의 테이블", "w": 4, "h": 2, "formClass": "B", "brief": "Long wooden student-council conference table strewn with budget binders, stamp box, teapot with teacups and six chairs around it. NO people." },
+        { "id": "jp-j08-principal-sofa-set", "nameKo": "교장실 가죽 응접 소파 세트", "w": 3, "h": 2, "formClass": "B", "brief": "Formal principal office dark black vinyl-leather sofa behind a low glass coffee table with white doily and green tea cups. NO people." }
+      ]
+    },
+    "j08_b05": {
+      "title": "옥상(오쿠조)·철망·급수탑·옥상 출입문 (10)",
+      "items": [
+        { "id": "jp-j08-rooftop-fence-wire", "nameKo": "학교 옥상 높은 철망 펜스", "w": 4, "h": 3, "formClass": "A", "brief": "Iconic tall anime school rooftop chain-link wire safety fence mounted on low concrete parapet ledge with galvanized steel posts and slight rust patina." },
+        { "id": "jp-j08-rooftop-door-lock", "nameKo": "옥상 철제 출입문과 자물쇠", "w": 3, "h": 3, "formClass": "A", "brief": "Heavy weathered pale-blue steel school rooftop access door set in concrete stairwell bulkhead with padlock chain and red 'Keep Out' warning plate." },
+        { "id": "jp-j08-rooftop-bench-view", "nameKo": "옥상 낡은 나무 벤치", "w": 3, "h": 2, "formClass": "B", "brief": "Sun-bleached slatted wooden rooftop bench with steel frame holding a forgotten soda can and open paperback manga on the seat." },
+        { "id": "jp-j08-rooftop-water-tank", "nameKo": "학교 옥상 원통형 급수탑", "w": 4, "h": 4, "formClass": "A", "brief": "Large elevated ivory-grey fiberglass cylindrical school rooftop water tank resting on steel girder frame with vertical iron maintenance ladder and pipes." },
+        { "id": "jp-j08-rooftop-ac-cluster", "nameKo": "옥상 대형 공조기·실외기", "w": 3, "h": 2, "formClass": "B", "brief": "Cluster of two boxy commercial school rooftop HVAC outdoor fan units joined by galvanized sheet-metal air ducts." },
+        { "id": "jp-j08-rooftop-antenna-tv", "nameKo": "옥상 안테나와 기상 풍향계", "w": 2, "h": 3, "formClass": "A", "brief": "Galvanized roof mast bearing Yagi television antenna elements, lightning rod finial and spinning metal anemometer weather cups." },
+        { "id": "jp-j08-rooftop-planter-bx", "nameKo": "옥상 원예부 화분 상자", "w": 3, "h": 2, "formClass": "B", "brief": "Long terracotta-brown plastic school gardening club planter trough growing bright yellow sunflowers and climbing morning glory trellises." },
+        { "id": "jp-j08-rooftop-desk-pile", "nameKo": "옥상 버려진 낡은 책걸상 더미", "w": 3, "h": 2, "formClass": "B", "brief": "Disordered corner pile of retired weathered wooden student desks and upside-down steel chairs stacked against rooftop concrete." },
+        { "id": "jp-j08-rooftop-vending-c", "nameKo": "옥상 입구 음료 자판기", "w": 2, "h": 3, "formClass": "A", "brief": "Compact white-and-blue school drink vending machine with glowing display rows beside a narrow plastic can recycling bin." },
+        { "id": "jp-j08-rooftop-drain-pdl", "nameKo": "옥상 배수구와 빗물 웅덩이", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable ground decal of a concrete rooftop floor iron grate drain surrounded by a shallow sky-reflecting rainwater puddle and stray green leaf." }
+      ]
+    },
+    "j08_b06": {
+      "title": "교문·등굣길·자전거 주차장·벚꽃길 (10)",
+      "items": [
+        { "id": "jp-j08-school-gate-brick", "nameKo": "일본 학교 벽돌 정문과 철문", "w": 4, "h": 3, "formClass": "A", "brief": "Classic red-brick Japanese high school main gate pillars with wrought-iron double gates swung wide open and engraved bronze school nameplate. Open center, NO people." },
+        { "id": "jp-j08-school-gate-pillar", "nameKo": "콘크리트 교문 기둥과 현판", "w": 2, "h": 3, "formClass": "A", "brief": "Clean pale concrete Japanese school entrance post mounted with a vertical wooden school plaque, small security lamp and intercom." },
+        { "id": "jp-j08-sakura-tree-school", "nameKo": "교문 앞 만개한 왕벚나무", "w": 3, "h": 4, "formClass": "A", "urbanClass": "tree-boulevard", "brief": "Lush full-bloom Japanese Somei-Yoshino sakura cherry blossom tree with dark-brown gnarled bark trunk and soft pastel-pink blossom canopy with falling petals." },
+        { "id": "jp-j08-ginkgo-tree-school", "nameKo": "학교 운동장 황금 은행나무", "w": 3, "h": 4, "formClass": "A", "urbanClass": "tree-boulevard", "brief": "Tall autumn Japanese schoolyard ginkgo tree with straight grey-brown trunk and glowing golden-yellow fan-leaf crown." },
+        { "id": "jp-j08-bike-shed-students", "nameKo": "학생 자전거 주차장과 통학 자전거", "w": 4, "h": 3, "formClass": "A", "brief": "Corrugated translucent-roof Japanese school bicycle parking shed sheltering four neatly lined student mamachari commuter bikes with front baskets." },
+        { "id": "jp-j08-school-clock-tower", "nameKo": "교정 아날로그 시계탑 기둥", "w": 2, "h": 4, "formClass": "A", "brief": "Tall cream-and-navy schoolyard commemorative clock pillar topped with a large round white analog clock face and twin brass chime bells." },
+        { "id": "jp-j08-ninomiya-statue", "nameKo": "교정 니노미야 킨지로 석상", "w": 2, "h": 3, "formClass": "A", "brief": "Traditional Japanese elementary school mossy granite memorial pedestal topped with weathered grey stone monument sculpture of firewood-bundle-and-book scholar emblem." },
+        { "id": "jp-j08-school-notice-case", "nameKo": "교문 유리 공지 게시판", "w": 3, "h": 2, "formClass": "A", "brief": "Roofed wooden schoolyard glass-front announcement board displaying exam schedule, club recruitment flyers and PTA news." },
+        { "id": "jp-j08-flagpole-triple", "nameKo": "교정 3열 국기·교기 게양대", "w": 3, "h": 4, "formClass": "A", "brief": "Concrete stepped schoolyard plinth with three tall white flagpoles flying white-red Japanese flag, navy school emblem flag and green club banner." },
+        { "id": "jp-j08-flowerbed-tulip-sc", "nameKo": "교문 벽돌 튤립 화단", "w": 3, "h": 2, "formClass": "B", "brief": "Low red-brick bordered school entrance flowerbed blooming with rows of bright red, yellow and pink tulips and tiny white wooden plant sign." }
+      ]
+    },
+    "j08_b07": {
+      "title": "매점·급식실·식수대·중정 (10)",
+      "items": [
+        { "id": "jp-j08-school-kiosk-bread", "nameKo": "학교 매점 코바이부 창구", "w": 4, "h": 3, "formClass": "A", "brief": "Unmanned Japanese high school kobaibu bread kiosk counter window with glass display baskets full of yakisoba-pan, melon-pan, curry buns and price board above. NO people." },
+        { "id": "jp-j08-milk-vending-sch", "nameKo": "학교 팩우유·요구르트 자판기", "w": 2, "h": 3, "formClass": "A", "brief": "Bright white-and-sky-blue school corridor carton-milk vending machine displaying mini white milk, coffee milk and strawberry milk cartons." },
+        { "id": "jp-j08-cafeteria-table-sc", "nameKo": "학생식당 긴 테이블과 식판", "w": 4, "h": 2, "formClass": "B", "brief": "Long laminated cream school cafeteria dining table with bolted stools and two plastic trays set with curry-rice, udon bowl and water glasses. NO people." },
+        { "id": "jp-j08-lunch-wagon-metal", "nameKo": "급식 배식 스테인리스 카트", "w": 3, "h": 2, "formClass": "B", "brief": "Two-tier wheeled stainless steel Japanese kyushoku school lunch delivery wagon carrying silver soup can, bread basket and blue crate of milk cartons." },
+        { "id": "jp-j08-drinking-fountain", "nameKo": "교정 타일 식수대", "w": 3, "h": 2, "formClass": "B", "brief": "Outdoor Japanese schoolyard ceramic-tiled concrete drinking fountain basin with three chrome upward-arc bubbler spigots and sparkling water stream." },
+        { "id": "jp-j08-courtyard-bench-tr", "nameKo": "중정 화단 벤치와 꽃나무", "w": 3, "h": 2, "formClass": "B", "brief": "Brick courtyard planter wrap-around wooden bench shaded by a small flowering shrub and dappled sunlight." },
+        { "id": "jp-j08-rabbit-hutch-sch", "nameKo": "학교 사육장 토끼 우리", "w": 3, "h": 2, "formClass": "B", "brief": "Classic Japanese elementary school wooden-and-wire-mesh rabbit hutch coop with pitched roof, straw bedding, orange carrots and two cute white & brown bunnies inside." },
+        { "id": "jp-j08-incinerator-old-sc", "nameKo": "학교 뒤편 옛 소각로", "w": 2, "h": 3, "formClass": "A", "brief": "Nostalgic retro Japanese schoolyard brick-and-iron trash incinerator firebox with tall cylindrical grey metal chimney pipe and ash hatch." },
+        { "id": "jp-j08-trash-sorting-sch", "nameKo": "교내 분리수거함 3종", "w": 3, "h": 2, "formClass": "B", "brief": "Trio of color-coded Japanese school recycling bins (red burnable, blue non-burnable, green PET/cans) with crisp icon stickers." },
+        { "id": "jp-j08-vending-ice-school", "nameKo": "학교 17 아이스크림 자판기", "w": 2, "h": 3, "formClass": "A", "brief": "Iconic pastel-blue-and-pink Japanese Seventeen Ice cone/bar vending machine with illuminated colorful ice-cream selection grid." }
+      ]
+    },
+    "j08_b08": {
+      "title": "강당·체육관 무대·졸업식·입학식 (10)",
+      "items": [
+        { "id": "jp-j08-gym-stage-podium", "nameKo": "체육관 강당 무대 연단", "w": 4, "h": 3, "formClass": "A", "brief": "School gymnasium assembly stage center with crimson velvet curtains parted, wooden lectern with microphone, potted pine/flowers and hanging school crest banner. NO people." },
+        { "id": "jp-j08-grand-piano-school", "nameKo": "강당 검은 그랜드 피아노", "w": 3, "h": 3, "formClass": "A", "brief": "Polished glossy dark-slate/ebony school auditorium grand piano with raised lid showing golden soundboard, crisp white-black keys and cushioned piano bench." },
+        { "id": "jp-j08-folding-chairs-row", "nameKo": "강당 파란 접이식 의자 열", "w": 4, "h": 2, "formClass": "B", "brief": "Row of four neatly aligned classic Japanese school gymnasium blue vinyl-padded folding steel pipe chairs." },
+        { "id": "jp-j08-gym-vault-box", "nameKo": "체육관 나무 뜀틀 토비바코", "w": 2, "h": 2, "formClass": "B", "brief": "Iconic 6-tier trapezoidal Japanese school PE wooden vaulting box (tobibako) with white canvas padded top cushion and red takeoff board in front." },
+        { "id": "jp-j08-gym-mat-stack", "nameKo": "체육관 캔버스 매트 적재", "w": 3, "h": 2, "formClass": "B", "brief": "Three thick cream-beige canvas school gym tumbling mats stacked neatly with red carry straps along the sides." },
+        { "id": "jp-j08-ball-cage-gym", "nameKo": "체육관 이동식 공 바구니", "w": 2, "h": 2, "formClass": "B", "brief": "Wheeled blue-steel open wire mesh gym ball cart overflowing with orange basketballs and white-blue volleyballs." },
+        { "id": "jp-j08-basketball-hoop-g", "nameKo": "체육관 이동식 농구 골대", "w": 3, "h": 4, "formClass": "A", "brief": "Indoor school gym basketball stanchion with padded navy support post, white framed glass backboard, orange rim and crisp white chain/cord net." },
+        { "id": "jp-j08-graduation-banner", "nameKo": "졸업 축하 입간판과 꽃장식", "w": 4, "h": 2, "formClass": "A", "brief": "Tall white upright Japanese graduation ceremony photo signboard at school gate decorated with pink sakura paper flowers and ribbon rosettes." },
+        { "id": "jp-j08-scoreboard-flip-g", "nameKo": "체육관 탁상용 넘김 점수판", "w": 2, "h": 2, "formClass": "B", "brief": "Portable A-frame PE flip scoreboard resting on a small folding table showing red vs blue score cards and set counters." },
+        { "id": "jp-j08-gym-storage-door", "nameKo": "체육창고 미닫이문", "w": 3, "h": 3, "formClass": "A", "brief": "Wide wooden slatted gym equipment storeroom sliding double door pushed partially open showing orange traffic cones, vaulting springboard and rolled mats inside." }
+      ]
+    },
+    "j08_b09": {
+      "title": "방과후 노을·학교 괴담·7대 불가사의 (10)",
+      "items": [
+        { "id": "jp-j08-desk-vase-bully", "nameKo": "국화 꽃병이 놓인 낡은 책상", "w": 2, "h": 2, "formClass": "B", "brief": "Eerie scratched wooden student classroom desk holding a clear glass vase with fresh white chrysanthemums and faint chalk marks carved into the desktop." },
+        { "id": "jp-j08-piano-midnight-rm", "nameKo": "심야 음악실 업라이트 피아노", "w": 3, "h": 3, "formClass": "A", "brief": "Dusty dark mahogany music-room upright piano with open yellowed sheet music, wax candle stub and eerie moonlight sheen on the keys." },
+        { "id": "jp-j08-anatomy-glow-night", "nameKo": "괴담 인체 모형 스탠드", "w": 2, "h": 3, "formClass": "A", "brief": "Spooky school-legend half-muscle half-bone anatomical model on wheeled stand with ominous tiny crimson glint in eye socket." },
+        { "id": "jp-j08-cracked-mirror-wc", "nameKo": "금 간 화장실 거울 괴담", "w": 2, "h": 3, "formClass": "A", "brief": "Old school restroom wall mirror fractured with spiderweb cracks over a stained ceramic sink and faint crimson handprint/mark on glass." },
+        { "id": "jp-j08-stair-13th-decal", "nameKo": "괴담 13번째 계단 표시", "w": 3, "h": 2, "formClass": "C", "brief": "Walkable decal of a dimly weathered concrete school stair step bearing chalk-scratched '13' warning mark and fallen paper talisman." },
+        { "id": "jp-j08-broken-blackboard", "nameKo": "낙서 가득한 낡은 칠판", "w": 4, "h": 3, "formClass": "A", "brief": "Scratched dusty dark-green abandoned classroom blackboard covered in frantic overlapping white chalk scribbles and a broken chalk tray." },
+        { "id": "jp-j08-tipped-desks-bar", "nameKo": "쓰러진 책걸상 바리케이드", "w": 3, "h": 2, "formClass": "B", "brief": "Jumbled barricade of overturned wooden student desks and tangled metal chairs piled hurriedly to block a classroom corridor." },
+        { "id": "jp-j08-flicker-tv-school", "nameKo": "노이즈 화면 브라운관 TV 카트", "w": 2, "h": 3, "formClass": "A", "brief": "Dusty wheeled school AV cart whose CRT television glows with eerie blue-white static snow and jagged scanlines in the dark." },
+        { "id": "jp-j08-sealed-locker-sch", "nameKo": "테이프 봉인 사물함", "w": 2, "h": 3, "formClass": "A", "brief": "Tall grey school steel locker crisscrossed with yellow caution tape, heavy iron padlock and faded paper talisman pasted across the seam." },
+        { "id": "jp-j08-old-school-bell-b", "nameKo": "깨진 비상종 박스", "w": 2, "h": 2, "formClass": "B", "brief": "Weathered red corridor emergency fire-alarm box with cracked glass cover and gleaming red push button exposed inside." }
+      ]
+    },
+    "j08_b10": {
+      "title": "일본 학교 스토리 마이크로소품 (10)",
+      "items": [
+        { "id": "jp-j08-randoseru-bag-red", "nameKo": "빨간·검정 란도셀 한 쌍", "w": 2, "h": 1, "formClass": "C", "brief": "Classic pair of boxy Japanese elementary school randoseru leather backpacks — one glossy crimson-red and one sleek dark navy-black." },
+        { "id": "jp-j08-uwabaki-shoes-pr", "nameKo": "하얀 실내화 우와바키와 주머니", "w": 2, "h": 1, "formClass": "C", "brief": "Crisp pair of white Japanese school uwabaki indoor canvas shoes with blue toe bands beside a striped drawstring shoe bag." },
+        { "id": "jp-j08-bento-yakisoba-br", "nameKo": "도시락·야키소바빵·팩우유", "w": 2, "h": 1, "formClass": "C", "brief": "School lunch spread: open red bento box, iconic yakisoba-pan noodle bun in clear wrapper and small white school milk carton with straw." },
+        { "id": "jp-j08-chalk-eraser-set", "nameKo": "분필 상자·지우개·출석부", "w": 2, "h": 1, "formClass": "C", "brief": "Small classroom desk set: colorful chalk box, orange-felt blackboard eraser and navy cloth-bound class attendance book." },
+        { "id": "jp-j08-love-letter-env", "nameKo": "하트 러브레터 봉투와 메모", "w": 2, "h": 1, "formClass": "C", "brief": "Crisp white folded Japanese school love-letter envelope sealed with a tiny red heart sticker beside a pastel memo pad and pen." },
+        { "id": "jp-j08-textbook-stack-jp", "nameKo": "교과서 더미와 필통", "w": 2, "h": 1, "formClass": "C", "brief": "Neat stack of colorful Japanese textbooks, open ring notebook and zippered canvas pencil case with pens peeking out." },
+        { "id": "jp-j08-school-bag-loafer", "nameKo": "학생가방 스쿠바와 로퍼", "w": 2, "h": 1, "formClass": "C", "brief": "Navy canvas Japanese high-school shoulder bag (sukuba) decorated with cute mascot charm beside polished brown school loafers." },
+        { "id": "jp-j08-cleaning-bucket-r", "nameKo": "파란 청소 양동이와 걸레", "w": 2, "h": 1, "formClass": "C", "brief": "Blue plastic school cleaning bucket filled with soapy water, wrung white floor rag draped over rim and small hand brush." },
+        { "id": "jp-j08-sakura-petals-fl", "nameKo": "바닥 벚꽃잎 흩뿌림", "w": 2, "h": 1, "formClass": "C", "brief": "Delicate walkable ground decal cluster of scattered pastel-pink and cream sakura cherry blossom petals drifted on school pavement." },
+        { "id": "jp-j08-recorder-melodica", "nameKo": "리코더·피아니카·악보집", "w": 2, "h": 1, "formClass": "C", "brief": "Cream soprano recorder flute, pastel-blue melodica pianica keyboard with tube and open school music songbook." }
+      ]
+    }
+  }
+}

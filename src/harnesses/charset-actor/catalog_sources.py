@@ -16,7 +16,7 @@ import recipes as R
 CATALOG_FILES = ('charsetCatalog.ts', 'easyrpgRtp.ts', 'scarloxyPack.ts',
                  'farmingSprites.ts', 'oprnMonsterCharsets.ts', 'harnessMonsterArt.ts',
                  'harnessMonsterBundle.json', 'wizardingCharsets.ts',
-                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'undeadCharsets.ts', 'undeadCharsets.json', 'actorPosesCharsets.ts', 'sharedCharacterGraphics.json')
+                 'wizardingCharsets.json', 'heroesCharsets.ts', 'heroesCharsets.json', 'fantasyPeopleCharsets.ts', 'fantasyPeopleCharsets.json', 'modernCharsets.ts', 'modernCharsets.json', 'modernSchoolCharsets.ts', 'modernSchoolCharsets.json', 'modernCityCharsets.ts', 'modernCityCharsets.json', 'fantasyCrowdCharsets.ts', 'fantasyCrowdCharsets.json', 'fantasyRealmsCharsets.ts', 'fantasyRealmsCharsets.json', 'themeCrowdCharsets.ts', 'themeCrowdCharsets.json', 'scarloxyPeopleCharsets.ts', 'scarloxyPeopleCharsets.json', 'undeadCharsets.ts', 'undeadCharsets.json', 'actorPosesCharsets.ts', 'astraMasterCharsets.ts', 'astraMasterCharsets.json', 'sharedCharacterGraphics.json')
 WALKING_GROUPS = {'Actor', 'People', 'Monster', 'Animal', 'Scarloxy', 'Farm', 'Template'}
 
 
@@ -115,23 +115,67 @@ def scarloxy_people_catalog(directory):
                  group=group[1]) for number in range(1, count + 1)]
 
 
-def undead_catalog(directory):
-    """Baked EasyRPG RTP-derived zombie & undead chip sheets (oprn-creature family). Count lives in the roster."""
-    source = (directory / 'undeadCharsets.ts').read_text()
-    block = source.split('export const UNDEAD_CHARSET_ASSETS', 1)
+def _numbered_charset_catalog(directory, ts_name, json_name, const_name, err_label):
+    source = (directory / ts_name).read_text()
+    block = source.split(f'export const {const_name}', 1)
     if len(block) != 2:
-        raise ValueError('좀비·언데드 캐릭터 원본 목록을 찾을 수 없습니다')
+        raise ValueError(f'{err_label} 캐릭터 원본 목록을 찾을 수 없습니다')
     body = block[1].split('satisfies', 1)[0]
     fields = dict(re.findall(r'(\w+):\s*`([^`]*)`', body))
     group = re.search(r'group:\s*"([^"]+)"', body)
-    count = json.loads((directory / 'undeadCharsets.json').read_text()).get('sheets')
+    count = json.loads((directory / json_name).read_text()).get('sheets')
     if not group or not isinstance(count, int) or count < 1 or not all(fields.get(key) and '${n}' in fields[key] for key in ('id', 'name', 'path', 'textureKey')):
-        raise ValueError('좀비·언데드 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+        raise ValueError(f'{err_label} 캐릭터 원본 목록 형식을 읽을 수 없습니다')
     return [dict(id=fields['id'].replace('${n}', str(number)),
                  name=fields['name'].replace('${n}', str(number)),
                  path=fields['path'].replace('${n}', str(number)),
                  textureKey=fields['textureKey'].replace('${n}', str(number)),
                  group=group[1]) for number in range(1, count + 1)]
+
+
+def undead_catalog(directory):
+    """Baked EasyRPG RTP-derived zombie & undead chip sheets (oprn-creature family). Count lives in the roster."""
+    return _numbered_charset_catalog(directory, 'undeadCharsets.ts', 'undeadCharsets.json', 'UNDEAD_CHARSET_ASSETS', '좀비·언데드')
+
+
+def modern_school_catalog(directory):
+    return _numbered_charset_catalog(directory, 'modernSchoolCharsets.ts', 'modernSchoolCharsets.json', 'MODERN_SCHOOL_CHARSET_ASSETS', '현대 학원')
+
+
+def modern_city_catalog(directory):
+    return _numbered_charset_catalog(directory, 'modernCityCharsets.ts', 'modernCityCharsets.json', 'MODERN_CITY_CHARSET_ASSETS', '현대 도시')
+
+
+def fantasy_crowd_catalog(directory):
+    return _numbered_charset_catalog(directory, 'fantasyCrowdCharsets.ts', 'fantasyCrowdCharsets.json', 'FANTASY_CROWD_CHARSET_ASSETS', '판타지 군중')
+
+
+def fantasy_realms_catalog(directory):
+    return _numbered_charset_catalog(directory, 'fantasyRealmsCharsets.ts', 'fantasyRealmsCharsets.json', 'FANTASY_REALMS_CHARSET_ASSETS', '판타지 확장')
+
+
+def theme_crowd_catalog(directory):
+    return _numbered_charset_catalog(directory, 'themeCrowdCharsets.ts', 'themeCrowdCharsets.json', 'THEME_CROWD_CHARSET_ASSETS', '테마 군중')
+
+
+def joseon_catalog(directory):
+    """JoseonBaram1..N human sheets + BaramMonsters1..M field monster sheets (joseonCharsets.ts)."""
+    data = json.loads((directory / 'joseonCharsets.json').read_text())
+    human_count = data.get('sheets') or 0
+    monster_count = data.get('monsterSheets') or 0
+    if not isinstance(human_count, int) or human_count < 0 or not isinstance(monster_count, int) or monster_count < 0:
+        raise ValueError('조선·바람의나라 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+    rows = [dict(id=f'oprn-charset-joseon{n}',
+                 name=f'JoseonBaram{n} · 조선·바람의나라 인물 · OPRN',
+                 path=f'assets/generated/charsets/JoseonBaram{n}.png',
+                 textureKey=f'tex_oprn_charset_joseon{n}', group='JoseonBaram')
+            for n in range(1, human_count + 1)]
+    rows.extend(dict(id=f'oprn-charset-baram-monsters{n}',
+                     name=f'BaramMonsters{n} · 바람의나라·조선 몬스터 · OPRN',
+                     path=f'assets/generated/charsets/BaramMonsters{n}.png',
+                     textureKey=f'tex_oprn_charset_baram_monsters{n}', group='BaramMonsters')
+                for n in range(1, monster_count + 1))
+    return rows
 
 
 def fallen_mirror_catalog(directory):
@@ -190,6 +234,28 @@ def actor_poses_catalog(directory):
     return [row for _, row in numbered]
 
 
+def astra_master_catalog(directory):
+    """Baked char-gen-v3 Astra 6.3 Medium master sheets (astraMasterCharsets.ts + astraMasterCharsets.json)."""
+    data = json.loads((directory / 'astraMasterCharsets.json').read_text())
+    series = data.get('series')
+    if not isinstance(series, list) or not series:
+        raise ValueError('Astra 마스터 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+    rows = []
+    for s in series:
+        prefix, slug, group, count = s.get('prefix'), s.get('slug'), s.get('group'), s.get('sheets')
+        if not all(isinstance(v, str) and v for v in (prefix, slug, group)) or not isinstance(count, int) or count < 1:
+            raise ValueError('Astra 마스터 캐릭터 시리즈 형식을 읽을 수 없습니다')
+        for n in range(1, count + 1):
+            rows.append(dict(
+                id=f'oprn-charset-{slug}{n}',
+                name=f'{prefix}{n} · {group} · OPRN',
+                path=f'assets/generated/charsets/astra/{prefix}{n}.png',
+                textureKey=f'tex_oprn_charset_{slug}{n}',
+                group=group,
+            ))
+    return rows
+
+
 def harness_monster_charsets(directory):
     """Walking chips baked from the species-harness bundle. Sheet count lives in the manifest."""
     count = json.loads((directory / 'harnessMonsterBundle.json').read_text()).get('fieldSheets') or 0
@@ -209,8 +275,9 @@ def editor_catalog():
     expected = {'EASYRPG_CHARSET_ASSETS', 'SCARLOXY_CHARSET_ASSETS',
                 'FARMING_ANIMAL_CHARSET_ASSETS', 'OPRN_MONSTER_CHARSET_ASSETS',
                 'UNDEAD_CHARSET_ASSETS',
-                'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
-                'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS'}
+                'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'JOSEON_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
+                'MODERN_SCHOOL_CHARSET_ASSETS', 'MODERN_CITY_CHARSET_ASSETS', 'FANTASY_CROWD_CHARSET_ASSETS', 'FANTASY_REALMS_CHARSET_ASSETS', 'THEME_CROWD_CHARSET_ASSETS',
+                'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS', 'ASTRA_MASTER_CHARSET_ASSETS'}
     if set(providers) != expected:
         raise ValueError('에디터 캐릭터 카탈로그 공급자가 바뀌었습니다. 원본 목록 연결을 갱신하세요.')
     result = []
@@ -235,13 +302,20 @@ def editor_catalog():
                            textureKey=f'tex_easyrpg_charset_monster{number}', group='Monster'))
     result.extend(harness_monster_charsets(directory))
     result.extend(wizarding_catalog(directory))
+    result.extend(joseon_catalog(directory))
     result.extend(heroes_catalog(directory))
     result.extend(fantasy_people_catalog(directory))
     result.extend(modern_catalog(directory))
+    result.extend(modern_school_catalog(directory))
+    result.extend(modern_city_catalog(directory))
+    result.extend(fantasy_crowd_catalog(directory))
+    result.extend(fantasy_realms_catalog(directory))
+    result.extend(theme_crowd_catalog(directory))
     result.extend(scarloxy_people_catalog(directory))
     result.extend(undead_catalog(directory))
     result.extend(fallen_mirror_catalog(directory))
     result.extend(actor_poses_catalog(directory))
+    result.extend(astra_master_catalog(directory))
     if len({r['id'] for r in result}) != len(result):
         raise ValueError('에디터 원본 ID가 중복됐습니다')
     return result
@@ -312,6 +386,9 @@ def create(name='에디터 전체 캐릭터 원본'):
                 continue
             if entry['id'].startswith('oprn-charset-harness-monster'):
                 skipped.append(dict(assetId=entry['id'], reason='몬스터 수집 따라다니기 칩은 카탈로그에 연결돼 있고, 봉인된 20시트 걷기 원본에는 넣지 않는다'))
+                continue
+            if entry['id'] in ('easyrpg-charset-monster7', 'easyrpg-charset-monster8', 'easyrpg-charset-monster9', 'easyrpg-charset-monster10', 'easyrpg-charset-monster11', 'easyrpg-charset-monster12'):
+                skipped.append(dict(assetId=entry['id'], reason='절지류·수생·마도병기·장르 확장 몬스터 칩(Monster7~12)은 카탈로그에 연결돼 있고, 봉인된 20시트 걷기 원본에는 넣지 않는다'))
                 continue
             if entry['group'] not in WALKING_GROUPS or entry['group'] == 'Animal':
                 skipped.append(dict(assetId=entry['id'], reason='Animal은 고정한 동물 영역의 별도 실행으로 제작' if entry['group'] == 'Animal' else '문·기물·탈것은 걷는 캐릭터 원본이 아님'))

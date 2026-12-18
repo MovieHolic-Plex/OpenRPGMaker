@@ -22,7 +22,13 @@ export const FARM_ANIMAL_PRODUCT_EVERY_DAYS_MAX = 3_650;
 const CALENDAR_DAY_KEY_PATTERN = /^([1-9]\d*):(spring|summer|fall|winter):([1-9]\d*)$/;
 
 export function isWeatherKind(value: unknown): value is WeatherKind {
-  return value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog";
+  return value === "none"
+    || value === "rain"
+    || value === "storm"
+    || value === "snow"
+    || value === "fog"
+    || value === "meteor"
+    || value === "petals";
 }
 
 export function normalizeDailyWeatherConfig(value: DailyWeatherConfig | undefined): DailyWeatherConfig | undefined {

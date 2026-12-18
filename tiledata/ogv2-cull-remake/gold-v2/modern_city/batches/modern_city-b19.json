@@ -1,0 +1,250 @@
+{
+  "batchId": "modern_city-b19",
+  "tileset": "modern_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/hunter-gate.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/modern_city/batches/modern_city-b19.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/modern_city/qa/modern_city-b19",
+  "items": [
+    {
+      "id": "mc-in-r10b-hosp-vitals-bank",
+      "replacesKitId": "mc-in-r10b-hosp-vitals-bank",
+      "name": "생체 모니터 뱅크",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "수술실",
+        "중환자실"
+      ],
+      "desc": "벽에 건 심전도·산소포화도 모니터 둘과 의료 가스 콘센트 줄.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r10b-hosp-icu-pod",
+      "replacesKitId": "mc-in-r10b-hosp-icu-pod",
+      "name": "중환자실 병상(2×2)",
+      "w": 2,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "병원",
+        "병원",
+        "중환자실",
+        "침대"
+      ],
+      "desc": "등받이를 세운 병상, 인공호흡기 탑, 천장 붐에 매단 생체 모니터.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-speaker-stack",
+      "replacesKitId": "mc-in-r11-amuse-speaker-stack",
+      "name": "PA 스피커",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "라이브하우스",
+        "음향"
+      ],
+      "desc": "큰 콘과 혼 트위터가 달린 검은 스피커.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-art-plinth",
+      "replacesKitId": "mc-in-r11-art-plinth",
+      "name": "유리 큐브 좌대",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "미술관",
+        "미술관",
+        "박물관",
+        "좌대"
+      ],
+      "desc": "조명 유리 케이스 속 작은 조각.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-food-ticket-machine",
+      "replacesKitId": "mc-in-r11-food-ticket-machine",
+      "name": "라멘 식권기",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "카페·식당",
+        "라멘",
+        "식권"
+      ],
+      "desc": "사진 버튼 줄과 동전 투입구, 식권 나오는 곳.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-atm",
+      "replacesKitId": "mc-in-r11-pub-atm",
+      "name": "ATM",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "은행",
+        "ATM"
+      ],
+      "desc": "카드 투입구·키패드·화면·지폐 구멍이 있는 파랑·흰 기기.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-pub-ticket-dispenser",
+      "replacesKitId": "mc-in-r11-pub-ticket-dispenser",
+      "name": "번호표 발급기(관공서)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "공공시설",
+        "시청",
+        "번호표"
+      ],
+      "desc": "찢는 번호표, 큰 버튼, 빨간 호출 표시.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-bowling-pins",
+      "replacesKitId": "mc-in-r11-amuse-bowling-pins",
+      "name": "볼링 핀 데크",
+      "w": 1,
+      "h": 3,
+      "block": [
+        [
+          0,
+          2
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "볼링",
+        "핀"
+      ],
+      "desc": "삼각형으로 선 열 개 핀, 검은 핀세터 후드.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-amuse-mixing-desk",
+      "replacesKitId": "mc-in-r11-amuse-mixing-desk",
+      "name": "믹싱 콘솔",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "오락시설",
+        "라이브하우스",
+        "음향"
+      ],
+      "desc": "페이더 줄과 노브 띠, 빛나는 미터 브리지.",
+      "source": "today-cull"
+    },
+    {
+      "id": "mc-in-r11-home-chabudai",
+      "replacesKitId": "mc-in-r11-home-chabudai",
+      "name": "차부다이(둥근 낮은 상)",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "실내",
+        "집·아파트",
+        "집",
+        "다다미",
+        "식탁"
+      ],
+      "desc": "칠기 상판에 찻주전자·잔·센베 쟁반.",
+      "source": "today-cull"
+    }
+  ]
+}

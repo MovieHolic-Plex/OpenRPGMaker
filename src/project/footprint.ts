@@ -12,11 +12,11 @@ import type { CharacterFootprint, FootprintRect } from "./types";
 export const UNIT_FOOTPRINT: CharacterFootprint = { width: 1, height: 1 };
 
 /**
- * 축 상한. spatialPlacements 의 16보다 보수적이다 — 그 크기의 "캐릭터"가
- * 걸어다니면 경로탐색이 사실상 항상 실패한다. 건물은 안 움직이므로 상한이 다르다.
- * 면적 상한 상수는 두지 않는다: 축 8이면 최대 면적 64가 이미 여기서 파생된다.
+ * 축 상한. spatialPlacements 의 16보다 보수적이되, 3×9 거신(48×144)·10×10 초대형 고룡(160×160) 등
+ * 초대형 필드 보스 체급을 네이티브로 수용하도록 12칸까지 연다.
+ * 면적 상한 상수는 두지 않는다: 축 12이면 최대 면적 144가 이미 여기서 파생된다.
  */
-export const CHARACTER_FOOTPRINT_AXIS_MAX = 8;
+export const CHARACTER_FOOTPRINT_AXIS_MAX = 12;
 
 export const CHARACTER_SCALE_MIN = 0.25;
 export const CHARACTER_SCALE_MAX = 8;

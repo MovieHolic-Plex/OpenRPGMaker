@@ -34,6 +34,7 @@ import {
   testOpenAiCompat,
   connectOpenAiCompat,
 } from "./openAiCompatRuntime.ts";
+import { getCodexClientVersion } from "./codexClientVersion.ts";
 import { listLiveModels } from "./liveModelList.ts";
 import { adoptKeySource, currentEnvScanDecision, listKeySources } from "./detectedKeys.ts";
 import { runInstall } from "./localCliAgent/installer.ts";
@@ -386,15 +387,16 @@ export async function createOhMyPiAdapters() {
     async complete(provider, body) {
       // 호스트 직전 검사 — 차단·비허용 모델은 키를 꺼내거나 워커를 부르기 전에 거절한다(폴백 없음).
       assertOpenAiCompatModelsAllowed([{ provider, model: body?.model }]);
+      const codexClientVersion = getCodexClientVersion();
       // 로컬 CLI 엔진은 키가 없다 — 워커가 사용자의 CLI 로 한 차례 돌린다.
-      if (String(provider).startsWith("local-cli:")) return workerJson("/complete", { provider, body });
+      if (String(provider).startsWith("local-cli:")) return workerJson("/complete", { provider, body, codexClientVersion });
       const apiKey = await resolveRequestApiKey(provider);
       // 사용자 지정 엔드포인트는 워커가 주소·헤더를 알아야 모델을 만든다. 키는 apiKey 로 따로 간다.
       if (isOpenAiCompatProviderId(provider)) {
         const { endpoints } = await resolveOpenAiCompatRun([provider]);
-        return workerJson("/complete", { provider, body, apiKey, compatEndpoints: endpoints });
+        return workerJson("/complete", { provider, body, apiKey, compatEndpoints: endpoints, codexClientVersion });
       }
-      return workerJson("/complete", { provider, body, apiKey });
+      return workerJson("/complete", { provider, body, apiKey, codexClientVersion });
     },
     /** 로컬 에이전트 CLI 감지 — 워커(Bun)가 CLI 를 띄워 버전·로그인 상태만 읽는다. */
     async localAgents(body) { return workerJson("/local-agents", body ?? {}); },
@@ -491,7 +493,8 @@ export async function createOhMyPiAdapters() {
       timer.mark("worker");
       const heavy = options.heavy?.refs && Object.keys(options.heavy.refs).length ? options.heavy : null;
       const compatEndpoints = Object.keys(compat.endpoints).length ? { compatEndpoints: compat.endpoints } : {};
-      const envelope = JSON.stringify({ apiKey, providerApiKeys, codexApiKey, ...compatEndpoints, request: { ...body, provider }, ...(heavy ? { heavy: heavy.refs } : {}) });
+      const codexClientVersion = getCodexClientVersion();
+      const envelope = JSON.stringify({ apiKey, providerApiKeys, codexApiKey, codexClientVersion, ...compatEndpoints, request: { ...body, provider }, ...(heavy ? { heavy: heavy.refs } : {}) });
       timer.mark("stringify", `${Math.round(envelope.length / 1048576)}MB`);
       // 브라우저가 끊으면(중단 버튼) 그 신호를 워커까지 넘긴다 — 안 그러면 에이전트는 끝까지 돈다.
       const post = (raw) => fetch(`http://127.0.0.1:${port}/agent/run`, {
@@ -514,6 +517,17 @@ export async function createOhMyPiAdapters() {
         const missing = payload.missing.filter((hash) => typeof heavy.blobs[hash] === "string");
         timer.mark("workerMissing", `${missing.length}`);
         response = await post(missing);
+      }
+      const sentTilesetDiffs = Boolean(
+        (heavy?.refs?.tilesets && typeof heavy.blobs[heavy.refs.tilesets] === "string" && heavy.blobs[heavy.refs.tilesets].includes('"bundledTilesetDiff"'))
+        || (body.project?.tilesets && typeof body.project.tilesets === "object"
+          && Object.values(body.project.tilesets).some((entry) => entry && typeof entry === "object" && Object.prototype.hasOwnProperty.call(entry, "bundledTilesetDiff"))),
+      );
+      if (response.ok && sentTilesetDiffs && response.headers.get("X-Oprn-Tileset-Diffs") !== "1") {
+        // 번들 타일셋 차이를 되돌리지 못하는 옛 워커(stale dist-electron/ai-worker.mjs 등) — 끊고 클라이언트가 원문으로 다시 보내게 한다.
+        void response.body?.cancel().catch(() => undefined);
+        if (heavy?.refs?.tilesets) workerSentHashes.delete(heavy.refs.tilesets);
+        throw Object.assign(new Error("tileset-diffs-unsupported"), { status: 409 });
       }
       if (heavy && response.ok && response.headers.get("X-Oprn-Heavy-Refs") === "1") {
         for (const hash of Object.values(heavy.refs)) workerSentHashes.add(hash);

@@ -36,11 +36,16 @@ export function speakerNameScore(speaker: string, candidate: string): number {
   return 0;
 }
 
-/** 이름이 «사람이 아닌 목소리»인가(방송·안내·시스템). 무대 인물로 찾지 않는다. */
+/** 이름이 «사람이 아닌 목소리»인가(방송·안내·시스템). 안내원·방송인·교환원 같은 실제 인물 직함은 제외한다. */
+const HUMAN_ROLE_SPEAKER = /(?:안내|방송|전화|라디오|통신|무전)\s*(?:원|인|사|양|관|병|담당|직원|계원|위원|부장|차장|과장|국장|실장|팀장|기자|진행자|교환원|기사|요원|도우미|데스크\s*직원|반장|부원|앵커|캐스터|DJ|PD|MC)|(?:receptionist|concierge|guide|operator|broadcaster|reporter|anchor|clerk|attendant|staff)/iu;
 const NON_ACTOR_SPEAKER = /방송|안내|시스템|내레이션|나레이션|system|narrat|announce|radio|라디오|목소리|voice|전화|phone|\?\?\?/iu;
 
 export function isNonActorSpeaker(speaker: string): boolean {
-  return NON_ACTOR_SPEAKER.test(speaker);
+  const s = speaker.trim();
+  if (!s) return false;
+  if (/^[?？]+$/u.test(s)) return true;
+  if (HUMAN_ROLE_SPEAKER.test(s)) return false;
+  return NON_ACTOR_SPEAKER.test(s);
 }
 
 export type ResolveSpeakerInput = {
@@ -63,16 +68,18 @@ export function resolveSpeakerActor(input: ResolveSpeakerInput): string | null {
   if (!speaker) {
     return input.currentEventId && input.visible.some((v) => v.id === input.currentEventId) ? input.currentEventId : null;
   }
-  if (isNonActorSpeaker(speaker)) return null;
-  const playerScore = Math.max(0, ...input.playerNames.map((n) => speakerNameScore(speaker, n)));
+  const nonActor = isNonActorSpeaker(speaker);
+  if (nonActor && /^[?？]+$/u.test(speaker)) return null;
+  const playerScore = nonActor ? 0 : Math.max(0, ...input.playerNames.map((n) => speakerNameScore(speaker, n)));
   let best: { id: string; score: number; tie: number } | null = null;
   for (const v of input.visible) {
     const score = Math.max(0, ...v.names.map((n) => speakerNameScore(speaker, n)));
-    if (score === 0) continue;
+    if (score === 0 || (nonActor && score < 3)) continue;
     const near = input.player ? Math.abs(v.x - input.player.x) + Math.abs(v.y - input.player.y) : 0;
     const tie = (v.id === input.currentEventId ? 0 : 1000) + near;
     if (!best || score > best.score || (score === best.score && tie < best.tie)) best = { id: v.id, score, tie };
   }
+  if (nonActor) return best?.id ?? null;
   if (playerScore >= 2 && (!best || playerScore >= best.score)) return PLAYER_ACTOR;
   if (best) return best.id;
   if (playerScore > 0) return PLAYER_ACTOR;

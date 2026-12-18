@@ -1,0 +1,833 @@
+{
+  "schema": "oprn-city-audit-borderline/1",
+  "date": "2026-12-07",
+  "model": "gemini-4-hydrogen-medium",
+  "unitCount": 55,
+  "items": [
+    {
+      "code": "B01-028",
+      "tilesetId": "modern_campus",
+      "kitId": "mc-shrub",
+      "variants": [
+        "mc-shrub"
+      ],
+      "name": "둥근 회양목",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "명암은 무난하나 중앙 십자 경계가 어색해 보이는 둥근 회양목"
+    },
+    {
+      "code": "B02-151",
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-neon-synth-bar-counter",
+      "variants": [
+        "cp-v1-in-neon-synth-bar-counter"
+      ],
+      "name": "네온 언더글로우 신스바 카운터",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 바 카운터 구도와 네온 언더글로우는 양호하나 소품·표면 질감이 다소 단순함"
+    },
+    {
+      "code": "B02-157",
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-bouncer-velvet-barrier",
+      "variants": [
+        "cp-v1-in-bouncer-velvet-barrier"
+      ],
+      "name": "크롬 VIP 바운서 벨벳 차단봉",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 기단과 벨벳 로프 형태는 식별되나 기둥 질감과 금속 광택 표현이 다소 단순함"
+    },
+    {
+      "code": "B02-160",
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-blade-server-rack",
+      "variants": [
+        "cp-v1-in-blade-server-rack"
+      ],
+      "name": "고밀도 블레이드 서버 랙 타워",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 상단면과 블레이드 서버 LED 배열은 깔끔하나 외함 표면 질감이 다소 평면적이고 단조로움"
+    },
+    {
+      "code": "B02-161",
+      "tilesetId": "cyberpunk_city",
+      "kitId": "cp-v1-in-cooling-cryo-tower",
+      "variants": [
+        "cp-v1-in-cooling-cryo-tower"
+      ],
+      "name": "액체질소 서버 냉각 타워",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 입체감과 액체질소 발광 튜브는 양호하나 외함 프레임 음영이 다소 단순함"
+    },
+    {
+      "code": "B03-024",
+      "tilesetId": "steampunk_city",
+      "kitId": "sp-coal-bunker",
+      "variants": [
+        "sp-coal-bunker"
+      ],
+      "name": "석탄 상자(리벳 철판 통, 위에서 석탄이 보인다)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 상자 구조와 삽은 보이나 내부 석탄 덩어리 질감이 단조롭고 흩어진 점 위주임"
+    },
+    {
+      "code": "B03-030",
+      "tilesetId": "steampunk_city",
+      "kitId": "sp-pillar-box",
+      "variants": [
+        "sp-pillar-box"
+      ],
+      "name": "빨강 무쇠 우체통(둥근 기둥, 넓은 둥근 뚜껑이 위에서 보인다)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "우체통 형태와 3/4 윗면은 있으나 몸통 명암이 2톤으로 단조롭고 외곽선이 지나치게 어두움"
+    },
+    {
+      "code": "B03-053",
+      "tilesetId": "steampunk_city",
+      "kitId": "sp-coal-bin",
+      "variants": [
+        "sp-coal-bin"
+      ],
+      "name": "무쇠 석탄 통(안이 보인다)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "무쇠 리벳 통 구조는 무난하나 내부 석탄 덩어리 질감이 어둡고 단조로움"
+    },
+    {
+      "code": "B03-063",
+      "tilesetId": "steampunk_city",
+      "kitId": "sp-bookshelf",
+      "variants": [
+        "sp-bookshelf"
+      ],
+      "name": "책장",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "책장 상단 윗면과 책 배색은 무난하나 상단 우측 책이 틀 밖으로 2px 삐져나오고 질감이 다소 단조로움"
+    },
+    {
+      "code": "B04-029",
+      "tilesetId": "steampunk_city",
+      "kitId": "sp-v4-picnic-table-pair",
+      "variants": [
+        "sp-v4-picnic-table-pair"
+      ],
+      "name": "구내식당 야외 목재 테이블·벤치 쌍",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "이름은 테이블·벤치 쌍이나 형태가 단순한 벤치 2개로 보이며 등받이 소품 픽셀이 다소 어색함"
+    },
+    {
+      "code": "B08-147",
+      "tilesetId": "modern_city",
+      "kitId": "mc-c-elev-car-door",
+      "variants": [
+        "mc-c-elev-car-door"
+      ],
+      "name": "엘리베이터 스틸 도어",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "unreadable_or_broken"
+      ],
+      "reason": "금속 질감은 양호하나 1타일 폭으로 우측 층수 표시기와 문짝이 잘려 있어 단독 도어로 쓰기 애매함"
+    },
+    {
+      "code": "B10-008",
+      "tilesetId": "modern_city",
+      "kitId": "mc-in-r10-dept-perfume-wall",
+      "variants": [
+        "mc-in-r10-dept-perfume-wall"
+      ],
+      "name": "향수 브랜드 벽",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "내부 조명과 향수병 표현은 준수하나 윗면 깊이가 얇아 정면 입면도에 가까움"
+    },
+    {
+      "code": "B10-015",
+      "tilesetId": "modern_city",
+      "kitId": "mc-in-r10-train-luggage-rack",
+      "variants": [
+        "mc-in-r10-train-luggage-rack"
+      ],
+      "name": "선반·광고 액자",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "상단 선반 깊이감은 있으나 하단 광고 액자 3종이 평면적이고 구성이 다소 어색함"
+    },
+    {
+      "code": "B10-057",
+      "tilesetId": "modern_city",
+      "kitId": "mc-in-r11-shop-drug-gondola",
+      "variants": [
+        "mc-in-r11-shop-drug-gondola"
+      ],
+      "name": "드럭스토어 곤돌라",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "flat_code_dot"
+      ],
+      "reason": "3/4 상단 선반은 있으나 진열된 상품이 다소 단순한 사각 블록 형태임"
+    },
+    {
+      "code": "B10-068",
+      "tilesetId": "modern_city",
+      "kitId": "mc-in-r11-pub-ticket-dispenser",
+      "variants": [
+        "mc-in-r11-pub-ticket-dispenser"
+      ],
+      "name": "번호표 발급기(관공서)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "flat_code_dot"
+      ],
+      "reason": "3/4 상단 구조는 있으나 B10-045 대비 면 분할과 명암 디테일이 다소 단순함"
+    },
+    {
+      "code": "B13-149",
+      "tilesetId": "jp_city",
+      "kitId": "jp-bldg-f-kaki-gate-roofed",
+      "variants": [
+        "jp-bldg-f-kaki-gate-roofed"
+      ],
+      "name": "지붕 얹은 나무 대문",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "baked_ground_bg"
+      ],
+      "reason": "기와 지붕과 나무 대문 디테일은 좋으나 열린 문 안쪽에 불투명 잔디와 디딤돌 배경이 박혀 있음"
+    },
+    {
+      "code": "B15-010",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-kitchen-stove",
+      "variants": [
+        "jp-in-kitchen-stove"
+      ],
+      "name": "가스대·후드",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 시점과 금속 음영은 양호하나 가스레인지 상판 화구 묘사가 단순한 중급 수준"
+    },
+    {
+      "code": "B15-042",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-sh-bread-table",
+      "variants": [
+        "jp-in-sh-bread-table"
+      ],
+      "name": "빵 매대",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 경사 진열대 구조는 양호하나 빵 군집 묘사가 다소 뭉개져 보이는 중급 수준"
+    },
+    {
+      "code": "B15-044",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-sh-book-table",
+      "variants": [
+        "jp-in-sh-book-table"
+      ],
+      "name": "평대(서점)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "flat_code_dot"
+      ],
+      "reason": "평대 위 책 더미의 3/4 배치는 읽히나 하단 초록 가구 면이 다소 단조로운 중급 에셋"
+    },
+    {
+      "code": "B15-048",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-sh-flower-buckets",
+      "variants": [
+        "jp-in-sh-flower-buckets"
+      ],
+      "name": "꽃 양동이 계단",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "계단식 3/4 배치와 꽃 양동이 형태는 읽히나 반복 패턴이 다소 거친 중급 에셋"
+    },
+    {
+      "code": "B15-057",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-sh-dispense-counter",
+      "variants": [
+        "jp-in-sh-dispense-counter"
+      ],
+      "name": "조제대",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "flat_code_dot"
+      ],
+      "reason": "3/4 상판과 막자사발 배치는 읽히나 약병과 서랍 음영이 다소 단순한 중급 조제대"
+    },
+    {
+      "code": "B15-059",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-sh-paper-table",
+      "variants": [
+        "jp-in-sh-paper-table"
+      ],
+      "name": "포장지 작업대",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "flat_code_dot"
+      ],
+      "reason": "포장지 롤의 원통 음영은 있으나 녹색 작업대 몸체가 다소 평면적인 중급 에셋"
+    },
+    {
+      "code": "B15-070",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-sc-desk-n",
+      "variants": [
+        "jp-in-sc-desk-n"
+      ],
+      "name": "학생 책상·의자(북향)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 배치는 읽히나 측면 테두리가 두껍고 상판 목재 질감이 다소 단순한 중급 책상·의자"
+    },
+    {
+      "code": "B15-103",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-st-roof-pillar",
+      "variants": [
+        "jp-in-st-roof-pillar"
+      ],
+      "name": "승강장 지붕 기둥",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "기둥 원통 음영은 양호하나 하단 받침대의 어두운 외곽선이 다소 두꺼운 중급 에셋"
+    },
+    {
+      "code": "B15-134",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-ug-panel",
+      "variants": [
+        "jp-in-ug-panel"
+      ],
+      "name": "배전반",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "flat_code_dot"
+      ],
+      "reason": "상단 3/4 면과 경고 표지·녹 얼룩은 있으나 외곽선이 두껍고 면이 다소 평면적인 중급 배전반"
+    },
+    {
+      "code": "B16-002",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-hp-bed-rusty",
+      "variants": [
+        "jp-in-hp-bed-rusty"
+      ],
+      "name": "녹슨 병원 침대",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 침대 구도와 녹 디테일은 있으나 매트리스 면 처리가 다소 단조로움"
+    },
+    {
+      "code": "B16-015",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-as-desk-dusty-n",
+      "variants": [
+        "jp-in-as-desk-dusty-n"
+      ],
+      "name": "먼지 쌓인 학생 책상·의자(북향)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 책상·의자 구도는 갖췄으나 양옆 부유 1px 픽셀과 단순한 상판 음영이 아쉬움"
+    },
+    {
+      "code": "B16-020",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-as-window-broken",
+      "variants": [
+        "jp-in-as-window-broken"
+      ],
+      "name": "깨진 학교 창",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "깨진 유리와 덩굴 묘사는 있으나 창틀과 유리 반사가 단순한 코드도트 스타일"
+    },
+    {
+      "code": "B16-022",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-as-stairs-up-broken",
+      "variants": [
+        "jp-in-as-stairs-up-broken"
+      ],
+      "name": "부서진 콘크리트 계단(올라가는)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "계단 원근과 파손 묘사는 있으나 단차가 단순 가로 띠로 처리되어 다소 단조로움"
+    },
+    {
+      "code": "B16-027",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-as-leaves",
+      "variants": [
+        "jp-in-as-leaves"
+      ],
+      "name": "낙엽",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "바닥 낙엽 데칼로 쓰일 수 있으나 개별 잎 형태가 단순 픽셀 조각 수준임"
+    },
+    {
+      "code": "B16-034",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-cs-work-light",
+      "variants": [
+        "jp-in-cs-work-light"
+      ],
+      "name": "작업등 스탠드",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "상단 조명 헤드는 무난하나 직선 기둥과 삼각대 다리가 다소 빈약함"
+    },
+    {
+      "code": "B16-036",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-cs-stairs-up-bare",
+      "variants": [
+        "jp-in-cs-stairs-up-bare"
+      ],
+      "name": "콘크리트 계단(올라가는, 난간 없음)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "계단 원근과 질감은 있으나 단차가 단순 가로 띠로 처리되어 다소 단조로움"
+    },
+    {
+      "code": "B16-066",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-am-rhythm",
+      "variants": [
+        "jp-in-am-rhythm"
+      ],
+      "name": "리듬 게임(북)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "리듬 게임 북 형태는 읽히나 상단부 가로 줄무늬가 단순 코드도트 느낌임"
+    },
+    {
+      "code": "B16-067",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-am-racing",
+      "variants": [
+        "jp-in-am-racing"
+      ],
+      "name": "레이싱 게임 좌석",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "3/4 좌석과 화면 구도는 양호하나 재질 음영이 다소 단순함"
+    },
+    {
+      "code": "B16-073",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-kr-mirror-ball",
+      "variants": [
+        "jp-in-kr-mirror-ball"
+      ],
+      "name": "미러볼",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "미러볼 구체 명암은 있으나 주변 1px 반짝임 점과 직선 줄이 다소 단순함"
+    },
+    {
+      "code": "B16-108",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-hs-iv-stand",
+      "variants": [
+        "jp-in-hs-iv-stand"
+      ],
+      "name": "링거 걸이(점적 스탠드)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "바퀴와 수액팩 구성은 갖췄으나 직선 기둥과 단순 팩 형태가 다소 코드도트스러움"
+    },
+    {
+      "code": "B16-111",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-hs-exam-stool",
+      "variants": [
+        "jp-in-hs-exam-stool"
+      ],
+      "name": "진찰용 회전 의자",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "좌석 쿠션 명암은 좋으나 하단 1px 다리 표현이 빈약함"
+    },
+    {
+      "code": "B16-113",
+      "tilesetId": "jp_city",
+      "kitId": "jp-in-hs-vitals-monitor",
+      "variants": [
+        "jp-in-hs-vitals-monitor"
+      ],
+      "name": "생체 정보 모니터 스탠드",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "모니터 파형과 상부 입체감은 있으나 기둥과 바퀴가 다소 코드도트스러움"
+    },
+    {
+      "code": "B17-007",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-post-box",
+      "variants": [
+        "jp-prop-post-box"
+      ],
+      "name": "우체통",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "윗면과 색채 윤곽은 있으나 하단 받침·그림자 처리가 다소 투박한 B-급 우체통"
+    },
+    {
+      "code": "B17-029",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-neon-stack-0",
+      "variants": [
+        "jp-prop-neon-stack-0"
+      ],
+      "name": "세로 간판 적층 · 1번",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "한자 간판 프레임은 선명하나 3/4 측면 깊이 없이 얇은 기둥에 2D 정면 적층된 형태"
+    },
+    {
+      "code": "B17-030",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-neon-stack-1",
+      "variants": [
+        "jp-prop-neon-stack-1"
+      ],
+      "name": "세로 간판 적층 · 2번",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "한자 간판 프레임은 선명하나 3/4 측면 깊이 없이 얇은 기둥에 2D 정면 적층된 형태"
+    },
+    {
+      "code": "B17-031",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-neon-stack-2",
+      "variants": [
+        "jp-prop-neon-stack-2"
+      ],
+      "name": "세로 간판 적층 · 3번",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "한자 간판 프레임은 선명하나 3/4 측면 깊이 없이 얇은 기둥에 2D 정면 적층된 형태"
+    },
+    {
+      "code": "B17-032",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-neon-stack-3",
+      "variants": [
+        "jp-prop-neon-stack-3"
+      ],
+      "name": "세로 간판 적층 · 4번",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "한자 간판 프레임은 선명하나 3/4 측면 깊이 없이 얇은 기둥에 2D 정면 적층된 형태"
+    },
+    {
+      "code": "B17-037",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-lamp-post",
+      "variants": [
+        "jp-prop-lamp-post"
+      ],
+      "name": "주오도리식 가로등",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "기둥과 받침 음영은 깔끔하나 상단 램프 지지대가 2D 정면으로 납작한 B-급 가로등"
+    },
+    {
+      "code": "B17-044",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-tin-stall-0",
+      "variants": [
+        "jp-prop-tin-stall-0"
+      ],
+      "name": "함석지붕 시장 점포 · 1번",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "함석지붕·노렌·제등 구성은 갖췄으나 진열 상품 표현과 하단 점선이 투박한 B-급 시장 점포"
+    },
+    {
+      "code": "B17-045",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-tin-stall-1",
+      "variants": [
+        "jp-prop-tin-stall-1"
+      ],
+      "name": "함석지붕 시장 점포 · 2번",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "함석지붕·노렌·제등 구성은 갖췄으나 진열 상품 표현과 하단 점선이 투박한 B-급 시장 점포 2번"
+    },
+    {
+      "code": "B17-046",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-tin-stall-2",
+      "variants": [
+        "jp-prop-tin-stall-2"
+      ],
+      "name": "함석지붕 시장 점포 · 3번",
+      "role": "building",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "천막 지붕·노렌·제등 구성은 갖췄으나 병·캔 사각 채우기와 하단 점선이 투박한 B-급 시장 점포 3번"
+    },
+    {
+      "code": "B17-056",
+      "tilesetId": "jp_city",
+      "kitId": "jp-prop-catenary-pole",
+      "variants": [
+        "jp-prop-catenary-pole"
+      ],
+      "name": "철도 가선 H형 기둥",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "perspective_2d"
+      ],
+      "reason": "금속 질감 음영은 있으나 가로대가 2D 정면으로 납작한 B-급 철도 가선 기둥"
+    },
+    {
+      "code": "B18-053",
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-mark-tomare-n",
+      "variants": [
+        "jp-road-mark-tomare-n"
+      ],
+      "name": "노면 止まれ (북행 차량이 읽는 방향)",
+      "role": "terrain",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "노면 표시용 투명 배경 데칼로서 가독성은 좋으나 단색 평면 비트맵이라 질감·마모 디테일이 없음"
+    },
+    {
+      "code": "B18-054",
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-mark-tomare-e",
+      "variants": [
+        "jp-road-mark-tomare-e"
+      ],
+      "name": "노면 止まれ (동행 차량이 읽는 방향)",
+      "role": "terrain",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "노면 표시용 투명 배경 데칼로서 가독성은 좋으나 단색 평면 비트맵이라 질감·마모 디테일이 없음"
+    },
+    {
+      "code": "B18-055",
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-mark-tomare-s",
+      "variants": [
+        "jp-road-mark-tomare-s"
+      ],
+      "name": "노면 止まれ (남행 차량이 읽는 방향)",
+      "role": "terrain",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "노면 표시용 투명 배경 데칼로서 가독성은 좋으나 단색 평면 비트맵이라 질감·마모 디테일이 없음"
+    },
+    {
+      "code": "B18-056",
+      "tilesetId": "jp_city",
+      "kitId": "jp-road-mark-tomare-w",
+      "variants": [
+        "jp-road-mark-tomare-w"
+      ],
+      "name": "노면 止まれ (서행 차량이 읽는 방향)",
+      "role": "terrain",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "노면 표시용 투명 배경 데칼로서 가독성은 좋으나 단색 평면 비트맵이라 질감·마모 디테일이 없음"
+    },
+    {
+      "code": "B19-013",
+      "tilesetId": "jp_city",
+      "kitId": "jp-tram-wire-h",
+      "variants": [
+        "jp-tram-wire-h"
+      ],
+      "name": "노면전차 가선(가로)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "low_craft_texture"
+      ],
+      "reason": "기능적인 노면전차 가로 가선 오버레이지만 단순 2줄 직선이라 질감과 입체감이 약함"
+    },
+    {
+      "code": "B19-027",
+      "tilesetId": "jp_city",
+      "kitId": "jp-subway-stairs-down",
+      "variants": [
+        "jp-subway-stairs-down"
+      ],
+      "name": "내려가는 계단(승강장으로)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "baked_ground_bg"
+      ],
+      "reason": "계단 입체감은 무난하나 양옆 콘코스 바닥 타일이 배경에 구워져 있음"
+    },
+    {
+      "code": "B19-028",
+      "tilesetId": "jp_city",
+      "kitId": "jp-subway-stairs-up",
+      "variants": [
+        "jp-subway-stairs-up"
+      ],
+      "name": "올라가는 계단(지상 출구)",
+      "role": "prop",
+      "verdict": "BORDERLINE",
+      "defects": [
+        "baked_ground_bg"
+      ],
+      "reason": "안내 표지와 계단 음영은 깔끔하나 양옆 콘코스 바닥 타일이 고정 구워져 있음"
+    }
+  ]
+}

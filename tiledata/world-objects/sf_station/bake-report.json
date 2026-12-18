@@ -1,0 +1,33 @@
+{
+  "world": "sf_station",
+  "dry": false,
+  "categories": [
+    "orbital-biodome-xeno-hydro-forest-ecosystem"
+  ],
+  "gate": {
+    "bundle_open": 165,
+    "owner_waiver": {
+      "batch": "owner-sf-station-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 165
+    }
+  },
+  "kits_before": 708,
+  "kits_after": 756,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 330,
+  "tileGroups_added": 1,
+  "tiles_before": 5097,
+  "tiles_after": 6523,
+  "cells_baked": 1426,
+  "sheet_size_before": [
+    768,
+    1712
+  ],
+  "sheet_size_after": [
+    768,
+    2176
+  ],
+  "prior_tiles_changed": 0
+}

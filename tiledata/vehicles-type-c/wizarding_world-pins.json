@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "waiverBatch": "owner-vehicles-type-c-all-worlds-2026-12-14",
+  "cells": {
+    "wz:vehC:upper:P:5f8c188ec837af9f4547fc58": 8714,
+    "wz:vehC:upper:P:3fdeab9d9013d3830707790a": 8715,
+    "wz:vehC:upper:P:f424bdbb43b52f30e5547aad": 8716,
+    "wz:vehC:upper:P:1797061d88ace4f9e4efb7f8": 8717,
+    "wz:vehC:upper:P:f4d886a46630c45411debc75": 8718,
+    "wz:vehC:lower:S:a90070a3e629a6fafa7e5eec": 8719,
+    "wz:vehC:lower:S:a5cd35bc91cf6b7df0c0920f": 8720,
+    "wz:vehC:lower:S:0d972f89d6be0814a3e3ee23": 8721,
+    "wz:vehC:lower:S:08aa90d88cb3e04a06371087": 8722,
+    "wz:vehC:lower:S:1890e0bbe6568e4d3cae70ce": 8723,
+    "wz:vehC:upper:P:cdf5c2b9f4e301c5839b0a7f": 8724,
+    "wz:vehC:upper:P:e2d28cee6e4fd3030b3f6a30": 8725,
+    "wz:vehC:upper:P:d0be9cd50c0a138df11b8fc1": 8726,
+    "wz:vehC:upper:P:e4c689c22d12d4d6403f6aae": 8727,
+    "wz:vehC:upper:P:241316e064c3e16fddc7bea1": 8728,
+    "wz:vehC:lower:S:1cb92b0b713b802efc9e7e0c": 8729,
+    "wz:vehC:lower:S:da075ae420424beadcdf5eac": 8730,
+    "wz:vehC:lower:S:1716240928c86c2d2d9deaa5": 8731,
+    "wz:vehC:lower:S:3173dd73503a142a6b6f8824": 8732,
+    "wz:vehC:lower:S:4fa45560488c9442b4e21cb0": 8733
+  }
+}

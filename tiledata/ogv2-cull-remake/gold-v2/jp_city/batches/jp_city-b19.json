@@ -1,0 +1,274 @@
+{
+  "batchId": "jp_city-b19",
+  "tileset": "jp_city",
+  "paletteAbs": "harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/pieces",
+  "scriptPath": "tiledata/ogv2-cull-remake/gold-v2/jp_city/batches/jp_city-b19.py",
+  "qaDir": "tiledata/ogv2-cull-remake/gold-v2/jp_city/qa/jp_city-b19",
+  "items": [
+    {
+      "id": "jp-in-sx-extinguisher",
+      "replacesKitId": "jp-in-sx-extinguisher",
+      "name": "소화기(받침 위)",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "복도",
+        "소화기",
+        "消火器"
+      ],
+      "desc": "빨간 소화기 — 위에서 보이는 둥근 어깨와 검은 손잡이 꼭지, 몸통을 타고 내려오는 검은 호스, 발밑 작은 철판 받침.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sx-mop-bucket",
+      "replacesKitId": "jp-in-sx-mop-bucket",
+      "name": "청소 양동이와 대걸레",
+      "w": 1,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ]
+      ],
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "복도",
+        "청소",
+        "掃除"
+      ],
+      "desc": "파란 플라스틱 청소 양동이 — 위에서 둥근 테 속에 회색 물이 보이고, 대걸레 실 뭉치가 물에 잠겨 나무 자루가 비스듬히 솟는다. 손잡이 철사.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sx-art-display",
+      "replacesKitId": "jp-in-sx-art-display",
+      "replacesSpecId": "sx-art-display",
+      "name": "미술 작품 전시 선반",
+      "w": 2,
+      "h": 2,
+      "kind": "wall",
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "복도",
+        "미술실",
+        "전시"
+      ],
+      "desc": "낮은 나무 전시 선반 2칸 — 윗면에 학생 작품: 갈색 점토 항아리, 하늘색 유약 꽃병, 쌓아 올린 추상 점토 조각, 작은 흰 이름 카드(글자 없음). 아래 칸에 작품 접시.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sx-drum-kit",
+      "replacesKitId": "jp-in-sx-drum-kit",
+      "name": "드럼 세트",
+      "w": 2,
+      "h": 2,
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "음악실",
+        "경음악부",
+        "악기"
+      ],
+      "desc": "남향 드럼 세트 — 뒤 둥근 의자, 가운데 큰 베이스 드럼(빨간 몸통·흰 앞 막), 그 위 탐 둘, 왼쪽 스네어와 하이햇, 오른쪽 플로어 탐과 금빛 심벌. 북 윗면은 모두 흰 타원으로 보인다.",
+      "source": "today-cull"
+    },
+    {
+      "id": "jp-in-sx-hall-bench",
+      "replacesKitId": "jp-in-sx-hall-bench",
+      "replacesSpecId": "sx-hall-bench",
+      "name": "복도 나무 긴 의자",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "복도",
+        "현관",
+        "벤치"
+      ],
+      "desc": "복도 나무 긴 의자 2칸(등받이 없음) — 위에서 보이는 널 세 장(결·틈)과 앞 모서리, 양끝 굵은 나무 다리와 가로대.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sx-roof-bench",
+      "replacesKitId": "jp-in-sx-roof-bench",
+      "replacesSpecId": "sx-roof-bench",
+      "name": "옥상 벤치(바랜 널·쇠 틀)",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "옥상",
+        "屋上",
+        "벤치"
+      ],
+      "desc": "옥상 벤치 2칸 — 비바람에 바랜 회갈색 널 네 장(윗면, 틈과 얼룩), 양끝 녹슨 쇠 틀 팔걸이, 쇠 다리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sx-umbrella-rack",
+      "replacesKitId": "jp-in-sx-umbrella-rack",
+      "replacesSpecId": "sx-umbrella-rack",
+      "name": "昇降口 긴 우산꽂이",
+      "w": 2,
+      "h": 2,
+      "kind": "floor",
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "현관",
+        "昇降口",
+        "우산"
+      ],
+      "desc": "昇降口의 긴 쇠 우산꽂이 2칸 — 위에서 보이는 칸 격자(2줄×7칸)의 어두운 구멍, 몇 칸에 접은 우산(남색·빨강·투명·초록)이 꽂혀 손잡이가 솟는다. 아래 쇠 다리.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-sx-trophy-case",
+      "replacesKitId": "jp-in-sx-trophy-case",
+      "replacesSpecId": "sx-trophy-case",
+      "name": "트로피 유리 진열장",
+      "w": 2,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "학교",
+        "学校",
+        "school",
+        "복도",
+        "현관",
+        "트로피"
+      ],
+      "desc": "부활동 트로피 진열장 2칸 — 짙은 나무 윗면, 유리 두 칸 속 선반 2단에 금·은 트로피와 상패·메달, 유리에 비스듬한 반사, 아래 나무 문 받침장.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-tokonoma",
+      "replacesKitId": "jp-in-tokonoma",
+      "replacesSpecId": "tokonoma",
+      "name": "도코노마(床の間)",
+      "w": 2,
+      "h": 3,
+      "kind": "wall",
+      "tags": [
+        "화실",
+        "손님방",
+        "장식"
+      ],
+      "desc": "족자와 꽃병이 놓인 도코노마 2×1 — 인방과 도코바시라 사이 흙벽, 족자(둥근 먹 그림)·걸이막대, 낮은 마루 단 위 푸른 꽃병과 꽃가지. 벽 두 줄 전체.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "jp-in-trash-bins",
+      "replacesKitId": "jp-in-trash-bins",
+      "replacesSpecId": "trash-bins",
+      "name": "분리수거함",
+      "w": 1,
+      "h": 1,
+      "kind": "floor",
+      "tags": [
+        "부엌"
+      ],
+      "desc": "분리수거용 쓰레기통 세 개(파랑·초록·노랑 뚜껑). 부엌 구석에 놓는다.",
+      "source": "prev-interior",
+      "block": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ]
+}

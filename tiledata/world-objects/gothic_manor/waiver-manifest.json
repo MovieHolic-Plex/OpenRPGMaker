@@ -1,0 +1,2105 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-gothic-manor-gm01-gm04-2026-12-11 (350 Carbon Medium 1-pass gothic_manor sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-chr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-chr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-buf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-buf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-cnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-crt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-crt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-wnc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-wnc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-fnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-scr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-scr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-urn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-urn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b01/pieces/gm-w01-din-rug.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-din-rug"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-sof.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-sof"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-chs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-chs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-tea.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-tea"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-fpl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-fpl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-mir.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-mir"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-arm.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-arm"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-lmp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-cbt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-cbt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-pok.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-pok"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b02/pieces/gm-w01-sal-end.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-sal-end"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-shf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-shf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-dsk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-dsk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-glb.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-glb"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-lad.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-lad"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-lct.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-lct"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-pil.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-pil"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-cab.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-cab"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-chr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-chr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b03/pieces/gm-w01-lib-lmp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-lib-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-can.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-can"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-van.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-van"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-wdr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-wdr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-chs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-chs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-man.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-man"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-crb.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-crb"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-wsh.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-wsh"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-hgr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-hgr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-nst.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-nst"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b04/pieces/gm-w01-bed-tub.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-bed-tub"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-prt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-prt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-lnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-lnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-vit.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-vit"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-bst.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-bst"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-eas.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-eas"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-st1.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-st1"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-bnc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-tax.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-tax"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-arm.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-arm"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b05/pieces/gm-w01-gal-urn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-gal-urn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-pno.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-pno"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-hrp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-hrp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-cel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-cel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-grm.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-grm"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-std.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-std"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-vln.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-vln"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-box.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-box"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-bnc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-met.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-met"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b06/pieces/gm-w01-mus-org.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-mus-org"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-stv.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-stv"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-cop.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-cop"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-csk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-csk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-rck.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-rck"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-shf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-shf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-ice.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-ice"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-snk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-snk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-ham.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-ham"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b07/pieces/gm-w01-kit-crt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-kit-crt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-ros.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-ros"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-plm.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-plm"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-bnk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-trr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-trr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-fnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-cag.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-cag"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-bnc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-orc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-orc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b08/pieces/gm-w01-cns-can.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-cns-can"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-clk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-clk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-arm.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-arm"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-cnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-cns.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-cns"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-crp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-crp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-umb.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-umb"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-bnr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-scn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-scn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-tel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-tel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b09/pieces/gm-w01-hal-bnc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-hal-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-stn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-stn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-cur.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-cur"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-crs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-crs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-stg.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-stg"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-tap.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-tap"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-win.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-win"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-clk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-clk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-shf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-shf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-key.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-key"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm01_victorian_manor_salon/gm01_b10/pieces/gm-w01-wll-drp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm01_victorian_manor_salon/gm-w01-wll-drp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-alt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-alt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-org.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-org"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-cnf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-cnf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-ros.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-ros"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-scr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-scr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-thn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-thn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-rlq.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-rlq"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-bpt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-bpt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-inc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-inc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b01/pieces/gm-w02-cth-bnr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cth-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-lng.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-lng"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-plp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-plp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-fnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-vot.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-vot"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-lct.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-lct"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-col.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-col"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-off.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-off"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-bel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-bel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-cnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b02/pieces/gm-w02-pew-rug.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-pew-rug"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-cof.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-cof"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-sar.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-sar"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-opn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-opn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-nch.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-nch"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-gat.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-gat"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-brz.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-brz"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-urn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-urn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-plt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-plt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-dor.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-dor"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b03/pieces/gm-w02-crp-lnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-crp-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-ang.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-ang"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-grg.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-grg"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-crs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-crs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-obe.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-obe"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-mau.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-mau"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-tmb.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-tmb"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-til.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-til"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-rep.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-rep"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-flw.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-flw"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b04/pieces/gm-w02-cem-urn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-cem-urn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-gat.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-gat"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-fen.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-fen"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-lmp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-shv.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-shv"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-bar.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-bar"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-shd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-shd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-bnc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-bel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-bel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-pil.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-pil"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b05/pieces/gm-w02-grd-sgn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-grd-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-wal.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-wal"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-pil.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-pil"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-alt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-alt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-cag.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-cag"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-chn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-chn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-bar.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-bar"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-pil2.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-pil2"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-cnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-bed.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-bed"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b06/pieces/gm-w02-oss-grt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-oss-grt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-fly.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-fly"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-spi.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-spi"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-bel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-bel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-gtw.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-gtw"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-bal.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-bal"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-grg.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-grg"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-str.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-str"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-col.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-col"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-win.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-win"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b07/pieces/gm-w02-arc-lan.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arc-lan"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-swd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-swd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-shd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-shd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-hly.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-hly"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-xbo.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-xbo"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-stk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-stk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-whp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-whp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-can.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-can"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-bnr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-man.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-man"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b08/pieces/gm-w02-arm-grl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-arm-grl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-brg.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-brg"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-arc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-arc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-pnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-pnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-ang.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-ang"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-wal.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-wal"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-fnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-wel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-wel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-rub.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-rub"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-col.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-col"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b09/pieces/gm-w02-rui-pit.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-rui-pit"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-fog.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-fog"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-ptl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-ptl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-crk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-crk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-bld.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-bld"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-cnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-fth.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-fth"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-lvs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-lvs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-grv.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-grv"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-web.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-web"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm02_crypt_cathedral_cemetery/gm02_b10/pieces/gm-w02-dec-pdl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm02_crypt_cathedral_cemetery/gm-w02-dec-pdl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-shf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-shf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-vat.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-vat"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-dst.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-dst"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-scl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-scl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-frn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-frn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-mic.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-mic"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-jar.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-jar"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-mrt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-mrt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b01/pieces/gm-w03-alc-tes.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-alc-tes"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-alt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-alt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-orb.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-orb"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-bks.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-bks"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-brz.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-brz"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-mir.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-mir"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-cnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-cnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-bwl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-bwl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-shf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-shf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b02/pieces/gm-w03-occ-stf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-occ-stf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-thr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-thr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-fnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-bnr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-bnr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-dai.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-dai"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-brz.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-brz"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-chs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-chs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-cup.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-cup"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-crw.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-crw"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b03/pieces/gm-w03-vmp-prf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-vmp-prf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-ger.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-ger"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-pnd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-pnd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-fac.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-fac"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-mec.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-mec"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-ast.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-ast"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-wgt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-wgt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-bnk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-bel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-bel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-lvr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-lvr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b04/pieces/gm-w03-clk-oil.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-clk-oil"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-skl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-skl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-cab.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-cab"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-dol.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-dol"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-owl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-owl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-but.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-but"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-mum.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-mum"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-msk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-msk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-glv.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-glv"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-hrs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-hrs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b05/pieces/gm-w03-cur-aut.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-cur-aut"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-irn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-irn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-rck.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-rck"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-brz.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-brz"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-stk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-stk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-chn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-chn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-wll.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-wll"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-bal.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-bal"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-cag.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-cag"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b06/pieces/gm-w03-dun-trc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dun-trc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-bnk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-bnk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-mlt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-mlt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-kit.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-kit"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-map.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-map"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-rck.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-rck"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-trp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-trp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-ltn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-ltn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-dmy.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-dmy"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-hrb.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-hrb"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b07/pieces/gm-w03-hnt-chs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-hnt-chs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-tel.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-tel"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-lun.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-lun"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-tbl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-tbl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-arm.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-arm"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-chr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-chr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-snd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-snd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-clk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-clk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-shf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-shf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-lmp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b08/pieces/gm-w03-ast-rug.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-ast-rug"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-shf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-shf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-saf.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-saf"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-lvr.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-lvr"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-dor.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-dor"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-trp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-trp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-ped.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-ped"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-sw1.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-sw1"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-fpl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-fpl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-box.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-box"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b09/pieces/gm-w03-sec-mir.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-sec-mir"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-pnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-pnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-run.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-run"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-pag.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-pag"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-wax.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-wax"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-ash.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-ash"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-gls.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-gls"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-sig.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-sig"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-cog.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-cog"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-key.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-key"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm03_vampire_alchemy_occult/gm03_b10/pieces/gm-w03-dec-shd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm03_vampire_alchemy_occult/gm-w03-dec-shd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-oak.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-oak"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-wil.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-wil"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-cyp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-cyp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-red.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-red"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-ded.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-ded"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-yew.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-yew"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-tws.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-tws"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-hol.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-hol"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-lnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b01/pieces/gm-w04-tre-sap.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-tre-sap"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-ros.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-ros"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-thn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-thn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-hed.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-hed"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-top.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-top"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-msh.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-msh"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-pum.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-pum"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-ivy.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-ivy"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-frn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-frn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-log.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-log"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b02/pieces/gm-w04-flr-flw.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-flr-flw"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-crg.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-crg"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-hrs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-hrs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-cab.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-cab"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-trp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-trp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-lmp.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-lmp"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-hit.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-hit"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-trh.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-trh"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-whl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-whl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-box.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-box"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b03/pieces/gm-w04-veh-sgn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-veh-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-fnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-fnt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-stl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-stl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-brd.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-brd"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-bnc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-bnc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-sgn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-sgn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-clk.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-clk"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-brl.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-brl"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-brz.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-brz"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-crt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-crt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b04/pieces/gm-w04-vil-new.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-vil-new"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-gzb.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-gzb"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-arc.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-arc"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-sun.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-sun"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-stt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-stt"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-bth.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-bth"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-swg.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-swg"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-crw.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-crw"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-urn.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-urn"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-chs.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-chs"
+    },
+    {
+      "png": "tiledata/world-objects/gothic_manor/gm04_cursed_forest_carriage/gm04_b05/pieces/gm-w04-gdn-lnt.png",
+      "kind": "other",
+      "chipset": "gothic_manor",
+      "label": "gothic_manor/world_objects/gm04_cursed_forest_carriage/gm-w04-gdn-lnt"
+    }
+  ]
+}

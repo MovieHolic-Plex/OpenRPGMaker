@@ -7,6 +7,7 @@ import "@/editor/eventCommands/schema/catalogExtended";
 import { commandSchemaFor, schemaBranchesOf } from "@/editor/eventCommands/schema/defineCommand";
 import { visibleFields, type FieldSpec, type RecordSource } from "@/editor/eventCommands/schema/fieldTypes";
 import { COMMAND_KINDS } from "@/project/commandKindRegistry";
+import { isBuiltinFieldFxId } from "@/project/containerFx";
 import { collectProjectReferenceIssues } from "@/project/io/references";
 import type { Project } from "@/project/types";
 import { childLists, commandList, visitAllCommands, type CommandVisit, type RawCommand } from "./walk";
@@ -45,6 +46,9 @@ const EXTRA_FIELDS: Readonly<Record<string, readonly string[]>> = {
   promoteActor: ["successBranch", "failureBranch"],
   evolveMonster: ["successBranch", "failureBranch"],
   shop: ["itemIds", "shopUiPreset", "transactionBranch", "failedTransactionBranch", "branchOnTransaction", "branchOnFailedTransaction"],
+  openCraftShop: ["recipeIds"],
+  craftRecipe: ["resultVariableId"],
+  applyItemUpgrade: ["resultVariableId"],
   inn: ["stayedBranch", "branchOnStay", "cancelledBranch", "branchOnCancel", "notEnoughBranch", "branchOnNotEnoughGold"],
   moveEvent: ["route"],
   changeFace: ["appearanceId", "presentation"],
@@ -146,7 +150,9 @@ function checkOne(project: Project, entry: CommandVisit, findings: Finding[]): v
         // 검사기만 items 로 보면 유효한 보물상자를 막힘으로 오판한다(2026-09-24 잿불 광산 r4: 기사의 철검 상자).
         const alsoEquipment = spec.source === "item" && key === "itemId" && command.kind === "changeItem"
           && recordIds(project, "equipment", where.mapId)?.has(value) === true;
-        if (ids && !ids.has(value) && !alsoEquipment) {
+        const builtinFieldFx = spec.source === "animation" && key === "animationId" && command.kind === "showAnimation"
+          && isBuiltinFieldFxId(value, project);
+        if (ids && !ids.has(value) && !alsoEquipment && !builtinFieldFx) {
           findings.push({
             severity: BLOCKING_SOURCES.has(spec.source) ? "blocker" : "warning", code: "command-missing-reference",
             message: `${schema.label}(${kind}) 명령이 없는 ${SOURCE_LABEL[spec.source] ?? spec.source} \`${value}\`를 가리킵니다(${key}).`,

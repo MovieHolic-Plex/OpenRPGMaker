@@ -6,6 +6,2051 @@
 
 <!-- releases -->
 
+## 0.657.0 — 2026-12-18
+
+### 주요 변경
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+
+### 기능
+
+- **terrain** — Track C promote 244 edge-verified autotile pools across 21 worlds to aperiodic interiorMode=hash (`acdbaa9`)
+- **terrain** — Track B organic free-pixel groundPatches (12 seamless 64x64 surfaces, curved paths & clearings) (`5024353`)
+- **terrain** — Track A macro groundTintZones layer (10 presets, 8 biomes, cached CanvasTexture) (`339d473`)
+- **decals** — expand free-pixel ground decals to 300 across 8 biomes (2-profile locked palettes) (`fa4bbe7`)
+- **terrain** — B-Option hybrid free-pixel groundDecals layer + 36-decal atlas + aperiodic interior hash (`48987d5`)
+- **terrain** — lowerOverlay alpha-edge 47-blob engine + 60 transparent floor packs (Option A) (`491464d`)
+- **terrain** — 3-track combinatorial wall architecture (120 transparent overlays + 170 H=2 world bays + auto-composer, 4,112+ wall designs) (`c477043`)
+
+### 수정
+
+- **terrain** — allow lowerOverlay autotile layer, rebake tileset digests/views, and resolve PR #6015 review findings (`d6aaa04`)
+- **terrain** — calibrate figure-ground contrast across 25 walkable alpha-edge floor packs (`b66d136`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **ground-decals** — add Sunlit-29 daylight palette and re-author 16 outdoor decals (`2b8d9fc`)
+- **ground-decals** — unify all remaining 28 ground decals under Base-28+Focal-8 palette (`33b41f6`)
+- **ground-decals** — lock Base-28+Focal-6 palettes and re-author 8 dungeon decals (`725cfad`)
+- **terrain** — re-author 8 dungeon decals in vibrant fable-city palette (fix drab gothic-manor tones) (`762da92`)
+- **terrain** — re-author all 36 ground decals with gpt-6.3-astra medium + object-gen-v2 & pixel-dot-authoring skills (`a6b04eb`)
+
+</details>
+
+## 0.656.0 — 2026-12-17
+
+### 주요 변경
+
+- **emerald,ai** — default monster-collect & Astra Horizon to 1280x720 HD 3x (26.7x15 tiles) (`30b887b`)
+- **ai,emerald** — steer assistant & monster-collect to 1280x720 HD zoom 3/4 presets + HD Emerald UI scaling (`137fa25`)
+- **editor,project** — make 1280x720 HD (zoom 3) the default logical play resolution for new projects (`413eec0`)
+- **festival-heart** — upgrade playResolution to 1280x720 HD (cameraZoom 3, smooth portraits) (`74ffbbc`)
+- **astra,festival-heart** — overhaul Astra terrain/battle/18-track OST & replace first-love with Festival Heart romance sim (`dd98858`)
+
+### 기능
+
+- **emerald,ai** — default monster-collect & Astra Horizon to 1280x720 HD 3x (26.7x15 tiles) (`30b887b`)
+- **ai,emerald** — steer assistant & monster-collect to 1280x720 HD zoom 3/4 presets + HD Emerald UI scaling (`137fa25`)
+- **editor,project** — make 1280x720 HD (zoom 3) the default logical play resolution for new projects (`413eec0`)
+- **festival-heart** — upgrade playResolution to 1280x720 HD (cameraZoom 3, smooth portraits) (`74ffbbc`)
+- **astra,festival-heart** — overhaul Astra terrain/battle/18-track OST & replace first-love with Festival Heart romance sim (`dd98858`)
+- **pokemon-biomes** — add 6 GBA-Pokemon biome chipsets (71 blocks) and 8 battle backdrops with pads (`f7b76d2`)
+- **scarloxy** — add GBA-Pokemon Metropolis chipset (21 blocks) and city battle backdrop (`b69e72d`)
+- **object-gen-v2** — add gba-pokemon craft spine, palette, and pokemon-tile-gen skill (`166760a`)
+- **emerald** — Step 3 pixel Pokeball capture, themed GBA PC box, nurse heal ritual & Route 1 wild encounters (`30b5df1`)
+- **emerald** — Step 1+2 native GBA battle HUD, pixel terrain pads, VS cut-in, grass immersion & overworld tile overhaul (`55e764d`)
+- **astra-horizon** — native 64x64 GBA portraits/trainers, 3-capsule starter UI, pixel battle arenas & visual overhaul (`13f8dcd`)
+- **monster** — upgrade Pokemon-like engine, editor tools, and Astra Horizon cast with Astra 6.3 Medium (`34c976e`)
+- **first-love** — full pixel-art memory exploration reboot and remove 14 AI CGs (`2289594`)
+- **astra-horizon** — rebuild as standalone 14-map coastal lighthouse monster RPG (`30d761d`)
+
+### 수정
+
+- **css** — drop redundant !important in emerald/juice & update CSS baselines (`42748b1`)
+- **player,emerald** — scale Emerald handheld dialogue overlay at exact 2x on 1280x720 HD stages (`8b93229`)
+- **emerald-crown,player** — fix Act 2-3 softlocks, gym puzzles, battle menu leak, and potion narration (`4a4f736`)
+- **runtime,emerald** — video-vqa 10s-MP4 audit fixes (stairs/door softlock, lab rival exit & branchOnResult, top nameplate, stuck BGM toast, PRESS START) (`8658d43`)
+- **player** — declare orb.png in runtimeAssets.json for web exports (`906ee44`)
+- **astra-horizon** — remove top-level movement field on GameEvent records (`f76ab61`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **emerald-crown** — reboot names, colloquial dialogue, town quests, and 3-stage rival arc (`382f788`)
+- **demos** — eliminate all deprecated/retired assets in Astra Horizon and First Love (`7f88eae`)
+- **demos** — retire shitamachi, maou-konbini, and storm-bastion to focus on 3 flagship demos (`f5ad619`)
+
+### 잡무
+
+- **ci** — re-bake bundled tileset digests, fresh views & assistantSkills bundle (`c355002`)
+
+### 기타
+
+- **festival-heart** — replace cast art with generative anime portraits/CGs & char-gen-v3 walk sprites (`c8eac51`)
+- **monster-gyms** — warm shadow-strip turf under greenhouse gym planters (`642ea37`)
+- **astra,emerald-monster** — synchronize all 14 tilesets to gba-pokemon high-key palette (`ef38596`)
+- **scarloxy** — overhaul all 56 chipset blocks with gba-pokemon craft spine (Astra 6.3 Medium) (`34559be`)
+- **astra** — redraw all 60 monsters at true 1:1 64x64 + overhaul 67 monster-kit map objects (`2d451a5`)
+- **astra-horizon** — clean-slate Derek Yu GBA rebuild of all portraits, opening, title, battle BGs, trainers & 60 monsters (`ba244bd`)
+- **astra-horizon** — 1:1 battle trainers, live QA HUD/banner/chest fixes (`3cfd72b`)
+
+</details>
+
+## 0.655.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
+### 기능
+
+- **terrain** — S-tier 38 packs, N-height walls, 12 pillars & 138 H=3 wall bays across all 20 walls (#6014) (`1d72a39`)
+
+## 0.654.1 — 2026-12-16
+
+### 주요 변경
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
+### 수정
+
+- **player,ai** — fix speech balloons, table-only counter talk, NPC head Y-sort, SE curation & all-LLM 6-paradigm openings (#6013) (`d223110`)
+
+## 0.654.0 — 2026-12-16
+
+### 주요 변경
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+### 기능
+
+- **terrain** — add 90 Astra v3 RPG terrain packs across P0–P2 pillars (dungeon, forest, interior, transitions, gimmicks, boss arenas) (`e8853c7`)
+- **worldmap** — add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters (`bf91d19`)
+- **worldmap** — full overhaul — reskin 0..3822 legacy atlas, 29 v2 brushes, 6 bridges, 24 landmarks, 6 maritime props & UI (`8a743e2`)
+- **terrain** — wire AI/UI tools, add 6 walkable water bridges & 6 worldmap-v2 landmarks (`b994b63`)
+- **terrain** — overhaul all 19 field worlds & add worldmap-terrain-v2 with Astra 6.3 v3 (`cfe63e3`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **worldmap** — drop legacy wmi-* objects from worldmap_authoring & authorWorldMap + fix PR #6003 review findings (`160fc0d`)
+
+### 기타
+
+- Revert "feat(worldmap): add 200 Astra 6.3 Medium overworld objects (3x3/2x3/2x2/1x1) & size filters" (`aeb39a5`)
+
+</details>
+
+## 0.653.0 — 2026-12-16
+
+### 주요 변경
+
+- **release** — 맥 dmg(서명 없음)를 정식 릴리스에 추가 (#6007) (`f043fde`)
+
+### 기능
+
+- **release** — 맥 dmg(서명 없음)를 정식 릴리스에 추가 (#6007) (`f043fde`)
+
+## 0.652.1 — 2026-12-16
+
+### 주요 변경
+
+- **mac-launch** — 새 클론에서 의존성 설치 전에 esbuild 를 불러 죽던 문제 (#6006) (`b497375`)
+
+### 수정
+
+- **mac-launch** — 새 클론에서 의존성 설치 전에 esbuild 를 불러 죽던 문제 (#6006) (`b497375`)
+
+## 0.652.0 — 2026-12-16
+
+### 주요 변경
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+### 기능
+
+- **charsets** — upgrade FantasyPeople 200 & bundle 4,112 Astra 6.3 characters, mecha, animals & monsters (514 RM2000 sheets) (#6005) (`871e9fa`)
+
+<details>
+<summary>개발</summary>
+
+### CI
+
+- 소유자 맥북을 mac-owner 러너로 (포크 PR 금지) (#6004) (`e7b562a`)
+
+</details>
+
+## 0.651.2 — 2026-12-15
+
+### 주요 변경
+
+- **ai** — send bundled tilesets as diffs over Pi heavyWire and raise body cap (#6001) (`19c14fc`)
+
+### 수정
+
+- **ai** — send bundled tilesets as diffs over Pi heavyWire and raise body cap (#6001) (`19c14fc`)
+
+## 0.651.1 — 2026-12-15
+
+### 주요 변경
+
+- **fallen-star** — resolve adversarial review portrait, world, map, cutscene, and QA defects (#6000) (`b8c4dd8`)
+
+### 수정
+
+- **fallen-star** — resolve adversarial review portrait, world, map, cutscene, and QA defects (#6000) (`b8c4dd8`)
+
+## 0.651.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — complete 20-world living ecosystems, town-life animations, and 234 building-gen modular compounds (#5998) (`fd0bd14`)
+
+### 기능
+
+- **world-assets** — complete 20-world living ecosystems, town-life animations, and 234 building-gen modular compounds (#5998) (`fd0bd14`)
+
+## 0.650.1 — 2026-12-14
+
+### 주요 변경
+
+- **ai** — resolve team authority inversion, themed-tileset prebuild mismatch, and no-op reassignment deadlock (#5999) (`6c62a6c`)
+
+### 수정
+
+- **ai** — resolve team authority inversion, themed-tileset prebuild mismatch, and no-op reassignment deadlock (#5999) (`6c62a6c`)
+
+## 0.650.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — Track 3 bake 4 bus shelters & retire final 113 legacy monoliths (100% manifest) (#5996) (`9b9d28e`)
+
+### 기능
+
+- **world-assets** — Track 3 bake 4 bus shelters & retire final 113 legacy monoliths (100% manifest) (#5996) (`9b9d28e`)
+
+## 0.649.0 — 2026-12-14
+
+### 주요 변경
+
+- **update** — 에디터 업데이트 재시작 시 작업하던 프로젝트를 자동 복원하고, 다운로드 용량·속도·취소·스누즈·NSIS 고속 설치를 지원하도록 업데이트 과정을 개편했어요. (#5995) (`7ef3f0d`)
+
+### 기능
+
+- **update** — 에디터 업데이트 재시작 시 작업하던 프로젝트를 자동 복원하고, 다운로드 용량·속도·취소·스누즈·NSIS 고속 설치를 지원하도록 업데이트 과정을 개편했어요. (#5995) (`7ef3f0d`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **world-assets** — Track 1 retire all 25 Tier-1 perspective-broken buildings -> bgen replacements (#5986) (`14e6cda`)
+
+</details>
+
+## 0.648.2 — 2026-12-14
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **map** — generateMapPaletteReload 가 스토어 모듈 그래프를 케이스마다 쌓아 워커 힙을 넘기던 것 고침 (#5984) (#5992) (`3c7b237`)
+
+### 기타
+
+- **world-objects** — remaster all remaining 216 FAIL props across 16 worlds with object-gen v5 (#5993) (`056e7fe`)
+
+</details>
+
+## 0.648.1 — 2026-12-14
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **ai** — assistantMergedReadDelivery 가 공유 타일셋까지 structuredClone 하던 것을 공유 복제로 (#5984) (#5985) (`7566821`)
+- **ai** — aiAssistantSession(22분 한 파일)을 세 파일로 나눔 — 케이스 48개 그대로, 샤드 균형용 (#5981) (`3289a0e`)
+
+### CI
+
+- **baseline** — ci-full 기준선을 main 실측(9fb8c4fea3)으로 갱신 + 갱신 스크립트 (#5988) (`aaf10b4`)
+- **ci-full** — 시간 기록 실측 갱신 + 메모리 큰 파일은 워커 1개 샤드 (샤드 20 러너 소실 해소) (#5980) (`9fb8c4f`)
+- **related-tests** — 초안 해제·ci-wide 라벨 때만 돈다 (푸시마다 돌지 않음) (#5982) (`2f7081d`)
+
+### 기타
+
+- **world-objects** — remaster 89 cyberpunk_city & desert_east FAIL props with object-gen v5 (#5983) (`5dc6acf`)
+
+</details>
+
+## 0.648.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — All 19-world Type C 3/4 vehicles (+86 variants, retire 9 Tier-1 broken) (#5977) (`83526d2`)
+
+### 기능
+
+- **world-assets** — All 19-world Type C 3/4 vehicles (+86 variants, retire 9 Tier-1 broken) (#5977) (`83526d2`)
+
+## 0.647.0 — 2026-12-14
+
+### 주요 변경
+
+- **world-assets** — Wave 2B 5-world 2-Layer modular stalls (+80 kits, retire 62 monolithic) (#5975) (`94d7118`)
+- **object-gen-v2** — Gemination 판타지 기물 r097 48종 (적대적 VQA 통과) (#5976) (`fbf9712`)
+
+### 기능
+
+- **world-assets** — Wave 2B 5-world 2-Layer modular stalls (+80 kits, retire 62 monolithic) (#5975) (`94d7118`)
+- **object-gen-v2** — Gemination 판타지 기물 r097 48종 (적대적 VQA 통과) (#5976) (`fbf9712`)
+
+## 0.646.1 — 2026-12-14
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 50 proportioned giant boss charsets (3x4, 4x4, 3x5) authored with gpt-6.3-astra (#5971) (`af2577e`)
+
+</details>
+
+## 0.646.0 — 2026-12-14
+
+### 주요 변경
+
+- **modern_city** — expand modular 2-layer pojangmacha-v2 kit (11 parts + 5 compounds, retire 19 monolithic/v1 stalls) (#5960) (`b88bcc1`)
+- **object-gen-v2** — Gemination 판타지 기물 r096 48종 (적대적 VQA 통과) (#5972) (`5c9cdfc`)
+
+### 기능
+
+- **modern_city** — expand modular 2-layer pojangmacha-v2 kit (11 parts + 5 compounds, retire 19 monolithic/v1 stalls) (#5960) (`b88bcc1`)
+- **object-gen-v2** — Gemination 판타지 기물 r096 48종 (적대적 VQA 통과) (#5972) (`5c9cdfc`)
+
+## 0.645.0 — 2026-12-14
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r095 47종 (적대적 VQA 통과) (#5970) (`c74ce2e`)
+- **object-gen-v2** — Gemination 판타지 기물 r094 48종 (적대적 VQA 통과) (#5969) (`e014ed5`)
+- **object-gen-v2** — Gemination 판타지 기물 r093 48종 (적대적 VQA 통과) (#5968) (`8343c4a`)
+- **object-gen-v2** — Gemination 판타지 기물 r092 48종 (적대적 VQA 통과) (#5967) (`47507cd`)
+- **object-gen-v2** — Gemination 판타지 기물 r091 47종 (적대적 VQA 통과) (#5966) (`4d9f6bc`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r095 47종 (적대적 VQA 통과) (#5970) (`c74ce2e`)
+- **object-gen-v2** — Gemination 판타지 기물 r094 48종 (적대적 VQA 통과) (#5969) (`e014ed5`)
+- **object-gen-v2** — Gemination 판타지 기물 r093 48종 (적대적 VQA 통과) (#5968) (`8343c4a`)
+- **object-gen-v2** — Gemination 판타지 기물 r092 48종 (적대적 VQA 통과) (#5967) (`47507cd`)
+- **object-gen-v2** — Gemination 판타지 기물 r091 47종 (적대적 VQA 통과) (#5966) (`4d9f6bc`)
+- **object-gen-v2** — Gemination 판타지 기물 r089 48종 (적대적 VQA 통과) (#5959) (`719b664`)
+- **object-gen-v2** — Gemination 판타지 기물 r090 42종 (적대적 VQA 통과) (#5961) (`de223a7`)
+- **map,village-canvas,object-gen-v2** — per-map biome tilesetLook, forests[] engine & Derek Yu v3.1 craft laws (#5958) (`92b50a3`)
+- **object-gen-v2** — upgrade to v5 2-axis craft spine, MaterialCanvas engine, and chipset style-sheets (#5962) (`2ce9fa0`)
+- **object-gen-v2** — Gemination 판타지 기물 r088 48종 (적대적 VQA 통과) (#5956) (`626f91c`)
+- **object-gen-v2,object-gate** — upgrade to v3 context hard-cap, remove synthetic view34-guide, expand view34-pairs to 8 real pairs (#5955) (`fac8554`)
+
+### 수정
+
+- **ai** — resolve latest Codex client version dynamically so gpt-6.3-astra and future models refresh & run (#5954) (`1b78576`)
+
+<details>
+<summary>개발</summary>
+
+### 테스트
+
+- **ci** — align self-hosted runner contract expectations with CI_MDC2 kill-switch (#5964) (#5965) (`89821d3`)
+
+### CI
+
+- honor vars.CI_MDC2=='off' in auto-release, ci-related-tests, desktop-release, security-audit (fall back to GitHub-hosted runners while mdc2 runners are offline) (#5964) (`3d8cdbc`)
+
+### 기타
+
+- **monsters** — remaster all 64 field monsters & 48x48 giant bosses with gpt-6.3-astra (#5963) (`95108c7`)
+
+</details>
+
+## 0.644.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r087 48종 (적대적 VQA 통과) (#5953) (`d5908b3`)
+- **modern-city,object-gen-v2** — Type C 직교 3/4 차량 191종 제자리 리메이크 & Tier 1 불량 269종 퇴역 (#5951) (`3e0d6e4`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r087 48종 (적대적 VQA 통과) (#5953) (`d5908b3`)
+- **modern-city,object-gen-v2** — Type C 직교 3/4 차량 191종 제자리 리메이크 & Tier 1 불량 269종 퇴역 (#5951) (`3e0d6e4`)
+
+## 0.643.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r086 47종 (적대적 VQA 통과) (#5950) (`85bdb21`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r086 47종 (적대적 VQA 통과) (#5950) (`85bdb21`)
+
+## 0.642.0 — 2026-12-13
+
+### 주요 변경
+
+- **beodeul-city** — add 3-layer outdoor prop variant system (variantScope, 7-role pools & 10-tile diversity) (#5948) (`a0b5b33`)
+
+### 기능
+
+- **beodeul-city** — add 3-layer outdoor prop variant system (variantScope, 7-role pools & 10-tile diversity) (#5948) (`a0b5b33`)
+
+## 0.641.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r085 48종 (적대적 VQA 통과) (#5949) (`c0a9cf1`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r085 48종 (적대적 VQA 통과) (#5949) (`c0a9cf1`)
+
+## 0.640.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r084 48종 (적대적 VQA 통과) (#5947) (`79ef0f9`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r084 48종 (적대적 VQA 통과) (#5947) (`79ef0f9`)
+
+## 0.639.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r083 46종 (적대적 VQA 통과) (#5946) (`4f887c1`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r083 46종 (적대적 VQA 통과) (#5946) (`4f887c1`)
+
+## 0.638.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r082 46종 (적대적 VQA 통과) (#5945) (`c9943f2`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r082 46종 (적대적 VQA 통과) (#5945) (`c9943f2`)
+
+## 0.637.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r081 48종 (적대적 VQA 통과) (#5944) (`64e19f3`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r081 48종 (적대적 VQA 통과) (#5944) (`64e19f3`)
+
+## 0.636.0 — 2026-12-13
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r080 47종 (적대적 VQA 통과) (#5943) (`12e3177`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r080 47종 (적대적 VQA 통과) (#5943) (`12e3177`)
+
+## 0.635.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r079 48종 (적대적 VQA 통과) (#5942) (`d8ebb63`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r079 48종 (적대적 VQA 통과) (#5942) (`d8ebb63`)
+
+## 0.634.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r078 48종 (적대적 VQA 통과) (#5941) (`1da16b4`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r078 48종 (적대적 VQA 통과) (#5941) (`1da16b4`)
+
+## 0.633.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r077 48종 (적대적 VQA 통과) (#5940) (`740cdff`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r077 48종 (적대적 VQA 통과) (#5940) (`740cdff`)
+
+## 0.632.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r076 47종 (적대적 VQA 통과) (#5939) (`5571339`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r076 47종 (적대적 VQA 통과) (#5939) (`5571339`)
+
+## 0.631.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r075 48종 (적대적 VQA 통과) (#5938) (`5c7e7aa`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r075 48종 (적대적 VQA 통과) (#5938) (`5c7e7aa`)
+
+## 0.630.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r074 41종 (적대적 VQA 통과) (#5936) (`b9123b8`)
+- **beodeul-city** — add cat74 classic RPG village houses (+10) & author_beodeul_town roofs:'classic' option (#5935) (`ab6ca4f`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r074 41종 (적대적 VQA 통과) (#5936) (`b9123b8`)
+- **beodeul-city** — add cat74 classic RPG village houses (+10) & author_beodeul_town roofs:'classic' option (#5935) (`ab6ca4f`)
+
+## 0.629.0 — 2026-12-12
+
+### 주요 변경
+
+- **beodeul-city** — wire legacy project migration, water placement rules, scene dictionary & wiki docs for PR #5933 (#5934) (`1f598f0`)
+
+### 기능
+
+- **beodeul-city** — wire legacy project migration, water placement rules, scene dictionary & wiki docs for PR #5933 (#5934) (`1f598f0`)
+
+## 0.628.0 — 2026-12-12
+
+### 주요 변경
+
+- **beodeul-city,relief** — add Beodeul Fable-DNA sheer cliffs, 18 harbor/stonework kits & 10 classic 2-layer house types (#5933) (`963ac59`)
+
+### 기능
+
+- **beodeul-city,relief** — add Beodeul Fable-DNA sheer cliffs, 18 harbor/stonework kits & 10 classic 2-layer house types (#5933) (`963ac59`)
+
+## 0.627.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r073 46종 (적대적 VQA 통과) (#5932) (`6adbff0`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r073 46종 (적대적 VQA 통과) (#5932) (`6adbff0`)
+
+## 0.626.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r072 48종 (적대적 VQA 통과) (#5931) (`999cd52`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r072 48종 (적대적 VQA 통과) (#5931) (`999cd52`)
+
+## 0.625.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r071 48종 (적대적 VQA 통과) (#5930) (`ce97d44`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r071 48종 (적대적 VQA 통과) (#5930) (`ce97d44`)
+
+## 0.624.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r070 48종 (적대적 VQA 통과) (#5928) (`85aba9e`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r070 48종 (적대적 VQA 통과) (#5928) (`85aba9e`)
+
+## 0.623.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r069 48종 (적대적 VQA 통과) (#5927) (`fca9aa0`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r069 48종 (적대적 VQA 통과) (#5927) (`fca9aa0`)
+
+## 0.622.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r068 48종 (적대적 VQA 통과) (#5926) (`86be8d7`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r068 48종 (적대적 VQA 통과) (#5926) (`86be8d7`)
+
+## 0.621.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r067 48종 (적대적 VQA 통과) (#5925) (`9b007df`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r067 48종 (적대적 VQA 통과) (#5925) (`9b007df`)
+
+## 0.620.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r066 48종 (적대적 VQA 통과) (#5924) (`768e808`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r066 48종 (적대적 VQA 통과) (#5924) (`768e808`)
+
+## 0.619.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r065 48종 (적대적 VQA 통과) (#5923) (`68eb094`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r065 48종 (적대적 VQA 통과) (#5923) (`68eb094`)
+
+## 0.618.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r064 48종 (적대적 VQA 통과) (#5922) (`3908e10`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r064 48종 (적대적 VQA 통과) (#5922) (`3908e10`)
+
+## 0.617.0 — 2026-12-12
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r063 47종 (적대적 VQA 통과) (#5921) (`2ff5c39`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r063 47종 (적대적 VQA 통과) (#5921) (`2ff5c39`)
+
+## 0.616.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r062 47종 (적대적 VQA 통과) (#5920) (`f6066dd`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r062 47종 (적대적 VQA 통과) (#5920) (`f6066dd`)
+
+## 0.615.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r061 47종 (적대적 VQA 통과) (#5919) (`bd3c6f8`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r061 47종 (적대적 VQA 통과) (#5919) (`bd3c6f8`)
+
+## 0.614.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r060 47종 (적대적 VQA 통과) (#5918) (`9c70584`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r060 47종 (적대적 VQA 통과) (#5918) (`9c70584`)
+
+## 0.613.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r059 48종 (적대적 VQA 통과) (#5917) (`e6670ad`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r059 48종 (적대적 VQA 통과) (#5917) (`e6670ad`)
+
+## 0.612.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r058 48종 (적대적 VQA 통과) (#5916) (`96f505f`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r058 48종 (적대적 VQA 통과) (#5916) (`96f505f`)
+
+## 0.611.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r057 48종 (적대적 VQA 통과) (#5915) (`b08cffa`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r057 48종 (적대적 VQA 통과) (#5915) (`b08cffa`)
+
+## 0.610.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r056 48종 (적대적 VQA 통과) (#5914) (`ab0d782`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r056 48종 (적대적 VQA 통과) (#5914) (`ab0d782`)
+
+## 0.609.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — top off remaining 8 worlds +370 objects (18/18 worlds >= 500) (#5911) (`c4ab3dd`)
+
+### 기능
+
+- **world-objects** — top off remaining 8 worlds +370 objects (18/18 worlds >= 500) (#5911) (`c4ab3dd`)
+
+## 0.608.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r055 48종 (적대적 VQA 통과) (#5909) (`0cef73c`)
+- **world-objects** — add wild_frontier WF01-WF02 +150 objects (359 -> 509) (#5908) (`9b24c01`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r055 48종 (적대적 VQA 통과) (#5909) (`0cef73c`)
+- **world-objects** — add wild_frontier WF01-WF02 +150 objects (359 -> 509) (#5908) (`9b24c01`)
+
+## 0.607.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — add pirate_isles PI01-PI03 +270 objects (234 -> 504) (#5907) (`ccaeae7`)
+
+### 기능
+
+- **world-objects** — add pirate_isles PI01-PI03 +270 objects (234 -> 504) (#5907) (`ccaeae7`)
+
+## 0.606.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r054 48종 (적대적 VQA 통과) (#5905) (`5c87f33`)
+- **world-objects** — add modern_campus MC01-MC03 +280 objects (225 -> 505) (#5906) (`b860b2e`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r054 48종 (적대적 VQA 통과) (#5905) (`5c87f33`)
+- **world-objects** — add modern_campus MC01-MC03 +280 objects (225 -> 505) (#5906) (`b860b2e`)
+
+## 0.605.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake desert_east DE01-DE04 +340 objects (315 -> 655) (#5904) (`ea1e601`)
+
+### 기능
+
+- **world-objects** — bake desert_east DE01-DE04 +340 objects (315 -> 655) (#5904) (`ea1e601`)
+
+## 0.604.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake gothic_manor GM01-GM04 +350 objects (295 -> 645) (#5903) (`c7f284f`)
+- **object-gen-v2** — Gemination 판타지 기물 r053 48종 (적대적 VQA 통과) (#5902) (`e418098`)
+
+### 기능
+
+- **world-objects** — bake gothic_manor GM01-GM04 +350 objects (295 -> 645) (#5903) (`c7f284f`)
+- **object-gen-v2** — Gemination 판타지 기물 r053 48종 (적대적 VQA 통과) (#5902) (`e418098`)
+
+## 0.603.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake sky_island SI01-SI04 +330 objects (284 -> 614) (#5901) (`db3285d`)
+
+### 기능
+
+- **world-objects** — bake sky_island SI01-SI04 +330 objects (284 -> 614) (#5901) (`db3285d`)
+
+## 0.602.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r052 47종 (적대적 VQA 통과) (#5899) (`c1c2041`)
+- **world-objects** — bake snow_north SN01-SN04 +350 objects (269 -> 619) (#5898) (`3ddb30c`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r052 47종 (적대적 VQA 통과) (#5899) (`c1c2041`)
+- **world-objects** — bake snow_north SN01-SN04 +350 objects (269 -> 619) (#5898) (`3ddb30c`)
+
+## 0.601.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r051 46종 (적대적 VQA 통과) (#5896) (`7f53612`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r051 46종 (적대적 VQA 통과) (#5896) (`7f53612`)
+
+## 0.600.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r050 48종 (적대적 VQA 통과) (#5895) (`c10d959`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r050 48종 (적대적 VQA 통과) (#5895) (`c10d959`)
+
+## 0.599.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake prehistoric PH01-PH04 +340 objects (270 -> 610) (#5893) (`0d7745d`)
+
+### 기능
+
+- **world-objects** — bake prehistoric PH01-PH04 +340 objects (270 -> 610) (#5893) (`0d7745d`)
+
+## 0.598.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake hunter_gate HG01-HG04 +330 objects (190 -> 520) (#5891) (`5bcdf87`)
+
+### 기능
+
+- **world-objects** — bake hunter_gate HG01-HG04 +330 objects (190 -> 520) (#5891) (`5bcdf87`)
+
+## 0.597.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r049 48종 (적대적 VQA 통과) (#5892) (`d4cbfd6`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r049 48종 (적대적 VQA 통과) (#5892) (`d4cbfd6`)
+
+## 0.596.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake wasteland_ruins WL01-WL04 +330 objects (206 -> 536) (#5890) (`a2d80f7`)
+
+### 기능
+
+- **world-objects** — bake wasteland_ruins WL01-WL04 +330 objects (206 -> 536) (#5890) (`a2d80f7`)
+
+## 0.595.0 — 2026-12-11
+
+### 주요 변경
+
+- **world-objects** — bake sengoku_edo SE01-SE04 +340 objects (263 -> 603) (#5889) (`b87c67d`)
+
+### 기능
+
+- **world-objects** — bake sengoku_edo SE01-SE04 +340 objects (263 -> 603) (#5889) (`b87c67d`)
+
+## 0.594.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r048 48종 (적대적 VQA 통과) (#5888) (`603dfd7`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r048 48종 (적대적 VQA 통과) (#5888) (`603dfd7`)
+
+## 0.593.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r047 47종 (적대적 VQA 통과) (#5887) (`17e43ff`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r047 47종 (적대적 VQA 통과) (#5887) (`17e43ff`)
+
+## 0.592.0 — 2026-12-11
+
+### 주요 변경
+
+- **assets,tileset** — retire 1,650 pre-fable objects & bake 1,060 Carbon Medium gold-v2 remakes (#5870) (`1fea99d`)
+- **occult-zombie** — add 300 3/4 objects OZ01-OZ03 via object-gen-v2 (175 -> 475) (#5882) (`24b6f63`)
+- **ci** — cap bake:demos workers by cgroup v2 limits and serialize demo_bake after build in ci-fast (#5885) (`d0d5bba`)
+
+### 기능
+
+- **assets,tileset** — retire 1,650 pre-fable objects & bake 1,060 Carbon Medium gold-v2 remakes (#5870) (`1fea99d`)
+- **occult-zombie** — add 300 3/4 objects OZ01-OZ03 via object-gen-v2 (175 -> 475) (#5882) (`24b6f63`)
+
+### 수정
+
+- **ci** — cap bake:demos workers by cgroup v2 limits and serialize demo_bake after build in ci-fast (#5885) (`d0d5bba`)
+
+## 0.591.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r045 47종 (적대적 VQA 통과) (#5883) (`ebfcf28`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r045 47종 (적대적 VQA 통과) (#5883) (`ebfcf28`)
+
+## 0.590.0 — 2026-12-11
+
+### 주요 변경
+
+- **murim-wuxia** — add 300 3/4 objects MU01-MU03 via object-gen-v2 (183 -> 483) (#5881) (`86cbc2f`)
+
+### 기능
+
+- **murim-wuxia** — add 300 3/4 objects MU01-MU03 via object-gen-v2 (183 -> 483) (#5881) (`86cbc2f`)
+
+## 0.589.0 — 2026-12-11
+
+### 주요 변경
+
+- **cyberpunk-city** — add 300 3/4 objects CP01-CP03 via object-gen-v2 (283 -> 583) (#5880) (`d4170da`)
+
+### 기능
+
+- **cyberpunk-city** — add 300 3/4 objects CP01-CP03 via object-gen-v2 (283 -> 583) (#5880) (`d4170da`)
+
+## 0.588.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r044 48종 (적대적 VQA 통과) (#5879) (`d6749c7`)
+- **farm-valley** — add 300 3/4 objects FM01-FM03 via object-gen-v2 (171 -> 471) (#5878) (`6fb6bec`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r044 48종 (적대적 VQA 통과) (#5879) (`d6749c7`)
+- **farm-valley** — add 300 3/4 objects FM01-FM03 via object-gen-v2 (171 -> 471) (#5878) (`6fb6bec`)
+
+## 0.587.0 — 2026-12-11
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r043 48종 (적대적 VQA 통과) (#5877) (`0a517ab`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r043 48종 (적대적 VQA 통과) (#5877) (`0a517ab`)
+
+## 0.586.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r042 48종 (적대적 VQA 통과) (#5876) (`25f6e36`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r042 48종 (적대적 VQA 통과) (#5876) (`25f6e36`)
+
+## 0.585.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r041 47종 (적대적 VQA 통과) (#5875) (`6da6b53`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r041 47종 (적대적 VQA 통과) (#5875) (`6da6b53`)
+
+## 0.584.0 — 2026-12-10
+
+### 주요 변경
+
+- **sf-station** — add 300 3/4 objects SF01-SF03 via object-gen-v2 (163 -> 463) (#5874) (`c227886`)
+- **object-gen-v2** — Gemination 판타지 기물 r040 47종 (적대적 VQA 통과) (#5873) (`b609e12`)
+
+### 기능
+
+- **sf-station** — add 300 3/4 objects SF01-SF03 via object-gen-v2 (163 -> 463) (#5874) (`c227886`)
+- **object-gen-v2** — Gemination 판타지 기물 r040 47종 (적대적 VQA 통과) (#5873) (`b609e12`)
+
+## 0.583.0 — 2026-12-10
+
+### 주요 변경
+
+- **wizarding-world** — add 300 3/4 objects W01-W03 via object-gen-v2 (103 -> 403) (#5872) (`c6eff67`)
+- **jrpg** — resolve all Round 6 Direct-MP4 VQA P0 and P1 defects (#5871) (`0d578a9`)
+
+### 기능
+
+- **wizarding-world** — add 300 3/4 objects W01-W03 via object-gen-v2 (103 -> 403) (#5872) (`c6eff67`)
+
+### 수정
+
+- **jrpg** — resolve all Round 6 Direct-MP4 VQA P0 and P1 defects (#5871) (`0d578a9`)
+
+## 0.582.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r039 48종 (적대적 VQA 통과) (#5869) (`db0f7b4`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r039 48종 (적대적 VQA 통과) (#5869) (`db0f7b4`)
+
+## 0.581.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r038 48종 (적대적 VQA 통과) (#5868) (`d2aaf83`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r038 48종 (적대적 VQA 통과) (#5868) (`d2aaf83`)
+
+## 0.580.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r037 45종 (적대적 VQA 통과) (#5867) (`dd27852`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r037 45종 (적대적 VQA 통과) (#5867) (`dd27852`)
+
+## 0.579.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r036 48종 (적대적 VQA 통과) (#5866) (`544cb22`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r036 48종 (적대적 VQA 통과) (#5866) (`544cb22`)
+
+## 0.578.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r035 48종 (적대적 VQA 통과) (#5865) (`b79fec2`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r035 48종 (적대적 VQA 통과) (#5865) (`b79fec2`)
+
+## 0.577.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r034 48종 (적대적 VQA 통과) (#5864) (`e65e77e`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r034 48종 (적대적 VQA 통과) (#5864) (`e65e77e`)
+
+## 0.576.0 — 2026-12-10
+
+### 주요 변경
+
+- **combat-studio** — modular Combat Studio, 6-paradigm AI routing, slim HUD & juicy action hit-feel (#5863) (`9b1bd66`)
+
+### 기능
+
+- **combat-studio** — modular Combat Studio, 6-paradigm AI routing, slim HUD & juicy action hit-feel (#5863) (`9b1bd66`)
+
+## 0.575.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r033 42종 (적대적 VQA 통과) (#5862) (`f31b8bb`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r033 42종 (적대적 VQA 통과) (#5862) (`f31b8bb`)
+
+## 0.574.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r032 48종 (적대적 VQA 통과) (#5860) (`4eeea93`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r032 48종 (적대적 VQA 통과) (#5860) (`4eeea93`)
+
+## 0.573.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r031 46종 (적대적 VQA 통과) (#5859) (`d0f8171`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r031 46종 (적대적 VQA 통과) (#5859) (`d0f8171`)
+
+## 0.572.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r030 44종 (적대적 VQA 통과) (#5858) (`8b92af8`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r030 44종 (적대적 VQA 통과) (#5858) (`8b92af8`)
+
+## 0.571.0 — 2026-12-10
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r029 48종 (적대적 VQA 통과) (#5857) (`a9769b2`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r029 48종 (적대적 VQA 통과) (#5857) (`a9769b2`)
+
+## 0.570.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r027 48종 (적대적 VQA 통과) (#5856) (`d62bfdf`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r027 48종 (적대적 VQA 통과) (#5856) (`d62bfdf`)
+
+## 0.569.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r028 48종 (적대적 VQA 통과) (#5855) (`b59468c`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r028 48종 (적대적 VQA 통과) (#5855) (`b59468c`)
+
+## 0.568.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r026 37종 (적대적 VQA 통과) (#5854) (`499a2d0`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r026 37종 (적대적 VQA 통과) (#5854) (`499a2d0`)
+
+## 0.567.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r025 41종 (적대적 VQA 통과) (#5853) (`70d8439`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r025 41종 (적대적 VQA 통과) (#5853) (`70d8439`)
+
+## 0.566.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r024 48종 (적대적 VQA 통과) (#5852) (`8a42e07`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r024 48종 (적대적 VQA 통과) (#5852) (`8a42e07`)
+
+## 0.565.1 — 2026-12-09
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 12 Web GPT 5x4 battle sheets and Monster11-12 field sprites for desert, wasteland, and wizarding genres (#5851) (`3ff3ae1`)
+
+</details>
+
+## 0.565.0 — 2026-12-09
+
+### 주요 변경
+
+- **assets** — auto-reflect + Steampunk & Cyberpunk building-gen/OGv2 overhauls & aggressive legacy retirement (#5822) (`5efb710`)
+
+### 기능
+
+- **assets** — auto-reflect + Steampunk & Cyberpunk building-gen/OGv2 overhauls & aggressive legacy retirement (#5822) (`5efb710`)
+
+## 0.564.0 — 2026-12-09
+
+### 주요 변경
+
+- **wild-frontier** — Wave 5 Finale — Hyrule Castle, Temple of Time, Great Deku Tree, Lost Woods & 12 4-6f animations (#5850) (`fbd7a4b`)
+
+### 기능
+
+- **wild-frontier** — Wave 5 Finale — Hyrule Castle, Temple of Time, Great Deku Tree, Lost Woods & 12 4-6f animations (#5850) (`fbd7a4b`)
+
+## 0.563.0 — 2026-12-09
+
+### 주요 변경
+
+- **jp-objects** — add final wave J19-J20 (danchi/alley/rooftop, four seasons/nature — 200 sprites, 2,000/2,000 complete) (#5849) (`64b9870`)
+
+### 기능
+
+- **jp-objects** — add final wave J19-J20 (danchi/alley/rooftop, four seasons/nature — 200 sprites, 2,000/2,000 complete) (#5849) (`64b9870`)
+
+## 0.562.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r023 42종 (적대적 VQA 통과) (#5847) (`c7d3a20`)
+- **wild-frontier** — Wave 4 — Zora, Goron, Gerudo & Rito modular kits (16 buildings), 4 terrains, 4 fences & 32 props (#5846) (`71d2576`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r023 42종 (적대적 VQA 통과) (#5847) (`c7d3a20`)
+- **wild-frontier** — Wave 4 — Zora, Goron, Gerudo & Rito modular kits (16 buildings), 4 terrains, 4 fences & 32 props (#5846) (`71d2576`)
+
+## 0.561.0 — 2026-12-09
+
+### 주요 변경
+
+- **dialogue,editor** — add cinematic-bust-veil preset with dual standing busts and dark gradient veil (#5843) (`427aabb`)
+- **action-combat** — rework 2D action RPG combat, hybrid weapon rig, direct event bosses & HUD (#5841) (`35a5675`)
+
+### 기능
+
+- **dialogue,editor** — add cinematic-bust-veil preset with dual standing busts and dark gradient veil (#5843) (`427aabb`)
+- **action-combat** — rework 2D action RPG combat, hybrid weapon rig, direct event bosses & HUD (#5841) (`35a5675`)
+
+## 0.560.0 — 2026-12-09
+
+### 주요 변경
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
+### 기능
+
+- **jp-objects** — add J13-J15 (ramen/izakaya/sushi, konbini/vending/infra, train station interior — 300 sprites) (#5838) (`40b21bd`)
+
+## 0.559.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r022 40종 (적대적 VQA 통과) (#5839) (`c5a583d`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r022 40종 (적대적 VQA 통과) (#5839) (`c5a583d`)
+
+## 0.558.0 — 2026-12-09
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r021 44종 (적대적 VQA 통과) (#5837) (`e886ce3`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r021 44종 (적대적 VQA 통과) (#5837) (`e886ce3`)
+
+## 0.557.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **monsters** — add 16 Web GPT 5x4 battle sheets and Monster9-10 field sprites for 4 genres (#5836) (`ff2769a`)
+
+</details>
+
+## 0.557.0 — 2026-12-08
+
+### 주요 변경
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+### 기능
+
+- **database,ai** — non-blocking FIFO queue popover for 말로 고치기 and opening edit/diff support (#5834) (`a044a37`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J10–J12 (300 sprites, 3 store packs, strict append-only bake) (#5835) (`4131720`)
+
+</details>
+
+## 0.556.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r020 41종 (적대적 VQA 통과) (#5832) (`c340c56`)
+
+### 수정
+
+- **ai** — unpack multi_tool_use.parallel wrappers and halt repeated unknown-tool loops (#5833) (`4dc635f`)
+
+## 0.555.0 — 2026-12-08
+
+### 주요 변경
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
+### 기능
+
+- **wild-frontier** — add Wave 3 3-village modular building-gen kits, terrains & indoor/outdoor props (+765 tiles, pinDiffs=0) (#5831) (`851ca2d`)
+
+## 0.554.0 — 2026-12-08
+
+### 주요 변경
+
+- **wild-frontier** — add Wave 2 shrine interior, 4-biome caves, abandoned mine & dungeon FX (+672 tiles, pinDiffs=0) (#5830) (`14bb6af`)
+- **runtime,ai,vqa** — genre-distinct title/menu UI themes, backdrop fallbacks, layout fixes & R5 rubric penalties (#5828) (`ef66e19`)
+
+### 기능
+
+- **wild-frontier** — add Wave 2 shrine interior, 4-biome caves, abandoned mine & dungeon FX (+672 tiles, pinDiffs=0) (#5830) (`14bb6af`)
+
+### 수정
+
+- **runtime,ai,vqa** — genre-distinct title/menu UI themes, backdrop fallbacks, layout fixes & R5 rubric penalties (#5828) (`ef66e19`)
+
+## 0.553.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J07–J09 (300 sprites, 3 store packs, strict append-only bake) (#5829) (`3e8ded1`)
+
+</details>
+
+## 0.553.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r019 46종 (적대적 VQA 통과) (#5827) (`bcb22ae`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r019 46종 (적대적 VQA 통과) (#5827) (`bcb22ae`)
+
+## 0.552.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r018 41종 (적대적 VQA 통과) (#5826) (`3b1d911`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r018 41종 (적대적 VQA 통과) (#5826) (`3b1d911`)
+
+## 0.551.1 — 2026-12-08
+
+### 주요 변경
+
+- **ai,runtime,tools** — resolve JRPG R4 direct-MP4 defects (classId fallback, boss 5x4 variety, backdrops, cutscene cleanup, dummy pruning) (#5825) (`31cc1e8`)
+
+### 수정
+
+- **ai,runtime,tools** — resolve JRPG R4 direct-MP4 defects (classId fallback, boss 5x4 variety, backdrops, cutscene cleanup, dummy pruning) (#5825) (`31cc1e8`)
+
+## 0.551.0 — 2026-12-08
+
+### 주요 변경
+
+- **runtime,ai,db** — wire 35 bundled 5x4 monsters, theme ESC hub menu by menuUiStyle, and fix JRPG R3 defects (#5823) (`731d1b4`)
+
+### 기능
+
+- **runtime,ai,db** — wire 35 bundled 5x4 monsters, theme ESC hub menu by menuUiStyle, and fix JRPG R3 defects (#5823) (`731d1b4`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **css** — update css-winners baseline after #5823 (#5824) (`24c8209`)
+
+</details>
+
+## 0.550.1 — 2026-12-08
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **jp-city** — add Japanese Objects J04–J06 (300 sprites, 3 store packs, strict append-only bake) (#5821) (`fd60c2d`)
+
+</details>
+
+## 0.550.0 — 2026-12-08
+
+### 주요 변경
+
+- **map-variety,modern-city** — seeded map variety, 10 Carbon Medium interior sprites, Law 3/9/11 lints, and blueprint stability fixes (#5817) (`968d485`)
+- **runtime,ai,video-vqa** — resolve JRPG R2 direct-MP4 UI/era/backdrop defects and record full Turn-1 combat (#5820) (`59027d1`)
+
+### 기능
+
+- **map-variety,modern-city** — seeded map variety, 10 Carbon Medium interior sprites, Law 3/9/11 lints, and blueprint stability fixes (#5817) (`968d485`)
+
+### 수정
+
+- **runtime,ai,video-vqa** — resolve JRPG R2 direct-MP4 UI/era/backdrop defects and record full Turn-1 combat (#5820) (`59027d1`)
+
+## 0.549.0 — 2026-12-08
+
+### 주요 변경
+
+- **harness** — add video-vqa 10s direct-MP4 gameplay VQA harness and reusable skill (#5819) (`f8aa049`)
+- **jrpg** — prevent hub-menu play-time wrap and replace stale princess sprite on male heroes (#5816) (`9d0787b`)
+
+### 기능
+
+- **harness** — add video-vqa 10s direct-MP4 gameplay VQA harness and reusable skill (#5819) (`f8aa049`)
+
+### 수정
+
+- **jrpg** — prevent hub-menu play-time wrap and replace stale princess sprite on male heroes (#5816) (`9d0787b`)
+
+<details>
+<summary>개발</summary>
+
+### 잡무
+
+- **css** — update css-winners baseline for #5816 hubMenu.css (#5818) (`5107e5a`)
+
+</details>
+
+## 0.548.1 — 2026-12-08
+
+### 주요 변경
+
+- **ci** — refresh CSS winners baselines after #5814 (#5815) (`0d99754`)
+- **jrpg** — battle/letterbox clipping, pixel typography, hero gender sprite & turn budget guards (#5814) (`789a915`)
+
+### 수정
+
+- **ci** — refresh CSS winners baselines after #5814 (#5815) (`0d99754`)
+- **jrpg** — battle/letterbox clipping, pixel typography, hero gender sprite & turn budget guards (#5814) (`789a915`)
+
+## 0.548.0 — 2026-12-08
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r016 31종 (적대적 VQA 통과) (#5812) (`0c13bc0`)
+- **tileset** — add wild_frontier Wave 1 open-world fantasy Carbon bundle (#5809) (`40f6eee`)
+- **modern-city,jp-city** — add 2,000 modern objects + JP J01–J03 (300) via object-gen-v2 & city audit remakes (#5796) (`88b244b`)
+- **object-gen-v2** — Gemination 판타지 기물 r015 48종 (적대적 VQA 통과) (#5806) (`3437049`)
+- **object-gen-v2** — Gemination 판타지 기물 r014 47종 (적대적 VQA 통과) (#5805) (`c30f888`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r016 31종 (적대적 VQA 통과) (#5812) (`0c13bc0`)
+- **tileset** — add wild_frontier Wave 1 open-world fantasy Carbon bundle (#5809) (`40f6eee`)
+- **modern-city,jp-city** — add 2,000 modern objects + JP J01–J03 (300) via object-gen-v2 & city audit remakes (#5796) (`88b244b`)
+- **object-gen-v2** — Gemination 판타지 기물 r015 48종 (적대적 VQA 통과) (#5806) (`3437049`)
+- **object-gen-v2** — Gemination 판타지 기물 r014 47종 (적대적 VQA 통과) (#5805) (`c30f888`)
+- **assets** — add 252 EasyRPG charsets (Waves 1-4 + FantasyRealms 100) and paired dual-style portraits (#5801) (`ff65988`)
+- **object-gen-v2** — Gemination 판타지 기물 r013 48종 (적대적 VQA 통과) (#5802) (`13c9e22`)
+- **terrain-packs** — full object-gen-v2 Carbon 4 Medium remake of Packs A-F (88 sets, pinDiffs=0) (#5799) (`d6282b4`)
+- **object-gen-v2** — Gemination 판타지 기물 r012 47종 (적대적 VQA 통과) (#5797) (`38ff05d`)
+- **object-gen-v2** — Gemination 판타지 기물 r010 46종 (적대적 VQA 통과) (#5794) (`7e7a459`)
+- **object-gen-v2** — Gemination 판타지 기물 r011 44종 (적대적 VQA 통과) (#5793) (`f47d4e9`)
+- **object-gen-v2** — Gemination 판타지 기물 r009 45종 (적대적 VQA 통과) (#5792) (`80db95d`)
+- **terrain** — build, bake & wire Expansion Packs E-F (biomes/indoors + 40 condition props) (#5789) (`c8529f3`)
+- **ai,player,assets** — pirate galleon v3, romance R1-R2 runtime/assistant fixes & 1x zoom/lighting/wrapping polish (#5788) (`70e492d`)
+- **object-gen-v2** — Gemination 판타지 기물 r008 46종 (적대적 VQA 통과) (#5787) (`5d69a2a`)
+
+### 수정
+
+- **ci** — refresh CSS winners baselines after #5808 and #5810 (#5790) (`0fed45a`)
+- **editor,vqa** — Round 4 deep QA/VQA polish (Spatial Dark P0, EN/JA i18n, Palette/Tileset, Event 1280 Dark, tinyFont 0) (#5808) (`1c4841f`)
+- **runtime,ai** — close remaining pixel-font leaks, safe romance wiring, in-loop Turn-1 budget guard, and used-tile export trim (#5807) (`919f06a`)
+- **editor,player,styles** — resolve 3-round QA/VQA defects and polish editor & database UI (#5803) (`1e0fa3d`)
+- **player,editor,ai** — 10 root-cause fixes from Romance Round 4 10-second Video VQA (#5798) (`ecf7d7d`)
+- **player,editor,ai** — balloon custom bust avatars, teleport dialogue clear, indoor rain guard & romance R3 follow-up fixes (#5795) (`4a4860f`)
+- **ai,player,editor** — apply 10 root-cause fixes from Romance Round 3 10s Video VQA (#5791) (`a96ef96`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **player,ai** — 100% pixel-grid font lock (title/HUD/dialogue/skip), 36x36 pixel-quantized balloon avatars, gauge min-height, and alias cleanup (#5810) (`3f5a9e2`)
+- **runtime,ai** — unify pixel-grid typography, integer bust scale, Turn-1 budget guard, romance wiring, and fast export (#5804) (`b7d9fc9`)
+
+</details>
+
+## 0.547.0 — 2026-12-07
+
+### 주요 변경
+
+- **terrain** — build & bake Expansion Packs A-D via object-gen-v2 terrain (#5786) (`4a49b8a`)
+
+### 기능
+
+- **terrain** — build & bake Expansion Packs A-D via object-gen-v2 terrain (#5786) (`4a49b8a`)
+
+## 0.546.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
+### 기능
+
+- **object-gen-v2** — add terrain pack engine, calmness gate, harness stage, and skill reference (#5785) (`73d5b1a`)
+
+## 0.545.0 — 2026-12-07
+
+### 주요 변경
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
+### 기능
+
+- **assets** — harden paged chipset texture loader for tall atlases (>16k px) (#5784) (`c79cd91`)
+
+## 0.544.1 — 2026-12-07
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **modern-city** — soften figure-ground contrast across all 16 road autotiles (#5783) (`c8904ff`)
+
+</details>
+
+## 0.544.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern-city** — add 16 keyword 47-blob road autotiles & street condition overlays (#5782) (`969e6a5`)
+
+### 기능
+
+- **modern-city** — add 16 keyword 47-blob road autotiles & street condition overlays (#5782) (`969e6a5`)
+
+## 0.543.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern_city** — add 10 distinct regional streetscape themes (roads, sidewalks, biomes, trees, lamps, fountains & props) (#5781) (`1586da8`)
+
+### 기능
+
+- **modern_city** — add 10 distinct regional streetscape themes (roads, sidewalks, biomes, trees, lamps, fountains & props) (#5781) (`1586da8`)
+
+## 0.542.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r006 31종 (적대적 VQA 통과) (#5780) (`e1a2568`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r006 31종 (적대적 VQA 통과) (#5780) (`e1a2568`)
+
+## 0.541.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r005 48종 (적대적 VQA 통과) (#5779) (`0a77a1e`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r005 48종 (적대적 VQA 통과) (#5779) (`0a77a1e`)
+
+## 0.540.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r004 47종 (적대적 VQA 통과) (#5777) (`cdfdff8`)
+- **modern_city** — upgrade all 2,000 g2000 buildings to 2-tile tall RPG doors & ground floors (#5776) (`2678ee0`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r004 47종 (적대적 VQA 통과) (#5777) (`cdfdff8`)
+- **modern_city** — upgrade all 2,000 g2000 buildings to 2-tile tall RPG doors & ground floors (#5776) (`2678ee0`)
+
+## 0.539.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern-city** — wire 10 global regions into compose_modern_city_street (#5775) (`0a555e4`)
+
+### 기능
+
+- **modern-city** — wire 10 global regions into compose_modern_city_street (#5775) (`0a555e4`)
+
+## 0.538.1 — 2026-12-07
+
+### 주요 변경
+
+- **ai,player** — harden v2 game generation, dialogue balloons, openings, zoom & icons from 10-round adversarial QA/VQA (#5774) (`023d042`)
+
+### 수정
+
+- **ai,player** — harden v2 game generation, dialogue balloons, openings, zoom & icons from 10-round adversarial QA/VQA (#5774) (`023d042`)
+
+## 0.538.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r003 42종 (적대적 VQA 통과) (#5773) (`80f69d8`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r003 42종 (적대적 VQA 통과) (#5773) (`80f69d8`)
+
+## 0.537.0 — 2026-12-07
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r002 45종 (적대적 VQA 통과) (#5772) (`900dc38`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r002 45종 (적대적 VQA 통과) (#5772) (`900dc38`)
+
+## 0.536.0 — 2026-12-07
+
+### 주요 변경
+
+- **modern_city** — 2,000-type global modern 2-layer modular building catalog (10 regions, 100 packs) + blind VQA fixes (#5770) (`137788a`)
+
+### 기능
+
+- **modern_city** — 2,000-type global modern 2-layer modular building catalog (10 regions, 100 packs) + blind VQA fixes (#5770) (`137788a`)
+
+## 0.535.0 — 2026-12-06
+
+### 주요 변경
+
+- **beodeul_city** — 1,000-type 2-layer modular building catalog (building-gen-v2) + blind VQA fixes (#5767) (`19d0b7f`)
+
+### 기능
+
+- **beodeul_city** — 1,000-type 2-layer modular building catalog (building-gen-v2) + blind VQA fixes (#5767) (`19d0b7f`)
+
+## 0.534.0 — 2026-12-06
+
+### 주요 변경
+
+- **object-gen-v2** — Gemination 판타지 기물 r001 47종 (적대적 VQA 통과) (#5769) (`dade35c`)
+
+### 기능
+
+- **object-gen-v2** — Gemination 판타지 기물 r001 47종 (적대적 VQA 통과) (#5769) (`dade35c`)
+
+## 0.533.0 — 2026-12-06
+
+### 주요 변경
+
+- **ai** — use native built-in web search for local CLI assistants (#5768) (`d21e9bc`)
+
+### 기능
+
+- **ai** — use native built-in web search for local CLI assistants (#5768) (`d21e9bc`)
+
+## 0.532.0 — 2026-12-06
+
+### 주요 변경
+
+- **ai,editor** — LLM-judged multi-cell entrances, coordinate-grid inspect, and v2 door/event fixes (#5765) (`f4cab25`)
+
+### 기능
+
+- **ai,editor** — LLM-judged multi-cell entrances, coordinate-grid inspect, and v2 door/event fixes (#5765) (`f4cab25`)
+
+## 0.531.0 — 2026-12-06
+
+### 주요 변경
+
+- **tilesets,player** — walk-behind passability across all tilesets + gradual per-game occlusion silhouette (#5766) (`5538a88`)
+
+### 기능
+
+- **tilesets,player** — walk-behind passability across all tilesets + gradual per-game occlusion silhouette (#5766) (`5538a88`)
+
+## 0.530.0 — 2026-12-06
+
+### 주요 변경
+
+- **assistant,lint,sunlight** — codify 20-round RPG polish skills, add rpg-prestige-and-playtest, and guard multi-band sunlight (#5764) (`db8e6dd`)
+
+### 기능
+
+- **assistant,lint,sunlight** — codify 20-round RPG polish skills, add rpg-prestige-and-playtest, and guard multi-band sunlight (#5764) (`db8e6dd`)
+
+## 0.529.1 — 2026-12-05
+
+### 주요 변경
+
+- **ai-v2,audio** — improve assistant music scoring, autoStoreBgm genre/mood matching, and BGM tool flow (#5763) (`d6df022`)
+
+### 수정
+
+- **ai-v2,audio** — improve assistant music scoring, autoStoreBgm genre/mood matching, and BGM tool flow (#5763) (`d6df022`)
+
+## 0.529.0 — 2026-12-05
+
+### 주요 변경
+
+- **ai** — expand generative art tools, Pi worker execution, and bespoke art finish gates (#5762) (`5dbeb43`)
+
+### 기능
+
+- **ai** — expand generative art tools, Pi worker execution, and bespoke art finish gates (#5762) (`5dbeb43`)
+
+## 0.528.0 — 2026-12-04
+
+### 주요 변경
+
+- **opening,editor,assistant** — editorial backdrop controls, essentials alert toast, and dialogue/expression/lint fixes (#5760) (`c0785b1`)
+
+### 기능
+
+- **opening,editor,assistant** — editorial backdrop controls, essentials alert toast, and dialogue/expression/lint fixes (#5760) (`c0785b1`)
+
+## 0.527.0 — 2026-12-04
+
+### 주요 변경
+
+- **interior,catalog** — visual overlap guard, universal indoor catalog auto-sync, chair auto-facing & 84 passability fixes (#5759) (`c86dc14`)
+
+### 기능
+
+- **interior,catalog** — visual overlap guard, universal indoor catalog auto-sync, chair auto-facing & 84 passability fixes (#5759) (`c86dc14`)
+
+## 0.526.0 — 2026-12-04
+
+### 주요 변경
+
+- **ai-v2,village-canvas** — Track C universal outdoor canvas, Beodeul blending, and multi-chipset terrain audit fixes (#5758) (`a0740d5`)
+
+### 기능
+
+- **ai-v2,village-canvas** — Track C universal outdoor canvas, Beodeul blending, and multi-chipset terrain audit fixes (#5758) (`a0740d5`)
+
+## 0.525.0 — 2026-12-04
+
+### 주요 변경
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
+### 기능
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
+## 0.524.2 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **beodeul-city** — raise B1-B3 arches and add 10 B5/B6 castle & European XL landmarks (#5756) (`007b2ba`)
+
+</details>
+
+## 0.524.1 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **building-gen** — add C7/C8 seam gates and remake Beodeul B4 landmarks (#5755) (`2e2cfc0`)
+
+</details>
+
+## 0.524.0 — 2026-12-03
+
+### 주요 변경
+
+- **fantasy-all** — 판타지 3/4 기물 +340종 · 5프레임 작동 스트립 +24종 · 중대형 건축물 +4동 대확장 (#5752) (`6d844db`)
+
+### 기능
+
+- **fantasy-all** — 판타지 3/4 기물 +340종 · 5프레임 작동 스트립 +24종 · 중대형 건축물 +4동 대확장 (#5752) (`6d844db`)
+
+## 0.523.0 — 2026-12-03
+
+### 주요 변경
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
+### 기능
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
+## 0.522.2 — 2026-12-03
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — remove 1,552 legacy NL/keyword regex heuristics and upgrade map VQA to structured JSON (#5751) (`21d7ace`)
+
+</details>
+
+## 0.522.1 — 2026-12-03
+
+### 주요 변경
+
+- **editor,beodeul-city** — remove default dim tint & mood preview, neutral-limestone Beodeul paving & plaster (#5750) (`d459668`)
+
+### 수정
+
+- **editor,beodeul-city** — remove default dim tint & mood preview, neutral-limestone Beodeul paving & plaster (#5750) (`d459668`)
+
+## 0.522.0 — 2026-12-03
+
+### 주요 변경
+
+- **assistant** — wire building-gen & object-gen-v2 kits across Beodeul, 18 world composers, and indoor catalogs (#5746) (`fc2b6c6`)
+
+### 기능
+
+- **assistant** — wire building-gen & object-gen-v2 kits across Beodeul, 18 world composers, and indoor catalogs (#5746) (`fc2b6c6`)
+
+## 0.521.0 — 2026-12-03
+
+### 주요 변경
+
+- **event-editor,player** — support field object graphics & redesign event graphic picker UI (#5749) (`b4950d5`)
+
+### 기능
+
+- **event-editor,player** — support field object graphics & redesign event graphic picker UI (#5749) (`b4950d5`)
+
+## 0.520.2 — 2026-12-03
+
+### 주요 변경
+
+- **project** — preserve lazy bundled tileset mutations and isolate cloned baselines on reload (#5748) (`b9a44ab`)
+
+### 수정
+
+- **project** — preserve lazy bundled tileset mutations and isolate cloned baselines on reload (#5748) (`b9a44ab`)
+
+## 0.520.1 — 2026-12-03
+
+### 주요 변경
+
+- **player** — prevent adaptive viewport from halving and over-zooming high-res or zoomed projects (#5747) (`073eebe`)
+
+### 수정
+
+- **player** — prevent adaptive viewport from halving and over-zooming high-res or zoomed projects (#5747) (`073eebe`)
+
+## 0.520.0 — 2026-12-03
+
+### 주요 변경
+
+- **editor** — record AI & assembled buildings as movable objects with polygonal selection and 15 Beodeul styles (#5669) (`bfa6e11`)
+
+### 기능
+
+- **editor** — record AI & assembled buildings as movable objects with polygonal selection and 15 Beodeul styles (#5669) (`bfa6e11`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- v2: auto-build place kind only from model facts — no name/genre guessing (§10 item 6d, AUDIT 6.14) (#5611) (`61a7c2f`)
+
+</details>
+
+## 0.519.0 — 2026-12-03
+
+### 주요 변경
+
+- **events** — add general 확률 event command (#5503) (`a8198d7`)
+
+### 기능
+
+- **events** — add general 확률 event command (#5503) (`a8198d7`)
+
+## 0.518.1 — 2026-12-03
+
+### 주요 변경
+
+- **editor** — 이벤트 모습 칸 연결 안내 세로 쌓임 · 조수 「바뀐 것」 카드가 손대지 않은 맵을 올리던 것 (#4933) (`ed24954`)
+
+### 수정
+
+- **editor** — 이벤트 모습 칸 연결 안내 세로 쌓임 · 조수 「바뀐 것」 카드가 손대지 않은 맵을 올리던 것 (#4933) (`ed24954`)
+
+## 0.518.0 — 2026-12-03
+
+### 주요 변경
+
+- **building-gen,editor,tilesets** — deploy 116 multi-style modular buildings, retire 775 legacy buildings, remove editor workshop & add 4-locale signboard engine (#5696) (`1830af4`)
+- **release** — trigger auto-release on perf/revert/breaking and shipped app path changes (#5725) (`e987367`)
+- **release** — auto-retry desktop-release once on runner communication loss (#5721) (`4236420`)
+
+### 기능
+
+- **building-gen,editor,tilesets** — deploy 116 multi-style modular buildings, retire 775 legacy buildings, remove editor workshop & add 4-locale signboard engine (#5696) (`1830af4`)
+
+### 수정
+
+- **release** — trigger auto-release on perf/revert/breaking and shipped app path changes (#5725) (`e987367`)
+- **release** — auto-retry desktop-release once on runner communication loss (#5721) (`4236420`)
+
+## 0.517.2 — 2026-12-03
+
+### 주요 변경
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+### 수정
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+
+### 성능
+
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify assistant top rail and trim overflow menu (#5742) (`f3909d6`)
+
+</details>
+
+## 0.517.1 — 2026-12-02
+
+### 주요 변경
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+### 수정
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **editor** — remove redundant game-wide row from map tree (#5740) (`5c34a80`)
+
+</details>
+
+## 0.517.0 — 2026-12-02
+
+### 주요 변경
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+### 기능
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+## 0.516.1 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+### 성능
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+## 0.516.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+### 기능
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+## 0.515.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+### 기능
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
 ## 0.514.0 — 2026-12-02
 
 ### 주요 변경

@@ -84,10 +84,17 @@ export interface EffectiveRegionScope {
 /** 선택 영역 둘레에 자동으로 부여하는 순수 기하 작업 여유(이웃 집과 겹치지 않는 선에서 최대 +4칸). */
 const DEFAULT_GEOMETRIC_WORK_PAD = 4;
 
-const META_BUILDING_RE = /지붕|벽|외벽|집|건물|창문|문|기둥|울타리|담장|roof|wall|house|building|window|door|fence/iu;
-const META_WATER_RE = /물|바다|호수|강|연못|수면|하천|폭포|water|sea|river|lake|pond|ocean|shore/iu;
-const META_ROAD_RE = /길|포석|광장|도로|보도|바닥돌|오솔길|road|path|cobble|plaza|street|pave|sidewalk/iu;
-const META_FOREST_RE = /나무|숲|전나무|소나무|활엽|수관|덤불|풀숲|tree|forest|wood|pine|bush|canopy|trunk/iu;
+const META_BUILDING_TOKENS = ["지붕", "벽", "외벽", "집", "건물", "창문", "문", "기둥", "울타리", "담장", "roof", "wall", "house", "building", "window", "door", "fence"] as const;
+const META_WATER_TOKENS = ["물", "바다", "호수", "강", "연못", "수면", "하천", "폭포", "water", "sea", "river", "lake", "pond", "ocean", "shore"] as const;
+const META_ROAD_TOKENS = ["길", "포석", "광장", "도로", "보도", "바닥돌", "오솔길", "road", "path", "cobble", "plaza", "street", "pave", "sidewalk"] as const;
+const META_FOREST_TOKENS = ["나무", "숲", "전나무", "소나무", "활엽", "수관", "덤불", "풀숲", "tree", "forest", "wood", "pine", "bush", "canopy", "trunk"] as const;
+const META_DOOR_TOKENS = ["문", "출입", "입구", "door", "entrance", "gate"] as const;
+const META_WINDOW_TOKENS = ["창문", "window"] as const;
+
+function hasAnyToken(text: string, tokens: readonly string[]): boolean {
+  const lower = text.toLowerCase();
+  return tokens.some((tok) => lower.includes(tok));
+}
 
 function clampBox(box: RegionBox, map: Pick<GameMap, "width" | "height">): RegionBox {
   const x0 = Math.max(0, Math.min(map.width - 1, Math.floor(box.x)));
@@ -177,7 +184,7 @@ function inferPlacementDoorAt(
           if (tile <= 0) continue;
           const meta = tileset.tileMeta[tile];
           const text = `${meta?.label ?? ""} ${(meta?.tags ?? []).join(" ")}`;
-          if (/문|출입|입구|door|entrance|gate/i.test(text) && !/창문|window/i.test(text)) {
+          if (hasAnyToken(text, META_DOOR_TOKENS) && !hasAnyToken(text, META_WINDOW_TOKENS)) {
             return { x, y };
           }
         }
@@ -417,10 +424,10 @@ function classifyMapCell(map: GameMap, ts: TilesetDef | undefined, x: number, y:
     const meta = ts?.tileMeta?.[tileId];
     if (!meta) return null;
     const hay = `${meta.label ?? ""} ${meta.role ?? ""} ${(meta.tags ?? []).join(" ")}`;
-    if (META_BUILDING_RE.test(hay)) return "building";
-    if (META_WATER_RE.test(hay)) return "water";
-    if (META_FOREST_RE.test(hay)) return "forest";
-    if (META_ROAD_RE.test(hay)) return "road";
+    if (hasAnyToken(hay, META_BUILDING_TOKENS)) return "building";
+    if (hasAnyToken(hay, META_WATER_TOKENS)) return "water";
+    if (hasAnyToken(hay, META_FOREST_TOKENS)) return "forest";
+    if (hasAnyToken(hay, META_ROAD_TOKENS)) return "road";
     return null;
   };
   for (const layer of [4, 3, 2, 1] as const) {

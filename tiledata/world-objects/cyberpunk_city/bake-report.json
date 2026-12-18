@@ -1,0 +1,33 @@
+{
+  "world": "cyberpunk_city",
+  "dry": false,
+  "categories": [
+    "neon-rooftop-hydro-bonsai-forest-ecosystem"
+  ],
+  "gate": {
+    "bundle_open": 180,
+    "owner_waiver": {
+      "batch": "owner-cyberpunk-city-living-2026-12-14",
+      "note": "3/4 관문 미통과 — 오너 면제(통과가 아니다)",
+      "count": 180
+    }
+  },
+  "kits_before": 668,
+  "kits_after": 716,
+  "kits_added": 48,
+  "variants_added": 16,
+  "animation_strips_added": 343,
+  "tileGroups_added": 1,
+  "tiles_before": 8198,
+  "tiles_after": 9666,
+  "cells_baked": 1468,
+  "sheet_size_before": [
+    768,
+    2736
+  ],
+  "sheet_size_after": [
+    768,
+    3232
+  ],
+  "prior_tiles_changed": 0
+}

@@ -10,10 +10,17 @@ import { CHARSET_APPEARANCE } from "@/assets/charsetAppearances";
 import { sharedCharacterSemantics } from '@/project/sharedCharacters';
 import { HEROES_CHARSET_SEMANTICS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_SEMANTICS } from "@/assets/fantasyPeopleCharsets";
+import { ASTRA_MASTER_CHARSET_SEMANTICS } from "@/assets/astraMasterCharsets";
 import { MODERN_CHARSET_SEMANTICS } from "@/assets/modernCharsets";
+import { MODERN_SCHOOL_CHARSET_SEMANTICS } from "@/assets/modernSchoolCharsets";
+import { MODERN_CITY_CHARSET_SEMANTICS } from "@/assets/modernCityCharsets";
+import { FANTASY_CROWD_CHARSET_SEMANTICS } from "@/assets/fantasyCrowdCharsets";
+import { FANTASY_REALMS_CHARSET_SEMANTICS } from "@/assets/fantasyRealmsCharsets";
+import { THEME_CROWD_CHARSET_SEMANTICS } from "@/assets/themeCrowdCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_SEMANTICS } from "@/assets/scarloxyPeopleCharsets";
 import { UNDEAD_CHARSET_SEMANTICS } from "@/assets/undeadCharsets";
 import { WIZARDING_CHARSET_SEMANTICS } from "@/assets/wizardingCharsets";
+import { JOSEON_CHARSET_SEMANTICS } from "@/assets/joseonCharsets";
 import { FALLEN_MIRROR_CHARSET_SEMANTICS } from "@/assets/fallenMirrorCharsets";
 import { ACTOR_POSES_CHARSET_SEMANTICS } from "@/assets/actorPosesCharsets";
 import type { CharsetLabelOverride } from "@/project/types";
@@ -106,6 +113,62 @@ const CHARSET_SEMANTICS_RAW: readonly CharsetSemanticEntry[] = [
     [5, "지니", ["몬스터", "정령", "연기", "djinn"], { gender: "none" }],
     [6, "키메라", ["몬스터", "사자", "뱀", "chimera"], { gender: "none" }],
     [7, "타락 천사", ["몬스터", "날개", "검은 날개", "dark angel"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster7", [
+    [0, "동굴 박쥐", ["몬스터", "박쥐", "흡혈박쥐", "비행", "날개", "bat"], { gender: "none" }],
+    [1, "거대 말벌", ["몬스터", "벌", "말벌", "독침", "비행", "hornet", "bee"], { gender: "none" }],
+    [2, "과부 거미", ["몬스터", "거미", "독거미", "절지류", "spider"], { gender: "none" }],
+    [3, "모래 전갈", ["몬스터", "전갈", "집게", "독침", "사막", "scorpion"], { gender: "none" }],
+    [4, "뿔 딱정벌레", ["몬스터", "딱정벌레", "곤충", "뿔", "갑충", "beetle"], { gender: "none" }],
+    [5, "칼날 사마귀", ["몬스터", "사마귀", "곤충", "낫", "mantis"], { gender: "none" }],
+    [6, "화염 지네", ["몬스터", "지네", "독충", "불", "centipede"], { gender: "none" }],
+    [7, "병정 개미", ["몬스터", "개미", "군체", "곤충", "ant"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster8", [
+    [0, "거대 시궁쥐", ["몬스터", "쥐", "시궁쥐", "하수도", "rat"], { gender: "none" }],
+    [1, "바위 대게", ["몬스터", "게", "대게", "해변", "등딱지", "crab"], { gender: "none" }],
+    [2, "육상 상어", ["몬스터", "상어", "피라냐", "물고기", "수생", "shark", "piranha"], { gender: "none" }],
+    [3, "심해 오징어", ["몬스터", "오징어", "크라켄", "촉수", "바다", "squid"], { gender: "none" }],
+    [4, "전기 뱀장어", ["몬스터", "뱀장어", "전기", "번개", "수생", "eel"], { gender: "none" }],
+    [5, "부유하는 마검", ["몬스터", "마검", "부유검", "검", "무기", "flying sword"], { gender: "none" }],
+    [6, "모래 지렁이", ["몬스터", "지렁이", "샌드웜", "사막", "땅속", "sand worm"], { gender: "none" }],
+    [7, "부유하는 눈", ["몬스터", "눈알", "마안", "비홀더", "촉수", "floating eye", "beholder"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster9", [
+    [0, "해적 선원", ["몬스터", "해적", "선원", "커틀러스", "바다", "pirate", "deckhand"], { gender: "male" }],
+    [1, "화승총 해적", ["몬스터", "해적", "화승총", "총잡이", "안대", "pirate", "gunner"], { gender: "male" }],
+    [2, "해골 갑판병", ["몬스터", "해골", "해적", "언데드", "갑판병", "corsair", "raider"], { gender: "none" }],
+    [3, "빙결 기사", ["몬스터", "기사", "설원", "얼음", "갑옷", "frost knight"], { gender: "none" }],
+    [4, "용광로 화염병", ["몬스터", "스팀펑크", "화염병", "방독면", "보일러", "furnace trooper"], { gender: "none" }],
+    [5, "청동 기갑병", ["몬스터", "스팀펑크", "오토마톤", "기갑병", "기계", "bronze golem"], { gender: "none" }],
+    [6, "사이버 갱", ["몬스터", "사이버펑크", "갱단", "모호크", "바이저", "cyber punk"], { gender: "male" }],
+    [7, "경비 사이보그", ["몬스터", "사이버펑크", "사이보그", "경비", "중장갑", "cyber enforcer"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster10", [
+    [0, "유령 선장", ["몬스터", "유령", "해적", "선장", "보스", "언데드", "ghost captain"], { gender: "none" }],
+    [1, "눈보라 늑대", ["몬스터", "늑대", "설원", "얼음", "야수", "blizzard wolf"], { gender: "none" }],
+    [2, "서리 정령", ["몬스터", "정령", "얼음", "설원", "빙결", "frost wraith"], { gender: "none" }],
+    [3, "혹한 대군주", ["몬스터", "대군주", "설원", "얼음", "보스", "마법사", "winter archon"], { gender: "none" }],
+    [4, "증기 드론", ["몬스터", "드론", "스팀펑크", "태엽", "비행", "steam drone"], { gender: "none" }],
+    [5, "태엽 거신", ["몬스터", "거신", "스팀펑크", "태엽", "골렘", "보스", "chronos colossus"], { gender: "none" }],
+    [6, "사이버 드론", ["몬스터", "드론", "사이버펑크", "해커", "비행", "cyber drone"], { gender: "none" }],
+    [7, "오메가 메카", ["몬스터", "메카", "사이버펑크", "로봇", "보스", "omega mech"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster11", [
+    [0, "황금 스카라베", ["몬스터", "스카라베", "딱정벌레", "사막", "황금", "갑충", "scarab beetle"], { gender: "none" }],
+    [1, "아누비스 수호병", ["몬스터", "아누비스", "자칼", "수호병", "사막", "피라미드", "anubis guard"], { gender: "none" }],
+    [2, "태양 파라오", ["몬스터", "파라오", "사막", "언데드", "보스", "피라미드", "sun pharaoh"], { gender: "none" }],
+    [3, "방사능 전갈", ["몬스터", "전갈", "황무지", "방사능", "독침", "폐허", "rad scorpion"], { gender: "none" }],
+    [4, "고철 사냥개", ["몬스터", "사냥개", "황무지", "고철", "돌연변이", "폐허", "scrap hound"], { gender: "none" }],
+    [5, "폐허 거수", ["몬스터", "거수", "베히모스", "황무지", "폐허", "보스", "ruin behemoth"], { gender: "none" }],
+    [6, "저주받은 마도서", ["몬스터", "마도서", "책", "마법", "부유", "미믹", "cursed grimoire"], { gender: "none" }],
+    [7, "마도 키메라", ["몬스터", "키메라", "마법", "사자", "보스", "마수", "elder chimera"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster12", [
+    [0, "사막 약탈자", ["몬스터", "사막", "약탈자", "터번", "곡도", "도적", "dune raider"], { gender: "male" }],
+    [1, "폐허 약탈자", ["몬스터", "황무지", "폐허", "약탈자", "방독면", "고철", "rust marauder"], { gender: "none" }],
+    [2, "어둠 마법사", ["몬스터", "마법사", "어둠", "마법학교", "지팡이", "로브", "dark wizard"], { gender: "male" }],
+    [3, "룬 갑주병", ["몬스터", "갑주병", "기사", "마법", "갑옷", "성채", "rune warden"], { gender: "none" }],
   ]),
 
   // tex_easyrpg_charset_people1 — 일반 마을 주민.
@@ -302,7 +365,7 @@ function withAppearance(entry: CharsetSemanticEntry): CharsetSemanticEntry {
   return { ...entry, appearance };
 }
 
-export const CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [...CHARSET_SEMANTICS_RAW, ...WIZARDING_CHARSET_SEMANTICS, ...HEROES_CHARSET_SEMANTICS, ...FANTASY_PEOPLE_CHARSET_SEMANTICS, ...MODERN_CHARSET_SEMANTICS, ...SCARLOXY_PEOPLE_CHARSET_SEMANTICS, ...UNDEAD_CHARSET_SEMANTICS, ...FALLEN_MIRROR_CHARSET_SEMANTICS, ...ACTOR_POSES_CHARSET_SEMANTICS].map(withAppearance);
+export const CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [...CHARSET_SEMANTICS_RAW, ...WIZARDING_CHARSET_SEMANTICS, ...JOSEON_CHARSET_SEMANTICS, ...HEROES_CHARSET_SEMANTICS, ...FANTASY_PEOPLE_CHARSET_SEMANTICS, ...MODERN_CHARSET_SEMANTICS, ...MODERN_SCHOOL_CHARSET_SEMANTICS, ...MODERN_CITY_CHARSET_SEMANTICS, ...FANTASY_CROWD_CHARSET_SEMANTICS, ...FANTASY_REALMS_CHARSET_SEMANTICS, ...THEME_CROWD_CHARSET_SEMANTICS, ...SCARLOXY_PEOPLE_CHARSET_SEMANTICS, ...UNDEAD_CHARSET_SEMANTICS, ...FALLEN_MIRROR_CHARSET_SEMANTICS, ...ACTOR_POSES_CHARSET_SEMANTICS, ...ASTRA_MASTER_CHARSET_SEMANTICS].map(withAppearance);
 
 export function findCharsetSemantic(textureKey: string, characterIndex: number): CharsetSemanticEntry | undefined {
   return [...CHARSET_SEMANTICS, ...sharedCharacterSemantics()].find((entry) => entry.textureKey === textureKey && entry.characterIndex === characterIndex);

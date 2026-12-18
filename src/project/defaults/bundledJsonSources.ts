@@ -22,6 +22,7 @@ import modernCampusTileset from "@/assets/modernCampusTileset.json" with { type:
 import steampunkCityTileset from "@/assets/steampunkCityTileset.json" with { type: "json" };
 import cyberpunkCityTileset from "@/assets/cyberpunkCityTileset.json" with { type: "json" };
 import farmValleyTileset from "@/assets/farmValleyTileset.json" with { type: "json" };
+import wildFrontierTileset from "@/assets/wildFrontierTileset.json" with { type: "json" };
 import hunterGateTileset from "@/assets/hunterGateTileset.json" with { type: "json" };
 import occultZombieTileset from "@/assets/occultZombieTileset.json" with { type: "json" };
 import snowNorthTileset from "@/assets/snowNorthTileset.json" with { type: "json" };
@@ -61,6 +62,7 @@ const ALL = {
   steampunkCityTileset,
   cyberpunkCityTileset,
   farmValleyTileset,
+  wildFrontierTileset,
   hunterGateTileset,
   occultZombieTileset,
   snowNorthTileset,

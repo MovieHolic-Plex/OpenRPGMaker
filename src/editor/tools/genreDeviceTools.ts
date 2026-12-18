@@ -427,7 +427,11 @@ const addHudGauge: ToolDefinition = {
     draft.session.variables[variableId] = initial;
     const hud = normalizeFieldHud(effectiveFieldHud(draft) ?? draft.system.fieldHud);
     const widgetId = `gauge-${variableId}`;
-    const shown = resolvedHudWidgets(hud).filter((widget) => widget.id !== widgetId);
+    // vitals=false 인 비전투·연애 게임에 프리셋의 기본 체력 하트(health/hp)·마력·스태미나 위젯이 같이 얼어붙어 누출되는 사고 방지(rom3-09·rom3-21).
+    const shown = resolvedHudWidgets(hud).filter((widget) =>
+      widget.id !== widgetId
+      && !(hud.vitals === false && (widget.source === "hp" || widget.source === "mp" || widget.source === "stamina")),
+    );
     if (shown.length >= HUD_WIDGET_LIMIT) fail(`The HUD already has ${shown.length} widgets (limit ${HUD_WIDGET_LIMIT}). Remove one with set_project_settings.fieldHud.widgets first.`, "hud-full");
     const anchor = typeof args.anchor === "string" && Object.hasOwn(HUD_ANCHORS, args.anchor) ? args.anchor : "top-left";
     // 같은 모서리에 이미 있는 것 아래에 놓는다 — 겹치면 둘 다 읽을 수 없다.
@@ -435,7 +439,7 @@ const addHudGauge: ToolDefinition = {
     const widget = normalizeHudWidget({
       id: widgetId, kind: "gauge", source: "variable", variableId, max, label,
       shape: typeof args.shape === "string" && Object.hasOwn(HUD_SHAPES, args.shape) && args.shape !== "petals" ? args.shape : "bar",
-      anchor, y: below, width: 110, height: 28, panel: "dark", showValue: true,
+      anchor, y: below, width: 116, height: 36, panel: "dark", showValue: true,
       ...(typeof args.color === "string" && /^#[\da-f]{6}$/i.test(args.color) ? { color: args.color } : {}),
     });
     draft.system.fieldHud = { ...hud, widgets: [...shown, widget] };

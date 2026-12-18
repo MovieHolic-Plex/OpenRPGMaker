@@ -1,0 +1,125 @@
+{
+  "note": "object-gate owner-waive manifest for owner-world-obj-sengoku-edo-topoff-se05-2026-12-11 (20 Carbon Medium 1-pass sengoku_edo sprites).",
+  "items": [
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-kab-cur.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-kab-cur"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-kab-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-kab-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-kab-drm.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-kab-drm"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-ons-tub.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-tub"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-ons-bmb.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-bmb"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-ons-scr.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-scr"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-ons-fut.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-fut"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-ons-dng.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-dng"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-ons-nor.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-nor"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b01/pieces/se-w05-ons-bkt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-ons-bkt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-frg.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-frg"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-kat.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-kat"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-kil.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-kil"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-bon.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-bon"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-shs.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-shs"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-koi.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-koi"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-lnt.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-lnt"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-tea.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-tea"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-map.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-map"
+    },
+    {
+      "png": "tiledata/world-objects/sengoku_edo/se05_kabuki_onsen_samurai_craft/se05_b02/pieces/se-w05-crf-rkd.png",
+      "kind": "other",
+      "chipset": "sengoku_edo",
+      "label": "sengoku_edo/world_objects/se05_kabuki_onsen_samurai_craft/se-w05-crf-rkd"
+    }
+  ]
+}

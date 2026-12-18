@@ -15,7 +15,7 @@ import { galleryActive, listGallerySlots } from "@/project/vnExtras";
 import { recordGalleryUnlockOnDevice } from "@/player/deviceRecords";
 import { NEW_GAME_PLUS_FLAG } from "@/project/newGamePlus";
 import { textBodyOf } from "@/project/io/rewriteLegacyDialogue";
-import { resolveAppearancePortrait } from "@/project/characterAppearances";
+import { isAppearanceExpressionResource, resolveAppearancePortrait } from "@/project/characterAppearances";
 import {
   adjustEffectiveFactionStance,
   setEffectiveFactionStance,
@@ -59,6 +59,7 @@ import { changeLifeSkillXp } from "@/project/lifeSkillProgress";
 import { partySkillContext } from "@/project/partySkills";
 import { affectionVariableOwner } from "@/project/affectionVariables";
 import { friendshipKey, changeFriendship, changeGold, changeItem, changeParty, DEFAULT_MESSAGE_WINDOW_SETTINGS, evalCondition, getFriendship, getSwitch, changeActorSkill, nextSessionRandom, setSwitch, setTimer, setVariable, type ConditionEvalContext, type PlaySession } from "@/project/session";
+import { chanceResultValue, pickChanceIndex } from "@/project/eventCommands/chanceCommand";
 import type { SocialHost } from "@/project/socialKey";
 import { promoteActor } from "@/project/sessionClass";
 import { changeActorEquipment, changeActorExperience, changeActorLevel, changeActorVital, recoverAll } from "@/project/sessionActorCommands";
@@ -641,13 +642,30 @@ export function executeCommand(
       const previousFace = state.currentFace;
       const hadFaceSinceText = state.faceSinceText === true;
       state.faceSinceText = true;
+      state.faceSpeaker = undefined;
       const keepListener = (next: FaceGraphic | undefined): void => {
         state.listenerFace = hadFaceSinceText && previousFace && next && (previousFace.position === "right") !== (next.position === "right")
           ? previousFace
           : undefined;
       };
       if (command.appearanceId !== undefined) {
-        const face = state.project ? resolveAppearancePortrait(state.project, command.appearanceId, command.presentation ?? "face") : undefined;
+        // 명시 표정 resourceId 가 같은 외형의 표정 세트에 속하면 appearanceId 의 기본 슬롯보다 우선한다.
+        const useExplicitExpressionResource = !command.expression && Boolean(command.resourceId)
+          && isAppearanceExpressionResource(state.project, command.appearanceId, command.resourceId);
+        if (useExplicitExpressionResource) {
+          state.currentFace = {
+            resourceId: command.resourceId,
+            ...(command.presentation ? { presentation: command.presentation } : {}),
+            ...(command.fullScale !== undefined ? { fullScale: command.fullScale } : {}),
+            position: command.position,
+            flipHorizontally: command.flipHorizontally,
+          };
+          keepListener(state.currentFace);
+          return resumeNext(frame);
+        }
+        const face = state.project
+          ? resolveAppearancePortrait(state.project, command.appearanceId, command.presentation ?? "face", command.expression)
+          : undefined;
         state.currentFace = face
           ? {
               ...face,
@@ -674,6 +692,14 @@ export function executeCommand(
     case "text": {
       const listenerFace = state.listenerFace;
       const speaker = resolveSpeakerToken(state, command.speaker);
+      const trimmedSpeaker = speaker?.trim() || undefined;
+      if (state.faceSinceText) {
+        state.faceSpeaker = trimmedSpeaker;
+      } else if (state.currentFace && trimmedSpeaker && state.faceSpeaker && trimmedSpeaker !== state.faceSpeaker) {
+        // changeFace 해제 없이 다른 화자로 넘어간 경우(예: 이현 → 도깨비, 카이 → 브로커) 이전 화자의 흉상이 남지 않게 지운다(JRPG R6 P1).
+        state.currentFace = undefined;
+        state.faceSpeaker = undefined;
+      }
       state.listenerFace = undefined;
       state.faceSinceText = false;
       return pause("text", {
@@ -762,6 +788,16 @@ export function executeCommand(
       const host = conditionReadsSocialHost(command.condition) ? resolveSocialHost(state) ?? state.currentEventId : state.currentEventId;
       const branch = evalCondition(state.session, command.condition, host, locationEvalContext(state)) ? command.then : command.else ?? [];
       if (pushFrame(state, branch)) return { kind: "continue" };
+      return resumeNext(frame);
+    }
+    case "chance": {
+      const picked = pickChanceIndex(command.branches, nextSessionRandom(state.session, "chance"));
+      if (picked !== undefined) {
+        if (command.resultVariableId?.trim()) {
+          setVariable(state.session, command.resultVariableId.trim(), "=", chanceResultValue(command.branches, picked, command.resultIndexBase ?? 1));
+        }
+        if (pushFrame(state, command.branches[picked]?.then ?? [])) return { kind: "continue" };
+      }
       return resumeNext(frame);
     }
     case "setSwitch": {

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "wl-sign-en-saloon-bar",
+    "name": "황무지 주점 영문 네온 간판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "간판",
+      "영어",
+      "네온",
+      "BAR"
+    ],
+    "description": "황무지 생존자 고철 주점 픽토그램 본체의 sign 슬롯에 덧씌우는 영문('BAR') 네온 간판 플레이트."
+  }
+]

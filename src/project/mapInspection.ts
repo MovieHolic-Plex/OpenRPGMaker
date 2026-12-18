@@ -213,6 +213,7 @@ function optionFlags(map: GameMap): readonly MapOptionFlag[] {
   if (map.loop) flags.push({ id: "loop", label: map.loop === "horizontal" ? "좌우 반복" : map.loop === "vertical" ? "상하 반복" : "사방 반복" });
   if (map.disableEscape === true) flags.push({ id: "no-escape", label: "도주 금지" });
   if (map.actionCombat === true) flags.push({ id: "action-combat", label: "액션 전투" });
+  if (map.fieldCommandPreset && map.fieldCommandPreset !== "off") flags.push({ id: "field-command", label: "현장 커맨드 전투" });
   if ((map.safeZones?.length ?? 0) > 0) flags.push({ id: "safe-zone", label: `안전지대 ${map.safeZones?.length}` });
   if ((map.farmableArea?.length ?? 0) > 0) flags.push({ id: "farmable", label: "경작지" });
   if (map.minimap?.enabled === true) flags.push({ id: "minimap", label: "미니맵" });
